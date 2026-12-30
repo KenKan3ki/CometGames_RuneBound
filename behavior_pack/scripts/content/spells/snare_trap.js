@@ -3,6 +3,7 @@ const MAX_TRAPS = 3;
 export default {
   id: "snare_trap",
   type: "spell",
+  kind: "active",
   cls: "ranger",
   only: "bow",
   shapes: ["area"], does: ["damage", "hits", "radius"],   // which runes work on it (engine/runes.js)

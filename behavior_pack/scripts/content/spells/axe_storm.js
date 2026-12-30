@@ -2,6 +2,7 @@
 export default {
   id: "axe_storm",
   type: "spell",
+  kind: "active",
   cls: "barbarian",
   only: "axe",
   shapes: ["shot", "area"], does: ["damage", "hits", "reach"], noRunes: ["pierce", "ricochet", "fork", "homing"],   // which runes work on it (engine/runes.js)

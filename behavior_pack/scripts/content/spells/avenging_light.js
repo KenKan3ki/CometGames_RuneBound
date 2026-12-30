@@ -2,6 +2,7 @@
 export default {
   id: "avenging_light",
   type: "spell",
+  kind: "active",
   cls: "cleric",
   only: "sceptre",
   shapes: ["aid"], does: ["lasts"],   // which runes work on it (engine/runes.js)

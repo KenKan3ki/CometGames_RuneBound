@@ -2,6 +2,7 @@
 export default {
   id: "shadow_bolt",
   type: "spell",
+  kind: "active",
   cls: "necromancer",
   only: "scythe",
   shapes: ["shot"], does: ["damage", "hits", "reach"],   // which runes work on it (engine/runes.js)

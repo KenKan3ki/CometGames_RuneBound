@@ -6,6 +6,7 @@ import { mob, world, player, run, log } from "./sim.mjs";
 const reg = await import("./s/engine/registry.js");
 const C = await import("./s/engine/classes.js");
 const G = await import("./s/engine/gear.js");
+const { anywhere } = await import("./anywhere.mjs");
 const { castAction } = await import("./s/engine/cast.js");
 const { BOOK_UI } = await import("./s/engine/config.js");
 const { st } = await import("./s/engine/state.js");
@@ -62,13 +63,13 @@ ok(C.getRes(p) < 1e-6 && log.dmg.slice(h0).some((x) => x[0] === "z" && typeof x[
 
 for (const d of skills.filter((x) => "engage_leap shield_wall ground_pound second_wind challenge".includes(x.id))) {   // the 0.26.0 skills: t_scrolls026.mjs
   C.setRes(p, "vanguard", 60); health.currentValue = 10; effects.length = 0;
-  const a = G.gearAt(p, "hand"); a.data.binds.use[0] = d.id; G.saveGear(p, { part: "hand", typeId: "minecraft:mace" }, a.data);
+  const a = G.gearAt(p, "hand"); a.data.binds.use[0] = anywhere(d.id, "use"); G.saveGear(p, { part: "hand", typeId: "minecraft:mace" }, a.data);
   z.location = { x: 0, y: 64, z: 2.5 }; z.isValid = true;
   const k0 = log.dmg.length; await tick(30); castAction(p, "use"); await tick(40);
   const got = log.dmg.slice(k0).filter((x) => x[0] === "z");
   const landed = { shield_wall: effects.some((e) => e[0] === "absorption" && e[2] === 1), second_wind: health.currentValue > 10,
     challenge: got.some((x) => x[1] === "weakness") && effects.some((e) => e[0] === "resistance") }[d.id] ?? got.some((x) => typeof x[1] === "number");
-  ok(C.getRes(p) <= 60 - d.cost + 1e-6 && landed, `${d.name} (unlocks at level ${LV[d.id] ?? 1}, ${d.cost} resolve) casts and lands`);
+  ok(C.getRes(p) <= 60 - (d.cost ?? 0) + 1e-6 && landed, `${d.name} (unlocks at level ${LV[d.id] ?? 1}, ${d.cost ?? 0} resolve) casts and lands`);
 }
 console.log(bad ? `${bad} FAILED` : "all passed");
 process.exit(bad ? 1 : 0);

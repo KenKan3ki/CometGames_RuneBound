@@ -2,6 +2,7 @@
 export default {
   id: "double_axe",
   type: "spell",
+  kind: "active",
   cls: "barbarian",
   only: "axe",
   shapes: ["shot"], does: ["damage", "hits", "reach"], noRunes: ["pierce", "ricochet"],   // which runes work on it (engine/runes.js)

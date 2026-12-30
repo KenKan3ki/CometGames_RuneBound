@@ -2,6 +2,7 @@
 export default {
   id: "eagle_eye",
   type: "spell",
+  kind: "active",
   cls: "ranger",
   only: "bow",
   shapes: ["aid"], does: [], noRunes: ["quicken"],   // which runes work on it (engine/runes.js)

@@ -2,6 +2,7 @@
 export default {
   id: "earthbind",
   type: "spell",
+  kind: "active",
   cls: "vanguard",
   only: "mace",
   shapes: ["area"], does: ["hits", "radius", "lasts"], noRunes: ["linger", "pull"],   // which runes work on it (engine/runes.js)

@@ -6,6 +6,7 @@ import { mob, world, player, run, log } from "./sim.mjs";
 const reg = await import("./s/engine/registry.js");
 const C = await import("./s/engine/classes.js");
 const G = await import("./s/engine/gear.js");
+const { anywhere } = await import("./anywhere.mjs");
 const { castAction } = await import("./s/engine/cast.js");
 const { BOOK_UI } = await import("./s/engine/config.js");
 const { st } = await import("./s/engine/state.js");
@@ -62,11 +63,11 @@ ok(Math.abs(dmgOn("z", k0) - d0 * 1.3) < 0.01, "a taunted mob takes 30% more fro
 
 for (const d of skills.filter((x) => "shadow_strike venom_slash vanish eviscerate fan_of_knives".includes(x.id))) {   // the 0.26.0 skills: t_scrolls026.mjs
   at(2); effects.length = 0;
-  const a = G.gearAt(p, "hand"); a.data.binds.use[0] = d.id; G.saveGear(p, { part: "hand", typeId: "mcrpg:dagger" }, a.data);
+  const a = G.gearAt(p, "hand"); a.data.binds.use[0] = anywhere(d.id, "use"); G.saveGear(p, { part: "hand", typeId: "mcrpg:dagger" }, a.data);
   await tick(30); C.setRes(p, "rogue", 60); const j0 = log.dmg.length; castAction(p, "use"); const paid = 60 - C.getRes(p); await tick(40);
   const got = log.dmg.slice(j0).filter((x) => x[0] === "z");
   const landed = { vanish: effects.some((e) => e[0] === "invisibility") && st(p).vanishUntil > system.currentTick - 80 }[d.id] ?? got.some((x) => typeof x[1] === "number");
-  ok(Math.abs(paid - d.cost) < 1e-6 && landed, `${d.name} (unlocks at level ${LV[d.id] ?? 1}, ${d.cost} energy) casts and lands`);
+  ok(Math.abs(paid - (d.cost ?? 0)) < 1e-6 && landed, `${d.name} (unlocks at level ${LV[d.id] ?? 1}, ${d.cost ?? 0} energy) casts and lands`);
 }
 console.log(bad ? `${bad} FAILED` : "all passed");
 process.exit(bad ? 1 : 0);

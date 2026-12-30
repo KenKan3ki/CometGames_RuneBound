@@ -2,20 +2,21 @@
 export default {
   id: "call_hawk",
   type: "spell",
+  kind: "strike",
   cls: "ranger",
   only: "bow",
   shapes: ["strike"], does: ["damage", "hits"], noRunes: ["pet_signal"],   // which runes work on it (engine/runes.js)
   name: "Call the Hawk",
-  description: "Whistle, and your hawk dives at the mob your arrow hits, then keeps after it. You need a tamed hawk near you. Best on Arrow hits.",
+  description: "Whistle, and your hawk dives at the mob your arrow hits, then keeps after it. You need a tamed hawk near you.",
   level: 21,
-  cost: 20,
+  charge: 4,
   canCast: (ctx) => (ctx.hawk() ? undefined : ctx.pressed ? "Your hawk isn't near" : "~no hawk near"),
   icon: { art16: true, glyph: [], colors: ["#94612f", "#e6a817"] },   // drawn with the bedrock-mob skill (scroll_icons_batch2)
   recipe: ["minecraft:paper", "minecraft:arrow", "minecraft:feather"],
   stats: [{ icon: "damage", value: "3 hearts", caption: "damage" }, { icon: "time", value: "5 sec", caption: "hunts it" }, { icon: "reach", value: "48 blocks", caption: "your hawk" }],
   tools: {
     bow: {
-      text: "The hawk drops on the mob for 3 hearts and hunts it for 5 seconds. On Overdraw, an extra arrow shows it the mob. Your hawk has to be within 48 blocks.",
+      text: "The hawk drops on the mob for 3 hearts and hunts it for 5 seconds. Your hawk has to be within 48 blocks.",
       cast(ctx) {
         const { v } = ctx;
         ctx.sound("note.flute", ctx.player.location, { volume: 0.9, pitch: 1.8 });

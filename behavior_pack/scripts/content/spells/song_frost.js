@@ -2,6 +2,7 @@
 export default {
   id: "song_frost",
   type: "spell",
+  kind: "active",
   cls: "bard",
   only: "instrument",
   shapes: ["song"], does: ["damage", "hits"],   // which runes work on it (engine/runes.js)
@@ -23,7 +24,7 @@ export default {
   stats: [{ icon: "damage", value: "0.5 heart", caption: "in 2 sec" }, { icon: "area", value: "6 blocks", caption: "area" }],
   tools: {
     instrument: {
-      text: "Starting it costs 10 Inspiration, then it uses 3 Inspiration a second. Mobs within 6 blocks of you are chilled (Slowness I) and take half a heart every 2 seconds. On Hit a mob, it plays until your Inspiration runs out.",
+      text: "Starting it costs 10 Inspiration, then it uses 3 Inspiration a second. Mobs within 6 blocks of you are chilled (Slowness I) and take half a heart every 2 seconds.",
       cast(ctx) {
         if (ctx.song("song_frost") === "playing") return undefined;
         ctx.sound("note.chime", ctx.player.location, { volume: 0.8, pitch: 1.6 });

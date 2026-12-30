@@ -2,21 +2,21 @@
 export default {
   id: "grace_note",
   type: "spell",
+  kind: "guard",
   cls: "bard",
   only: "instrument",
-  armor: true,   // goes on armor too (gear_edit.js)
   shapes: ["aid"], does: ["heal", "lasts"], noRunes: ["overflow"],   // which runes work on it (engine/runes.js)
   element: "arcane",
   name: "Grace Note",
-  description: "A small, light note carries you down, and up again: after the fall you jump much higher. Made for armor, on Land.",
+  description: "A small, light note carries you down, and up again: after the fall you jump much higher. Best on Land.",
   level: 12,
-  cost: 5,
+  charge: 2,
   icon: { art16: true, glyph: [], colors: ["#b23c94", "#eef1f3"] },   // drawn with the bedrock-mob skill (scroll_icons_batch2)
   recipe: ["minecraft:paper", "minecraft:string", "minecraft:feather", "minecraft:feather"],
   stats: [{ icon: "heal", value: "all", caption: "of the fall" }, { icon: "time", value: "4 sec", caption: "high jumps" }, { icon: "time", value: "10 sec", caption: "it waits" }],
   tools: {
     instrument: {
-      text: "Heals back what the fall cost you and gives Jump Boost II for 4 seconds. On a weapon, you get the jumps at once, and your next fall within 10 seconds is healed back.",
+      text: "Heals back what the fall cost you and gives Jump Boost II for 4 seconds. On another trigger, you get the jumps at once, and your next fall within 10 seconds is healed back.",
       cast(ctx) {
         const { v } = ctx, me = ctx.player.location;
         ctx.softLanding();

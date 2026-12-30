@@ -6,7 +6,7 @@
 // Every piece also has seal sockets. Seals work while the piece is held or worn; the same seal on two
 // pieces counts once.
 import { EquipmentSlot } from "@minecraft/server";
-import { ARMOR_ACTIONS, BOW_ACTIONS, CROSSBOW_ACTIONS, HAND_ACTIONS, HOLD_ACTION, RENAMED_ACTIONS, gearSize, isBow, isCrossbow } from "./config.js";
+import { ARMOR_ACTIONS, BOW_ACTIONS, CROSSBOW_ACTIONS, HAND_ACTIONS, HOLD_ACTION, MAX_STRIKES, RENAMED_ACTIONS, gearSize, isBow, isCrossbow, kindGoes } from "./config.js";
 import { isCasterWeapon, isClassWeapon } from "./classes.js";
 import { GEAR_NAMES } from "./gear_names.js";
 import { get, idOfType, isBookType } from "./registry.js";
@@ -96,12 +96,36 @@ function parseGear(saved, typeId, part) {
   }
   (raw.seals ?? []).forEach((id, i) => { if (isSeal(id) && i >= size.seals) orphans.push(id); });
   const fix = (arr, n, ok) => Array.from({ length: n }, (_, i) => (ok(arr?.[i]) ? arr[i] : null));
+  const binds = Object.fromEntries(actions.map((a) => [a.id, fix(raw.binds?.[a.id], size.slots, isSlotItem)]));
+  orphans.push(...misplaced(binds));
   return {
-    part, size, orphans, typeId,
+    part, size, orphans, typeId, binds,
     owner: raw.owner, ownerName: raw.ownerName,
-    binds: Object.fromEntries(actions.map((a) => [a.id, fix(raw.binds?.[a.id], size.slots, isSlotItem)])),
     seals: fix(raw.seals, size.seals, isSeal),
   };
+}
+
+/** 0.53.0: takes out the scrolls whose kind doesn't go on their trigger, and any Strike past the second, with the runes that belong to them.
+ *  Returns what it took out. A trigger whose scrolls all fit is left as it is. */
+function misplaced(binds) {
+  const out = [];
+  let strikes = 0;
+  for (const [action, list] of Object.entries(binds)) {
+    const gone = new Set(), kept = [], flows = []; let mods = [];
+    list.forEach((id, i) => {
+      const d = id && get(id);
+      if (!d) return;
+      if (d.type === "rune") { (d.kind === "modifier" ? mods : flows).push(i); return; }
+      if (kindGoes(d.kind, action) && !(d.kind === "strike" && ++strikes > MAX_STRIKES)) kept.push(i);
+      else for (const k of [...mods, i]) gone.add(k);
+      mods = [];
+    });
+    if (!gone.size) continue;
+    if (!kept.length) list.forEach((id, i) => { if (id) gone.add(i); });
+    for (const i of flows) if (!(kept[0] < i && kept[kept.length - 1] > i)) gone.add(i);   // On Hit with no scroll left on one side of it
+    for (const i of gone) { out.push(list[i]); list[i] = null; }
+  }
+  return out;
 }
 
 /** Is anything bound or socketed on this piece? */
@@ -217,12 +241,14 @@ export function equippedGear(player) {
   return out;
 }
 
-/** Give back items a piece holds in slots it no longer has (a config change). Returns how many.
+/** Give back what a piece holds in places it no longer has: as many as the bag has free slots, the rest stays saved on the piece. Returns how many
+ *  came back, or -1 if the bag is full.
  * @param {import("@minecraft/server").Player} player */
 export function returnGearOrphans(player, g, giveItem) {
   if (!g.data.orphans?.length) return 0;
-  const ids = g.data.orphans;
-  g.data.orphans = [];
+  const free = player.getComponent("minecraft:inventory")?.container?.emptySlotsCount ?? 0;
+  if (!free) return -1;
+  const ids = g.data.orphans.splice(0, free);
   if (!saveGear(player, { part: g.part, id: g.id, typeId: g.stack.typeId }, g.data)) return 0;
   for (const id of ids) giveItem(player, id);
   return ids.length;

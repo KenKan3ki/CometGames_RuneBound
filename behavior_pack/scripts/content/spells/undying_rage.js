@@ -2,14 +2,14 @@
 export default {
   id: "undying_rage",
   type: "spell",
+  kind: "guard",
   cls: "barbarian",
   only: "axe",
-  armor: true,   // goes on armor too (gear_edit.js)
   shapes: ["aid"], does: ["lasts"], noRunes: ["empower", "steady", "twin", "blood_price", "quicken"],   // which runes work on it (engine/runes.js)
   name: "Undying Rage",
-  description: "You should be dead. You're furious instead. Made for armor, on Low health.",
+  description: "You should be dead. You're furious instead. Best on Low health.",
   level: 27,
-  cost: 0,
+  charge: 2,
   canCast: (ctx) => (ctx.frenzied ? "~already in Frenzy" : ctx.trigger === "low_hp" || ctx.healthOf().have <= 6 ? undefined : ctx.pressed ? "Only when you're under 3 hearts" : "~you're fine"),
   icon: { art16: true, glyph: [], colors: ["#8e1a1a", "#f0821e"] },   // drawn with the bedrock-mob skill (scroll_icons_batch4)
   recipe: ["minecraft:paper", "minecraft:redstone", "minecraft:blaze_powder"],

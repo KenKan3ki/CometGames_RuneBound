@@ -5,7 +5,7 @@
       "identifier": "mcrpg:frost_nova",
       "menu_category": {
         "category": "items",
-        "group": "mcrpg:itemGroup.name.scrolls_mage"
+        "group": "mcrpg:itemGroup.name.scrolls_mage_hybrid"
       }
     },
     "components": {

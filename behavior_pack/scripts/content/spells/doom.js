@@ -2,6 +2,7 @@
 export default {
   id: "doom",
   type: "spell",
+  kind: "active",
   cls: "necromancer",
   only: "scythe",
   shapes: ["strike"], does: ["damage", "hits", "lasts", "reach"], noRunes: ["twin"],   // which runes work on it (engine/runes.js)

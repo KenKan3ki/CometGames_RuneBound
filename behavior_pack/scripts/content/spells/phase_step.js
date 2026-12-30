@@ -2,15 +2,16 @@
 export default {
   id: "phase_step",
   type: "spell",
+  kind: "hybrid",
   cls: "mage",
   only: "wand",
-  armor: true,   // goes on armor too (gear_edit.js)
   shapes: ["move"], does: ["reach", "lasts"],   // which runes work on it (engine/runes.js)
   element: "arcane",
   name: "Phase Step",
-  description: "You blink out of reach of whatever is hurting you, and nothing can see you for a moment. Made for armor, on Low health.",
+  description: "You blink out of reach of whatever is hurting you, and nothing can see you for a moment. Good on Low health.",
   level: 25,
   cost: 15,
+  charge: 3,
   canCast: (ctx) => (ctx.inTrouble ? undefined : "~you're fine"),
   icon: { art16: true, glyph: [], colors: ["#7d50d0", "#ccacff"] },   // drawn with the bedrock-mob skill (scroll_icons_batch2)
   recipe: ["minecraft:paper", "minecraft:ender_pearl", "minecraft:feather"],

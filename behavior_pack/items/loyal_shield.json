@@ -5,7 +5,7 @@
       "identifier": "mcrpg:loyal_shield",
       "menu_category": {
         "category": "items",
-        "group": "mcrpg:itemGroup.name.scrolls_summoner"
+        "group": "mcrpg:itemGroup.name.scrolls_summoner_guard"
       }
     },
     "components": {

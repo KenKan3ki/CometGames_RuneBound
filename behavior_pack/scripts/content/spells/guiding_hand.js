@@ -2,15 +2,15 @@
 export default {
   id: "guiding_hand",
   type: "spell",
+  kind: "guard",
   cls: "cleric",
   only: "sceptre",
-  armor: true,   // goes on armor too (gear_edit.js)
   shapes: ["aid"], does: ["heal", "lasts", "one"],   // which runes work on it (engine/runes.js)
   element: "holy",
   name: "Guiding Hand",
-  description: "When you're about to fall, a hand of light holds you up. Made for armor, on Low health.",
+  description: "When you're about to fall, a hand of light holds you up. Best on Low health.",
   level: 18,
-  cost: 35,
+  charge: 5,
   canCast: (ctx) => (ctx.inTrouble ? undefined : "~you're fine"),
   icon: { art16: true, glyph: [], colors: ["#ffd64f", "#fffdf4"] },   // drawn with the bedrock-mob skill (scroll_icons_batch2)
   recipe: ["minecraft:paper", "minecraft:gold_ingot", "minecraft:glistering_melon_slice"],

@@ -2,6 +2,7 @@
 export default {
   id: "second_wind",
   type: "spell",
+  kind: "hybrid",
   cls: "vanguard",
   only: "mace",
   shapes: ["aid"], does: ["heal", "lasts", "one"],   // which runes work on it (engine/runes.js)
@@ -9,6 +10,7 @@ export default {
   description: "Catch your breath: heal right away, then keep healing for a few seconds.",
   level: 6,
   cost: 30,
+  charge: 4,
   icon: { art16: true, glyph: [], colors: ["#c8302a", "#f0c040"] },
   recipe: ["minecraft:paper", "minecraft:glistering_melon_slice"],
   stats: [{ icon: "heal", value: "4 hearts", caption: "healing" }, { icon: "time", value: "5 sec", caption: "regen" }],

@@ -2,6 +2,7 @@
 export default {
   id: "falling_star",
   type: "spell",
+  kind: "active",
   cls: "fighter",
   only: "sword",
   shapes: ["move", "area"], does: ["damage", "hits", "radius"],   // which runes work on it (engine/runes.js)

@@ -2,6 +2,7 @@
 export default {
   id: "mend_pack",
   type: "spell",
+  kind: "hybrid",
   cls: "summoner",
   only: "staff",
   shapes: ["aid"], does: ["heal"], noRunes: ["steady"],   // which runes work on it (engine/runes.js)
@@ -10,6 +11,7 @@ export default {
   description: "A wave of spirit light heals every minion you have, wherever it is.",
   level: 16,
   cost: 20,
+  charge: 4,
   canCast: (ctx) => (!ctx.minions().length ? "You have no minions" : ctx.pressed || ctx.hurtMinion() ? undefined : "~none is hurt"),
   icon: { art16: true, glyph: [], colors: ["#2aaab4", "#55a036"] },   // drawn with the bedrock-mob skill (scroll_icons_batch2)
   recipe: ["minecraft:paper", "minecraft:slime_ball", "minecraft:sweet_berries"],

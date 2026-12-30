@@ -3,6 +3,7 @@
 import { ItemStack, addMob, addPlayer, newWorld, run, system, world } from "./runesim.mjs";
 await import("./s/main.js");
 const reg = await import("./s/engine/registry.js"), C = await import("./s/engine/classes.js"), G = await import("./s/engine/gear.js");
+const { anywhere } = await import("./anywhere.mjs");
 const { castAction } = await import("./s/engine/cast.js"), { st, forget } = await import("./s/engine/state.js"), { summon, minionsOf } = await import("./s/engine/summons.js");
 const H = await import("./s/engine/hunter.js"), S = await import("./s/engine/sleep.js");
 let bad = 0; const ok = (c, m) => { console.log(c ? "ok" : "FAIL", m); if (!c) bad++; };
@@ -14,7 +15,7 @@ const ARMOR = "frost_armor blood_taste rough_landing sand_in_eyes brace crater b
 ok(NEW.length === 50 && NEW.every((id) => reg.get(id)?.type === "spell"), "50 new skills load");
 for (const c of Object.keys(WEAPON)) { const l = NEW.map(reg.get).filter((d) => d.cls === c); if (l.length !== 5) ok(false, `${c}: ${l.length} new skills`); }
 ok(NEW.every((id) => LV[id] >= 3 && LV[id] <= 12), "all for levels 3 to 12");
-ok(NEW.filter((id) => reg.get(id).armor).sort().join() === [...ARMOR].sort().join(), `${ARMOR.length} go on armor too`);
+ok(NEW.filter((id) => reg.get(id).kind === "guard").sort().join() === [...ARMOR].sort().join(), `${ARMOR.length} go on armor too`);
 const twin = {}; for (const d of reg.all()) if (d.recipe) { const k = [...d.recipe].sort().join(); (twin[k] ??= []).push(d.id); }
 ok(Object.values(twin).every((l) => l.length === 1), `no two scrolls, runes or seals share a recipe ${Object.values(twin).filter((l) => l.length > 1).join(" / ")}`);
 
@@ -28,8 +29,8 @@ async function scene(id, where = "use", { wall = 40, hp = 20 } = {}) {
   p.inv[0] = new ItemStack(WEAPON[cls]); p.getVelocity = () => ({ x: 0, y: 0, z: 0 });
   s = st(p); s.lastCast = -999; s.lastTech = -999; p.dp["mcrpg:mana"] = 100; C.setRes(p, cls, cls === "summoner" ? 80 : 1e6);
   if (where.startsWith("armor:")) {
-    p.eq.Chest = new ItemStack("minecraft:iron_chestplate"); const g = G.gearAt(p, "chest"); g.data.binds[where.slice(6)] = [id]; G.saveGear(p, { part: "chest", typeId: "minecraft:iron_chestplate" }, g.data);
-  } else { const g = G.gearAt(p, "hand"); g.data.binds[where] = [id]; G.saveGear(p, { part: "hand", typeId: WEAPON[cls] }, g.data); }
+    p.eq.Chest = new ItemStack("minecraft:iron_chestplate"); const g = G.gearAt(p, "chest"); g.data.binds[where.slice(6)] = [anywhere(id, where.slice(6))]; G.saveGear(p, { part: "chest", typeId: "minecraft:iron_chestplate" }, g.data);
+  } else { const g = G.gearAt(p, "hand"); g.data.binds[where] = [anywhere(id, where)]; G.saveGear(p, { part: "hand", typeId: WEAPON[cls] }, g.data); }
   return d;
 }
 const full = (id) => (reg.get(id).cls === "summoner" ? 80 : C.getRes(p));
@@ -117,8 +118,8 @@ await scene("blood_taste", "use", { hp: 10 }); await go(); const none = p.hp; aw
 await scene("blood_bond", "armor:kill"); { const e = wolf(1, 0); e.hp = 5; await slay(); ok(e.hp === 9, `Blood Bond: the wolf heals 4 (${e.hp})`); }
 await scene("quick_tempo", "armor:kill"); { s.songs = [{ id: "song_of_valor", since: system.currentTick, factor: 1, mod: {} }]; L = await slay(); ok(L.some((l) => l[2] === "fx" && l[3] === "strength" && l[5] === 1), "Quick Tempo: Song of Valor gives Strength II after a kill"); }
 // a skill's own kill sets it off too, and a Mage without mana loses no hearts to armor
-await scene("frost_armor", "armor:hurt"); a = addMob("a", 0, 2.5); p.dp["mcrpg:mana"] = 0; { p.msgs.length = 0; L = await hurtBy(a); ok(p.hp === 17 && !fx(L, "me", "resistance") && !p.msgs.some((m) => /mana/i.test(m)), `no mana: Frost Armor stays quiet and takes no hearts (${p.hp})`); }
-for (const [id, cls] of [["blood_taste", "barbarian"]]) { await scene(id, "armor:kill", { hp: 10 }); const g = G.gearAt(p, "hand"); g.data.binds.use = ["rend"]; G.saveGear(p, { part: "hand", typeId: WEAPON[cls] }, g.data); addMob("prey", 0, 2.4, { hp: 1 }); await go("use", 60); ok(p.hp >= 12, `a kill made with a skill sets Kill a mob off too (${p.hp})`); }
+await scene("frost_armor", "armor:hurt"); a = addMob("a", 0, 2.5); p.dp["mcrpg:mana"] = 0; { p.msgs.length = 0; L = await hurtBy(a); ok(p.hp === 17 && fx(L, "me", "resistance") && !p.msgs.some((m) => /mana/i.test(m)), `no mana: Frost Armor goes off all the same, and takes no hearts (${p.hp})`); }
+for (const [id, cls] of [["blood_taste", "barbarian"]]) { await scene(id, "armor:kill", { hp: 10 }); const g = G.gearAt(p, "hand"); g.data.binds.use = anywhere(["rend"], "use"); G.saveGear(p, { part: "hand", typeId: WEAPON[cls] }, g.data); addMob("prey", 0, 2.4, { hp: 1 }); await go("use", 60); ok(p.hp >= 12, `a kill made with a skill sets Kill a mob off too (${p.hp})`); }
 
 // ---- Every new skill on every trigger it can go on: no errors, and it never costs anything without doing something
 const HAND = ["use", "use_sneak", "hit_mob", "hold"], BOW = ["draw", "draw_sneak", "arrow_hit"]; let runs = 0; const silent = [];

@@ -1,6 +1,6 @@
 # The scroll rework: main and sub scrolls, four kinds, new weapons, new pictures
 
-Design talk with John on December 29, 2026. **Only the new pictures are in the add-on, since 0.48.2** (see Pictures). Everything else still works the old way. **It's being built, in three zips** ("Yes, go ahead", December 29). What's in each zip is at the bottom.
+Design talk with John on December 29, 2026. **It's being built, in three zips** ("Yes, go ahead", December 29). What's in each zip is at the bottom. **The first one is built: the four kinds, in 0.53.0.** [notes/0.53.0.md](../notes/0.53.0.md) says how it works and is right where it differs from this page. Main and sub scrolls, the new weapons and the new scrolls aren't in yet.
 
 How to read it:
 - **[John]** he decided it. His words are in quotes.
@@ -10,7 +10,7 @@ Keep this page up to date after each decision. [BACKLOG.md](../../BACKLOG.md) on
 
 ## Why
 
-Today a weapon has a few triggers (right-click, crouch + right-click, hit a mob, and Hold on some) with 8 slots each. Every scroll on a trigger goes off in order, at full strength and full price. John, after playing:
+Before 0.53.0 a weapon had a few triggers (right-click, crouch + right-click, hit a mob, and Hold on some) with 8 slots each. Every scroll on a trigger went off in order, at full strength and full price. For the buttons that's still so until the second zip. John, after playing:
 
 > using more than 1 scroll made it feel clanky and would just drain your bar too quickly. It soon became a "One scroll per action"
 
@@ -52,7 +52,7 @@ Example, a Mage's right-click, before the wand's 10% discount:
 - **[idea]** The On Hit rune makes the next sub full strength when the main one hits.
 - **[John]** The Mage gets it first, so he can feel it before the other nine ("Yes, go ahead").
 
-## The four kinds
+## The four kinds (built, 0.53.0)
 
 - **[John]** Scrolls are made for a place. It's his idea, instead of cheaper prices on some triggers: "specialized scrolls for the every hit and armor ones". He named offensive, defensive and hybrid, and "the names can change too". We proposed the name Strike and he uses it.
 - **[John]** This ends "Any trigger" (his choice of December 24, version 0.24.1). That freedom is "not even used/used very little".
@@ -69,7 +69,7 @@ Example, a Mage's right-click, before the wand's 10% discount:
 
 ### Guard scrolls
 
-Today a scroll on armor takes its full price from your bar each time its trigger happens, and does nothing if you can't pay. That's the same drain as on the sword.
+Before 0.53.0 a scroll on armor took its full price from your bar each time its trigger happened, and did nothing if you couldn't pay. That was the same drain as on the sword.
 
 - **[John]** No mana. Each one charges from its own trigger, and stronger scrolls need more ("I like that"). The numbers below are an **[idea]**:
 
@@ -105,7 +105,7 @@ Today a scroll on armor takes its full price from your bar each time its trigger
 
 ### Which scroll is which kind
 
-- 46 scrolls can go on armor today (`armor: true`). They're the start for Guard and Hybrid.
+- Every scroll's file has its `kind` since 0.53.0. The ones we're least sure of are listed in [notes/0.53.0.md](../notes/0.53.0.md).
 - **[idea]** The Mage's 30 are sorted in [kinds_mage.md](../../art_scripts/scroll_redesign/kinds_mage.md): 22 Active, 5 Hybrid, 3 Guard, 0 Strike. John saw the sheet and asked for no changes of kind. The least sure ones are marked there. The other classes have a page like it there.
 
 ## Hold on every class weapon
@@ -124,8 +124,14 @@ Today only the five caster weapons have Hold, and the Ranger's bow has Overdraw,
 - **Vanguard: hammers.**
   - **[John]** "yes hammers", because "a mace isn't really a easy weapon to get". The mace stays a Vanguard weapon.
   - **[John]** Falling adds damage like the mace, with a limit: "add it as a normal thing, just add a cap to it to make it different from the mace".
-  - **[idea]** Both hands, about 0.9 seconds between hits, more damage than a sword of the same material, a shove back, and a big square head on a long handle in the scythes' pixel style.
-- **Fighter and Barbarian: a line each. [John]** Longswords for the Fighter, battleaxes for the Barbarian ("Yes, go ahead", to a plan with those names).
+  - **[idea]** Both hands, about 0.9 seconds between hits, more damage than a sword of the same material, and a shove back.
+  - **[John]** Its shape: a beak and a spike, from wood to netherite. "for the beak hammer, wood to netherite, its good".
+- **Fighter: a long, curved sabre.**
+  - **[John]** "make it a one handed weapon". He picked the curved sabre in polished steel, then the long blade ("1 looks good"), because the shorter one "looks like another dagger".
+- **Barbarian: a great crescent axe.**
+  - **[John]** "also make it a one handed weapon". He picked the double axe, "more imposing", with a huge left blade and a small one behind it ("1 looks great").
+- **[John]** The sabre and the axe each get their own swing: "make them have their animations too on both the sabre and the double axe". Our plan: a quick slash and a heavy chop. He sees moving previews before they go in.
+- **[John]** They have to look at home next to Minecraft's own: "compare them to a iron sword and a iron axe".
 - **Rogue:** the daggers are already ours and only need Hold switched on.
 
 ## Pictures
@@ -134,44 +140,44 @@ Today only the five caster weapons have Hold, and the Ranger's bow has Overdraw,
 - **[John]** The shape says how it's used: "I like the idea that loose sheets are spells that are bound to a action like L2 and that sealed shut scrolls are armor/strike scrolls". The four marks: "It's clear enough".
 - **[John]** The pictures follow fixed rules, "to make sure they stay clean". 275 of the 300 old ones broke them.
 - Rules, scripts and finished pictures: [art_scripts/scroll_redesign/](../../art_scripts/scroll_redesign/). Start with STYLE.md there. All 300 are finished.
-- **[John]** They're in the add-on since 0.48.2, before the four kinds are built: "Put them in now". **Until the kinds are built, the shape, the seal and the shield on a scroll mean nothing in game.** Every scroll still goes where it always did.
+- **[John]** They're in the add-on since 0.48.2 ("Put them in now"). Since 0.53.0 the shape, the seal and the shield say where a scroll goes.
 
 To draw a class: write `pictures/<class>.txt` (id, kind, 9 rows of 10 letters per scroll), then run `python3 draw_class.py <class> OUT` in that folder. It stops at any picture that breaks a rule. `check_all.py` does all ten classes. How to put a changed picture in the add-on: [notes/0.48.2.md](../notes/0.48.2.md). `ranking.tsv` lists the old pictures, the most cluttered first.
 
 ## What the player reads
 
-- Every scroll and its Grimoire page already say "Goes on: ..." (`engine/facts.js`).
-- **[idea]** Let that line name the kind too, and add one Grimoire page that shows the four kinds with their pictures.
-- **[John]** Creative menu: one group per class and kind. "all the active scroll for summoner are in one category, all the Guard scrolls for summoner are in another category". Up to 40 groups.
+- Every scroll and its Grimoire page say the kind, where it goes and what sets it off (0.53.0, `engine/facts.js`).
+- **[idea]** One Grimoire page that shows the four kinds with their pictures.
+- **[John]** Creative menu: one group per class and kind. "all the active scroll for summoner are in one category, all the Guard scrolls for summoner are in another category". 39 groups since 0.53.0, because the Mage has no Strike scroll yet.
 
 ## Still open: ask John
 
 1. The ideas above, before the step that needs each one.
 2. What bothers him about Hold today.
-3. What a rune costs on Land and Low health, where nothing counts up (our idea is above). And do all runes work on Strike and Guard scrolls?
+3. What a rune costs on Land and Low health, where nothing counts up. Built with our idea: a longer wait.
 4. The crossbow's Special bolt: we'd count it as a button, so Active and Hybrid. Nobody asked him.
-5. The kinds of the other 270 scrolls. Their pictures already show the kind we suggest for each. All 300 together: 201 Active, 44 Guard, 38 Hybrid, 17 Strike.
+5. The kinds we're least sure of (listed in notes/0.53.0.md). All 300 together: 201 Active, 44 Guard, 38 Hybrid, 17 Strike.
 
 ## The build order
 
 **[John]** "Yes, go ahead": three zips, so he can try each part. They start after the zips for armor (0.50.0) and seals. He sees the pictures of the new weapons and scrolls before they go in.
 
-1. **The four kinds:** parts A and B below. Each scroll only goes where its picture says, Strike pays in hits, Guard charges by itself, and the creative menu gets its groups.
+1. **The four kinds: built, 0.53.0.** Parts A and B below. Each scroll only goes where its picture says, Strike pays in hits, Guard charges by itself, and the creative menu gets its groups.
 2. **Main and sub scrolls:** part C, for the Mage first.
-3. **New weapons and scrolls:** part D, hammers, longswords and battleaxes with Hold, then the 14 Strike and five Guard scrolls.
+3. **New weapons and scrolls:** part D, hammers, sabres and crescent axes with Hold, then the 14 Strike and five Guard scrolls.
 
 What to change in the code. Paths start at behavior_pack/scripts/.
 
-**A. The kinds and the creative groups.** The new pictures are already in, so from here on they tell the truth about where a scroll goes.
+**A. The kinds and the creative groups. Built.**
 - Give every skill in content/spells/ a `kind`. It replaces `armor: true`.
 - engine/config.js: HAND_ACTIONS, HOLD_ACTION, BOW_ACTIONS, CROSSBOW_ACTIONS and ARMOR_ACTIONS say which kinds each trigger takes.
 - engine/gear_edit.js `fitsGear` only knows weapon or armor. It has to know the trigger. Its callers: engine/arcane_table.js (`refusal`) and engine/weapon_screen.js.
 - engine/gear.js: when a saved loadout is read, a scroll that no longer fits goes to `orphans`. `returnGearOrphans` already gives those back.
 - engine/facts.js for the "Goes on" line, which the lore and the Grimoire share. behavior_pack/item_catalog/crafting_item_catalog.json and the .lang files for the groups.
 - Until the 14 new Strike scrolls are in, the Mage has nothing for "Hit a mob", and most classes have one or two.
-- Tests: t_anytrigger.mjs tests the rule that ends, so it goes or turns around. t_spells.mjs casts every scroll on every trigger. Also t_hitmob, t_armor, t_table, t_lore, t_rb, t_scrolls026 to 028.
+- Tests: t_kinds.mjs, and tools/anywhere.mjs for tests that put a skill on any trigger. Also t_hitmob, t_armor, t_table, t_lore, t_rb, t_scrolls026 to 028.
 
-**B. Strike and Guard scrolls charge.**
+**B. Strike and Guard scrolls charge. Built,** except what's marked for the third zip.
 - events/melee.js (`hit_mob`) and events/bow.js (`arrow_hit`) count the hits. The armor triggers: events/damage.js (`hurt`, `low_hp`), events/life.js (`kill`), events/loops.js (`land`, and `rearmLowHealth`: today that's at 4 hearts).
 - engine/cast.js `castSteps` still takes a price for armor and for swings (`sure`). These scrolls skip it. A chain with a Hybrid in it pays on a button and not on armor.
 - In the third zip: new armor triggers for Cinderproof (you catch fire) and Gillstone (you dive), and scrolls that every class can use.

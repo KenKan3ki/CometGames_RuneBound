@@ -2,6 +2,7 @@
 export default {
   id: "chain_hook",
   type: "spell",
+  kind: "active",
   cls: "barbarian",
   only: "axe",
   shapes: ["strike"], does: ["damage", "hits", "reach"], noRunes: ["force"],   // which runes work on it (engine/runes.js)

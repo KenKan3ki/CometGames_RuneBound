@@ -107,7 +107,7 @@ export function addPlayer(name, x = 0, z = 0) {
   p.getHeadLocation = () => add(p.location, { x: 0, y: 1.6, z: 0 }); p.getGameMode = () => "survival"; p.sendMessage = () => {};
   p.onScreenDisplay = { setActionBar: (t) => { if (p.msgs[p.msgs.length - 1] !== t) p.msgs.push(t); }, setTitle() {} };
   p.inv = Array(36).fill(undefined); p.eq = {}; p.selectedSlotIndex = 0;
-  const container = { size: 36, getItem: (i) => p.inv[i]?.clone(), setItem: (i, s) => { p.inv[i] = s?.clone(); }, addItem(s) { W.log.push([system.currentTick, p.name, "item", s.typeId, s.amount]); const k = p.inv.findIndex((v) => !v); if (k < 0) return s; p.inv[k] = s.clone(); } };
+  const container = { size: 36, get emptySlotsCount() { let n = 0; for (let i = 0; i < 36; i++) if (!p.inv[i]) n++; return n; }, getItem: (i) => p.inv[i]?.clone(), setItem: (i, s) => { p.inv[i] = s?.clone(); }, addItem(s) { W.log.push([system.currentTick, p.name, "item", s.typeId, s.amount]); const k = p.inv.findIndex((v) => !v); if (k < 0) return s; p.inv[k] = s.clone(); } };
   const equippable = { getEquipment: (s) => (s === "Mainhand" ? p.inv[p.selectedSlotIndex]?.clone() : p.eq[s]?.clone()), setEquipment: (s, it) => { if (s === "Mainhand") p.inv[p.selectedSlotIndex] = it?.clone(); else p.eq[s] = it?.clone(); return true; } };
   const base = p.getComponent.bind(p); p.getComponent = (n) => (n === "minecraft:inventory" ? { container } : n === "minecraft:equippable" ? equippable : base(n));
   W.entities.push(p); W.players.push(p); return p;

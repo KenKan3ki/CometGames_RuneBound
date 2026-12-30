@@ -2,6 +2,7 @@
 export default {
   id: "cyclone_axe",
   type: "spell",
+  kind: "active",
   cls: "barbarian",
   only: "axe",
   shapes: ["area"], does: ["damage", "hits", "radius", "lasts"], noRunes: ["linger"],   // which runes work on it (engine/runes.js)

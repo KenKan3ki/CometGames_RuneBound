@@ -2,6 +2,7 @@
 export default {
   id: "skydrop",
   type: "spell",
+  kind: "active",
   cls: "vanguard",
   only: "mace",
   shapes: ["move", "area"], does: ["damage", "hits", "radius", "reach"],   // which runes work on it (engine/runes.js)

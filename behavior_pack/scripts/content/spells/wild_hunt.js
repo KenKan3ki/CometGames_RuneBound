@@ -2,6 +2,7 @@
 export default {
   id: "wild_hunt",
   type: "spell",
+  kind: "active",
   cls: "ranger",
   only: "bow",
   shapes: ["area"], does: ["damage", "hits", "radius", "lasts"], noRunes: ["linger", "twin"],   // which runes work on it (engine/runes.js)

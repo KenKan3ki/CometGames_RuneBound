@@ -2,6 +2,7 @@
 export default {
   id: "tornado",
   type: "spell",
+  kind: "active",
   cls: "mage",
   only: "wand",
   shapes: ["area"], does: ["damage", "hits", "radius", "lasts", "reach"], noRunes: ["force", "linger"],   // which runes work on it (engine/runes.js)

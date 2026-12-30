@@ -2,6 +2,7 @@
 export default {
   id: "raise_dead",
   type: "spell",
+  kind: "active",
   cls: "necromancer",
   only: "scythe",
   shapes: ["summon"], does: ["minion"],   // which runes work on it (engine/runes.js)

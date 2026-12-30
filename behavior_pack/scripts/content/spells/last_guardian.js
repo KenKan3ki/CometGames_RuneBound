@@ -2,15 +2,15 @@
 export default {
   id: "last_guardian",
   type: "spell",
+  kind: "guard",
   cls: "summoner",
   only: "staff",
-  armor: true,   // goes on armor too (gear_edit.js)
   shapes: ["aid"], does: ["lasts"], noRunes: ["twin"],   // which runes work on it (engine/runes.js)
   element: "nature",
   name: "Last Guardian",
-  description: "When you're about to fall, a Stone Golem rises between you and them. Made for armor, on Low health.",
+  description: "When you're about to fall, a Stone Golem rises between you and them. Best on Low health.",
   level: 33,
-  cost: 20,
+  charge: 4,
   canCast: (ctx) => (!ctx.inTrouble ? "~you're fine" : ctx.pressed || !ctx.running("last_guardian") ? undefined : "~still here"),
   icon: { art16: true, glyph: [], colors: ["#7c7f8a", "#2aaab4"] },   // drawn with the bedrock-mob skill (scroll_icons_batch2)
   recipe: ["minecraft:paper", "minecraft:slime_ball", "minecraft:iron_ingot"],

@@ -2,20 +2,20 @@
 export default {
   id: "heavy_landing",
   type: "spell",
+  kind: "guard",
   cls: "fighter",
   only: "sword",
-  armor: true,   // goes on armor too (gear_edit.js)
   shapes: ["area"], does: ["damage", "hits", "radius"],   // which runes work on it (engine/runes.js)
   name: "Heavy Landing",
-  description: "You come down sword first, and the mobs around you take more the farther you fell. Made for armor, on Land.",
+  description: "You come down sword first, and the mobs around you take more the farther you fell. Best on Land.",
   level: 11,
-  cost: 1,
+  charge: 3,
   icon: { art16: true, glyph: [], colors: ["#d4372f", "#8b9199"] },   // drawn with the bedrock-mob skill (scroll_icons_batch2)
   recipe: ["minecraft:paper", "minecraft:iron_ingot", "minecraft:gravel"],
   stats: [{ icon: "damage", value: "2.5 hearts", caption: "damage" }, { icon: "damage", value: "6 hearts", caption: "at most" }, { icon: "area", value: "3 blocks", caption: "area" }],
   tools: {
     sword: {
-      text: "Mobs within 3 blocks take about 2.5 hearts, and 1.25 more for every 3 blocks you fell, 6 hearts at most. On a weapon without a fall, you drive your sword into the ground.",
+      text: "Mobs within 3 blocks take about 2.5 hearts, and 1.25 more for every 3 blocks you fell, 6 hearts at most. On another trigger, without a fall, you drive your sword into the ground.",
       cast(ctx) {
         const { v } = ctx, me = ctx.here, r = ctx.area(3), damage = Math.min(9.6, 4 + 2 * Math.floor(ctx.fell / 3)), big = damage / 9.6;
         for (let k = 0; k < 6; k++) ctx.glow(v.up(v.add(me, v.scale(ctx.flatDir, 0.7)), 0.2 + k * 0.28), "steel", { size: 0.24 - k * 0.015, life: 0.35 });   // the sword, stuck in the ground

@@ -2,15 +2,15 @@
 export default {
   id: "halo",
   type: "spell",
+  kind: "guard",
   cls: "cleric",
   only: "sceptre",
-  armor: true,   // goes on armor too (gear_edit.js)
   shapes: ["aid", "area"], does: ["hits", "heal", "radius", "lasts"], noRunes: ["linger", "pull", "force"],   // which runes work on it (engine/runes.js)
   element: "holy",
   name: "Halo",
-  description: "A hard hit lights a ring over your head. Half of what it took comes back to you, and mobs that look at it can't see. Made for armor, on Get hurt.",
+  description: "A hard hit lights a ring over your head. Half of what it took comes back to you, and mobs that look at it can't see. Best on Get hurt.",
   level: 35,
-  cost: 40,
+  charge: 5,
   canCast: (ctx) => ((ctx.lastBlow()?.damage ?? 0) >= 6 ? undefined : ctx.pressed ? "Only right after a hit of 3 hearts or more" : "~not a hard hit"),
   icon: { art16: true, glyph: [], colors: ["#ffd64f", "#fffdf4"] },   // drawn with the bedrock-mob skill (scroll_icons_batch4)
   recipe: ["minecraft:paper", "minecraft:gold_ingot", "minecraft:gold_nugget", "minecraft:glowstone_dust"],

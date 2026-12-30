@@ -2,6 +2,7 @@
 export default {
   id: "finale",
   type: "spell",
+  kind: "active",
   cls: "bard",
   only: "instrument",
   shapes: ["area", "aid"], does: ["damage", "heal", "hits", "radius", "lasts"], noRunes: ["twin"],   // which runes work on it (engine/runes.js)

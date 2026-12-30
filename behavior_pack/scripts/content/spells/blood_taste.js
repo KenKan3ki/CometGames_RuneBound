@@ -2,14 +2,14 @@
 export default {
   id: "blood_taste",
   type: "spell",
+  kind: "guard",
   cls: "barbarian",
   only: "axe",
-  armor: true,   // goes on armor too (gear_edit.js)
   shapes: ["aid"], does: ["heal"], noRunes: ["steady"],   // which runes work on it (engine/runes.js)
   name: "Blood Taste",
-  description: "A kill gives you health back. Made for armor, on Kill a mob. On a weapon, use it right after a kill.",
+  description: "A kill gives you health back. Best on Kill a mob.",
   level: 5,
-  cost: 5,
+  charge: 2,
   canCast: (ctx) => (ctx.freshKill() ? undefined : "No fresh kill to feed on"),
   icon: { art16: true, glyph: [], colors: ["#8e1a1a", "#d4372f"] },   // drawn in tools/scrolls_026.py
   recipe: ["minecraft:paper", "minecraft:redstone", "minecraft:beef"],

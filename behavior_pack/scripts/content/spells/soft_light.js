@@ -2,21 +2,21 @@
 export default {
   id: "soft_light",
   type: "spell",
+  kind: "guard",
   cls: "cleric",
   only: "sceptre",
-  armor: true,   // goes on armor too (gear_edit.js)
   shapes: ["aid"], does: ["heal", "radius"], noRunes: ["overflow"],   // which runes work on it (engine/runes.js)
   element: "holy",
   name: "Soft Light",
-  description: "Light catches you when you fall, and your party near you too. Made for armor, on Land. On a weapon, it waits for the next fall.",
+  description: "Light catches you when you fall, and your party near you too. Best on Land.",
   level: 11,
-  cost: 8,
+  charge: 3,
   icon: { art16: true, glyph: [], colors: ["#ffd64f", "#fffdf4"] },   // drawn with the bedrock-mob skill (scroll_icons_batch2)
   recipe: ["minecraft:paper", "minecraft:feather", "minecraft:gold_nugget"],
   stats: [{ icon: "heal", value: "all", caption: "of the fall" }, { icon: "area", value: "6 blocks", caption: "area" }, { icon: "time", value: "10 sec", caption: "it waits" }],
   tools: {
     sceptre: {
-      text: "Heals back what the fall cost you and your party within 6 blocks. On a weapon, the next fall within 10 seconds is healed back, for each of you.",
+      text: "Heals back what the fall cost you and your party within 6 blocks. On another trigger, the next fall within 10 seconds is healed back, for each of you.",
       cast(ctx) {
         const { v } = ctx, me = ctx.player.location, r = ctx.area(6);
         let now = false;

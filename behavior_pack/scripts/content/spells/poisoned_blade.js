@@ -2,6 +2,7 @@
 export default {
   id: "poisoned_blade",
   type: "spell",
+  kind: "active",
   cls: "rogue",
   only: "dagger",
   shapes: ["aid"], does: ["lasts"],   // which runes work on it (engine/runes.js)

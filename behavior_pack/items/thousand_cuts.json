@@ -5,7 +5,7 @@
       "identifier": "mcrpg:thousand_cuts",
       "menu_category": {
         "category": "items",
-        "group": "mcrpg:itemGroup.name.scrolls_fighter"
+        "group": "mcrpg:itemGroup.name.scrolls_fighter_strike"
       }
     },
     "components": {

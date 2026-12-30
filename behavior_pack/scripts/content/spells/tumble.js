@@ -2,6 +2,7 @@
 export default {
   id: "tumble",
   type: "spell",
+  kind: "hybrid",
   cls: "rogue",
   only: "dagger",
   shapes: ["move"], does: ["reach", "lasts"],   // which runes work on it (engine/runes.js)
@@ -9,6 +10,7 @@ export default {
   description: "Roll the way you're moving. While you roll, hits barely hurt you. If you stand still, you roll forward.",
   level: 7,
   cost: 10,
+  charge: 3,
   noSplit: true,
   icon: { art16: true, glyph: [], colors: ["#3f434b", "#8b9199"] },   // drawn in tools/scrolls_026.py
   recipe: ["minecraft:paper", "minecraft:slime_ball"],

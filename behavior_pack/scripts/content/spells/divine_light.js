@@ -2,6 +2,7 @@
 export default {
   id: "divine_light",
   type: "spell",
+  kind: "active",
   cls: "cleric",
   only: "sceptre",
   shapes: ["area", "aid"], does: ["damage", "heal", "hits", "radius", "reach"],   // which runes work on it (engine/runes.js)

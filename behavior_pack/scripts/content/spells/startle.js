@@ -2,15 +2,15 @@
 export default {
   id: "startle",
   type: "spell",
+  kind: "guard",
   cls: "bard",
   only: "instrument",
-  armor: true,   // goes on armor too (gear_edit.js)
   shapes: ["area"], does: ["hits", "radius"], noRunes: ["pull"],   // which runes work on it (engine/runes.js)
   element: "arcane",
   name: "Startle",
-  description: "One sudden, very loud note: every mob close to you is thrown back. Made for armor, on Get hurt, to get some room.",
+  description: "One sudden, very loud note: every mob close to you is thrown back. Best on Get hurt, to get some room.",
   level: 8,
-  cost: 10,
+  charge: 3,
   icon: { art16: true, glyph: [], colors: ["#b23c94", "#ffd64f"] },   // drawn in tools/scrolls_026.py
   recipe: ["minecraft:paper", "minecraft:note_block"],
   stats: [{ icon: "area", value: "4 blocks", caption: "area" }],

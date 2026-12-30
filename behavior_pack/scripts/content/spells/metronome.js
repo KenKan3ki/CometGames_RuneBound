@@ -2,6 +2,7 @@
 export default {
   id: "metronome",
   type: "spell",
+  kind: "active",
   cls: "bard",
   only: "instrument",
   shapes: ["aid"], does: ["lasts"],   // which runes work on it (engine/runes.js)

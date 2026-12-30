@@ -2,6 +2,7 @@
 export default {
   id: "binding_light",
   type: "spell",
+  kind: "active",
   cls: "cleric",
   only: "sceptre",
   shapes: ["strike"], does: ["hits", "reach"], noRunes: ["force", "pull"],   // which runes work on it (engine/runes.js)

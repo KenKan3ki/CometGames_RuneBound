@@ -2,6 +2,7 @@
 export default {
   id: "frozen_tomb",
   type: "spell",
+  kind: "active",
   cls: "mage",
   only: "wand",
   shapes: ["strike"], does: ["damage", "hits", "lasts", "reach"], noRunes: ["linger"],   // which runes work on it (engine/runes.js)

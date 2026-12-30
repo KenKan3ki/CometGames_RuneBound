@@ -2,6 +2,7 @@
 export default {
   id: "grave_chill",
   type: "spell",
+  kind: "hybrid",
   cls: "necromancer",
   only: "scythe",
   shapes: ["area"], does: ["damage", "hits", "radius"],   // which runes work on it (engine/runes.js)
@@ -10,6 +11,7 @@ export default {
   description: "Cold air rises out of the ground around you. It hurts the mobs close to you and slows them.",
   level: 3,
   cost: 1,
+  charge: 3,
   icon: { art16: true, glyph: [], colors: ["#2aaab4", "#a2f2ea"] },   // drawn in tools/scrolls_026.py
   recipe: ["minecraft:paper", "minecraft:snowball", "minecraft:bone"],
   stats: [{ icon: "damage", value: "1 heart", caption: "damage" }, { icon: "time", value: "3 sec", caption: "slowed" }, { icon: "area", value: "4 blocks", caption: "area" }],

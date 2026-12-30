@@ -2,6 +2,7 @@
 export default {
   id: "mountainfall",
   type: "spell",
+  kind: "active",
   cls: "vanguard",
   only: "mace",
   shapes: ["move", "area"], does: ["damage", "hits", "radius", "reach"], noRunes: ["twin"],   // Twin would cost more than the whole bar; which runes work on it (engine/runes.js)

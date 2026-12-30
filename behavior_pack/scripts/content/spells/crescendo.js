@@ -2,6 +2,7 @@
 export default {
   id: "crescendo",
   type: "spell",
+  kind: "active",
   cls: "bard",
   only: "instrument",
   shapes: ["area"], does: ["damage", "hits", "radius"], noRunes: ["linger", "pull"],   // which runes work on it (engine/runes.js)

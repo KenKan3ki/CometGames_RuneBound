@@ -2,20 +2,21 @@
 export default {
   id: "pommel_strike",
   type: "spell",
+  kind: "strike",
   cls: "fighter",
   only: "sword",
-  shapes: ["strike"], does: ["damage", "hits", "reach"],   // which runes work on it (engine/runes.js)
+  shapes: ["strike"], does: ["damage", "hits"],   // which runes work on it (engine/runes.js)
   name: "Pommel Strike",
-  description: "Hit a mob with the handle of your sword and it stands dazed. It only surprises each mob once in a while. Best on Hit a mob, where your first hit does it.",
+  description: "Hit a mob with the handle of your sword and it stands dazed. It only surprises each mob once in a while.",
   level: 5,
-  cost: 1,
+  charge: 5,
   canCast: (ctx) => (ctx.recently("pommel", ctx.foe(ctx.reach(3), 0.5), 160) ? (ctx.trigger === "hit_mob" ? "~it's no surprise any more" : "That mob saw it coming: wait a few seconds") : undefined),
   icon: { art16: true, glyph: [], colors: ["#ffd64f", "#94612f"] },   // drawn in tools/scrolls_026.py
   recipe: ["minecraft:paper", "minecraft:gold_nugget", "minecraft:stick"],
-  stats: [{ icon: "damage", value: "1 heart", caption: "damage" }, { icon: "time", value: "1 sec", caption: "stunned" }, { icon: "time", value: "8 sec", caption: "per mob" }, { icon: "reach", value: "3 blocks", caption: "reach" }],
+  stats: [{ icon: "damage", value: "1 heart", caption: "damage" }, { icon: "time", value: "1 sec", caption: "stunned" }, { icon: "time", value: "8 sec", caption: "per mob" }],
   tools: {
     sword: {
-      text: "The mob takes about 1 heart and is stunned for 1 second. The same mob can't be stunned like this again for 8 seconds. Reaches 3 blocks.",
+      text: "The mob you hit takes about 1 more heart and is stunned for 1 second. The same mob can't be stunned like this again for 8 seconds.",
       cast(ctx) {
         const { v } = ctx, e = ctx.foe(ctx.reach(3), 0.5);
         if (!e) { ctx.warn("§7No mob in reach"); return undefined; }

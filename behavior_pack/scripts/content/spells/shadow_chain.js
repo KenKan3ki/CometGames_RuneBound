@@ -2,6 +2,7 @@
 export default {
   id: "shadow_chain",
   type: "spell",
+  kind: "active",
   cls: "rogue",
   only: "dagger",
   shapes: ["move", "strike"], does: ["damage", "hits", "reach"],   // which runes work on it (engine/runes.js)

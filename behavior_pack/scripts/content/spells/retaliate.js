@@ -2,6 +2,7 @@
 export default {
   id: "retaliate",
   type: "spell",
+  kind: "hybrid",
   cls: "vanguard",
   only: "mace",
   shapes: ["area"], does: ["damage", "hits", "radius"],   // which runes work on it (engine/runes.js)
@@ -9,6 +10,7 @@ export default {
   description: "Give back what you've just been through: the more you were hurt in the last seconds, the harder it hits everyone around you.",
   level: 15,
   cost: 20,
+  charge: 4,
   icon: { art16: true, glyph: [], colors: ["#d4372f", "#3a76d0"] },   // drawn with the bedrock-mob skill (scroll_icons_batch2)
   recipe: ["minecraft:paper", "minecraft:iron_nugget", "minecraft:redstone"],
   stats: [{ icon: "damage", value: "2 hearts", caption: "at least" }, { icon: "damage", value: "8 hearts", caption: "at most" }, { icon: "time", value: "5 sec", caption: "counted" }, { icon: "area", value: "4 blocks", caption: "area" }],

@@ -2,6 +2,7 @@
 export default {
   id: "bear_trap",
   type: "spell",
+  kind: "active",
   cls: "ranger",
   only: "bow",
   shapes: ["area"], does: ["damage", "hits", "lasts"], noRunes: ["linger", "force", "pull"],   // which runes work on it (engine/runes.js)

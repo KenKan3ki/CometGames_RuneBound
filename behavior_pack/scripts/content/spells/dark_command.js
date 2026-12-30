@@ -2,6 +2,7 @@
 export default {
   id: "dark_command",
   type: "spell",
+  kind: "active",
   cls: "necromancer",
   only: "scythe",
   shapes: ["summon", "strike"], does: ["reach", "target"], noRunes: ["opener"],   // which runes work on it (engine/runes.js)

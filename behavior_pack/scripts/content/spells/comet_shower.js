@@ -2,6 +2,7 @@
 export default {
   id: "comet_shower",
   type: "spell",
+  kind: "active",
   cls: "mage",
   only: "wand",
   shapes: ["area"], does: ["damage", "hits", "radius", "reach"], noRunes: ["linger", "pierce"],   // which runes work on it (engine/runes.js)

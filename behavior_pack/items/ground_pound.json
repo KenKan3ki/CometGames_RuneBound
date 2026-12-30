@@ -5,7 +5,7 @@
       "identifier": "mcrpg:ground_pound",
       "menu_category": {
         "category": "items",
-        "group": "mcrpg:itemGroup.name.scrolls_vanguard"
+        "group": "mcrpg:itemGroup.name.scrolls_vanguard_strike"
       }
     },
     "components": {

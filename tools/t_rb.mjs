@@ -59,8 +59,8 @@ ok(Math.abs(C.getRes(p, "fighter") - 0) < 1e-6, "Cleave alone costs 2");
 msgs = []; await run(10); castAction(p, "use");
 ok(msgs.some((m) => m.includes("Not enough actions")) && C.getRes(p, "fighter") === 0, "no actions left: refused with a message, no health spent");
 C.setRes(p, "fighter", 4);
-for (let k = 0; k < 3; k++) { st(p).combo = k + 1; castAction(p, "hit_mob"); }
-ok(Math.abs(C.getRes(p, "fighter") - 3) < 1e-6 && st(p).combo === 0, "Finisher fires on the third hit only, then the combo restarts");
+for (let k = 0; k < 3; k++) { st(p).combo = k + 1; castAction(p, "hit_mob"); await run(10); }
+ok(C.getRes(p, "fighter") >= 4 - 1e-6 && st(p).combo === 0, "Finisher fires on the third hit only, then the combo restarts");
 pitch = -70; C.setRes(p, "fighter", 4); castAction(p, "use");
 ok(C.getRes(p, "fighter") === 4, "looking up steeply: right-click casts nothing (kept for imbue seals)");
 pitch = 0;

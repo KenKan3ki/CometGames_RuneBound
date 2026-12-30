@@ -2,14 +2,14 @@
 export default {
   id: "last_rampart",
   type: "spell",
+  kind: "guard",
   cls: "vanguard",
   only: "mace",
-  armor: true,   // goes on armor too (gear_edit.js)
   shapes: ["aid"], does: ["heal", "lasts"],   // which runes work on it (engine/runes.js)
   name: "Last Rampart",
-  description: "When you're about to fall, you stand like a wall instead. Made for armor, on Low health.",
+  description: "When you're about to fall, you stand like a wall instead. Best on Low health.",
   level: 24,
-  cost: 40,
+  charge: 5,
   canCast: (ctx) => (ctx.inTrouble ? undefined : "~you're fine"),
   icon: { art16: true, glyph: [], colors: ["#7c7f8a", "#d4372f"] },   // drawn with the bedrock-mob skill (scroll_icons_batch2)
   recipe: ["minecraft:paper", "minecraft:iron_ingot", "minecraft:cobblestone", "minecraft:cobblestone"],

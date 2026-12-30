@@ -2,6 +2,7 @@
 export default {
   id: "sky_rush",
   type: "spell",
+  kind: "active",
   cls: "fighter",
   only: "sword",
   shapes: ["move", "strike"], does: ["damage", "hits", "reach"], noRunes: ["force"],   // which runes work on it (engine/runes.js)

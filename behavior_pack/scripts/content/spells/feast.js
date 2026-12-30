@@ -2,15 +2,15 @@
 export default {
   id: "feast",
   type: "spell",
+  kind: "guard",
   cls: "necromancer",
   only: "scythe",
-  armor: true,   // goes on armor too (gear_edit.js)
   shapes: ["aid"], does: ["heal"], noRunes: ["steady"],   // which runes work on it (engine/runes.js)
   element: "shadow",
   name: "Feast",
-  description: "A fresh kill feeds you and all your risen. Made for armor, on Kill a mob. On a weapon, use it right after a kill.",
+  description: "A fresh kill feeds you and all your risen. Best on Kill a mob.",
   level: 11,
-  cost: 0,
+  charge: 2,
   canCast: (ctx) => (ctx.freshKill() ? undefined : "No fresh kill to feed on"),
   icon: { art16: true, glyph: [], colors: ["#8e1a1a", "#d8d0b0"] },   // drawn with the bedrock-mob skill (scroll_icons_batch2)
   recipe: ["minecraft:paper", "minecraft:rotten_flesh", "minecraft:beef"],

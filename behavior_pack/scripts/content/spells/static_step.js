@@ -2,21 +2,21 @@
 export default {
   id: "static_step",
   type: "spell",
+  kind: "guard",
   cls: "mage",
   only: "wand",
-  armor: true,   // goes on armor too (gear_edit.js)
   shapes: ["area"], does: ["damage", "hits", "radius"],   // which runes work on it (engine/runes.js)
   element: "storm",
   name: "Static Step",
-  description: "You land in a crackle of lightning that zaps the mobs around your feet. Wet mobs are Shocked. Made for armor, on Land.",
+  description: "You land in a crackle of lightning that zaps the mobs around your feet. Wet mobs are Shocked. Best on Land.",
   level: 12,
-  cost: 6,
+  charge: 2,
   icon: { art16: true, glyph: [], colors: ["#ffd64f", "#fffdf4"] },   // drawn with the bedrock-mob skill (scroll_icons_batch2)
   recipe: ["minecraft:paper", "minecraft:copper_ingot", "minecraft:leather"],
   stats: [{ icon: "damage", value: "2 hearts", caption: "damage" }, { icon: "area", value: "3 blocks", caption: "area" }],
   tools: {
     wand: {
-      text: "Mobs within 3 blocks of you take 2 hearts. On armor it goes off when you land from a fall of 3 blocks or more. On a weapon, it goes off where you stand.",
+      text: "Mobs within 3 blocks of you take 2 hearts. On another trigger, it goes off where you stand.",
       cast(ctx) {
         const { v } = ctx, me = ctx.here, r = ctx.area(3);
         ctx.wave(v.up(me, 0.15), "storm", { radius: 0.4, count: 30, speed: r * 2.2, size: 0.18, life: 0.4 });

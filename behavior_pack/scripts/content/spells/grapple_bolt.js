@@ -2,6 +2,7 @@
 export default {
   id: "grapple_bolt",
   type: "spell",
+  kind: "active",
   cls: "ranger",
   only: "bow",
   shapes: ["move"], does: ["reach"],   // which runes work on it (engine/runes.js)

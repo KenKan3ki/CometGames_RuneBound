@@ -2,6 +2,7 @@
 export default {
   id: "puppet_dance",
   type: "spell",
+  kind: "active",
   cls: "bard",
   only: "instrument",
   shapes: ["strike"], does: ["hits", "lasts", "reach"], noRunes: ["twin"],   // which runes work on it (engine/runes.js)

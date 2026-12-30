@@ -2,15 +2,15 @@
 export default {
   id: "quick_tempo",
   type: "spell",
+  kind: "guard",
   cls: "bard",
   only: "instrument",
-  armor: true,   // goes on armor too (gear_edit.js)
   shapes: ["aid"], does: ["lasts"],   // which runes work on it (engine/runes.js)
   element: "arcane",
   name: "Quick Tempo",
-  description: "Your songs speed up and work better for a few seconds. Made for armor, on Kill a mob, so each kill gives the music a push.",
+  description: "Your songs speed up and work better for a few seconds. Best on Kill a mob, so each kill gives the music a push.",
   level: 7,
-  cost: 5,
+  charge: 2,
   canCast: (ctx) => (ctx.songsPlaying() ? undefined : "You aren't playing a song"),
   icon: { art16: true, glyph: [], colors: ["#d4372f", "#ffd64f"] },   // drawn in tools/scrolls_026.py
   recipe: ["minecraft:paper", "minecraft:string", "minecraft:redstone"],

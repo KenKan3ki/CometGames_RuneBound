@@ -2,14 +2,14 @@
 export default {
   id: "trophy_roar",
   type: "spell",
+  kind: "guard",
   cls: "barbarian",
   only: "axe",
-  armor: true,   // goes on armor too (gear_edit.js)
   shapes: ["area"], does: ["hits", "radius", "lasts"],   // which runes work on it (engine/runes.js)
   name: "Trophy Roar",
-  description: "Roar over the body of what you just killed. The mobs near you lose their courage. Made for armor, on Kill a mob. On an axe, use it right after a kill.",
+  description: "Roar over the body of what you just killed. The mobs near you lose their courage. Best on Kill a mob.",
   level: 24,
-  cost: 20,
+  charge: 4,
   canCast: (ctx) => (ctx.freshKill() ? undefined : "No fresh kill"),
   icon: { art16: true, glyph: [], colors: ["#d8d0b0", "#d4372f"] },   // drawn with the bedrock-mob skill (scroll_icons_batch2)
   recipe: ["minecraft:paper", "minecraft:bone", "minecraft:bone", "minecraft:redstone"],

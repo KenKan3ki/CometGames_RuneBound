@@ -2,6 +2,7 @@
 export default {
   id: "caltrops",
   type: "spell",
+  kind: "active",
   cls: "ranger",
   only: "bow",
   shapes: ["area"], does: ["damage", "hits", "radius", "lasts", "reach"], noRunes: ["linger"],   // which runes work on it (engine/runes.js)

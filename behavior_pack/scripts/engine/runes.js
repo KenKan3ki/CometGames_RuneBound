@@ -9,6 +9,7 @@
 //   costShare: 0.5           adds half of the skill's own cost
 //   priceMult: 0.5           multiplies the price instead (a number, or a function of the player)
 //   costFlat: 1              adds a flat amount (the Necromancer's runes: whole souls)
+// A Strike or Guard scroll has no cost: there the same numbers change how much it takes to charge up (charge.js), and costHealth does nothing.
 //   costHealth: 2            the skill costs this much health (2 = one heart) and none of your bar
 // and what it does, with any of these functions:
 //   modify(cast)                    before the skill goes off: power, angles, twin, homing, or a field on cast.mod
@@ -36,7 +37,7 @@ export function runeFits(rune, skill) {
   if (rune.kind === "flow") return true;
   if (rune.cls && rune.cls !== skill.cls) return false;
   if (rune.casters && !CLASS[skill.cls]?.caster) return false;
-  if (skill.noRunes?.includes(rune.id)) return false;
+  if (skill.noRunes?.includes(rune.id) || (rune.paysBack && skill.cost == null)) return false;
   if (rune.fits && !rune.fits.some((k) => skill.shapes?.includes(k))) return false;
   if (rune.needs && !rune.needs.some((k) => skill.does?.includes(k))) return false;
   return true;
@@ -55,17 +56,21 @@ export function runeCostText(rune) {
   return "free";
 }
 
+/** What runes do to a skill's price: { share: 1.5 for +50%, mult, flat, health }. */
+export function shareOf(runes, skill, player) {
+  const out = { share: 1, mult: 1, flat: 0, health: 0 };
+  for (const r of runes) {
+    out.share += r.costShare ?? 0;
+    out.flat += r.costFlat ?? 0;
+    out.health += r.costHealth ?? 0;
+    if (r.priceMult != null) out.mult *= typeof r.priceMult === "function" ? (player ? r.priceMult(player, skill) : 1) : r.priceMult;
+  }
+  return out;
+}
 /** The cost rule: every rune's share is added, then the total is rounded up once. Returns { cost, factor, health }. */
 function priceOf(skill, runes, res, player, attuned) {
-  let share = 0, mult = 1, flat = 0, health = 0;
-  for (const r of runes) {
-    share += r.costShare ?? 0;
-    flat += r.costFlat ?? 0;
-    health += r.costHealth ?? 0;
-    if (r.priceMult != null) mult *= typeof r.priceMult === "function" ? (player ? r.priceMult(player, skill) : 1) : r.priceMult;
-  }
-  if (attuned) mult *= 0.6;
-  const factor = (1 + share) * mult, base = skill.cost ?? 0;
+  const { share, mult, flat, health } = shareOf(runes, skill, player);
+  const factor = share * mult * (attuned ? 0.6 : 1), base = skill.cost ?? 0;
   if (health) return { cost: 0, factor: 1, health };
   if (res === "actions") return { cost: base, factor, health: 0 };   // the Fighter pays in time, not in actions
   const own = skill.spendsAll ? Math.max(0, skill.spendsAll * (factor - 1)) : base * factor;   // the Finale: runes cost their share of its least

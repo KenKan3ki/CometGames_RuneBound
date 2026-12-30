@@ -2,6 +2,7 @@
 export default {
   id: "cleansing_wave",
   type: "spell",
+  kind: "hybrid",
   cls: "cleric",
   only: "sceptre",
   shapes: ["area", "aid"], does: ["damage", "hits", "heal", "radius"], noRunes: ["linger", "pull"],   // which runes work on it (engine/runes.js)
@@ -10,6 +11,7 @@ export default {
   description: "A wave of clean light rolls out from you. It's good for the people it touches, and bad for the mobs.",
   level: 31,
   cost: 40,
+  charge: 5,
   icon: { art16: true, glyph: [], colors: ["#fffdf4", "#7ab8f5"] },   // drawn with the bedrock-mob skill (scroll_icons_batch4)
   recipe: ["minecraft:paper", "minecraft:gold_ingot", "minecraft:glass_bottle"],
   stats: [{ icon: "heal", value: "3 hearts", caption: "players" }, { icon: "damage", value: "3 hearts", caption: "mobs" }, { icon: "area", value: "10 blocks", caption: "area" }],

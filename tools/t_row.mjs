@@ -49,11 +49,11 @@ const HELD = { mage: "mcrpg:wand", fighter: "minecraft:iron_sword", vanguard: "m
 let seen = 0, wrong = [];
 for (const d of spells) for (const typeId of [HELD[d.cls], ...(d.cls === "ranger" ? ["minecraft:crossbow"] : [])]) {
   const acts = G.actionsOf("hand", typeId);
-  acts.forEach((a, k) => { const r = be(d.cls, typeId, { [a.id]: [d.id] }); seen++; if (r.length !== acts.length || !hud.title.includes("#") || r.some((c, j) => c.spells.join() !== (j === k ? d.id : ""))) wrong.push(`${d.id} on ${a.id}`); });
+  acts.forEach((a, k) => { if (!K.kindGoes(d.kind, a.id)) return; const r = be(d.cls, typeId, { [a.id]: [d.id] }); seen++; if (r.length !== acts.length || !hud.title.includes("#") || r.some((c, j) => c.spells.join() !== (j === k ? d.id : ""))) wrong.push(`${d.id} on ${a.id}`); });
 }
 ok(!wrong.length, `every spell shows in its own column on each trigger (${seen} tries) ${wrong.slice(0, 3)}`);
-const mage = { use: ["firebolt"], use_sneak: ["frost_nova"], hit_mob: ["blink"], hold: ["meteor"] }, on = (r) => r.map((c) => (c.on ? 1 : 0)).join("");
-let r = be("mage", HELD.mage, mage); ok(on(r) === "1000" && r.map((c) => c.sign).join("") === "AJKL" && r.map((c) => c.spells).join() === "firebolt,frost_nova,blink,meteor", "Mage standing: right-click is framed");
+const mage = { use: ["firebolt"], use_sneak: ["frost_nova"], hold: ["meteor"] }, on = (r) => r.map((c) => (c.on ? 1 : 0)).join("");
+let r = be("mage", HELD.mage, mage); ok(on(r) === "1000" && r.map((c) => c.sign).join("") === "AJKL" && r.map((c) => c.spells).join() === "firebolt,frost_nova,,meteor", "Mage standing: right-click is framed");
 r = be("mage", HELD.mage, mage, { sneak: true }); ok(on(r) === "0100" && r[1].sign === "B", "crouching: the frame moves");
 r = be("mage", HELD.mage, mage, { hold: 21 }); ok(on(r) === "0001" && r[3].sign === "D" && hud.subtitle.slice(10, 12) === ICON_CODE.meteor, "holding: the frame is on the held skill, and the bar under the crosshair has its icon");
 r = be("mage", HELD.mage, mage, { res: 2 }); ok(r[0].poor && !r[1].poor && hud.title.includes("!"), "too dear: only the trigger in use turns red");
@@ -61,7 +61,7 @@ r = be("mage", HELD.mage, { use_sneak: ["frost_nova"] }); ok(on(r) === "1000" &&
 r = be("fighter", HELD.fighter, { use: ["empower", "lunge", "twin", "cleave"] }); ok(r.length === 3 && r[0].spells.join() === "lunge,cleave", "two spells and two runes on one trigger: the spells, first one at the bottom");
 r = be("ranger", "minecraft:bow", { draw: ["power_shot"], draw_sneak: ["volley"] }, { sneak: true }); ok(on(r) === "010" && r.map((c) => c.sign).join("") === "MFO", "bow, crouching");
 r = be("ranger", "minecraft:crossbow", { bolt: ["volley"] }); ok(on(r) === "1" && r[0].sign === "H", "crossbow: one slot");
-r = be("mage", "mcrpg:staff_archmage", Object.fromEntries(["use", "use_sneak", "hit_mob", "hold"].map((a) => [a, Array(8).fill("firebolt")]))); ok(r.length === 4 && r.every((c) => c.spells.length === 8), "32 spells: all there");
+r = be("mage", "mcrpg:staff_archmage", Object.fromEntries(["use", "use_sneak", "hold"].map((a) => [a, Array(8).fill("firebolt")]))); ok(r.length === 4 && r.every((c, k) => c.spells.length === (k === 2 ? 0 : 8)), "24 spells: all there");
 const size = hud.subtitle.length;
 be("mage", HELD.mage, {}); ok(!hud.title.includes("#") && hud.subtitle.length === size, "a weapon without spells: no row, and the text keeps its length");
 be("mage", HELD.mage, mage, { owner: "someone" }); ok(!hud.title.includes("#"), "someone else's locked weapon: no row");

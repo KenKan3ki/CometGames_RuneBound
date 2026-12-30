@@ -5,7 +5,7 @@
       "identifier": "mcrpg:knife_rain",
       "menu_category": {
         "category": "items",
-        "group": "mcrpg:itemGroup.name.scrolls_rogue"
+        "group": "mcrpg:itemGroup.name.scrolls_rogue_active"
       }
     },
     "components": {

@@ -2,6 +2,7 @@
 export default {
   id: "sky_volley",
   type: "spell",
+  kind: "active",
   cls: "ranger",
   only: "bow",
   shapes: ["area"], does: ["damage", "hits", "radius", "reach"], noRunes: ["twin", "pierce", "fork", "ricochet", "linger"],   // Twin would cost more than the whole bar; which runes work on it (engine/runes.js)

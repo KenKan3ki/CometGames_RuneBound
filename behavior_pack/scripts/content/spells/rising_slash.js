@@ -2,6 +2,7 @@
 export default {
   id: "rising_slash",
   type: "spell",
+  kind: "active",
   cls: "fighter",
   only: "sword",
   shapes: ["strike"], does: ["damage", "hits", "reach"],   // which runes work on it (engine/runes.js)

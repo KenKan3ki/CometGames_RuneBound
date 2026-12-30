@@ -5,7 +5,7 @@
       "identifier": "mcrpg:chain_lightning",
       "menu_category": {
         "category": "items",
-        "group": "mcrpg:itemGroup.name.scrolls_mage"
+        "group": "mcrpg:itemGroup.name.scrolls_mage_active"
       }
     },
     "components": {

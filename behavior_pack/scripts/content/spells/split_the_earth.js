@@ -2,6 +2,7 @@
 export default {
   id: "split_the_earth",
   type: "spell",
+  kind: "active",
   cls: "barbarian",
   only: "axe",
   shapes: ["area"], does: ["damage", "hits", "reach"], noRunes: ["linger", "twin"],   // which runes work on it (engine/runes.js)

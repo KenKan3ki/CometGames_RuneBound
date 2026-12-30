@@ -5,7 +5,7 @@
       "identifier": "mcrpg:summon_raven",
       "menu_category": {
         "category": "items",
-        "group": "mcrpg:itemGroup.name.scrolls_summoner"
+        "group": "mcrpg:itemGroup.name.scrolls_summoner_active"
       }
     },
     "components": {

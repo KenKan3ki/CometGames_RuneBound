@@ -2,6 +2,7 @@
 export default {
   id: "gravity_well",
   type: "spell",
+  kind: "active",
   cls: "mage",
   only: "wand",
   shapes: ["area"], does: ["hits", "radius", "lasts", "reach"], noRunes: ["force", "catalyst"],   // which runes work on it (engine/runes.js)

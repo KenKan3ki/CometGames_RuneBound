@@ -2,6 +2,7 @@
 export default {
   id: "heartseeker",
   type: "spell",
+  kind: "active",
   cls: "ranger",
   only: "bow",
   shapes: ["shot"], does: ["damage", "hits"],   // which runes work on it (engine/runes.js)

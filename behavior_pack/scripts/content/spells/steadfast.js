@@ -2,14 +2,14 @@
 export default {
   id: "steadfast",
   type: "spell",
+  kind: "guard",
   cls: "vanguard",
   only: "mace",
-  armor: true,   // goes on armor too (gear_edit.js)
   shapes: ["aid"], does: ["lasts"],   // which runes work on it (engine/runes.js)
   name: "Steadfast",
-  description: "Every mob you bring down leaves you standing firmer. Made for armor, on Kill a mob. On a weapon, use it right after a kill.",
+  description: "Every mob you bring down leaves you standing firmer. Best on Kill a mob.",
   level: 16,
-  cost: 5,
+  charge: 2,
   canCast: (ctx) => (ctx.freshKill() ? undefined : "No fresh kill"),
   icon: { art16: true, glyph: [], colors: ["#e6a817", "#3a76d0"] },   // drawn with the bedrock-mob skill (scroll_icons_batch2)
   recipe: ["minecraft:paper", "minecraft:gold_nugget", "minecraft:iron_ingot"],

@@ -2,6 +2,7 @@
 export default {
   id: "fan_of_knives",
   type: "spell",
+  kind: "active",
   cls: "rogue",
   only: "dagger",
   shapes: ["shot"], does: ["damage", "hits", "reach"], noRunes: ["split", "twin"],   // which runes work on it (engine/runes.js)

@@ -2,6 +2,7 @@
 export default {
   id: "war_cry",
   type: "spell",
+  kind: "hybrid",
   cls: "barbarian",
   only: "axe",
   shapes: ["area", "aid"], does: ["hits", "radius", "lasts"], noRunes: ["pull", "force"],   // which runes work on it (engine/runes.js)
@@ -9,6 +10,7 @@ export default {
   description: "A loud roar. Mobs near you get weaker and are pulled toward you, and you and your party near you get stronger.",
   level: 6,
   cost: 25,
+  charge: 4,
   icon: { art16: true, glyph: [], colors: ["#8a6b45", "#c9b48a"] },   // drawn in tools/art_icons.py
   recipe: ["minecraft:paper", "minecraft:bone", "minecraft:leather"],
   stats: [{ icon: "time", value: "8 sec", caption: "strength" }, { icon: "time", value: "6 sec", caption: "weakened" }, { icon: "area", value: "7 blocks", caption: "area" }],

@@ -2,6 +2,7 @@
 export default {
   id: "pack_howl",
   type: "spell",
+  kind: "active",
   cls: "summoner",
   only: "staff",
   shapes: ["aid"], does: ["lasts", "radius"],   // which runes work on it (engine/runes.js)

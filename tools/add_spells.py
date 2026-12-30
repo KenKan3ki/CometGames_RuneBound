@@ -4,7 +4,8 @@ A scroll that already has an item file keeps it, so John's icons and items never
   2. draw <id>.png, 20x20, into a folder ICONS (since 0.48.2: a line in ../art_scripts/scroll_redesign/pictures/<class>.txt, then draw_class.py)
   3. python3 make_index.py ../behavior_pack/scripts/content ; sh run_node.sh dump.mjs /tmp/defs.json
   4. python3 -I add_spells.py .. /tmp/defs.json ICONS
-  5. python3 hud/row_art.py ../resource_pack ../behavior_pack/scripts   (the spell bar's icons)"""
+  5. python3 scroll_groups.py   (the creative menu: a group for each class and kind)
+  6. python3 hud/row_art.py ../resource_pack ../behavior_pack/scripts   (the spell bar's icons)"""
 import json, os, re, sys
 from collections import Counter
 from PIL import Image, ImageDraw
@@ -35,13 +36,13 @@ for d in art:
 dump(itp, it)
 for d in new:
     i, tex = d["id"], f"mcrpg_{d['id']}"
-    dump(item(i), {"format_version": "1.21.60", "minecraft:item": {"description": {"identifier": f"mcrpg:{i}", "menu_category": {"category": "items", "group": f"mcrpg:itemGroup.name.scrolls_{d['cls']}"}},
+    dump(item(i), {"format_version": "1.21.60", "minecraft:item": {"description": {"identifier": f"mcrpg:{i}", "menu_category": {"category": "items", "group": f"mcrpg:itemGroup.name.scrolls_{d['cls']}_{d['kind']}"}},
         "components": {"minecraft:icon": {"textures": {"default": tex}}, "minecraft:display_name": {"value": f"{d['name']} Scroll"}, "minecraft:max_stack_size": 16}}})
     if d.get("recipe") and d.get("type") != "spell": dump(os.path.join(BP, "recipes", f"{i}.json"), {"format_version": "1.20.10", "minecraft:recipe_shapeless": {"description": {"identifier": f"mcrpg:recipe_{i}"},
         "tags": ["crafting_table"], "ingredients": [{"item": x} for x in d["recipe"]], "result": {"item": f"mcrpg:{i}"}}})
 cp = os.path.join(BP, "item_catalog/crafting_item_catalog.json"); cat = load(cp); groups = {g["group_identifier"]["name"]: g for c in cat["minecraft:crafting_items_catalog"]["categories"] for g in c["groups"]}
 for d in sorted(new, key=lambda d: d["level"]):
-    g = groups[f"mcrpg:itemGroup.name.scrolls_{d['cls']}"]["items"]
+    g = next(g["items"] for n, g in groups.items() if n.startswith(f"mcrpg:itemGroup.name.scrolls_{d['cls']}_"))   # scroll_groups.py puts it with its kind
     if f"mcrpg:{d['id']}" not in g: g.append(f"mcrpg:{d['id']}")
 dump(cp, cat)
 rp = os.path.join(BP, "scripts/engine/recipes.js"); t = open(rp, encoding="utf-8").read(); head, body = t.split("export const RECIPES = ", 1); table = json.loads(body.rstrip().rstrip(";"))

@@ -3,6 +3,7 @@ import { summonFx } from "./summon_wolf.js";
 export default {
   id: "summon_sprite",
   type: "spell",
+  kind: "active",
   cls: "summoner",
   only: "staff",
   shapes: ["summon"], does: ["minion"],   // which runes work on it (engine/runes.js)

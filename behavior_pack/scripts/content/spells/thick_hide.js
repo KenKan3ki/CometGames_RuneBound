@@ -2,6 +2,7 @@
 export default {
   id: "thick_hide",
   type: "spell",
+  kind: "hybrid",
   cls: "barbarian",
   only: "axe",
   shapes: ["aid"], does: ["lasts"],   // which runes work on it (engine/runes.js)
@@ -9,6 +10,7 @@ export default {
   description: "You grit your teeth, and your skin feels like leather. Hits hurt less, and poison is gone.",
   level: 18,
   cost: 20,
+  charge: 4,
   canCast: (ctx) => (ctx.pressed || !ctx.running("thick_hide") ? undefined : "~still on"),
   icon: { art16: true, glyph: [], colors: ["#94612f", "#d8a860"] },   // drawn with the bedrock-mob skill (scroll_icons_batch2)
   recipe: ["minecraft:paper", "minecraft:leather", "minecraft:leather", "minecraft:leather"],

@@ -2,14 +2,14 @@
 export default {
   id: "iron_will",
   type: "spell",
+  kind: "guard",
   cls: "fighter",
   only: "sword",
-  armor: true,   // goes on armor too (gear_edit.js)
   shapes: ["aid"], does: ["lasts"],   // which runes work on it (engine/runes.js)
   name: "Iron Will",
-  description: "You refuse to go down. Made for armor, on Low health.",
+  description: "You refuse to go down. Best on Low health.",
   level: 27,
-  cost: 2,
+  charge: 5,
   canCast: (ctx) => (ctx.inTrouble ? undefined : "~you're fine"),
   icon: { art16: true, glyph: [], colors: ["#7c7f8a", "#d4372f"] },   // drawn with the bedrock-mob skill (scroll_icons_batch4)
   recipe: ["minecraft:paper", "minecraft:iron_ingot", "minecraft:iron_ingot", "minecraft:redstone"],

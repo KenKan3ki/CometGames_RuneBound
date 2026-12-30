@@ -2,14 +2,14 @@
 export default {
   id: "camouflage",
   type: "spell",
+  kind: "guard",
   cls: "ranger",
   only: "bow",
-  armor: true,   // goes on armor too (gear_edit.js)
   shapes: ["aid"], does: ["lasts"],   // which runes work on it (engine/runes.js)
   name: "Camouflage",
-  description: "Melt into the leaves when things go wrong, and slip away. Made for armor, on Low health.",
+  description: "Melt into the leaves when things go wrong, and slip away. Best on Low health.",
   level: 27,
-  cost: 20,
+  charge: 4,
   canCast: (ctx) => (ctx.inTrouble ? undefined : "~you're fine"),
   icon: { art16: true, glyph: [], colors: ["#55a036", "#63352c"] },   // drawn with the bedrock-mob skill (scroll_icons_batch2)
   recipe: ["minecraft:paper", "minecraft:leather", "minecraft:vine"],

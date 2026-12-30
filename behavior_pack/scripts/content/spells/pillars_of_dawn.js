@@ -2,6 +2,7 @@
 export default {
   id: "pillars_of_dawn",
   type: "spell",
+  kind: "active",
   cls: "cleric",
   only: "sceptre",
   shapes: ["area"], does: ["damage", "hits", "radius", "reach"], noRunes: ["linger", "pull"],   // which runes work on it (engine/runes.js)

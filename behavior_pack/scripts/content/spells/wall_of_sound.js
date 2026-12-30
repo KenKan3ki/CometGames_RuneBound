@@ -2,6 +2,7 @@
 export default {
   id: "wall_of_sound",
   type: "spell",
+  kind: "hybrid",
   cls: "bard",
   only: "instrument",
   shapes: ["area", "aid"], does: ["hits", "radius", "lasts"], noRunes: ["linger", "force", "pull"],   // which runes work on it (engine/runes.js)
@@ -10,6 +11,7 @@ export default {
   description: "Play one note and don't let it go. The sound stands in front of you like a wall. Shots break on it, and mobs can't walk through.",
   level: 44,
   cost: 50,
+  charge: 6,
   canCast: (ctx) => (ctx.pressed || !ctx.running("wall_of_sound") ? undefined : "~still up"),
   icon: { art16: true, glyph: [], colors: ["#2aaab4", "#8df0ee"] },   // drawn with the bedrock-mob skill (scroll_icons_batch5)
   recipe: ["minecraft:paper", "minecraft:note_block", "minecraft:string", "minecraft:copper_ingot"],

@@ -6,13 +6,14 @@ import { st } from "../../engine/state.js";
 export default {
   id: "finisher",
   type: "spell",
+  kind: "strike",
   cls: "fighter",
   only: "sword",
-  shapes: ["strike"], does: ["damage", "hits", "reach"],   // which runes work on it (engine/runes.js)
+  shapes: ["strike"], does: ["damage", "hits"],   // which runes work on it (engine/runes.js)
   name: "Finisher",
-  description: "Every third hit in a row ends with a heavy extra slash. Put it on Hit a mob.",
+  description: "Every third hit in a row ends with a heavy extra slash.",
   level: 4,          // the class level that unlocks it (the scroll is given then; it can also be crafted)
-  cost: 1,
+  charge: 3,
   icon: { glyph: ["#......#", ".#....#.", "..#++#..", "...++...", "...++...", "..#++#..", ".#....#.", "#......#"], colors: ["#c92a2a", "#ffe3e3"] },
   recipe: ["minecraft:paper", "minecraft:iron_ingot", "minecraft:bone"],
   canCast: (ctx) => (st(ctx.player).combo >= 3 ? undefined : "~waiting for the third hit"),
@@ -24,7 +25,7 @@ export default {
         const { v } = ctx;
         st(ctx.player).combo = 0;   // the combo starts again
         ctx.jobXp(3);                // a finisher is the Fighter's job in a fight
-        const e = ctx.nearestInFront(ctx.reach(4.5), 0.4) ?? ctx.mobsNear(ctx.player.location, 3)[0];
+        const e = ctx.foe(4.5, 0.4);
         ctx.slash("steel", "x", 3);
         ctx.sound("random.anvil_land", ctx.player.location, { volume: 0.35, pitch: 1.6 });
         if (!e) return undefined;

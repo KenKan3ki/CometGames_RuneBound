@@ -2,6 +2,7 @@
 export default {
   id: "low_blow",
   type: "spell",
+  kind: "active",
   cls: "rogue",
   only: "dagger",
   shapes: ["strike"], does: ["hits", "reach", "finisher"],   // which runes work on it (engine/runes.js)

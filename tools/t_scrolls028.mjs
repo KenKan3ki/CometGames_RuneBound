@@ -3,6 +3,7 @@
 import { ItemStack, addMob, addPlayer, newWorld, run, system, world } from "./runesim.mjs";
 await import("./s/main.js");
 const reg = await import("./s/engine/registry.js"), C = await import("./s/engine/classes.js"), G = await import("./s/engine/gear.js");
+const { anywhere } = await import("./anywhere.mjs");
 const { castAction } = await import("./s/engine/cast.js"), { st, forget } = await import("./s/engine/state.js"), { summon, minionsOf } = await import("./s/engine/summons.js");
 const H = await import("./s/engine/hunter.js"), S = await import("./s/engine/sleep.js");
 let bad = 0; const ok = (c, m) => { console.log(c ? "ok" : "FAIL", m); if (!c) bad++; };
@@ -10,11 +11,11 @@ let warns = 0; const cw = console.warn; console.warn = (...a) => { warns++; if (
 const LV = Object.fromEntries(reg.all().map((d) => [d.id, d.level])); for (const d of reg.all()) d.level = 1;
 const WEAPON = { mage: "mcrpg:wand", fighter: "minecraft:iron_sword", vanguard: "minecraft:mace", barbarian: "minecraft:iron_axe", ranger: "minecraft:bow", rogue: "mcrpg:dagger", cleric: "mcrpg:sceptre", bard: "mcrpg:guitar", summoner: "mcrpg:summoning_staff", necromancer: "mcrpg:scythe" };
 const NEW = "mana_tap gravity_well blizzard flame_wave phase_step sunder crescent_wave hamstring parry falling_star thick_hide cyclone_axe bloodlust trophy_roar chain_hook rolling_quake bodyguard last_rampart magnet_slam skydrop crossing_blades shadow_chain garrote smoke_screen escape_artist venom_tips grapple_bolt camouflage arrow_fence pack_hunt guiding_hand lifelink consecrate judgement wings_of_light ballad_courage song_of_thorns shatter_pitch dissonance second_verse twin_spirits pack_howl last_guardian overbind convergence dread bone_storm deaths_door withering_field raise_champion".split(" ");
-const ARMOR = "mana_tap phase_step trophy_roar last_rampart escape_artist camouflage guiding_hand last_guardian deaths_door".split(" ");
+const ARMOR = "mana_tap trophy_roar last_rampart escape_artist camouflage guiding_hand last_guardian deaths_door".split(" ");
 ok(NEW.length === 50 && NEW.every((id) => reg.get(id)?.type === "spell"), "50 new skills load");
 for (const c of Object.keys(WEAPON)) { const l = NEW.map(reg.get).filter((d) => d.cls === c); if (l.length !== 5) ok(false, `${c}: ${l.length} new skills`); }
 ok(NEW.every((id) => LV[id] >= 18 && LV[id] <= 45), "all for levels 18 to 45");
-ok(NEW.filter((id) => reg.get(id).armor).sort().join() === [...ARMOR].sort().join(), `${ARMOR.length} go on armor too`);
+ok(NEW.filter((id) => reg.get(id).kind === "guard").sort().join() === [...ARMOR].sort().join(), `${ARMOR.length} go on armor too`);
 const twin = {}; for (const d of reg.all()) if (d.recipe) { const k = [...d.recipe].sort().join(); (twin[k] ??= []).push(d.id); }
 ok(Object.values(twin).every((l) => l.length === 1), `no two scrolls, runes or seals share a recipe ${Object.values(twin).filter((l) => l.length > 1).join(" / ")}`);
 
@@ -28,8 +29,8 @@ async function scene(id, where = "use", { wall = 40, hp = 20 } = {}) {
   p.inv[0] = new ItemStack(WEAPON[cls]); p.getVelocity = () => ({ x: 0, y: 0, z: 0 });
   s = st(p); s.lastCast = -999; s.lastTech = -999; p.dp["mcrpg:mana"] = 100; C.setRes(p, cls, cls === "summoner" ? 80 : 1e6);
   if (where.startsWith("armor:")) {
-    p.eq.Chest = new ItemStack("minecraft:iron_chestplate"); const g = G.gearAt(p, "chest"); g.data.binds[where.slice(6)] = [id]; G.saveGear(p, { part: "chest", typeId: "minecraft:iron_chestplate" }, g.data);
-  } else { const g = G.gearAt(p, "hand"); g.data.binds[where] = [id]; G.saveGear(p, { part: "hand", typeId: WEAPON[cls] }, g.data); }
+    p.eq.Chest = new ItemStack("minecraft:iron_chestplate"); const g = G.gearAt(p, "chest"); g.data.binds[where.slice(6)] = [anywhere(id, where.slice(6))]; G.saveGear(p, { part: "chest", typeId: "minecraft:iron_chestplate" }, g.data);
+  } else { const g = G.gearAt(p, "hand"); g.data.binds[where] = [anywhere(id, where)]; G.saveGear(p, { part: "hand", typeId: WEAPON[cls] }, g.data); }
   return d;
 }
 const full = (id) => (reg.get(id).cls === "summoner" ? 80 : C.getRes(p));
@@ -119,7 +120,7 @@ await scene("convergence"); { const x = wolf(1, 0), y = wolf(-1, 0); a = addMob(
 const risen = (x, z) => N.raise(p, "mcrpg:risen_zombie", { x, y: 64, z }, w.dim);
 await scene("dread"); a = addMob("a", 0, 4); b = addMob("b", 0, 8); L = await go("use", 90); ok(L.filter((l) => l[1] === "a" && l[2] === "kb").length >= 7 && kb(L, "a")[4] > 0 && fx(L, "a", "weakness") && !got(L, "b"), "Dread: pushed back again and again, and weak");
 await scene("bone_storm"); a = addMob("a", 0, 3, { max: 90 }); L = await go("use", 120); ok(near(dmg(L, "a"), 20), `Bone Storm: ${dmg(L, "a")} in 5 seconds`);
-await scene("deaths_door", "armor:low_hp"); { risen(1, 0); a = addMob("a", 0, 2.5); await low("deaths_door", a); const one = p.hp; C.setRes(p, "necromancer", 20); p.hp = 8; await run(30); await low("deaths_door", a); ok(one === 12 && !N.risenOf(p).length && p.hp === 8, `Death's Door: from 4 to ${one} with a risen, to ${p.hp} without`); }
+await scene("deaths_door", "armor:low_hp"); { risen(1, 0); a = addMob("a", 0, 2.5); await low("deaths_door", a); const one = p.hp; C.setRes(p, "necromancer", 20); p.hp = 14; await run(30); await low("deaths_door", a); ok(one === 12 && !N.risenOf(p).length && p.hp === 8, `Death's Door: from 4 to ${one} with a risen, to ${p.hp} without`); }
 await scene("withering_field"); a = addMob("a", 0, 9); b = addMob("b", 0, 14.5); look(a); L = await go("use", 130); ok(fx(L, "a", "wither")?.join() === "40,0" && fx(L, "a", "slowness")?.join() === "40,1" && !got(L, "b"), "Withering Field: Wither I and Slowness II");
 await scene("raise_champion"); { risen(1, 0); risen(2, 0); await slay(5); const fired = []; const sp = w.dim.spawnEntity; w.dim.spawnEntity = (...x) => { const e = sp(...x), t = e.triggerEvent?.bind(e); e.triggerEvent = (id) => { fired.push(id); t?.(id); }; return e; }; await go("use", 20); w.dim.spawnEntity = sp; const l = N.risenOf(p), e = l[l.length - 1].entity; a = addMob("a", 3, 3, { max: 90 }); a.applyDamage(4, { cause: "entityAttack", damagingEntity: e }); await run(3); ok(l.length === 2 && fired.includes("mcrpg:champion") && near(90 - a.hp, 8), `Raise Champion: a hit of 4 does ${90 - a.hp}; with it you keep ${l.length - 1} other risen of 2`); risen(3, 0); ok(N.risenOf(p).length === 2, "...and it goes on taking two places"); }
 // ---- The ones for Low health wait when something else sets them off

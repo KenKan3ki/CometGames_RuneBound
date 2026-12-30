@@ -2,19 +2,20 @@
 export default {
   id: "crippling_arrow",
   type: "spell",
+  kind: "strike",
   cls: "ranger",
   only: "bow",
   shapes: ["strike"], does: ["hits"],   // which runes work on it (engine/runes.js)
   name: "Crippling Arrow",
-  description: "Your arrow goes for the leg, and the mob can only limp after you. Best on Arrow hits, where every arrow does it.",
+  description: "Your arrow goes for the leg, and the mob can only limp after you.",
   level: 3,
-  cost: 10,
+  charge: 3,
   icon: { art16: true, glyph: [], colors: ["#94612f", "#8b9199"] },   // drawn in tools/scrolls_026.py
   recipe: ["minecraft:paper", "minecraft:arrow", "minecraft:slime_ball"],
   stats: [{ icon: "time", value: "4 sec", caption: "slowed" }],
   tools: {
     bow: {
-      text: "The mob you hit gets Slowness II for 4 seconds. On Overdraw, an extra arrow brings it.",
+      text: "The mob you hit gets Slowness II for 4 seconds.",
       cast(ctx) {
         const { v } = ctx;
         return ctx.onArrow((e, dir) => {

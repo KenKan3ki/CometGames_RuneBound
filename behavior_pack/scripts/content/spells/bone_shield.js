@@ -2,15 +2,15 @@
 export default {
   id: "bone_shield",
   type: "spell",
+  kind: "guard",
   cls: "necromancer",
   only: "scythe",
-  armor: true,   // goes on armor too (gear_edit.js)
   shapes: ["aid"], does: ["lasts"],   // which runes work on it (engine/runes.js)
   element: "shadow",
   name: "Bone Shield",
-  description: "Bones rise and circle around you, and they take some damage in your place. Made for armor, on Get hurt.",
+  description: "Bones rise and circle around you, and they take some damage in your place. Best on Get hurt.",
   level: 5,
-  cost: 2,
+  charge: 4,
   icon: { art16: true, glyph: [], colors: ["#d8d0b0", "#fffdf4"] },   // drawn in tools/scrolls_026.py
   recipe: ["minecraft:paper", "minecraft:bone_meal", "minecraft:bone_meal"],
   stats: [{ icon: "heal", value: "2 hearts", caption: "shield" }, { icon: "time", value: "10 sec", caption: "lasts" }],

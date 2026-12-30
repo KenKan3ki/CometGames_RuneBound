@@ -2,6 +2,7 @@
 export default {
   id: "guard_stance",
   type: "spell",
+  kind: "hybrid",
   cls: "fighter",
   only: "sword",
   shapes: ["aid"], does: ["lasts"],   // which runes work on it (engine/runes.js)
@@ -9,6 +10,7 @@ export default {
   description: "Raise your sword and let the hits slide off it for a moment.",
   level: 13,
   cost: 1,
+  charge: 3,
   icon: { art16: true, glyph: [], colors: ["#8b9199", "#3a76d0"] },   // drawn with the bedrock-mob skill (scroll_icons_batch2)
   recipe: ["minecraft:paper", "minecraft:iron_ingot", "minecraft:leather"],
   stats: [{ icon: "time", value: "3 sec", caption: "resistance" }],

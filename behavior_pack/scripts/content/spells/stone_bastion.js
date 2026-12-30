@@ -2,6 +2,7 @@
 export default {
   id: "stone_bastion",
   type: "spell",
+  kind: "hybrid",
   cls: "vanguard",
   only: "mace",
   shapes: ["area"], does: ["hits", "radius", "lasts"], noRunes: ["linger", "grounded", "pull", "force"],   // which runes work on it (engine/runes.js)
@@ -9,6 +10,7 @@ export default {
   description: "Slam the ground, and a ring of stone shoulders up round you. Mobs can't get in. You and your party can walk through the gaps.",
   level: 31,
   cost: 40,
+  charge: 5,
   icon: { art16: true, glyph: [], colors: ["#7c7f8a", "#55a036"] },   // drawn with the bedrock-mob skill (scroll_icons_batch6)
   recipe: ["minecraft:paper", "minecraft:stone_bricks", "minecraft:stone_bricks"],
   stats: [{ icon: "area", value: "2.5 blocks", caption: "area" }, { icon: "time", value: "6 sec", caption: "lasts" }],

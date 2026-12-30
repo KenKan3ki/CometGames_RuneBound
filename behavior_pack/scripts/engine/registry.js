@@ -1,6 +1,6 @@
 // Loads every spell, rune and seal from content/ and checks they're well formed.
 import content from "../content/index.js";
-import { NAMESPACE, TOOLS } from "./config.js";
+import { KIND_NAME, NAMESPACE, TOOLS } from "./config.js";
 
 /** The functions a seal can have (what each is for: seal_hooks.js). */
 const SEAL_HOOKS = ["onHit", "onImbueHit", "onSpellHit", "onKill", "extraDamage", "onHurt", "onFalling", "onLowHealth", "onTick", "onCast", "afterChain"];
@@ -33,6 +33,11 @@ export function validate(def) {
     p.push("modifier runes need modify() or one of the hooks in engine/runes.js");
   if (def.type === "spell" && !Array.isArray(def.shapes)) p.push('skills need shapes: ["shot"], so runes know what fits');
   if (def.type === "rune" && def.kind === "flow" && typeof def.run !== "function") p.push("flow runes need run()");
+  if (def.type === "spell") {
+    if (!KIND_NAME[def.kind]) p.push('skills need kind: "active", "strike", "guard" or "hybrid" (config.js)');
+    if ((def.kind !== "active") !== def.charge > 0) p.push("charge: how much sets it off, for every kind but active (charge.js)");
+    if ((def.kind === "strike" || def.kind === "guard") && def.cost != null) p.push("strike and guard skills have a charge, no cost");
+  }
   if (def.type === "seal") {
     if (def.goesOn && !["weapon", "armor"].includes(def.goesOn)) p.push('goesOn must be "weapon" or "armor"');
     if (def.imbue && !def.onImbueHit) p.push("imbue seals need onImbueHit()");

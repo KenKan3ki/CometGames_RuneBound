@@ -2,6 +2,7 @@
 export default {
   id: "heavens_gate",
   type: "spell",
+  kind: "active",
   cls: "cleric",
   only: "sceptre",
   shapes: ["area", "aid"], does: ["damage", "heal", "hits", "radius"], noRunes: ["linger", "pull", "twin"],   // Twin would cost more than the whole bar; which runes work on it (engine/runes.js)

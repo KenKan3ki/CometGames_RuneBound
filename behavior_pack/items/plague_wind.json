@@ -5,7 +5,7 @@
       "identifier": "mcrpg:plague_wind",
       "menu_category": {
         "category": "items",
-        "group": "mcrpg:itemGroup.name.scrolls_necromancer"
+        "group": "mcrpg:itemGroup.name.scrolls_necromancer_active"
       }
     },
     "components": {

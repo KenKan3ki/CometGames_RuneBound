@@ -2,6 +2,7 @@
 export default {
   id: "arcane_barrage",
   type: "spell",
+  kind: "active",
   cls: "mage",
   only: "wand",
   shapes: ["shot"], does: ["damage", "hits", "reach"], noRunes: ["orbit", "skyfall", "homing", "catalyst"],   // which runes work on it (engine/runes.js)

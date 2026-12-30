@@ -2,6 +2,7 @@
 export default {
   id: "turn_undead",
   type: "spell",
+  kind: "active",
   cls: "cleric",
   only: "sceptre",
   shapes: ["area"], does: ["damage", "hits", "radius"], noRunes: ["pull"],   // which runes work on it (engine/runes.js)

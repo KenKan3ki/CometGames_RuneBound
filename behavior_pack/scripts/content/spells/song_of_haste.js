@@ -2,6 +2,7 @@
 export default {
   id: "song_of_haste",
   type: "spell",
+  kind: "active",
   cls: "bard",
   only: "instrument",
   shapes: ["song"], does: ["radius"],   // which runes work on it (engine/runes.js)
@@ -22,7 +23,7 @@ export default {
   stats: [{ icon: "area", value: "8 blocks", caption: "area" }],
   tools: {
     instrument: {
-      text: "Starting it costs 5 Inspiration, then it uses 2 Inspiration a second. You and your party within 8 blocks get Speed I and Haste I. If no party member is near you, hostile mobs within 6 blocks get Slowness. On Hit a mob, it plays until your Inspiration runs out.",
+      text: "Starting it costs 5 Inspiration, then it uses 2 Inspiration a second. You and your party within 8 blocks get Speed I and Haste I. If no party member is near you, hostile mobs within 6 blocks get Slowness.",
       cast: (ctx) => { if (ctx.song("song_of_haste") === "playing") return undefined; ctx.sound("note.flute", ctx.player.location, { volume: 0.8, pitch: 1.2 }); return { point: ctx.v.up(ctx.player.location, 1) }; },
     },
   },

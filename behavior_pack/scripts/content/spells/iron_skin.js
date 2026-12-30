@@ -2,6 +2,7 @@
 export default {
   id: "iron_skin",
   type: "spell",
+  kind: "hybrid",
   cls: "vanguard",
   only: "mace",
   shapes: ["aid"], does: ["lasts", "one"],   // which runes work on it (engine/runes.js)
@@ -9,6 +10,7 @@ export default {
   description: "Your skin turns as hard as iron. You can take a lot more, but you walk slower.",
   level: 11,
   cost: 20,
+  charge: 4,
   icon: { art16: true, glyph: [], colors: ["#7c7f8a", "#d9dee3"] },   // drawn with the bedrock-mob skill (scroll_icons_batch2)
   recipe: ["minecraft:paper", "minecraft:iron_ingot", "minecraft:leather", "minecraft:leather"],
   stats: [{ icon: "heal", value: "6 hearts", caption: "shield" }, { icon: "time", value: "10 sec", caption: "lasts" }],

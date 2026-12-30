@@ -2,6 +2,7 @@
 export default {
   id: "requiem",
   type: "spell",
+  kind: "active",
   cls: "bard",
   only: "instrument",
   shapes: ["area"], does: ["damage", "hits", "radius"], noRunes: ["linger", "pull", "twin"],   // Twin would cost more than the whole bar; which runes work on it (engine/runes.js)

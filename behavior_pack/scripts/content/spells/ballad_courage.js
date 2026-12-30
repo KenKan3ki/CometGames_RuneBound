@@ -2,6 +2,7 @@
 export default {
   id: "ballad_courage",
   type: "spell",
+  kind: "hybrid",
   cls: "bard",
   only: "instrument",
   shapes: ["aid"], does: ["lasts", "radius"],   // which runes work on it (engine/runes.js)
@@ -9,6 +10,7 @@ export default {
   description: "A short, brave tune. You and your party near you shake off what makes you weak, and stand a little stronger.",
   level: 18,
   cost: 20,
+  charge: 4,
   icon: { art16: true, glyph: [], colors: ["#d4372f", "#ffd64f"] },   // drawn with the bedrock-mob skill (scroll_icons_batch2)
   recipe: ["minecraft:paper", "minecraft:string", "minecraft:gold_nugget", "minecraft:gold_nugget"],
   stats: [{ icon: "heal", value: "2 hearts", caption: "shield" }, { icon: "time", value: "20 sec", caption: "lasts" }, { icon: "area", value: "8 blocks", caption: "area" }],

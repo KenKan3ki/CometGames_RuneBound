@@ -2,6 +2,7 @@
 export default {
   id: "arrow_fence",
   type: "spell",
+  kind: "active",
   cls: "ranger",
   only: "bow",
   shapes: ["area"], does: ["damage", "hits", "lasts", "reach"], noRunes: ["linger"],   // which runes work on it (engine/runes.js)

@@ -2,6 +2,7 @@
 export default {
   id: "suppressing_fire",
   type: "spell",
+  kind: "active",
   cls: "ranger",
   only: "bow",
   shapes: ["shot"], does: ["damage", "hits", "lasts"], noRunes: ["pierce", "fork", "ricochet", "homing"],   // which runes work on it (engine/runes.js)

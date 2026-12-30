@@ -1,7 +1,7 @@
 // Damage: what you deal (Rage, Inspiration), what your hawk, minions and risen deal, and what hits you.
 // Three listeners for the same event, in this order; a mistake in one doesn't stop the others.
 import { system, world } from "@minecraft/server";
-import { HURT_TRIGGER_COOLDOWN, LOW_HEALTH, isHelper } from "../engine/config.js";
+import { LOW_HEALTH, isHelper } from "../engine/config.js";
 import { isSkillArrow, skillArrowHurt } from "../engine/arrows.js";
 import { attempt } from "../engine/attempt.js";
 import { castAction } from "../engine/cast.js";
@@ -105,12 +105,14 @@ world.afterEvents.entityHurt.subscribe(({ hurtEntity: player, damage, damageSour
   }
   sealsAnswer(player, "onHurt", damage ?? 0, damageSource?.damagingEntity, damageSource?.cause);
   onLowHealth(player);
-  // 0.22.0 Low health: fires once when a hit leaves you alive but below 3 hearts. It's ready again only after
-  // you heal back to 4 hearts (checked every second, loops.js), so a fight at low health doesn't fire it every hit.
-  // Overcharging (health paying for a spell) counts too: that is still your health running low.
+  // Low health: a hit that leaves you alive but below 3 hearts. Trinkets are ready again at 4 hearts (loops.js), scrolls above half your health
+  // (charge.js), so a fight at low health doesn't fire them every hit. Overcharging (health paying for a spell) counts too.
   let hp = 99; try { hp = player.getComponent("minecraft:health").currentValue; } catch { /* ignore */ }
-  if (s.lowArmed && hp > 0 && hp < LOW_HEALTH) { s.lowArmed = false; attempt("low trinkets", () => lowTrinkets(player)); castAction(player, "low_hp", { event: { by: damageSource?.damagingEntity, damage } }); }
-  if (now <= s.selfHurtUntil || now - s.lastHurtTrigger < HURT_TRIGGER_COOLDOWN) return;
-  s.lastHurtTrigger = now;
-  castAction(player, "hurt", { event: { by: damageSource?.damagingEntity, damage } });
+  if (!(hp > 0)) return;
+  const event = { by: damageSource?.damagingEntity, damage };
+  if (hp < LOW_HEALTH) {
+    if (s.lowArmed) { s.lowArmed = false; attempt("low trinkets", () => lowTrinkets(player)); }
+    castAction(player, "low_hp", { event });
+  }
+  if (now > s.selfHurtUntil && damage > 0) castAction(player, "hurt", { event, amount: damage / 2 });   // 0.53.0: every heart you lose counts
 });

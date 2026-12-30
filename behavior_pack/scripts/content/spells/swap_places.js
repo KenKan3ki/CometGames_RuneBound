@@ -2,6 +2,7 @@
 export default {
   id: "swap_places",
   type: "spell",
+  kind: "active",
   cls: "summoner",
   only: "staff",
   shapes: ["move"], does: ["reach"],   // which runes work on it (engine/runes.js)

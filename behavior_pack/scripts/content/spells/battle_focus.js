@@ -2,6 +2,7 @@
 export default {
   id: "battle_focus",
   type: "spell",
+  kind: "active",
   cls: "fighter",
   only: "sword",
   shapes: ["aid"], does: ["lasts"],   // which runes work on it (engine/runes.js)

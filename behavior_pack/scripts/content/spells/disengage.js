@@ -2,6 +2,7 @@
 export default {
   id: "disengage",
   type: "spell",
+  kind: "hybrid",
   cls: "ranger",
   only: "bow",
   shapes: ["move"], does: ["reach"],   // which runes work on it (engine/runes.js)
@@ -9,13 +10,14 @@ export default {
   description: "Leap backward, away from where you look, and get some room between you and a mob. Best on Crouch + overdraw.",
   level: 8,
   cost: 15,
+  charge: 3,
   noSplit: true,
   icon: { art16: true, glyph: [], colors: ["#55a036", "#b4e470"] },   // drawn in tools/scrolls_026.py
   recipe: ["minecraft:paper", "minecraft:feather", "minecraft:string"],
   stats: [{ icon: "reach", value: "6 blocks", caption: "back" }],
   tools: {
     bow: {
-      text: "You leap about 6 blocks back while your arrow flies.",
+      text: "You leap about 6 blocks back.",
       cast(ctx) {
         const { v } = ctx, me = ctx.player.location, back = v.scale(ctx.flatDir, -1);
         ctx.push(ctx.player, v.scale(back, 1.75 * (ctx.mod.rangeMult ?? 1)), 0.48);

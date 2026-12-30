@@ -2,6 +2,7 @@
 export default {
   id: "purify",
   type: "spell",
+  kind: "hybrid",
   cls: "cleric",
   only: "sceptre",
   shapes: ["aid"], does: ["heal", "one"], noRunes: ["steady"],   // which runes work on it (engine/runes.js)
@@ -10,14 +11,15 @@ export default {
   description: "Cleans the party member you look at, or yourself: poison, wither, weakness, slowness and other bad effects are gone, and so is the fire.",
   level: 7,
   cost: 12,
+  charge: 3,
   icon: { art16: true, glyph: [], colors: ["#2aaab4", "#fffdf4"] },   // drawn in tools/scrolls_026.py
   recipe: ["minecraft:paper", "minecraft:sugar", "minecraft:gold_nugget"],
   stats: [{ icon: "heal", value: "1 heart", caption: "healing" }, { icon: "reach", value: "16 blocks", caption: "reach" }],
   tools: {
     sceptre: {
-      text: "Removes every bad effect, puts out fire and heals 1 heart. Works on the party member you look at, up to 16 blocks away, or on you.",
+      text: "Removes every bad effect, puts out fire and heals 1 heart. Works on the party member you look at, up to 16 blocks away, or on you. On armor it's always you.",
       cast(ctx) {
-        const { v } = ctx, seen = ctx.ray(16).entity, who = ctx.isAlly(seen) ? seen : ctx.player;
+        const { v } = ctx, seen = ctx.ray(16).entity, who = ctx.pressed && ctx.isAlly(seen) ? seen : ctx.player;
         if (who.id !== ctx.player.id) ctx.streak(ctx.origin, v.up(who.location, 1), "water", { step: 0.35, size: 0.12 });
         let gone = 0;
         for (const t of ctx.targets(who)) {

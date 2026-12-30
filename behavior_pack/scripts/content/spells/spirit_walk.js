@@ -2,6 +2,7 @@
 export default {
   id: "spirit_walk",
   type: "spell",
+  kind: "hybrid",
   cls: "necromancer",
   only: "scythe",
   shapes: ["aid", "move"], does: ["lasts"], noRunes: ["twin"],   // which runes work on it (engine/runes.js)
@@ -10,6 +11,7 @@ export default {
   description: "For a moment you're only a soul. Nobody sees you and nothing touches you, but you can't touch anything either.",
   level: 33,
   cost: 4,
+  charge: 5,
   canCast: (ctx) => (ctx.pressed || !ctx.running("spirit_walk") ? undefined : "~already out of your body"),
   icon: { art16: true, glyph: [], colors: ["#8df0ee", "#7c7f8a"] },   // drawn with the bedrock-mob skill (scroll_icons_batch4)
   recipe: ["minecraft:paper", "minecraft:soul_sand", "minecraft:ender_pearl"],

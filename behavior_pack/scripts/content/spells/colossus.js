@@ -2,6 +2,7 @@
 export default {
   id: "colossus",
   type: "spell",
+  kind: "active",
   cls: "vanguard",
   only: "mace",
   shapes: ["aid"], does: ["lasts"],   // which runes work on it (engine/runes.js)

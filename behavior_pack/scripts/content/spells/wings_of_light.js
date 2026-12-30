@@ -2,6 +2,7 @@
 export default {
   id: "wings_of_light",
   type: "spell",
+  kind: "hybrid",
   cls: "cleric",
   only: "sceptre",
   shapes: ["move"], does: ["lasts"],   // which runes work on it (engine/runes.js)
@@ -10,6 +11,7 @@ export default {
   description: "Wings of light lift you into the air. Then you glide down slowly to wherever you walk.",
   level: 29,
   cost: 30,
+  charge: 4,
   twinDelay: 130,
   noSplit: true,
   canCast: (ctx) => (ctx.pressed || !ctx.running("wings") ? undefined : "~still flying"),

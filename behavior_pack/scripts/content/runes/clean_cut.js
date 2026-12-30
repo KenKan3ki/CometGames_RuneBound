@@ -7,6 +7,7 @@ export default {
   description: "If it kills, you get back every action it cost.",
   cls: "fighter",
   fits: ["strike", "area"], needs: ["damage"],
+  paysBack: true,   // does nothing on a scroll that costs nothing (Strike, Guard)
   costShare: 0.3,
   spark: [0.83, 0.9, 0.96],
   icon: { glyph: ["......cd", ".....ccc", "....ccc.", "bb.ccc..", "bcbcc...", ".bcb....", ".bcbb...", "ab..bb.."], colors: ["#3f5a78", "#8fb0cc", "#d3e6f5", "#ffffff"] },

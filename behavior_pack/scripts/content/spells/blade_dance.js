@@ -2,6 +2,7 @@
 export default {
   id: "blade_dance",
   type: "spell",
+  kind: "active",
   cls: "fighter",
   only: "sword",
   shapes: ["area", "move"], does: ["damage", "hits", "radius", "lasts"], noRunes: ["linger"],   // which runes work on it (engine/runes.js)

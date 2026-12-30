@@ -2,20 +2,21 @@
 export default {
   id: "plague_touch",
   type: "spell",
+  kind: "strike",
   cls: "necromancer",
   only: "scythe",
-  shapes: ["strike"], does: ["hits", "reach"],   // which runes work on it (engine/runes.js)
+  shapes: ["strike"], does: ["hits"],   // which runes work on it (engine/runes.js)
   element: "poison",
   name: "Plague Touch",
-  description: "Touch a mob and make it very sick. If it dies while it's sick, the plague jumps to the mobs around it.",
+  description: "Your hit makes a mob very sick. If it dies while it's sick, the plague jumps to the mobs around it.",
   level: 16,
-  cost: 3,
+  charge: 6,
   icon: { art16: true, glyph: [], colors: ["#55a036", "#2b1d16"] },   // drawn with the bedrock-mob skill (scroll_icons_batch2)
   recipe: ["minecraft:paper", "minecraft:bone", "minecraft:spider_eye"],
-  stats: [{ icon: "time", value: "6 sec", caption: "poison" }, { icon: "area", value: "3 blocks", caption: "spreads" }, { icon: "reach", value: "4 blocks", caption: "reach" }],
+  stats: [{ icon: "time", value: "6 sec", caption: "poison" }, { icon: "area", value: "3 blocks", caption: "spreads" }],
   tools: {
     scythe: {
-      text: "The mob in front of you, up to 4 blocks away, gets Poison II for 6 seconds. If it dies in that time, mobs within 3 blocks of it get the same, and so on. Poison can't take a mob's last bit of health.",
+      text: "The mob you hit gets Poison II for 6 seconds. If it dies in that time, mobs within 3 blocks of it get the same, and so on. Poison can't take a mob's last bit of health.",
       cast(ctx) {
         const { v } = ctx, e = ctx.foe(ctx.reach(4), 0.5);
         if (!e) { ctx.warn("§7No mob in reach"); return undefined; }

@@ -2,6 +2,7 @@
 export default {
   id: "night_of_the_dead",
   type: "spell",
+  kind: "active",
   cls: "necromancer",
   only: "scythe",
   shapes: ["summon"], does: ["minion"], noRunes: ["pack", "lasting"],   // which runes work on it (engine/runes.js)

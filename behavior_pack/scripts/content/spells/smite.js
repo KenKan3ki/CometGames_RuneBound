@@ -2,13 +2,14 @@
 export default {
   id: "smite",
   type: "spell",
+  kind: "strike",
   cls: "cleric",
   only: "sceptre",
   shapes: ["shot"], does: ["damage", "hits", "reach"],   // which runes work on it (engine/runes.js)
   element: "holy",
   name: "Smite",
-  description: "Throws a ball of holy light that bends toward mobs. Undead take double damage.",
-  cost: 10,
+  description: "Your hit throws a ball of holy light that bends toward mobs. Undead take double damage.",
+  charge: 4,
   icon: { art16: true, glyph: [], colors: ["#f0d060", "#fff8d0"] },   // drawn in tools/art_icons.py
   recipe: ["minecraft:paper", "minecraft:gold_nugget"],
   stats: [{ icon: "damage", value: "2.5 hearts", caption: "damage" }, { icon: "damage", value: "5 hearts", caption: "to undead" }, { icon: "reach", value: "24 blocks", caption: "reach" }],

@@ -5,7 +5,7 @@
       "identifier": "mcrpg:soft_perch",
       "menu_category": {
         "category": "items",
-        "group": "mcrpg:itemGroup.name.scrolls_summoner"
+        "group": "mcrpg:itemGroup.name.scrolls_summoner_guard"
       }
     },
     "components": {

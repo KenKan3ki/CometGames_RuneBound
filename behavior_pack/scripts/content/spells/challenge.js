@@ -2,6 +2,7 @@
 export default {
   id: "challenge",
   type: "spell",
+  kind: "active",
   cls: "vanguard",
   only: "mace",
   shapes: ["area"], does: ["hits", "radius", "lasts"], noRunes: ["provoke", "grounded", "pull", "force"],   // which runes work on it (engine/runes.js)

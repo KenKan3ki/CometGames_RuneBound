@@ -28,10 +28,10 @@ ok(ids.filter((id) => !itemLore(id).length).every((id) => /^origami:.*_(hoe|pick
 // ---- the numbers come from the content files
 for (const d of all().filter((x) => x.type === "spell")) {
   const t = plain(`mcrpg:${d.id}`);
-  if (!t.includes(`Needs: ${C.CLASS[d.cls].name} level ${d.level ?? 1} `) || !(d.costText ? t.includes(d.costText) : t.includes(`Cost: ${d.song ? d.song.start : d.cost} `))) ok(false, `${d.id}: ${t}`);
+  if (!t.includes(`Needs: ${C.CLASS[d.cls].name} level ${d.level ?? 1} `) || !(d.costText ? t.includes(d.costText) : d.cost == null ? t.includes(`Goes off: every ${d.charge} h`) && !t.includes("Cost") : t.includes(`Cost: ${d.song ? d.song.start : d.cost} `) && t.includes("On armor: every") === (d.kind === "hybrid"))) ok(false, `${d.id}: ${t}`);
 }
 ok(true, "every scroll names its class, the level it needs and its cost");
-ok(plain("mcrpg:lunge").includes("Cost: 1 action ") && plain("mcrpg:rend").includes("15 rage") && plain("mcrpg:soul_siphon").includes("1 soul "), "costs are in the class's own bar: action, rage, soul");
+ok(plain("mcrpg:lunge").includes("Cost: 1 action ") && plain("mcrpg:headbutt").includes("10 rage") && plain("mcrpg:grave_chill").includes("1 soul "), "costs are in the class's own bar: action, rage, soul");
 ok(plain("mcrpg:summon_wolf").includes("Locks: 20 mana"), "a summon says how much mana it locks");
 ok(plain("mcrpg:empower").includes("Cost: +50% of the skill's cost") && plain("mcrpg:clean_cut").includes("actions return 30% slower"), "rune costs, and a Fighter rune's cost in time");
 ok(plain("mcrpg:runecaster_helmet").includes(`+${SET_BONUS.runecaster.mana} max mana`) && plain("mcrpg:storm_jar").includes("Charges: 6") && plain("mcrpg:storm_jar").includes("One comes back in: 1 min 20 s"), "armor sets and trinkets");
@@ -55,7 +55,7 @@ ok(inv[3].amount === 64 && inv[9]?.amount === 2, "what doesn't fit stays where i
 inv[3].amount = 10; stampLore(p); ok(inv[3].amount === 10 && inv[9].amount === 2, "stacks you split yourself are left alone");
 giveItem(p, "firebolt"); ok(inv[3].amount === 11, "a scroll the add-on gives you stacks straight away");
 C.setClass(p, "necromancer");
-const g = G.gearAt(p, "hand"); g.data.binds.use[0] = "soul_siphon"; g.data.seals[0] = "fire_seal"; G.saveGear(p, { part: "hand", typeId: "mcrpg:diamond_scythe" }, g.data);
+const g = G.gearAt(p, "hand"); g.data.binds.hit_mob[0] = "soul_siphon"; g.data.seals[0] = "fire_seal"; G.saveGear(p, { part: "hand", typeId: "mcrpg:diamond_scythe" }, g.data);
 ok(inv[0].lore.some((l) => l.includes("Necromancer weapon")) && inv[0].lore.some((l) => l.includes("Soul Siphon")) && inv[0].lore.some((l) => l.includes("Fire Seal")), "a weapon with skills on it shows both");
 writes = 0; stampLore(p); ok(writes === 0, "and the Arcane Table's version is the same as the inventory's");
 const smithed = new ItemStack("mcrpg:netherite_scythe"); smithed.dp = { ...inv[0].dp }; smithed.lore = [...inv[0].lore]; inv[0] = smithed; stampLore(p);

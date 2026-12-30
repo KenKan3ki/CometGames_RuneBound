@@ -5,7 +5,7 @@
       "identifier": "mcrpg:thick_hide",
       "menu_category": {
         "category": "items",
-        "group": "mcrpg:itemGroup.name.scrolls_barbarian"
+        "group": "mcrpg:itemGroup.name.scrolls_barbarian_hybrid"
       }
     },
     "components": {

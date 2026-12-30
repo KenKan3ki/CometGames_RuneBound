@@ -2,6 +2,7 @@
 export default {
   id: "plague_wind",
   type: "spell",
+  kind: "active",
   cls: "necromancer",
   only: "scythe",
   shapes: ["area"], does: ["damage", "hits", "reach"], noRunes: ["linger", "blight"],   // which runes work on it (engine/runes.js)

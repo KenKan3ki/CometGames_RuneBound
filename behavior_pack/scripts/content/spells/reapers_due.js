@@ -2,6 +2,7 @@
 export default {
   id: "reapers_due",
   type: "spell",
+  kind: "active",
   cls: "necromancer",
   only: "scythe",
   shapes: ["strike", "area"], does: ["damage", "hits", "reach"], noRunes: ["linger", "pull", "execute"],   // which runes work on it (engine/runes.js)

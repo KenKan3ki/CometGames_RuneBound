@@ -5,7 +5,7 @@
       "identifier": "mcrpg:escape_artist",
       "menu_category": {
         "category": "items",
-        "group": "mcrpg:itemGroup.name.scrolls_rogue"
+        "group": "mcrpg:itemGroup.name.scrolls_rogue_guard"
       }
     },
     "components": {

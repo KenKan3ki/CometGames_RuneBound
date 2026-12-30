@@ -2,6 +2,7 @@
 export default {
   id: "bloodlust",
   type: "spell",
+  kind: "active",
   cls: "barbarian",
   only: "axe",
   shapes: ["aid"], does: ["heal", "lasts"],   // which runes work on it (engine/runes.js)

@@ -3,6 +3,7 @@
 export default {
   id: "lunge",
   type: "spell",
+  kind: "active",
   cls: "fighter",
   only: "sword",
   shapes: ["move", "strike"], does: ["damage", "hits", "reach"],   // which runes work on it (engine/runes.js)

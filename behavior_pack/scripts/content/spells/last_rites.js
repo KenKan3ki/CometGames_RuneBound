@@ -2,15 +2,15 @@
 export default {
   id: "last_rites",
   type: "spell",
+  kind: "guard",
   cls: "cleric",
   only: "sceptre",
-  armor: true,   // goes on armor too (gear_edit.js)
   shapes: ["aid"], does: ["heal"], noRunes: ["steady"],   // which runes work on it (engine/runes.js)
   element: "holy",
   name: "Last Rites",
-  description: "Say a few words for the dead, and your Faith grows. Made for armor, on Kill a mob. On a weapon, use it right after a kill.",
+  description: "Say a few words for the dead, and your Faith grows. Best on Kill a mob.",
   level: 16,
-  cost: 0,
+  charge: 2,
   canCast: (ctx) => (ctx.freshKill() ? undefined : "No fresh kill"),
   icon: { art16: true, glyph: [], colors: ["#e6a817", "#7c7f8a"] },   // drawn with the bedrock-mob skill (scroll_icons_batch2)
   recipe: ["minecraft:paper", "minecraft:gold_nugget", "minecraft:bone"],

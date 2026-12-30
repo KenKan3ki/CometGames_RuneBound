@@ -2,6 +2,7 @@
 export default {
   id: "lullaby",
   type: "spell",
+  kind: "hybrid",
   cls: "bard",
   only: "instrument",
   shapes: ["area"], does: ["hits", "radius"], noRunes: ["ignite", "linger", "pull", "force"],   // which runes work on it (engine/runes.js)
@@ -10,6 +11,7 @@ export default {
   description: "A soft tune puts the mobs around you to sleep. They wake up when something hurts them, so run, or pick them off one by one. Good on Hold right-click.",
   level: 10,
   cost: 25,
+  charge: 4,
   icon: { art16: true, glyph: [], colors: ["#1c3a78", "#ffd64f"] },   // drawn in tools/scrolls_026.py
   recipe: ["minecraft:paper", "minecraft:string", "minecraft:white_wool"],
   stats: [{ icon: "time", value: "5 sec", caption: "asleep" }, { icon: "area", value: "8 blocks", caption: "area" }],

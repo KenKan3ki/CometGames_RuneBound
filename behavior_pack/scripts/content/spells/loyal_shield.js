@@ -2,22 +2,22 @@
 export default {
   id: "loyal_shield",
   type: "spell",
+  kind: "guard",
   cls: "summoner",
   only: "staff",
-  armor: true,   // goes on armor too (gear_edit.js)
   shapes: ["aid"], does: ["heal"], noRunes: ["overflow"],   // which runes work on it (engine/runes.js)
   element: "nature",
   name: "Loyal Shield",
-  description: "Your nearest minion throws itself in front of you and takes half of the hit. Made for armor, on Get hurt. On another trigger, it waits for the next hit.",
+  description: "Your nearest minion throws itself in front of you and takes half of the hit. Best on Get hurt.",
   level: 13,
-  cost: 10,
+  charge: 3,
   canCast: (ctx) => (!ctx.nearestMinion(24) ? "None of your minions is near" : ctx.trigger !== "hurt" && ctx.stillOn("nextHurt", "loyal") > 0 ? (ctx.pressed ? "Already waiting for a hit" : "~already waiting") : undefined),
   icon: { art16: true, glyph: [], colors: ["#2aaab4", "#a2f2ea"] },   // drawn with the bedrock-mob skill (scroll_icons_batch2)
   recipe: ["minecraft:paper", "minecraft:slime_ball", "minecraft:leather"],
   stats: [{ icon: "heal", value: "50%", caption: "healed" }, { icon: "reach", value: "24 blocks", caption: "your minion" }, { icon: "time", value: "10 sec", caption: "it waits" }],
   tools: {
     staff: {
-      text: "50% of the damage is healed back, and your nearest minion within 24 blocks takes it. On a weapon, it's the next hit within 10 seconds.",
+      text: "50% of the damage is healed back, and your nearest minion within 24 blocks takes it. On another trigger, it's the next hit within 10 seconds.",
       cast(ctx) {
         const { v } = ctx;
         const cover = (damage) => {

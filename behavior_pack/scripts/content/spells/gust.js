@@ -2,6 +2,7 @@
 export default {
   id: "gust",
   type: "spell",
+  kind: "active",
   cls: "mage",
   only: "wand",
   shapes: ["strike"], does: ["hits", "reach"],   // which runes work on it (engine/runes.js)

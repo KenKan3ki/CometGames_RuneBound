@@ -2,6 +2,7 @@
 export default {
   id: "arcane_shield",
   type: "spell",
+  kind: "hybrid",
   cls: "mage",
   only: "wand",
   shapes: ["aid"], does: ["lasts", "one"],   // which runes work on it (engine/runes.js)
@@ -10,6 +11,7 @@ export default {
   description: "A dome of violet light closes around you and takes the next hits in your place.",
   level: 15,
   cost: 20,
+  charge: 4,
   icon: { art16: true, glyph: [], colors: ["#7d50d0", "#ccacff"] },   // drawn with the bedrock-mob skill (scroll_icons_batch2)
   recipe: ["minecraft:paper", "minecraft:amethyst_shard", "minecraft:amethyst_shard"],
   stats: [{ icon: "heal", value: "6 hearts", caption: "shield" }, { icon: "time", value: "10 sec", caption: "lasts" }],

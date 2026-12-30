@@ -2,6 +2,7 @@
 export default {
   id: "vanish",
   type: "spell",
+  kind: "hybrid",
   cls: "rogue",
   only: "dagger",
   shapes: ["aid"], does: ["lasts", "radius"],   // which runes work on it (engine/runes.js)
@@ -9,6 +10,7 @@ export default {
   description: "Drop a smoke bomb and turn invisible. Your next dagger hit deals extra damage.",
   level: 4,
   cost: 30,
+  charge: 4,
   icon: { art16: true, glyph: [], colors: ["#3a2f4a", "#8d97a1"] },
   recipe: ["minecraft:paper", "minecraft:gunpowder", "minecraft:ink_sac"],
   stats: [{ icon: "time", value: "8 sec", caption: "lasts" }, { icon: "damage", value: "3 hearts", caption: "next hit" }, { icon: "time", value: "3 sec", caption: "blinds" }, { icon: "area", value: "6 blocks", caption: "area" }],

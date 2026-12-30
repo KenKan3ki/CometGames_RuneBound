@@ -2,6 +2,7 @@
 export default {
   id: "song_focus",
   type: "spell",
+  kind: "active",
   cls: "bard",
   only: "instrument",
   shapes: ["song"], does: ["radius"],   // which runes work on it (engine/runes.js)
@@ -21,7 +22,7 @@ export default {
   stats: [{ icon: "mana", value: "+25%", caption: "together" }, { icon: "mana", value: "twice", caption: "alone" }, { icon: "area", value: "8 blocks", caption: "area" }],
   tools: {
     instrument: {
-      text: "Starting it costs 10 Inspiration, then it uses 3 Inspiration a second. The class bars of you and your party within 8 blocks fill 25% faster. If no party member is near you, yours fills twice as fast. On Hit a mob, it plays until your Inspiration runs out.",
+      text: "Starting it costs 10 Inspiration, then it uses 3 Inspiration a second. The class bars of you and your party within 8 blocks fill 25% faster. If no party member is near you, yours fills twice as fast.",
       cast(ctx) {
         if (ctx.song("song_focus") === "playing") return undefined;
         ctx.sound("note.bell", ctx.player.location, { volume: 0.7, pitch: 1.2 });

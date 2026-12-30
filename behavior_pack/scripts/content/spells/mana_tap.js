@@ -2,15 +2,15 @@
 export default {
   id: "mana_tap",
   type: "spell",
+  kind: "guard",
   cls: "mage",
   only: "wand",
-  armor: true,   // goes on armor too (gear_edit.js)
   shapes: ["aid"], does: [], noRunes: ["quicken"],   // which runes work on it (engine/runes.js)
   element: "arcane",
   name: "Mana Tap",
-  description: "Drink what's left of a mob's life and turn it into mana. Made for armor, on Kill a mob. On a wand, use it right after a kill.",
+  description: "Drink what's left of a mob's life and turn it into mana. Best on Kill a mob.",
   level: 18,
-  cost: 0,
+  charge: 2,
   canCast: (ctx) => (ctx.freshKill() ? undefined : "No fresh kill"),
   icon: { art16: true, glyph: [], colors: ["#3a76d0", "#a4d2f8"] },   // drawn with the bedrock-mob skill (scroll_icons_batch2)
   recipe: ["minecraft:paper", "minecraft:lapis_lazuli", "minecraft:rotten_flesh"],

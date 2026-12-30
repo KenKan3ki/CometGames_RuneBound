@@ -2,6 +2,7 @@
 export default {
   id: "guardians_vow",
   type: "spell",
+  kind: "hybrid",
   cls: "vanguard",
   only: "mace",
   shapes: ["aid", "area"], does: ["radius", "lasts"], noRunes: ["linger"],   // which runes work on it (engine/runes.js)
@@ -9,6 +10,7 @@ export default {
   description: "As long as you stand there, the others are hard to hurt, and every mob near you wants you first.",
   level: 41,
   cost: 50,
+  charge: 6,
   canCast: (ctx) => (ctx.pressed || !ctx.running("vow") ? undefined : "~still standing"),
   icon: { art16: true, glyph: [], colors: ["#1e4f96", "#ffd64f"] },   // drawn with the bedrock-mob skill (scroll_icons_batch4)
   recipe: ["minecraft:paper", "minecraft:iron_ingot", "minecraft:gold_ingot"],

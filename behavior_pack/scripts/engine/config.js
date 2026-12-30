@@ -63,6 +63,24 @@ export const ARMOR_ACTIONS = [
 /** 0.22.0: old trigger ids still found on saved gear, and the trigger their spells move to (engine/gear.js). */
 export const RENAMED_ACTIONS = { jump: "kill", sprint: "low_hp" };
 export const ACTIONS = [...HAND_ACTIONS, HOLD_ACTION, ...BOW_ACTIONS, ...CROSSBOW_ACTIONS, ...ARMOR_ACTIONS];
+
+/**
+ * 0.53.0, the four kinds of scrolls (John, Dec 29). A skill's file says its kind, and the kind says which triggers take it. Runes go anywhere.
+ *   active  a button you press on a weapon                          pays with your bar
+ *   strike  goes off with your hits, two on a weapon at most         pays in hits (`charge` in its file)
+ *   guard   goes off by itself on armor                              pays in what you go through (`charge` in its file)
+ *   hybrid  a button or armor                                        pays the way of the place it's on
+ */
+export const KIND_NAME = { active: "Active", strike: "Strike", guard: "Guard", hybrid: "Hybrid" };
+export const MAX_STRIKES = 2;
+/** The triggers that charge up in place of spending your bar, and what they count (engine/charge.js). */
+export const CHARGES = { hit_mob: "hits", arrow_hit: "hits", hurt: "hearts", kill: "kills", land: "rest", low_hp: "once" };
+const ON_ARMOR = new Set(ARMOR_ACTIONS.map((a) => a.id));
+/** Does this kind of scroll go on this trigger? */
+export const kindGoes = (kind, action) => (CHARGES[action] === "hits" ? kind === "strike" : ON_ARMOR.has(action) ? kind === "guard" || kind === "hybrid" : kind === "active" || kind === "hybrid");
+
+export const actionLabel = (id) => ACTIONS.find((a) => a.id === id)?.label ?? id;
+
 /** Ticks between two "Kill a mob" casts, so a spell that kills a crowd can't set off a long string of casts. */
 export const KILL_TRIGGER_COOLDOWN = 10;
 /** "Low health" casts once when your health drops below this (6 = 3 hearts)... */

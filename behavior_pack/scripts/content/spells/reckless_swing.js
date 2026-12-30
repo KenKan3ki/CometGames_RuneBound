@@ -2,6 +2,7 @@
 export default {
   id: "reckless_swing",
   type: "spell",
+  kind: "active",
   cls: "barbarian",
   only: "axe",
   shapes: ["strike"], does: ["damage", "hits", "reach"],   // which runes work on it (engine/runes.js)

@@ -2,14 +2,14 @@
 export default {
   id: "unbroken",
   type: "spell",
+  kind: "guard",
   cls: "fighter",
   only: "sword",
-  armor: true,   // goes on armor too (gear_edit.js)
   shapes: ["aid"], does: ["lasts"], noRunes: ["twin"],   // which runes work on it (engine/runes.js)
   name: "Unbroken",
-  description: "You should have fallen by now, and you know it, and you don't. Made for armor, on Low health.",
+  description: "You should have fallen by now, and you know it, and you don't. Best on Low health.",
   level: 47,
-  cost: 3,
+  charge: 6,
   canCast: (ctx) => (!ctx.inTrouble ? "~you're fine" : ctx.pressed || !ctx.running("unbroken") ? undefined : "~still standing"),
   icon: { art16: true, glyph: [], colors: ["#d4372f", "#8b9199"] },   // drawn with the bedrock-mob skill (scroll_icons_batch5)
   recipe: ["minecraft:paper", "minecraft:iron_ingot", "minecraft:iron_ingot", "minecraft:totem_of_undying"],

@@ -2,15 +2,15 @@
 export default {
   id: "deaths_door",
   type: "spell",
+  kind: "guard",
   cls: "necromancer",
   only: "scythe",
-  armor: true,   // goes on armor too (gear_edit.js)
   shapes: ["aid"], does: ["heal"], noRunes: ["steady"],   // which runes work on it (engine/runes.js)
   element: "shadow",
   name: "Death's Door",
-  description: "You're at the door, but one of your risen goes through it in your place. Made for armor, on Low health.",
+  description: "You're at the door, but one of your risen goes through it in your place. Best on Low health.",
   level: 24,
-  cost: 4,
+  charge: 5,
   canCast: (ctx) => (ctx.inTrouble ? undefined : "~you're fine"),
   icon: { art16: true, glyph: [], colors: ["#2b1d3f", "#2aaab4"] },   // drawn with the bedrock-mob skill (scroll_icons_batch2)
   recipe: ["minecraft:paper", "minecraft:bone", "minecraft:rotten_flesh", "minecraft:redstone"],

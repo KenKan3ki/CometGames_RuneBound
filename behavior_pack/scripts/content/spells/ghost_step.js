@@ -2,14 +2,14 @@
 export default {
   id: "ghost_step",
   type: "spell",
+  kind: "guard",
   cls: "rogue",
   only: "dagger",
-  armor: true,   // goes on armor too (gear_edit.js)
   shapes: ["aid"], does: ["lasts"], noRunes: ["twin"],   // which runes work on it (engine/runes.js)
   name: "Ghost Step",
-  description: "You flicker, half here and half gone. Every other hit goes straight through you. Made for armor, on Get hurt.",
+  description: "You flicker, half here and half gone. Every other hit goes straight through you. Best on Get hurt.",
   level: 35,
-  cost: 30,
+  charge: 4,
   canCast: (ctx) => (ctx.pressed || !ctx.running("ghost_step") ? undefined : "~still half gone"),
   icon: { art16: true, glyph: [], colors: ["#c4cbd2", "#7d50d0"] },   // drawn with the bedrock-mob skill (scroll_icons_batch4)
   recipe: ["minecraft:paper", "minecraft:ender_pearl", "minecraft:gray_dye"],

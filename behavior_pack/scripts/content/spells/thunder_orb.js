@@ -2,6 +2,7 @@
 export default {
   id: "thunder_orb",
   type: "spell",
+  kind: "active",
   cls: "mage",
   only: "wand",
   shapes: ["shot", "area"], does: ["damage", "hits", "radius", "reach"], noRunes: ["pierce", "ricochet", "fork", "linger"],   // which runes work on it (engine/runes.js)

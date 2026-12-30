@@ -2,6 +2,7 @@
 export default {
   id: "last_word",
   type: "spell",
+  kind: "active",
   cls: "fighter",
   only: "sword",
   shapes: ["strike", "area"], does: ["damage", "hits", "reach"], noRunes: ["twin", "linger", "pull"],   // which runes work on it (engine/runes.js)

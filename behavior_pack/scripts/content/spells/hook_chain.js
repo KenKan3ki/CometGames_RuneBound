@@ -2,6 +2,7 @@
 export default {
   id: "hook_chain",
   type: "spell",
+  kind: "active",
   cls: "vanguard",
   only: "mace",
   shapes: ["strike"], does: ["hits", "reach"], noRunes: ["force"],   // which runes work on it (engine/runes.js)

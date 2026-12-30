@@ -2,6 +2,7 @@
 export default {
   id: "soul_barrage",
   type: "spell",
+  kind: "active",
   cls: "necromancer",
   only: "scythe",
   shapes: ["shot"], does: ["damage", "hits", "reach"], noRunes: ["orbit", "homing"],   // which runes work on it (engine/runes.js)

@@ -2,6 +2,7 @@
 export default {
   id: "knife_rain",
   type: "spell",
+  kind: "active",
   cls: "rogue",
   only: "dagger",
   shapes: ["area"], does: ["damage", "hits", "radius", "reach"], noRunes: ["twin", "linger", "pierce"],   // Twin would cost more than the whole bar; which runes work on it (engine/runes.js)

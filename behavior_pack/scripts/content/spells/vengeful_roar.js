@@ -2,14 +2,14 @@
 export default {
   id: "vengeful_roar",
   type: "spell",
+  kind: "guard",
   cls: "vanguard",
   only: "mace",
-  armor: true,   // goes on armor too (gear_edit.js)
   shapes: ["area"], does: ["hits", "radius", "lasts"],   // which runes work on it (engine/runes.js)
   name: "Vengeful Roar",
-  description: "A hard hit makes you roar so loud that mobs are thrown back and lose their strength. Made for armor, on Get hurt.",
+  description: "A hard hit makes you roar so loud that mobs are thrown back and lose their strength. Best on Get hurt.",
   level: 35,
-  cost: 35,
+  charge: 5,
   canCast: (ctx) => ((ctx.lastBlow()?.damage ?? 0) >= 6 ? undefined : ctx.pressed ? "Only right after a hit of 3 hearts or more" : "~not a hard hit"),
   icon: { art16: true, glyph: [], colors: ["#1e4f96", "#a4d2f8"] },   // drawn with the bedrock-mob skill (scroll_icons_batch4)
   recipe: ["minecraft:paper", "minecraft:iron_ingot", "minecraft:goat_horn"],

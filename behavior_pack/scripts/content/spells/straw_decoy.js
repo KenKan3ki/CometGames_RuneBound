@@ -2,6 +2,7 @@
 export default {
   id: "straw_decoy",
   type: "spell",
+  kind: "hybrid",
   cls: "rogue",
   only: "dagger",
   shapes: ["area"], does: ["hits", "radius", "lasts"], noRunes: ["linger", "pull"],   // which runes work on it (engine/runes.js)
@@ -9,6 +10,7 @@ export default {
   description: "Leave a dummy with your hood where you stand. Mobs run to it and stab the straw, with their backs turned.",
   level: 15,
   cost: 25,
+  charge: 4,
   icon: { art16: true, glyph: [], colors: ["#5e2f9e", "#f5b942"] },   // drawn with the bedrock-mob skill (scroll_icons_batch6)
   recipe: ["minecraft:paper", "minecraft:wheat", "minecraft:string"],
   stats: [{ icon: "time", value: "6 sec", caption: "lasts" }, { icon: "area", value: "8 blocks", caption: "area" }],

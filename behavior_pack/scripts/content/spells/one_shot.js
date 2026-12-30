@@ -2,6 +2,7 @@
 export default {
   id: "one_shot",
   type: "spell",
+  kind: "active",
   cls: "ranger",
   only: "bow",
   shapes: ["shot"], does: ["damage", "hits", "reach"], noRunes: ["twin", "pierce", "ricochet", "split"],   // Twin would cost more than the whole bar; which runes work on it (engine/runes.js)

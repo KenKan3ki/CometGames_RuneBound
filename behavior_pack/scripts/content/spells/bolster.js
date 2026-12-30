@@ -2,6 +2,7 @@
 export default {
   id: "bolster",
   type: "spell",
+  kind: "hybrid",
   cls: "summoner",
   only: "staff",
   shapes: ["aid"], does: ["heal", "lasts", "radius"], noRunes: ["overflow"],   // which runes work on it (engine/runes.js)
@@ -10,6 +11,7 @@ export default {
   description: "Makes every minion near you stronger for 10 seconds: it heals, hits harder, moves faster and takes less damage.",
   level: 6,
   cost: 25,
+  charge: 4,
   icon: { art16: true, glyph: [], colors: ["#4fae3a", "#fff2a0"] },
   recipe: ["minecraft:paper", "minecraft:blaze_powder", "minecraft:sugar"],
   canCast(ctx) { return ctx.minions().length ? undefined : "You have no minions"; },

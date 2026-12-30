@@ -19,6 +19,7 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { ItemStack, addMob, addPlayer, hasSound, newWorld, problems, run, seen, system, world } from "./strict.mjs";
 await import("./s/main.js");
 const reg = await import("./s/engine/registry.js"), C = await import("./s/engine/classes.js"), G = await import("./s/engine/gear.js");
+const { anywhere } = await import("./anywhere.mjs");
 const { castAction } = await import("./s/engine/cast.js"), { st, forget } = await import("./s/engine/state.js"), S = await import("./s/engine/summons.js"), N = await import("./s/engine/necro.js");
 const { ICON_CODE } = await import("./s/engine/hud_icons.js"), H = await import("./s/engine/hunter.js"), M = await import("./s/engine/moments.js");
 (await import("./s/engine/helper_hits.js")).__test.rest = true;   // 0.38.0: summons fight on their own in t_helpers.mjs
@@ -338,7 +339,7 @@ async function scene(id, act, { wall = 40, hp = 20, bare = false, party = true }
   p.dp["mcrpg:party"] = party || undefined;
   p.dp["mcrpg:class"] = cls; p.dp["mcrpg:prog"] = JSON.stringify({ [cls]: { lvl: 1, xp: 0 } }); p.dp["mcrpg:started"] = true; p.hp = hp; p.inv[0] = new ItemStack(WEAPON[cls]); p.getVelocity = () => ({ x: 0, y: 0, z: 0 });
   s = st(p); s.lastCast = s.lastTech = -999; full(cls);
-  if (act.startsWith("armor:")) { p.eq.Chest = new ItemStack("minecraft:iron_chestplate"); const g = G.gearAt(p, "chest"); g.data.binds[act.slice(6)] = [id]; G.saveGear(p, { part: "chest", typeId: "minecraft:iron_chestplate" }, g.data); }
+  if (act.startsWith("armor:")) { p.eq.Chest = new ItemStack("minecraft:iron_chestplate"); const g = G.gearAt(p, "chest"); g.data.binds[act.slice(6)] = [anywhere(id, act.slice(6))]; G.saveGear(p, { part: "chest", typeId: "minecraft:iron_chestplate" }, g.data); }
   else bind(act, id);
   if (bare) return d;
   if (cls === "summoner" && !d.minion && !/^summon_|golem|guardian|sentinel/.test(id)) S.summon(p, "mcrpg:spirit_wolf", { x: 2, y: 64, z: 0 });
@@ -347,7 +348,7 @@ async function scene(id, act, { wall = 40, hp = 20, bare = false, party = true }
   if (cls === "necromancer" || /kill|fresh/i.test(String(d.canCast))) { await kill(3, 6); if (cls === "necromancer" && !/raise|army/.test(id)) N.raise(p, "mcrpg:risen_zombie", { x: 2, y: 64, z: 0 }, w.dim); }
   full(cls); return d;
 }
-const bind = (act, id) => { const c = reg.get(id).cls, g = G.gearAt(p, "hand"); g.data.binds[act] = [id]; G.saveGear(p, { part: "hand", typeId: WEAPON[c] }, g.data); };
+const bind = (act, id) => { const c = reg.get(id).cls, g = G.gearAt(p, "hand"); g.data.binds[act] = [anywhere(id, act)]; G.saveGear(p, { part: "hand", typeId: WEAPON[c] }, g.data); };
 /** Fill the bar, and what a skill may wait for: 5 points, a third hit in a row. */
 function full(cls, a) { p.dp["mcrpg:mana"] = 100; C.setRes(p, cls, cls === "summoner" ? 100 : 1e6); const now = system.currentTick; if (cls === "rogue") { s.cp = 5; s.lastCombat = now; } if (cls === "fighter") { s.combo = 3; s.comboAt = now; if (a) s.same = { id: a.id, n: 3, at: now }; }
   // 0.39.0: what these wait for: a hard hit on you, a poisoned mob, a bleeding mob
@@ -609,7 +610,7 @@ if (!only) console.log(`${fought} spells hurt a player outside your party`);
 // every rune on every spell it fits: nothing Minecraft would refuse (t_runes.mjs checks that each one does something)
 const { runeFits } = await import("./s/engine/runes.js"); let pairs = 0;
 for (const d of all) for (const r of reg.all().filter((x) => x.type === "rune" && runeFits(x, d))) {
-  await scene(d.id, main(d)); const g = G.gearAt(p, "hand"); g.data.size.slots = 8; g.data.binds[main(d)] = [r.id, d.id]; G.saveGear(p, { part: "hand", typeId: WEAPON[d.cls] }, g.data);
+  await scene(d.id, main(d)); const g = G.gearAt(p, "hand"); g.data.size.slots = 8; g.data.binds[main(d)] = [r.id, anywhere(d.id, main(d))]; G.saveGear(p, { part: "hand", typeId: WEAPON[d.cls] }, g.data);
   const a = mobAt(d, "a", 0, 2.4, { hp: pairs % 3 ? 400 : 3 }); mobAt(d, "b", 1.5, 4); look(a); await run(2); full(d.cls, a); press(d); await run(70); quiet(d, `with ${r.name}`); pairs++;
 }
 // what goes on longest: a snare waits 30 seconds, and a song plays until your bar is empty

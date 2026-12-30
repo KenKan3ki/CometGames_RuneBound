@@ -2,6 +2,7 @@
 export default {
   id: "ricochet_shot",
   type: "spell",
+  kind: "active",
   cls: "ranger",
   only: "bow",
   shapes: ["shot"], does: ["damage", "hits"], noRunes: ["ricochet", "pierce"],   // which runes work on it (engine/runes.js)

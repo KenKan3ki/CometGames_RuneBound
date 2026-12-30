@@ -2,6 +2,7 @@
 export default {
   id: "sacrifice",
   type: "spell",
+  kind: "active",
   cls: "summoner",
   only: "staff",
   shapes: ["area"], does: ["damage", "hits", "radius"], noRunes: ["twin"],   // which runes work on it (engine/runes.js)
@@ -16,7 +17,7 @@ export default {
   stats: [{ icon: "damage", value: "3 hearts", caption: "damage" }, { icon: "damage", value: "12 hearts", caption: "at most" }, { icon: "area", value: "4 blocks", caption: "area" }],
   tools: {
     staff: {
-      text: "Mobs within 4 blocks of the minion take 3 hearts, plus half of the health it had left, 12 hearts at most. On Hit a mob, only a minion under half health bursts.",
+      text: "Mobs within 4 blocks of the minion take 3 hearts, plus half of the health it had left, 12 hearts at most.",
       cast(ctx) {
         const { v } = ctx, m = ctx.nearestMinion(32);
         if (!m) return undefined;

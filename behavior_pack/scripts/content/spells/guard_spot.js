@@ -2,6 +2,7 @@
 export default {
   id: "guard_spot",
   type: "spell",
+  kind: "active",
   cls: "summoner",
   only: "staff",
   shapes: ["summon"], does: [],   // which runes work on it (engine/runes.js)
@@ -10,7 +11,7 @@ export default {
   description: "Send your minions to a spot, and they stay there and fight what comes close. Use it again to call them back to you.",
   level: 5,
   cost: 5,
-  canCast: (ctx) => (!ctx.minions().length ? "You have no minions" : ctx.trigger === "hit_mob" && ctx.guards().length ? "~they're on guard: a swing doesn't call them back" : undefined),
+  canCast: (ctx) => (!ctx.minions().length ? "You have no minions" : undefined),
   icon: { art16: true, glyph: [], colors: ["#0f5560", "#2aaab4"] },   // drawn in tools/scrolls_026.py
   recipe: ["minecraft:paper", "minecraft:stick", "minecraft:lapis_lazuli"],
   stats: [{ icon: "reach", value: "24 blocks", caption: "reach" }, { icon: "reach", value: "40 blocks", caption: "too far" }],

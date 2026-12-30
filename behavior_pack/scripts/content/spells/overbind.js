@@ -2,6 +2,7 @@
 export default {
   id: "overbind",
   type: "spell",
+  kind: "active",
   cls: "summoner",
   only: "staff",
   shapes: ["aid"], does: ["lasts"], noRunes: ["twin"],   // which runes work on it (engine/runes.js)

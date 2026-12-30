@@ -5,7 +5,7 @@
       "identifier": "mcrpg:snare_trap",
       "menu_category": {
         "category": "items",
-        "group": "mcrpg:itemGroup.name.scrolls_ranger"
+        "group": "mcrpg:itemGroup.name.scrolls_ranger_active"
       }
     },
     "components": {

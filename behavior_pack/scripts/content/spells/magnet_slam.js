@@ -2,6 +2,7 @@
 export default {
   id: "magnet_slam",
   type: "spell",
+  kind: "active",
   cls: "vanguard",
   only: "mace",
   shapes: ["area"], does: ["damage", "hits", "radius"], noRunes: ["force", "pull"],   // which runes work on it (engine/runes.js)

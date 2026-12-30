@@ -1,6 +1,6 @@
 // Deaths, respawns, joining, leaving, and mobs that spawn.
 import { ItemStack, system, world } from "@minecraft/server";
-import { KILL_TRIGGER_COOLDOWN, MANA_CRYSTAL, isHelper } from "../engine/config.js";
+import { MANA_CRYSTAL, isHelper } from "../engine/config.js";
 import { attempt } from "../engine/attempt.js";
 import { castAction } from "../engine/cast.js";
 import { noteDrop } from "../engine/drops.js";
@@ -52,14 +52,13 @@ world.afterEvents.entityDie.subscribe(({ deadEntity, damageSource }) => {
   diedNow(deadEntity);   // Plague Touch
   if (mob) attempt("trinkets", () => trinketsFeed(deadEntity));   // 0.49.0: the Blood Chalice
   attempt("sigils", () => dropSigils(deadEntity, world.getAllPlayers()));
-  if (mob && killer?.isValid) {   // the "Kill a mob" trigger. A short pause, so a spell that kills a crowd casts once
+  if (mob && killer?.isValid) {   // the "Kill a mob" trigger. Every kill counts; a spell that kills a crowd still casts once (cast.js)
     const s = st(killer), now = system.currentTick;
     let loc; try { loc = { ...deadEntity.location }; } catch { loc = killer.location; }
     s.freshKill = { at: now, loc, typeId: deadEntity.typeId, undead: undeadBody(deadEntity) };
     s.lastKill = now;
     killedNow(killer, loc);   // Endless Fury
-    // 0.26.0: its own clock. A skill's kill already sets lastKill, so kills made with skills never set this trigger off
-    if (now - s.killCastAt >= KILL_TRIGGER_COOLDOWN) { s.killCastAt = now; castAction(killer, "kill", { event: { loc, typeId: deadEntity.typeId } }); }
+    castAction(killer, "kill", { event: { loc, typeId: deadEntity.typeId } });
   }
   if (mob && credit?.isValid) sealsAnswer(credit, "onKill", deadEntity);   // yours, and your minions' and risen's
   attempt("summon scroll", () => dropSummonScroll(deadEntity));

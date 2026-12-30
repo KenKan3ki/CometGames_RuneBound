@@ -2,6 +2,7 @@
 export default {
   id: "beacon_of_hope",
   type: "spell",
+  kind: "active",
   cls: "cleric",
   only: "sceptre",
   shapes: ["area", "aid"], does: ["heal", "radius", "lasts"], noRunes: ["linger"],   // which runes work on it (engine/runes.js)

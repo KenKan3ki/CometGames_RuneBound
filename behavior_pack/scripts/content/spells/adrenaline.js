@@ -2,14 +2,14 @@
 export default {
   id: "adrenaline",
   type: "spell",
+  kind: "guard",
   cls: "fighter",
   only: "sword",
-  armor: true,   // goes on armor too (gear_edit.js)
   shapes: ["aid"], does: ["lasts"],   // which runes work on it (engine/runes.js)
   name: "Adrenaline",
-  description: "A kill gets your blood going: you get an action back and run faster. Made for armor, on Kill a mob. On a weapon, use it right after a kill.",
+  description: "A kill gets your blood going: you get an action back and run faster. Best on Kill a mob.",
   level: 16,
-  cost: 0,
+  charge: 2,
   canCast: (ctx) => (ctx.freshKill() ? undefined : "No fresh kill"),
   icon: { art16: true, glyph: [], colors: ["#d4372f", "#ffd64f"] },   // drawn with the bedrock-mob skill (scroll_icons_batch2)
   recipe: ["minecraft:paper", "minecraft:sugar", "minecraft:redstone"],

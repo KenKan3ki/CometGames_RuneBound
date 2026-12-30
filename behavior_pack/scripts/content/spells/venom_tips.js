@@ -2,6 +2,7 @@
 export default {
   id: "venom_tips",
   type: "spell",
+  kind: "active",
   cls: "ranger",
   only: "bow",
   shapes: ["aid"], does: ["lasts"], noRunes: ["steady"],   // which runes work on it (engine/runes.js)

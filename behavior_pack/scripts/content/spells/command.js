@@ -2,6 +2,7 @@
 export default {
   id: "command",
   type: "spell",
+  kind: "active",
   cls: "summoner",
   only: "staff",
   shapes: ["strike"], does: ["reach", "target"],   // which runes work on it (engine/runes.js)

@@ -92,7 +92,7 @@ function choose(player, id) {
     const basic = get(c.basic);
     if (basic) {
       if (!got.includes(basic)) giveItem(player, basic.id);
-      player.sendMessage(`§dYou're a ${c.name}.§r Here is your first skill: §e${itemName(basic)}§r. Bind it to a ${c.weaponName.toLowerCase()} at an §eArcane Table§r.`);
+      player.sendMessage(`§dYou're a ${c.name}.§r Here is your first skill: §e${itemName(basic)}§r. Bind it to a ${c.weaponName.toLowerCase()} at an §eArcane Table§r${basic.kind === "strike" ? `, on Hit a mob: it goes off by itself every ${basic.charge} hits` : ""}.`);
     }
   } else if (before !== id) {
     notify(player, `§dYou're a ${c.name} now (level ${levelOf(player, id)}).`, 80);

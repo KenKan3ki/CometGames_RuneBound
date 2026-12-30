@@ -2,6 +2,7 @@
 export default {
   id: "thorn_leash",
   type: "spell",
+  kind: "active",
   cls: "summoner",
   only: "staff",
   shapes: ["strike"], does: ["hits", "reach"], noRunes: ["force", "pull", "pack_tactics"],   // which runes work on it (engine/runes.js)

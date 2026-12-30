@@ -5,7 +5,7 @@
       "identifier": "mcrpg:perfect_poison",
       "menu_category": {
         "category": "items",
-        "group": "mcrpg:itemGroup.name.scrolls_rogue"
+        "group": "mcrpg:itemGroup.name.scrolls_rogue_active"
       }
     },
     "components": {

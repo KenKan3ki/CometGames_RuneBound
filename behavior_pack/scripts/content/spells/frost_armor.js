@@ -2,21 +2,21 @@
 export default {
   id: "frost_armor",
   type: "spell",
+  kind: "guard",
   cls: "mage",
   only: "wand",
-  armor: true,   // goes on armor too (gear_edit.js)
   shapes: ["aid"], does: ["lasts"],   // which runes work on it (engine/runes.js)
   element: "frost",
   name: "Frost Armor",
-  description: "Ice covers you and softens the next hits, and the mob that hit you is chilled and slowed. Made for armor, on Get hurt.",
+  description: "Ice covers you and softens the next hits, and the mob that hit you is chilled and slowed. Best on Get hurt.",
   level: 8,
-  cost: 12,
+  charge: 3,
   icon: { art16: true, glyph: [], colors: ["#3a76d0", "#eef1f3"] },   // drawn in tools/scrolls_026.py
   recipe: ["minecraft:paper", "minecraft:snowball", "minecraft:leather"],
   stats: [{ icon: "time", value: "4 sec", caption: "resistance" }, { icon: "time", value: "3 sec", caption: "slowed" }],
   tools: {
     wand: {
-      text: "You get Resistance I for 4 seconds. Whatever hit you gets Slowness II for 3 seconds and is chilled, so fire melts it for extra damage. On a weapon, it chills the mob in front of you.",
+      text: "You get Resistance I for 4 seconds. Whatever hit you gets Slowness II for 3 seconds and is chilled, so fire melts it for extra damage. On another trigger, it chills the mob in front of you.",
       cast(ctx) {
         const { v } = ctx, me = ctx.player.location, e = ctx.attacker(4);
         ctx.effect(ctx.player, "resistance", 80, 0);

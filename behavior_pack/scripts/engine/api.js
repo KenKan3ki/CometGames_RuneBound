@@ -239,7 +239,6 @@ const Ctx = {
   restoreMana(n) { setMana(this.player, getMana(this.player) + n, maxMana(this.seals ?? [], this.player)); },
   /** 0.11.0 Bard: start or stop a song (engine/songs.js). */
   song(id) {
-    if (this.trigger === "hit_mob" && isPlaying(this.player, id)) return "playing";   // 0.27.0: swings start a song, but don't stop it again
     let held; try { held = this.player.getComponent("minecraft:equippable")?.getEquipment("Mainhand")?.typeId; } catch { /* none */ }
     return toggleSong(this.player, id, held, { factor: this.price?.factor ?? 1, mod: this.mod });
   },

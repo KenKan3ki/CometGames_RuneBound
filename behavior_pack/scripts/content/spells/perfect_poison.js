@@ -2,6 +2,7 @@
 export default {
   id: "perfect_poison",
   type: "spell",
+  kind: "active",
   cls: "rogue",
   only: "dagger",
   shapes: ["strike"], does: ["damage", "hits", "reach", "finisher"], noRunes: ["twin", "venom"],   // Twin would cost more than the whole bar; which runes work on it (engine/runes.js)

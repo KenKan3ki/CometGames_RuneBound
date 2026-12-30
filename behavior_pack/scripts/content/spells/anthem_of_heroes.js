@@ -2,6 +2,7 @@
 export default {
   id: "anthem_of_heroes",
   type: "spell",
+  kind: "active",
   cls: "bard",
   only: "instrument",
   shapes: ["song"], does: ["radius"],   // which runes work on it (engine/runes.js)
@@ -21,7 +22,7 @@ export default {
   stats: [{ icon: "area", value: "8 blocks", caption: "area" }, { icon: "mana", value: "both", caption: "places" }],
   tools: {
     instrument: {
-      text: "Starting it costs 15 Inspiration, then it uses 5 Inspiration a second. You and your party within 8 blocks get Strength II and Resistance I. It takes both song places, so the songs you were playing stop, and starting another one stops it. On Hit a mob, it plays until your Inspiration runs out.",
+      text: "Starting it costs 15 Inspiration, then it uses 5 Inspiration a second. You and your party within 8 blocks get Strength II and Resistance I. It takes both song places, so the songs you were playing stop, and starting another one stops it.",
       cast(ctx) {
         if (ctx.song("anthem_of_heroes") === "playing") return undefined;
         [1, 1.25, 1.5, 2].forEach((pitch, k) => ctx.later(k * 4, () => ctx.sound("note.trumpet", ctx.player.location, { volume: 0.8, pitch: pitch * 0.75 })));

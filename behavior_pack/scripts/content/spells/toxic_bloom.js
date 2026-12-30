@@ -2,6 +2,7 @@
 export default {
   id: "toxic_bloom",
   type: "spell",
+  kind: "active",
   cls: "rogue",
   only: "dagger",
   shapes: ["area"], does: ["hits", "radius", "finisher"], noRunes: ["twin", "linger"],   // which runes work on it (engine/runes.js)

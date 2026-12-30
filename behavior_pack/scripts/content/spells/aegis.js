@@ -2,6 +2,7 @@
 export default {
   id: "aegis",
   type: "spell",
+  kind: "hybrid",
   cls: "cleric",
   only: "sceptre",
   shapes: ["aid"], does: ["lasts", "radius"],   // which runes work on it (engine/runes.js)
@@ -10,6 +11,7 @@ export default {
   description: "A shield of light for you and your party near you: extra hearts and less damage for a short time.",
   level: 4,
   cost: 25,
+  charge: 4,
   icon: { art16: true, glyph: [], colors: ["#f0c040", "#ebe0c6"] },
   recipe: ["minecraft:paper", "minecraft:gold_ingot", "minecraft:shield"],
   stats: [{ icon: "heal", value: "4 hearts", caption: "shield" }, { icon: "time", value: "15 sec", caption: "lasts" }, { icon: "area", value: "6 blocks", caption: "area" }, { icon: "time", value: "4 sec", caption: "resistance" }],

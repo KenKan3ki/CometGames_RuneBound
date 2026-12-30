@@ -5,7 +5,9 @@
 import { carriedItems } from "./book.js";
 import { CLASS, classOf, resMax, weaponClassOf } from "./classes.js";
 import { units } from "./codex.js";
-import { BOOK_UI } from "./config.js";
+import { BOOK_UI, CHARGES, KIND_NAME, kindGoes } from "./config.js";
+import { chargeText, needOf } from "./charge.js";
+import { listOf } from "./facts.js";
 import { BLANK, blank, buildForm, placeFocus } from "./forms.js";
 import { loadSeen, markSeen } from "./found.js";
 import { PARTS, actionsOf, equippedGear, gearAt, gearName, loadGear, sealsOf } from "./gear.js";
@@ -74,7 +76,7 @@ function circle(cells, player, data, st, mode) {
   st.slotCount = Math.min(slots.length, ring.length);
   slots.slice(0, st.slotCount).forEach((id, i) => {
     const def = id && get(id);
-    const cost = !def || isSeals ? "" : def.type === "rune" ? (idle.has(i) ? "§4off" : runeBadge(def)) : def.cost ? String(def.cost) : "";
+    const cost = !def || isSeals ? "" : def.type === "rune" ? (idle.has(i) ? "§4off" : runeBadge(def)) : CHARGES[st.view] ? String(needOf({ parts: [{ def, runes: [] }] }, st.view, player).n ?? "") : def.cost ? String(def.cost) : "";
     cells[ring[i]] = { icon: id ? pic(id) : BLANK, text: cost, key: `s:${i}`, on: () => {
       if (openSlots(loadGear(player, st.ref)?.data ?? data, st)[i]) retrieve(player, st, i); else st.msg = "§8Empty. Press a scroll below to fill it.";
     } };
@@ -94,6 +96,7 @@ export function idleSlots(slots) {
 
 /** What a trigger costs, of what you can hold: { cost, max, text }. seals: the ones that count (sealsOf). */
 export function priceOf(player, data, view, seals) {
+  if (CHARGES[view]) return { cost: 0, max: 0, text: chargeText(data.binds[view].filter(Boolean), view, player) };   // 0.53.0: hits and armor charge up
   const cls = gearClass(player, data), max = resMax(player, cls, seals);
   const price = chainPrice(data.binds[view].filter(Boolean), { res: CLASS[cls]?.res, player, preview: true });
   const exact = price.cost * sealProduct(seals, "manaCostMult"), cost = Number.isInteger(exact * 2) ? exact : Math.round(exact);
@@ -105,7 +108,8 @@ export function priceOf(player, data, view, seals) {
 /** The same in words and as 20 pips. */
 function priceLine(cells, player, data, st) {
   const { cost, max, text } = priceOf(player, data, st.view, sealsOf(equippedGear(player)));
-  cells[W.rmana] = { text };
+  cells[W.rmana] = { text: CHARGES[st.view] ? `§1${text}` : text };
+  if (CHARGES[st.view]) return;
   cells[W.barA] = { icon: pips(cost, max, 0) };
   cells[W.barB] = { icon: pips(cost, max, 10) };
 }
@@ -133,7 +137,7 @@ function bag(cells, player, data, st) {
   if (st.invOffset >= carried.length) st.invOffset = 0;
   cells[W.bagHead] = { text: `§5${st.view === "seals" ? "Your seals" : "Your bag"}${carried.length ? `§8 · ${carried.length}` : ""}` };
   cells[W.msg] = { text: st.msg || (carried.length ? "§8Press one to add it." : "") };
-  if (!carried.length) { cells[W.empty] = emptyCard(player, st.view === "seals", data); return; }
+  if (!carried.length) { cells[W.empty] = emptyCard(player, st, data); return; }
   for (const k of W.bag) cells[k] = { state: "dim", icon: BLANK };
   carried.slice(st.invOffset, st.invOffset + per).forEach(([id, count], k) => {
     cells[W.bag[k]] = { icon: pic(id), text: tipText(get(id), count), isNew: !seen.has(id), key: `b:${id}`, alt: `bag:${k}`,
@@ -149,11 +153,13 @@ function bag(cells, player, data, st) {
 const cheapest = (type, ok) => all().filter((d) => d.type === type && RECIPES[d.id] && ok(d))
   .sort((x, y) => (x.cost ?? 0) - (y.cost ?? 0) || x.name.localeCompare(y.name))[0];
 /** The card shown in place of an empty bag: why it's empty and what to do. */
-function emptyCard(player, isSeals, data) {
-  const carried = [...carriedItems(player).keys()].map(get), fits = (d) => fitsGear(d, data);
+function emptyCard(player, st, data) {
+  const isSeals = st.view === "seals";
+  const carried = [...carriedItems(player).keys()].map(get), fits = (d) => fitsGear(d, data, isSeals ? undefined : st.view);
   const other = carried.filter((d) => (d.type === "seal") !== isSeals).length;
   const example = cheapest(isSeals ? "seal" : "spell", fits), wrong = !isSeals && carried.some((d) => d.type !== "seal" && !fits(d));
-  const lines = [wrong ? (data.part === "hand" ? `§5Only ${CLASS[gearClass(player, data)]?.name ?? "class"} scrolls go here` : "§5Only armor skills go on armor")
+  const kinds = isSeals ? "" : listOf(Object.keys(KIND_NAME).filter((k) => kindGoes(k, st.view)).map((k) => KIND_NAME[k]));
+  const lines = [wrong ? `§5Only ${data.part === "hand" ? `${CLASS[gearClass(player, data)]?.name ?? "class"} ` : ""}${kinds} scrolls go here`
     : isSeals ? "§5No seals in your bag" : "§5No scrolls or runes in your bag"];
   if (other) lines.push(isSeals ? `§8Your ${other} scroll${other > 1 ? "s and runes go" : " goes"} in the trigger rows.`
     : `§8Your ${other} seal${other > 1 ? "s go" : " goes"} in Seals.`);

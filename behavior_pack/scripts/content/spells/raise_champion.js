@@ -2,6 +2,7 @@
 export default {
   id: "raise_champion",
   type: "spell",
+  kind: "active",
   cls: "necromancer",
   only: "scythe",
   shapes: ["summon"], does: ["target"],   // which runes work on it (engine/runes.js)

@@ -2,6 +2,7 @@
 export default {
   id: "twin_shadow",
   type: "spell",
+  kind: "active",
   cls: "rogue",
   only: "dagger",
   shapes: ["aid"], does: ["lasts"],   // which runes work on it (engine/runes.js)

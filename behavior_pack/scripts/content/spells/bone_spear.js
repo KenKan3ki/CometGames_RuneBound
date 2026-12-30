@@ -2,6 +2,7 @@
 export default {
   id: "bone_spear",
   type: "spell",
+  kind: "active",
   cls: "necromancer",
   only: "scythe",
   shapes: ["shot"], does: ["damage", "hits", "reach"], noRunes: ["pierce"],   // which runes work on it (engine/runes.js)

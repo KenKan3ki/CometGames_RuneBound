@@ -2,19 +2,20 @@
 export default {
   id: "marked_prey",
   type: "spell",
+  kind: "strike",
   cls: "ranger",
   only: "bow",
   shapes: ["strike"], does: ["hits"], noRunes: ["mark", "pet_signal"],   // which runes work on it (engine/runes.js)
   name: "Marked Prey",
-  description: "Mark a mob as your prey. It takes more damage from your arrows, your skills and your pets, and your pets go for it. Best on Arrow hits.",
+  description: "Mark a mob as your prey. It takes more damage from your arrows, your skills and your pets, and your pets go for it.",
   level: 10,
-  cost: 15,
+  charge: 4,
   icon: { art16: true, glyph: [], colors: ["#8e1a1a", "#ffd64f"] },   // drawn in tools/scrolls_026.py
   recipe: ["minecraft:paper", "minecraft:arrow", "minecraft:gold_nugget"],
   stats: [{ icon: "damage", value: "+25%", caption: "damage" }, { icon: "time", value: "8 sec", caption: "marked" }],
   tools: {
     bow: {
-      text: "The mob you hit takes 25% more damage from you and your pets for 8 seconds, with a gold ring over its head. On Overdraw, an extra arrow marks it.",
+      text: "The mob you hit takes 25% more damage from you and your pets for 8 seconds, with a gold ring over its head.",
       cast(ctx) {
         const { v } = ctx;
         return ctx.onArrow((e, dir) => {

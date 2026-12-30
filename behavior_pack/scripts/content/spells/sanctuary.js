@@ -2,6 +2,7 @@
 export default {
   id: "sanctuary",
   type: "spell",
+  kind: "active",
   cls: "cleric",
   only: "sceptre",
   shapes: ["area", "aid"], does: ["damage", "heal", "hits", "radius", "lasts", "reach"], noRunes: ["linger"],   // which runes work on it (engine/runes.js)

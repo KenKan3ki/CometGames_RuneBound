@@ -2,6 +2,7 @@
 export default {
   id: "sword_wall",
   type: "spell",
+  kind: "active",
   cls: "fighter",
   only: "sword",
   shapes: ["area"], does: ["damage", "hits", "lasts"], noRunes: ["linger"],   // which runes work on it (engine/runes.js)

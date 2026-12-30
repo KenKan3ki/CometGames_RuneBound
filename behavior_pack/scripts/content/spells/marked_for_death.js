@@ -2,6 +2,7 @@
 export default {
   id: "marked_for_death",
   type: "spell",
+  kind: "active",
   cls: "rogue",
   only: "dagger",
   shapes: ["strike"], does: ["lasts", "reach"], noRunes: ["twin"],   // which runes work on it (engine/runes.js)

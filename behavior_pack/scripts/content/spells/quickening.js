@@ -2,6 +2,7 @@
 export default {
   id: "quickening",
   type: "spell",
+  kind: "active",
   cls: "rogue",
   only: "dagger",
   shapes: ["aid"], does: ["lasts", "finisher"],   // which runes work on it (engine/runes.js)
@@ -15,7 +16,7 @@ export default {
   stats: [{ icon: "time", value: "3 sec", caption: "each point" }, { icon: "time", value: "15 sec", caption: "5 points" }],
   tools: {
     dagger: {
-      text: "Speed I and Haste II for 3 seconds for each combo point, 15 seconds with 5 points. On Hit a mob it waits until you have 5 points.",
+      text: "Speed I and Haste II for 3 seconds for each combo point, 15 seconds with 5 points.",
       cast(ctx) {
         const { v } = ctx, n = ctx.spendCombo();
         if (!n) return undefined;

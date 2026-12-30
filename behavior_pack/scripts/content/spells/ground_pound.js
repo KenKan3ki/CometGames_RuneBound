@@ -2,13 +2,14 @@
 export default {
   id: "ground_pound",
   type: "spell",
+  kind: "strike",
   cls: "vanguard",
   only: "mace",
   shapes: ["area"], does: ["damage", "hits", "radius"],   // which runes work on it (engine/runes.js)
   name: "Ground Pound",
-  description: "Pound the ground. A shockwave rolls out around you and hits, slows and taunts every mob it reaches. Good on Hit a mob.",
+  description: "Pound the ground. A shockwave rolls out around you and hits, slows and taunts every mob it reaches.",
   level: 4,
-  cost: 25,
+  charge: 6,
   icon: { art16: true, glyph: [], colors: ["#8d97a1", "#9c7a4d"] },
   recipe: ["minecraft:paper", "minecraft:iron_ingot", "minecraft:gunpowder"],
   stats: [{ icon: "damage", value: "2.5 hearts", caption: "damage" }, { icon: "time", value: "3 sec", caption: "slowed" }, { icon: "time", value: "10 sec", caption: "taunted" }, { icon: "area", value: "5 blocks", caption: "area" }],

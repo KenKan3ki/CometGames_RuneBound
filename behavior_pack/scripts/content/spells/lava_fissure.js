@@ -2,6 +2,7 @@
 export default {
   id: "lava_fissure",
   type: "spell",
+  kind: "active",
   cls: "mage",
   only: "wand",
   shapes: ["area"], does: ["damage", "hits", "lasts", "reach"], noRunes: ["linger", "ignite"],   // which runes work on it (engine/runes.js)

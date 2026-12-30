@@ -1,5 +1,6 @@
 // The words on the book's pages: what a skill, rune or seal says about itself, tooltips, and splitting long text into pages.
-import { BOOK_UI, TOOLS } from "./config.js";
+import { LAND_REST, needOf, needText } from "./charge.js";
+import { BOOK_UI, MAX_STRIKES, TOOLS } from "./config.js";
 import { CLASS, levelOf } from "./classes.js";
 import { costLabel, defUnits, pairsWith, toolText } from "./codex.js";
 import { aboutText, factsOf } from "./facts.js";
@@ -45,6 +46,14 @@ export const factLines = (def) => factsOf(def).filter((f) => !f.skipPage && !f.c
 /** The tools a scroll works with, in tab order. */
 export const toolsOf = (def) => (def.only ? [def.only] : ["wand", "sword", "axe", "pickaxe", "other"].filter((t) => def.tools?.[t]));
 
+/** 0.53.0: what this scroll's kind means for it: where it goes, and what sets it off (charge.js). */
+export function kindLine(def) {
+  const need = (action) => needText(needOf({ parts: [{ def, runes: [] }] }, action), action);
+  if (def.kind === "strike") return `§5Strike:§r it costs nothing. It goes off by itself, ${need("hit_mob")}. A weapon takes ${MAX_STRIKES} Strike scrolls at most.`;
+  const armor = `costs nothing and goes off by itself: ${need("hurt")}, ${need("kill")}, every landing (then it rests ${LAND_REST / 20} seconds), or once at low health until you're back above half.`;
+  return def.kind === "guard" ? `§5Guard:§r on armor it ${armor}` : `§5Hybrid:§r a button costs your bar. On armor it ${armor}`;
+}
+
 /** A spell page's text for one tool: that tool's line, the ultimate if it's this tool's, and runes that suit it. */
 export function spellBody(def, tool) {
   // 0.17.1: passives lead with where they go and when they fire; spells that are the same on every tool get one line
@@ -58,6 +67,7 @@ export function spellBody(def, tool) {
   const u = ULTIMATES[def.id];
   if (u && u.home === tool) lines.push("", `§5★ Ultimate:§r ${ultimateText(u)} Free, at double damage.`);
   else if (u) lines.push("", `§8★ Its ultimate needs ${u.home === "axe" ? "an" : "a"} ${TOOLS[u.home].name.toLowerCase()}.`);
+  if (def.charge) lines.push("", kindLine(def));
   const pairs = pairsWith(def);
   if (pairs.length) lines.push("", `§8Works well with:§r ${pairs.slice(0, 3).join(", ")}`);
   if (def.noSplit) lines.push("§8Split doesn't change it.");
@@ -149,6 +159,7 @@ export function describe(def) {
   if (def.type === "rune" && def.kind === "modifier") lines.push("", `§5Skills it changes:§r ${skillsFor(def)}.`);
   // a general rune's cost is told as a share of the skill's; for a Fighter it's time (a Fighter rune's own Cost line says so already)
   if (def.costShare && (def.cls === "fighter" || (!def.cls && !def.casters))) lines.push("", "§8A Fighter pays no action for it. The ones the skill used come back slower.");
+  if (def.type === "rune" && (def.costShare || def.costFlat || def.priceMult != null) && !def.paysBack) lines.push("", "§8On hits and on armor nothing costs anything: there it changes how much sets the scroll off.");
   for (const x of def.details ?? []) lines.push("", x);
   if (def.drawback && !def.details) lines.push("", `§4${def.drawback}`);
   return lines;

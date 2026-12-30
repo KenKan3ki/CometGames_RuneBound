@@ -2,6 +2,7 @@
 export default {
   id: "blizzard",
   type: "spell",
+  kind: "active",
   cls: "mage",
   only: "wand",
   shapes: ["area"], does: ["damage", "hits", "radius", "lasts", "reach"],   // which runes work on it (engine/runes.js)

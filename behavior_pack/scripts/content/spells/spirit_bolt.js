@@ -2,14 +2,15 @@
 export default {
   id: "spirit_bolt",
   type: "spell",
+  kind: "strike",
   cls: "summoner",
   only: "staff",
   shapes: ["shot"], does: ["damage", "hits", "reach"], noRunes: ["pack_tactics"],   // which runes work on it (engine/runes.js)
   element: "nature",
   name: "Spirit Bolt",
-  description: "Shoot a bolt of spirit light. The mob it hits is hurt, and all your minions run at it and hit it harder.",
+  description: "Your hit lets go a bolt of spirit light. The mob it reaches is hurt, and all your minions run at it and hit it harder.",
   level: 7,
-  cost: 10,
+  charge: 4,
   icon: { art16: true, glyph: [], colors: ["#0f5560", "#a2f2ea"] },   // drawn in tools/scrolls_026.py
   recipe: ["minecraft:paper", "minecraft:slime_ball", "minecraft:lapis_lazuli"],
   stats: [{ icon: "damage", value: "2 hearts", caption: "damage" }, { icon: "damage", value: "+25%", caption: "minions" }, { icon: "time", value: "5 sec", caption: "lasts" }, { icon: "reach", value: "24 blocks", caption: "reach" }],

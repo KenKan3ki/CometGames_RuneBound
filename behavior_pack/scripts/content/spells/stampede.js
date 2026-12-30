@@ -2,6 +2,7 @@
 export default {
   id: "stampede",
   type: "spell",
+  kind: "active",
   cls: "vanguard",
   only: "mace",
   shapes: ["move", "area"], does: ["damage", "hits", "reach"], noRunes: ["pull", "force"],   // which runes work on it (engine/runes.js)

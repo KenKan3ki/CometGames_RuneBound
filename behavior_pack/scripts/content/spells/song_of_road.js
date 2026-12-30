@@ -2,6 +2,7 @@
 export default {
   id: "song_of_road",
   type: "spell",
+  kind: "active",
   cls: "bard",
   only: "instrument",
   shapes: ["song"], does: ["radius"],   // which runes work on it (engine/runes.js)
@@ -22,7 +23,7 @@ export default {
   stats: [{ icon: "area", value: "8 blocks", caption: "area" }, { icon: "time", value: "5 sec", caption: "its rest" }],
   tools: {
     instrument: {
-      text: "Starting it costs 5 Inspiration, then it uses 1 Inspiration a second. You and your party within 8 blocks get Speed II, and your hunger slowly fills up. It rests while you fight and for 5 seconds after. On Hit a mob, it plays until your Inspiration runs out.",
+      text: "Starting it costs 5 Inspiration, then it uses 1 Inspiration a second. You and your party within 8 blocks get Speed II, and your hunger slowly fills up. It rests while you fight and for 5 seconds after.",
       cast(ctx) {
         if (ctx.song("song_of_road") === "playing") return undefined;
         ctx.sound("note.banjo", ctx.player.location, { volume: 0.8, pitch: 1 });

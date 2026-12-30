@@ -2,6 +2,7 @@
 export default {
   id: "eviscerate",
   type: "spell",
+  kind: "active",
   cls: "rogue",
   only: "dagger",
   shapes: ["strike"], does: ["damage", "hits", "reach", "finisher"], noRunes: ["twin"],   // which runes work on it (engine/runes.js)

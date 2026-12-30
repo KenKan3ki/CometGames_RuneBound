@@ -2,6 +2,7 @@
 export default {
   id: "low_sweep",
   type: "spell",
+  kind: "active",
   cls: "fighter",
   only: "sword",
   shapes: ["area"], does: ["damage", "hits", "radius"],   // which runes work on it (engine/runes.js)

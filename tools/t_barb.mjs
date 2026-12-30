@@ -6,6 +6,7 @@ import { mob, world, player, run, log } from "./sim.mjs";
 const reg = await import("./s/engine/registry.js");
 const C = await import("./s/engine/classes.js");
 const G = await import("./s/engine/gear.js");
+const { anywhere } = await import("./anywhere.mjs");
 const { castAction } = await import("./s/engine/cast.js");
 const { BOOK_UI } = await import("./s/engine/config.js");
 const { st } = await import("./s/engine/state.js");
@@ -67,12 +68,12 @@ ok(!C.inFrenzy(p) && C.getRes(p) < 1, `Frenzy ends after 8 seconds with Rage emp
 // every skill casts and hits
 for (const d of skills.filter((x) => "leap_slam rend throwing_axe war_cry earthshaker".includes(x.id))) {   // the 0.26.0 skills: t_scrolls026.mjs
   C.setRes(p, "barbarian", 100); C.setRes(p, "barbarian", 60);
-  const a = G.gearAt(p, "hand"); a.data.binds.use[0] = d.id; G.saveGear(p, { part: "hand", typeId: "minecraft:iron_axe" }, a.data);
+  const a = G.gearAt(p, "hand"); a.data.binds.use[0] = anywhere(d.id, "use"); G.saveGear(p, { part: "hand", typeId: "minecraft:iron_axe" }, a.data);
   z.location = { x: 0, y: 64, z: 2.5 }; z.isValid = true; z.hp = 20;
   const h0 = log.dmg.length; await tick(30); castAction(p, "use"); await tick(40);
   const got = log.dmg.slice(h0).filter((x) => x[0] === "z");
   const want = d.id === "war_cry" ? got.some((x) => x[1] === "weakness") : got.some((x) => typeof x[1] === "number");
-  ok(C.getRes(p) <= 60 - d.cost + 1e-6 && want, `${d.name} (unlocks at level ${LV[d.id] ?? 1}, ${d.cost} rage) casts and lands`);
+  ok(C.getRes(p) <= 60 - (d.cost ?? 0) + 1e-6 && want, `${d.name} (unlocks at level ${LV[d.id] ?? 1}, ${d.cost ?? 0} rage) casts and lands`);
 }
 console.log(bad ? `${bad} FAILED` : "all passed");
 process.exit(bad ? 1 : 0);

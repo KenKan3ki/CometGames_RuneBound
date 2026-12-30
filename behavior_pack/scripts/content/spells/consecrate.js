@@ -2,6 +2,7 @@
 export default {
   id: "consecrate",
   type: "spell",
+  kind: "hybrid",
   cls: "cleric",
   only: "sceptre",
   shapes: ["area"], does: ["damage", "hits", "radius", "lasts"], noRunes: ["linger"],   // which runes work on it (engine/runes.js)
@@ -10,6 +11,7 @@ export default {
   description: "The ground around you becomes holy, and it follows you. Mobs that stand on it burn in its light, undead most of all.",
   level: 24,
   cost: 35,
+  charge: 5,
   canCast: (ctx) => (ctx.pressed || !ctx.running("consecrate") ? undefined : "~still holy"),
   icon: { art16: true, glyph: [], colors: ["#ffd64f", "#e6a817"] },   // drawn with the bedrock-mob skill (scroll_icons_batch2)
   recipe: ["minecraft:paper", "minecraft:gold_ingot", "minecraft:glowstone_dust", "minecraft:glowstone_dust"],

@@ -2,6 +2,7 @@
 export default {
   id: "shatter_pitch",
   type: "spell",
+  kind: "active",
   cls: "bard",
   only: "instrument",
   shapes: ["strike"], does: ["damage", "hits", "reach"],   // which runes work on it (engine/runes.js)

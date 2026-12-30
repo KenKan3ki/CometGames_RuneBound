@@ -4,6 +4,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { ItemStack, addMob, addPlayer, newWorld, run, system, world } from "./runesim.mjs";
 await import("./s/main.js");
 const reg = await import("./s/engine/registry.js"), C = await import("./s/engine/classes.js"), G = await import("./s/engine/gear.js"), A = await import("./s/engine/armor_sets.js");
+const { anywhere } = await import("./anywhere.mjs");
 const { castAction } = await import("./s/engine/cast.js"), { st, forget } = await import("./s/engine/state.js"), { itemLore } = await import("./s/engine/lore.js"), { longStats } = await import("./s/engine/stats.js");
 const { RECIPES } = await import("./s/engine/recipes.js");
 for (const d of reg.all()) d.level = 1;
@@ -24,7 +25,7 @@ async function scene(cls, set, n, bind = {}) {
   w = newWorld({ wall: 40 }); await run(1); p = addPlayer("me"); w.players = [p]; forget("me"); realEffects(p);
   p.dp["mcrpg:class"] = cls; p.dp["mcrpg:prog"] = JSON.stringify({ [cls]: { lvl: 1, xp: 0 } }); p.dp["mcrpg:started"] = true;
   p.inv[0] = new ItemStack(WEAPON[cls]); wear(set, n); s = st(p); s.lastCast = -999; s.lastTech = -999; p.dp["mcrpg:mana"] = 100; C.setRes(p, cls, 1e6); p.look = { x: 0, y: 0, z: 1 };
-  if (Object.keys(bind).length) { const g = G.gearAt(p, "hand"); for (const [k, ids] of Object.entries(bind)) g.data.binds[k] = ids; G.saveGear(p, { part: "hand", typeId: WEAPON[cls] }, g.data); }
+  if (Object.keys(bind).length) { const g = G.gearAt(p, "hand"); for (const [k, ids] of Object.entries(bind)) g.data.binds[k] = anywhere(ids, k); G.saveGear(p, { part: "hand", typeId: WEAPON[cls] }, g.data); }
 }
 const mobAt = (z = 2.5, o = {}) => { const m = addMob("a", 0, z, { max: 400, look: { x: 0, y: 0, z: -1 }, ...o }); realEffects(m); return m; };
 const use = async (ticks = 40) => { s.lastCast = -999; castAction(p, "use"); await run(ticks); };

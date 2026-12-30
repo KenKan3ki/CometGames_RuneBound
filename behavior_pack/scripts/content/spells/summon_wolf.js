@@ -9,6 +9,7 @@ export { summonFx };
 export default {
   id: "summon_wolf",
   type: "spell",
+  kind: "active",
   cls: "summoner",
   only: "staff",
   shapes: ["summon"], does: ["minion"],   // which runes work on it (engine/runes.js)

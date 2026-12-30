@@ -2,20 +2,21 @@
 export default {
   id: "thousand_cuts",
   type: "spell",
+  kind: "strike",
   cls: "fighter",
   only: "sword",
-  shapes: ["strike"], does: ["hits", "lasts", "reach"], noRunes: ["twin"],   // which runes work on it (engine/runes.js)
+  shapes: ["strike"], does: ["hits", "lasts"], noRunes: ["twin"],   // which runes work on it (engine/runes.js)
   name: "Thousand Cuts",
   description: "Remember every cut you make on one mob. When you sheathe the count, they all open again.",
   level: 38,
-  cost: 2,
+  charge: 12,
   canCast: (ctx) => { const e = ctx.foe(4, 0.5); return e && ctx.recently("thousand", e, 100) ? (ctx.pressed ? "You're already counting on this mob" : "~counting") : undefined; },
   icon: { art16: true, glyph: [], colors: ["#c4cbd2", "#d4372f"] },   // drawn with the bedrock-mob skill (scroll_icons_batch4)
   recipe: ["minecraft:paper", "minecraft:iron_ingot", "minecraft:paper", "minecraft:redstone"],
-  stats: [{ icon: "damage", value: "30%", caption: "once more" }, { icon: "time", value: "5 sec", caption: "counted" }, { icon: "reach", value: "4 blocks", caption: "reach" }],
+  stats: [{ icon: "damage", value: "30%", caption: "once more" }, { icon: "time", value: "5 sec", caption: "counted" }],
   tools: {
     sword: {
-      text: "For 5 seconds, all the damage you deal to the mob you look at, up to 4 blocks away, is counted. Then it takes 30% of that once more, all together. Best on Hit a mob.",
+      text: "For 5 seconds, all the damage you deal to the mob you hit is counted. Then it takes 30% of that once more, all together.",
       cast(ctx) {
         const { v } = ctx, e = ctx.foe(ctx.reach(4), 0.5), l = ctx.landLater(), sure = ctx.sure(), end = ctx.lasts(100);
         if (!e) { ctx.warn("§7No mob in reach"); return undefined; }

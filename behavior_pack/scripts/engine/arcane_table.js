@@ -15,10 +15,10 @@ import { isGhost } from "../food/counter.js";
 import { attempt } from "./attempt.js";
 import { inventoryOf } from "./book.js";
 import { CLASS, weaponClassOf } from "./classes.js";
-import { ARCANE_TABLE } from "./config.js";
+import { ARCANE_TABLE, CHARGES } from "./config.js";
 import { markSeen, noteFound } from "./found.js";
 import { actionsOf, allGear, equippedGear, gearName, putGear, sealsOf } from "./gear.js";
-import { fitsGear } from "./gear_edit.js";
+import { fitsGear, kindRefusal } from "./gear_edit.js";
 import { glyphMode, triggerName } from "./glyphs.js";
 import { newItem } from "./lore.js";
 import { warn } from "./notify.js";
@@ -69,12 +69,12 @@ const lockedFor = (player, g) => !!g.data.owner && g.data.owner !== player.id;
 /** Put a piece on the table. Gives it an id, so it's found again when it moves. */
 function choose(player, s, g) {
   if (lockedFor(player, g)) return say(s, `§cBound to ${g.data.ownerName ?? "someone else"}`);
-  const { orphans } = g.data;   // what its slots no longer hold (an older version): back to you
-  g.data.orphans = [];
+  const orphans = g.data.orphans.splice(0, inventoryOf(player).emptySlotsCount);   // what its triggers no longer hold (an older version): back to you, as many as fit
   if (!g.id || orphans.length) putGear(player, g, g.data);
   for (const id of orphans) handOver(player, newItem(typeIdOf(id)));
   s.ref = { id: g.id, typeId: g.stack.typeId, worn: g.worn, part: g.part, slot: g.slot };
   s.view = 0; s.lifted.clear(); s.msg = "";
+  if (orphans.length) say(s, `${orphans.length} scroll${orphans.length > 1 ? "s don't" : " doesn't"} go there any more: back in your bag`);
   return true;
 }
 
@@ -91,8 +91,9 @@ function refusal(def, g, r) {
     if (imbued) return `One imbue seal per item: take ${get(imbued).name} out first`;
     return g.data.seals.includes(def.id) ? `This already has ${def.name}` : undefined;
   }
+  const no = kindRefusal(def, g.data, actionsOf(g.part, g.stack.typeId)[r].id);
+  if (no && (def.cls === weaponClassOf(g.stack.typeId) || g.part !== "hand" || def.type === "rune")) return no;
   if (fitsGear(def, g.data)) return undefined;
-  if (g.part !== "hand") return "Only runes and armor skills go on armor";
   const cls = weaponClassOf(g.stack.typeId);
   if (def.type === "spell") return `Only ${CLASS[cls]?.name ?? "class"} skills go on this`;
   return def.cls && !runeForClass(def, cls) ? `${def.name} is a ${CLASS[def.cls]?.name} rune` : `${def.name} only works for caster classes`;
@@ -221,6 +222,7 @@ function clearReal(box, s, i) { if (isGhost(box.getItem(i))) box.setItem(i, unde
 /** "34 of 100 mana", with two codes for the bar: how many of its 20 parts are paid, and how many are more than you can hold. */
 function price(player, g, view) {
   const seals = sealsOf([...equippedGear(player).filter((x) => x.part !== g.part), g]), { cost, max, text } = priceOf(player, g.data, view, seals), per = Math.max(max, cost, 1) / 20;
+  if (CHARGES[view]) return `§1${text}`;   // hits and armor: nothing from your bar
   const half = (from) => { let full = 0, over = false; for (let k = from; k < from + 10; k++) { if (k * per < Math.min(cost, max)) full++; else if (k * per < cost) over = true; } return full + (over && full < 10 ? 11 : 0); };
   return `${tok(half(0))}${tok(21 + half(10))}§r${text}`;
 }

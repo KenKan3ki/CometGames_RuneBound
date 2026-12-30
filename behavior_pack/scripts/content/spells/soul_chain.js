@@ -2,6 +2,7 @@
 export default {
   id: "soul_chain",
   type: "spell",
+  kind: "active",
   cls: "necromancer",
   only: "scythe",
   shapes: ["area"], does: ["hits", "lasts", "reach"], noRunes: ["pull", "force", "linger"],   // which runes work on it (engine/runes.js)

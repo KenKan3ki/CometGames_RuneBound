@@ -2,6 +2,7 @@
 export default {
   id: "meteor",
   type: "spell",
+  kind: "active",
   cls: "mage",
   only: "wand",
   shapes: ["area"], does: ["damage", "hits", "radius", "reach"], noRunes: ["ignite"],   // which runes work on it (engine/runes.js)

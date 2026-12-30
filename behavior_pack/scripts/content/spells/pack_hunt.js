@@ -2,6 +2,7 @@
 export default {
   id: "pack_hunt",
   type: "spell",
+  kind: "active",
   cls: "ranger",
   only: "bow",
   shapes: ["aid"], does: ["lasts"], noRunes: ["pet_signal"],   // which runes work on it (engine/runes.js)

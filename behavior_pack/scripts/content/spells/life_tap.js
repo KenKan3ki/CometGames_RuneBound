@@ -2,6 +2,7 @@
 export default {
   id: "life_tap",
   type: "spell",
+  kind: "active",
   cls: "necromancer",
   only: "scythe",
   shapes: ["aid"], does: [], noRunes: ["quicken", "steady", "twin"],   // which runes work on it (engine/runes.js)
@@ -16,7 +17,7 @@ export default {
   stats: [{ icon: "heal", value: "2 hearts", caption: "cost" }, { icon: "mana", value: "3 souls", caption: "you get" }],
   tools: {
     scythe: {
-      text: "You lose 2 hearts and get 3 souls. You need more than 2.5 hearts for it. On Hit a mob, it stops at half of your health.",
+      text: "You lose 2 hearts and get 3 souls. You need more than 2.5 hearts for it.",
       cast(ctx) {
         const { v } = ctx, me = v.up(ctx.player.location, 1);
         ctx.payHealth(4); ctx.gain(3);

@@ -2,14 +2,14 @@
 export default {
   id: "fresh_trail",
   type: "spell",
+  kind: "guard",
   cls: "rogue",
   only: "dagger",
-  armor: true,   // goes on armor too (gear_edit.js)
   shapes: ["aid"], does: [], noRunes: ["quicken"],   // which runes work on it (engine/runes.js)
   name: "Fresh Trail",
-  description: "One down, on to the next: a kill gives you Energy back. Made for armor, on Kill a mob. On a weapon, use it right after a kill.",
+  description: "One down, on to the next: a kill gives you Energy back. Best on Kill a mob.",
   level: 18,
-  cost: 0,
+  charge: 2,
   canCast: (ctx) => (ctx.freshKill() ? undefined : "No fresh kill"),
   icon: { art16: true, glyph: [], colors: ["#d4372f", "#3f434b"] },   // drawn with the bedrock-mob skill (scroll_icons_batch2)
   recipe: ["minecraft:paper", "minecraft:sugar", "minecraft:leather"],

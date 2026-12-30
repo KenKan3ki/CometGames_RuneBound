@@ -2,6 +2,7 @@
 export default {
   id: "bone_prison",
   type: "spell",
+  kind: "active",
   cls: "necromancer",
   only: "scythe",
   shapes: ["strike"], does: ["hits", "lasts", "reach"],   // which runes work on it (engine/runes.js)

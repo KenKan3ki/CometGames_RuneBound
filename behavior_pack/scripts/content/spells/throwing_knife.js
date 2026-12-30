@@ -2,6 +2,7 @@
 export default {
   id: "throwing_knife",
   type: "spell",
+  kind: "active",
   cls: "rogue",
   only: "dagger",
   shapes: ["shot"], does: ["damage", "hits", "reach"],   // which runes work on it (engine/runes.js)

@@ -8,11 +8,11 @@ const { castAction } = await import("./s/engine/cast.js"), { st } = await import
 let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log("FAIL", m); } else console.log("ok  ", m); };
 const cost = (list, cls) => R.chainPrice(list, { res: C.CLASS[cls].res }).cost, S = (id) => get(id);
 // ---- the cost list of Dec 24
-for (const [cls, skill, was, now] of [["mage", "firebolt", 14, 21], ["vanguard", "ground_pound", 25, 38], ["barbarian", "rend", 15, 23], ["ranger", "volley", 20, 30], ["rogue", "venom_slash", 25, 38],
-  ["cleric", "smite", 10, 15], ["bard", "discord", 25, 38], ["summoner", "summon_wolf", 10, 15], ["necromancer", "bone_spear", 2, 3], ["fighter", "lunge", 1, 1]])
+for (const [cls, skill, was, now] of [["mage", "firebolt", 14, 21], ["vanguard", "shield_bash", 10, 15], ["barbarian", "headbutt", 10, 15], ["ranger", "volley", 20, 30], ["rogue", "shadow_strike", 20, 30],
+  ["cleric", "radiant_beam", 20, 30], ["bard", "discord", 25, 38], ["summoner", "summon_wolf", 10, 15], ["necromancer", "bone_spear", 2, 3], ["fighter", "lunge", 1, 1]])
   ok(cost([skill], cls) === was && cost(["empower", skill], cls) === now, `${cls}: ${skill} costs ${was}, with Empower ${now} (${cost([skill], cls)}, ${cost(["empower", skill], cls)})`);
 ok(cost(["empower", "homing", "firebolt"], "mage") === Math.ceil(14 * 1.9), "shares are added, then rounded up once (Empower + Homing on Firebolt: 27)");
-ok(cost(["quicken", "firebolt"], "mage") === 7 && cost(["quicken", "soul_siphon"], "necromancer") === 0.5, "Quicken halves the cost, down to half a soul");
+ok(cost(["quicken", "firebolt"], "mage") === 7 && cost(["quicken", "grave_chill"], "necromancer") === 0.5, "Quicken halves the cost, down to half a soul");
 ok(cost(["homing", "summon_wolf"], "summoner") === 10 && cost(["empower", "blink"], "mage") === 18, "a rune that does nothing on a skill costs nothing there");
 ok(cost(["harvest", "bone_spear"], "necromancer") === 3 && cost(["grave_gift", "bone_spear"], "necromancer") === 4, "Necromancer runes cost whole souls");
 ok(!R.runeFits(S("homing"), S("summon_wolf")) && !R.runeFits(S("ignite"), S("cleave")) && R.runeFits(S("ignite"), S("smite")) && !R.runeFits(S("tempo"), S("rend")), "Homing not on a summon, element runes only for casters, class runes only for their class");
@@ -59,7 +59,7 @@ const ok1 = await chain(["firebolt", "on_kill", "frost_nova"], "kill"), ok2 = aw
 ok(ok1.log.some((l) => l[3] === "slowness") && !ok2.log.some((l) => l[3] === "slowness"), "On Kill: Frost Nova only after a kill");
 // ---- a few class runes by the numbers
 const tp = await play(S("lunge"), [S("tempo")], "next"); ok(tp.after[0] === 0, `Tempo: the Cleave right after is free (${tp.after[0]})`);
-const bp = await play(S("rend"), [S("blood_price")], "group"); ok(bp.paid === 0 && bp.hp0 === 18, `Blood Price: no Rage, 1 heart (${bp.paid}, ${bp.hp0})`);
+const bp = await play(S("leap_slam"), [S("blood_price")], "group"); ok(bp.paid === 0 && bp.hp0 === 18, `Blood Price: no Rage, 1 heart (${bp.paid}, ${bp.hp0})`);
 const at = await play(S("firebolt"), [S("attune")], "next"), a0 = await play(S("firebolt"), [], "next"); ok(at.after[0] < a0.after[0], `Attune: Frost Nova right after costs ${at.after[0]}, not ${a0.after[0]}`);
 const ex = await play(S("smite"), [S("exorcism")], "weak2"), gr = await play(S("bone_spear"), [S("grave_gift")], "kill", { ticks: 60 });
 ok(gr.log.some((l) => /^risen/.test(l[1]) && l[2] === "spawn"), "Grave Gift: the mob it kills gets up as a risen");

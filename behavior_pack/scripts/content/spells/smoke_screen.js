@@ -2,6 +2,7 @@
 export default {
   id: "smoke_screen",
   type: "spell",
+  kind: "hybrid",
   cls: "rogue",
   only: "dagger",
   shapes: ["area"], does: ["hits", "radius", "lasts"], noRunes: ["linger"],   // which runes work on it (engine/runes.js)
@@ -9,6 +10,7 @@ export default {
   description: "Fill the whole place with smoke. Nobody sees you in it, and the mobs in it can't see at all. Your dagger hits from the smoke count as out of hiding.",
   level: 25,
   cost: 30,
+  charge: 4,
   canCast: (ctx) => (ctx.pressed || !ctx.running("smoke_screen") ? undefined : "~still there"),
   icon: { art16: true, glyph: [], colors: ["#7c7f8a", "#2b1d16"] },   // drawn with the bedrock-mob skill (scroll_icons_batch2)
   recipe: ["minecraft:paper", "minecraft:gunpowder", "minecraft:gunpowder", "minecraft:string"],

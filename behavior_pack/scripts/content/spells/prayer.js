@@ -2,6 +2,7 @@
 export default {
   id: "prayer",
   type: "spell",
+  kind: "hybrid",
   cls: "cleric",
   only: "sceptre",
   shapes: ["aid"], does: ["heal", "radius"], noRunes: ["steady"],   // which runes work on it (engine/runes.js)
@@ -10,6 +11,7 @@ export default {
   description: "Say a prayer, and you and your party around you are healed at once. Good on Hold right-click.",
   level: 10,
   cost: 25,
+  charge: 4,
   icon: { art16: true, glyph: [], colors: ["#ffd64f", "#d4372f"] },   // drawn in tools/scrolls_026.py
   recipe: ["minecraft:paper", "minecraft:gold_ingot"],
   stats: [{ icon: "heal", value: "3 hearts", caption: "healing" }, { icon: "area", value: "8 blocks", caption: "area" }],

@@ -2,6 +2,7 @@
 import { ItemStack, addMob, addPlayer, newWorld, problems, run, system, world } from "./strict.mjs";
 await import("./s/main.js");
 const reg = await import("./s/engine/registry.js"), C = await import("./s/engine/classes.js"), G = await import("./s/engine/gear.js"), P = await import("./s/engine/party.js");
+const { anywhere } = await import("./anywhere.mjs");
 const { castAction } = await import("./s/engine/cast.js"), { st, forget } = await import("./s/engine/state.js"), B = (await import("./s/engine/book_screen.js")).__test, HI = await import("./s/engine/hits.js"), { sleepMob } = await import("./s/engine/sleep.js");
 for (const d of reg.all()) d.level = 1;
 let fails = 0; const ok = (c, m) => { console.log(c ? "ok  " : "FAIL", m); if (!c) fails++; };
@@ -11,7 +12,7 @@ async function scene(id, act = "use", party = false) {
   const cls = reg.get(id).cls; w = newWorld({ wall: 40 }); await run(1); p = addPlayer("me"); w.players = [p]; for (const n of ["me", "a", "b"]) forget(n);
   if (party) p.dp["mcrpg:party"] = true;
   p.dp["mcrpg:class"] = cls; p.dp["mcrpg:prog"] = JSON.stringify({ [cls]: { lvl: 1, xp: 0 } }); p.dp["mcrpg:started"] = true; p.inv[0] = new ItemStack(WEAPON[cls]); p.getVelocity = () => ({ x: 0, y: 0, z: 0 });
-  const g = G.gearAt(p, "hand"); g.data.binds[act] = [id]; G.saveGear(p, { part: "hand", typeId: WEAPON[cls] }, g.data);
+  const g = G.gearAt(p, "hand"); g.data.binds[act] = [anywhere(id, act)]; G.saveGear(p, { part: "hand", typeId: WEAPON[cls] }, g.data);
   st(p).lastCast = -999; p.dp["mcrpg:mana"] = 100; C.setRes(p, cls, 1e6);
 }
 const other = (name, x, z, o = {}) => { const q = addPlayer(name, x, z); q.hp = q.max = 400; Object.assign(q, o); w.players.push(q); w.players = [...new Set(w.players)]; return q; };

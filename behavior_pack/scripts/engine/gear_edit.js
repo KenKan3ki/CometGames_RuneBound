@@ -5,6 +5,7 @@ import { carriedItems, giveItem, takeItem } from "./book.js";
 import { weaponClassOf } from "./classes.js";
 import { loadGear, saveGear } from "./gear.js";
 import { get } from "./registry.js";
+import { CHARGES, KIND_NAME, MAX_STRIKES, actionLabel, kindGoes } from "./config.js";
 import { SHAPE_NAME, idleRunes, runeFits, runeForClass } from "./runes.js";
 
 const isModifier = (def) => def?.type === "rune" && def.kind === "modifier";
@@ -12,14 +13,28 @@ const isSkill = (id) => !!id && get(id)?.type === "spell";
 /** The slots on screen: the open trigger's, or the seal sockets. */
 export const openSlots = (data, st) => (st.view === "seals" ? data.seals : data.binds[st.view]);
 
-/** Can this scroll, rune or seal go on this piece at all? */
-export function fitsGear(def, data) {
+/** Can this scroll, rune or seal go on this piece at all, or, for a scroll, on this trigger of it? */
+export function fitsGear(def, data, action) {
   if (!def) return true;
   if (def.type === "seal") return !def.goesOn || (def.goesOn === "weapon") === (data.part === "hand");
-  if (data.part !== "hand") return def.type === "rune" || !!def.armor;   // armor: runes, and skills made for armor
+  if (def.type === "spell" && !(action ? kindGoes(def.kind, action) : Object.keys(data.binds).some((a) => kindGoes(def.kind, a)))) return false;
+  if (data.part !== "hand") return true;
   const cls = weaponClassOf(data.typeId);
   if (def.type === "spell") return def.cls === cls;
   return runeForClass(def, cls);   // general runes fit any weapon, class runes only their class's, element runes only casters'
+}
+
+const GOES = { active: "a button of your weapon", strike: "your weapon's hits", guard: "armor", hybrid: "a button of your weapon, or armor" };
+/** Why a scroll or rune can't go on this trigger, or undefined: its kind, a third Strike, or a rune you pay for in hearts where nothing is paid. */
+export function kindRefusal(def, data, action) {
+  if (def.type === "rune") return def.costHealth && CHARGES[action] ? `${def.name} only works on a button` : undefined;
+  if (def.type !== "spell") return undefined;
+  if (!kindGoes(def.kind, action)) {
+    const hits = def.kind === "strike" && Object.keys(data.binds).find((a) => CHARGES[a] === "hits");
+    return hits ? `${def.name} is a Strike scroll: pick ${actionLabel(hits)}` : `${KIND_NAME[def.kind]} scrolls go on ${GOES[def.kind]}`;
+  }
+  const strikes = def.kind === "strike" ? Object.values(data.binds).flat().filter((id) => id && get(id)?.kind === "strike").length : 0;
+  return strikes >= MAX_STRIKES ? `${MAX_STRIKES} Strike scrolls at most on a weapon` : undefined;
 }
 
 /** Why this can't go in the open trigger (or the sockets), or undefined if it can. */
@@ -29,6 +44,8 @@ function refusal(def, data, st) {
     if (imbued) return `§4One imbue seal per item.§r Take ${get(imbued).name} out first.`;
     if (data.seals.includes(def.id)) return `§4This already has ${def.name}.`;
   }
+  const kind = st.view !== "seals" && kindRefusal(def, data, st.view);
+  if (kind) return `§4${kind}.`;
   const wrongPlace = (def.type === "seal") !== (st.view === "seals") || !fitsGear(def, data);
   const free = openSlots(data, st).slice(0, st.slotCount ?? 0).some((id) => !id);
   return wrongPlace || !free ? "§4Every slot is full.§r Take one out first." : undefined;
@@ -50,7 +67,7 @@ function place(player, st, b, def, change) {
 export function addItem(player, st, id) {
   const b = loadGear(player, st.ref), def = get(id);
   if (!b || !def) return;
-  if (isModifier(def) && st.view !== "seals" && placeRune(player, st, b, def)) return;
+  if (isModifier(def) && st.view !== "seals" && !kindRefusal(def, b.data, st.view) && placeRune(player, st, b, def)) return;
   const no = refusal(def, b.data, st);
   if (no) { st.msg = no; return; }
   const at = openSlots(b.data, st).findIndex((x) => !x), data = place(player, st, b, def, (d) => { openSlots(d, st)[at] = id; });
@@ -146,6 +163,6 @@ export function undo(player, st) {
 export function carriedFor(player, data, st) {
   const order = { spell: 0, rune: 1, seal: 2 }, isSeals = st.view === "seals";
   return [...carriedItems(player)]
-    .filter(([id]) => (get(id).type === "seal") === isSeals && fitsGear(get(id), data))
+    .filter(([id]) => (get(id).type === "seal") === isSeals && fitsGear(get(id), data, isSeals ? undefined : st.view))
     .sort((x, y) => (order[get(x[0]).type] - order[get(y[0]).type]) || x[0].localeCompare(y[0]));
 }

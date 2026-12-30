@@ -3,6 +3,7 @@
 import { ItemStack, addMob, addPlayer, newWorld, run, system, world } from "./runesim.mjs";
 await import("./s/main.js");
 const reg = await import("./s/engine/registry.js"), C = await import("./s/engine/classes.js"), G = await import("./s/engine/gear.js");
+const { anywhere } = await import("./anywhere.mjs");
 const { castAction } = await import("./s/engine/cast.js"), { st, forget } = await import("./s/engine/state.js"), { summon, minionsOf } = await import("./s/engine/summons.js");
 const H = await import("./s/engine/hunter.js"), S = await import("./s/engine/sleep.js");
 let bad = 0; const ok = (c, m) => { console.log(c ? "ok" : "FAIL", m); if (!c) bad++; };
@@ -14,7 +15,7 @@ const ARMOR = "static_step heavy_landing adrenaline pain_into_power steadfast ca
 ok(NEW.length === 50 && NEW.every((id) => reg.get(id)?.type === "spell"), "50 new skills load");
 for (const c of Object.keys(WEAPON)) { const l = NEW.map(reg.get).filter((d) => d.cls === c); if (l.length !== 5) ok(false, `${c}: ${l.length} new skills`); }
 ok(NEW.every((id) => LV[id] >= 11 && LV[id] <= 24), "all for levels 11 to 24");
-ok(NEW.filter((id) => reg.get(id).armor).sort().join() === [...ARMOR].sort().join(), `${ARMOR.length} go on armor too`);
+ok(NEW.filter((id) => reg.get(id).kind === "guard").sort().join() === [...ARMOR].sort().join(), `${ARMOR.length} go on armor too`);
 const twin = {}; for (const d of reg.all()) if (d.recipe) { const k = [...d.recipe].sort().join(); (twin[k] ??= []).push(d.id); }
 ok(Object.values(twin).every((l) => l.length === 1), `no two scrolls, runes or seals share a recipe ${Object.values(twin).filter((l) => l.length > 1).join(" / ")}`);
 
@@ -28,8 +29,8 @@ async function scene(id, where = "use", { wall = 40, hp = 20 } = {}) {
   p.inv[0] = new ItemStack(WEAPON[cls]); p.getVelocity = () => ({ x: 0, y: 0, z: 0 });
   s = st(p); s.lastCast = -999; s.lastTech = -999; p.dp["mcrpg:mana"] = 100; C.setRes(p, cls, cls === "summoner" ? 80 : 1e6);
   if (where.startsWith("armor:")) {
-    p.eq.Chest = new ItemStack("minecraft:iron_chestplate"); const g = G.gearAt(p, "chest"); g.data.binds[where.slice(6)] = [id]; G.saveGear(p, { part: "chest", typeId: "minecraft:iron_chestplate" }, g.data);
-  } else { const g = G.gearAt(p, "hand"); g.data.binds[where] = [id]; G.saveGear(p, { part: "hand", typeId: WEAPON[cls] }, g.data); }
+    p.eq.Chest = new ItemStack("minecraft:iron_chestplate"); const g = G.gearAt(p, "chest"); g.data.binds[where.slice(6)] = [anywhere(id, where.slice(6))]; G.saveGear(p, { part: "chest", typeId: "minecraft:iron_chestplate" }, g.data);
+  } else { const g = G.gearAt(p, "hand"); g.data.binds[where] = [anywhere(id, where)]; G.saveGear(p, { part: "hand", typeId: WEAPON[cls] }, g.data); }
   return d;
 }
 const full = (id) => (reg.get(id).cls === "summoner" ? 80 : C.getRes(p));
@@ -106,7 +107,6 @@ await scene("last_rites", "armor:kill", { hp: 10 }); C.setRes(p, "cleric", 10); 
 // ---- Bard
 await scene("song_of_tides"); a = addMob("a", 0, 4); L = await go("use", 60); ok(fx(L, "me", "conduit_power") && E.marksOf(a).has("wet"), "Song of Tides: Conduit Power, and mobs near you are Wet");
 await scene("song_of_road"); L = await go("use", 130); const calmRun = fx(L, "me", "speed")?.join(), fed = !!fx(L, "me", "saturation"); s.lastCombat = system.currentTick; t0 = w.log.length; await run(60); ok(calmRun === "50,1" && fed && !fx(w.log.slice(t0), "me", "speed"), "Song of the Road: Speed II and food, and it rests in a fight");
-await scene("song_of_tides", "hit_mob"); a = addMob("a", 0, 2.4, { max: 90 }); await hit(a, 1, 25); const on = SG.isPlaying(p, "song_of_tides"); await hit(a, 1, 25); ok(on && SG.isPlaying(p, "song_of_tides"), "a song on Hit a mob starts, and the next swing doesn't stop it");
 await scene("power_chord"); a = addMob("a", 1, 7); b = addMob("b", 5, 3); L = await go(); ok(near(dmg(L, "a"), 6) && kb(L, "a")?.[5] >= 0.6 && !got(L, "b"), `Power Chord: ${dmg(L, "a")} in front, nothing at the side`);
 await scene("metronome"); a = addMob("a", 0, 2.4, { max: 200 }); { await go("use", 39); L = await hit(a, 2, 1); const beat = dmg(L, "a"); await run(9); a.guard = -99; L = await hit(a, 2, 1); const off = dmg(L, "a"); const g = G.gearAt(p, "hand"); g.data.binds.use_sneak = ["discord"]; G.saveGear(p, { part: "hand", typeId: "mcrpg:guitar" }, g.data); await run(9); a.guard = -99; const x = await go("use_sneak", 8); await run(3); a.guard = -99; const y = await go("use_sneak", 8);
   ok(near(beat, 4) && near(off, 2) && dmg(x, "a") > dmg(y, "a") * 1.4, `Metronome: a swing of 2 deals ${beat} on the beat, ${off} off it; Discord ${dmg(x, "a")} and ${dmg(y, "a")}`); }

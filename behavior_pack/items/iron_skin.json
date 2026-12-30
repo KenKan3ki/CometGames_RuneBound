@@ -5,7 +5,7 @@
       "identifier": "mcrpg:iron_skin",
       "menu_category": {
         "category": "items",
-        "group": "mcrpg:itemGroup.name.scrolls_vanguard"
+        "group": "mcrpg:itemGroup.name.scrolls_vanguard_hybrid"
       }
     },
     "components": {

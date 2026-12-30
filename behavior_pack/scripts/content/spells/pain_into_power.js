@@ -2,21 +2,21 @@
 export default {
   id: "pain_into_power",
   type: "spell",
+  kind: "guard",
   cls: "barbarian",
   only: "axe",
-  armor: true,   // goes on armor too (gear_edit.js)
   shapes: ["aid"], does: [], noRunes: ["quicken", "steady"],   // which runes work on it (engine/runes.js)
   name: "Pain Into Power",
-  description: "Each hit you take fills your Rage a little more. Made for armor, on Get hurt. On another trigger, it waits for the next hit you take.",
+  description: "Each hit you take fills your Rage a little more. Best on Get hurt.",
   level: 11,
-  cost: 0,
+  charge: 2,
   canCast: (ctx) => (ctx.trigger !== "hurt" && ctx.stillOn("nextHurt", "pain") > 0 ? (ctx.pressed ? "Already waiting for a hit" : "~already waiting") : undefined),
   icon: { art16: true, glyph: [], colors: ["#8e1a1a", "#f0821e"] },   // drawn with the bedrock-mob skill (scroll_icons_batch2)
   recipe: ["minecraft:paper", "minecraft:redstone", "minecraft:redstone"],
   stats: [{ icon: "mana", value: "5 rage", caption: "each hit" }, { icon: "time", value: "10 sec", caption: "it waits" }],
   tools: {
     axe: {
-      text: "A hit from a mob gives you 5 Rage on top of the usual. On a weapon, it's the next hit within 10 seconds.",
+      text: "A hit from a mob gives you 5 Rage on top of the usual. On another trigger, it's the next hit within 10 seconds.",
       cast(ctx) {
         const { v } = ctx, red = [0.9, 0.15, 0.08];
         const rage = () => {

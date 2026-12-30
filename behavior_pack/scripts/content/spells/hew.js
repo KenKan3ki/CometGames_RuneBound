@@ -2,6 +2,7 @@
 export default {
   id: "hew",
   type: "spell",
+  kind: "active",
   cls: "barbarian",
   only: "axe",
   shapes: ["area"], does: ["damage", "hits", "reach"],   // which runes work on it (engine/runes.js)

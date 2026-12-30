@@ -2,6 +2,7 @@
 export default {
   id: "shieldbreaker",
   type: "spell",
+  kind: "active",
   cls: "vanguard",
   only: "mace",
   shapes: ["strike"], does: ["damage", "hits", "reach"],   // which runes work on it (engine/runes.js)

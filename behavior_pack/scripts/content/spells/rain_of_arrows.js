@@ -2,6 +2,7 @@
 export default {
   id: "rain_of_arrows",
   type: "spell",
+  kind: "active",
   cls: "ranger",
   only: "bow",
   shapes: ["area"], does: ["damage", "hits", "radius", "reach"],   // which runes work on it (engine/runes.js)

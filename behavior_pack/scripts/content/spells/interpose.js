@@ -2,6 +2,7 @@
 export default {
   id: "interpose",
   type: "spell",
+  kind: "active",
   cls: "vanguard",
   only: "mace",
   shapes: ["move", "aid"], does: ["reach", "lasts"],   // which runes work on it (engine/runes.js)

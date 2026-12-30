@@ -2,15 +2,15 @@
 export default {
   id: "divine_shield",
   type: "spell",
+  kind: "guard",
   cls: "cleric",
   only: "sceptre",
-  armor: true,   // goes on armor too (gear_edit.js)
   shapes: ["aid"], does: ["lasts"], noRunes: ["twin"],   // which runes work on it (engine/runes.js)
   element: "holy",
   name: "Divine Shield",
-  description: "A ball of golden light closes around you, and for a moment the world can't touch you. Made for armor, on Low health.",
+  description: "A ball of golden light closes around you, and for a moment the world can't touch you. Best on Low health.",
   level: 47,
-  cost: 60,
+  charge: 7,
   canCast: (ctx) => (!ctx.inTrouble ? "~you're fine" : ctx.pressed || !ctx.running("divine_shield") ? undefined : "~still closed"),
   icon: { art16: true, glyph: [], colors: ["#ffd64f", "#fffdf4"] },   // drawn with the bedrock-mob skill (scroll_icons_batch5)
   recipe: ["minecraft:paper", "minecraft:gold_block", "minecraft:glass"],

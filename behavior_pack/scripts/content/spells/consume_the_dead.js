@@ -2,6 +2,7 @@
 export default {
   id: "consume_the_dead",
   type: "spell",
+  kind: "active",
   cls: "necromancer",
   only: "scythe",
   shapes: ["aid"], does: ["heal"], noRunes: ["steady", "twin", "blood_price", "quicken"],   // which runes work on it (engine/runes.js)

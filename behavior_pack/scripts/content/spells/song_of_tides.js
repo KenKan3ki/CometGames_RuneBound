@@ -2,6 +2,7 @@
 export default {
   id: "song_of_tides",
   type: "spell",
+  kind: "active",
   cls: "bard",
   only: "instrument",
   shapes: ["song"], does: ["radius"],   // which runes work on it (engine/runes.js)
@@ -22,7 +23,7 @@ export default {
   stats: [{ icon: "area", value: "8 blocks", caption: "area" }],
   tools: {
     instrument: {
-      text: "Starting it costs 5 Inspiration, then it uses 1 Inspiration a second. You and your party within 8 blocks get Conduit Power: under water you breathe, see clearly and dig faster. If no party member is near you, hostile mobs within 6 blocks stay Wet, and a fire on them goes out. On Hit a mob, it plays until your Inspiration runs out.",
+      text: "Starting it costs 5 Inspiration, then it uses 1 Inspiration a second. You and your party within 8 blocks get Conduit Power: under water you breathe, see clearly and dig faster. If no party member is near you, hostile mobs within 6 blocks stay Wet, and a fire on them goes out.",
       cast(ctx) {
         if (ctx.song("song_of_tides") === "playing") return undefined;
         ctx.sound("note.iron_xylophone", ctx.player.location, { volume: 0.8, pitch: 0.8 });

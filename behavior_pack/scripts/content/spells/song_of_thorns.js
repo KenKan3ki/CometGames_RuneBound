@@ -2,6 +2,7 @@
 export default {
   id: "song_of_thorns",
   type: "spell",
+  kind: "active",
   cls: "bard",
   only: "instrument",
   shapes: ["song"], does: ["radius"],   // which runes work on it (engine/runes.js)
@@ -22,7 +23,7 @@ export default {
   stats: [{ icon: "damage", value: "1 heart", caption: "each hit" }, { icon: "area", value: "8 blocks", caption: "area" }],
   tools: {
     instrument: {
-      text: "Starting it costs 10 Inspiration, then it uses 3 Inspiration a second. Each time something hits you or a party member within 8 blocks, it takes 1 heart, archers too. On Hit a mob, it plays until your Inspiration runs out.",
+      text: "Starting it costs 10 Inspiration, then it uses 3 Inspiration a second. Each time something hits you or a party member within 8 blocks, it takes 1 heart, archers too.",
       cast(ctx) {
         if (ctx.song("song_of_thorns") === "playing") return undefined;
         ctx.sound("note.bit", ctx.player.location, { volume: 0.6, pitch: 0.7 });

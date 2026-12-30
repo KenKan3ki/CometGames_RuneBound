@@ -3,6 +3,7 @@
 export default {
   id: "whirlwind",
   type: "spell",
+  kind: "hybrid",
   cls: "fighter",
   only: "sword",
   shapes: ["strike", "area"], does: ["damage", "hits", "radius"],   // which runes work on it (engine/runes.js)
@@ -10,6 +11,7 @@ export default {
   description: "Spin around and hit every mob near you. Good on Crouch + right-click, in place of Cleave.",
   level: 8,          // the class level that unlocks it (the scroll is given then; it can also be crafted)
   cost: 2,
+  charge: 5,
   icon: { glyph: ["..####..", ".#....#.", "#..++..#", "#.+..+.#", "#.+..+.#", "#..++..#", ".#....#.", "..####.."], colors: ["#495057", "#dee2e6"] },
   recipe: ["minecraft:paper", "minecraft:iron_ingot", "minecraft:string", "minecraft:feather"],
   stats: [{ icon: "damage", value: "3 hearts", caption: "damage" }, { icon: "area", value: "3.5 blocks", caption: "area" }],

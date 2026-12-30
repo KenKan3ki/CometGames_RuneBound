@@ -2,14 +2,14 @@
 export default {
   id: "escape_artist",
   type: "spell",
+  kind: "guard",
   cls: "rogue",
   only: "dagger",
-  armor: true,   // goes on armor too (gear_edit.js)
   shapes: ["move"], does: ["reach"],   // which runes work on it (engine/runes.js)
   name: "Escape Artist",
-  description: "A puff of smoke, and you're gone. Nothing holds you or slows you any more. Made for armor, on Low health.",
+  description: "A puff of smoke, and you're gone. Nothing holds you or slows you any more. Best on Low health.",
   level: 27,
-  cost: 20,
+  charge: 4,
   noSplit: true,
   canCast: (ctx) => (ctx.inTrouble ? undefined : "~you're fine"),
   icon: { art16: true, glyph: [], colors: ["#8b9199", "#fffdf4"] },   // drawn with the bedrock-mob skill (scroll_icons_batch2)

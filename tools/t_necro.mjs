@@ -32,6 +32,7 @@ await import("./s/main.js");
 const reg = await import("./s/engine/registry.js");
 const C = await import("./s/engine/classes.js");
 const G = await import("./s/engine/gear.js");
+const { anywhere } = await import("./anywhere.mjs");
 const { castAction } = await import("./s/engine/cast.js");
 const { toolOf, SCYTHES } = await import("./s/engine/config.js");
 const N = await import("./s/engine/necro.js");
@@ -40,7 +41,7 @@ let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log("FAIL", m); } e
 for (const d of reg.all()) d.level = 1;
 const tick = (n) => run(n);
 const SCY = "mcrpg:scythe";
-const hold = (action, ids, id = SCY) => { inv[0] = new ItemStack(id); const g = G.gearAt(p, "hand"); g.data.binds[action] = ids; G.saveGear(p, { part: "hand", typeId: id }, g.data); };
+const hold = (action, ids, id = SCY) => { inv[0] = new ItemStack(id); const g = G.gearAt(p, "hand"); g.data.binds[action] = anywhere(ids, action); G.saveGear(p, { part: "hand", typeId: id }, g.data); };
 const souls = () => C.getRes(p, "necromancer");
 const aimAt = (t) => { const d = { x: t.x, y: t.y + 0.9 - 65.6, z: t.z }, l = Math.hypot(d.x, d.y, d.z); return { x: d.x / l, y: d.y / l, z: d.z / l }; };
 const die = (id, typeId, loc, killer = p) => N.onMobDeath({ id, typeId, location: loc, dimension: dim, isValid: false }, { damagingEntity: killer });
@@ -65,7 +66,7 @@ p.getViewDirection = () => aimAt(z.location);
 hold("use", ["soul_siphon"]); C.setRes(p, "necromancer", 5); let k0 = log.dmg.length; health.currentValue = 10;
 await tick(25); castAction(p, "use"); await tick(2);
 const hitS = log.dmg.slice(k0).find((x) => x[0] === "z" && typeof x[1] === "number");
-ok(hitS && hitS[1] >= 4 && health.currentValue > 10 && souls() === 4, `Soul Siphon hits for ${hitS?.[1]}, heals you to ${health.currentValue}, costs 1 (${souls()})`);
+ok(hitS && hitS[1] >= 4 && health.currentValue > 10 && souls() === 5, `Soul Siphon hits for ${hitS?.[1]}, heals you to ${health.currentValue}, costs nothing (${souls()})`);
 
 // Raise Dead: needs a fresh kill; the risen is tamed to you, a skeleton comes back as an archer.
 hold("use", ["raise_dead"]); C.setRes(p, "necromancer", 10); N._deaths.length = 0; msgs.length = 0;
@@ -113,7 +114,7 @@ const TIERS = ["wooden", "stone", "copper", "", "golden", "diamond", "netherite"
 ok(TIERS.every((id) => SCYTHES[id] && C.weaponClassOf(id) === "necromancer" && toolOf(id) === "scythe" && C.isCasterWeapon(id)), "7 scythe tiers (and John's relic scythes, checked above), all the Necromancer's");
 p.getViewDirection = () => aimAt(z.location); hold("use", ["soul_siphon"], "mcrpg:netherite_scythe"); C.setRes(p, "necromancer", 10);
 await tick(25); k0 = log.dmg.length; castAction(p, "use"); await tick(2);
-ok(log.dmg.slice(k0).some((x) => x[0] === "z" && typeof x[1] === "number") && souls() === 9, "a Netherite Scythe casts Soul Siphon like the iron one");
+ok(log.dmg.slice(k0).some((x) => x[0] === "z" && typeof x[1] === "number") && souls() === 10, "a Netherite Scythe casts Soul Siphon like the iron one");
 
 // Swapping class sends your risen back to dust.
 C.setClass(p, "mage"); await tick(21);

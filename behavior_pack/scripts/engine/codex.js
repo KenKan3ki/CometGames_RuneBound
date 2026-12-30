@@ -18,7 +18,7 @@ export const progressBar = (got, of) => `textures/spellbook/bars/prog_${of ? Mat
 /** Rarity by mana cost: cheap scrolls turn up often, the big ones are rare. Colours read on parchment. */
 export function rarityOf(def) {
   if (!def || def.type === "seal") return undefined;
-  const c = def.type === "rune" ? (def.costShare ?? 0.25) * 20 : def.cost ?? 0;   // runes: by the share they add
+  const c = def.type === "rune" ? (def.costShare ?? 0.25) * 20 : def.cost ?? (def.charge ?? 0) * 4;   // runes: by the share they add; Strike and Guard: by how much sets them off
   const tiers = def.type === "spell" ? [14, 24, 35] : [6, 12, 20];
   const k = c <= tiers[0] ? 0 : c <= tiers[1] ? 1 : c <= tiers[2] ? 2 : 3;
   return [{ name: "Common", color: "§8" }, { name: "Rare", color: "§1" }, { name: "Epic", color: "§5" }, { name: "Legendary", color: "§4" }][k];
@@ -28,8 +28,8 @@ export function rarityOf(def) {
 export const units = (cls, n = 2) => unitName(resOf(cls).unit, n);
 /** The unit a scroll's cost is in. */
 export const defUnits = (def, n = 2) => (def?.cls ? units(def.cls, n) : "mana");
-/** 0.15.1: what a skill costs, in words. Songs cost a little to start; Finale spends all you have. */
-export const costLabel = (def) => def.costText ?? (def.song ? `${def.song.start} ${defUnits(def, def.song.start)} to start`
+/** 0.15.1: what a skill costs, in words. Strike and Guard scrolls pay in hits, or in what you go through (charge.js). Songs cost a little to start; Finale spends all you have. */
+export const costLabel = (def) => def.costText ?? (def.kind === "strike" ? `${def.charge} hits` : def.kind === "guard" ? "on armor" : undefined) ?? (def.song ? `${def.song.start} ${defUnits(def, def.song.start)} to start`
   : `${def.cost ?? 0} ${defUnits(def, def.cost ?? 0)}`);
 
 /** The line one tool's version of a spell shows (the same text the page used to list). */

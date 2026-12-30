@@ -2,6 +2,7 @@
 export default {
   id: "frost_nova",
   type: "spell",
+  kind: "hybrid",
   cls: "mage",
   only: "wand",
   shapes: ["area"], does: ["damage", "hits", "radius"], noRunes: ["frostbite"],   // which runes work on it (engine/runes.js)
@@ -10,6 +11,7 @@ export default {
   description: "Frost bursts out around you. It hurts and slows every mob close to you.",
   level: 4,          // the class level that unlocks it (the scroll is given then; it can also be crafted)
   cost: 20,
+  charge: 4,
   icon: { glyph: ["#..#..#.", ".#.#.#..", "..+#+...", "###+###.", "..+#+...", ".#.#.#..", "#..#..#.", "........"], colors: ["#1c7ed6", "#d0ebff"] },
   recipe: ["minecraft:paper", "minecraft:snowball", "minecraft:snowball"],
   stats: [{ icon: "damage", value: "2 hearts", caption: "damage" }, { icon: "time", value: "4 sec", caption: "slowed" }, { icon: "area", value: "5 blocks", caption: "area" }],

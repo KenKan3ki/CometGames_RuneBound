@@ -2,6 +2,7 @@
 export default {
   id: "explosive_bolt",
   type: "spell",
+  kind: "active",
   cls: "ranger",
   only: "bow",
   shapes: ["shot", "area"], does: ["damage", "hits", "radius"], noRunes: ["pierce", "ricochet", "linger"],   // which runes work on it (engine/runes.js)

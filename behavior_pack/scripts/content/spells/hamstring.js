@@ -2,13 +2,14 @@
 export default {
   id: "hamstring",
   type: "spell",
+  kind: "strike",
   cls: "fighter",
   only: "sword",
   shapes: ["strike"], does: ["damage", "hits", "lasts"],   // which runes work on it (engine/runes.js)
   name: "Hamstring",
-  description: "Stay on one mob, and your third hit cuts its legs from under it. Made for Hit a mob.",
+  description: "Stay on one mob, and your hits cut its legs from under it.",
   level: 22,
-  cost: 1,
+  charge: 6,
   canCast: (ctx) => { const e = ctx.foe(4, 0.5); return e && ctx.hitsOn(e) >= 3 ? undefined : ctx.pressed ? "Hit the same mob 3 times first" : "~waits for the third hit"; },
   icon: { art16: true, glyph: [], colors: ["#d4372f", "#94612f"] },   // drawn with the bedrock-mob skill (scroll_icons_batch2)
   recipe: ["minecraft:paper", "minecraft:iron_ingot", "minecraft:string"],

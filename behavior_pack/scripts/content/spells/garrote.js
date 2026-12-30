@@ -2,6 +2,7 @@
 export default {
   id: "garrote",
   type: "spell",
+  kind: "active",
   cls: "rogue",
   only: "dagger",
   shapes: ["strike"], does: ["damage", "hits", "lasts"], noRunes: ["opener"],   // which runes work on it (engine/runes.js)

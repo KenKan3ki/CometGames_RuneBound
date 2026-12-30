@@ -5,7 +5,7 @@
       "identifier": "mcrpg:guiding_hand",
       "menu_category": {
         "category": "items",
-        "group": "mcrpg:itemGroup.name.scrolls_cleric"
+        "group": "mcrpg:itemGroup.name.scrolls_cleric_guard"
       }
     },
     "components": {

@@ -2,6 +2,7 @@
 export default {
   id: "blood_oath",
   type: "spell",
+  kind: "active",
   cls: "barbarian",
   only: "axe",
   shapes: ["aid"], does: ["lasts"], noRunes: ["blood_price"],   // which runes work on it (engine/runes.js)

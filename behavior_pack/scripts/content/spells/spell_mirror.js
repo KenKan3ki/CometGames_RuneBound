@@ -2,15 +2,16 @@
 export default {
   id: "spell_mirror",
   type: "spell",
+  kind: "hybrid",
   cls: "mage",
   only: "wand",
-  armor: true,   // goes on armor too (gear_edit.js)
   shapes: ["aid"], does: ["radius", "lasts"],   // which runes work on it (engine/runes.js)
   element: "arcane",
   name: "Spell Mirror",
-  description: "A mirror of light turns around you. Arrows, fireballs and other shots that come near it fly back to whoever shot them. Made for armor, on Get hurt.",
+  description: "A mirror of light turns around you. Arrows, fireballs and other shots that come near it fly back to whoever shot them. Good on Get hurt.",
   level: 35,
   cost: 25,
+  charge: 4,
   canCast: (ctx) => (ctx.pressed || !ctx.running("mirror") ? undefined : "~still up"),
   icon: { art16: true, glyph: [], colors: ["#ccacff", "#7d50d0"] },   // drawn with the bedrock-mob skill (scroll_icons_batch4)
   recipe: ["minecraft:paper", "minecraft:glass_pane", "minecraft:amethyst_shard"],

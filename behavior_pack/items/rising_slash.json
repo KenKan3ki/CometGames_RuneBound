@@ -5,7 +5,7 @@
       "identifier": "mcrpg:rising_slash",
       "menu_category": {
         "category": "items",
-        "group": "mcrpg:itemGroup.name.scrolls_fighter"
+        "group": "mcrpg:itemGroup.name.scrolls_fighter_active"
       }
     },
     "components": {

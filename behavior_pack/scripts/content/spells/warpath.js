@@ -2,6 +2,7 @@
 export default {
   id: "warpath",
   type: "spell",
+  kind: "active",
   cls: "barbarian",
   only: "axe",
   shapes: ["aid", "move"], does: ["lasts"],   // which runes work on it (engine/runes.js)

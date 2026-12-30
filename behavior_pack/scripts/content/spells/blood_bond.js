@@ -2,15 +2,15 @@
 export default {
   id: "blood_bond",
   type: "spell",
+  kind: "guard",
   cls: "summoner",
   only: "staff",
-  armor: true,   // goes on armor too (gear_edit.js)
   shapes: ["aid"], does: ["heal"], noRunes: ["quicken", "pact", "steady"],   // which runes work on it (engine/runes.js)
   element: "nature",
   name: "Blood Bond",
-  description: "When you kill a mob, the minion that needs it most gets health back. Made for armor, on Kill a mob. On a weapon, use it right after a kill.",
+  description: "When you kill a mob, the minion that needs it most gets health back. Best on Kill a mob.",
   level: 9,
-  cost: 0,
+  charge: 2,
   canCast: (ctx) => (!ctx.hurtMinion() ? "None of your minions is hurt" : ctx.freshKill() ? undefined : "No fresh kill"),
   icon: { art16: true, glyph: [], colors: ["#d4372f", "#2aaab4"] },   // drawn in tools/scrolls_026.py
   recipe: ["minecraft:paper", "minecraft:redstone", "minecraft:slime_ball"],

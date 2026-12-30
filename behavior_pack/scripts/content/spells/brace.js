@@ -2,14 +2,14 @@
 export default {
   id: "brace",
   type: "spell",
+  kind: "guard",
   cls: "vanguard",
   only: "mace",
-  armor: true,   // goes on armor too (gear_edit.js)
   shapes: ["aid"], does: ["lasts"],   // which runes work on it (engine/runes.js)
   name: "Brace",
-  description: "Dig your heels in: you take less damage for a moment. Made for armor, on Get hurt, so the first hit softens the next ones.",
+  description: "Dig your heels in: you take less damage for a moment. Best on Get hurt, so the first hit softens the next ones.",
   level: 5,
-  cost: 10,
+  charge: 3,
   icon: { art16: true, glyph: [], colors: ["#7c7f8a", "#3a76d0"] },   // drawn in tools/scrolls_026.py
   recipe: ["minecraft:paper", "minecraft:iron_nugget", "minecraft:iron_nugget"],
   stats: [{ icon: "time", value: "3 sec", caption: "resistance" }],

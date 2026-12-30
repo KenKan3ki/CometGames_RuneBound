@@ -2,6 +2,7 @@
 export default {
   id: "dissonance",
   type: "spell",
+  kind: "active",
   cls: "bard",
   only: "instrument",
   shapes: ["area"], does: ["damage", "hits", "radius", "lasts"], noRunes: ["force", "pull", "linger"],   // which runes work on it (engine/runes.js)

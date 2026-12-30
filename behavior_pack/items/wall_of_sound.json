@@ -5,7 +5,7 @@
       "identifier": "mcrpg:wall_of_sound",
       "menu_category": {
         "category": "items",
-        "group": "mcrpg:itemGroup.name.scrolls_bard"
+        "group": "mcrpg:itemGroup.name.scrolls_bard_hybrid"
       }
     },
     "components": {

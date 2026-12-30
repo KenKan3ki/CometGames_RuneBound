@@ -2,6 +2,7 @@
 export default {
   id: "resurrection",
   type: "spell",
+  kind: "active",
   cls: "cleric",
   only: "sceptre",
   shapes: ["aid"], does: ["reach"], noRunes: ["twin", "steady"],   // which runes work on it (engine/runes.js)

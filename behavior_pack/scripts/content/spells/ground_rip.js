@@ -2,6 +2,7 @@
 export default {
   id: "ground_rip",
   type: "spell",
+  kind: "active",
   cls: "barbarian",
   only: "axe",
   shapes: ["shot", "area"], does: ["damage", "hits", "reach", "radius"],   // which runes work on it (engine/runes.js)

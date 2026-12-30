@@ -2,14 +2,14 @@
 export default {
   id: "hunters_rhythm",
   type: "spell",
+  kind: "guard",
   cls: "ranger",
   only: "bow",
-  armor: true,   // goes on armor too (gear_edit.js)
   shapes: ["aid"], does: [], noRunes: ["quicken"],   // which runes work on it (engine/runes.js)
   name: "Hunter's Rhythm",
-  description: "Breathe out after a kill and get some Focus back for the next shot. Made for armor, on Kill a mob. On a bow, use it right after a kill.",
+  description: "Breathe out after a kill and get some Focus back for the next shot. Best on Kill a mob.",
   level: 18,
-  cost: 0,
+  charge: 2,
   canCast: (ctx) => (ctx.freshKill() ? undefined : "No fresh kill"),
   icon: { art16: true, glyph: [], colors: ["#55a036", "#b4e470"] },   // drawn with the bedrock-mob skill (scroll_icons_batch2)
   recipe: ["minecraft:paper", "minecraft:arrow", "minecraft:leather"],

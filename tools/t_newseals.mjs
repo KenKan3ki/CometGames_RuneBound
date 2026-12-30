@@ -5,6 +5,7 @@ const DUR = 1000; globalThis.__durable = { "minecraft:iron_sword": DUR, "minecra
 const errors = []; const warn = console.warn; console.warn = (t) => errors.push(String(t));
 await import("./s/main.js");
 const { all, get } = await import("./s/engine/registry.js"), G = await import("./s/engine/gear.js"), C = await import("./s/engine/classes.js"), H = await import("./s/engine/hits.js");
+const { anywhere } = await import("./anywhere.mjs");
 const { castAction } = await import("./s/engine/cast.js"), { st } = await import("./s/engine/state.js"), { fitsGear } = await import("./s/engine/gear_edit.js"), P = await import("./s/engine/party.js");
 const { marksOf } = await import("./s/engine/elements.js"), { tryImbue } = await import("./s/engine/imbue.js"), S = await import("./s/engine/summons.js");
 (await import("./s/engine/helper_hits.js")).__test.rest = true;
@@ -13,7 +14,7 @@ const near = (a, b, e = 0.02) => Math.abs(a - b) <= e;
 const WEAPON = { mage: "mcrpg:wand", fighter: "minecraft:iron_sword", vanguard: "minecraft:mace", barbarian: "minecraft:iron_axe", rogue: "mcrpg:dagger", cleric: "mcrpg:sceptre", bard: "mcrpg:guitar", summoner: "mcrpg:summoning_staff", necromancer: "mcrpg:scythe", ranger: "minecraft:bow" };
 let nth = 0, p, W;
 const SLOT = { chest: "Chest", feet: "Feet", head: "Head" };
-const put = (type, part, seals, binds = {}) => { const s = new ItemStack(type), d = G.readGear(s, part); seals.forEach((x, i) => { d.seals[i] = x; }); for (const [a, l] of Object.entries(binds)) l.forEach((x, i) => { d.binds[a][i] = x; }); G.writeGear(s, d); return s; };
+const put = (type, part, seals, binds = {}) => { const s = new ItemStack(type), d = G.readGear(s, part); seals.forEach((x, i) => { d.seals[i] = x; }); for (const [a, l] of Object.entries(binds)) anywhere(l, a).forEach((x, i) => { d.binds[a][i] = x; }); G.writeGear(s, d); return s; };
 /** A fresh world with one player of a class. weapon / chest / feet: the seals on each. */
 async function start(cls = "fighter", { weapon = [], chest, feet, binds } = {}) {
   W = newWorld(); W.dim.spawnItem = (stack, at) => drop(stack, at); W.items = []; p = addPlayer(`p${++nth}`);

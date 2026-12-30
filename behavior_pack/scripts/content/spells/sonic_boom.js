@@ -2,6 +2,7 @@
 export default {
   id: "sonic_boom",
   type: "spell",
+  kind: "active",
   cls: "bard",
   only: "instrument",
   shapes: ["shot"], does: ["damage", "hits", "reach"], noRunes: ["pierce", "ricochet"],   // which runes work on it (engine/runes.js)

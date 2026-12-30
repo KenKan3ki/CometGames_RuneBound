@@ -2,13 +2,14 @@
 export default {
   id: "venom_slash",
   type: "spell",
+  kind: "strike",
   cls: "rogue",
   only: "dagger",
   shapes: ["strike", "area"], does: ["damage", "hits", "radius"],   // which runes work on it (engine/runes.js)
   name: "Venom Slash",
-  description: "A quick slash that poisons every mob in front of you. Good on Hit a mob.",
+  description: "A quick slash that poisons every mob in front of you.",
   level: 2,
-  cost: 25,
+  charge: 5,
   icon: { art16: true, glyph: [], colors: ["#4f9a3a", "#c4cbd2"] },
   recipe: ["minecraft:paper", "minecraft:spider_eye"],
   stats: [{ icon: "damage", value: "1 heart", caption: "damage" }, { icon: "time", value: "5 sec", caption: "poisoned" }, { icon: "area", value: "3 blocks", caption: "area" }],

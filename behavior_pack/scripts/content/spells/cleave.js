@@ -2,6 +2,7 @@
 export default {
   id: "cleave",
   type: "spell",
+  kind: "active",
   cls: "fighter",
   only: "sword",
   shapes: ["strike", "area"], does: ["damage", "hits", "radius"],   // which runes work on it (engine/runes.js)

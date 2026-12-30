@@ -5,7 +5,7 @@
       "identifier": "mcrpg:engage_leap",
       "menu_category": {
         "category": "items",
-        "group": "mcrpg:itemGroup.name.scrolls_vanguard"
+        "group": "mcrpg:itemGroup.name.scrolls_vanguard_active"
       }
     },
     "components": {

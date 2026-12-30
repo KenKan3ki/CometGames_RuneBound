@@ -2,6 +2,7 @@
 export default {
   id: "crescent_wave",
   type: "spell",
+  kind: "active",
   cls: "fighter",
   only: "sword",
   shapes: ["shot"], does: ["damage", "hits", "reach"], noRunes: ["pierce", "ricochet", "homing"],   // which runes work on it (engine/runes.js)

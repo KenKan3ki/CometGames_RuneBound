@@ -2,6 +2,7 @@
 export default {
   id: "fetch",
   type: "spell",
+  kind: "active",
   cls: "summoner",
   only: "staff",
   shapes: ["summon"], does: [],   // which runes work on it (engine/runes.js)

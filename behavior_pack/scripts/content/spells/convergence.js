@@ -2,6 +2,7 @@
 export default {
   id: "convergence",
   type: "spell",
+  kind: "active",
   cls: "summoner",
   only: "staff",
   shapes: ["strike"], does: ["damage", "hits", "reach"], noRunes: ["pack_tactics"],   // which runes work on it (engine/runes.js)

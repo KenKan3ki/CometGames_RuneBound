@@ -2,6 +2,7 @@
 export default {
   id: "bone_wall",
   type: "spell",
+  kind: "active",
   cls: "necromancer",
   only: "scythe",
   shapes: ["area"], does: ["hits", "lasts", "reach"], noRunes: ["linger", "pull", "force"],   // which runes work on it (engine/runes.js)

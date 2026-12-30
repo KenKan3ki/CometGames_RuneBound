@@ -77,11 +77,14 @@ export function everySecond() {
     const s = st(player), gear = equippedGear(player);
     for (const g of gear) {
       // 0.45.0: and then this piece is left alone until the next second. g is how it was before, and saving that again gave the same items back twice
-      if (returnGearOrphans(player, g, giveItem)) { notify(player, "§eItems from slots your gear no longer has were returned to you.", 80); continue; }
+      const back = returnGearOrphans(player, g, giveItem);
+      if (back > 0) { notify(player, `§e${back} scroll${back > 1 ? "s and runes that don't" : " or rune that doesn't"} go there any more: back in your bag`, 100); continue; }
+      if (back && system.currentTick % 600 < 20) notify(player, "§eFree a slot in your bag: scrolls on your gear want to come back", 80);
       rememberHolder(player, g);
       attempt("wear", () => slowWear(player, g));   // Everlast
     }
     if (!s.lowArmed) rearmLowHealth(player);
+    if (healthShare(player) > 0.5) s.lowSafe = system.currentTick;   // Low health scrolls are ready again (charge.js)
     s.seals = sealsOf(gear);
     payJobXp(player);         // class-job XP from the last second
     tickImbue(player);
@@ -101,7 +104,8 @@ export function everySecond() {
   tickArrows();               // forget skill arrows that never hit anything
 }
 
-/** Low health can fire again once you're back to 4 hearts (or after a respawn). */
+const healthShare = (player) => { try { const h = player.getComponent("minecraft:health"); return h.currentValue / h.effectiveMax; } catch { return 0; } };
+/** Low health seals and trinkets can fire again once you're back to 4 hearts (or after a respawn). */
 function rearmLowHealth(player) {
   try { if (player.getComponent("minecraft:health").currentValue >= LOW_HEALTH_REARM) st(player).lowArmed = true; } catch { /* left */ }
 }

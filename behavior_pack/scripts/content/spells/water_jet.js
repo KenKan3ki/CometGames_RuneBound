@@ -2,6 +2,7 @@
 export default {
   id: "water_jet",
   type: "spell",
+  kind: "active",
   cls: "mage",
   only: "wand",
   shapes: ["strike"], does: ["damage", "hits", "reach"],   // which runes work on it (engine/runes.js)

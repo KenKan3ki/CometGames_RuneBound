@@ -2,20 +2,20 @@
 export default {
   id: "crater",
   type: "spell",
+  kind: "guard",
   cls: "vanguard",
   only: "mace",
-  armor: true,   // goes on armor too (gear_edit.js)
   shapes: ["area"], does: ["damage", "hits", "radius"],   // which runes work on it (engine/runes.js)
   name: "Crater",
-  description: "Turn a fall into an attack: the fall's damage is healed back, and the mobs around you take more the farther you fell. Made for armor, on Land.",
+  description: "Turn a fall into an attack: the fall's damage is healed back, and the mobs around you take more the farther you fell. Best on Land.",
   level: 8,
-  cost: 15,
+  charge: 3,
   icon: { art16: true, glyph: [], colors: ["#3a3c44", "#f0821e"] },   // drawn in tools/scrolls_026.py
   recipe: ["minecraft:paper", "minecraft:cobblestone", "minecraft:iron_nugget"],
   stats: [{ icon: "damage", value: "1 heart", caption: "2 blocks" }, { icon: "damage", value: "6 hearts", caption: "at most" }, { icon: "area", value: "4 blocks", caption: "area" }],
   tools: {
     mace: {
-      text: "Mobs within 4 blocks take 1 heart for every 2 blocks you fell, 6 hearts at most, and what the fall cost you is healed back. On a weapon, it counts as a fall of 3 blocks.",
+      text: "Mobs within 4 blocks take 1 heart for every 2 blocks you fell, 6 hearts at most, and what the fall cost you is healed back. On another trigger, it counts as a fall of 3 blocks.",
       cast(ctx) {
         const { v } = ctx, me = ctx.here, r = ctx.area(4), fell = Math.max(3, ctx.fell), damage = Math.min(12, fell), big = damage / 12;
         ctx.healFall();

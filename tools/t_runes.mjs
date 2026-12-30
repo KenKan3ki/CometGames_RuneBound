@@ -4,6 +4,7 @@
 import { ItemStack, addMob, addPlayer, newWorld, run, system, world } from "./runesim.mjs";
 await import("./s/main.js");
 const reg = await import("./s/engine/registry.js"), C = await import("./s/engine/classes.js"), G = await import("./s/engine/gear.js");
+const { needOf } = await import("./s/engine/charge.js"), { anywhere } = await import("./anywhere.mjs");
 const { castAction } = await import("./s/engine/cast.js"), { st, forget } = await import("./s/engine/state.js"), R = await import("./s/engine/runes.js");
 const { boundCap, summon } = await import("./s/engine/summons.js"), { raise } = await import("./s/engine/necro.js");
 const only = process.argv[2];
@@ -105,12 +106,13 @@ async function play(skill, runes, scene, { ticks = 170, before, chain } = {}) {
   before?.(p, s, w);
   const g = G.gearAt(p, "hand"), list = chain ?? [...runes.map((r) => r.id), skill.id];
   g.data.size.slots = 8; const act = cls === "ranger" ? "draw" : "use";
-  g.data.binds[act] = [...list, ...Array(8 - list.length).fill(null)];
+  g.data.binds[act] = [...anywhere(list, act), ...Array(8 - list.length).fill(null)];
   if (skill.id === "symphony") g.data.binds.use_sneak = ["song_of_valor", "song_of_haste"];   // it plays the songs on your instrument
   p.inv[0].setDynamicProperty("x", 1); G.saveGear(p, { part: "hand", typeId: WEAPON[cls] }, g.data);
+  if (skill.cost == null) { C.setRes(p, cls, { fighter: 3, necromancer: 10 }[cls] ?? 50); if (cls === "mage") p.dp["mcrpg:mana"] = 50; }   // it costs nothing: leave room for what a rune gives
   const from = w.log.length, t0 = system.currentTick, res0 = C.getRes(p, cls);
   castAction(p, act);
-  const paid = +(res0 - C.getRes(p, cls)).toFixed(3), hp0 = p.hp;
+  const paid = skill.cost == null ? needOf({ parts: [{ def: { ...skill, charge: 10 }, runes }] }, "hurt", p).n : +(res0 - C.getRes(p, cls)).toFixed(3), hp0 = p.hp;
   const after = []; let early;
   await run(ticks, (t) => { sc.during?.(t, w, p); if (t === 13) early = C.getRes(p, cls); if (sc.again && t === 58) p.location = { x: 0, y: 64, z: 0 }; if (sc.then && t === 14) { const a = C.getRes(p, cls); s.lastCast = -999; castSecond(p, cls, skill); after.push(+(a - C.getRes(p, cls)).toFixed(2)); }
     if (sc.again && t === 60) { third(); s.lastCast = -999; s.combo = 3; s.comboAt = system.currentTick; s.cp = 3; C.setRes(p, cls, cls === "summoner" ? 80 : 1e6); castAction(p, act); } });
@@ -122,7 +124,7 @@ async function play(skill, runes, scene, { ticks = 170, before, chain } = {}) {
 const SECOND = { mage: "frost_nova", fighter: "cleave", vanguard: "ground_pound", barbarian: "rend", rogue: "venom_slash", cleric: "smite", bard: "discord", summoner: "spirit_bolt", necromancer: "bone_spear" };
 function castSecond(p, cls, skill, own) {
   const id = own ?? (cls === "mage" && skill.element === "frost" ? "firebolt" : SECOND[cls]); if (!id) return;
-  const g = G.gearAt(p, "hand"); g.data.binds.use_sneak = [id, ...Array(7).fill(null)]; G.saveGear(p, { part: "hand", typeId: g.stack.typeId }, g.data);
+  const g = G.gearAt(p, "hand"); g.data.binds.use_sneak = [anywhere(id, "use_sneak"), ...Array(7).fill(null)]; G.saveGear(p, { part: "hand", typeId: g.stack.typeId }, g.data);
   castAction(p, "use_sneak");
 }
 /** What counts as a change: damage, health, effects, knocks, fire, teleports, summons, shots, combo points, what the next skill costs. */

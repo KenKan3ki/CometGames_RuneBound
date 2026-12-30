@@ -2,6 +2,7 @@
 export default {
   id: "smoke_arrow",
   type: "spell",
+  kind: "active",
   cls: "ranger",
   only: "bow",
   shapes: ["area"], does: ["hits", "radius", "lasts"],   // which runes work on it (engine/runes.js)

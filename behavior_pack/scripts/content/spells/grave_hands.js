@@ -2,15 +2,15 @@
 export default {
   id: "grave_hands",
   type: "spell",
+  kind: "guard",
   cls: "necromancer",
   only: "scythe",
-  armor: true,   // goes on armor too (gear_edit.js)
   shapes: ["area"], does: ["hits", "radius"],   // which runes work on it (engine/runes.js)
   element: "shadow",
   name: "Grave Hands",
-  description: "Bone hands reach out of the ground and hold on to every mob around you. Made for armor, on Land. On a weapon, they come up where you stand.",
+  description: "Bone hands reach out of the ground and hold on to every mob around you. Best on Land.",
   level: 8,
-  cost: 1,
+  charge: 3,
   icon: { art16: true, glyph: [], colors: ["#d8d0b0", "#4a2a14"] },   // drawn in tools/scrolls_026.py
   recipe: ["minecraft:paper", "minecraft:bone", "minecraft:rotten_flesh", "minecraft:rotten_flesh"],
   stats: [{ icon: "time", value: "2 sec", caption: "held" }, { icon: "area", value: "3 blocks", caption: "area" }],

@@ -2,6 +2,7 @@
 export default {
   id: "fireball",
   type: "spell",
+  kind: "active",
   cls: "mage",
   only: "wand",
   shapes: ["shot", "area"], does: ["damage", "hits", "reach", "radius"],   // which runes work on it (engine/runes.js)

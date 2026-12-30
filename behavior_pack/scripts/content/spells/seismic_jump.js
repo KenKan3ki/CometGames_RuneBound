@@ -2,6 +2,7 @@
 export default {
   id: "seismic_jump",
   type: "spell",
+  kind: "active",
   cls: "barbarian",
   only: "axe",
   shapes: ["move", "area"], does: ["damage", "hits", "radius"],   // which runes work on it (engine/runes.js)

@@ -2,6 +2,7 @@
 export default {
   id: "bull_rush",
   type: "spell",
+  kind: "active",
   cls: "barbarian",
   only: "axe",
   shapes: ["move", "strike"], does: ["damage", "hits", "reach"], noRunes: ["twin", "frenzied"],   // which runes work on it (engine/runes.js)

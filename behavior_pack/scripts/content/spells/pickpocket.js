@@ -2,6 +2,7 @@
 export default {
   id: "pickpocket",
   type: "spell",
+  kind: "active",
   cls: "rogue",
   only: "dagger",
   shapes: ["strike"], does: ["reach"], noRunes: ["opener"],   // which runes work on it (engine/runes.js)

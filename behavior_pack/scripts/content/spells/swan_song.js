@@ -2,14 +2,14 @@
 export default {
   id: "swan_song",
   type: "spell",
+  kind: "guard",
   cls: "bard",
   only: "instrument",
-  armor: true,   // goes on armor too (gear_edit.js)
   shapes: ["aid"], does: ["heal", "radius"],   // which runes work on it (engine/runes.js)
   name: "Swan Song",
-  description: "One last note, so strong that everything else goes quiet. Made for armor, on Low health.",
+  description: "One last note, so strong that everything else goes quiet. Best on Low health.",
   level: 27,
-  cost: 40,
+  charge: 5,
   canCast: (ctx) => (ctx.inTrouble ? undefined : "~you're fine"),
   icon: { art16: true, glyph: [], colors: ["#eef1f3", "#ffd64f"] },   // drawn with the bedrock-mob skill (scroll_icons_batch4)
   recipe: ["minecraft:paper", "minecraft:string", "minecraft:feather", "minecraft:gold_nugget"],

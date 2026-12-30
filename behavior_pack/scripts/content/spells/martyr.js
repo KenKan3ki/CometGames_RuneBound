@@ -2,6 +2,7 @@
 export default {
   id: "martyr",
   type: "spell",
+  kind: "active",
   cls: "cleric",
   only: "sceptre",
   shapes: ["aid"], does: ["heal", "radius"], noRunes: ["steady", "blood_price", "twin", "quicken"],   // which runes work on it (engine/runes.js)

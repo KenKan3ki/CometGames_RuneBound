@@ -2,6 +2,7 @@
 export default {
   id: "symphony",
   type: "spell",
+  kind: "active",
   cls: "bard",
   only: "instrument",
   shapes: ["aid"], does: ["lasts"], noRunes: ["twin"],   // which runes work on it (engine/runes.js)

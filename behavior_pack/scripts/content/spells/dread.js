@@ -2,6 +2,7 @@
 export default {
   id: "dread",
   type: "spell",
+  kind: "hybrid",
   cls: "necromancer",
   only: "scythe",
   shapes: ["area"], does: ["hits", "radius", "lasts"], noRunes: ["force", "pull"],   // which runes work on it (engine/runes.js)
@@ -10,6 +11,7 @@ export default {
   description: "Let them see what follows you. The mobs near you back away, and their hits lose their strength.",
   level: 21,
   cost: 3,
+  charge: 4,
   canCast: (ctx) => (ctx.pressed || !ctx.running("dread") ? undefined : "~still afraid"),
   icon: { art16: true, glyph: [], colors: ["#7d50d0", "#2b1d3f"] },   // drawn with the bedrock-mob skill (scroll_icons_batch2)
   recipe: ["minecraft:paper", "minecraft:bone", "minecraft:soul_sand"],

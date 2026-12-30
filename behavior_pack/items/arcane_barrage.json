@@ -5,7 +5,7 @@
       "identifier": "mcrpg:arcane_barrage",
       "menu_category": {
         "category": "items",
-        "group": "mcrpg:itemGroup.name.scrolls_mage"
+        "group": "mcrpg:itemGroup.name.scrolls_mage_active"
       }
     },
     "components": {

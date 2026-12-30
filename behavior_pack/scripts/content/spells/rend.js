@@ -2,13 +2,14 @@
 export default {
   id: "rend",
   type: "spell",
+  kind: "strike",
   cls: "barbarian",
   only: "axe",
   shapes: ["strike", "area"], does: ["damage", "hits", "radius"],   // which runes work on it (engine/runes.js)
   name: "Rend",
-  description: "A deep cut that makes every mob in front of you bleed. Good on Hit a mob.",
+  description: "A deep cut that makes every mob in front of you bleed.",
   level: 2,
-  cost: 15,
+  charge: 5,
   icon: { art16: true, glyph: [], colors: ["#8a6b45", "#c9b48a"] },   // drawn in tools/art_icons.py
   recipe: ["minecraft:paper", "minecraft:flint", "minecraft:redstone"],
   stats: [{ icon: "damage", value: "1.5 hearts", caption: "damage" }, { icon: "damage", value: "0.5 heart", caption: "a second" }, { icon: "time", value: "5 sec", caption: "bleeding" }, { icon: "area", value: "3 blocks", caption: "area" }],

@@ -2,6 +2,7 @@
 export default {
   id: "endless_fury",
   type: "spell",
+  kind: "active",
   cls: "barbarian",
   only: "axe",
   shapes: ["area", "aid"], does: ["damage", "hits", "radius", "lasts"], noRunes: ["twin", "frenzied", "linger", "quicken", "blood_price"],   // which runes work on it (engine/runes.js)

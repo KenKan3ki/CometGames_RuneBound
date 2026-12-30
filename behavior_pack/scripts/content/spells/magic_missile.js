@@ -2,6 +2,7 @@
 export default {
   id: "magic_missile",
   type: "spell",
+  kind: "active",
   cls: "mage",
   only: "wand",
   shapes: ["shot"], does: ["damage", "hits", "reach"], noRunes: ["catalyst"],   // which runes work on it (engine/runes.js)

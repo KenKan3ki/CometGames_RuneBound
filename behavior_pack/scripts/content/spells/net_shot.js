@@ -2,6 +2,7 @@
 export default {
   id: "net_shot",
   type: "spell",
+  kind: "active",
   cls: "ranger",
   only: "bow",
   shapes: ["shot", "area"], does: ["hits", "radius", "lasts"], noRunes: ["pierce", "ricochet", "linger", "force", "pull"],   // which runes work on it (engine/runes.js)

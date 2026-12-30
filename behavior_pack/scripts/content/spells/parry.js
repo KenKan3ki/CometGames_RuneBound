@@ -2,6 +2,7 @@
 export default {
   id: "parry",
   type: "spell",
+  kind: "hybrid",
   cls: "fighter",
   only: "sword",
   shapes: ["aid"], does: ["lasts"], noRunes: ["twin"],   // which runes work on it (engine/runes.js)
@@ -9,6 +10,7 @@ export default {
   description: "Turn your sword into the next hit. If one comes in time, it does nothing at all and you get your action back.",
   level: 24,
   cost: 1,
+  charge: 3,
   canCast: (ctx) => (ctx.pressed || !ctx.guarding() ? undefined : "~still up"),
   icon: { art16: true, glyph: [], colors: ["#eef1f3", "#ffd64f"] },   // drawn with the bedrock-mob skill (scroll_icons_batch2)
   recipe: ["minecraft:paper", "minecraft:iron_ingot", "minecraft:shield"],

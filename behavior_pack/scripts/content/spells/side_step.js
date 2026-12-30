@@ -2,6 +2,7 @@
 export default {
   id: "side_step",
   type: "spell",
+  kind: "hybrid",
   cls: "fighter",
   only: "sword",
   shapes: ["move"], does: ["reach"],   // which runes work on it (engine/runes.js)
@@ -9,6 +10,7 @@ export default {
   description: "A quick step the way you're moving, or to the right if you stand still. Your next hit after it is stronger.",
   level: 7,
   cost: 1,
+  charge: 3,
   noSplit: true,
   icon: { art16: true, glyph: [], colors: ["#3a76d0", "#a4d2f8"] },   // drawn in tools/scrolls_026.py
   recipe: ["minecraft:paper", "minecraft:feather"],

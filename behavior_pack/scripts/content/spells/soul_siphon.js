@@ -1,25 +1,25 @@
 // Runebound Necromancer, basic skill: the one every new Necromancer gets on the first-start screen. Easy to craft again.
-// Drains life from the mob you look at and heals you by what it took.
+// Drains life from the mob you hit and heals you by what it took.
 export default {
   id: "soul_siphon",
   type: "spell",
+  kind: "strike",
   cls: "necromancer",
   only: "scythe",
-  shapes: ["strike"], does: ["damage", "hits", "reach"],   // which runes work on it (engine/runes.js)
+  shapes: ["strike"], does: ["damage", "hits"],   // which runes work on it (engine/runes.js)
   element: "shadow",
   name: "Soul Siphon",
-  description: "Drain life from the mob you look at and heal yourself by the same amount.",
-  cost: 1,
+  description: "Your hit drains life from the mob and heals you by the same amount.",
+  charge: 5,
   icon: { art16: true, glyph: [], colors: ["#58d2cc", "#c8302a"] },   // drawn in tools/necro_art.py
   recipe: ["minecraft:paper", "minecraft:rotten_flesh"],
-  stats: [{ icon: "damage", value: "2 hearts", caption: "damage" }, { icon: "heal", value: "2 hearts", caption: "healing" }, { icon: "reach", value: "16 blocks", caption: "reach" }],
+  stats: [{ icon: "damage", value: "2 hearts", caption: "damage" }, { icon: "heal", value: "2 hearts", caption: "healing" }],
   tools: {
     scythe: {
-      text: "Deals 2 hearts to the mob you look at (up to 16 blocks away) and heals you by as much as it dealt.",
+      text: "The mob you hit takes 2 more hearts, and you heal by as much as that took.",
       cast(ctx) {
-        const hit = ctx.ray(ctx.reach(16));
-        const e = hit.entity;
-        if (!e || !ctx.isFoe(e)) { ctx.warn("§7Look at a mob to drain it", 30); return; }
+        const e = ctx.foe(4, 0.5);
+        if (!e) return undefined;
         const from = ctx.v.up(e.location, 1);
         const dealt = ctx.apply(e, { damage: 4 }, ctx.dir, "shadow");
         if (dealt > 0) ctx.heal(ctx.player, dealt);

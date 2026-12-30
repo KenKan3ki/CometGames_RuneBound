@@ -2,21 +2,21 @@
 export default {
   id: "sand_in_eyes",
   type: "spell",
+  kind: "guard",
   cls: "rogue",
   only: "dagger",
-  armor: true,   // goes on armor too (gear_edit.js)
   shapes: ["strike"], does: ["hits", "reach"],   // which runes work on it (engine/runes.js)
   name: "Sand in the Eyes",
-  description: "Throw sand in the eyes of the mob that hit you. It stumbles about, slow and weak. Made for armor, on Get hurt.",
+  description: "Throw sand in the eyes of the mob that hit you. It stumbles about, slow and weak. Best on Get hurt.",
   level: 8,
-  cost: 15,
+  charge: 3,
   canCast: (ctx) => (ctx.trigger !== "hurt" || ctx.event?.by?.isValid ? undefined : "~nothing hit you: a fall, fire..."),
   icon: { art16: true, glyph: [], colors: ["#e6a817", "#f3e4bd"] },   // drawn in tools/scrolls_026.py
   recipe: ["minecraft:paper", "minecraft:sand", "minecraft:flint"],
   stats: [{ icon: "time", value: "3 sec", caption: "blinded" }, { icon: "reach", value: "4 blocks", caption: "reach" }],
   tools: {
     dagger: {
-      text: "The mob gets Blindness, Weakness II and Slowness III for 3 seconds. On a weapon, it's the mob in front of you, up to 4 blocks away.",
+      text: "The mob gets Blindness, Weakness II and Slowness III for 3 seconds. On another trigger, it's the mob in front of you, up to 4 blocks away.",
       cast(ctx) {
         const { v } = ctx, e = ctx.attacker(ctx.reach(4));
         if (!e) { ctx.warn("§7No mob in reach"); return undefined; }

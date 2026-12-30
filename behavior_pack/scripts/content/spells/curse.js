@@ -2,6 +2,7 @@
 export default {
   id: "curse",
   type: "spell",
+  kind: "active",
   cls: "necromancer",
   only: "scythe",
   shapes: ["strike"], does: ["reach", "lasts"],   // which runes work on it (engine/runes.js)

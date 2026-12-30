@@ -2,6 +2,7 @@
 export default {
   id: "night_falls",
   type: "spell",
+  kind: "active",
   cls: "rogue",
   only: "dagger",
   shapes: ["area"], does: ["damage", "hits", "radius"], noRunes: ["twin", "linger", "pull"],   // Twin would cost more than the whole bar; which runes work on it (engine/runes.js)

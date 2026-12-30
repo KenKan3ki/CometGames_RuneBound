@@ -2,6 +2,7 @@
 export default {
   id: "razor_bloom",
   type: "spell",
+  kind: "active",
   cls: "rogue",
   only: "dagger",
   shapes: ["area"], does: ["damage", "hits", "radius", "lasts"], noRunes: ["twin", "linger"],   // Twin would cost more than the whole bar; which runes work on it (engine/runes.js)

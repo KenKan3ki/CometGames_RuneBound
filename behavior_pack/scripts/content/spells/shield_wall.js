@@ -2,6 +2,7 @@
 export default {
   id: "shield_wall",
   type: "spell",
+  kind: "hybrid",
   cls: "vanguard",
   only: "mace",
   shapes: ["aid"], does: ["lasts", "radius"],   // which runes work on it (engine/runes.js)
@@ -9,6 +10,7 @@ export default {
   description: "Raise your shield. You get extra hearts and take less damage, and party members near you get extra hearts too.",
   level: 2,
   cost: 20,
+  charge: 4,
   icon: { art16: true, glyph: [], colors: ["#2f5a9e", "#f0c040"] },
   recipe: ["minecraft:paper", "minecraft:shield"],
   stats: [{ icon: "heal", value: "4 hearts", caption: "shield" }, { icon: "heal", value: "2 hearts", caption: "allies" }, { icon: "time", value: "12 sec", caption: "lasts" }, { icon: "time", value: "6 sec", caption: "resistance" }, { icon: "area", value: "6 blocks", caption: "area" }],

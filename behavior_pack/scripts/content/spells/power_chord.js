@@ -2,6 +2,7 @@
 export default {
   id: "power_chord",
   type: "spell",
+  kind: "active",
   cls: "bard",
   only: "instrument",
   shapes: ["area"], does: ["damage", "hits", "radius"],   // which runes work on it (engine/runes.js)

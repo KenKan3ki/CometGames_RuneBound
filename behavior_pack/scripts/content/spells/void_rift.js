@@ -2,6 +2,7 @@
 export default {
   id: "void_rift",
   type: "spell",
+  kind: "active",
   cls: "mage",
   only: "wand",
   shapes: ["area"], does: ["damage", "hits", "radius", "reach"], noRunes: ["force", "pull", "linger", "catalyst"],   // which runes work on it (engine/runes.js)

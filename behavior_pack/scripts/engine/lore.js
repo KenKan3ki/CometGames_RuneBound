@@ -11,7 +11,7 @@
 //
 // The game allows 20 lines of 50 characters, colour codes included. In case it counts bytes, § and · count as two here.
 import { ItemStack } from "@minecraft/server";
-import { ARCANE_TABLE, CLASS_TABLE, MANA_CRYSTAL, MANA_CRYSTAL_BONUS, MANA_CRYSTAL_MAX, RELICS, TOOLS, WANDS, gearSize, weaponKind } from "./config.js";
+import { ARCANE_TABLE, CLASS_TABLE, KIND_NAME, MANA_CRYSTAL, MANA_CRYSTAL_BONUS, MANA_CRYSTAL_MAX, RELICS, TOOLS, WANDS, gearSize, weaponKind } from "./config.js";
 import { CLASS, weaponClassOf } from "./classes.js";
 import { SET_BONUS, armorSetOf, setBonusText, setName } from "./armor_sets.js";
 import { FASTER, SOURCES } from "./charges.js";
@@ -19,7 +19,7 @@ import { ELEMENT_NAME } from "./codex.js";
 import { aboutText, factsOf } from "./facts.js";
 import { MAX_LEVEL, SIGILS } from "./levels.js";
 import { TRINKETS } from "./relics.js";
-import { all, get, idOfType, isBookType } from "./registry.js";
+import { get, idOfType, isBookType } from "./registry.js";
 import { CHEESE_ITEM, KINDS, MEAL, clock, inBowl, secondsOf } from "../food/meals.js";
 /** 0.30.0: the items of the Scribing Desk. */
 const SCRIBE = { "mcrpg:worn_scroll": ["d", "Faded, but still readable", "Right-click: learn a hidden skill of your class and keep its scroll."], "mcrpg:parchment": ["6", "For writing scrolls", "Used at the Scribing Desk, with ink."], "mcrpg:scribing_desk": ["6", "For scrolls", "Write copies of the skills you know."] };
@@ -58,7 +58,7 @@ const GAP = "§r ";
 const facts = (def) => factsOf(def).filter((f) => !f.skipLore).flatMap((f) => fact(f.label, f.value, f.color));
 function contentLore(def) {
   const cls = CLASS[def.cls];
-  const head = def.type === "spell" ? say("d", `${cls?.name ?? "Any class"} skill${def.element ? ` · ${ELEMENT_NAME[def.element]}` : ""}`)
+  const head = def.type === "spell" ? say("d", `${cls?.name ?? "Any class"} ${KIND_NAME[def.kind]} skill${def.element ? ` · ${ELEMENT_NAME[def.element]}` : ""}`)
     : def.type === "rune" ? say("d", def.cls ? `${cls.name} rune` : def.casters ? "Rune · caster classes" : "Rune · any class")
     : say("6", def.imbue ? "Imbue seal · any class" : "Seal · any class");
   const out = [...head, ...facts(def), GAP, ...say("7", aboutText(def))];
@@ -66,10 +66,10 @@ function contentLore(def) {
   return out;
 }
 
-/** "Holds: 6 slots a trigger, 2 seals". Armour shows its slots only once there are skills made for armour. */
-function holds(typeId, armor) {
+/** "Holds: 6 slots a trigger, 2 seals". */
+function holds(typeId) {
   const { slots, seals } = gearSize(typeId), n = `${seals} seal${seals > 1 ? "s" : ""}`;
-  return fact("Holds", armor && !all().some((d) => d.armor) ? n : `${slots} slots a trigger, ${n}`);
+  return fact("Holds", `${slots} slots a trigger, ${n}`);
 }
 
 const PLAIN = new Set(["name", "gear", "rule", "tool"]);   // a kind with only these has no bonus to tell
@@ -85,7 +85,7 @@ function armorLore(typeId, set) {
   const b = SET_BONUS[set], out = [];
   if (b) out.push(...say("d", `${CLASS[b.cls].name} armor · ${setName(set)} set`), ...fact("All 4 pieces", setBonusText(set), "e"), ...say("7", `Only while you're a ${CLASS[b.cls].name}.`));
   else out.push(...say("d", "Armor · any class"));
-  return [...out, ...holds(typeId, true)];
+  return [...out, ...holds(typeId)];
 }
 
 const span = (s) => (s < 60 ? `${s} s` : s % 60 ? `${Math.floor(s / 60)} min ${s % 60} s` : `${s / 60} min`);

@@ -2,6 +2,7 @@
 export default {
   id: "rally_banner",
   type: "spell",
+  kind: "active",
   cls: "vanguard",
   only: "mace",
   shapes: ["area", "aid"], does: ["hits", "radius", "lasts"], noRunes: ["linger", "provoke", "grounded", "pull", "force"],   // which runes work on it (engine/runes.js)

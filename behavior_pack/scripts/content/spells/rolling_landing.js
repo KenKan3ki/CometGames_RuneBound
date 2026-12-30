@@ -2,20 +2,20 @@
 export default {
   id: "rolling_landing",
   type: "spell",
+  kind: "guard",
   cls: "ranger",
   only: "bow",
-  armor: true,   // goes on armor too (gear_edit.js)
   shapes: ["aid"], does: ["heal", "lasts"], noRunes: ["overflow"],   // which runes work on it (engine/runes.js)
   name: "Rolling Landing",
-  description: "Roll out of a fall and run on, faster than before. Made for armor, on Land. On a bow, it waits for your next fall.",
+  description: "Roll out of a fall and run on, faster than before. Best on Land.",
   level: 13,
-  cost: 5,
+  charge: 2,
   icon: { art16: true, glyph: [], colors: ["#55a036", "#94612f"] },   // drawn with the bedrock-mob skill (scroll_icons_batch2)
   recipe: ["minecraft:paper", "minecraft:feather", "minecraft:leather"],
   stats: [{ icon: "heal", value: "all", caption: "of the fall" }, { icon: "time", value: "3 sec", caption: "speed" }, { icon: "time", value: "10 sec", caption: "it waits" }],
   tools: {
     bow: {
-      text: "Heals back what the fall cost you and gives Speed II for 3 seconds. On a bow, you get the speed at once, and your next fall within 10 seconds is healed back.",
+      text: "Heals back what the fall cost you and gives Speed II for 3 seconds. On another trigger, you get the speed at once, and your next fall within 10 seconds is healed back.",
       cast(ctx) {
         const { v } = ctx, me = ctx.player.location, dir = ctx.moving();
         ctx.softLanding();

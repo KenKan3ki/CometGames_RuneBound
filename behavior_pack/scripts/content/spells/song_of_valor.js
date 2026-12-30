@@ -2,6 +2,7 @@
 export default {
   id: "song_of_valor",
   type: "spell",
+  kind: "active",
   cls: "bard",
   only: "instrument",
   shapes: ["song"], does: ["radius"],   // which runes work on it (engine/runes.js)
@@ -21,7 +22,7 @@ export default {
   stats: [{ icon: "area", value: "8 blocks", caption: "area" }],
   tools: {
     instrument: {
-      text: "Starting it costs 5 Inspiration, then it uses 2 Inspiration a second. You and your party within 8 blocks get Strength I. If no party member is near you, hostile mobs within 6 blocks get Weakness. On Hit a mob, it plays until your Inspiration runs out.",
+      text: "Starting it costs 5 Inspiration, then it uses 2 Inspiration a second. You and your party within 8 blocks get Strength I. If no party member is near you, hostile mobs within 6 blocks get Weakness.",
       cast: (ctx) => { if (ctx.song("song_of_valor") === "playing") return undefined; ctx.sound("note.bell", ctx.player.location, { volume: 0.8, pitch: 1 }); return { point: ctx.v.up(ctx.player.location, 1) }; },
     },
   },

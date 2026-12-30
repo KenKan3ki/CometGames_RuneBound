@@ -2,6 +2,7 @@
 export default {
   id: "soul_swap",
   type: "spell",
+  kind: "active",
   cls: "necromancer",
   only: "scythe",
   shapes: ["move"], does: ["reach"],   // which runes work on it (engine/runes.js)

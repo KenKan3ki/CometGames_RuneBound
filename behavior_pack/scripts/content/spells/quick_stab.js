@@ -2,19 +2,20 @@
 export default {
   id: "quick_stab",
   type: "spell",
+  kind: "strike",
   cls: "rogue",
   only: "dagger",
-  shapes: ["strike"], does: ["damage", "hits", "reach"],   // which runes work on it (engine/runes.js)
+  shapes: ["strike"], does: ["damage", "hits"],   // which runes work on it (engine/runes.js)
   name: "Quick Stab",
-  description: "A second, quicker stab with the other hand. It gives a combo point too. Best on Hit a mob, so every hit counts twice.",
+  description: "A second, quicker stab with the other hand, right after your hit. It gives a combo point too.",
   level: 3,
-  cost: 10,
+  charge: 3,
   icon: { art16: true, glyph: [], colors: ["#8b9199", "#eef1f3"] },   // drawn in tools/scrolls_026.py
   recipe: ["minecraft:paper", "minecraft:flint", "minecraft:flint"],
-  stats: [{ icon: "damage", value: "1 heart", caption: "damage" }, { icon: "damage", value: "+1", caption: "combo" }, { icon: "reach", value: "3 blocks", caption: "reach" }],
+  stats: [{ icon: "damage", value: "1 heart", caption: "damage" }, { icon: "damage", value: "+1", caption: "combo" }],
   tools: {
     dagger: {
-      text: "Stabs the mob you hit, or the one in front of you up to 3 blocks away, for 1 heart and gives 1 combo point.",
+      text: "The mob you hit takes 1 more heart and you get 1 combo point.",
       cast(ctx) {
         const { v } = ctx, e = ctx.foe(ctx.reach(3), 0.5);
         if (!e) { ctx.warn("§7No mob in reach"); return undefined; }

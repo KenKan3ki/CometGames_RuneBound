@@ -2,6 +2,7 @@
 export default {
   id: "open_wounds",
   type: "spell",
+  kind: "active",
   cls: "barbarian",
   only: "axe",
   shapes: ["area"], does: ["hits", "radius"], noRunes: ["linger"],   // which runes work on it (engine/runes.js)

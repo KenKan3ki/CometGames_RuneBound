@@ -4,6 +4,7 @@ import { spotNear } from "../../engine/summons.js";
 export default {
   id: "rune_sentinel",
   type: "spell",
+  kind: "active",
   cls: "summoner",
   only: "staff",
   shapes: ["summon"], does: ["minion"],   // which runes work on it (engine/runes.js)

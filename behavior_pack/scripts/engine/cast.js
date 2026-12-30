@@ -2,7 +2,8 @@
 // Runebound: a chain spends the active class's resource (mana for the Mage, actions for the Fighter...), only a
 // class's own weapon casts its skills, and looking up steeply keeps right-click free for imbue seals.
 import { EntityDamageCause, EquipmentSlot, system } from "@minecraft/server";
-import { BOW_ACTIONS, CROSSBOW_ACTIONS, CAST_PAUSE, HAND_ACTIONS, HOLD_ACTION, LOOK_UP_RESERVED, OVERCHARGE_HP_PER_10_MANA, TOOLS, heldCostMult, toolOf, weaponKind } from "./config.js";
+import { BOW_ACTIONS, CHARGES, CROSSBOW_ACTIONS, CAST_PAUSE, HAND_ACTIONS, HOLD_ACTION, HURT_TRIGGER_COOLDOWN, KILL_TRIGGER_COOLDOWN, LOOK_UP_RESERVED, OVERCHARGE_HP_PER_10_MANA, TOOLS, heldCostMult, toolOf, weaponKind } from "./config.js";
+import { HIT_GAP, charge, groupsOf, needOf, spent } from "./charge.js";
 import { CLASS, classOf, getRes, inFrenzy, levelOf, resMax, resOf, setRes, unitName, weaponClassOf } from "./classes.js";
 import { imbuedElement } from "./imbue.js";
 import { get, variantOf } from "./registry.js";
@@ -25,8 +26,6 @@ const mainhand = (player) => player.getComponent("minecraft:equippable")?.getEqu
 export const TECH_CHAIN = 30;
 const HANDS = [...HAND_ACTIONS, HOLD_ACTION, ...BOW_ACTIONS, ...CROSSBOW_ACTIONS];
 /** Hand triggers a player presses on purpose (so a refusal is worth a message); hit_mob fires on every swing. */
-/** 0.22.1: these go off on the tick of a normal hit, when the game already protects the mob: their damage must count anyway (hits.js). */
-const ON_HIT = new Set(["hit_mob", "arrow_hit"]);
 const PRESSED = new Set(["use", "use_sneak", "hold", "draw", "draw_sneak", "bolt"]);
 
 /** Why a spell can't run right now (or undefined if it can). Spells have no cooldowns: the resource is the limit.
@@ -44,15 +43,16 @@ function lookingUp(player) {
 }
 
 /**
- * Called by the action detectors. Hand actions cast what the held item has bound; armor actions cast
- * what each worn piece has bound to that trigger (every piece that has something). Returns true if
+ * Called by the action detectors. Buttons cast what the held item has bound and pay with your bar. Hits, and what happens to you in armor,
+ * charge their scrolls up and set off the full ones (0.53.0, charge.js): every worn piece that has something there. Returns true if
  * anything was bound to the action.
  * @param {import("@minecraft/server").Player} player
  * @param {string} action one of config ACTIONS ids
  * @param {{ again?: boolean, event?: any }} [how] again: a repeat while the button is held; it never pays with health.
+ *   amount: how much this counts for (hearts lost)
  *   event: what set it off, for the skill (skill_kit.js): the mob you hit, who hurt you, how far you fell, what you killed
  */
-export function castAction(player, action, { again = false, event } = {}) {
+export function castAction(player, action, { again = false, event, amount = 1 } = {}) {
   const gear = equippedGear(player);
   const isHand = HANDS.some((a) => a.id === action);
   const pressed = PRESSED.has(action);
@@ -72,22 +72,36 @@ export function castAction(player, action, { again = false, event } = {}) {
   const seals = sealsOf(gear);
   const now = system.currentTick, s = st(player);
   // A short pause between hand casts (shorter with Haste), so mashing can't outrun the spells' effects.
-  // Armor triggers have their own cooldowns (events/), and one trigger can fire several armor pieces together.
   if (isHand && isHeld(player)) { if (pressed) warn(player, "§7You're stunned"); return true; }   // 0.42.0: by another player's skill
+  if (CHARGES[action]) { chargeUp(player, sources, seals, held, isHand, cls, { action, event, amount }); return true; }
   if (isHand) {
     const pause = Math.round(CAST_PAUSE * sealProduct(seals, "castPauseMult"));
     if (now - s.lastCast < pause) return true;
   }
-  for (const g of sources) castSteps(player, g.data.binds[action].filter(Boolean), seals, held, isHand, cls, pressed, { again, sure: ON_HIT.has(action), action, event });
+  for (const g of sources) castSteps(player, g.data.binds[action].filter(Boolean), seals, held, isHand, cls, { again, action, event });
   return true;
 }
 
-/** Pay for and run one chain. */
-function castSteps(player, steps, seals, held, isHand, cls, pressed, { again = false, sure = false, action = undefined, event = undefined } = {}) {
+/** The least time between two times a trigger goes off, so a skill that kills a crowd can't set off a long string of casts: [state field, ticks]. */
+const REST = { kill: ["killCastAt", KILL_TRIGGER_COOLDOWN], hurt: ["lastHurtTrigger", HURT_TRIGGER_COOLDOWN] };
+/** Hits and armor: count this for every scroll on the trigger, and set off the full ones. One that can't go off now (its own condition) stays full. */
+function chargeUp(player, sources, seals, held, isHand, cls, { action, event, amount }) {
+  const s = st(player), now = system.currentTick;
+  if (isHand) { if (now - (s.hitCounted ?? -99) < HIT_GAP) return; s.hitCounted = now; }
+  const [field, ticks] = REST[action] ?? [], may = !field || now - s[field] >= ticks;
+  for (const g of sources) groupsOf(g.data.binds[action].filter(Boolean)).forEach((group, k) => {
+    const key = `${g.id ?? g.part} ${action} ${k} ${group.steps}`;
+    if (!charge(player, key, needOf(group, action, player), action, amount) || !may) return;
+    if (!castSteps(player, group.steps, seals, held, isHand, cls, { charged: true, action, event })) return;
+    spent(player, key);
+    if (field) s[field] = now;
+  });
+}
+
+/** Pay for and run one chain. charged: it was paid for already (chargeUp). Returns true if it went off. */
+function castSteps(player, steps, seals, held, isHand, cls, { again = false, charged = false, action = undefined, event = undefined } = {}) {
   // 0.26.0: armor casts as the class's own weapon would, without the bonuses of the one you hold
   const tool = isHand ? toolOf(held?.typeId) : CLASS[cls].weapon;
-  // armor goes off by itself, like a swing: when you can't pay it just doesn't (no hearts spent, no message)
-  if (!isHand) sure = true;
   const wand = isHand ? weaponKind(held?.typeId) : undefined;   // the kind of wand, sceptre, instrument, staff or scythe
   const make = () => makeCtx(player, tool, { seals, wand, cls, trigger: action, event });
   const ctx = make();
@@ -100,15 +114,16 @@ function castSteps(player, steps, seals, held, isHand, cls, pressed, { again = f
     runnable++;
     return false;
   };
-  const price = chainPrice(steps, { skip, res: CLASS[cls].res, player }), base = price.cost;
-  if (!runnable) { if (pressed && !firstProblem?.startsWith("~")) warn(player, `§c${firstProblem ?? "Nothing to cast"}`); return; }
+  const price = chainPrice(steps, { skip, res: CLASS[cls].res, player, preview: charged }), base = price.cost;
+  if (!runnable) { if (!charged && !firstProblem?.startsWith("~")) warn(player, `§c${firstProblem ?? "Nothing to cast"}`); return false; }
+  const s = st(player), now = system.currentTick;
+  if (charged) { ctx.paid = 0; ctx.prices = price.parts.map((p) => ({ ...p, cost: 0 })); return run(); }
 
   // Lucky Charm and the like: a chance the whole chain is free.
   const free = seals.some((id) => Math.random() < (get(id)?.freeCastChance ?? 0));
-  const s = st(player), now = system.currentTick;
   const caster = CLASS[cls].res === "mana";   // tool and wand discounts are mana rules
   const whole = (n) => (Number.isInteger(base) ? Math.round(n) : Math.round(n * 2) / 2);   // half souls (Quicken) stay halves
-  let cost = free ? 0 : whole(base * sealProduct(seals, "manaCostMult") * (isHand ? heldCostMult(caster, tool, held?.typeId) : 1));
+  let cost = free ? 0 : whole(base * sealProduct(seals, "manaCostMult") * heldCostMult(caster, tool, held?.typeId));
   // Fighter: chaining a second technique quickly makes it cheaper.
   if (cls === "fighter" && cost > 1 && now - s.lastTech <= TECH_CHAIN) cost -= 1;
   if (cls === "fighter" && cost > 1 && (s.battleFocus ?? 0) > now) cost -= 1;   // Battle Focus
@@ -119,12 +134,12 @@ function castSteps(player, steps, seals, held, isHand, cls, pressed, { again = f
   // Blood Price (Barbarian rune): hearts instead of Rage (nothing at all in Frenzy)
   if (price.health && !(cls === "barbarian" && inFrenzy(player))) {
     const h = player.getComponent("minecraft:health");
-    if (!h || h.currentValue <= price.health + 0.01) { if (isHand) warn(player, "§cNot enough health for Blood Price", 30); return; }
-    if (!payRes(player, cls, cost, seals, 0, !isHand)) return;
+    if (!h || h.currentValue <= price.health + 0.01) { warn(player, "§cNot enough health for Blood Price", 30); return false; }
+    if (!payRes(player, cls, cost, seals)) return false;
     s.selfHurtUntil = now + 1;
     h.setCurrentValue(h.currentValue - price.health);
     try { FX.burst(player.dimension, V.up(player.location, 1), FX.elementOf("fire"), { count: 10, speed: 2, size: 0.1, color: [0.75, 0.05, 0.05] }); player.playSound("game.player.hurt", { volume: 0.5 }); } catch { /* unloaded */ }
-  } else if (!(caster ? pay(player, cost, seals, { again, swing: sure }) : payRes(player, cls, cost, seals, price.reserve, !isHand))) return;
+  } else if (!(caster ? pay(player, cost, seals, again) : payRes(player, cls, cost, seals, price.reserve))) return false;
   if (cls === "fighter" && cost > 0) {
     s.lastTech = now;
     // a rune slows (or Quicken speeds up) the return of the actions its technique used (classes.js refillWithRunes)
@@ -135,33 +150,36 @@ function castSteps(player, steps, seals, held, isHand, cls, pressed, { again = f
   ctx.prices = price.parts;
   ctx.tempoUsed = tempo;
 
-  if (isHand) st(player).lastCast = system.currentTick;
-  runSeals(seals, "onCast", ctx);
-  runChain(steps, ctx, seals, false).catch((e) => console.warn(`[spellbook] chain: ${e}`));
-  runSeals(seals, "afterChain", {
-    player, seals,
-    repeat: (delay = 12) => system.runTimeout(() => { if (player.isValid) runChain(steps, make(), seals, true).catch(() => {}); }, delay),
-  });
+  s.lastCast = now;
+  return run();
+
+  function run() {
+    runSeals(seals, "onCast", ctx);
+    runChain(steps, ctx, seals, false).catch((e) => console.warn(`[spellbook] chain: ${e}`));
+    runSeals(seals, "afterChain", {
+      player, seals,
+      repeat: (delay = 12) => system.runTimeout(() => { if (player.isValid) runChain(steps, make(), seals, true).catch(() => {}); }, delay),
+    });
+    return true;
+  }
 }
 
 /** Non-mana resources: take the cost, or refuse (no health payment). */
-function payRes(player, cls, cost, seals, reserve = 0, quiet = false) {
+function payRes(player, cls, cost, seals, reserve = 0) {
   if (cost <= 0 || (cls === "barbarian" && inFrenzy(player))) return true;   // Frenzy: every skill is free
   const have = getRes(player, cls);
   if (have + 1e-6 >= cost + reserve) { setRes(player, cls, have - cost, resMax(player, cls, seals)); return true; }
-  if (quiet) return false;
   const r = resOf(cls);
   warn(player, `§cNot enough ${unitName(r.unit)} (${Math.floor(have)} of ${cost + reserve})`, 30);
   return false;
 }
 
-/** Take mana; if short, overcharge with health. Not on a repeat (`again`: the button is still held), and not on a `swing` (Hit a mob, and armor):
- * there a skill you can't pay for just doesn't go off, without a word, so hitting never costs hearts (John, Dec 24: "Stop it").
+/** Take mana; if short, overcharge with health. Not on a repeat (`again`: the button is still held). Hits and armor never get here, so hitting never
+ * costs hearts (John, Dec 24: "Stop it").
  * @param {import("@minecraft/server").Player} player */
-function pay(player, cost, seals, { again = false, swing = false } = {}) {
+function pay(player, cost, seals, again) {
   const max = maxMana(seals, player), mana = Math.min(getMana(player), max);
   if (mana >= cost) { setMana(player, mana - cost, max); return true; }
-  if (swing) return false;
   if (again) { warn(player, "§7Out of mana: press again to overcharge", 40); return false; }   // 0.22.1: only a new press spends hearts
   const hp = ((cost - mana) / 10) * OVERCHARGE_HP_PER_10_MANA * sealProduct(seals, "overchargeMult");
   const health = player.getComponent("minecraft:health");

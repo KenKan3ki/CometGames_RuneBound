@@ -2,6 +2,7 @@
 export default {
   id: "sunder",
   type: "spell",
+  kind: "active",
   cls: "fighter",
   only: "sword",
   shapes: ["strike"], does: ["damage", "hits", "lasts", "reach"],   // which runes work on it (engine/runes.js)

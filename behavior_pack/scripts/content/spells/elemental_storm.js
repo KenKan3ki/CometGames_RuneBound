@@ -2,6 +2,7 @@
 export default {
   id: "elemental_storm",
   type: "spell",
+  kind: "active",
   cls: "mage",
   only: "wand",
   shapes: ["area"], does: ["damage", "hits", "radius", "reach"], noRunes: ["linger", "twin", "force", "pull"],   // which runes work on it (engine/runes.js)
