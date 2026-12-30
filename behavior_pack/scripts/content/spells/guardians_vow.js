@@ -6,6 +6,7 @@ export default {
   cls: "vanguard",
   only: "mace",
   shapes: ["aid", "area"], does: ["radius", "lasts"], noRunes: ["linger"],   // which runes work on it (engine/runes.js)
+  subAt: "you",
   name: "Guardian's Vow",
   description: "As long as you stand there, the others are hard to hurt, and every mob near you wants you first.",
   level: 41,

@@ -6,6 +6,7 @@ export default {
   cls: "ranger",
   only: "bow",
   shapes: ["move"], does: ["reach"],   // which runes work on it (engine/runes.js)
+  subAt: "spot", subText: "pulls you there",
   name: "Grapple Bolt",
   description: "Shoot a hook on a rope. Where it sticks, it pulls you there: up a cliff, over a gap or right to a mob. Made for the crossbow.",
   level: 25,
@@ -28,8 +29,7 @@ export default {
           ctx.burst(to, "steel", { count: 10, speed: 3, size: 0.12 });
           for (let t = 1; t < 30; t += 2) ctx.later(t, () => { if (v.dist(to, me()) > 2) rope(to); });
         };
-        const mob = ctx.event?.mob;
-        if (mob?.isValid) { pull(v.up(mob.location, 0.5)); return ctx.hitEntity(mob); }
+        if (ctx.fromImpact) { pull(v.up(ctx.center, 0.5)); return ctx.hitEntity(ctx.nearest(3)) ?? { point: ctx.center }; }
         ctx.sound("random.bow", ctx.center, { volume: 1, pitch: 0.7 });
         ctx.shootArrow({ dir: ctx.dir, speed: 3.4, onMob(e) { pull(v.up(e.location, 0.5)); l.land(ctx.hitEntity(e)); }, onBlock(at) { pull(v.up(at, 0.6)); l.land({ point: at, block: true }); l.done(); } });
         ctx.later(50, () => l.done());

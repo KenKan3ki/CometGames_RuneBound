@@ -6,6 +6,7 @@ export default {
   cls: "ranger",
   only: "bow",
   shapes: ["aid"], does: ["lasts"], noRunes: ["steady"],   // which runes work on it (engine/runes.js)
+  sub: { lastMult: 1 }, subText: "dips 3 arrows in place of 5",
   element: "poison",
   name: "Venom Tips",
   description: "Dip your arrows in venom. The next ones that hit poison what they hit, whether you shoot them or a skill does.",
@@ -20,7 +21,7 @@ export default {
       text: "Your next 5 arrows that hit within 30 seconds give Poison II for 4 seconds. Poison can't take a mob's last bit of health.",
       cast(ctx) {
         const { v } = ctx, p = ctx.player, long = ctx.lasts(80);
-        ctx.tipArrows(5, 600, (mob, c, left) => {
+        ctx.tipArrows(ctx.half(5), 600, (mob, c, left) => {
           try { mob.addEffect("poison", long, { amplifier: 1 }); } catch { /* immune */ }
           ctx.burst(v.up(mob.location, 1.1), "poison", { count: 14, speed: 3, size: 0.15, gravity: -5 });
           ctx.sound("mob.slime.squish", mob.location, { volume: 0.7, pitch: 1.4 });

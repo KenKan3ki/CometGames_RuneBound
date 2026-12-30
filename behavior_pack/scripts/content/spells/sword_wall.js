@@ -17,7 +17,7 @@ export default {
     sword: {
       text: "Five blades stand in an arc 3 blocks in front of you for 6 seconds. A mob that touches the line takes 2 hearts and gets Slowness II, once a second for as long as it stays there.",
       cast(ctx) {
-        const { v } = ctx, me = ctx.groundAt(ctx.here), dir = ctx.flatDir, r = 3, ticks = ctx.lasts(120), sure = ctx.ticking(), next = new Map(), l = ctx.landLater();
+        const { v } = ctx, dir = ctx.flatDir, r = 3, me = ctx.groundAt(ctx.fromImpact ? v.add(ctx.here, v.scale(dir, -r)) : ctx.here), ticks = ctx.lasts(120), sure = ctx.ticking(), next = new Map(), l = ctx.landLater();
         ctx.plant("swords", "sword_wall", me, ctx.running("swords") + ticks, { dir });
         ctx.sound("item.trident.thunder", me, { volume: 0.25, pitch: 1.8 }); ctx.sound("item.spear.attack_miss", me, { volume: 1, pitch: 0.6 });
         for (let k = 0; k < 5; k++) ctx.later(4 + Math.round(k * 1.4), () => { const q = v.add(me, v.scale(v.rotY(dir, (k - 2) * 24), r)); ctx.sound("random.anvil_land", q, { volume: 0.35, pitch: 1.3 + k * 0.08 }); ctx.debris(q, "earth", { count: 8, speed: 3.5 }); ctx.streak(v.up(q, 7), v.up(q, 1), "steel", { step: 0.6, size: 0.16, life: 0.2 }); });

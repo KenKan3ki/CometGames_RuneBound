@@ -6,6 +6,7 @@ export default {
   cls: "necromancer",
   only: "scythe",
   shapes: ["strike", "area"], does: ["damage", "hits", "reach"], noRunes: ["linger", "pull", "execute"],   // which runes work on it (engine/runes.js)
+  subText: ["does half the damage", "finishes a mob with less than 15% of its health left", "pays 1 soul for each kill"],
   element: "shadow",
   name: "Reaper's Due",
   description: "For one swing, your scythe is as big as they always feared. The weak ones don't get up again, and what they owed goes to you.",
@@ -29,8 +30,8 @@ export default {
           ctx.shake(0.25, 0.3);
           let dead = 0;
           for (const e of now.inFront(reach, 0)) {
-            const ends = !ctx.isBoss(e) && e.typeId !== "minecraft:player" && ctx.healthShare(e) < 0.3, at = { ...e.location };
-            ctx.onDeath(e, 14, () => { ctx.gain(2); ctx.notify(`§3The Reaper's due: +${++dead * 2} souls`, 35); ctx.streak(v.up(at, 1), v.up(p.location, 1.2), "void", { step: 0.4, size: 0.2, color: teal }); });
+            const ends = !ctx.isBoss(e) && e.typeId !== "minecraft:player" && ctx.healthShare(e) < (ctx.mod.sub ? 0.15 : 0.3), at = { ...e.location };
+            ctx.onDeath(e, 14, () => { ctx.gain(2); ctx.notify(`§3The Reaper's due: +${++dead * (ctx.mod.sub ? 1 : 2)} souls`, 35); ctx.streak(v.up(at, 1), v.up(p.location, 1.2), "void", { step: 0.4, size: 0.2, color: teal }); });
             l.land(ctx.hitEntity(e));
             if (ends) { ctx.burst(v.up(at, 1), "void", { count: 20, speed: 4, size: 0.18, color: teal }); ctx.slay(e); } else sure.apply(e, { damage: 14, knock: 0.4 }, dir, "shadow");
           }

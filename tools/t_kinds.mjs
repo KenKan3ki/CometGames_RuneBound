@@ -72,8 +72,8 @@ await scene("vanguard", { armor: { low_hp: ["last_rampart"] } }); {
   ok(a && !b && !c && d, `on Low health: once, again only after you were above half (${[a, b, c, d]})`);
 }
 await scene("cleric", { armor: { hurt: ["penance"] } }); { hurt(3, null); await run(3); const none = lost(); hurt(0.5); await run(3); ok(none === 0 && lost() > 0, "a full one that can't go off (a fall) keeps its charge for the next hit from a mob"); }
-await scene("vanguard", { armor: { hurt: ["steadfast", "on_hit", "brace"] } }); { const g = Q.groupsOf(["steadfast", "on_hit", "brace"]); ok(g.length === 1 && Q.needOf(g[0], "hurt").n === 5, "joined by On Hit, they charge as one: 2 + 3 hearts"); }
-ok(Q.groupsOf(["empower", "steadfast", "widen", "brace"]).map((g) => g.steps.join("+")).join() === "empower+steadfast,widen+brace", "each scroll keeps its own runes");
+await scene("vanguard", { armor: { hurt: ["steadfast", "on_hit", "brace"] } }); { const g = Q.groupsOf(["steadfast", "on_hit", "brace"]); ok(g.length === 1 && Q.needOf(g[0], "hurt").n === 4, "joined by On Hit, they charge as one, and so do a main scroll and its sub: 2 + half of 3 hearts"); }
+ok(Q.groupsOf(["empower", "steadfast", "widen", "cinderproof"]).map((g) => g.steps.join("+")).join() === "empower+steadfast,widen+cinderproof", "each scroll keeps its own runes, and a Guard every class can use charges alone");
 ok(Q.chargeText(["rend", "ground_pound"], "hit_mob") === "5 and 6 hits" && Q.chargeText(["brace"], "hurt") === "every 3 hearts lost" && Q.chargeText(["mana_tap"], "kill") === "every kill" && Q.chargeText(["brace"], "land") === "then rests 10 s" && Q.chargeText(["last_rampart"], "low_hp") === "once, until you heal" && Q.chargeText([], "hurt") === "", "the table says what sets them off");
 
 // ---- a real fight: the events themselves

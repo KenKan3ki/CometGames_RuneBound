@@ -31,7 +31,7 @@ export default {
           for (const e of ctx.mobsNear(at, r)) { sure.apply(e, { damage: 10, knock: 0.8, up: 0.3, cause: "entityExplosion" }, v.sub(e.location, at), "steel"); first ??= e; }
           l.land(ctx.hitEntity(first) ?? { point: at, block: true }); l.done();
         };
-        if (ctx.event?.mob?.isValid) { bang({ ...ctx.event.mob.location }, ctx.event.mob); return l.promise; }
+        if (ctx.fromImpact) { bang({ ...ctx.center }); return l.promise; }
         ctx.sound("crossbow.shoot", ctx.center, { volume: 1, pitch: 0.8 }); ctx.sound("random.fuse", ctx.center, { volume: 0.6, pitch: 1.5 });
         const a = ctx.shootArrow({ dir, speed: 3, applies: true, onMob: (e) => bang({ ...e.location }, e), onBlock: (loc) => bang(loc ? v.up(v.add(loc, { x: 0.5, y: 0, z: 0.5 }), 1) : ctx.ray(40).point) });
         for (let t = 1; t < 30; t++) ctx.later(t, () => { if (!gone && a?.isValid) ctx.burst(a.location, "fire", { count: 2, speed: 0.8, size: 0.1, life: 0.3 }); });   // the lit fuse

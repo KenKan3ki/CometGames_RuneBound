@@ -148,6 +148,8 @@ function breathe(e, s) {
 
 // ---- Sky Manta ----
 const LEFT = "mcrpg:left";   // on the manta: seconds it still stays
+/** A manta called by a sub stays half as long. */
+export const halfRide = (e) => { try { e.setDynamicProperty(LEFT, RIDE / 2); } catch { /* gone */ } };
 const soft = (p, ticks) => { try { if (p?.isValid) p.addEffect("slow_falling", ticks, { showParticles: false }); } catch { /* left */ } };
 const riderOf = (e) => { try { return e.getComponent("minecraft:rideable")?.getRiders()?.find(isPlayer); } catch { return undefined; } };
 function carry(e, s, owner) {

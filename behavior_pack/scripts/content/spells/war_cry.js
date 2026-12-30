@@ -27,7 +27,7 @@ export default {
           ctx.apply(e, { effects: [["weakness", 120, 0]], pull: 6 }, v.sub(me, e.location), "steel");
           first ??= e;
         }
-        for (const p of [ctx.player, ...ctx.playersNear(me, r)]) ctx.effect(p, "strength", 160, 0);
+        for (const p of ctx.party(7)) ctx.effect(p, "strength", 160, 0);
         return ctx.hitEntity(first);
       },
     },

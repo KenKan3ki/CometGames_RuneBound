@@ -1,4 +1,4 @@
-// 0.54.0, main and sub scrolls for the Mage: what they cost, where the subs go off and how strong, On Hit, armor, and at most four on a trigger.
+// 0.54.0, main and sub scrolls for the Mage, and the rules every class shares: what they cost, where the subs go off and how strong, On Hit, armor, and at most four on a trigger.
 // Run: sh run_node.sh t_subs.mjs
 import { ItemStack, addMob, addPlayer, newWorld, run } from "./runesim.mjs";
 await import("./s/main.js");
@@ -26,7 +26,9 @@ const lost = (e) => +(1000 - e.hp).toFixed(1), mana = () => p.dp["mcrpg:mana"];
 const his = ["homing", "fireball", "widen", "frost_nova", "arcane_shield"], price = R.chainPrice(his, { res: "mana" });
 ok(price.cost === 59 && price.parts.map((x) => x.cost).join() === "34,15,10", `John's example: ${price.parts.map((x) => x.cost).join(" + ")} = ${price.cost} mana`);
 ok(R.chainPrice(["firebolt", "firebolt"], { res: "mana" }).cost === 21, "the same scroll twice: the second is a sub too");
-ok(R.chainPrice(["lunge", "lunge"], { res: "actions" }).cost === 2 * get("lunge").cost, "a Fighter still pays every scroll in full");
+{ const f = R.chainPrice(["cleave", "empower", "lunge", "flurry"], { res: "actions" }); ok(f.cost === 2 && f.parts.map((x) => x.slow).join() === "0,0.75,1.5" && Math.abs(R.backIn(f) - 12.75) < 1e-9, `a Fighter pays actions for the main one only, and waits for the subs: ${f.cost} actions, back in ${R.backIn(f)} s`); }
+ok(R.chainPrice(["shadow_bolt", "curse"], { res: "souls" }).cost === 3.5 && R.chainPrice(["finale"], { res: "inspiration" }).reserve === 30 && R.chainPrice(["discord", "finale"], { res: "inspiration" }).reserve === 15, "a soul can be split in two, and the Finale as a sub needs half as much");
+{ const s = R.chainPrice(["song_of_valor", "discord", "song_of_haste", "power_chord"], { res: "inspiration" }); ok(s.main === 1 && s.parts.map((x) => +x.sub).join() === "0,0,0,1", "a Bard's songs are never a main scroll or a sub"); }
 await scene(his, { wand: "mcrpg:wand_amethyst" }); { const m = mana(); castAction(p, "use"); const paid = m - mana(); ok(paid === wandCost(59, "mcrpg:wand_amethyst"), `what the button takes, with this wand's discount: ${paid}`); const x = E.priceOf(p, G.gearAt(p, "hand").data, "use", []); ok(x.cost === 59, `what the table says: ${x.text}`); }
 
 // ---- where they go off, and how strong
@@ -60,7 +62,7 @@ await scene(["comet_shower", "fireball"], { lvl: 10 }); { const m = mana(); cast
 const g = Q.groupsOf(["frost_nova", "widen", "static_step", "arcane_shield"]);
 ok(g.length === 1 && g[0].steps.join() === "frost_nova,widen,static_step,arcane_shield" && Q.needOf(g[0], "hurt").n === 4 + 2 + 2, `on Get hurt: ${Q.needOf(g[0], "hurt").n} hearts for all three (4 + half of 3 with Widen + half of 4)`);
 ok(Q.needOf(g[0], "low_hp").rest === 100 && Q.needOf(Q.groupsOf(["frost_nova", "arcane_shield"])[0], "land").rest === 300 && Q.needOf(Q.groupsOf(["frost_nova", "arcane_shield"])[0], "low_hp").rest === 0, "rests grow by half of what a sub takes, and runes on it count half");
-ok(Q.groupsOf(["brace", "steadfast"]).length === 2, "a Vanguard's still charge on their own");
+ok(Q.groupsOf(["brace", "steadfast"]).length === 1 && Q.groupsOf(["brace", "cinderproof"]).length === 2, "a Vanguard's charge as one too, but not a Guard scroll every class can use");
 await scene([], { armor: { hurt: ["frost_nova", "arcane_shield"] } }); { for (let k = 0; k < 6; k++) { castAction(p, "hurt", { amount: 1, event: { by: near, damage: 2 } }); if (k === 4) { await run(20); ok(!p.getEffect("absorption") && lost(near) === 0, "not yet after 5 hearts"); } } await run(30); ok(p.getEffect("absorption") && lost(near) > 0, "after 6 hearts both go off"); }
 
 // ---- at most four
@@ -70,6 +72,6 @@ await scene([]); p.inv[0] = raw("mcrpg:wand_amethyst", {}); p.inv[0] = raw("mcrp
   const no = E.kindRefusal(get("water_jet"), G.gearAt(p, "hand").data, "use"); ok(/4 scrolls at most/.test(no ?? "") && !E.kindRefusal(get("empower"), G.gearAt(p, "hand").data, "use"), `...and a new one is refused: ${no}`); }
 
 // ---- the book
-ok(mage.every((d) => (d.kind === "strike") === !T.subLine(d)) && !T.subLine(get("lunge")), `the Grimoire says what each Mage scroll is as a sub: ${T.subLine(get("fireball"))}`);
+{ const own = all().filter((d) => d.type === "spell" && d.cls), odd = own.filter((d) => (d.kind !== "strike" && !d.song) !== !!T.subLine(d) || / and [^,]* and /.test(T.subLine(d) ?? "")).map((d) => d.id); ok(!odd.length && !T.subLine(get("cinderproof")), `the Grimoire says what each scroll is as a sub: ${T.subLine(get("fireball"))} ${odd}`); }
 if (process.argv[2]) for (const d of mage) console.log(d.id.padEnd(18), T.subLine(d));
 console.log(bad ? `${bad} FAILED` : "all passed"); process.exit(bad ? 1 : 0);

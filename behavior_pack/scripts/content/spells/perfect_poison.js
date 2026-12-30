@@ -6,6 +6,7 @@ export default {
   cls: "rogue",
   only: "dagger",
   shapes: ["strike"], does: ["damage", "hits", "reach", "finisher"], noRunes: ["twin", "venom"],   // Twin would cost more than the whole bar; which runes work on it (engine/runes.js)
+  subText: ["does half the damage", "uses up only half your combo points"],
   element: "poison",
   name: "Perfect Poison",
   description: "A finisher: spend all your combo points on one small cut. What's on the blade does the rest, down to the last bit of health.",

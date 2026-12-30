@@ -6,6 +6,7 @@ export default {
   cls: "vanguard",
   only: "mace",
   shapes: ["strike"], does: ["hits", "reach"], noRunes: ["force"],   // which runes work on it (engine/runes.js)
+  subText: "taunts it for half as long",
   name: "Hook Chain",
   description: "Throw a chain at the mob you look at and pull it to your feet. It's taunted, so it stays on you.",
   level: 7,

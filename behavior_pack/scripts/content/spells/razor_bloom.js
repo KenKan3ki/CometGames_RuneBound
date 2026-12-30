@@ -20,12 +20,12 @@ export default {
       cast(ctx) {
         const { v } = ctx, p = ctx.player, r = ctx.area(3), hit = ctx.ticking(), first = ctx.mobsNear(ctx.here, r)[0];
         ctx.during("razor_bloom", ctx.lasts(40), 10, (k) => {
-          const me = p.location;
+          const me = ctx.here;
           for (let j = 0; j < 8; j++) { const a = j * Math.PI / 4 + k * 0.39; ctx.streak(v.add(me, { x: Math.cos(a) * 0.5, y: 0.9, z: Math.sin(a) * 0.5 }), v.add(me, { x: Math.cos(a + 0.35) * r * 0.95, y: 1.15, z: Math.sin(a + 0.35) * r * 0.95 }), j % 2 ? "steel" : "fire", { step: 0.3, size: 0.2, life: 0.28, ...(j % 2 ? {} : { color: [0.85, 0.12, 0.15] }) }); }   // eight petals
           ctx.sound("item.spear.attack_miss", me, { volume: 0.8, pitch: 1.5 + (k % 2) * 0.2 });
           for (const e of ctx.mobsNear(me, r)) { hit.apply(e, { damage: 4 }, v.sub(e.location, me), "steel"); ctx.burst(v.up(e.location, 1), "steel", { count: 6, speed: 3, size: 0.12 }); }
         });
-        return ctx.hitEntity(first) ?? { point: v.up(p.location, 1) };
+        return ctx.hitEntity(first) ?? { point: v.up(ctx.here, 1) };
       },
     },
   },

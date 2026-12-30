@@ -9,7 +9,7 @@ import { healthAt, stageAt, stronger, MAX_STAGE } from "./helper_growth.js";
 import { HELPERS } from "./helper_stats.js";
 import { RECIPES } from "./recipes.js";
 import { all } from "./registry.js";
-import { runeCostText, runeFits } from "./runes.js";
+import { ACTION_SECONDS, joins, runeCostText, runeFits, subPrice } from "./runes.js";
 import { FOUND } from "./summon_loot.js";
 import { ULTIMATES, ultimateText } from "./ultimate.js";
 import { costOf, nameOf } from "../skills/desk.js";
@@ -52,13 +52,30 @@ export function kindLine(def) {
   return def.kind === "guard" ? `§5Guard:§r on armor it ${armor}` : `§5Hybrid:§r a button costs your bar. On armor it ${armor}`;
 }
 
-/** 0.54.0: what this scroll is like behind another one (cast.js subMod), for the classes whose later scrolls are subs. */
+/** What a sub costs, in words. */
+function subCost(def) {
+  if (def.kind === "guard") return "takes half as much to set off";
+  const { cost, slow } = subPrice(def.cost ?? 0, CLASS[def.cls].res);
+  return slow ? `costs no action, but the ones you used come back ${slow * ACTION_SECONDS} s later` : cost ? "costs half" : undefined;
+}
+/** 0.54.0: what this scroll is like behind another one (cast.js subMod). A scroll says it in its own words with `subText`, and with `subAt` where it goes
+ *  off when its shape doesn't tell: "spot" (where the main one lands) or "you". */
 export function subLine(def) {
-  if (!CLASS[def.cls]?.subs || def.kind === "strike") return undefined;
-  const has = (k) => def.does?.includes(k), what = def.subText ?? (has("damage") ? `does half the damage${has("radius") ? " in an area a quarter smaller" : ""}`
-    : def.shapes?.includes("move") ? "takes you half as far" : "lasts half as long");
-  const where = has("hits") && !has("one") ? "goes off where the main scroll lands" : "goes off right after the main scroll";
-  return `§5As a sub:§r it ${where}, ${what} and ${def.kind === "guard" ? "takes half as much to set off" : "costs half"}.`;
+  if (!joins(def)) return undefined;
+  const has = (k) => !!def.does?.includes(k), is = (k) => !!def.shapes?.includes(k), what = [];
+  if (def.subText) what.push(...[def.subText].flat());
+  else if (has("minion")) what.push(...(def.risen ? ["what it raises stays half as long"] : ["comes with half the health and damage", "locks half the mana"]));
+  else {
+    if (has("damage")) what.push(`does half the damage${has("radius") ? " in an area a quarter smaller" : ""}`);
+    if (has("heal")) what.push("heals half as much");
+    if (is("move") && has("reach") && def.subAt !== "spot") what.push("takes you half as far");
+    if (!has("damage") && has("lasts") && def.sub?.lastMult !== 1) what.push("lasts half as long");
+    if (!what.length) what.push("lasts half as long");
+  }
+  const spot = def.subAt ? def.subAt === "spot" : !def.risen && !is("move") && (def.minion || (has("hits") && !has("one")) || (is("area") && has("radius")) || is("strike"));
+  const cost = subCost(def);
+  if (cost) what.push(cost);
+  return `§5As a sub:§r it goes off ${spot ? "where the main one lands" : "after the main one"}, ${what.length > 1 ? `${what.slice(0, -1).join(", ")} and ${what.at(-1)}` : what[0]}.`;
 }
 
 /** A spell page's text for one tool: that tool's line, the ultimate if it's this tool's, and runes that suit it. */
@@ -77,7 +94,7 @@ export function spellBody(def, tool) {
   else if (u) lines.push("", `§8★ Its ultimate needs ${u.home === "axe" ? "an" : "a"} ${TOOLS[u.home].name.toLowerCase()}.`);
   if (def.charge) lines.push("", kindLine(def));
   const sub = subLine(def);
-  if (sub) lines.push("", sub);
+  if (sub) lines.push(...(def.charge ? [] : [""]), sub);
   const pairs = pairsWith(def);
   if (pairs.length) lines.push("", `§8Works well with:§r ${pairs.slice(0, 3).join(", ")}`);
   if (def.noSplit) lines.push("§8Split doesn't change it.");

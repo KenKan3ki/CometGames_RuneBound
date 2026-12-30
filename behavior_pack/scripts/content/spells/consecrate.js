@@ -22,7 +22,7 @@ export default {
       cast(ctx) {
         const { v } = ctx, r = ctx.area(4), hit = ctx.ticking(), first = ctx.mobsNear(ctx.here, r)[0];
         ctx.during("consecrate", ctx.lasts(160), 10, (k) => {
-          const me = ctx.player.location;
+          const me = ctx.here;
           ctx.wave(v.up(me, 0.1), "gold", { radius: r * 0.95, count: 34, speed: 0.05, size: 0.16, life: 0.55 });
           for (const [x, z] of [[1, 0], [0, 1]]) for (let d = -3; d <= 3; d++) ctx.glow(v.add(me, { x: x * d * r / 3.6, y: 0.1, z: z * d * r / 3.6 }), "holy", { size: 0.2, life: 0.5 });   // a cross on the ground
           if (k % 2) return;
@@ -31,7 +31,7 @@ export default {
         });
         ctx.sound("beacon.activate", ctx.here, { volume: 1, pitch: 1.1 });
         ctx.sound("note.bell", ctx.here, { volume: 0.8, pitch: 0.9 });
-        return ctx.hitEntity(first) ?? { point: v.up(ctx.player.location, 1) };
+        return ctx.hitEntity(first) ?? { point: v.up(ctx.here, 1) };
       },
     },
   },

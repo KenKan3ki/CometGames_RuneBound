@@ -6,6 +6,7 @@ export default {
   cls: "ranger",
   only: "bow",
   shapes: ["aid"], does: [], noRunes: ["quicken"],   // which runes work on it (engine/runes.js)
+  subText: "gives half the Focus",
   name: "Hunter's Rhythm",
   description: "Breathe out after a kill and get some Focus back for the next shot. Best on Kill a mob.",
   level: 18,

@@ -6,6 +6,7 @@ export default {
   cls: "rogue",
   only: "dagger",
   shapes: ["strike"], does: ["hits", "reach", "finisher"],   // which runes work on it (engine/runes.js)
+  subText: ["stuns for half as long", "uses up only half your combo points"],
   name: "Low Blow",
   description: "A finisher that isn't fair at all: spend all your combo points to stun the mob in front of you. Then get behind it.",
   level: 10,

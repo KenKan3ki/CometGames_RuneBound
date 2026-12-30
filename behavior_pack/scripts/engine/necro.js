@@ -160,6 +160,8 @@ function creditOf(source) {
 }
 /** Souls for a mob that dies near a Necromancer (the Gravecaller set gives more: armor_sets.js). */
 export const SOULS_PER_DEATH = 2;
+/** ...and for one that dies cursed. A Curse as a sub gives half (api.js). */
+export const CURSE_SOULS = 3;
 /** A mob died (events/life.js entityDie): remember it, and give souls to the Necromancers near it. */
 export function onMobDeath(dead, source) {
   if (!dead || isPlayer(dead) || isHelper(dead.typeId)) return;
@@ -175,7 +177,7 @@ export function onMobDeath(dead, source) {
     let near = false;
     try { near = p.dimension.id === dimId && dist(p.location, loc) <= SOUL_RANGE; } catch { continue; }
     let n = near ? bonusOf(p, "necromancer", "souls", SOULS_PER_DEATH) : (credit?.id === p.id && isRisen(source?.damagingEntity) ? 1 : 0);
-    if (curser && curser.by === p.id && curser.until >= now) n += 3;
+    if (curser && curser.by === p.id && curser.until >= now) n += curser.souls;
     if (!n) continue;
     gainRes(p, n, "necromancer");
     st(p).lastCombat = now;
@@ -213,9 +215,10 @@ export const useDeath = (d) => { d.used = true; };
 export const _deaths = deaths;   // for the tests
 
 // ---- Curse: 50% more damage from the Necromancer and their risen; dying cursed gives 3 souls ----
-const curses = new Map();   // mob id -> { by: player id, until: tick }
-export function curse(mob, player, ticks) {
-  curses.set(mob.id, { by: player.id, until: system.currentTick + ticks });
+const curses = new Map();   // mob id -> { by: player id, until: tick, souls: what it pays }
+export function curse(mob, player, ticks, souls = CURSE_SOULS) {
+  const mine = cursedBy(mob) === player.id ? curses.get(mob.id) : undefined;   // a weaker curse of yours on top takes nothing away
+  curses.set(mob.id, { by: player.id, until: Math.max(system.currentTick + ticks, mine?.until ?? 0), souls: Math.max(souls, mine?.souls ?? 0) });
   if (curses.size > 200) for (const [id, c] of curses) if (c.until < system.currentTick) curses.delete(id);   // mobs that wandered off
 }
 export function cursedBy(mob) {

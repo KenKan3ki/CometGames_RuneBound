@@ -107,7 +107,7 @@ function parseGear(saved, typeId, part) {
 }
 
 /** 0.53.0: takes out the scrolls whose kind doesn't go on their trigger, any Strike past the second, and (0.54.0) any scroll past the fourth on a
- *  trigger for a class with subs, with the runes that belong to them.
+ *  trigger, with the runes that belong to them.
  *  Returns what it took out. A trigger whose scrolls all fit is left as it is. */
 function misplaced(binds) {
   const out = [];

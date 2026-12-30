@@ -6,6 +6,7 @@ export default {
   cls: "necromancer",
   only: "scythe",
   shapes: ["strike"], does: ["reach", "lasts"],   // which runes work on it (engine/runes.js)
+  subText: ["lasts half as long", "pays half the souls"],
   element: "shadow",
   name: "Curse",
   description: "Curse the mob you look at. It takes more damage from you and your risen, and you get souls if it dies cursed.",
@@ -18,7 +19,7 @@ export default {
     scythe: {
       text: "The mob you look at (up to 24 blocks away) is cursed for 8 seconds. It takes 50% more damage from you and your risen, and gets Weakness. If it dies while cursed, you get 3 more souls.",
       cast(ctx) {
-        const e = ctx.ray(ctx.reach(24)).entity;
+        const e = ctx.fromImpact ? ctx.nearest(3) : ctx.ray(ctx.reach(24)).entity;
         if (!e || !ctx.isFoe(e)) { ctx.warn("§7Look at a mob to curse it", 30); return; }
         ctx.curse(e, ctx.lasts(160));
         ctx.effect(e, "weakness", 160, 0);

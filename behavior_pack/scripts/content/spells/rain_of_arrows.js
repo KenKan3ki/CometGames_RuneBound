@@ -18,7 +18,7 @@ export default {
     bow: {
       text: "Aim at a spot up to 32 blocks away. 20 arrows fall over 2 seconds on a circle 7 blocks wide, some of them right on the mobs in it. Each one hits like a normal arrow.",
       cast(ctx) {
-        const { v } = ctx, l = ctx.landLater(), hit = ctx.ray(ctx.reach(32)), at = hit.point, r = ctx.area(3.5);
+        const { v } = ctx, l = ctx.landLater(), hit = ctx.fromImpact ? { point: ctx.center } : ctx.ray(ctx.reach(32)), at = hit.point, r = ctx.area(3.5);
         ctx.ring("minecraft:villager_happy", v.up(at, 0.2), r, 20);
         ctx.sound("random.bow", ctx.center, { volume: 1, pitch: 0.8 });
         for (let k = 0; k < 20; k++) ctx.later(6 + k * 2, () => {

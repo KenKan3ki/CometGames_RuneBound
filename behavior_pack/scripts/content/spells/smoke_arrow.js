@@ -25,8 +25,7 @@ export default {
             hits: { effects: [["blindness", 40, 0]] },
             onPulse: (c, p) => { if (v.dist(p, c.player.location) <= ctx.area(3) + 0.5) { try { c.player.addEffect("invisibility", 25, { amplifier: 0, showParticles: false }); } catch { /* left */ } } } });
         };
-        const mob = ctx.event?.mob;
-        if (mob?.isValid) { cloud({ ...mob.location }); return ctx.hitEntity(mob); }
+        if (ctx.fromImpact) { cloud({ ...ctx.center }); return ctx.hitEntity(ctx.nearest(3)) ?? { point: ctx.center }; }
         const l = ctx.landLater();
         ctx.sound("random.bow", ctx.center, { volume: 1, pitch: 0.9 });
         ctx.shootArrow({ dir: ctx.dir, speed: 2.6, onMob(e) { cloud({ ...e.location }); l.land(ctx.hitEntity(e)); }, onBlock(at) { cloud(at); l.land({ point: at, block: true }); l.done(); } });

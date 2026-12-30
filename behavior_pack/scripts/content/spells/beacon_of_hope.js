@@ -6,6 +6,7 @@ export default {
   cls: "cleric",
   only: "sceptre",
   shapes: ["area", "aid"], does: ["heal", "radius", "lasts"], noRunes: ["linger"],   // which runes work on it (engine/runes.js)
+  sub: { lastMult: 1 },   // it already heals half as much
   element: "holy",
   name: "Beacon of Hope",
   description: "Plant a crook with a small sun in its lantern. As long as it shines, your party near it heals.",

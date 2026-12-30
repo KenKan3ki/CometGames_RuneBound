@@ -7,7 +7,7 @@ import { EquipmentSlot, system } from "@minecraft/server";
 import { shootArrow } from "./arrows.js";
 import { isPlaying, songsOf, spendAllInspiration, toggleSong } from "./songs.js";
 import { MINIONS, minionsOf, spotNear, summon as summonMinion } from "./summons.js";
-import { CURSE_MULT, RISEN, crumbleIn, curse as curseMob, cursedBy, deathsNear, formOf, lastKillOf, raise as raiseRisen, risenOf, useDeath } from "./necro.js";
+import { CURSE_MULT, CURSE_SOULS, RISEN, RISEN_LIFE, crumbleIn, curse as curseMob, cursedBy, deathsNear, formOf, lastKillOf, raise as raiseRisen, risenOf, useDeath } from "./necro.js";
 import { addCombo, comboPoints, comboText, gainRes, inFrenzy, isTaunted, resOf, spendCombo, taunt as tauntMob } from "./classes.js";
 import { barGain } from "../food/meal_effect.js";
 import { TOOLS } from "./config.js";
@@ -248,6 +248,8 @@ const Ctx = {
   /** 0.12.0 Summoner: call a minion (a MINIONS type) about two blocks in front of you. Returns the entity. */
   summon(type, at = spotNear(this.player)) {
     const o = helperRunes(this.mod);
+    if (this.mod?.sub && this.fromImpact) at = { ...groundAt(this.dim, this.origin) };   // where the main scroll landed, a step toward you
+    if (this.mod?.sub) { o.dmg /= 2; o.hp /= 2; o.boundMult /= 2; }   // half the health and damage, for half the locked mana
     const e = summonMinion(this.player, type, at, this.wand ?? {}, o);
     if (!e) this.refund();
     if (e && o.pack) summonMinion(this.player, type, beside(this, at), this.wand ?? {}, { ...o, second: true });
@@ -256,9 +258,15 @@ const Ctx = {
   /** 0.48.1: the summon couldn't be placed, so what this skill cost comes back. Once per use: a rune that casts it again was paid for only once. */
   refund() {
     if (!this.once("refund")) return;
-    const total = (this.prices ?? []).reduce((n, p) => n + p.cost, 0), back = total ? (this.paid ?? 0) * (this.price?.cost ?? 0) / total : 0;
-    this.gain(back);
+    const back = this.giveBack();
     this.warn(`§cYour summon can't appear here${back ? ": your mana is back" : ""}`);
+  },
+  /** What this skill's share of the price was, back on your bar. Returns how much. */
+  giveBack() {
+    const total = (this.prices ?? []).reduce((n, p) => n + p.cost, 0), back = total ? (this.paid ?? 0) * (this.price?.cost ?? 0) / total : 0;
+    if (back) gainRes(this.player, back, this.cls);
+    if (this.price?.slow) st(this.player).slow = Math.max(0, (st(this.player).slow ?? 0) - this.price.slow);
+    return back;
   },
   /** Your living minions, oldest first: [{ id, type, entity }]. */
   minions() { return minionsOf(this.player); },
@@ -266,10 +274,12 @@ const Ctx = {
   /** 0.13.0 Necromancer: raise a risen (a RISEN type) at `at`. Returns the entity. */
   raise(type, at = spotNear(this.player), more = {}) {
     const o = { ...helperRunes(this.mod), ...more };
-    const e = raiseRisen(this.player, type, at, this.dim, o);
-    if (e && o.pack) raiseRisen(this.player, type, beside(this, at), this.dim, o);
+    const e = this.stay(raiseRisen(this.player, type, at, this.dim, o));
+    if (e && o.pack) this.stay(raiseRisen(this.player, type, beside(this, at), this.dim, o));
     return e;
   },
+  /** A risen called by a sub is as strong as any but stays half as long. */
+  stay(e) { if (e && this.mod?.sub) crumbleIn(this.player, e, RISEN_LIFE * (this.mod.lasting ? 15 : 10)); return e; },
   /** 0.43.0: the mode your summons and risen are in (orders.js), changing it, and sending them all at one mob whatever the mode: a 1-damage tap from
    *  you, which their "owner hurt target" behaviour picks up. */
   orders() { return orderOf(this.player); },
@@ -289,10 +299,10 @@ const Ctx = {
   lastKill(range = 16) { return lastKillOf(this.player, range); },
   deathsNear(range = 16, ticks = undefined) { return deathsNear(this.player, range, ticks); },
   useDeath(d) { useDeath(d); },
-  /** Curse a mob for `ticks`: it takes 50% more damage from you and your risen, and gives 3 souls if it dies cursed. */
-  curse(e, ticks) { curseMob(e, this.player, ticks); },
-  /** 0.11.0 Bard: the Finale takes all your Inspiration (0 if you have less than `min`) and ends your songs. */
-  spendAllInspiration(min = 0) { return spendAllInspiration(this.player, min); },
+  /** Curse a mob for `ticks`: it takes 50% more damage from you and your risen, and gives 3 souls if it dies cursed (half of that from a sub). */
+  curse(e, ticks) { curseMob(e, this.player, ticks, this.mod?.sub ? CURSE_SOULS / 2 : CURSE_SOULS); },
+  /** 0.11.0 Bard: the Finale takes all your Inspiration (0 if you have less than `min`) and ends your songs. As a sub it counts it all, does half as much with it and takes half. */
+  spendAllInspiration(min = 0) { return spendAllInspiration(this.player, min, this.mod?.sub ? 0.5 : 1); },
   /** 0.10.0: your own tamed pets (the Ranger's hawk, wolves, cats...) are never hit by your skills. */
   isMyPet(e) {
     try { const t = e.getComponent?.("minecraft:tameable"); return !!t?.isTamed && t.tamedToPlayerId === this.player.id; } catch { return false; }
@@ -346,9 +356,15 @@ const Ctx = {
     }
     return mine.length;
   },
-  /** Give the class playing this skill `n` of its own bar. */
+  /** Give the class playing this skill `n` of its own bar: half as a sub. */
   /** @this {SpellCtx & Record<string, any>} */
-  gain(n) { if (this.cls) gainRes(this.player, n, this.cls); },
+  gain(n) { if (this.cls) gainRes(this.player, this.mod?.sub ? n / 2 : n, this.cls); },
+  /** Half of a number of things (arrows, combo points) as a sub, rounded up. */
+  /** @this {SpellCtx & Record<string, any>} */
+  half(n) { return this.mod?.sub ? Math.ceil(n / 2) : n; },
+  /** You and your party within `r` blocks of where the skill goes off: you're always one of them, also when a sub goes off far from you. */
+  /** @this {SpellCtx & Record<string, any>} */
+  party(r) { const p = this.player; return [p, ...this.playersNear(this.here, this.area(r)).filter((x) => x.id !== p.id)]; },
   /** Is the class in its Frenzy (Barbarian)? How many songs are playing (Bard)? */
   get frenzied() { return this.cls === "barbarian" && inFrenzy(this.player); },
   songsPlaying() { return songsOf(this.player).length; },
@@ -445,7 +461,7 @@ const Ctx = {
   shield(e, level, seconds) {
     if (!e?.isValid) return;
     this.effect(e, "absorption", Math.round(seconds * 20), Math.max(0, level - 1));
-    this.healed(e, level * 4);
+    this.healed(e, level * 4 * (this.mod?.sub ? 0.5 : 1));
   },
   /** Knock an entity: `horizontal` is a direction+strength on the ground, `up` the vertical strength. */
   /** @this {SpellCtx & Record<string, any>} */
@@ -736,6 +752,7 @@ const Ctx = {
   jobXp(n) { jobXp(this.player, n); },
   /** Phase 5 (Vanguard): mark a mob as taunted for `ticks` (Rogues will hit taunted mobs harder). */
   taunt(e, ticks = 200) {
+    if (this.mod?.sub) ticks /= 2;
     tauntMob(e, ticks);
     if (isPlayer(e) || !bonusOf(this.player, "vanguard", "weaken", false)) return;
     topUp(e, "weakness", ticks, true);   // the Castle set, for as long as the taunt: looked at again in case a stun's stronger Weakness replaced it and ended
@@ -744,7 +761,8 @@ const Ctx = {
   /** Phase 5 (Rogue): combo points. */
   combo() { return comboPoints(this.player); },
   addCombo(n = 1) { const c = addCombo(this.player, n); notify(this.player, `Combo ${comboText(c)}`, 30); return c; },
-  spendCombo() { return spendCombo(this.player); },
+  /** Use them all up. A finisher that's a sub counts them all too, does half as much with them, and leaves you half of them. */
+  spendCombo() { const n = spendCombo(this.player); if (this.mod?.sub && n > 1) addCombo(this.player, Math.floor(n / 2)); return n; },
   /** The caster's per-player state (state.js). */
   state() { return st(this.player); },
   /** Run fn(ctx) the next time this player lands within `ticks`. */

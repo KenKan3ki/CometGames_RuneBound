@@ -23,7 +23,7 @@ export default {
         const jar = () => { ctx.sound("note.bass", ctx.player.location, { volume: 1, pitch: 0.53 }); ctx.sound("note.pling", ctx.player.location, { volume: 0.7, pitch: 0.75 }); ctx.sound("note.bit", ctx.player.location, { volume: 0.5, pitch: 1.13 }); };
         const tick = ctx.ticking();
         ctx.during("dissonance", ctx.lasts(120), 40, () => {
-          const me = ctx.player.location, mobs = ctx.mobsNear(me, r);
+          const me = ctx.here, mobs = ctx.mobsNear(me, r);
           jar();
           ctx.wave(v.up(me, 1), "arcane", { radius: 0.6, count: 34, speed: r * 1.7, size: 0.18, life: 0.5, color: red });
           for (const e of mobs) {
@@ -36,7 +36,7 @@ export default {
             tick.blame(other, 2, e);
           }
         });
-        return ctx.hitEntity(first) ?? { point: v.up(ctx.player.location, 1) };
+        return ctx.hitEntity(first) ?? { point: v.up(ctx.here, 1) };
       },
     },
   },

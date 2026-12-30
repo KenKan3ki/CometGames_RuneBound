@@ -47,6 +47,7 @@ export default {
           });
         };
         ctx.sound("random.bow", ctx.center, { volume: 0.8, pitch: 0.9 });
+        if (ctx.fromImpact) { place({ ...ctx.center }); return l.promise; }
         ctx.shootArrow({ speed: 2.2, applies: true,
           onMob(e) { snap(e.location) || l.done(); },
           onBlock(loc) { place(loc ? v.add(loc, { x: 0.5, y: 1, z: 0.5 }) : undefined); } });

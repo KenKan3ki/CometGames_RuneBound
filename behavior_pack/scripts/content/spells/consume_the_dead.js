@@ -6,6 +6,7 @@ export default {
   cls: "necromancer",
   only: "scythe",
   shapes: ["aid"], does: ["heal"], noRunes: ["steady", "twin", "blood_price", "quicken"],   // which runes work on it (engine/runes.js)
+  subText: "gives half as much for each",
   element: "shadow",
   name: "Consume the Dead",
   description: "Take back everything you gave your risen. They crumble, and their strength flows into you.",

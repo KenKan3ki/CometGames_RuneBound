@@ -31,7 +31,7 @@ export default {
           ctx.sound("game.player.attack.strong", at, { volume: 0.8, pitch: 1.3 + (k % 4) * 0.12 });
           sure.apply(e, { damage: 10 }, look, "steel"); l.land(ctx.hitEntity(e));
         }));
-        ctx.later(7 + mobs.length * 2, () => { ctx.addCombo(5); ctx.jobXp(3); ctx.notify("§5Night Falls", 30); l.done(); });
+        ctx.later(7 + mobs.length * 2, () => { ctx.addCombo(ctx.half(5)); ctx.jobXp(3); ctx.notify("§5Night Falls", 30); l.done(); });
         return l.promise;
       },
     },

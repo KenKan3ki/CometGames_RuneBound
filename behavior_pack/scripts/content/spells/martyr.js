@@ -6,6 +6,7 @@ export default {
   cls: "cleric",
   only: "sceptre",
   shapes: ["aid"], does: ["heal", "radius"], noRunes: ["steady", "blood_price", "twin", "quicken"],   // which runes work on it (engine/runes.js)
+  subText: ["takes 2 of your hearts", "gives your party half as much"],
   element: "holy",
   name: "Martyr",
   description: "Give your own life away. Your party near you get more of it than you had. With nobody there, heaven takes it, and pays for it.",

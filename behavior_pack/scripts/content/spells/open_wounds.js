@@ -6,6 +6,7 @@ export default {
   cls: "barbarian",
   only: "axe",
   shapes: ["area"], does: ["hits", "radius"], noRunes: ["linger"],   // which runes work on it (engine/runes.js)
+  subText: "does half the damage",
   name: "Open Wounds",
   description: "Every wound you made opens at once. Use it on mobs that bleed from Rend or Chain Hook.",
   level: 35,

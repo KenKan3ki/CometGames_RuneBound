@@ -6,6 +6,7 @@ export default {
   cls: "rogue",
   only: "dagger",
   shapes: ["strike"], does: ["reach"], noRunes: ["opener"],   // which runes work on it (engine/runes.js)
+  subText: "takes the same loot",
   name: "Pickpocket",
   description: "Sneak up behind a mob, or turn invisible first, and take something out of its pocket. What you find depends on the mob.",
   level: 13,

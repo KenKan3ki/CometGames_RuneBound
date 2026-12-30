@@ -6,6 +6,7 @@ export default {
   cls: "necromancer",
   only: "scythe",
   shapes: ["area"], does: ["damage", "hits", "reach"], noRunes: ["linger", "blight"],   // which runes work on it (engine/runes.js)
+  subText: ["does half the damage", "leaves a curse half as long that pays half the souls"],
   element: "shadow",
   name: "Plague Wind",
   description: "Swing your scythe, and a wall of sick air rolls away from you. It hurts whatever it touches, and leaves a curse on it.",
@@ -29,7 +30,7 @@ export default {
             const q = v.sub(e.location, me), along = q.x * dir.x + q.z * dir.z, off = Math.abs(q.x * side.x + q.z * side.z);
             if (along < -0.3 || along > d + 0.8 || off > 2.7 || Math.abs(q.y) > 4) continue;
             met.add(e.id); ctx.apply(e, { damage: 6, knock: 0.25 }, dir, "shadow");
-            if (e.isValid) { ctx.curse(e, 160); ctx.effect(e, "weakness", 160, 0); ctx.wave(v.up(e.location, 1), "void", { radius: 0.6, count: 20, speed: 1.5, size: 0.15, life: 0.7 }); for (let t = 1; t <= 7; t++) ctx.later(t * 20, () => { if (e.isValid) ctx.rise(e.location, "void", { count: 4, radius: 0.5, size: 0.12, life: 0.6 }); }); }
+            if (e.isValid) { ctx.curse(e, ctx.lasts(160)); ctx.effect(e, "weakness", 160, 0); ctx.wave(v.up(e.location, 1), "void", { radius: 0.6, count: 20, speed: 1.5, size: 0.15, life: 0.7 }); for (let t = 1; t <= 7; t++) ctx.later(t * 20, () => { if (e.isValid) ctx.rise(e.location, "void", { count: 4, radius: 0.5, size: 0.12, life: 0.6 }); }); }
             l.land(ctx.hitEntity(e));
           }
           if (k === steps) { if (met.size) ctx.notify(`§2${met.size} cursed`, 30); l.done(); }

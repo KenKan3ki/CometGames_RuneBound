@@ -105,11 +105,11 @@ export function onNearbyDamage(damager, damage) {
   for (const p of near) if (classOf(p) === "bard") gainRes(p, damage * (r.perNearbyDamage ?? 1) * barGain(p), "bard");
 }
 
-/** The Finale: take every point of Inspiration and stop the songs. Returns how much was spent (0 if under `min`). */
-export function spendAllInspiration(player, min = 0) {
+/** The Finale: take `share` of your Inspiration (all of it, or half as a sub) and stop the songs. Returns how much you had (0 if under `min`). */
+export function spendAllInspiration(player, min = 0, share = 1) {
   const have = getRes(player, "bard");
   if (have < min) { warn(player, `§cThe Finale needs ${min} inspiration (${Math.floor(have)})`, 40); return 0; }
-  setRes(player, "bard", 0);
+  setRes(player, "bard", have * (1 - share));
   stopSongs(player);
   return have;
 }

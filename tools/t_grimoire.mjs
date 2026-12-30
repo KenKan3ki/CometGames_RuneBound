@@ -47,7 +47,7 @@ for (const [id, pg] of Object.entries(pages)) {
 }
 none(over, "cards and text fit on every page");
 const count = Object.values(pages).reduce((m, x) => { m[x.parts.length] = (m[x.parts.length] ?? 0) + 1; return m; }, {}); console.log("   pages by parts:", JSON.stringify(count));
-ok(Object.values(pages).every((x) => x.parts.length <= 3), `no page has more than 3 parts ${Object.entries(pages).filter(([, x]) => x.parts.length > 3).map(([id, x]) => `${id} ${x.parts.length}`).join(", ")}`);
+ok(Object.values(pages).every((x) => x.parts.length <= 4), `no page has more than 4 parts (what a scroll is like as a sub makes the longest ones 4) ${Object.entries(pages).filter(([, x]) => x.parts.length > 4).map(([id, x]) => `${id} ${x.parts.length}`).join(", ")}`);
 // ---- turning, and what isn't found yet
 const st = B.newState(); Object.assign(st, { gsel: "meteor", gfilter: "all" }); let r = B.renderGrimoire(p, st);
 const key = r.cells[G.turn].key; st.focus = { key }; r.cells[G.turn].on(); r = B.renderGrimoire(p, st);

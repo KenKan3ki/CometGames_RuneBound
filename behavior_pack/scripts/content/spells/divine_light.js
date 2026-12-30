@@ -19,7 +19,7 @@ export default {
       text: "Aim at a spot up to 24 blocks away. Players within 5 blocks of it heal 5 hearts and lose Poison, Wither and Weakness. Mobs there take 4 hearts (8 for undead), and undead also burn for 4 seconds.",
       cast(ctx) {
         const { v } = ctx, r = ctx.area(5);
-        const aim = ctx.ray(24 * (ctx.mod.rangeMult ?? 1));
+        const aim = ctx.fromImpact ? { point: ctx.center } : ctx.ray(ctx.reach(24));
         const at = aim.entity ? aim.entity.location : aim.point;
         for (let k = 0; k < 6; k++) ctx.later(k * 2, () => ctx.wave(v.up(at, 6 - k), "holy", { radius: 1.2, count: 20, speed: 0.2, size: 0.18, life: 0.5 }));
         ctx.later(12, () => {

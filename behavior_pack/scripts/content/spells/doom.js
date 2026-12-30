@@ -42,7 +42,7 @@ export default {
             ctx.streak(v.up(at, 5), v.up(at, -0.8), "void", { step: 0.2, size: 0.34, life: 0.45 });
             ctx.sound("mob.wither.break_block", at, { volume: 0.6, pitch: 0.7 }); ctx.sound("note.bell", at, { volume: 1, pitch: 0.5 });
             sure.apply(e, { damage: 10 }, ctx.flatDir, "shadow");
-            if (lost > 0 && e.isValid) sure.hurt(e, lost * 0.4 / (ctx.power || 1), "magic", "shadow");
+            if (lost > 0 && e.isValid) sure.hurt(e, lost * (ctx.mod.sub ? 0.2 : 0.4) / (ctx.power || 1), "magic", "shadow");
             l.land(ctx.hitEntity(e));
           }
           l.done();

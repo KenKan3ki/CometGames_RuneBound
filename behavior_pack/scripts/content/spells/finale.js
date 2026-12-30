@@ -6,6 +6,7 @@ export default {
   cls: "bard",
   only: "instrument",
   shapes: ["area", "aid"], does: ["damage", "heal", "hits", "radius", "lasts"], noRunes: ["twin"],   // which runes work on it (engine/runes.js)
+  sub: { lastMult: 0.5 }, subText: ["does half as much with the Inspiration you have", "uses up half of it"],
   element: "holy",
   name: "Finale",
   description: "Ends all your songs with one huge chord. It uses all your Inspiration (at least 30), and the more you spend, the stronger it is. Good on Hold right-click.",
@@ -20,14 +21,14 @@ export default {
     instrument: {
       text: "For every 10 Inspiration spent, your party within 10 blocks heals half a heart and mobs within 8 blocks take 1 heart. Your party also gets Strength II and Speed II for 8 seconds.",
       cast(ctx) {
-        const spent = ctx.spendAllInspiration(30);
+        const spent = ctx.spendAllInspiration(ctx.mod.sub ? 15 : 30);
         if (!spent) return undefined;
-        const { v } = ctx, me = ctx.player.location, tens = spent / 10;
+        const { v } = ctx, me = ctx.here, tens = spent / 10;
         ctx.sound("note.pling", me, { volume: 1, pitch: 0.6 });
         ctx.sound("random.levelup", me, { volume: 1, pitch: 0.9 });
         for (let k = 0; k < 3; k++) ctx.later(k * 3, () => ctx.wave(v.up(me, 0.3 + k * 0.5), "holy", { radius: 0.5, count: 40, speed: 9, size: 0.18, life: 0.6 }));
         ctx.shake(0.2, 0.4);
-        for (const p of ctx.playersNear(me, ctx.area(10))) {
+        for (const p of ctx.party(10)) {
           ctx.heal(p, tens);
           ctx.effect(p, "strength", 160, 1);
           ctx.effect(p, "speed", 160, 1);

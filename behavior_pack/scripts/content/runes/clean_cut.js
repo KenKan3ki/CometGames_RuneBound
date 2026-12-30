@@ -14,7 +14,7 @@ export default {
   recipe: ["minecraft:amethyst_shard", "minecraft:cobblestone", "minecraft:shears"],
   onKill(ctx) {
     if (!(ctx.paid > 0) || !ctx.once("clean")) return;
-    ctx.gain(ctx.paid);
+    if (!ctx.mod.sub) ctx.gain(ctx.paid);   // a sub used no whole action
     ctx.state().slow = 0;
     ctx.notify("§6Clean Cut: §7your actions are back", 30);
     ctx.sound("random.orb", ctx.player.location, { volume: 0.7, pitch: 1.6 });

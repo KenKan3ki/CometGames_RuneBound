@@ -19,7 +19,7 @@ export default {
       text: "Gives you 100 Rage at once, so Frenzy starts: for 8 seconds every skill is free and your axe heals you. It only works when you have 3 hearts or less.",
       cast(ctx) {
         const { v } = ctx, p = ctx.player, me = p.location, red = [0.95, 0.12, 0.05];
-        ctx.frenzy();
+        ctx.frenzy(); if (ctx.mod.sub) ctx.moreFrenzy(-ctx.frenzyLeft() / 2);
         for (let k = 0; k < 3; k++) ctx.later(k * 4, () => { ctx.wave(v.up(p.location, 0.3 + k * 0.6), "fire", { radius: 0.5, count: 30, speed: 6, size: 0.2, life: 0.45, color: red }); ctx.sound("mob.warden.heartbeat", p.location, { volume: 1, pitch: 0.8 + k * 0.2 }); });
         ctx.rise(me, "fire", { count: 30, radius: 0.7, size: 0.2, life: 0.9 });
         ctx.sound("mob.ravager.roar", me, { volume: 1, pitch: 0.8 });

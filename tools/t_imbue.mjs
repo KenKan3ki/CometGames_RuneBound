@@ -82,6 +82,9 @@ for (const cls of Object.keys(WEAPON)) {
 for (const [cls, make] of [["summoner", () => S.summon(p, "mcrpg:spirit_wolf", { x: 1, y: 64, z: 1 }, {})]]) {
   await start(cls, "fire_seal"); const pet = make(), a = mob(), b = mob(1, 3); for (let k = 0; k < 4; k++) { a.applyDamage(6, { cause: "entityAttack", damagingEntity: pet }); await run(20); } ok(count() === 4 && lost(b) >= 8, `${cls}: a summon's hits set off a burst`);
   const a2 = mob(0, 3, { max: 3 }), until = st(p).imbue.until; a2.applyDamage(9, { cause: "entityAttack", damagingEntity: pet }); await run(2); ok(st(p).imbue.until === until + 40, "and its kill adds time"); }
+// ---- 0.62.0: a button of four scrolls is one press: its hits count once every half second like any others, so it can't burst more than once
+{ const chains = { mage: ["firebolt", "arcane_bolt", "firebolt", "frost_nova"], fighter: ["cleave", "crescent_wave", "low_sweep", "flurry"], rogue: ["throwing_knife", "fan_of_knives", "throwing_knife", "fan_of_knives"], cleric: ["radiant_beam", "turn_undead", "radiant_beam", "turn_undead"], necromancer: ["bone_spear", "plague_wind", "reapers_due", "bone_spear"] };
+  for (const [cls, list] of Object.entries(chains)) { await start(cls, "fire_seal", { level: 50, binds: { use: list } }); const a = mob(0, 3), b = mob(1, 3); C.setRes(p, cls, 1e6); p.look = { x: 0, y: -0.2, z: 0.98 }; castAction(p, "use"); await run(120); ok(count() >= 1 && count() <= 4, `${cls}: one press of four scrolls counts as ${count()} hits`); } }
 // ---- how it's used: looking up, a bow, an empty seal, somebody else's weapon
 { const up = { x: -70, y: 0 };
   await start("ranger", "fire_seal", { on: false }); p.getRotation = () => up; world.__emit("itemStartUse", { source: p, itemStack: p.inv[0] }); await run(1); ok(I.imbuedElement(p) === "fire", "a Ranger looks up and draws the bow: the seal is on (it never worked on a bow before)");

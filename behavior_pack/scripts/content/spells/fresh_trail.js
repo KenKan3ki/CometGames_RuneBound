@@ -6,6 +6,7 @@ export default {
   cls: "rogue",
   only: "dagger",
   shapes: ["aid"], does: [], noRunes: ["quicken"],   // which runes work on it (engine/runes.js)
+  subText: "gives half the Energy",
   name: "Fresh Trail",
   description: "One down, on to the next: a kill gives you Energy back. Best on Kill a mob.",
   level: 18,

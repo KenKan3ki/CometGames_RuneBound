@@ -21,7 +21,7 @@ export default {
       text: "Works on a minion up to 24 blocks away, even through walls. You both arrive at once.",
       cast(ctx) {
         const { v, player } = ctx, me = { ...player.location };
-        const seen = ctx.minions().map((m) => { const d = v.sub(v.up(m.entity.location, 0.7), ctx.origin), n = v.len(d); return { m, n, dot: v.dot(v.scale(d, 1 / (n || 1)), ctx.dir) }; })
+        const seen = ctx.minions().map((m) => { const d = v.sub(v.up(m.entity.location, 0.7), player.getHeadLocation()), n = v.len(d); return { m, n, dot: v.dot(v.scale(d, 1 / (n || 1)), player.getViewDirection()) }; })
           .filter((x) => x.n <= ctx.reach(24) && x.dot > 0.8).sort((a, b) => b.dot - a.dot)[0];
         if (!seen) { ctx.warn("§eLook at one of your minions", 40); return undefined; }
         const e = seen.m.entity, there = { ...e.location };

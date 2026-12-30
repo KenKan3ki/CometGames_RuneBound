@@ -19,7 +19,7 @@ export default {
       text: "Aim at a spot up to 20 blocks away. For 8 seconds, every second, your party within 4 blocks of it heals half a heart and mobs there take 1 heart. Undead take 2 hearts and are slowed.",
       cast(ctx) {
         const { v } = ctx;
-        const aim = ctx.ray(ctx.reach(20));
+        const aim = ctx.fromImpact ? { point: ctx.center } : ctx.ray(ctx.reach(20));
         const at = aim.entity ? aim.entity.location : aim.point;
         ctx.sound("beacon.activate", at, { volume: 0.8, pitch: 1.4 });
         ctx.zone(at, {

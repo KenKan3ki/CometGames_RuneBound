@@ -42,7 +42,7 @@ export default {
           ctx.sound("random.click", at, { volume: 0.8, pitch: 0.6 });
           if (prey?.isValid) ctx.later(2, () => (prey.isValid ? snap(prey) : wait(0))); else ctx.later(6, () => wait(0));
         };
-        if (ctx.event?.mob?.isValid) { set({ ...ctx.event.mob.location }, ctx.event.mob); return l.promise; }
+        if (ctx.fromImpact) { const e = ctx.nearest(1.5); set({ ...(e?.location ?? ctx.center) }, e); return l.promise; }
         ctx.sound("random.bow", ctx.center, { volume: 0.8, pitch: 0.6 });
         ctx.shootArrow({ speed: 2.2, applies: true, onMob: (e) => set({ ...e.location }, e), onBlock: (loc) => set(loc ? v.add(loc, { x: 0.5, y: 1, z: 0.5 }) : undefined) });
         ctx.later(80, () => { if (!st.bearTraps.length) l.done(); });

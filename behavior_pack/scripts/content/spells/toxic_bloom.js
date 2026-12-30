@@ -6,6 +6,7 @@ export default {
   cls: "rogue",
   only: "dagger",
   shapes: ["area"], does: ["hits", "radius", "finisher"], noRunes: ["twin", "linger"],   // which runes work on it (engine/runes.js)
+  subText: ["does half the damage", "uses up only half your combo points"],
   element: "poison",
   name: "Toxic Bloom",
   description: "A finisher: spend all your combo points, and the poison in every mob near you flowers at once.",

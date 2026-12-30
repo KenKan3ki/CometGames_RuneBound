@@ -22,7 +22,7 @@ export default {
         const { v, player } = ctx, target = ctx.foe(ctx.reach(24), 0.9);
         if (!target) { ctx.warn("§eLook at a mob to send your risen at it", 40); return undefined; }
         ctx.sendAt(target);
-        ctx.signalPets(target, 100);
+        ctx.signalPets(target, ctx.lasts(100));
         for (const m of ctx.risen()) { ctx.effect(m.entity, "speed", 100, 1); ctx.rise(m.entity.location, "shadow", { count: 8, radius: 0.4, size: 0.14, life: 0.6 }); }
         for (let k = 0; k < 3; k++) ctx.later(k * 3, () => { if (target.isValid) ctx.wave(v.up(target.location, 2.3), "void", { radius: 0.7 - k * 0.2, count: 12, speed: 0.05, size: 0.15, life: 0.4 }); });
         for (const r of ctx.mod.runes ?? []) r.onHit?.(ctx, target, 0, ctx.dir);

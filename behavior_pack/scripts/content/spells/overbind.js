@@ -6,6 +6,7 @@ export default {
   cls: "summoner",
   only: "staff",
   shapes: ["aid"], does: ["lasts"], noRunes: ["twin"],   // which runes work on it (engine/runes.js)
+  subText: ["lasts half as long", "gives half the mana at once"],
   element: "nature",
   name: "Overbind",
   description: "Stretch the bond with your minions past its limit. For a while, you can keep more of them. When it ends, the ones that don't fit leave.",

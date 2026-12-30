@@ -25,7 +25,7 @@ export default {
         ctx.sound("ambient.soulsand_valley.mood", ctx.here, { volume: 1, pitch: 0.8 });
         for (let t = 0; t < 12; t += 2) ctx.later(t + 1, () => { const c = v.add(v.up(ctx.player.location, 2.7 + t * 0.06), v.scale(ctx.flatDir, 0.2)), side = v.rotY(ctx.flatDir, 90); for (const [x, y, s] of [[-0.45, 0.25, 0.3], [0.45, 0.25, 0.3], [0, -0.45, 0.42], [-0.18, -0.38, 0.3], [0.18, -0.38, 0.3]]) ctx.glow(v.add(v.add(c, v.scale(side, x)), { x: 0, y, z: 0 }), "void", { size: s, life: 0.2 }); ctx.smoke(c, "shadow", { count: 4, speed: 0.6, size: 0.4, radius: 0.6, color: dark }); });   // a screaming face over you
         ctx.during("dread", ctx.lasts(80), 10, (k) => {
-          const me = ctx.player.location;
+          const me = ctx.here;
           if (k % 2 === 0) ctx.wave(v.up(me, 0.3), "shadow", { radius: 0.8, count: 28, speed: r * 1.5, size: 0.2, life: 0.55, color: dark });
           for (const e of ctx.mobsNear(me, r)) {
             const d = v.sub(e.location, me), far = Math.hypot(d.x, d.z);
@@ -33,7 +33,7 @@ export default {
             ctx.push(e, v.scale(far > 0.1 ? v.flat(d) : ctx.flatDir, 0.35 + (1 - far / r) * 0.6), 0.1);
           }
         });
-        return ctx.hitEntity(first) ?? { point: v.up(ctx.player.location, 1) };
+        return ctx.hitEntity(first) ?? { point: v.up(ctx.here, 1) };
       },
     },
   },

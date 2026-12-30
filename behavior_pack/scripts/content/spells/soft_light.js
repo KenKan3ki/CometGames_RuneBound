@@ -20,7 +20,7 @@ export default {
       cast(ctx) {
         const { v } = ctx, me = ctx.player.location, r = ctx.area(6);
         let now = false;
-        for (const p of ctx.playersNear(me, r)) {
+        for (const p of ctx.party(6)) {
           now = ctx.softLanding(200, p) || now;
           for (let k = 0; k < 3; k++) ctx.later(k * 3 + 1, () => { if (p.isValid) ctx.wave(v.up(p.location, 0.15 + k * 0.1), "holy", { radius: 0.5 + k * 0.3, count: 20, speed: 0.6, size: 0.15, life: 0.7 }); });
           ctx.rise(p.location, "gold", { count: 12, radius: 0.7, size: 0.13, life: 1 });

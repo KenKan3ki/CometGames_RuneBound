@@ -6,6 +6,7 @@ export default {
   cls: "rogue",
   only: "dagger",
   shapes: ["strike"], does: ["damage", "hits", "reach", "finisher"], noRunes: ["twin"],   // which runes work on it (engine/runes.js)
+  subText: ["does half the damage", "uses up only half your combo points"],
   name: "Eviscerate",
   description: "A finisher: spend all your combo points on one big hit. With 5 points, the mob also bleeds.",
   level: 6,
@@ -17,7 +18,7 @@ export default {
     dagger: {
       text: "The mob in front of you (up to 4 blocks away) takes 1 heart, plus 1.5 hearts for each combo point (8.5 hearts with 5 points). With 5 points it also bleeds: half a heart every second for 5 seconds.",
       cast(ctx) {
-        const { v } = ctx, target = ctx.nearestInFront(ctx.reach(4), 0.6);
+        const { v } = ctx, target = ctx.foe(ctx.reach(4), 0.6);
         if (!target) { ctx.warn("§7No mob in reach"); return undefined; }
         const n = ctx.spendCombo();
         ctx.apply(target, { damage: 2 + 3 * n, knock: 0.3 }, ctx.flatDir, "steel");

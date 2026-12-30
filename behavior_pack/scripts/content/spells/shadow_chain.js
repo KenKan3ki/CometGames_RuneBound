@@ -6,6 +6,7 @@ export default {
   cls: "rogue",
   only: "dagger",
   shapes: ["move", "strike"], does: ["damage", "hits", "reach"],   // which runes work on it (engine/runes.js)
+  subAt: "spot",
   name: "Shadow Chain",
   description: "Step out of the shadow behind a mob and strike. Then again behind the next one, and the next.",
   level: 22,

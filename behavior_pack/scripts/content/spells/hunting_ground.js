@@ -18,7 +18,7 @@ export default {
     bow: {
       text: "A circle 10 blocks around the spot you look at, up to 32 blocks away, for 12 seconds. Mobs in it get Slowness I and take 25% more damage from your arrows, your pets and your skills.",
       cast(ctx) {
-        const { v } = ctx, far = ctx.reach(32), e = ctx.foe(far, 0.95), at = ctx.groundAt(e ? { ...e.location } : ctx.ray(far).point), r = ctx.area(10), end = ctx.lasts(240), first = ctx.mobsNear(at, r)[0];
+        const { v } = ctx, far = ctx.reach(32), e = ctx.foe(far, 0.95), at = ctx.fromImpact ? { ...ctx.center } : ctx.groundAt(e ? { ...e.location } : ctx.ray(far).point), r = ctx.area(10), end = ctx.lasts(240), first = ctx.mobsNear(at, r)[0];
         ctx.sound("mob.wolf.growl", at, { volume: 1, pitch: 0.8 }); ctx.sound("note.didgeridoo", ctx.player.location, { volume: 0.8, pitch: 0.8 });
         for (let t = 0; t < end; t += 20) ctx.later(t + 1, () => {
           for (let j = 0; j < 28; j++) { const a = j * Math.PI / 14 + t * 0.004; ctx.glow(ctx.groundAt(v.add(at, { x: Math.cos(a) * r * 0.97, y: 1, z: Math.sin(a) * r * 0.97 })), "nature", { size: 0.26, life: 1.1 }); }

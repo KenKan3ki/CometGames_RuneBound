@@ -6,6 +6,7 @@ export default {
   cls: "rogue",
   only: "dagger",
   shapes: ["aid"], does: ["lasts", "finisher"],   // which runes work on it (engine/runes.js)
+  subText: ["lasts half as long", "uses up only half your combo points"],
   name: "Quickening",
   description: "A finisher for yourself: spend all your combo points to run and strike faster. The more points, the longer it lasts.",
   level: 16,

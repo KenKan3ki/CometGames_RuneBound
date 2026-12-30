@@ -17,7 +17,7 @@ export default {
     axe: {
       text: "5 boulders roll 12 blocks ahead, side by side and one after the other, up and down steps. Each one takes 2.5 hearts from every mob it rolls over and pushes it along. A mob right in the middle gets three of them.",
       cast(ctx) {
-        const { v } = ctx, dir = ctx.flatDir, side = { x: -dir.z, y: 0, z: dir.x }, far = ctx.reach(12), sure = ctx.sure(), l = ctx.landLater(), from = ctx.here;
+        const { v } = ctx, dir = ctx.flatDir, side = { x: -dir.z, y: 0, z: dir.x }, far = ctx.reach(12), sure = ctx.sure(), l = ctx.landLater(), from = ctx.fromImpact ? v.add(ctx.center, v.scale(dir, -1.5)) : ctx.here;
         ctx.slash("earth", "slam", 3); ctx.shake(0.3, 0.5);
         ctx.sound("random.explode", from, { volume: 0.5, pitch: 0.6 }); ctx.sound("dig.stone", from, { volume: 1, pitch: 0.5 });
         [0, 0.8, -0.8, 1.9, -1.9].forEach((x, k) => ctx.later(1 + k * 4, () => {

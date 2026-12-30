@@ -6,6 +6,7 @@ export default {
   cls: "barbarian",
   only: "axe",
   shapes: ["area", "aid"], does: ["damage", "hits", "radius", "lasts"], noRunes: ["twin", "frenzied", "linger", "quicken", "blood_price"],   // which runes work on it (engine/runes.js)
+  subAt: "you", sub: { lastMult: 0.5 }, subText: ["adds half as much time to your Frenzy", "does half the damage"],
   name: "Endless Fury",
   description: "Only in Frenzy. You don't calm down. Every kill keeps you going, and every swing hits everyone around you.",
   level: 50,

@@ -6,6 +6,7 @@ export default {
   cls: "bard",
   only: "instrument",
   shapes: ["area", "aid"], does: ["hits", "radius", "lasts"], noRunes: ["linger", "force", "pull"],   // which runes work on it (engine/runes.js)
+  subAt: "you",
   element: "arcane",
   name: "Wall of Sound",
   description: "Play one note and don't let it go. The sound stands in front of you like a wall. Shots break on it, and mobs can't walk through.",

@@ -18,7 +18,7 @@ export default {
       text: "The axe flies up to 10 blocks (it stops at walls) and comes back. Every mob it touches takes 2.5 hearts going out, and 2.5 hearts again coming back.",
       cast(ctx) {
         const { v } = ctx, fwd = v.norm(v.flat(ctx.aimed(ctx.reach(10)))), out = new Set(), back = new Set(), l = ctx.landLater();
-        const start = v.up(ctx.player.location, 1.2);
+        const start = ctx.fromImpact ? ctx.origin : v.up(ctx.player.location, 1.2);
         let far = 10 * (ctx.mod.rangeMult ?? 1);
         for (let d = 1; d <= far; d += 0.5) {
           if (ctx.wallAt(v.add(start, v.scale(fwd, d)))) { far = d - 0.5; break; }

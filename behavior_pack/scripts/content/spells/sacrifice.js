@@ -6,6 +6,7 @@ export default {
   cls: "summoner",
   only: "staff",
   shapes: ["area"], does: ["damage", "hits", "radius"], noRunes: ["twin"],   // which runes work on it (engine/runes.js)
+  subAt: "you",
   element: "nature",
   name: "Sacrifice",
   description: "Your nearest minion bursts into spirit fire and is gone. The healthier it was, the harder it hits. Its mana is yours again.",

@@ -6,6 +6,7 @@ export default {
   cls: "barbarian",
   only: "axe",
   shapes: ["aid"], does: [], noRunes: ["quicken", "steady"],   // which runes work on it (engine/runes.js)
+  subText: "gives half the Rage",
   name: "Pain Into Power",
   description: "Each hit you take fills your Rage a little more. Best on Get hurt.",
   level: 11,

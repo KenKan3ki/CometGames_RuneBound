@@ -18,7 +18,7 @@ export default {
       text: "The mob in front of you (up to 4 blocks away) takes 2.5 hearts and flies up into the air.",
       cast(ctx) {
         const { v } = ctx;
-        const e = ctx.nearestInFront(4 * (ctx.mod.rangeMult ?? 1), 0.5);
+        const e = ctx.foe(ctx.reach(4), 0.5);
         ctx.slash("steel", "rising", 3);
         ctx.sound("item.spear.attack_miss", ctx.player.location, { volume: 0.8, pitch: 1.3 });
         if (!e) return undefined;

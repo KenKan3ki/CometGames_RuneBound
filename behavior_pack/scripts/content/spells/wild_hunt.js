@@ -17,7 +17,7 @@ export default {
     bow: {
       text: "For 15 seconds, four hounds run down mobs within 16 blocks of you: each bites every 2 seconds for 1 heart and slows its prey. The hawk dives every 3 seconds for 2 hearts. They can't be hurt, and they go after what you hit first.",
       cast(ctx) {
-        const { v } = ctx, r = ctx.area(16), ticks = ctx.lasts(300), hit = ctx.ticking(), l = ctx.landLater(), me = () => ctx.player.location;
+        const { v } = ctx, r = ctx.area(16), ticks = ctx.lasts(300), hit = ctx.ticking(), l = ctx.landLater(), me = () => ctx.here;
         let prey = ctx.event?.mob ?? ctx.foe(r, 0.7), biting = false;
         ctx.onDealt("hunt", ticks, (e) => { if (e.isValid && !biting) prey = e; });
         const bite = (e, damage, dir) => { biting = true; hit.apply(e, { damage, slow: [30, 0] }, dir, "steel"); biting = false; l.land(ctx.hitEntity(e)); };

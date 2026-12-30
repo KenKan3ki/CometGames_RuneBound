@@ -6,6 +6,7 @@ export default {
   cls: "summoner",
   only: "staff",
   shapes: ["strike"], does: ["reach", "target"],   // which runes work on it (engine/runes.js)
+  subText: "makes them faster for half as long",
   element: "nature",
   name: "Command",
   description: "Send your minions at the mob you look at. Crouch while you use it to call them back to you instead.",
@@ -30,7 +31,7 @@ export default {
           ctx.notify(`§aYour minions come back to you`, 30);
           return { point: v.up(player.location, 1) };
         }
-        const aim = ctx.ray(ctx.reach(24));
+        const aim = ctx.fromImpact ? { entity: ctx.nearest(3) } : ctx.ray(ctx.reach(24));
         const target = aim.entity;
         if (!target || !ctx.isFoe(target) || mine.some((m) => m.id === target.id)) {
           ctx.warn("§eLook at a mob to send your minions at it", 40);

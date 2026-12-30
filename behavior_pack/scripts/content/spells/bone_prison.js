@@ -18,8 +18,8 @@ export default {
     scythe: {
       text: "Locks the mob you look at in for 3 seconds, up to 14 blocks away: it can't move, hit or shoot. Your risen go after it. Big bosses are only slowed.",
       cast(ctx) {
-        const { v } = ctx, far = ctx.reach(14), e = ctx.event?.mob ?? ctx.foe(far, 0.9), ticks = ctx.lasts(60);
-        const at = ctx.groundAt(e?.isValid ? { ...e.location } : ctx.ray(far).point), boss = ctx.isBoss(e);
+        const { v } = ctx, far = ctx.reach(14), e = ctx.foe(far, 0.9), ticks = ctx.lasts(60);
+        const at = ctx.groundAt(e?.isValid ? { ...e.location } : ctx.fromImpact ? ctx.center : ctx.ray(far).point), boss = ctx.isBoss(e);
         ctx.model("bone_prison", at, { life: ticks / 20, dir: ctx.flatDir, scale: e?.isValid ? Math.max(0.9, Math.min(2.6, ctx.headOf(e) / 2.1)) : 1 });
         ctx.sound("mob.skeleton.step", at, { volume: 1, pitch: 0.5 }); ctx.sound("dig.soul_sand", at, { volume: 1, pitch: 0.6 }); ctx.debris(at, "earth", { count: 18, speed: 4 });
         ctx.later(5, () => { ctx.sound("random.anvil_land", at, { volume: 0.3, pitch: 0.7 }); ctx.wave(v.up(at, 0.2), "shadow", { radius: 0.4, count: 20, speed: 3, size: 0.15, life: 0.4 }); });

@@ -6,6 +6,7 @@ export default {
   cls: "fighter",
   only: "sword",
   shapes: ["move", "strike"], does: ["damage", "hits", "reach"], noRunes: ["force"],   // which runes work on it (engine/runes.js)
+  subAt: "spot",
   name: "Sky Rush",
   description: "Launch a mob into the sky, jump after it, cut it up there, and send it back to the ground.",
   level: 44,

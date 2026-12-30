@@ -1,6 +1,6 @@
 # The scroll rework: main and sub scrolls, four kinds, new weapons, new pictures
 
-Design talk with John on December 29, 2026. **All three zips are built** ("Yes, go ahead", December 29). What's in each zip is at the bottom. The four kinds are in 0.53.0, main and sub scrolls for the Mage in 0.54.0, the new weapons with Hold and the new scrolls in 0.55.0. [notes/0.53.0.md](../notes/0.53.0.md), [notes/0.54.0.md](../notes/0.54.0.md) and [notes/0.55.0.md](../notes/0.55.0.md) say how they work and are right where they differ from this page. Left: main and sub scrolls for the other nine classes, being built since December 30.
+Design talk with John on December 29, 2026. **All three zips are built** ("Yes, go ahead", December 29). What's in each zip is at the bottom. The four kinds are in 0.53.0, main and sub scrolls for the Mage in 0.54.0, the new weapons with Hold and the new scrolls in 0.55.0. [notes/0.53.0.md](../notes/0.53.0.md), [notes/0.54.0.md](../notes/0.54.0.md) and [notes/0.55.0.md](../notes/0.55.0.md) say how they work and are right where they differ from this page. Main and sub scrolls for the other nine classes: built on December 30 (0.62.0), after he liked the Mage's.
 
 How to read it:
 - **[John]** he decided it. His words are in quotes.
@@ -50,7 +50,16 @@ Example, a Mage's right-click, before the wand's 10% discount:
 - **[John]** At most four scrolls on a button, one main and three subs ("All good", to six points on December 29).
 - **[John]** Classes with a small bar, like the Fighter's 4 actions, pay for a sub with a slightly slower refill, not a whole action, the way their runes already do ("All good").
 - **[idea]** The On Hit rune makes the next sub full strength when the main one hits. Built that way.
-- **[John]** The Mage gets it first, so he can feel it before the other nine ("Yes, go ahead"). Built in 0.54.0. He played one on December 30: "The mage spells feel alot better yes". **So the other nine get it too:** "You can start on all the other classes too". For them it's `subs: true` in engine/classes.js, and a look at every scroll as a sub.
+- **[John]** The Mage gets it first, so he can feel it before the other nine ("Yes, go ahead"). Built in 0.54.0. He played one on December 30: "The mage spells feel alot better yes". **So the other nine get it too:** "You can start on all the other classes too". Every class has it now.
+- **[idea]** What we chose for the nine classes, while John was away ("dont ask me for my opinion"). He can change any of it:
+  - **Fighter:** a sub takes no action. It makes the actions you used come back slower, by half of what the scroll would cost alone: 1.5 seconds for each of its actions.
+  - **Necromancer:** a sub costs half, in half souls. What it raises is as strong as ever and stays 30 seconds, not 60.
+  - **Summoner:** a minion called by a sub comes up where the main scroll lands with half the health and damage, and locks half the mana. The manta carries you for 30 seconds.
+  - **Bard:** a song is never a main scroll or a sub. It starts whole beside the others and doesn't count toward the four. The Finale as a sub needs 15 Inspiration, does half as much and uses up half your bar.
+  - **Rogue:** a finisher as a sub counts all your points, does half the damage and leaves you half of them. Shadow Strike and Shadow Chain take you to the mob the main scroll hit.
+  - **Ranger:** a trap, net or bolt goes off where the main scroll hit, with no second arrow. Eagle Eye changes 2 arrows, Venom Tips 3.
+  - **Finishing blows** (Felling Blow, Reaper's Due) end a mob under 15% of its health, not 30%.
+  - **What a sub waits for** (a fresh kill, a bleeding or poisoned mob, combo points) counts when it goes off, so the main scroll can bring it about: Bone Spear, then Raise Dead on what it killed. If there's nothing for it to do, you get its price back.
 
 ## The four kinds (built, 0.53.0)
 
@@ -165,7 +174,7 @@ To draw a class: write `pictures/<class>.txt` (id, kind, 9 rows of 10 letters pe
 **[John]** "Yes, go ahead": three zips, so he can try each part. They start after the zips for armor (0.50.0) and seals. He sees the pictures of the new weapons and scrolls before they go in.
 
 1. **The four kinds: built, 0.53.0.** Parts A and B below. Each scroll only goes where its picture says, Strike pays in hits, Guard charges by itself, and the creative menu gets its groups.
-2. **Main and sub scrolls: built for the Mage, 0.54.0.** Part C.
+2. **Main and sub scrolls: built for the Mage in 0.54.0, for the other nine classes in 0.62.0.** Part C.
 3. **New weapons and scrolls: built, 0.55.0.** Part D, hammers, sabres and crescent axes with Hold, and the 14 Strike and five Guard scrolls.
 
 What to change in the code. Paths start at behavior_pack/scripts/.
@@ -184,11 +193,11 @@ What to change in the code. Paths start at behavior_pack/scripts/.
 - How to add a scroll is in [docs/README.md](../README.md).
 - Tests: t_hitmob, t_hits, t_ranger, t_armor, and a line for each new scroll in t_spells.
 
-**C. Main and sub scrolls. Built** for the Mage.
+**C. Main and sub scrolls. Built** for the Mage in 0.54.0, for every class in 0.62.0 (t_subs2.mjs tries each scroll alone and as a sub).
 - engine/cast.js: `runChain` casts the steps in order, `castSpell` casts one. A flow rune can already move the rest of the chain to where a skill hit (`continueFrom`).
 - engine/runes.js `chainPrice` works out the price, and engine/gear_edit.js `priceOf` shows it at the table.
-- Every skill needs an answer to "what am I as a sub?". The Mage's have one. Summons aren't thought through yet: for the Summoner, the Necromancer and the Ranger.
-- Tests: t_subs, t_runes, t_runes2, t_spells, t_rb.
+- Every skill needs an answer to "what am I as a sub?". They all have one: cast.js `subMod` halves things, and a scroll's own file says the rest with `sub`, `subText` and `subAt` (page_text.js).
+- Tests: t_subs, t_subs2, t_runes, t_runes2, t_spells, t_rb.
 
 **D. The weapon lines and Hold. Built.** This was the plan; what was made is in notes/0.55.0.md.
 - engine/classes.js: `isCasterWeapon` is only used for Hold, so turn it into "has Hold". Leave the `caster` flag in CLASS alone: runes use it. `weaponClassOf` finds the class from the end of the item's id (`_sword`, `_axe`), so the new ids need a line there.

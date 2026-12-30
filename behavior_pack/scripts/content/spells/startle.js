@@ -6,6 +6,7 @@ export default {
   cls: "bard",
   only: "instrument",
   shapes: ["area"], does: ["hits", "radius"], noRunes: ["pull"],   // which runes work on it (engine/runes.js)
+  subText: "throws half as far",
   element: "arcane",
   name: "Startle",
   description: "One sudden, very loud note: every mob close to you is thrown back. Best on Get hurt, to get some room.",

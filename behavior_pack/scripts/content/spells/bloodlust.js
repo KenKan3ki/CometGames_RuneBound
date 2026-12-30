@@ -6,6 +6,7 @@ export default {
   cls: "barbarian",
   only: "axe",
   shapes: ["aid"], does: ["heal", "lasts"],   // which runes work on it (engine/runes.js)
+  sub: { healMult: 1 }, subText: "lasts half as long",
   name: "Bloodlust",
   description: "For a while, every wound you make closes one of yours.",
   level: 22,

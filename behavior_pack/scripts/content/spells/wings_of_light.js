@@ -6,6 +6,7 @@ export default {
   cls: "cleric",
   only: "sceptre",
   shapes: ["move"], does: ["lasts"],   // which runes work on it (engine/runes.js)
+  subText: ["lifts you as high", "lets you float for half as long"],
   element: "holy",
   name: "Wings of Light",
   description: "Wings of light lift you into the air. Then you glide down slowly to wherever you walk.",

@@ -6,6 +6,7 @@ export default {
   cls: "summoner",
   only: "staff",
   shapes: ["aid"], does: ["heal"], noRunes: ["overflow"],   // which runes work on it (engine/runes.js)
+  subText: "passes on a quarter of the damage",
   element: "nature",
   name: "Loyal Shield",
   description: "Your nearest minion throws itself in front of you and takes half of the hit. Best on Get hurt.",
@@ -25,7 +26,7 @@ export default {
           if (!m || !(damage > 0)) return;
           const at = v.up(ctx.player.location, 1);
           ctx.heal(ctx.player, damage / 2);
-          try { m.entity.applyDamage(damage / 2); } catch { /* gone */ }
+          try { m.entity.applyDamage(damage / (ctx.mod.sub ? 4 : 2)); } catch { /* gone */ }
           ctx.streak(v.up(m.entity.isValid ? m.entity.location : at, 0.7), at, "nature", { step: 0.35, size: 0.14 });
           ctx.wave(at, "nature", { radius: 0.9, count: 20, speed: 0.4, size: 0.16, life: 0.5 });
           ctx.sound("item.shield.block", at, { volume: 0.7, pitch: 1.5 });

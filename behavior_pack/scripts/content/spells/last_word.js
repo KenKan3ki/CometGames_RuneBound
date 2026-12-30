@@ -6,6 +6,7 @@ export default {
   cls: "fighter",
   only: "sword",
   shapes: ["strike", "area"], does: ["damage", "hits", "reach"], noRunes: ["twin", "linger", "pull"],   // which runes work on it (engine/runes.js)
+  subText: ["takes 5 hearts from each", "leaves you your other actions"],
   name: "Last Word",
   description: "Put your sword away. Breathe. Then draw it once, with everything you have left. It uses all your actions, and each one makes the cut harder.",
   level: 50,
@@ -19,7 +20,7 @@ export default {
     sword: {
       text: "Half a second after you use it, everything up to 8 blocks in front of you takes 2.5 hearts for each action you had, so 10 hearts with 4 and 15 hearts with 6.",
       cast(ctx) {
-        const { v } = ctx, p = ctx.player, spare = Math.floor(ctx.resource().have + 1e-6), n = 4 + spare, l = ctx.landLater(), sure = ctx.sure(), reach = ctx.reach(8);
+        const { v } = ctx, p = ctx.player, spare = ctx.mod.sub ? 0 : Math.floor(ctx.resource().have + 1e-6), n = 4 + spare, l = ctx.landLater(), sure = ctx.sure(), reach = ctx.reach(8);
         if (spare) ctx.gain(-spare);
         ctx.sound("armor.equip_iron", p.location, { volume: 1, pitch: 0.7 });
         for (let t = 0; t < 9; t += 2) ctx.later(t, () => { const d = v.flat(p.getViewDirection()), hip = v.add(v.up(p.location, 0.9), v.scale(v.rotY(d, 90), 0.45)); ctx.glow(hip, "steel", { size: 0.14 + t * 0.045, life: 0.18 }); ctx.wave(hip, "steel", { radius: 1.1 - t * 0.1, count: 8, speed: -2.5, size: 0.1, life: 0.2 }); });

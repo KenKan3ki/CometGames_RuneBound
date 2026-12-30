@@ -6,6 +6,7 @@ export default {
   cls: "barbarian",
   only: "axe",
   shapes: ["strike"], does: ["damage", "hits", "reach"],   // which runes work on it (engine/runes.js)
+  subText: ["does half the damage", "finishes a mob with less than 15% of its health left"],
   name: "Felling Blow",
   description: "Swing your axe as if the mob was a tree. One that's already leaning goes down.",
   level: 31,
@@ -19,7 +20,7 @@ export default {
       cast(ctx) {
         const { v } = ctx, e = ctx.foe(ctx.reach(4), 0.5);
         if (!e) { ctx.warn("§7No mob in reach"); return undefined; }
-        const fell = !ctx.isBoss(e) && e.typeId !== "minecraft:player" && ctx.healthShare(e) < 0.3, at = v.up(e.location, 0.8);
+        const fell = !ctx.isBoss(e) && e.typeId !== "minecraft:player" && ctx.healthShare(e) < (ctx.mod.sub ? 0.15 : 0.3), at = v.up(e.location, 0.8);
         ctx.slash("steel", "cleave", 4);
         ctx.debris(at, "earth", { count: 16, speed: 5, size: 0.1, color: [0.62, 0.42, 0.22] });   // chips fly
         ctx.sound("dig.wood", at, { volume: 1, pitch: 0.6 }); ctx.sound("game.player.attack.strong", at, { volume: 1, pitch: 0.6 });

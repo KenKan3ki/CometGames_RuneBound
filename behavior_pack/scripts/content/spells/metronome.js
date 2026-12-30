@@ -6,6 +6,7 @@ export default {
   cls: "bard",
   only: "instrument",
   shapes: ["aid"], does: ["lasts"],   // which runes work on it (engine/runes.js)
+  subText: ["lasts half as long", "makes your swings add half as much"],
   element: "arcane",
   name: "Metronome",
   description: "A drum beats once a second. Hit a mob right on the beat, with a skill or a swing, and it hurts more. Listen for it and watch the ring.",

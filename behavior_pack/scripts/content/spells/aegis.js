@@ -20,7 +20,7 @@ export default {
       text: "You and your party within 6 blocks get 4 extra hearts (Absorption II) for 15 seconds and Resistance I for 4 seconds. Each shield fills your Faith.",
       cast(ctx) {
         const { v } = ctx, me = ctx.here;
-        for (const p of ctx.playersNear(me, ctx.area(6))) {
+        for (const p of ctx.party(6)) {
           ctx.shield(p, 2, 15);
           ctx.effect(p, "resistance", 80, 0);
           for (let k = 0; k < 3; k++) ctx.later(k * 3, () => p.isValid && ctx.wave(v.up(p.location, 0.3 + k * 0.6), "holy", { radius: 0.9, count: 18, speed: 0.4, size: 0.12, life: 0.5 }));

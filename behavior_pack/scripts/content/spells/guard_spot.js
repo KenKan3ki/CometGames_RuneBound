@@ -6,6 +6,7 @@ export default {
   cls: "summoner",
   only: "staff",
   shapes: ["summon"], does: [],   // which runes work on it (engine/runes.js)
+  subAt: "spot", subText: "does the same",
   element: "nature",
   name: "Guard Spot",
   description: "Send your minions to a spot, and they stay there and fight what comes close. Use it again to call them back to you.",
@@ -26,7 +27,7 @@ export default {
           ctx.notify("§aYour minions follow you again", 40);
           return { point: v.up(player.location, 1) };
         }
-        const seen = ctx.ray(24), aim = seen.entity && ctx.isMyPet(seen.entity) ? ctx.wall(24) ?? {} : seen;   // look past your own minions
+        const seen = ctx.ray(24), aim = ctx.fromImpact ? { block: true, point: ctx.center, face: "Up" } : seen.entity && ctx.isMyPet(seen.entity) ? ctx.wall(24) ?? {} : seen;   // look past your own minions
         const hit = aim.entity ? aim.entity.location : aim.block ? aim.point : undefined;
         if (!hit) { ctx.warn("§eLook at a spot closer to you", 40); return undefined; }
         // a step back from a wall, then on the ground

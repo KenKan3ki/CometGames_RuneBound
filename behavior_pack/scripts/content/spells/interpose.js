@@ -6,6 +6,7 @@ export default {
   cls: "vanguard",
   only: "mace",
   shapes: ["move", "aid"], does: ["reach", "lasts"],   // which runes work on it (engine/runes.js)
+  subAt: "spot",
   name: "Interpose",
   description: "Leap to the party member you look at, and you both get extra hearts. If nobody is there, you leap at a mob, get the hearts yourself and taunt it.",
   level: 10,

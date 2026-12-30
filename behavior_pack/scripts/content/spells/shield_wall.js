@@ -21,7 +21,7 @@ export default {
         const { v } = ctx, me = ctx.player.location;
         ctx.effect(ctx.player, "absorption", 240, 1);
         ctx.effect(ctx.player, "resistance", 120, 0);
-        for (const p of ctx.playersNear(me, ctx.area(6))) if (p.id !== ctx.player.id) ctx.effect(p, "absorption", 240, 0);
+        for (const p of ctx.party(6)) if (p.id !== ctx.player.id) ctx.effect(p, "absorption", 240, 0);
         ctx.sound("item.shield.block", me, { volume: 1, pitch: 0.8 });
         ctx.sound("random.anvil_use", me, { volume: 0.4, pitch: 1.6 });
         for (let k = 0; k < 3; k++) ctx.later(k * 3, () => ctx.wave(v.up(me, 0.3 + k * 0.6), "gold", { radius: 1.1, count: 22, speed: 0.6, size: 0.13, life: 0.5 }));

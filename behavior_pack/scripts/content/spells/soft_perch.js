@@ -6,6 +6,7 @@ export default {
   cls: "summoner",
   only: "staff",
   shapes: ["aid"], does: ["heal"], noRunes: ["overflow", "steady"],   // which runes work on it (engine/runes.js)
+  subText: "heals back half of the fall",
   element: "nature",
   name: "Soft Perch",
   description: "Your nearest minion catches you when you fall. Best on Land.",

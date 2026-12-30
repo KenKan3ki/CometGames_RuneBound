@@ -22,7 +22,7 @@ export default {
         ctx.slash("steel", "spin", 3);
         ctx.sound("item.trident.throw", from, { volume: 1, pitch: 0.7 });
         for (let t = 0; t <= 20; t++) ctx.later(t, () => {
-          const going = t <= 10, home = v.up(p.location, 1.1), seen = going ? out : back;
+          const going = t <= 10, home = v.up(ctx.here, 1.1), seen = going ? out : back;
           for (const a of axes) {
             const tip = v.add(from, v.scale(a.dir, a.len)), was = a.at ?? from;
             a.at = going ? v.add(from, v.scale(a.dir, a.len * Math.sin(t / 10 * Math.PI / 2))) : v.add(home, v.scale(v.sub(tip, home), Math.cos((t - 10) / 10 * Math.PI / 2)));

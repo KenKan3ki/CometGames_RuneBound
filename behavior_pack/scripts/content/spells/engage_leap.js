@@ -8,6 +8,7 @@ export default {
   cls: "vanguard",
   only: "mace",
   shapes: ["move", "area"], does: ["damage", "hits", "radius", "reach"],   // which runes work on it (engine/runes.js)
+  subAt: "spot",
   name: "Engage Leap",
   description: "Leap at the mob you look at and slam down. The mobs where you land are taunted. Best on Right-click.",
   cost: 10,
@@ -21,7 +22,7 @@ export default {
       text: "Leaps at the mob you look at (up to 10 blocks away). When you land, mobs within 3 blocks take 1.5 hearts and are taunted for 10 seconds, so they come after you.",
       cast(ctx) {
         const { v } = ctx, l = ctx.landLater(), me = ctx.player.location;
-        const target = ctx.nearestInFront(10 * (ctx.mod.rangeMult ?? 1), 0.75);
+        const target = ctx.foe(ctx.reach(10), 0.75);
         const to = target ? v.sub(target.location, me) : v.scale(ctx.flatDir, 5);
         const dist = Math.hypot(to.x, to.z), dir = dist > 0.1 ? v.norm(v.flat(to)) : ctx.flatDir;
         ctx.push(ctx.player, v.scale(dir, Math.min(2.4, 0.35 + dist * 0.24)), 0.5);

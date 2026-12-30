@@ -20,7 +20,7 @@ export default {
     staff: {
       text: "The sprite starts with 14 hearts and flies. Every 2.3 seconds it shoots an ice shard at a mob up to 12 blocks away: 3.5 hearts and Slowness II for 3 seconds. It grows stronger as you level up. While it lives, 20 of your mana stays locked.",
       cast(ctx) {
-        const at = ctx.v.up(ctx.player.location, 1.5);
+        const at = ctx.v.up(ctx.mod.sub ? ctx.here : ctx.player.location, 1.5);
         const e = ctx.summon("mcrpg:frost_sprite", at);
         if (!e) return;
         summonFx(ctx, at, "frost", "random.glass", 1.2);

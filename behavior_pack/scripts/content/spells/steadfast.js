@@ -21,7 +21,7 @@ export default {
         const { v } = ctx;
         if (!ctx.freshKill()) return undefined;
         ctx.useKill();
-        ctx.effect(ctx.player, "absorption", 160, 0);
+        for (const t of ctx.targets(ctx.player)) ctx.effect(t, "absorption", 160, 0);
         ctx.wave(v.up(ctx.player.location, 0.2), "gold", { radius: 0.9, count: 18, speed: 0.1, size: 0.15, life: 0.6 });
         ctx.rise(ctx.player.location, "gold", { count: 12, radius: 0.6, size: 0.14, life: 0.9 });
         ctx.sound("armor.equip_gold", ctx.player.location, { volume: 1, pitch: 0.8 });

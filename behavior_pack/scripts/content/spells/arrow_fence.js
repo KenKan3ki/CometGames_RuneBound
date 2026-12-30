@@ -17,7 +17,7 @@ export default {
     bow: {
       text: "Nine arrows land in a row 8 blocks wide, up to 16 blocks away, and stay for 8 seconds. A mob that touches the row takes 2 hearts and gets Slowness III for 2 seconds, once a second.",
       cast(ctx) {
-        const { v } = ctx, far = ctx.reach(16), mob = ctx.event?.mob ?? ctx.foe(far, 0.9), at = ctx.groundAt(mob?.isValid ? { ...mob.location } : ctx.ray(far).point), side = v.rotY(ctx.flatDir, 90), end = ctx.lasts(160), hit = ctx.ticking(), last = new Map(), l = ctx.landLater();
+        const { v } = ctx, far = ctx.reach(16), mob = ctx.foe(far, 0.9), at = ctx.groundAt(ctx.fromImpact ? { ...ctx.center } : mob ? { ...mob.location } : ctx.ray(far).point), side = v.rotY(ctx.flatDir, 90), end = ctx.lasts(160), hit = ctx.ticking(), last = new Map(), l = ctx.landLater();
         const spots = []; for (let k = -4; k <= 4; k++) spots.push(ctx.groundAt(v.add(at, v.scale(side, k))));
         ctx.sound("random.bow", ctx.center, { volume: 1, pitch: 0.8 });
         spots.forEach((s, k) => ctx.later(4 + Math.abs(k - 4), () => {

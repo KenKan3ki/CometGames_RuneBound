@@ -21,7 +21,7 @@ export default {
         if (!e) { ctx.warn("§7No mob in reach"); return undefined; }
         const first = ctx.with({ mod: { ...ctx.mod, sure: true } });
         for (let k = 0; k < 6; k++) ctx.later(k * 4, () => {
-          if (!e.isValid || !ctx.near(e, 6 + ctx.reach(4) - 4)) { if (k === 5) l.done(); return; }
+          if (!e.isValid || !(ctx.fromImpact || ctx.near(e, 6 + ctx.reach(4) - 4))) { if (k === 5) l.done(); return; }
           const at = v.up(e.location, 0.7 + (k % 3) * 0.4), side = v.rotY(ctx.flatDir, k % 2 ? 70 : -70), last = k === 5;
           ctx.streak(v.add(at, v.add(v.scale(side, -1.1), { x: 0, y: (k % 3 - 1) * 0.5, z: 0 })), v.add(at, v.add(v.scale(side, 1.1), { x: 0, y: (1 - k % 3) * 0.5, z: 0 })), "steel", { step: 0.16, size: last ? 0.26 : 0.18, life: 0.25 });
           ctx.sound(last ? "game.player.attack.strong" : "item.spear.attack_miss", at, { volume: 0.8, pitch: last ? 0.9 : 1.3 + k * 0.08 });

@@ -6,6 +6,7 @@ export default {
   cls: "fighter",
   only: "sword",
   shapes: ["aid"], does: ["lasts"], noRunes: ["twin"],   // which runes work on it (engine/runes.js)
+  subText: ["works for half a second", "gives back half an action"],
   name: "Parry",
   description: "Turn your sword into the next hit. If one comes in time, it does nothing at all and you get your action back.",
   level: 24,

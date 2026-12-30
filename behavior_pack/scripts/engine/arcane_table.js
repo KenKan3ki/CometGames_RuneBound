@@ -142,7 +142,7 @@ function arrive(player, s, stack, i) {
   const idle = [...idleSlots(list)].map((k) => get(list[k]).name);
   if (isModifier(def) && !list.some((x) => x && get(x)?.type === "spell")) say(s, "Now add a skill after it");
   else if (idle.length) say(s, `${names(idle)} ${idle.length > 1 ? "do" : "does"} nothing there`);
-  else if (subHere(list.slice(0, at), def)) say(s, `${def.name} is a sub: half power${CHARGES[actionsOf(g.part, g.stack.typeId)[r].id] ? "" : ", half price"}`);
+  else if (subHere(list.slice(0, at), def)) say(s, `${def.name} is a sub: half power${CHARGES[actionsOf(g.part, g.stack.typeId)[r].id] ? "" : def.cls === "fighter" ? ", no action" : ", half price"}`);
   return undefined;
 }
 /** Gear dropped on the table, or pressed in your bag: it goes back to its slot and is the one on the table now. */

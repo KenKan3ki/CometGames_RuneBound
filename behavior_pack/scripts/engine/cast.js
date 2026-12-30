@@ -1,7 +1,7 @@
 // Runs a gear trigger's chain: modifiers -> spells -> flow runes, in order.
 // 0.54.0, main and sub scrolls (John: "make the first spell of a "action" like right click be considered the "main" scroll and then every other scroll after be
-// the "sub" scroll"), for the classes with `subs` (classes.js): the first scroll goes off as ever. The ones after it wait until it lands and go off there, at half
-// power for half the price: attacks do half the damage in an area a quarter smaller, what does no damage lasts half as long, moves go half as far.
+// the "sub" scroll"): the first scroll goes off as ever. The ones after it wait until it lands and go off there, at half
+// power for half the price: attacks do half the damage in an area a quarter smaller, what does no damage lasts half as long, moves go half as far. Since Dec 30 for every class (runes.js joins: not songs).
 // Runebound: a chain spends the active class's resource (mana for the Mage, actions for the Fighter...), only a
 // class's own weapon casts its skills, and looking up steeply keeps right-click free for imbue seals.
 import { EntityDamageCause, EquipmentSlot, system } from "@minecraft/server";
@@ -12,7 +12,7 @@ import { imbuedElement } from "./imbue.js";
 import { get, variantOf } from "./registry.js";
 import { equippedGear, sealsOf } from "./gear.js";
 import { getMana, maxMana, sealProduct, setMana } from "./mana.js";
-import { chainPrice, isSub, runHook, runeFits } from "./runes.js";
+import { chainPrice, isSub, joins, runHook, runeFits } from "./runes.js";
 import { groundAt } from "./models.js";
 import * as FX from "./fx.js";
 import { makeCtx } from "./api.js";
@@ -33,12 +33,13 @@ const HANDS = [...HAND_ACTIONS, HOLD_ACTION, ...BOW_ACTIONS, ...CROSSBOW_ACTIONS
 const PRESSED = new Set(["use", "use_sneak", "hold", "draw", "draw_sneak", "bolt"]);
 
 /** Why a spell can't run right now (or undefined if it can). Spells have no cooldowns: the resource is the limit.
- *  A reason starting with "~" is quiet: nothing is shown (a Finisher waiting for its third hit, say). */
-function blocked(def, ctx) {
+ *  A reason starting with "~" is quiet: nothing is shown (a Finisher waiting for its third hit, say).
+ *  later: a sub that has yet to go off: its own condition (a fresh kill, a bleeding mob) counts when it does, since the main scroll can bring it about. */
+function blocked(def, ctx, later = false) {
   if (def.cls && def.cls !== ctx.cls) return `${def.name} is a ${CLASS[def.cls]?.name ?? def.cls} skill`;
   if (def.level > 1 && levelOf(ctx.player, def.cls) < def.level) return `${def.name} needs ${CLASS[ctx.cls]?.name ?? ""} level ${def.level}`;
   if (def.only && def.only !== ctx.tool) return `${def.name} needs a ${TOOLS[def.only].name.toLowerCase()}`;
-  return def.canCast?.(ctx);
+  return later ? undefined : def.canCast?.(ctx);
 }
 
 /** Is the player looking up steeply (reserved for imbue seals)? */
@@ -113,8 +114,8 @@ function castSteps(player, steps, seals, held, isHand, cls, { again = false, cha
 
   // Work out the cost of what will actually run.
   let runnable = 0, firstProblem;
-  const skip = (def) => {
-    const why = blocked(def, ctx);
+  const skip = (def, sub) => {
+    const why = blocked(def, ctx, sub);
     if (why) { firstProblem ??= why; return true; }
     runnable++;
     return false;
@@ -122,7 +123,7 @@ function castSteps(player, steps, seals, held, isHand, cls, { again = false, cha
   const price = chainPrice(steps, { skip, res: CLASS[cls].res, player, preview: charged }), base = price.cost;
   if (!runnable) { if (!charged && !firstProblem?.startsWith("~")) warn(player, `§c${firstProblem ?? "Nothing to cast"}`); return false; }
   const s = st(player), now = system.currentTick;
-  if (charged) { ctx.paid = 0; ctx.prices = price.parts.map((p) => ({ ...p, cost: 0 })); return run(); }
+  if (charged) { ctx.paid = 0; ctx.prices = price.parts.map((p) => ({ ...p, cost: 0, slow: 0 })); return run(); }
 
   // Lucky Charm and the like: a chance the whole chain is free.
   const free = seals.some((id) => Math.random() < (get(id)?.freeCastChance ?? 0));
@@ -148,10 +149,10 @@ function castSteps(player, steps, seals, held, isHand, cls, { again = false, cha
   if (cls === "fighter" && cost > 0) {
     s.lastTech = now;
     // a rune slows (or Quicken speeds up) the return of the actions its technique used (classes.js refillWithRunes)
-    s.slow = (s.slow ?? 0) + price.parts.reduce((t, p) => t + p.cost * (p.factor - 1), 0) * (base ? cost / base : 1);
+    s.slow = (s.slow ?? 0) + price.parts.reduce((t, p) => t + p.cost * (p.factor - 1), 0) * (base ? cost / base : 1) + price.parts.reduce((t, p) => t + p.slow, 0);
   }
   if (price.usedAttune) { s.attune = undefined; notify(player, "§bAttuned: §7this one cost 40% less", 30); }
-  ctx.paid = cost;
+  ctx.paid = cls === "barbarian" && inFrenzy(player) ? 0 : cost;
   ctx.prices = price.parts;
   ctx.tempoUsed = tempo;
 
@@ -160,10 +161,10 @@ function castSteps(player, steps, seals, held, isHand, cls, { again = false, cha
 
   function run() {
     runSeals(seals, "onCast", ctx);
-    runChain(steps, ctx, seals, false, price.parts[0].i).catch((e) => console.warn(`[spellbook] chain: ${e}`));
+    runChain(steps, ctx, seals, false, price.main).catch((e) => console.warn(`[spellbook] chain: ${e}`));
     runSeals(seals, "afterChain", {
       player, seals,
-      repeat: (delay = 12) => system.runTimeout(() => { if (player.isValid) runChain(steps, make(), seals, true, price.parts[0].i).catch(() => {}); }, delay),
+      repeat: (delay = 12) => system.runTimeout(() => { if (player.isValid) runChain(steps, make(), seals, true, price.main).catch(() => {}); }, delay),
     });
     return true;
   }
@@ -213,8 +214,8 @@ const sleep = (ticks) => new Promise((r) => system.runTimeout(() => r(undefined)
 
 /** How long the subs wait for the main scroll to land before they go off where it was aimed, and the ticks between two of them. */
 const SUB_WAIT = 40, SUB_GAP = 4;
-/** How far a scroll reaches, from the "reach" number in its file: 0 if it goes off around you, on you, or moves you. */
-const reachOf = (def) => (def.shapes?.includes("move") ? 0 : parseFloat(def.stats?.find((s) => s.icon === "reach")?.value) || 0);
+/** How far a scroll reaches, from the "reach" number in its file: 0 if it goes off around you, moves you, or is for you, your party or your summons. */
+const reachOf = (def) => (def.shapes?.includes("move") || !def.does?.includes("hits") ? 0 : parseFloat(def.stats?.find((s) => s.icon === "reach")?.value) || 0);
 /** The ctx of what goes off at `loc`: on the ground there if that's close, and shots start a little before it, toward you. */
 function onSpot(ctx, loc) {
   const g = groundAt(ctx.dim, loc);
@@ -226,7 +227,8 @@ function subAim(ctx, def) {
   return t ? ctx.with({ dir: V.norm(V.sub(V.up(t.location, 0.9), ctx.origin)) }) : ctx;
 }
 /** What being a sub changes on a scroll, in the same fields the runes use (they multiply it). A scroll's own `sub` adds to it. */
-const subMod = (def) => ({ sub: true, areaMult: 0.75, ...(def.does?.includes("damage") ? {} : { lastMult: 0.5 }), ...(def.shapes?.includes("move") ? { rangeMult: 0.5 } : {}), ...def.sub });
+const subMod = (def) => ({ sub: true, areaMult: 0.75, ...(def.does?.includes("damage") ? {} : { lastMult: 0.5 }), ...(def.does?.includes("heal") ? { healMult: 0.5 } : {}),
+  ...(def.shapes?.includes("move") && def.subAt !== "spot" ? { rangeMult: 0.5 } : {}), ...def.sub });
 
 /** 0.55.0: what holding changes: half as much damage again (castSpell) and healing. What does neither lasts longer, and a move goes farther. */
 const chargedMod = (def) => {
@@ -269,7 +271,7 @@ async function runChain(steps, startCtx, seals, echo, first) {
         /** Cast the rest of the chain from a point (e.g. where the last spell hit). */
         continueFrom(loc) {
           full = !!hit?.entity;
-          if (last && CLASS[last.def.cls]?.subs) { ctx = onSpot(ctx, loc); placed = true; } else ctx = ctx.with({ origin: V.sub(loc, V.scale(ctx.dir, 0.4)), center: loc, fromImpact: true });
+          if (joins(last?.def)) { ctx = onSpot(ctx, loc); placed = true; } else ctx = ctx.with({ origin: V.sub(loc, V.scale(ctx.dir, 0.4)), center: loc, fromImpact: true });
         },
       };
       def.run(flow);
@@ -295,8 +297,9 @@ async function runChain(steps, startCtx, seals, echo, first) {
     } else if (reachOf(def)) aim = ctx.ray(reachOf(def)).point;
     castTick = system.currentTick;
     const at = ctx.with({ price: ctx.prices?.find((p) => p.i === i) });
+    if (sub && blocked(def, at)) { at.giveBack(); mods = []; full = false; continue; }   // nothing for it to do there: what it cost comes back
     impact = castSpell(def, sub ? subAim(at, def) : at, mods, seals, echo, sub && !full);
-    if (sub) full = false; else main = impact;
+    if (sub) full = false; else if (!def.song) main = impact;
     last = { def, mods };
     mods = [];
     refresh();
@@ -316,6 +319,7 @@ const repeatCue = (player) => {
 /** Cast one spell (with its modifier runes). Returns its hit, a promise of it, or undefined. */
 function castSpell(def, ctx, mods, seals, echo, sub = false) {
   const held = ctx.trigger === "hold";
+  const whole = ctx.power * (held ? HOLD_POWER : 1);
   if (sub || held) ctx = ctx.with({ power: ctx.power * (sub ? 0.5 : 1) * (held ? HOLD_POWER : 1) });
   const why = blocked(def, ctx);
   if (why) return undefined;
@@ -325,7 +329,7 @@ function castSpell(def, ctx, mods, seals, echo, sub = false) {
   const runes = mods.filter((m) => runeFits(m, def));   // a rune that doesn't work on this skill does nothing (and cost nothing)
   const cast = { ctx, spell: def, power: ctx.power, dir: ctx.dir, angles: [0], homing: ctx.homing ?? 0, mod: { runes, memo: {}, sure: true, ...both(sub ? subMod(def) : {}, held ? chargedMod(def) : {}) }, twin: 0 };   // sure: its damage counts even right after your own swing or another hit (hits.js)
   for (const m of runes) { try { m.modify?.(cast); } catch (e) { console.warn(`[spellbook] rune ${m.id}: ${e}`); } }
-  cast.mod.powerRatio = cast.power / (ctx.power || 1);   // what the runes alone do to the damage (arrows.js: real arrows)
+  cast.mod.powerRatio = cast.power / (whole || 1);   // what the runes and being a sub do to the damage (arrows.js: real arrows)
   runes.forEach((r, k) => {                               // a spark in each rune's colour at your hand
     try { FX.burst(ctx.dim, V.add(ctx.origin, V.add(V.scale(ctx.dir, 0.9), { x: 0, y: -0.25 + k * 0.12, z: 0 })), FX.elementOf("gold"), { count: 5, speed: 1.2, size: 0.09, life: 0.4, color: r.spark ?? [1, 0.85, 0.4] }); } catch { /* unloaded */ }
   });

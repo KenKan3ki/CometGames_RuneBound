@@ -19,7 +19,7 @@ export default {
       text: "You get 2 extra hearts (Absorption I) for 10 seconds, and bones circle you for as long.",
       cast(ctx) {
         const { v } = ctx, me = ctx.player.location, bone = [0.93, 0.9, 0.78];
-        ctx.effect(ctx.player, "absorption", 200, 0);
+        for (const t of ctx.targets(ctx.player)) ctx.effect(t, "absorption", 200, 0);
         ctx.orbit(ctx.player, "earth", ctx.lasts(200), { n: 4, radius: 0.95, size: 0.2, color: bone, shape: "shard" });
         ctx.debris(v.up(me, 0.1), "earth", { count: 10, speed: 4, size: 0.08, color: bone });
         ctx.sound("mob.skeleton.step", me, { volume: 1, pitch: 0.8 });

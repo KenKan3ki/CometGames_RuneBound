@@ -21,7 +21,7 @@ export default {
       cast(ctx) {
         const { v } = ctx, me = ctx.here, r = ctx.area(8);
         for (let k = 0; k < 3; k++) ctx.later(k * 4 + 1, () => ctx.wave(v.up(me, 0.2), "holy", { radius: 0.6, count: 46, speed: r * 1.3, size: 0.18, life: 0.7 }));
-        for (const p of ctx.playersNear(me, r)) {
+        for (const p of ctx.party(8)) {
           ctx.heal(p, 6);
           ctx.rise(p.location, "gold", { count: 20, radius: 0.7, size: 0.14, life: 1.1 });
         }

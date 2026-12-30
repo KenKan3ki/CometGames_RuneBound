@@ -22,7 +22,7 @@ export default {
         if (songs) songs.length = 0;
         [1.5, 1.25, 1, 0.75].forEach((pitch, k) => ctx.later(k * 4, () => ctx.sound("note.harp", ctx.player.location, { volume: 1, pitch })));
         for (let t = 0; t < 20; t += 4) ctx.later(t + 1, () => { const c = v.up(ctx.player.location, 1.2), up = t / 20; for (const s of [-1, 1]) for (let k = 1; k <= 7; k++) ctx.glow(v.add(v.add(c, v.scale(side, s * k * 0.27)), { x: 0, y: Math.sin(k / 7 * Math.PI) * 0.5 + up * k * 0.16, z: 0 }), "holy", { size: 0.3 - k * 0.022, life: 0.32 }); });   // two white wings opening
-        for (const p of ctx.playersNear(me, ctx.area(8))) { ctx.heal(p, 6); ctx.rise(p.location, "holy", { count: 18, radius: 0.7, size: 0.16, life: 1.1 }); }
+        for (const p of ctx.party(8)) { ctx.heal(p, 6); ctx.rise(p.location, "holy", { count: 18, radius: 0.7, size: 0.16, life: 1.1 }); }
         ctx.wave(v.up(me, 0.2), "gold", { radius: 0.5, count: 36, speed: 8, size: 0.2, life: 0.6 });
         return { point: v.up(me, 1) };
       },

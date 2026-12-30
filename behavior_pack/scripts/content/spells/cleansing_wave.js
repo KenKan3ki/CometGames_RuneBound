@@ -24,7 +24,7 @@ export default {
         for (let h = 0; h < 3; h++) ctx.later(h, () => ctx.wave(v.up(me, 0.15 + h * 0.35), h === 1 ? "water" : "holy", { radius: 0.5, count: 44, speed: r * 2, size: 0.24, life: 0.5 }));
         for (let t = 0; t <= 10; t++) ctx.later(t, () => {
           const now = Math.max(1.5, r * t / 10);
-          for (const p of ctx.playersNear(me, now)) if (!seen.has(p.id)) { seen.add(p.id); ctx.heal(p, 6); ctx.rise(p.location, "holy", { count: 12, radius: 0.5, size: 0.14, life: 0.9 }); }
+          for (const p of t === 10 ? ctx.party(10) : ctx.playersNear(me, now)) if (!seen.has(p.id)) { seen.add(p.id); ctx.heal(p, 6); ctx.rise(p.location, "holy", { count: 12, radius: 0.5, size: 0.14, life: 0.9 }); }
           for (const e of ctx.mobsNear(me, now)) { if (seen.has(e.id)) continue; seen.add(e.id); ctx.apply(e, { damage: 6, knock: 0.35 }, v.sub(e.location, me), "holy"); ctx.burst(v.up(e.location, 1), "holy", { count: 8, speed: 3, size: 0.14 }); l.land(ctx.hitEntity(e)); }
           if (t === 10) { l.land({ point: v.up(me, 1) }); l.done(); }
         });

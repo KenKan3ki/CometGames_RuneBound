@@ -20,7 +20,7 @@ export default {
       cast(ctx) {
         const { v } = ctx, me = ctx.player.location;
         [0, 3, 6, 10].forEach((t, k) => ctx.later(t + 1, () => { ctx.sound("note.trumpet", ctx.player.location, { volume: 0.9, pitch: [0.75, 1, 1.25, 1.5][k] }); ctx.wave(v.up(ctx.player.location, 0.3 + k * 0.4), "gold", { radius: 0.5 + k * 0.4, count: 20, speed: 3, size: 0.16, life: 0.45 }); }));
-        for (const p of ctx.playersNear(me, ctx.area(8))) {
+        for (const p of ctx.party(8)) {
           for (const id of ["weakness", "slowness", "blindness", "darkness", "nausea"]) { try { if (p.getEffect(id)) p.removeEffect(id); } catch { /* unknown */ } }
           ctx.shield(p, 1, 20);
           ctx.rise(p.location, "gold", { count: 14, radius: 0.6, size: 0.15, life: 1, color: [1, 0.45, 0.25] });

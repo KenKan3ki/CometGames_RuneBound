@@ -1,6 +1,7 @@
 // Runebound Summoner: the night sky, and you on its back. John's model (0.48.0); what it does beside hitting is in engine/beasts.js.
 import { summonFx } from "./summon_wolf.js";
 import { spotNear } from "../../engine/summons.js";
+import { halfRide } from "../../engine/beasts.js";
 export default {
   id: "summon_manta",
   type: "spell",
@@ -8,6 +9,7 @@ export default {
   cls: "summoner",
   only: "staff",
   shapes: ["summon"], does: ["minion"],   // which runes work on it (engine/runes.js)
+  subText: ["carries you all the same", "stays half as long", "locks half the mana"],
   element: "wind",
   name: "Summon Sky Manta",
   description: "A star falls and unfolds its wings. Climb on: for a minute the sky is yours. Good on Hold right-click.",
@@ -24,6 +26,7 @@ export default {
         const e = ctx.summon("mcrpg:sky_manta", spotNear(ctx.player, 3));
         if (!e) return;
         const at = e.location;
+        if (ctx.mod.sub) halfRide(e);
         summonFx(ctx, at, "wind", "random.orb", 1.4);
         // John's entrance: the star falls until 0.76 s
         ctx.later(15, () => { ctx.sound("beacon.power", at, { volume: 0.5, pitch: 1.6 }); ctx.sound("mob.phantom.flap", at, { volume: 1, pitch: 0.7 }); ctx.wave(ctx.v.up(at, 0.5), "wind", { radius: 0.5, count: 30, speed: 5, size: 0.16, life: 0.5 }); });

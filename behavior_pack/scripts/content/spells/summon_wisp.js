@@ -20,7 +20,7 @@ export default {
     staff: {
       text: "The Wisp starts with 14 hearts and flies. Every 1.5 seconds it shoots a bolt at a mob up to 12 blocks away for 2.5 hearts. It grows stronger as you level up. While it lives, 25 of your mana stays locked.",
       cast(ctx) {
-        const at = ctx.v.up(ctx.player.location, 1.5);
+        const at = ctx.v.up(ctx.mod.sub ? ctx.here : ctx.player.location, 1.5);
         const e = ctx.summon("mcrpg:wisp", at);
         if (!e) return;
         summonFx(ctx, at, "nature", "random.orb", 0.8);

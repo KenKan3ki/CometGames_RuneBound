@@ -6,6 +6,7 @@ export default {
   cls: "summoner",
   only: "staff",
   shapes: ["summon"], does: [],   // which runes work on it (engine/runes.js)
+  subText: "does the same",
   element: "nature",
   name: "Fetch",
   description: "Your minions gather every item lying around and bring it to you. You need at least one minion.",

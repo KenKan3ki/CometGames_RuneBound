@@ -29,7 +29,7 @@ import { system } from "@minecraft/server";
 
 export const SHAPE_NAME = { strike: "strikes", shot: "shots", area: "area skills", move: "skills that move you", summon: "summons", song: "songs", aid: "healing and shield skills" };
 /** Actions a second the Fighter gets back (classes.js RESOURCES.actions): used to say how long a rune delays them. */
-const ACTION_SECONDS = 3;
+export const ACTION_SECONDS = 3;
 
 /** Does this modifier rune change this skill? */
 export function runeFits(rune, skill) {
@@ -79,18 +79,27 @@ function priceOf(skill, runes, res, player, attuned) {
 }
 
 /**
- * Is a scroll a sub: a smaller copy that goes off where the first one landed (0.54.0, cast.js)? `first`: the scroll that goes off before it there, if any.
- * The Mage's only until John likes it; the other classes' scrolls still go off one by one at full strength and full price.
- * Strike scrolls each go off on their own, so they're never subs.
+ * Main and sub scrolls (0.54.0 for the Mage, since Dec 30 for every class). Can this scroll be a main one or a sub? Not a Strike, which goes off on its own,
+ * not a Guard scroll any class can use, and not a song (John: Bard songs don't change): a song starts or stops beside the others, whole.
  */
-export const isSub = (def, first) => first?.type === "spell" && first.kind !== "strike" && def.kind !== "strike" && first.cls === def.cls && !!CLASS[def.cls]?.subs;
+export const joins = (def) => def?.type === "spell" && def.kind !== "strike" && !!def.cls && !def.song;
+/** Is a scroll a sub: a smaller copy that goes off where the first one landed (cast.js)? `first`: the scroll that goes off before it there, if any. */
+export const isSub = (def, first) => joins(def) && joins(first) && first.cls === def.cls;
 /**
- * What a chain costs before seals and the held tool. `skip(def)` leaves out skills that won't run.
- * Returns { cost, health, reserve, parts } with one part per skill: { i, def, runes, cost, factor, sub }. A sub costs half, with its runes, rounded up.
+ * What a sub costs. Half, rounded up; a soul can be split in two. A Fighter pays no whole action for it: he only has 4, so it makes the ones he used
+ * come back slower, by half of what it would cost alone (John: "All good", Dec 29), the way his runes do. Returns { cost, slow } (slow: in actions).
+ */
+export function subPrice(cost, res, factor = 1) {
+  if (res === "actions") return { cost: 0, slow: cost * factor / 2 };
+  return { cost: res === "souls" ? Math.ceil(cost - 1e-6) / 2 : Math.ceil(cost / 2 - 1e-6), slow: 0 };
+}
+/**
+ * What a chain costs before seals and the held tool. `skip(def, sub)` leaves out skills that won't run.
+ * Returns { cost, health, reserve, main, parts } with one part per skill: { i, def, runes, cost, factor, sub, slow }. main: the place of the main scroll.
  */
 export function chainPrice(steps, { skip = () => false, res = undefined, player = undefined, preview = false } = {}) {
-  const out = { cost: 0, health: 0, reserve: 0, usedAttune: false, parts: [] };
-  let mods = [];
+  const out = { cost: 0, health: 0, reserve: 0, usedAttune: false, main: undefined, parts: [] };
+  let mods = [], main;
   const a = !preview && player ? st(player).attune : undefined;
   steps.forEach((id, i) => {
     const def = get(id);
@@ -99,21 +108,23 @@ export function chainPrice(steps, { skip = () => false, res = undefined, player 
     if (def.type !== "spell") return;
     const runes = mods.filter((r) => runeFits(r, def));
     mods = [];
-    if (skip(def)) return;
+    const sub = isSub(def, main);
+    if (skip(def, sub)) return;
+    if (!main && joins(def)) { main = def; out.main = i; }
     const attuned = !!a && !out.usedAttune && a.until > system.currentTick && !!def.element && def.element !== a.el;
     const p = priceOf(def, runes, res, player, attuned);
     if (attuned) out.usedAttune = true;
-    const sub = isSub(def, out.parts[0]?.def);
-    if (sub) p.cost = Math.ceil(p.cost / 2);
+    const half = sub ? subPrice(p.cost, res, p.factor) : undefined;
+    if (half) p.cost = half.cost;
     out.cost += p.cost; out.health += p.health;
-    if (def.spendsAll) out.reserve = Math.max(out.reserve, def.spendsAll);
-    out.parts.push({ i, def, runes, cost: p.cost, factor: p.factor, sub });
+    if (def.spendsAll) out.reserve = Math.max(out.reserve, def.spendsAll / (sub ? 2 : 1));
+    out.parts.push({ i, def, runes, cost: p.cost, factor: p.factor, sub, slow: half?.slow ?? 0 });
   });
   return out;
 }
 
 /** Fighter: how many seconds until every action a chain used is back. */
-export const backIn = (price) => price.parts.reduce((t, p) => t + p.cost * ACTION_SECONDS * p.factor, 0);
+export const backIn = (price) => price.parts.reduce((t, p) => t + (p.cost * p.factor + p.slow) * ACTION_SECONDS, 0);
 
 /** Run one hook on every rune of this use of the skill. */
 export function runHook(ctx, hook, ...args) {

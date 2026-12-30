@@ -6,6 +6,7 @@ export default {
   cls: "rogue",
   only: "dagger",
   shapes: ["strike"], does: ["damage", "hits", "reach", "finisher"], noRunes: ["twin"],   // which runes work on it (engine/runes.js)
+  subText: ["does half the damage", "uses up only half your combo points"],
   name: "Assassinate",
   description: "A finisher for a mob that doesn't know you're there. Spend all your combo points on one stab.",
   level: 41,

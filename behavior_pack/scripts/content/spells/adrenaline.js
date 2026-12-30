@@ -6,6 +6,7 @@ export default {
   cls: "fighter",
   only: "sword",
   shapes: ["aid"], does: ["lasts"],   // which runes work on it (engine/runes.js)
+  subText: ["gives half an action", "gives half the time of Speed"],
   name: "Adrenaline",
   description: "A kill gets your blood going: you get an action back and run faster. Best on Kill a mob.",
   level: 16,

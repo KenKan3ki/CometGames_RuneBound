@@ -20,7 +20,7 @@ export function fitsGear(def, data, action) {
 }
 
 const GOES = { active: "a button of your weapon", strike: "your weapon's hits", guard: "armor", hybrid: "a button of your weapon, or armor" };
-/** Why a scroll or rune can't go on this trigger, or undefined: its kind, a fifth scroll of a class with subs, a third Strike, or a rune you pay for in hearts where nothing is paid. */
+/** Why a scroll or rune can't go on this trigger, or undefined: its kind, a fifth scroll, a third Strike, or a rune you pay for in hearts where nothing is paid. */
 export function kindRefusal(def, data, action) {
   if (def.type === "rune") return def.costHealth && CHARGES[action] ? `${def.name} only works on a button` : undefined;
   if (def.type !== "spell") return undefined;
@@ -58,7 +58,7 @@ export function priceOf(player, data, view, seals) {
   const price = chainPrice(data.binds[view].filter(Boolean), { res: CLASS[cls]?.res, player, preview: true });
   const exact = price.cost * sealProduct(seals, "manaCostMult"), cost = Number.isInteger(exact * 2) ? exact : Math.round(exact);
   const text = `${cost > max ? "§4" : "§1"}${cost}§8 of ${Math.floor(max)}`;
-  // the Fighter's runes cost time, not actions: say how long until they're back
-  const slow = cls === "fighter" && price.parts.some((p) => p.runes.length);
+  // the Fighter's runes and subs cost time, not actions: say how long until they're back
+  const slow = cls === "fighter" && price.parts.some((p) => p.runes.length || p.sub);
   return { cost, max, text: slow ? `${text} · back in ${+backIn(price).toFixed(1)} s` : `${text} ${units(cls, max)}${price.health ? " + 1 heart" : ""}` };
 }

@@ -6,6 +6,7 @@ export default {
   cls: "necromancer",
   only: "scythe",
   shapes: ["area"], does: ["damage", "hits", "radius"], noRunes: ["twin"],   // which runes work on it (engine/runes.js)
+  subAt: "you",
   element: "shadow",
   name: "Corpse Burst",
   description: "The mob that died last near you bursts, and everything around it is hurt. A mob you burst can't be raised any more.",

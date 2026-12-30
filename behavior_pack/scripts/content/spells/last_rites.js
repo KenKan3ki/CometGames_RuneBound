@@ -6,6 +6,7 @@ export default {
   cls: "cleric",
   only: "sceptre",
   shapes: ["aid"], does: ["heal"], noRunes: ["steady"],   // which runes work on it (engine/runes.js)
+  subText: "gives half as much",
   element: "holy",
   name: "Last Rites",
   description: "Say a few words for the dead, and your Faith grows. Best on Kill a mob.",

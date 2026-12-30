@@ -93,7 +93,7 @@ export function skillArrowHurt(projectile, mob, damage) {
   const { ctx } = a;
   if (mob.typeId === "minecraft:player" && !ctx.isFoe(mob)) { giveBack(mob, damage); return; }   // a party member: your arrow takes nothing
   const marked = a.marked ?? ctx.isMarked(mob);   // marked before this arrow, not by it
-  if (!ctx.mod?.runes?.length && !marked) return;
+  if (!ctx.mod?.runes?.length && !marked && (ctx.mod?.powerRatio ?? 1) === 1) return;
   noteHit(mob);
   let h; try { h = mob.getComponent("minecraft:health"); } catch { return; }
   const max = h?.effectiveMax || 20, before = Math.min(max, (h?.currentValue ?? 0) + damage);

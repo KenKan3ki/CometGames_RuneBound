@@ -20,14 +20,14 @@ export default {
       cast(ctx) {
         const { v } = ctx, r = ctx.area(3.5), hit = ctx.ticking(), first = ctx.mobsNear(ctx.here, r)[0];
         ctx.during("cyclone", ctx.lasts(60), 10, (k) => {
-          const me = ctx.player.location;
+          const me = ctx.here;
           ctx.slash("steel", "spin", r);
           for (let a = 0; a < 6; a++) ctx.later(a, () => { const w = a * 1.05 + k; ctx.glow(v.add(ctx.player.location, { x: Math.cos(w) * r * 0.9, y: 1, z: Math.sin(w) * r * 0.9 }), "steel", { size: 0.32, life: 0.2 }); });   // the axe head
           if (k % 2 === 0) ctx.smoke(v.up(me, 0.1), "earth", { count: 5, speed: 2, size: 0.2, radius: 1.2, color: [0.6, 0.55, 0.45] });
           ctx.sound("item.spear.attack_miss", me, { volume: 0.9, pitch: 0.65 + (k % 2) * 0.1 });
           for (const e of ctx.mobsNear(me, r)) { hit.apply(e, { damage: 3, knock: 0.12 }, v.sub(e.location, me), "steel"); ctx.burst(v.up(e.location, 1), "steel", { count: 5, speed: 3, size: 0.12 }); }
         });
-        return ctx.hitEntity(first) ?? { point: v.up(ctx.player.location, 1) };
+        return ctx.hitEntity(first) ?? { point: v.up(ctx.here, 1) };
       },
     },
   },

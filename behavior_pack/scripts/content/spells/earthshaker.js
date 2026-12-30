@@ -17,7 +17,7 @@ export default {
     axe: {
       text: "The shockwave travels 9 blocks forward and is about 4 blocks wide. Every mob it reaches takes 3.5 hearts and is thrown up.",
       cast(ctx) {
-        const { v } = ctx, me = ctx.here, fwd = ctx.flatDir, hit = new Set(), l = ctx.landLater();
+        const { v } = ctx, fwd = ctx.flatDir, me = ctx.fromImpact ? v.add(ctx.center, v.scale(fwd, -1.5)) : ctx.here, hit = new Set(), l = ctx.landLater();
         const len = 9 * (ctx.mod.rangeMult ?? 1);
         ctx.sound("random.explode", me, { volume: 0.7, pitch: 0.8 });
         ctx.shake(0.2, 0.35);

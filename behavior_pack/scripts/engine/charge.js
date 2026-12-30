@@ -6,7 +6,7 @@
 // 0.55.0: a scroll that `starts` with something of its own ("fire": you catch fire, "dive": your head goes under water) waits for that on its trigger's
 // row instead, and then rests: `charge` is its rest in seconds (events/loops.js tickStarts).
 // Runes cost their share of it (4 hits with Widen, +50%, are 6). Every scroll charges on its own; scrolls joined by On Hit or On Kill charge as one.
-// 0.54.0: so do a main scroll and its subs on armor (the Mage's), and a sub adds half of what it takes alone.
+// 0.54.0: so do a main scroll and its subs on armor (every class's), and a sub adds half of what it takes alone.
 // How far along each is lives in the player's state, so it starts from nothing when you join.
 import { system } from "@minecraft/server";
 import { CHARGES } from "./config.js";

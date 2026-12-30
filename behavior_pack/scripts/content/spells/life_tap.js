@@ -6,6 +6,7 @@ export default {
   cls: "necromancer",
   only: "scythe",
   shapes: ["aid"], does: [], noRunes: ["quicken", "steady", "twin"],   // which runes work on it (engine/runes.js)
+  subText: ["takes 1 heart", "gives 1.5 souls"],
   element: "shadow",
   name: "Life Tap",
   description: "Cut your own life short to get souls when nothing is dying around you.",

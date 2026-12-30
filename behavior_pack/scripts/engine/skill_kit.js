@@ -65,9 +65,9 @@ export const kit = {
     s.soft = { until: this.now + this.lasts(ticks), ctx: this };
     return false;
   },
-  /** Your last kill, if it's under `ticks` old and no skill fed on it yet: { loc, typeId }. useKill() feeds on it. */
-  freshKill(ticks = 100) { const k = st(this.player).freshKill; return k && !k.used && this.now - k.at <= ticks ? k : undefined; },
-  useKill() { const k = st(this.player).freshKill; if (k) k.used = true; },
+  /** Your last kill, if it's under `ticks` old and no skill fed on it yet: { loc, typeId }. useKill() feeds on it. A main scroll and its subs share one. */
+  freshKill(ticks = 100) { const k = st(this.player).freshKill; return k && (!k.used || k.used === this.prices) && this.now - k.at <= ticks ? k : undefined; },
+  useKill() { const k = st(this.player).freshKill; if (k) k.used = this.prices ?? true; },
 
   // ---- Doing things to a mob
   /** It can't move, hit or shoot for `ticks`, with stars going round over its head. */
@@ -97,8 +97,9 @@ export const kit = {
     };
     tug(1); this.later(9, () => tug(0.8));
   },
-  /** You lose `hp` health of your own, never your last. It doesn't count as getting hurt. */
+  /** You lose `hp` health of your own (half as a sub), never your last. It doesn't count as getting hurt. */
   payHealth(hp) {
+    if (this.mod?.sub) hp /= 2;
     const h = this.player.getComponent("minecraft:health");
     if (!h || h.currentValue <= hp) return;
     st(this.player).selfHurtUntil = this.now + 1;
@@ -277,7 +278,7 @@ export const kit = {
   overbind(ticks) { overbind(this.player, ticks); },
   overbinding() { return !!st(this.player).overbind; },
   /** A risen twice as strong that takes two places. */
-  champion(type, at) { const m = this.mod ?? {}; return raiseRisen(this.player, type, at, this.dim, { champion: true, dmg: m.minionDmg ?? 1, lasting: !!m.lasting, lifebond: !!m.lifebond }); },
+  champion(type, at) { const m = this.mod ?? {}; return this.stay(raiseRisen(this.player, type, at, this.dim, { champion: true, dmg: m.minionDmg ?? 1, lasting: !!m.lasting, lifebond: !!m.lifebond })); },
   /** One of your risen goes back to the ground: true if it did. */
   crumble(m) { return sendRisenAway(this.player, m.id); },
   /** Lifelink: for `ticks`, half of what a skill heals on you also heals `friend`; with nobody, healing on you does 25% more. */
@@ -354,7 +355,10 @@ export const kit = {
     } catch { return false; }
   },
   /** An arrow that isn't stopped by the ones before it: straight at where you look now. */
-  quickArrow(o = {}) { const p = this.player, dir = p.getViewDirection(); return this.shootArrow({ from: V.add(p.getHeadLocation(), V.scale(dir, 0.8)), dir, ...o }); },
+  quickArrow(o = {}) {
+    if (this.fromImpact) { const e = this.nearest(8); return this.shootArrow({ ...o, dir: e ? V.norm(V.sub(V.up(e.location, 0.9), this.origin)) : this.dir }); }   // a sub's come from where the main scroll landed
+    const p = this.player, dir = p.getViewDirection(); return this.shootArrow({ from: V.add(p.getHeadLocation(), V.scale(dir, 0.8)), dir, ...o });
+  },
   /** It turns round and round where it stands (Puppet Dance). */
   twirl(e, ticks) {
     if (e.typeId === "minecraft:player") return;   // it would spin their camera
@@ -391,7 +395,7 @@ export const kit = {
   /** A risen on top of the ones you may have, gone after `ticks`. */
   raiseExtra(type, at, ticks) {
     const m = this.mod ?? {}, e = raiseRisen(this.player, type, at, this.dim, { extra: true, eager: true, dmg: m.minionDmg ?? 1, lifebond: !!m.lifebond });
-    if (e) crumbleIn(this.player, e, ticks);
+    if (e) crumbleIn(this.player, e, this.half(ticks));
     return e;
   },
   /** A shot (shotsNear) stops in the air and is gone. */
@@ -529,8 +533,8 @@ export const kit = {
   },
   /** Trade places with one of these (minions or risen): the one closest to where you look. Returns it, or undefined if you look at none. */
   tradePlaces(list, range = 24) {
-    const { player } = this, me = { ...player.location };
-    const seen = list.map((m) => { const d = V.sub(V.up(m.entity.location, 0.7), this.origin), n = V.len(d); return { m, n, dot: V.dot(V.scale(d, 1 / (n || 1)), this.dir) }; })
+    const { player } = this, me = { ...player.location }, eye = player.getHeadLocation(), look = player.getViewDirection();
+    const seen = list.map((m) => { const d = V.sub(V.up(m.entity.location, 0.7), eye), n = V.len(d); return { m, n, dot: V.dot(V.scale(d, 1 / (n || 1)), look) }; })
       .filter((x) => x.n <= this.reach(range) && x.dot > 0.8).sort((a, b) => b.dot - a.dot)[0];
     if (!seen) return undefined;
     const e = seen.m.entity, there = { ...e.location };

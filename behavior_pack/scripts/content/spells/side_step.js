@@ -6,6 +6,7 @@ export default {
   cls: "fighter",
   only: "sword",
   shapes: ["move"], does: ["reach"],   // which runes work on it (engine/runes.js)
+  subText: ["takes you half as far", "makes your next hit add half as much"],
   name: "Side Step",
   description: "A quick step the way you're moving, or to the right if you stand still. Your next hit after it is stronger.",
   level: 7,

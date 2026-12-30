@@ -6,6 +6,7 @@ export default {
   cls: "rogue",
   only: "dagger",
   shapes: ["move", "strike"], does: ["damage", "hits", "reach"],   // which runes work on it (engine/runes.js)
+  subAt: "spot",
   name: "Shadow Strike",
   description: "Step through the shadows to appear behind the mob you look at, and stab it. Best on Right-click.",
   cost: 20,
@@ -17,7 +18,7 @@ export default {
     dagger: {
       text: "Teleports you behind the mob you look at (up to 8 blocks away) and stabs it for 2 hearts. Gives 1 combo point.",
       cast(ctx) {
-        const { v } = ctx, target = ctx.nearestInFront(8 * (ctx.mod.rangeMult ?? 1), 0.8);
+        const { v } = ctx, target = ctx.foe(ctx.reach(8), 0.8);
         if (!target) { ctx.warn("§7No mob in front of you"); return undefined; }
         const from = ctx.player.location;
         const back = v.norm(v.flat(v.sub(target.location, from)));

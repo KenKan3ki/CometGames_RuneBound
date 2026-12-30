@@ -17,7 +17,7 @@ export default {
     sword: {
       text: "It flies 12 blocks and is 3 blocks wide. Every mob it passes takes about 3 hearts.",
       cast(ctx) {
-        const { v } = ctx, from = v.up(ctx.player.location, 1.1), dir = ctx.fromImpact ? ctx.flatDir : v.norm(ctx.aimed(ctx.reach(12))), side = v.rotY(v.flat(dir), 90), far = Math.min(ctx.reach(12), ctx.wall(ctx.reach(12), from, dir)?.dist ?? 99), l = ctx.landLater(), met = new Set();
+        const { v } = ctx, from = ctx.fromImpact ? ctx.origin : v.up(ctx.player.location, 1.1), dir = ctx.fromImpact ? ctx.flatDir : v.norm(ctx.aimed(ctx.reach(12))), side = v.rotY(v.flat(dir), 90), far = Math.min(ctx.reach(12), ctx.wall(ctx.reach(12), from, dir)?.dist ?? 99), l = ctx.landLater(), met = new Set();
         const pale = [0.75, 0.9, 1];
         ctx.slash("steel", "cleave", 3.4);
         ctx.sound("item.spear.attack_miss", from, { volume: 1, pitch: 0.7 });

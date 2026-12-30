@@ -18,7 +18,7 @@ export default {
       text: "The axes cross 10 blocks away, or at the mob you look at. Each one deals 2 hearts to every mob it touches, and a mob where they cross takes both.",
       cast(ctx) {
         const { v } = ctx, l = ctx.landLater(), sure = ctx.sure(), start = v.up(ctx.player.location, 1.2), far = ctx.reach(10), foe = ctx.foe(far, 0.85);
-        const dir = v.norm(v.flat(ctx.aimed(far))), to = foe ? v.up(foe.location, 1) : v.add(start, v.scale(dir, Math.max(2, (ctx.wall(far, start, dir)?.dist ?? far) - 0.4)));
+        const dir = v.norm(v.flat(ctx.aimed(far))), to = foe ? v.up(foe.location, 1) : ctx.fromImpact ? v.up(ctx.center, 1) : v.add(start, v.scale(dir, Math.max(2, (ctx.wall(far, start, dir)?.dist ?? far) - 0.4)));
         const d = v.sub(to, start), side = v.rotY(v.flat(d), 90), wide = Math.min(3.2, v.len(d) * 0.45);
         ctx.sound("item.trident.throw", start, { volume: 0.9, pitch: 0.7 });
         let first = true;

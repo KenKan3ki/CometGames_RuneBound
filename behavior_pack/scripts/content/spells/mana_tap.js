@@ -22,7 +22,7 @@ export default {
       cast(ctx) {
         const { v } = ctx, kill = ctx.freshKill();
         if (!kill) return undefined;
-        const n = ctx.mod.sub ? 4 : 8;
+        const n = 8;
         ctx.useKill(); ctx.gain(n);
         const from = v.up(kill.loc, 0.8);
         for (let k = 0; k < 4; k++) ctx.later(k * 2, () => { const to = v.up(ctx.player.location, 1.1), at = v.add(from, v.scale(v.sub(to, from), (k + 1) / 4)); ctx.glow(at, "arcane", { size: 0.3 - k * 0.03, life: 0.4 }); ctx.swirl(at, "arcane", { radius: 0.3, count: 8, speed: 1.4, size: 0.12, life: 0.4 }); });

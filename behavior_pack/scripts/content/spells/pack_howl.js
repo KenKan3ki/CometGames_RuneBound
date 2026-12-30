@@ -19,7 +19,7 @@ export default {
     staff: {
       text: "For 10 seconds, all your minions get Speed II, and you and your party within 10 blocks get Strength I.",
       cast(ctx) {
-        const { v } = ctx, me = ctx.player.location, end = ctx.lasts(200), pack = ctx.minions().map((m) => m.entity), people = ctx.playersNear(me, ctx.area(10));
+        const { v } = ctx, me = ctx.player.location, end = ctx.lasts(200), pack = ctx.minions().map((m) => m.entity), people = ctx.party(10);
         for (const e of pack) ctx.effect(e, "speed", 200, 1);
         for (const p of people) ctx.effect(p, "strength", 200, 0);
         for (let k = 0; k < 3; k++) ctx.later(k * 5 + 1, () => ctx.wave(v.up(ctx.player.location, 1.8 + k * 0.3), "nature", { radius: 0.4, count: 30, speed: 6, size: 0.18, life: 0.6 }));

@@ -21,8 +21,7 @@ export default {
         ctx.slash("steel", "sweep", r);
         ctx.sound("game.player.attack.strong", me, { volume: 0.8, pitch: 0.8 });
         let first;
-        for (const e of ctx.mobsNear(me, r)) {
-          if (v.dot(v.norm(v.flat(v.sub(e.location, me))), fwd) < 0.3) continue;
+        for (const e of ctx.inFront(r, 0.3)) {
           ctx.apply(e, { damage: 5, knock: 1, up: 0.15 }, fwd, "steel");
           first ??= e;
         }
