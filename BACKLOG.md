@@ -9,16 +9,33 @@ Up to date for version 0.65.1. This is the only backlog: every session reads and
 | Item | What John asked for | What he needs to decide or do |
 | --- | --- | --- |
 | Armor sets | At least 10 sets for every class | Pick from the 85 new ones listed in [the content plan](docs/plans/armor-scrolls-seals-trinkets-runes.md#armor-sets). Two per class at a time, because each one needs a lot of drawing |
-| Trinket Pouch | One hotbar slot that holds three trinkets ("I like the pouch"). How it works and how to build it: [the content plan](docs/plans/armor-scrolls-seals-trinkets-runes.md#trinkets) | Try the pouch in the test pack and send a picture of its results page |
+| Test pack on the phone | "I wont do the phone right now, just add it to the backlog if its still pertinent" (Dec 30). It is: touch controls and the small screen haven't been tried. The PS5 run is done | After 0.66.0: play the new test pack on the phone and send a picture of its results page |
 | More trinkets | 15 are in the add-on, 12 more are planned | Pick which come next: [the content plan](docs/plans/armor-scrolls-seals-trinkets-runes.md#trinkets) |
-| Fishing | The seventh side skill | Try the fishing test pack in game and send a picture of its result page. Fishing stays off until then (0.30.0) |
 | Toad and tree summons | "the toad and the tree summon will be replaced soon": Summon Bog Toad and Summon Ancient Treant. He didn't say with what. **Don't polish these two meanwhile** | Bring what replaces them |
+
+## Being built for 0.66.0
+
+What John found when he played the test pack on his PS5 on December 30. Causes we name are likely, not proven in game. On that run Fishing, Hold on a sabre, the hammer, the Kitchen Counter and Scribing Desk, and the 12 new seals worked.
+
+| Item | What John saw | What we do |
+| --- | --- | --- |
+| Summon modes | "The summons dont stop their aggression when switching between modes, they only stop when the thing is dead" | They let go of their target when the mode changes |
+| Flying mobs that attack | "the hawks dive doesnt work, he just stays in his dive animation and never gets any closer to the mob", and the same for the Spirit Dragon and every other flyer. The crow once had this defect | Fix them the way John's other session fixed the crow |
+| Wisp and Rune Sentinel shots | They miss, or die on grass, a tree or the ground they start too close to, and he hears it when a shot dies | Shots that get past, start higher and end without a sound |
+| Animations that jump | The Tollshell (from the test pack) shrinks and grows again and again. Likely how smooth keyframes are written, and 26 of our clips are written that way, the hawk's attack too | Rewrite those keyframes |
+| Arcane Table | "Use" and "Crouch + use" are always drawn over the row's name. "The menu still gets fully redrawn when picking up a item". "The selecting item in your bag doesnt always work too" | Fix all three |
+| Recipe lists | "The left side should be a scroll and not arrows. The crafting table doesnt use arrows for pages", "Same for the kitchen counter" | One list that scrolls. To solve first: every recipe shown takes a slot of the block, and there are more recipes than slots |
+| Star Compass | "the compass doesnt move its needle like the normal compass". On his PS5 the turning needle points the right way, but the arm moves while it turns | Keep the arm still, then it goes in the add-on |
+| Vine Hook | The pull isn't smooth | Smooth it |
+| Trinket Pouch | One hotbar slot that holds three trinkets ("I like the pouch"). His test of it wasn't finished. How it works and how to build it: [the content plan](docs/plans/armor-scrolls-seals-trinkets-runes.md#trinkets) | See what the results allow |
+| Fishing | The seventh side skill. Its test passed | Turn it on |
+| Bear Trap | Its new model doesn't show | Fix the model |
+| Atlas armor | He couldn't craft it in the test: he had no empty maps | Look at the empty maps recipe |
 
 ## Next
 
 | Item | What John asked for |
 | --- | --- |
-| Star Compass: a needle that turns | "the compass doesnt move its needle like the normal compass". A needle that turns toward your bed is made. He tries it in the test pack first, then it goes in the add-on |
 | Texts from outside Runebound that start with a digit | **Found by us on December 30, John didn't ask for it. Not built.** They can break our screens. A `/title` countdown like "3" may hide the number and blank the character card, and another add-on's form called "1. Something" or an action bar like "10 coins" may do the same kind of thing. It matters for his own server. **Seen in game** only for form titles (his PS5, test pack 1.0.7), the rest is worked out. **Likely cause:** in `text - flag` the game reads a text that starts with a digit as a number. **Where:** `server_form.json` and `hud_screen.json` in `resource_pack/ui`. **A possible fix, not tried in Minecraft:** compare the start of the text with the flag, `('%.15s' * #title_text) = flag`, and keep our screens hidden until it matches. To try the countdown: `/title @s title 3` |
 
 ## Found in the audit (December 30, 2026)
