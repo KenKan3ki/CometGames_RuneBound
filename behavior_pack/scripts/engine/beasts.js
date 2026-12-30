@@ -150,23 +150,34 @@ function breathe(e, s) {
 const LEFT = "mcrpg:left";   // on the manta: seconds it still stays
 /** A manta called by a sub stays half as long. */
 export const halfRide = (e) => { try { e.setDynamicProperty(LEFT, RIDE / 2); } catch { /* gone */ } };
-const soft = (p, ticks) => { try { if (p?.isValid) p.addEffect("slow_falling", ticks, { showParticles: false }); } catch { /* left */ } };
+const slow = (p) => { try { p.addEffect("slow_falling", 60, { showParticles: false }); return true; } catch { return false; } };
+const floating = new Set();
+/** Slow falling until you land, from any height. (A fixed time ran out on a long way down: John fell to his death, 0.65.1.) */
+function soft(p) {
+  if (!p?.isValid || floating.has(p.id) || !slow(p)) return;
+  const { id } = p; floating.add(id);
+  const run = system.runInterval(() => {
+    if (p.isValid && !p.isOnGround && !p.isInWater && slow(p)) return;
+    floating.delete(id); system.clearRun(run);
+  }, 20);
+}
 const riderOf = (e) => { try { return e.getComponent("minecraft:rideable")?.getRiders()?.find(isPlayer); } catch { return undefined; } };
 function carry(e, s, owner) {
   let left = RIDE; try { left = Number(e.getDynamicProperty(LEFT) ?? RIDE) - 1; e.setDynamicProperty(LEFT, left); } catch { return; }
   let rider = riderOf(e);
-  if (rider && rider.id !== owner.id && mayHit(owner, rider)) { try { e.getComponent("minecraft:rideable").ejectRider(rider); soft(rider, 100); } catch { /* gone */ } rider = undefined; }   // no rival flies off on it
+  if (rider && rider.id !== owner.id && mayHit(owner, rider)) { try { e.getComponent("minecraft:rideable").ejectRider(rider); soft(rider); } catch { /* gone */ } rider = undefined; }   // no rival flies off on it
   if (rider && s.rider?.id !== rider.id) notify(rider, "§bLook where you want to fly. §7Jump takes you up.");
-  if (!rider && s.rider) soft(s.rider, 100);   // you got off in the air
+  if (!rider && s.rider) soft(s.rider);   // you got off in the air
   s.rider = rider;
+  if (rider) slow(rider);   // so the second before we see that you got off is soft too
   if (left === 10 && rider) notify(rider, "§bYour Sky Manta leaves in 10 seconds");
   if (left > 0) return;
-  soft(rider, 200);
+  soft(rider);
   if (rider && !rider.isOnGround) notify(rider, "§bYour Sky Manta is gone. §7You float down."); else notify(owner, "§7Your Sky Manta flies off");
   release(owner, e.id);
 }
 /** Your manta is gone (sent away, or it died) while you were on it. */
-const dropped = (id) => { const s = state.get(id); if (s?.rider) { soft(s.rider, 200); s.rider = undefined; } };
+const dropped = (id) => { const s = state.get(id); if (s?.rider) { soft(s.rider); s.rider = undefined; } };
 world.afterEvents.entityDie.subscribe(({ deadEntity }) => { if (deadEntity?.typeId === "mcrpg:sky_manta") dropped(deadEntity.id); });
 
 const DO = { "mcrpg:bog_toad": tongue, "mcrpg:crystal_beetle": flare, "mcrpg:spirit_dragon": breathe, "mcrpg:sky_manta": carry };
@@ -183,5 +194,5 @@ export function tickBeasts(player, list) {
   }
 }
 // a manta that is sent away sets its rider down
-minionLeaves.push((e) => { if (e?.typeId === "mcrpg:sky_manta") { const p = riderOf(e); if (p) soft(p, 200); dropped(e.id); } });
+minionLeaves.push((e) => { if (e?.typeId === "mcrpg:sky_manta") { const p = riderOf(e); if (p) soft(p); dropped(e.id); } });
 export const __test = { state };
