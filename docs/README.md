@@ -1,0 +1,27 @@
+# Runebound: which note to open
+Read HANDOFF.md first (rules, state, tests, zipping). This page only says where the details are: one file per version, notes/<version>.md. A "> Newer" line at the top of a note says what a later version changed.
+
+## Where the code is (behavior_pack/scripts/)
+main.js only starts things. events/ = what the game tells us. engine/ = classes, casting, hits, screens, HUD, summons. content/ = one file per spell, rune, seal. food/ = Butcher Table, crops, kitchen. skills/ = side skills, learning, Scribing Desk. File by file: 0.23.1.
+
+## To add something, open
+- **A scroll:** 0.26.0 (steps, skill_kit.js), 0.22.0 (`shapes`, `does`), 0.24.1 (`stats`), 0.30.0 (how it's learned), 0.37.0 (its test), 0.42.0 (targets and party). The steps are also at the top of tools/add_spells.py.
+- **A 3D model for a scroll:** 0.46.0. **A rune:** 0.22.0. **A seal:** 0.23.1.
+- **A summon or risen:** 0.47.0 (health and hits), 0.38.0 (shots and reach), 0.43.0 (modes), 0.46.1 (fall damage), 0.48.0 (abilities, a ride).
+- **A weapon or armor piece:** 0.21.0 (tags, animations), 0.17.0 (set bonuses), 0.45.0 (gear names). **A trigger:** 0.25.0 and 0.45.0.
+- **An animal or cut of meat:** 0.33.0, 0.34.0. **A crop:** 0.29.0. **A meal:** 0.35.0. **A side skill:** 0.23.0, 0.30.0.
+- **A block with slots:** 0.31.0, 0.43.1, 0.45.0 and crafting-screens.md. **A book screen:** 0.23.0. **A HUD part or message:** 0.24.0, 0.25.2, 0.27.1 (no variable inside a size or offset list).
+
+## By subject, oldest first (the last one is the newest)
+- **Base and first classes** (Mage, Fighter, Barbarian, Vanguard, Rogue, before 0.8.0): basics
+- **Classes:** Ranger 0.8.0, Cleric 0.10.0, Bard 0.11.0, Summoner 0.12.0, Necromancer 0.13.0 (also the first handoff, Dec 23)
+- **Casting and damage:** 0.22.1 waits, Hold, Hit a mob; 0.24.1 Hold skills on any trigger; 0.25.1 no hearts on swings; 0.37.0 every spell tested; 0.42.0 other players, Party switch
+- **Scrolls:** 0.26.0 to 0.28.0 (104, 154, 204; skills on armor, low health skills); 0.30.0 learning; 0.39.0 (254); 0.44.0 (280); 0.46.0 (294, models); 0.48.0 (300)
+- **Runes and seals:** 0.22.0 runes; 0.23.1 seals
+- **Summons and risen:** 0.14.0 four minions, Dunelatch; 0.20.0 13 risen, sending away; 0.20.1 Wisp, Spirit Wolf; 0.38.0 hitting; 0.43.0 modes; 0.46.1 fall damage; 0.47.0 numbers and growth; 0.48.0 John's six
+- **Armor and weapons:** 0.16.0 John's art, ten sets; 0.16.1 scythe size; 0.17.0 set bonuses; 0.18.0 Origami Armory; 0.19.1 John's own build, relics; 0.21.0 held models
+- **Book screens:** 0.14.1 old pipeline; 0.15.0 layouts; 0.15.1 spell texts; 0.20.2 the name Grimoire; 0.23.0 lore, stats screen; 0.24.1 Grimoire pages; 0.45.0 Arcane Table
+- **HUD:** 0.15.2 orbs; 0.24.0 character card; 0.25.0 spell row; 0.25.2 touch; 0.27.1 the row's place
+- **Food:** 0.29.0 Butcher Table, crops; 0.31.0 Kitchen Counter; 0.33.0, 0.34.0 meats; 0.35.0 49 meals; 0.36.0 one picture; 0.40.0 no cooking time; 0.43.1 log warnings
+- **Side skills and Scribing Desk:** 0.30.0, 0.32.0, 0.41.0
+- **Code cleanup, comparing two versions:** 0.23.1
