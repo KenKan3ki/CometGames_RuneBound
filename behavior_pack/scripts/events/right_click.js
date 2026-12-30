@@ -13,7 +13,8 @@ import { notify } from "../engine/notify.js";
 import { fizz, refuse } from "../engine/refuse.js";
 import { heldType, isPlayer, takeHeld } from "../engine/player.js";
 import { get, isBookType } from "../engine/registry.js";
-import { useTrinket } from "../engine/relics.js";
+import { POUCH } from "../engine/pouch.js";
+import { usePouch, useTrinket } from "../engine/relics.js";
 import { justSentAway } from "../engine/send_away.js";
 import { st } from "../engine/state.js";
 import { studyScroll } from "../skills/learn.js";
@@ -68,6 +69,15 @@ world.afterEvents.itemUse.subscribe(({ source: player, itemStack }) => {
   if (isCrossbow(itemStack.typeId)) return crossbowUse(player);
   if (justSentAway(player)) return;                                          // 0.20.0
   pressUse(player, itemStack);
+});
+
+// The Trinket Pouch is a bundle: a press the game gets would throw a trinket out, so it never gets one.
+world.beforeEvents.itemUse.subscribe((ev) => {
+  const { source: player, itemStack } = ev;
+  if (itemStack?.typeId !== POUCH || !isPlayer(player)) return;
+  ev.cancel = true;
+  const sneak = player.isSneaking;
+  system.run(() => { if (player.isValid) usePouch(player, itemStack, sneak); });
 });
 
 // ---- Hold to charge ----

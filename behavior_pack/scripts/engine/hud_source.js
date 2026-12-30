@@ -8,6 +8,7 @@ import { HOLD_THRESHOLD, MAX_MANA, heldCostMult, isBow, isCrossbow, toolOf } fro
 import { get } from "./registry.js";
 import { gearAt } from "./gear.js";
 import { sealProduct } from "./mana.js";
+import { heldPouch } from "./relics.js";
 import { chainPrice } from "./runes.js";
 import { healthOf, setHudSource } from "./hud.js";
 import { xpShare } from "./levels.js";
@@ -57,8 +58,8 @@ const summonCount = (player, cls) => (cls === "summoner" ? { summons: minionsOf(
 export function useSpellBookHud() {
   setHudSource((player) => {
     const s = st(player);   // seals in effect, refreshed every second by events/loops.js
-    const cls = classOf(player);
-    if (!cls) return { hidden: true, mana: 0, maxMana: MAX_MANA, showSlot: false, card: healthCard(player) };
+    const cls = classOf(player), pouch = heldPouch(player);
+    if (!cls) return { mana: 0, maxMana: MAX_MANA, showSlot: !!pouch, pouch, card: healthCard(player) };
     const c = CLASS[cls], cap = resMax(player, cls, s.seals);
     const hold = holding(player), p = weaponSpells(player, s.seals, cls, hold?.weapon ? "hold" : undefined);
     const small = cap <= 10;   // one orb per point: maxMana 10 makes each point two half-orbs
@@ -72,7 +73,8 @@ export function useSpellBookHud() {
       capacity: c.res === "bound" ? MAX_MANA : cap,
       locked: c.res === "bound" ? Math.max(0, MAX_MANA - cap * k) : 0,
       layer: c.res === "mana" ? 0 : c.layer,
-      showSlot: !!p,
+      showSlot: !!p || !!pouch,
+      pouch,
       cost: p?.cost,
       icon: p?.icon,
       row: p?.row,

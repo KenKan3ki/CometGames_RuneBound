@@ -406,6 +406,20 @@
      "weight": 80
     }
    ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "item",
+     "name": "mcrpg:trinket_pouch",
+     "weight": 20
+    },
+    {
+     "type": "empty",
+     "weight": 80
+    }
+   ]
   }
  ]
 }

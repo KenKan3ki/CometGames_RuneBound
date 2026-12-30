@@ -2,3 +2,4 @@
 export const Difficulty = { Peaceful: "Peaceful", Easy: "Easy", Normal: "Normal", Hard: "Hard" };
 export class EnchantmentType { constructor(id) { this.id = id; } }
 export class BlockVolume { constructor(from, to) { this.from = from; this.to = to; } }
+export const ButtonState = { Pressed: "Pressed", Released: "Released" }, InputButton = { Jump: "Jump", Sneak: "Sneak" };

@@ -138,7 +138,7 @@ function aim(f) {
 function fire(f, now) {
   const { e, kind } = f;
   if (f.charge) {
-    if (now < f.charge.at) { if (now % 2) face(f, f.charge.mob.location); return; }
+    if (now < f.charge.at) { if (now % 2 && f.charge.mob.isValid) face(f, f.charge.mob.location); return; }   // it may be gone from the world by now
     f.charge = undefined; show(e, "strike", false);
     const a = aim(f); if (a) shoot(e, kind.bolt, a.mob, a.line); else f.next = now + 10;   // it went behind something: not into a wall
     return;

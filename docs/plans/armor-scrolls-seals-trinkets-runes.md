@@ -279,7 +279,7 @@ Good runes that aren’t needed to start.
 
 A trinket is a small item you carry that does one thing, for any class, on a charge it draws from the place you’re in. The Ember Lantern drinks heat, so it fills fast beside lava. The Raven Feather drinks open sky, so it fills fast on a mountain.
 
-## The Trinket Pouch (December 29, not built)
+## The Trinket Pouch (December 29, in since 0.69.0)
 
 Newer than the rest of this chapter. **[John]** he decided it, **[idea]** we suggested it and he hasn't confirmed it.
 
@@ -289,7 +289,9 @@ Newer than the rest of this chapter. **[John]** he decided it, **[idea]** we sug
 - **[idea]** A bigger pouch with four or five places as a reward later.
 - **[John]** These six new ones first, "yes add them in" (in the add-on since 0.49.0, before the pouch): Tide Pearl, Magpie Hook, Echo Bell, Vine Hook, Ender Anchor, Saint's Knucklebone.
 
-How to build it, not tested yet. He asked if it would use dynamic properties or an entity:
+**As built:** [docs/notes/0.69.0.md](../notes/0.69.0.md). It's a real bundle, found in End cities and woodland mansions, with a bar like the scrolls' while you hold it.
+
+The plan from before it was built. He asked if it would use dynamic properties or an entity:
 - **The plan:** a real bundle of our own (`minecraft:storage_item` and `minecraft:bundle_interaction`), so the trinkets stay real items inside it and nothing can be copied. The charges are dynamic properties on each trinket, so they stay with it.
 - **No entity:** it would have to follow you, and trinkets could get lost with it.
 - **The pouch waits for John's test.** The test pack has to show if scripts can read the bundle in the version we use, and if right-click is free or makes the bundle drop its items.
@@ -369,7 +371,7 @@ Seven become charged trinkets and keep what they do. The Jack Bomb and the Plagu
 | Backwards Hourglass | Void | 4 | 120 s | Puts you where you were 4 seconds ago, with the health you had then |
 | Swamp Charm | Water | 2 | 40 s | Removes your bad effects |
 | Pocket Campfire | Heat | 2 | 40 s | Drops a small camp for 15 seconds. Players near it heal half a heart every 2 seconds. **Model** |
-| Vine Hook | Growth | 2 | 20 s | Pulls you to the block you look at, up to 20 blocks away |
+| Vine Hook | Growth | 2 | 20 s | Pulls you to the block you look at, up to 20 blocks away. **A rope swing with 6 hooks since 0.69.0** |
 | Merchant’s Scale | Metal | 2 | 120 s | Village Hero for a minute, for cheaper trades |
 
 ## New ones that work while you carry them

@@ -563,6 +563,15 @@
     "mcrpg_evoker_signet": {
       "textures": "textures/items/mcrpg_evoker_signet"
     },
+    "mcrpg_trinket_pouch": {
+      "textures": "textures/items/mcrpg_trinket_pouch"
+    },
+    "mcrpg_trinket_pouch_open_back": {
+      "textures": "textures/items/mcrpg_trinket_pouch_open_back"
+    },
+    "mcrpg_trinket_pouch_open_front": {
+      "textures": "textures/items/mcrpg_trinket_pouch_open_front"
+    },
     "mcrpg_frostheart": {
       "textures": "textures/items/mcrpg_frostheart"
     },

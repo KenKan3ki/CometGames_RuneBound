@@ -1,4 +1,4 @@
-"""python3 build.py <src folder>: the turning Star Compass (needs 0.49.0 or later). John's own picture stays the one in the creative menu."""
+"""python3 build.py <src folder>: the turning Star Compass (needs 0.49.0 or later; not on 0.69.0 or later, where it would import plainTrinket twice). John's own picture stays the one in the creative menu."""
 import json, sys, re
 from pathlib import Path
 from needle import frame
@@ -28,9 +28,9 @@ p = RP / "animations/player_held_weapons.animation.json"; a = json.loads(p.read_
 if "mcrpg:steady" not in arm[1]:
     arm[1] = f"query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:steady') ? 0.0 : ({arm[1]})"; p.write_text(json.dumps(a, indent=1, ensure_ascii=False), "utf-8")
 # Dec 30: John's arm still moved on PS5. A flat item in first person is dipped by the game itself; an item with an attachable hangs on the arm above, which stays still.
-# So each needle is a pixel model of its own picture, turned and sized like the game's flat item (first person: solved from John's photo of a sword; third: the book's hold).
+# So each needle is a pixel model of its own picture, held like this (first person: the whole dial in view, checked against John's photo of Dec 30 15:25; third: Minecraft's own hold, John's pick of Dec 30 16:00).
 M = "mcrpg.held.star_compass"; pose = lambda pos, rot, size: {"loop": True, "bones": {"held": {"position": pos}, "pose": {"rotation": rot, "scale": size}}}
-dump(RP / "animations/star_compass.animation.json", {"format_version": "1.8.0", "animations": {f"animation.{M}.hf": pose([-5.1, 27.66, -2.82], [-60.88, 4.41, -159.5], 0.68), f"animation.{M}.ht": pose([0.0, 22.0, -1.0], [53.49, 3.91, 173.57], 0.55)}})
+dump(RP / "animations/star_compass.animation.json", {"format_version": "1.8.0", "animations": {f"animation.{M}.hf": pose([-4.97, 22.12, -4.63], [-32.71, -59.96, 157.06], 0.6), f"animation.{M}.ht": pose([0.0, 22.0, -6.0], [0.0, 0.0, 180.0], 0.55)}})
 dump(RP / "models/entity/held_star_compass.geo.json", {"format_version": "1.16.0", "minecraft:geometry": [{"description": {"identifier": f"geometry.{M}", "texture_width": 16, "texture_height": 16, "visible_bounds_width": 5, "visible_bounds_height": 5, "visible_bounds_offset": [0, 1, 0]},
     "bones": [{"name": "held", "binding": "q.item_slot_to_bone_name(c.item_slot)", "pivot": [0, 0, 0]}, {"name": "pose", "parent": "held", "pivot": [0, 0, 0], "texture_meshes": [{"local_pivot": [8, 0.5, 8], "use_pixel_depth": False, "texture": "default"}]}]}]})
 for n in ["star_compass"] + [f"star_compass_{k:02}" for k in range(N)]:

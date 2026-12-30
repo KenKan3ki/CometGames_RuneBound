@@ -1,4 +1,5 @@
 # Trinket Pouch: why no charm goes in, and the test that settles it
+> Newer: settled. On his PS5 (test pack 1.1.3, Dec 30, 17:23) three trinkets went in and out by hand, with their charges, once each one was a storage item itself. The pouch is in since 0.69.0: notes/0.69.0.md. What follows is how we got there.
 John, 13:07 Dec 30 (PS5, test pack 1.0.8): "For the trinket bag, i couldnt put any trinkets inside of it." Nothing about the pouch is in 0.66.0. The bags are in the test pack since 1.1.0 (test_pack/).
 
 ## What the video shows (stills only)

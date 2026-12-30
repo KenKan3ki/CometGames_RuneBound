@@ -1,5 +1,5 @@
 {
-  "format_version": "1.21.60",
+  "format_version": "1.21.130",
   "minecraft:item": {
     "description": {
       "identifier": "mcrpg:storm_jar",
@@ -24,6 +24,16 @@
           "min": 0,
           "max": 0
         }
+      },
+      "minecraft:storage_item": {
+        "max_slots": 1,
+        "allow_nested_storage_items": false
+      },
+      "minecraft:storage_weight_limit": {
+        "max_weight_limit": 1
+      },
+      "minecraft:storage_weight_modifier": {
+        "weight_in_storage_item": 16
       }
     }
   }
