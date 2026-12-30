@@ -21,6 +21,7 @@ Up to date for version 0.48.0. This is the only backlog: every session reads and
 
 | Item | What John asked for |
 | --- | --- |
+| **Bug:** the Sky Manta doesn't spawn | "the summon that allows you to ride it doesnt spawn. its broken" (Dec 29). The scroll still takes its mana. Cause, from Mojang's notes: `behavior_pack/entities/sky_manta.json` has format 1.26.30, and from 1.26.20 on `hover_height` in `minecraft:behavior.random_hover` only takes `{ "min": 1, "max": 3 }`. Ours is `[1, 3]`, so Minecraft refuses the whole file. Fix that, and swap `minecraft:pushable` (no longer read from 1.26.10 on) for `minecraft:pushable_by_entity` and `minecraft:pushable_by_block`. `tools/make_beasts.py` writes both old forms. Give the mana back when a summon can't be placed, and add a test for the format. The other entity files have older formats and don't have this problem |
 | Fix the hawk | The Ranger's hawk doesn't get stronger with your level like the summons do, so it can lose to a zombie from level 11 (0.47.0) |
 | Hawk: a sitting pose | "Hawk doesnt have a sitting pose". It can be told to sit, but looks the same as when it stands (`perch` in `hawk.animation.json`). Goes well with Fix the hawk |
 | Hawk for every class | "Any class should have access to the hawk since if you tame it and switch, its still your pet and follows you anyways". It does follow and fight after a switch, but only a Ranger can tame one, and only a Ranger gets Focus, XP and its sure hits (`engine/hawk.js`, `helper_hits.js` watchHelpers). Goes with Fix the hawk: it then grows with the level of the class you play |
@@ -66,7 +67,7 @@ The tests pass for all of these, but only John can say if they work in Minecraft
 
 | Item | What John asked for | What to check |
 | --- | --- | --- |
-| Six new summons | His own models for the toad, raven, beetle, manta, treant and dragon (0.48.0) | How the Sky Manta steers, and if crouch + tap with an empty hand sends it away |
+| Six new summons | His own models for the toad, raven, beetle, manta, treant and dragon (0.48.0) | The Sky Manta doesn't spawn yet (see Next). Then how it steers, and if crouch + tap with an empty hand sends it away |
 | Summons and risen | Hit what they attack, take no fall damage, beat a zombie and grow with the enemies (0.38.0, 0.46.1, 0.47.0) | If any still misses, and if the flying ones flash red when they land |
 | Summon modes | Standby, attack on sight, attack only what I hit, defend, one mode for all of them (0.43.0) | If they stop at once when the mode changes |
 | Scrolls | Around 30 for every class: all 300 are in, 30 per class (0.26.0 to 0.48.0) | If the new models of 0.46.0 show and move right |
