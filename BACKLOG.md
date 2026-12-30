@@ -1,6 +1,6 @@
 # Runebound backlog
 
-Up to date for version 0.67.0. This is the only backlog: every session reads and changes it here.
+Up to date for version 0.68.0. This is the only backlog: every session reads and changes it here.
 
 **How to update it:** pull first, then move or edit the row in the same commit as the work. John decides the order, and nothing gets built from here until he says so. New ideas from him go under Next. Numbers in brackets are the version's note in `docs/notes/`.
 
@@ -12,7 +12,6 @@ Up to date for version 0.67.0. This is the only backlog: every session reads and
 | Trinket Pouch | One hotbar slot that holds three trinkets ("I like the pouch"). On his PS5: "i couldnt put any trinkets inside of it". Not in 0.66.0. Likely cause, the test that settles it and a way round: [trinket pouch](docs/plans/trinket-pouch.md). What it does: [the content plan](docs/plans/armor-scrolls-seals-trinkets-runes.md#trinkets) | Play the pouch test in the next test pack |
 | Test pack on the phone | "I wont do the phone right now, just add it to the backlog if its still pertinent" (Dec 30). It is: touch controls and the small screen haven't been tried. The PS5 run is done | Play the next test pack on the phone too and send a picture of its results page |
 | More trinkets | 15 are in the add-on, 12 more are planned | Pick which come next: [the content plan](docs/plans/armor-scrolls-seals-trinkets-runes.md#trinkets) |
-| The two new summons | "The frog and the tree need to get replaced. You're free to choose what they are" (Dec 30): the Spindle Spider and the Frost Mammoth are in the packs ([0.68.0](docs/notes/0.68.0.md)), **not zipped yet** | Look at the pictures and say yes or what to change, then it gets zipped |
 
 ## Next
 
@@ -37,6 +36,7 @@ The tests pass for all of these, but only John can say if they work in Minecraft
 
 | Item | What John asked for | What to check |
 | --- | --- | --- |
+| Spindle Spider and Frost Mammoth | "The frog and the tree need to get replaced. You're free to choose what they are": both are in (0.68.0), and he said "its good" to the GIFs | Does the thread reach the mob it pulls, do the ice spikes come up as the mammoth's feet land, does it fit where he fights, and how does its walk look when it hurries after him |
 | Three screens that came up empty | John's photos of 0.66.0: no gear, triggers or bars on the Arcane Table, no recipes in the Kitchen Counter and Scribing Desk. The game didn't understand how some conditions were written. Fixed, and a test stops any such condition now (0.67.0) | **First of all:** if his gear and triggers are there when the table opens, and the recipes in the counter and the desk. Test pack 1.1.1 tries both |
 | Hoppers and adventure mode | From his other session's second audit, merged at his ask. The Kitchen Counter and Scribing Desk over a hopper show no pictures and don't open, and a puff shows where. In adventure and spectator mode nobody picks ripe plants or uses bone meal on our crops. (0.67.0) | With a hopper under the counter: if it stays shut with a puff. With the hopper gone: if it opens and all the pictures are back |
 | Crafting recipes the game skipped | "Non of the armors for any class appeared" in the crafting table. 231 of our 258 crafting recipes had no `unlock`, so Minecraft threw them away: class armor, hammers, sabres, great axes, runes, seals and more. All have it now, and "Move the armor up": armor comes right after our tables (0.66.0) | Crafting table, Equipment tab: if the class armor is there, with hammers and sabres after it. Then make a Knight Helmet (iron helmet and 2 white wool) |

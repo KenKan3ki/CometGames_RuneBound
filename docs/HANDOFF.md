@@ -10,10 +10,10 @@ The notes come from a work folder where the packs were in src/: read `src` or `s
 - His art is never changed by a script. He plays on a phone with touch and on a PS5 on a TV: check every new screen on both.
 
 ## Where things stand (Dec 29, 2026)
-- **behavior_pack/ and resource_pack/ are version 0.67.0**, the same files as in Runebound-0.67.0.zip: ten classes, 319 scrolls, 60 runes, 41 seals, 15 trinkets, and Old Strawjack, the first mini boss. John played 0.57.0 on Dec 30: what he saw is in 0.58.0.md, 0.59.0.md and BACKLOG.md. Most other things since 0.27.0 aren't confirmed in game.
+- **behavior_pack/ and resource_pack/ are version 0.68.0**, the same files as in Runebound-0.68.0.zip: ten classes, 319 scrolls, 60 runes, 41 seals, 15 trinkets, and Old Strawjack, the first mini boss. John played 0.57.0 on Dec 30: what he saw is in 0.58.0.md, 0.59.0.md and BACKLOG.md. Most other things since 0.27.0 aren't confirmed in game.
 - Needs @minecraft/server 2.5.0 (since 0.60.0); the Kitchen Counter, Scribing Desk and Arcane Table need Minecraft 26.70, and since 0.61.0 the manifests ask for it.
 - **The scroll rework is in:** four kinds (0.53.0), main and sub scrolls for the Mage (0.54.0) and for every class (0.62.0), weapons with Hold and 19 new scrolls (0.55.0). Everything he decided and what's still open: plans/scroll-rework.md.
-- **On top of 0.67.0, not zipped (waits for his OK on the pictures):** the Spindle Spider and the Frost Mammoth in the place of the toad and the treant (notes/0.68.0.md).
+- New in 0.68.0: the Spindle Spider and the Frost Mammoth in the place of the toad and the treant (notes/0.68.0.md).
 - What John saw on his PS5 on Dec 30, his words and results: ps5-test-dec30.md. 0.66.0 answers all of it but the Trinket Pouch (plans/trinket-pouch.md).
 - In 0.66.0 the Arcane Table, Kitchen Counter and Scribing Desk came up empty: fixed in 0.67.0 (notes/0.67.0.md), which also holds the fixes of the branch audit2-fixes.
 - The test pack's source: test_pack/ (its README.md first).
@@ -24,7 +24,7 @@ The notes come from a work folder where the packs were in src/: read `src` or `s
 2. Commit small, and never force-push. Move the row in BACKLOG.md in the same commit as the work.
 3. Tests: `sh tools/runall.sh` (56 files, tools/mobs and the four check_ scripts in runall.sh, prints only what failed). One: `sh tools/run_node.sh t_rb.mjs`.
    A change that shouldn't alter play: tools/replay.sh on the old and new scripts, then compare (notes/0.23.1.md).
-4. Zip: set `old` in tools/pack.py to the version src has now (it is [0,67,0], right for the next build), then `python3 tools/pack.py <version>`. It runs every test first and refuses to zip if one fails. The zip lands in /tmp/w. Don't commit zips.
+4. Zip: set `old` in tools/pack.py to the version src has now (it is [0,68,0], right for the next build), then `python3 tools/pack.py <version>`. It runs every test first and refuses to zip if one fails. The zip lands in /tmp/w. Don't commit zips.
 5. Notes: write docs/notes/<version>.md (what changed, how it works, what isn't tried in game), add the version to its line in docs/README.md, and update the section above. **Don't add details to these two pages.**
    If a version changes something an older note says, put a "> Newer" line at the top of that older note.
 
