@@ -1,5 +1,5 @@
 # Runebound: which note to open
-Read HANDOFF.md first (rules, state, tests, zipping). This page only says where the details are: one file per version, notes/<version>.md. A "> Newer" line at the top of a note says what a later version changed.
+Read HANDOFF.md first (rules, state, tests, zipping). What to do next: ../BACKLOG.md. This page only says where the details are: one file per version, notes/<version>.md. A "> Newer" line at the top of a note says what a later version changed.
 
 ## Where the code is (behavior_pack/scripts/)
 main.js only starts things. events/ = what the game tells us. engine/ = classes, casting, hits, screens, HUD, summons. content/ = one file per spell, rune, seal. food/ = Butcher Table, crops, kitchen. skills/ = side skills, learning, Scribing Desk. File by file: 0.23.1.

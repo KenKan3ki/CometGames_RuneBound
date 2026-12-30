@@ -4,9 +4,10 @@ A class RPG add-on for Minecraft Bedrock. Current version: **0.48.0** (December 
 
 - `behavior_pack/` and `resource_pack/`: the full add-on, the same files as in Runebound-0.48.0.zip
 - `docs/HANDOFF.md`: **read this first.** The rules, where things stand, and how to test and zip
+- `BACKLOG.md`: what is next, what waits on John, and what still needs a try in game
 - `docs/README.md`: which note to open for what you want to change
 - `docs/notes/`: one small file per version: how it works and what changed
-- `docs/plans/`: the backlog and the design documents, as they were on December 30, 2026
+- `docs/plans/`: the design documents, as they were on December 30, 2026
 - `docs/scroll_lists/`: the lists the scroll batches were built from
 - `tools/`: build scripts and tests
 - `art_scripts/`: the scripts that drew the scroll pictures, food, side skill items and held weapons

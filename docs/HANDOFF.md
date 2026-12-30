@@ -1,6 +1,6 @@
 # Runebound: read this first
 CometGames: Runebound, John's class RPG add-on for Minecraft Bedrock, namespace `mcrpg`. This page is the whole start: rules, state, how to build.
-Everything else is one small file per version in notes/ (`notes/0.45.0.md`). **Open only what the task needs**; the list by subject is README.md, beside this page.
+What to do next is in BACKLOG.md, at the root of the repo. Everything else is one small file per version in notes/ (`notes/0.45.0.md`). **Open only what the task needs**; the list by subject is README.md, beside this page.
 "README.md, 0.45.0" or "HANDOFF.md, 0.45.0" in an older note means notes/0.45.0.md. All paths on this page start at the root of the repo, except notes/ and README.md, which are in docs/.
 The notes come from a work folder where the packs were in src/: read `src` or `src/` as the root of the repo. dist/, renders/, art/, food/ and skills/ are not in this repo.
 
@@ -17,7 +17,7 @@ The notes come from a work folder where the packs were in src/: read `src` or `s
 
 ## Changing, testing, zipping
 1. More than one session works on Runebound: pull before you start.
-2. Commit small, and never force-push.
+2. Commit small, and never force-push. Move the row in BACKLOG.md in the same commit as the work.
 3. Tests: `sh tools/runall.sh` (37 files and check_vars.py, prints only what failed). One: `sh tools/run_node.sh t_rb.mjs`.
    A change that shouldn't alter play: tools/replay.sh on the old and new scripts, then compare (notes/0.23.1.md).
 4. Zip: set `old` in tools/pack.py to the version src has now (it is [0,48,0], right for the next build), then `python3 tools/pack.py <version>`. The zip lands in /tmp/w. Don't commit zips.
