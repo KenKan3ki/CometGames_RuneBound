@@ -271,11 +271,11 @@ import strawDecoy from "./spells/straw_decoy.js";
 import summonBeetle from "./spells/summon_beetle.js";
 import summonDragon from "./spells/summon_dragon.js";
 import summonImp from "./spells/summon_imp.js";
+import summonMammoth from "./spells/summon_mammoth.js";
 import summonManta from "./spells/summon_manta.js";
 import summonRaven from "./spells/summon_raven.js";
+import summonSpider from "./spells/summon_spider.js";
 import summonSprite from "./spells/summon_sprite.js";
-import summonToad from "./spells/summon_toad.js";
-import summonTreant from "./spells/summon_treant.js";
 import summonWisp from "./spells/summon_wisp.js";
 import summonWolf from "./spells/summon_wolf.js";
 import sunbrand from "./spells/sunbrand.js";
@@ -693,11 +693,11 @@ export default [
   summonBeetle,
   summonDragon,
   summonImp,
+  summonMammoth,
   summonManta,
   summonRaven,
+  summonSpider,
   summonSprite,
-  summonToad,
-  summonTreant,
   summonWisp,
   summonWolf,
   sunbrand,

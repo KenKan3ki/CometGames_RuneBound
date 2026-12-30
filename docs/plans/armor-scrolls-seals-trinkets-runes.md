@@ -954,7 +954,7 @@ The Summoner already has nine scrolls, so this adds 21. Only six call a new mini
 | Blood Bond | 9 | 0 | **Kill a mob** | Aid | When you kill, your most hurt minion heals 2 hearts |
 | Swap Places | 11 | 15 | Right-click | Move | You trade places with the minion you look at |
 | Loyal Shield | 13 | 10 | **Get hurt** | Aid | Half of the hit is healed back, and your nearest minion takes it for you |
-| Summon Bog Toad | 14 | 15, locks 25 | Right-click | Summon | 12 hearts. Its tongue pulls a mob 8 blocks and deals 1.5 hearts. **Model** |
+| Summon Spindle Spider (was the Bog Toad until 0.68.0) | 14 | 15, locks 25 | Right-click | Summon | 16 hearts. Its thread pulls a mob 8 blocks and deals 3 hearts. **Model** |
 | Mend the Pack | 16 | 20 | Crouch | Aid | All your minions heal 5 hearts |
 | Soft Perch | 18 | 5 | **Land** | Aid | If you have a minion near, it catches you: the fall is healed back |
 | Summon Storm Raven | 21 | 18, locks 25 | Right-click | Summon | 6 hearts, flies. Each dive zaps for 1.5 hearts and Shocks Wet mobs. **Model** |
@@ -966,7 +966,7 @@ The Summoner already has nine scrolls, so this adds 21. Only six call a new mini
 | Last Guardian | 33 | 40 | **Low health** | Summon | A Stone Golem rises for 10 seconds and locks nothing |
 | Summon Sky Manta | 35 | 35, locks 60 | Hold | Summon | A flying mount for a minute. **Model**, **Hard:** steering something that flies needs its own test first |
 | Overbind | 38 | 30 | Crouch | Aid | For 20 seconds you can lock 40 more mana. When it ends, the extra minions leave |
-| Summon Ancient Treant | 41 | 45, locks 70 | Hold | Summon | 45 hearts. Its stomp holds mobs within 4 blocks for 2 seconds. **Model** |
+| Summon Frost Mammoth (was the Ancient Treant until 0.68.0) | 41 | 45, locks 70 | Hold | Summon | 45 hearts. Its stomp freezes mobs within 4 blocks to the spot for 2 seconds. **Model** |
 | Convergence | 45 | 50 | Crouch | Summon, Area | All your minions rush the mob you look at and strike together: 3 hearts for each, and none of them is hurt |
 | Summon Spirit Dragon | 50 | 60, locks 80 | Hold | Summon | 60 hearts, flies, and breathes along a line for 4 hearts a second. It fills your whole limit alone. **Model** |
 

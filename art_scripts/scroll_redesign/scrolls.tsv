@@ -255,8 +255,8 @@ summon_imp	summoner	Summon Ember Imp
 summon_manta	summoner	Summon Sky Manta
 summon_raven	summoner	Summon Storm Raven
 summon_sprite	summoner	Summon Frost Sprite
-summon_toad	summoner	Summon Bog Toad
-summon_treant	summoner	Summon Ancient Treant
+summon_spider	summoner	Summon Spindle Spider
+summon_mammoth	summoner	Summon Frost Mammoth
 summon_wisp	summoner	Summon Wisp
 summon_wolf	summoner	Summon Spirit Wolf
 sunder	fighter	Sunder

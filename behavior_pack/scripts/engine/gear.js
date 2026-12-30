@@ -6,7 +6,7 @@
 // Every piece also has seal sockets. Seals work while the piece is held or worn; the same seal on two
 // pieces counts once.
 import { EquipmentSlot } from "@minecraft/server";
-import { ARMOR_ACTIONS, BOW_ACTIONS, CROSSBOW_ACTIONS, GHOST, HAND_ACTIONS, HOLD_ACTION, MAX_SCROLLS, MAX_STRIKES, RENAMED_ACTIONS, gearSize, isBow, isCrossbow, maceText, scrollGoes, takesMace } from "./config.js";
+import { ARMOR_ACTIONS, BOW_ACTIONS, CROSSBOW_ACTIONS, GHOST, HAND_ACTIONS, HOLD_ACTION, MAX_SCROLLS, MAX_STRIKES, RENAMED_ACTIONS, gearSize, isBow, isCrossbow, maceText, renamed, scrollGoes, takesMace } from "./config.js";
 import { canHold, isClassWeapon } from "./classes.js";
 import { GEAR_NAMES } from "./gear_names.js";
 import { get, idOfType, isBookType } from "./registry.js";
@@ -68,7 +68,7 @@ export function readGear(stack, part) {
 function parseGear(saved, typeId, part) {
   const size = gearSize(typeId);
   let raw = {};
-  try { raw = JSON.parse(saved) ?? {}; } catch { raw = {}; }
+  try { raw = JSON.parse(saved, renamed) ?? {}; } catch { raw = {}; }
   const orphans = (raw.orphans ?? []).filter((id) => isSlotItem(id) || isSeal(id));
   const actions = actionsOf(part, typeId);
   // 0.22.0: spells saved under Jump or Sprint move to the trigger that replaced it (Kill a mob, Low health),

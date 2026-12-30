@@ -3,7 +3,7 @@ Active 23, Hybrid 2, Strike 1, Guard 4. (?) = least sure.
 
 | Scroll | Kind | Why |
 |---|---|---|
-| Summon Spirit Wolf, Summon Ember Imp, Summon Wisp, Summon Frost Sprite, Summon Bog Toad, Summon Storm Raven, Summon Crystal Beetle, Summon Sky Manta, Summon Ancient Treant, Summon Spirit Dragon, Summon Thorn Guardian, Stone Golem, Summon Rune Sentinel | Active | a summon locks mana, so you choose when |
+| Summon Spirit Wolf, Summon Ember Imp, Summon Wisp, Summon Frost Sprite, Summon Spindle Spider, Summon Storm Raven, Summon Crystal Beetle, Summon Sky Manta, Summon Frost Mammoth, Summon Spirit Dragon, Summon Thorn Guardian, Stone Golem, Summon Rune Sentinel | Active | a summon locks mana, so you choose when |
 | Twin Spirits, Overbind, Sacrifice, Pack Howl | Active | a choice for the next seconds of the fight |
 | Command, Convergence, Guard Spot, Swap Places, Thorn Leash | Active | needs what you look at |
 | Fetch | Active | brings you items, nothing to do with a fight |
@@ -15,4 +15,4 @@ Active 23, Hybrid 2, Strike 1, Guard 4. (?) = least sure.
 | Loyal Shield | Guard | on Get hurt |
 | Soft Perch | Guard | on Land |
 
-The six summons with John's own models (toad, raven, beetle, manta, treant, dragon) show the same creatures as the pictures he approved.
+The summons with John's own models (raven, beetle, manta, dragon) show the same creatures as the pictures he approved.

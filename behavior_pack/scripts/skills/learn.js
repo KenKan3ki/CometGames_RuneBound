@@ -8,6 +8,7 @@ import { carriedItems, giveItem } from "../engine/book.js";
 import { CLASS, classOf, levelOf, progressOf } from "../engine/classes.js";
 import { notify } from "../engine/notify.js";
 import { refuse } from "../engine/refuse.js";
+import { renamed } from "../engine/config.js";
 import { all, get, idOfType } from "../engine/registry.js";
 import { FOUND } from "../engine/summon_loot.js";
 
@@ -41,7 +42,7 @@ const WORN = new Set([
   "anthem_of_heroes", "wall_of_sound", "requiem", "symphony",
   // summoner
   "swap_places", "mend_pack", "sacrifice", "twin_spirits", "pack_howl", "last_guardian", "overbind", "convergence",
-  "summon_raven", "summon_manta", "summon_treant", "summon_dragon",   // 0.48.0
+  "summon_raven", "summon_manta", "summon_mammoth", "summon_dragon",   // 0.48.0
   // barbarian
   "pain_into_power", "bone_crack", "ground_rip", "cyclone_axe", "trophy_roar",
   "undying_rage", "felling_blow", "seismic_jump", "open_wounds", "warpath", "axe_storm",
@@ -69,7 +70,7 @@ function load(player) {
   if (set) return set;
   let raw; try { raw = player.getDynamicProperty(KEY); } catch { /* left */ }
   if (raw === undefined) return undefined;
-  try { set = new Set(JSON.parse(String(raw))); } catch { set = new Set(); }
+  try { set = new Set(JSON.parse(String(raw), renamed)); } catch { set = new Set(); }
   cache.set(player.id, set);
   return set;
 }

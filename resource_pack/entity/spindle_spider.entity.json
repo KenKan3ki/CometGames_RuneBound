@@ -1,0 +1,85 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "mcrpg:spindle_spider",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "t0": "textures/entity/spindle_spider_0",
+    "t1": "textures/entity/spindle_spider_1",
+    "t2": "textures/entity/spindle_spider_2"
+   },
+   "geometry": {
+    "default": "geometry.mcrpg.spindle_spider"
+   },
+   "animations": {
+    "idle": "animation.mcrpg.spindle_spider.idle",
+    "walk": "animation.mcrpg.spindle_spider.walk",
+    "sway": "animation.mcrpg.spindle_spider.sway",
+    "look": "animation.mcrpg.spindle_spider.look",
+    "notice": "animation.mcrpg.spindle_spider.notice",
+    "attack": "animation.mcrpg.spindle_spider.attack",
+    "spawn": "animation.mcrpg.spindle_spider.spawn",
+    "hurt": "animation.mcrpg.spindle_spider.hurt",
+    "die": "animation.mcrpg.spindle_spider.die",
+    "attack_controller": "controller.animation.mcrpg.spindle_spider.attack",
+    "notice_controller": "controller.animation.mcrpg.spindle_spider.notice"
+   },
+   "scripts": {
+    "initialize": [
+     "variable.hunt = 0.0;",
+     "variable.hunt_e = 0.0;",
+     "variable.gait = 0.0;",
+     "variable.spin = 0.0;",
+     "variable.knit = 0.0;",
+     "variable.eyes = 0.0;"
+    ],
+    "pre_animation": [
+     "variable.hunt = math.clamp(variable.hunt + ((query.property('mcrpg:hunt')) ? 2.5 : -1.2) * query.delta_time, 0.0, 1.0);",
+     "variable.hunt_e = variable.hunt * variable.hunt * (3.0 - 2.0 * variable.hunt);",
+     "variable.gait = query.modified_distance_moved * 0.2947;",
+     "variable.spin = math.mod(variable.spin - query.modified_move_speed * query.delta_time * 160.0, 360.0);",
+     "variable.knit = math.clamp(math.sin(query.life_time * 29.0 + 200.0) * 5.0 - 3.6, 0.0, 1.0) * (1.0 - variable.hunt_e) * (1.0 - math.min(1.0, query.modified_move_speed * 3.0)) * math.clamp(query.life_time - 3.0, 0.0, 1.0);",
+     "variable.eyes = (math.mod(query.life_time, 4.3) < 0.13 || !query.is_alive) ? 1.0 : (variable.hunt > 0.3 || query.property('mcrpg:strike') ? 2.0 : 0.0);"
+    ],
+    "animate": [
+     {
+      "idle": "math.clamp((query.life_time - 1.75) * 4.0, 0.0, 1.0)"
+     },
+     {
+      "walk": "query.life_time > 2.0 ? math.min(1.0, query.modified_move_speed * 3.0) : 0.0"
+     },
+     {
+      "sway": "query.life_time > 2.0 ? math.min(1.0, query.modified_move_speed * 3.0) : 0.0"
+     },
+     {
+      "look": "query.life_time > 2.0"
+     },
+     "notice_controller",
+     "attack_controller",
+     {
+      "spawn": "query.life_time < 2.0"
+     },
+     {
+      "hurt": "math.min(1.0, query.hurt_time * 0.12)"
+     },
+     {
+      "die": "query.is_alive ? 0.0 : math.min(1.0, query.death_ticks * 0.1)"
+     }
+    ]
+   },
+   "render_controllers": [
+    "controller.render.mcrpg.spindle_spider"
+   ],
+   "particle_effects": {
+    "lint": "mcrpg:red_lint"
+   },
+   "spawn_egg": {
+    "base_color": "#37303b",
+    "overlay_color": "#cf3145"
+   }
+  }
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "format_version": "1.8.0",
+ "render_controllers": {
+  "controller.render.mcrpg.spindle_spider": {
+   "arrays": {
+    "textures": {
+     "Array.skin": [
+      "Texture.t0",
+      "Texture.t1",
+      "Texture.t2"
+     ]
+    }
+   },
+   "geometry": "Geometry.default",
+   "materials": [
+    {
+     "*": "Material.default"
+    }
+   ],
+   "textures": [
+    "Array.skin[variable.eyes]"
+   ],
+   "part_visibility": [
+    {
+     "*": true
+    },
+    {
+     "line": "query.life_time < 1.45"
+    }
+   ]
+  }
+ }
+}

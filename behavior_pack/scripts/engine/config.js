@@ -66,6 +66,9 @@ export const ARMOR_ACTIONS = [
 ];
 /** 0.22.0: old trigger ids still found on saved gear, and the trigger their spells move to (engine/gear.js). */
 export const RENAMED_ACTIONS = { jump: "kill", sprint: "low_hp" };
+/** 0.68.0: skills that another one took the place of. For JSON.parse of anything saved that holds skill ids (engine/gear.js, skills/learn.js). */
+const RENAMED_SKILLS = { summon_toad: "summon_spider", summon_treant: "summon_mammoth" };
+export const renamed = (_key, v) => (typeof v === "string" ? RENAMED_SKILLS[v] ?? v : v);
 export const ACTIONS = [...HAND_ACTIONS, HOLD_ACTION, ...BOW_ACTIONS, ...CROSSBOW_ACTIONS, ...ARMOR_ACTIONS];
 
 /**

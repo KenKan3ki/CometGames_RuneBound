@@ -214,7 +214,7 @@ async function watch(want, { wins = true, keeps = true, grows = true, picks } = 
   ok(t.d.hawk.first === 28 && t.d.hawk.grown === (grows ? 84 : 28), `an old hawk grows (${JSON.stringify(t.d.hawk)})`);
   const foe = by("minecraft:husk").at(-1); await swing(foe, 1);
   if (wins) while (!foe.dead) { foe.applyDamage(10, { cause: "entityAttack", damagingEntity: e }); e.applyDamage(3, { cause: "entityAttack", damagingEntity: foe }); await step(12); } else { e.applyDamage(500, { cause: "entityAttack", damagingEntity: foe }); await step(12); }
-  await step(40); if (picks) { await press(/Some/); await press(/^Bog Toad/); await press(/That's all/); } else await press(/all looked right/);
+  await step(40); if (picks) { await press(/Some/); await press(/^Spindle Spider/); await press(/That's all/); } else await press(/all looked right/);
   if (wins) {
     ok(t.d.step === "rejoin", `leave (${t.d.step})`); world.__emit("playerLeave", { playerId: p.id }); await step(3); ok(!B.current(p), "he left"); if (!keeps) { delete e.fx.health_boost; e.dp["mcrpg:stage"] = 4; }
     world.__emit("playerSpawn", { player: p, initialSpawn: true }); await step(240);
@@ -222,7 +222,7 @@ async function watch(want, { wins = true, keeps = true, grows = true, picks } = 
   await over("watch", want);
 }
 await watch("ok"); await watch("bad", { wins: false }); await watch("bad", { keeps: false }); await watch("bad", { grows: false }); await watch("bad", { picks: true });
-ok(/fall hurt Storm Raven/.test(res("watch").n) && /looked wrong Bog Toad/.test(res("watch").n), "both are noted");
+ok(/fall hurt Storm Raven/.test(res("watch").n) && /looked wrong Spindle Spider/.test(res("watch").n), "both are noted");
 // ---- 7b. the short ones: do they hit, and the new flying
 {
   await start("strikes"); for (let i = 0; i < 900 && !screen; i++) { await step(5); const foe = by("minecraft:husk")[0]; if (foe && !(i % 4)) for (const m of S.minionsOf(p)) { foe.hp = 20; foe.applyDamage(1, { cause: "entityAttack", damagingEntity: m.entity }); } }

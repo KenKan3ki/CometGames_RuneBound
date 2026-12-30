@@ -31,9 +31,9 @@ export const KINDS = {
   "mcrpg:spirit_wolf": melee("mcrpg:spirit_wolf", 1.2, 4, 20),
   "mcrpg:stone_golem": melee("mcrpg:stone_golem", 2, 12, 26),
   "mcrpg:thorn_guardian": melee("mcrpg:thorn_guardian", 1.8, 12, 26),   // its roots: summons.js minionHit
-  "mcrpg:bog_toad": melee("mcrpg:bog_toad", 1.8, 9, 26),
+  "mcrpg:spindle_spider": melee("mcrpg:spindle_spider", 1.8, 9, 26),
   "mcrpg:crystal_beetle": melee("mcrpg:crystal_beetle", 1.8, 10, 22),
-  "mcrpg:ancient_treant": melee("mcrpg:ancient_treant", 2, 18, 34),
+  "mcrpg:frost_mammoth": melee("mcrpg:frost_mammoth", 2, 18, 34),
   "mcrpg:storm_raven": melee("mcrpg:storm_raven", 1.6, 12, 27, { fly: { speed: 0.42 } }),
   [HAWK]: melee(HAWK, 1.7, 8, 18, { fly: { speed: 0.5, dive: 4 }, sees: 20 }),
   "mcrpg:wisp": shot("mcrpg:wisp_bolt", 14, 30, { fly: { speed: 0.3, hold: 5, up: 1.2 } }),

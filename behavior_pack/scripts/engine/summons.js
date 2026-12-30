@@ -27,12 +27,12 @@ export const MINIONS = {
   "mcrpg:frost_sprite":   { name: "Frost Sprite", bound: 20 },
   "mcrpg:thorn_guardian": { name: "Thorn Guardian", bound: 35 },
   "mcrpg:rune_sentinel":  { name: "Rune Sentinel", bound: 30, leash: 32 },   // stands where it was called; sent away if you go too far
-  // 0.48.0: John's six beasts (tools/make_beasts.py; what they do beside hitting: beasts.js)
-  "mcrpg:bog_toad":       { name: "Bog Toad", bound: 25 },
+  // 0.48.0: John's beasts (0.68.0: the spider and the mammoth instead of two of them); what they do beside hitting: beasts.js
+  "mcrpg:spindle_spider": { name: "Spindle Spider", bound: 25 },
   "mcrpg:storm_raven":    { name: "Storm Raven", bound: 25 },
   "mcrpg:crystal_beetle": { name: "Crystal Beetle", bound: 35 },
   "mcrpg:sky_manta":      { name: "Sky Manta", bound: 60 },   // a mount, for a minute
-  "mcrpg:ancient_treant": { name: "Ancient Treant", bound: 70 },
+  "mcrpg:frost_mammoth":  { name: "Frost Mammoth", bound: 70 },
   "mcrpg:spirit_dragon":  { name: "Spirit Dragon", bound: 80 },
 };
 export const BOUND_CAP = 80;
