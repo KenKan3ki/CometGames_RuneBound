@@ -287,12 +287,12 @@ Newer than the rest of this chapter. **[John]** he decided it, **[idea]** we sug
 - **[John]** Right-click uses the trinket that's picked. Crouch + right-click switches to the next, and its name and charges show on screen.
 - **[John]** Trinkets that work by themselves, like Saint's Knucklebone, work from inside the pouch, even when you aren't holding it.
 - **[idea]** A bigger pouch with four or five places as a reward later.
-- **[idea]** These six new ones first: Tide Pearl, Magpie Hook, Echo Bell, Vine Hook, Ender Anchor, Saint's Knucklebone.
+- **[John]** These six new ones first, "yes add them in" (pictures first, then the build. They don't wait for the pouch): Tide Pearl, Magpie Hook, Echo Bell, Vine Hook, Ender Anchor, Saint's Knucklebone.
 
 How to build it, not tested yet. He asked if it would use dynamic properties or an entity:
 - **The plan:** a real bundle of our own (`minecraft:storage_item` and `minecraft:bundle_interaction`), so the trinkets stay real items inside it and nothing can be copied. The charges are dynamic properties on each trinket, so they stay with it.
 - **No entity:** it would have to follow you, and trinkets could get lost with it.
-- **A test pack is being made.** It has to show if scripts can read the bundle in the version we use, and if right-click is free or makes the bundle drop its items.
+- **The pouch waits for John's test.** The test pack has to show if scripts can read the bundle in the version we use, and if right-click is free or makes the bundle drop its items.
 - **If that fails:** the pouch saves what's in it as dynamic properties on itself.
 - Trinkets hold their numbers and what they do in `engine/relics.js` (`TRINKETS`, `useTrinket`). They still have cooldowns there.
 

@@ -1,6 +1,6 @@
 # The scroll rework: main and sub scrolls, four kinds, new weapons, new pictures
 
-Design talk with John on December 29, 2026. **Nothing on this page is in the add-on.** Version 0.48.1 still works the old way. John decides when each part gets built, and in what order.
+Design talk with John on December 29, 2026. **Nothing on this page is in the add-on yet.** Version 0.48.1 still works the old way. The new pictures go in first, with the next version (see Pictures). John decides when each part gets built, and in what order.
 
 How to read it:
 - **[John]** he decided it. His words are in quotes.
@@ -117,8 +117,8 @@ Today only the five caster weapons have Hold, and the Ranger's bow has Overdraw,
 - **[John]** All 300 get redrawn: "the scroll base item looks bad, so every scroll item looks bad. we need to redesign the base and every item."
 - **[John]** The shape says how it's used: "I like the idea that loose sheets are spells that are bound to a action like L2 and that sealed shut scrolls are armor/strike scrolls". The four marks: "It's clear enough".
 - **[John]** The pictures follow fixed rules, "to make sure they stay clean". 275 of today's 300 break them.
-- Rules, scripts and finished pictures: [art_scripts/scroll_redesign/](../../art_scripts/scroll_redesign/). Start with STYLE.md there. The Mage is finished, and John picked four of its pictures himself. **The other nine classes are being drawn and follow here.**
-- They are pictures only. Nothing goes in resource_pack/ until John says so.
+- Rules, scripts and finished pictures: [art_scripts/scroll_redesign/](../../art_scripts/scroll_redesign/). Start with STYLE.md there. All 300 are finished. The Mage's are in that folder, the other nine classes follow there with the next version.
+- **[John]** They go in the add-on now, before the four kinds are built: "Put them in now". **Until the kinds are built, the shape, the seal and the shield on a scroll mean nothing in game.** Every scroll still goes where it goes in 0.48.1.
 
 To draw a class: write `pictures/<class>.txt` (id, kind, 9 rows of 10 letters per scroll), then run `python3 draw_class.py <class> OUT` in that folder. It stops at any picture that breaks a rule. `ranking.tsv` lists today's pictures, the most cluttered first.
 
@@ -135,13 +135,13 @@ To draw a class: write `pictures/<class>.txt` (id, kind, 9 rows of 10 letters pe
 3. What a rune costs on Land and Low health, where nothing counts up (our idea is above). And do all runes work on Strike and Guard scrolls?
 4. The crossbow's Special bolt: we'd count it as a button, so Active and Hybrid. Nobody asked him.
 5. Do main and sub also count for several scrolls on one armor trigger? So far the talk was only about buttons.
-6. The kinds of the other 270 scrolls, class by class.
+6. The kinds of the other 270 scrolls. Their pictures already show the kind we suggest for each.
 
 ## A build order that works
 
 Our suggestion, one zip per step. Paths start at behavior_pack/scripts/.
 
-**1. The kinds, the new pictures and the creative groups together,** because the picture tells you where the scroll goes.
+**1. The kinds and the creative groups together.** The new pictures go in before this, so from here on they tell the truth about where a scroll goes.
 - Give every skill in content/spells/ a `kind`. It replaces `armor: true`.
 - engine/config.js: HAND_ACTIONS, HOLD_ACTION, BOW_ACTIONS, CROSSBOW_ACTIONS and ARMOR_ACTIONS say which kinds each trigger takes.
 - engine/gear_edit.js `fitsGear` only knows weapon or armor. It has to know the trigger. Its callers: engine/arcane_table.js (`refusal`) and engine/weapon_screen.js.
