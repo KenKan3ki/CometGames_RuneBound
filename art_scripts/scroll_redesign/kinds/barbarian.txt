@@ -1,0 +1,15 @@
+hew felling_blow double_axe reckless_swing headbutt | one heavy blow you time yourself
+axe_storm cyclone_axe earthshaker | an attack all around you
+throwing_axe chain_hook ground_rip rockslide split_the_earth | you aim it
+bull_rush leap_slam seismic_jump warpath | moves you, so you choose when
+blood_oath endless_fury bloodlust | a choice for the next seconds, one of them costs you hearts
+open_wounds | wasted unless mobs already bleed
+thick_hide | less damage: before a fight or when you're hurt
+war_cry? | strength for you and your party; as a reaction to a hit it fits too
+bone_crack | best on Hit a mob, says so itself
+rend | good on Hit a mob, says so itself
+blood_taste trophy_roar | after a kill
+pain_into_power | on Get hurt
+rough_landing | on Land
+undying_rage | on Low health
+> Headbutt could be a Strike too: small and close.

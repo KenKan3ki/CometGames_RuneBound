@@ -1,0 +1,11 @@
+explosive_bolt grapple_bolt heartseeker one_shot piercing_shot power_shot quick_draw ricochet_shot volley suppressing_fire net_shot smoke_arrow | an extra shot you aim
+arrow_fence bear_trap caltrops hunting_ground rain_of_arrows sky_volley snare_trap | you pick a spot on the ground
+eagle_eye venom_tips | gets your next arrows ready, wasted if it goes off by itself
+pack_hunt wild_hunt | a call for the next seconds of the fight
+disengage? | a leap back: on a button, or when a mob hits you
+crippling_arrow marked_prey | best on Arrow hits, says so itself
+call_hawk? | best on Arrow hits, says so itself, but strong for every few hits
+camouflage | on Low health
+hunters_rhythm | after a kill
+rolling_landing | on Land
+> For a bow, "every few hits" means every few arrow hits.

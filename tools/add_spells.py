@@ -1,7 +1,7 @@
 """0.26.0: everything NEW scrolls need besides their own file: item, recipe, icons, texture entry, creative menu and the recipe text.
 A scroll that already has an item file keeps it, so John's icons and items never change; only its icons are made again when ICONS holds one for it.
   1. write content/spells/<id>.js (copy a skill that's close; helpers in engine/api.js and engine/skill_kit.js)
-  2. draw <id>.png, 20x20 (frame and class colors of the existing scrolls), into a folder ICONS
+  2. draw <id>.png, 20x20, into a folder ICONS (since 0.48.2: a line in ../art_scripts/scroll_redesign/pictures/<class>.txt, then draw_class.py)
   3. python3 make_index.py ../behavior_pack/scripts/content ; sh run_node.sh dump.mjs /tmp/defs.json
   4. python3 -I add_spells.py .. /tmp/defs.json ICONS
   5. python3 hud/row_art.py ../resource_pack ../behavior_pack/scripts   (the spell bar's icons)"""

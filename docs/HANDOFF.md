@@ -10,9 +10,9 @@ The notes come from a work folder where the packs were in src/: read `src` or `s
 - His art is never changed by a script. He plays on a phone with touch and on a PS5 on a TV: check every new screen on both.
 
 ## Where things stand (Dec 29, 2026)
-- **behavior_pack/ and resource_pack/ are version 0.48.1**, the same files as in Runebound-0.48.1.zip: ten classes, 300 scrolls, 60 runes. Not tried in game since 0.27.0, apart from the Kitchen Counter and Scribing Desk, which John said work (likely 0.39.0 or older).
+- **behavior_pack/ and resource_pack/ are version 0.48.2**, the same files as in Runebound-0.48.2.zip: ten classes, 300 scrolls, 60 runes. Not tried in game since 0.27.0, apart from the Kitchen Counter and Scribing Desk, which John said work (likely 0.39.0 or older).
 - Needs @minecraft/server 2.4.0; the Kitchen Counter, Scribing Desk and Arcane Table need Minecraft 26.70.
-- **Designed, not built: the scroll rework** (main and sub scrolls, four kinds, Hold for every class, new weapons, 300 new pictures). Everything John decided on Dec 29, what's still open and a build order: plans/scroll-rework.md. He decides when.
+- **Designed, not built: the scroll rework** (main and sub scrolls, four kinds, Hold for every class, new weapons). Its 300 new pictures are in since 0.48.2, so the seals and shields on them mean nothing in game yet. Everything John decided on Dec 29, what's still open and a build order: plans/scroll-rework.md. He decides when.
 - Still off: Fishing, until John's test (notes/0.30.0.md).
 - Tools and tests: tools/. Scripts that drew the pictures: art_scripts/.
 
@@ -21,7 +21,7 @@ The notes come from a work folder where the packs were in src/: read `src` or `s
 2. Commit small, and never force-push. Move the row in BACKLOG.md in the same commit as the work.
 3. Tests: `sh tools/runall.sh` (37 files and check_vars.py, prints only what failed). One: `sh tools/run_node.sh t_rb.mjs`.
    A change that shouldn't alter play: tools/replay.sh on the old and new scripts, then compare (notes/0.23.1.md).
-4. Zip: set `old` in tools/pack.py to the version src has now (it is [0,48,1], right for the next build), then `python3 tools/pack.py <version>`. The zip lands in /tmp/w. Don't commit zips.
+4. Zip: set `old` in tools/pack.py to the version src has now (it is [0,48,2], right for the next build), then `python3 tools/pack.py <version>`. The zip lands in /tmp/w. Don't commit zips.
 5. Notes: write docs/notes/<version>.md (what changed, how it works, what isn't tried in game), add the version to its line in docs/README.md, and update the section above. **Don't add details to these two pages.**
    If a version changes something an older note says, put a "> Newer" line at the top of that older note.
 

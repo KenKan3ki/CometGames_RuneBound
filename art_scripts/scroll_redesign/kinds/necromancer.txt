@@ -1,0 +1,16 @@
+raise_dead army_dead night_of_the_dead raise_champion corpse_burst | needs mobs that died near you, so you choose when
+consume_the_dead life_tap | costs you your risen or your hearts, so it must never go off by itself
+bone_spear shadow_bolt soul_barrage plague_wind reapers_due | an attack you aim
+bone_wall withering_field | you pick a spot
+bone_prison curse doom soul_chain dark_command soul_swap | needs the mob or risen you look at
+bone_storm | 5 seconds of bones around you
+spirit_walk | nothing touches you for 3 seconds: planned, or as a way out
+dread? | drives mobs away from you, good when you're hurt
+grave_chill? | cold around you, small enough for armor
+plague_touch? | touches the mob in front of you, my own suggestion for a Strike
+soul_siphon? | small and cheap, drains the mob you hit; my own suggestion for a Strike
+bone_shield | on Get hurt
+deaths_door | on Low health
+feast | after a kill
+grave_hands | on Land
+> Life Tap's text has a limit for "Hit a mob", so it can go there today, but it costs 2 hearts each time.

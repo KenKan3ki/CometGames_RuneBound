@@ -1,0 +1,13 @@
+anthem_of_heroes song_focus song_frost song_of_haste song_of_mending song_of_road song_of_stone song_of_thorns song_of_tides song_of_valor | a song you start and stop yourself, so armor could switch it off by accident
+finale second_verse symphony | uses the songs you're playing, so you choose the moment
+crescendo discord power_chord sonic_boom requiem | a big attack you time yourself
+dissonance puppet_dance shatter_pitch metronome | needs a crowd, a mob you look at or your own timing
+ballad_courage | ends weakness and slowness: on a button, or when you're hurt
+wall_of_sound? | stops shots around you: planned, or as a reaction
+lullaby? | puts mobs around you to sleep, a good way out when you're low
+sour_note? | small, cheap and only one mob, my own suggestion for a Strike
+grace_note | on Land
+quick_tempo | after a kill
+startle | on Get hurt
+swan_song | on Low health
+> No Bard skill says "best on Hit a mob" itself.

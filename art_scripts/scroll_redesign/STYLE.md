@@ -1,5 +1,5 @@
 # How to draw a scroll picture
-Why the scrolls change: ../../docs/plans/scroll-rework.md. One class at a time: `python3 draw_class.py mage OUT` reads pictures/mage.txt. `clean.py` measures, `round2.py` draws the four shapes, `ranking.tsv` has the pictures of 0.48.1, the most cluttered first. Finished: mage/. Not in the add-on yet.
+Why the scrolls change: ../../docs/plans/scroll-rework.md. One class at a time: `python3 draw_class.py mage OUT` reads pictures/mage.txt. `check_all.py` redraws and checks all 300. `clean.py` measures, `round2.py` draws the four shapes, `ranking.tsv` has the pictures of 0.48.1, the most cluttered first. All ten classes are finished and in the add-on since 0.48.2 (docs/notes/0.48.2.md).
 
 John, Dec 29: some pictures are "very cluttered", so there should be a norm "to make sure they stay clean". Check every picture with `clean.py` (rules 2 to 4) and by eye (1, 5, 6).
 
@@ -27,3 +27,5 @@ Before drawing, read the skill's description and say in five words what the pict
 
 **What failed at this size:** a mob with a blade through it (an android, then a turnip), a horned helmet (a teddy bear), a cloud with an outlined bolt (a mushroom), a bear trap (a face), a winged shield (a goat).
 **What worked:** a ram for Headbutt, one tower for Stone Bastion, one large arrow for Sky Volley. Use a whole, well-known thing and not a scene.
+
+Exception: Elemental Surge (four elements, John's own pick) has no dark outline.

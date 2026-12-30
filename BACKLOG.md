@@ -1,6 +1,6 @@
 # Runebound backlog
 
-Up to date for version 0.48.1. This is the only backlog: every session reads and changes it here.
+Up to date for version 0.48.2. This is the only backlog: every session reads and changes it here.
 
 **How to update it:** pull first, then move or edit the row in the same commit as the work. John decides the order, and nothing gets built from here until he says so. New ideas from him go under Next. Numbers in brackets are the version's note in `docs/notes/`.
 
@@ -24,7 +24,6 @@ Up to date for version 0.48.1. This is the only backlog: every session reads and
 | Fix the hawk | The Ranger's hawk doesn't get stronger with your level like the summons do, so it can lose to a zombie from level 11 (0.47.0) |
 | Hawk: a sitting pose | "Hawk doesnt have a sitting pose". It can be told to sit, but looks the same as when it stands (`perch` in `hawk.animation.json`). Goes well with Fix the hawk |
 | Hawk for every class | "Any class should have access to the hawk since if you tame it and switch, its still your pet and follows you anyways". It does follow and fight after a switch, but only a Ranger can tame one, and only a Ranger gets Focus, XP and its sure hits (`engine/hawk.js`, `helper_hits.js` watchHelpers). Goes with Fix the hawk: it then grows with the level of the class you play |
-| New pictures for all 300 scrolls | "Put them in now". All are finished and go in with the next version, before the four kinds are built, so the seals and shields on them mean nothing in game yet. Rules and scripts: [art_scripts/scroll_redesign](art_scripts/scroll_redesign/STYLE.md). Why there are two shapes: [scroll rework](docs/plans/scroll-rework.md) |
 | Six new trinkets | "yes add them in": Tide Pearl, Magpie Hook, Echo Bell, Vine Hook, Ender Anchor and Saint's Knucklebone. Being made, pictures first. What each one does: [the content plan](docs/plans/armor-scrolls-seals-trinkets-runes.md#trinkets) |
 | Trinket charges | Each trinket holds a few uses that refill, faster near its source. The nine in the add-on still have cooldowns (`engine/relics.js`). Rules and the other 12 new trinkets: [the content plan](docs/plans/armor-scrolls-seals-trinkets-runes.md#trinkets) |
 | Hold on every class weapon | "its just good to have another possible action". Our own weapons get it. Vanilla swords, axes and the mace keep scrolls without a Hold slot. Needs a new weapon line for the Fighter and one for the Barbarian: [scroll rework](docs/plans/scroll-rework.md) |
@@ -75,6 +74,7 @@ The tests pass for all of these, but only John can say if they work in Minecraft
 | Summons and risen | Hit what they attack, take no fall damage, beat a zombie and grow with the enemies (0.38.0, 0.46.1, 0.47.0) | If any still misses, and if the flying ones flash red when they land |
 | Summon modes | Standby, attack on sight, attack only what I hit, defend, one mode for all of them (0.43.0) | If they stop at once when the mode changes |
 | Scrolls | Around 30 for every class: all 300 are in, 30 per class (0.26.0 to 0.48.0) | If the new models of 0.46.0 show and move right |
+| New scroll pictures | "we need to redesign the base and every item": all 300 redrawn (0.48.2). Rules and scripts: [art_scripts/scroll_redesign](art_scripts/scroll_redesign/STYLE.md) | If they read well in the bag, the Grimoire, the Arcane Table and the spell row. The seals and shields mean nothing until the four kinds are built |
 | Arcane Table | A chest screen that shows all your gear, in the book look (0.45.0) | John has used it: it refreshes oddly and feels slow (see Next). Which device that was isn't known, so still ask about the PS5 controller and the phone |
 | Party switch | Spells work on other players, with a quick on and off (0.42.0) | Spells on a second player, with the switch on and off |
 | Kitchen Counter and Scribing Desk | Like a crafting table, no wait, less text (0.40.0, 0.41.0, 0.43.1) | John said both work, likely on an older version. Pressing the finished item isn't confirmed |

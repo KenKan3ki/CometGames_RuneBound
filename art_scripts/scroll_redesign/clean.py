@@ -29,7 +29,7 @@ def breaks(m): return [k for k, v in LIMIT.items() if m[k] > v] + (["margin"] if
 SEAL_AT = [(9, 7), (9, 8)]                         # the wax seal of the loose sheet lies on these picture pixels
 def new(art):
     """A picture of the new norm: 9 rows of 10 letters, checked on the 12 x 11 pixels of free paper."""
-    rows = art.split(); assert len(rows) == 9 and all(len(r) == 10 for r in rows), [len(r) for r in rows]
+    rows = art.split(); assert len(rows) == 9 and all(len(r) == 10 for r in rows), (art, [len(r) for r in rows])
     return {(x + 1, y + 1): c for y, r in enumerate(rows) for x, c in enumerate(r) if c != "."}
 def clutter(m): return m["patches"] + 2 * m["pieces"] + 1.5 * m["colors"] + m["lone"]
 if __name__ == "__main__":

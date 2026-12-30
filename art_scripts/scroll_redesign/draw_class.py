@@ -24,7 +24,7 @@ if __name__ == "__main__":
         if not ids: continue
         d.text((14, y), kind, font=F(38), fill="white"); d.text((30 + d.textlength(kind, F(38)), y + 13), f"{len(ids)}, {TEXT[kind]}", font=F(24), fill=(200, 200, 205)); y += 58
         for k, i in enumerate(ids):
-            x, yy = 10 + k % 5 * 213, y + k // 5 * 184; put(L[i], x, yy, 7); d.text((x + 102, yy + 144), S[i][0], font=F(21), fill="white", anchor="ma")
+            x, yy = 10 + k % 5 * 213, y + k // 5 * 184; put(L[i], x, yy, 7); d.text((x + 102, yy + 144), S[i][0], font=F(21 if len(S[i][0]) < 19 else 17), fill="white", anchor="ma")
             for j, bg in enumerate(((139, 139, 139), (24, 24, 26))): d.rectangle((x + 142, yy + j * 68, x + 206, yy + 64 + j * 68), fill=bg); put(L[i], x + 144, yy + 2 + j * 68, 3)
         y += (len(ids) + 4) // 5 * 184 + 6
     g.crop((0, 0, 1080, y)).save(f"{O}/sheet-{cls}.png"); print(len(S), "drawn,", bad, "break a rule"); sys.exit(bad > 0)

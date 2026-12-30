@@ -1,0 +1,18 @@
+divine_light pillars_of_dawn sanctuary radiant_beam holy_hammer | you aim it or pick a spot
+binding_light judgement | needs the mob you look at
+blessing lifelink avenging_light | a choice for the next seconds, for you or a party member
+beacon_of_hope heavens_gate turn_undead | you choose where and when, and two of them cost a lot
+martyr | costs you 4 hearts, so it must never go off by itself
+resurrection | only after a party member died
+aegis | extra hearts for you and your party: before a hit or when you're hurt
+mend prayer lasting_light | a heal, on a button or when you're low
+cleansing_wave | heals you and burns mobs around you, so it helps when you're surrounded
+purify? | ends bad effects; on armor it could go off when you have none
+consecrate? | burns mobs around you for 8 seconds, also good right after a hit
+wings_of_light? | lifts you out of trouble, but on armor it could surprise you
+smite? | small, cheap and finds a mob by itself, so it can go off every few hits
+divine_shield guiding_hand | on Low health
+halo penance | on Get hurt
+last_rites | after a kill
+soft_light | on Land
+> No Cleric skill says "best on Hit a mob" itself. Smite is my own suggestion for a Strike.

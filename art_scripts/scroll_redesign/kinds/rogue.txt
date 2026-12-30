@@ -1,0 +1,15 @@
+assassinate garrote pickpocket | only works from behind or out of hiding, so you time it
+eviscerate low_blow perfect_poison quickening toxic_bloom | spends all your combo points, so it must never go off by itself
+crossing_blades fan_of_knives razor_bloom | a bigger attack you time yourself
+knife_rain throwing_knife | you aim it
+shadow_strike shadow_chain marked_for_death | needs the mob you look at
+night_falls poisoned_blade twin_shadow | a choice for the next seconds
+vanish smoke_screen | hides you: to start a fight or to get out of one
+tumble? | a roll away from a hit, on armor it goes the way you're already moving
+straw_decoy? | pulls mobs off you: a plan, or a way out
+quick_stab | best on Hit a mob, says so itself
+venom_slash | good on Hit a mob, says so itself
+cat_landing | on Land
+escape_artist | on Low health
+fresh_trail | after a kill
+ghost_step sand_in_eyes | on Get hurt

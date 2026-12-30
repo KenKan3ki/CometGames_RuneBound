@@ -1,0 +1,18 @@
+crescent_wave blade_rush lunge skewer rising_slash falling_star | goes where you look or face, so you aim it
+cleave low_sweep twin_cut flurry sword_wall blade_dance | a big attack you time yourself
+executioners_cut | wasted unless the mob is nearly dead
+sky_rush | launches the mob you look at and follows it
+last_word | uses up all your actions, so it must never go off by itself
+sunder battle_focus | sets up the next seconds of a fight
+guard_stance | 3 seconds of less damage: before a hit or right after one
+parry? | works on the next hit; on armor it only helps from the second one
+side_step? | a quick step away; on armor it could move you the wrong way
+whirlwind? | hits all around you, so it also helps when you're surrounded
+finisher | made for Hit a mob, already counts every third hit
+hamstring | made for Hit a mob, roots on the third hit
+pommel_strike thousand_cuts? | best on Hit a mob, says so itself
+adrenaline | after a kill
+heavy_landing | on Land
+iron_will unbroken | on Low health
+riposte | on Get hurt
+> "Made for" and "best on" are what the skill's own text says. Thousand Cuts is strong for something that goes off by itself.

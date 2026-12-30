@@ -1,0 +1,15 @@
+challenge hook_chain magnet_slam titans_grip | pulls or grabs what you look at
+engage_leap mountainfall skydrop stampede interpose | moves you, so you choose when and where
+rolling_quake shield_bash shieldbreaker upheaval | an attack in front of you
+earthbind oath colossus rally_banner bodyguard | a choice for the next seconds of the fight, wasted if it goes off by itself
+shield_wall iron_skin guardians_vow | less damage or extra hearts: before a fight or when you're hurt
+second_wind | a heal, on a button or when you're low
+retaliate? | gives back what you took, so it fits armor, but it's also worth timing
+stone_bastion? | a ring of stone around you: a cast, or a way out when you're low
+ground_pound? | "Good on Hit a mob", says so itself: a shockwave every few hits
+brace | on Get hurt
+crater | on Land
+last_rampart | on Low health
+steadfast | after a kill
+vengeful_roar | on Get hurt
+> Ground Pound is the only Vanguard skill that fits a Strike today. Small ones for the hammers would have to be made new.
