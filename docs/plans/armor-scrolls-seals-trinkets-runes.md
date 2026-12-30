@@ -476,7 +476,7 @@ With `onHit`, `onKill`, `onHurt`, `onCast`, `onTick` and `onImbueHit`, all 35 fi
 
 # Armor sets
 
-Every class gets 10 sets: the ten class sets you have, your own five sets, and 85 new ones. **[John]** picked the classes for his five on December 29: "Yes, those classes". Their bonuses are in the tables below and aren't built yet. They need no new art.
+Every class gets 10 sets: the ten class sets you have, your own five sets, and 85 new ones. **[John]** picked the classes for his five on December 29: "Yes, those classes". He said "Yes, build it" to their bonuses and to recipes for Atlas and Washi, as in the tables below. Being built now, and it needs no new art.
 
 - **Bonus:** you need all four pieces and the right class, as now. Anyone can still wear a set for its armor.
 - **Recipe:** the base piece plus 2 of the material, as now. “Iron + string” means an iron helmet and 2 string for the helmet. No two sets share a recipe.
@@ -534,7 +534,7 @@ Every class gets 10 sets: the ten class sets you have, your own five sets, and 8
 | Set | Look | Made from | Full set bonus |
 | --- | --- | --- | --- |
 | Falconer (have) | Green hood, leather, a falcon’s perch | Iron, as now | Arrow hits give 25% more Focus |
-| Atlas (yours) | Folded paper world: volcano, hills, sea | Iron + empty map (no recipe today) | Speed I when you haven’t fought for 10 seconds |
+| Atlas (yours) | Folded paper world: volcano, hills, sea | Iron + empty map | Speed I when you haven’t fought for 10 seconds |
 | Trapper | Fur-lined coat, loops of rope | Leather + tripwire hook | Two more traps at once |
 | Deerstalker | Antler hood, tan hide | Leather + rabbit hide | After 3 seconds crouched, your next arrow deals 25% more |
 | Marshwalker | Reed hat, moss cloak | Iron + moss block | Focus refills 30% faster on grass, on moss or in water |
@@ -549,7 +549,7 @@ Every class gets 10 sets: the ten class sets you have, your own five sets, and 8
 | Set | Look | Made from | Full set bonus |
 | --- | --- | --- | --- |
 | Nightblade (have) | Dark hood and mask, red sash | Iron, as now | Energy refills 20% faster |
-| Washi (yours) | White and red folded paper, swept wings | Iron + paper (no recipe today) | Your first hit out of Vanish gives 2 more combo points |
+| Washi (yours) | White and red folded paper, swept wings | Iron + paper | Your first hit out of Vanish gives 2 more combo points |
 | Cutpurse | Patched vest, belt of coins | Leather + gold nugget | A finisher that kills has a 20% chance to drop an emerald |
 | Venomweaver | Eight-eyed hood, web cape | Leather + spider eye | Your poison lasts 3 seconds longer |
 | Smuggler | Wide hat, oilskin coat | Copper + ink sac | Combo points last 20 seconds out of a fight, not 10 |

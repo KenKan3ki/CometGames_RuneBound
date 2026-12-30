@@ -47,8 +47,8 @@ Example, a Mage's right-click, before the wand's 10% discount:
 | Arcane Shield | Sub | 20 | 10 |
 | **Total** | | **84** | **59** |
 
-- **[idea]** At most three subs on a button.
-- **[idea]** Classes with a small bar, like the Fighter's 4 actions, pay for subs with a slower refill, the way their runes already do.
+- **[John]** At most four scrolls on a button, one main and three subs ("All good", to six points on December 29).
+- **[John]** Classes with a small bar, like the Fighter's 4 actions, pay for a sub with a slightly slower refill, not a whole action, the way their runes already do ("All good").
 - **[idea]** The On Hit rune makes the next sub full strength when the main one hits.
 - **[idea]** Build it for the Mage first, so he can feel it before the other nine.
 
@@ -63,9 +63,9 @@ Example, a Mage's right-click, before the wand's 10% discount:
 
 - **[John]** They pay in hits, not mana: "pay In hits works well". A Strike scroll charges as you swing and goes off by itself every few hits. Stronger ones need more hits.
 - **[John]** He asked if they'd be too close to imbue seals. The answer he agreed to: a seal puts an element on every hit for 10 seconds, when you choose. A Strike scroll is a class trick with no element, always on.
-- **[idea]** At most two per weapon.
+- **[John]** At most two per weapon ("All good").
 - **[idea]** Tricks: every 4th hit a Vanguard staggers the mob, a Cleric heals the most hurt party member, a Necromancer's risen all jump on that mob.
-- **[idea]** Start with three per class. They have to be made new: none of the 30 Mage scrolls is a true Strike.
+- **[John]** Every class gets at least three, so 14 new ones have to be made ("All good"). By the kinds we suggest: the Mage needs three, the Vanguard, Cleric, Bard and Summoner two each, the Barbarian, Rogue and Necromancer one each. The Fighter has four and the Ranger three.
 
 ### Guard scrolls
 
@@ -81,21 +81,22 @@ Today a scroll on armor takes its full price from your bar each time its trigger
 | Low health | Once, then only again after you healed above half |
 
 - **[John]** A Hybrid scroll costs mana on a button, and charges like this on armor.
+- **[John]** Main and sub work on armor too: the later scrolls on a trigger are weaker and need less extra charge ("All good").
 
 ### Five new Guard scrolls
 
 **[John]** A scroll does something, a seal is always on or adds a power to your hits ("Yes, good split"). So five armor seals from the content plan become Guard scrolls:
 
-| Scroll | What it does | When it went off as a seal |
+| Scroll | What it does | When it goes off |
 | --- | --- | --- |
-| Rebuke | Pushes back every mob within 3 blocks | You get hit |
-| Slipstream | Speed II for 3 seconds | You get hit |
-| Last Light | Heals 4 hearts | You drop below 3 hearts |
-| Cinderproof | Fire Resistance for 10 seconds | You start to burn |
+| Rebuke | Pushes back every mob within 3 blocks | Get hurt |
+| Slipstream | Speed II for 3 seconds | Get hurt |
+| Last Light | Heals 4 hearts | Low health |
+| Cinderproof | Fire Resistance for 10 seconds | You catch fire |
 | Gillstone | You breathe under water for 30 seconds | You dive |
 
-- Rebuke and Slipstream fit Get hurt, and Last Light fits Low health. Cinderproof and Gillstone fit none of the four triggers.
-- Scrolls belong to a class, and seals didn't. Nobody chose a class or a level for these five.
+- **[John]** Every class can use these five. Cinderproof goes off when you catch fire, Gillstone when you dive ("All good"). Today every scroll belongs to one class, and armor has four triggers, so both need new code.
+- Their levels and how they charge aren't chosen yet.
 
 ### Runes on Strike and Guard scrolls
 
@@ -149,9 +150,7 @@ To draw a class: write `pictures/<class>.txt` (id, kind, 9 rows of 10 letters pe
 2. What bothers him about Hold today.
 3. What a rune costs on Land and Low health, where nothing counts up (our idea is above). And do all runes work on Strike and Guard scrolls?
 4. The crossbow's Special bolt: we'd count it as a button, so Active and Hybrid. Nobody asked him.
-5. Do main and sub also count for several scrolls on one armor trigger? So far the talk was only about buttons.
-6. The five new Guard scrolls: which class gets each one, or can every class use them? And what sets off Cinderproof and Gillstone?
-7. The kinds of the other 270 scrolls. Their pictures already show the kind we suggest for each. All 300 together: 201 Active, 44 Guard, 38 Hybrid, 17 Strike.
+5. The kinds of the other 270 scrolls. Their pictures already show the kind we suggest for each. All 300 together: 201 Active, 44 Guard, 38 Hybrid, 17 Strike.
 
 ## A build order that works
 
@@ -175,7 +174,8 @@ Our suggestion, one zip per step. Paths start at behavior_pack/scripts/.
 **3. Strike and Guard scrolls charge.**
 - events/melee.js (`hit_mob`) and events/bow.js (`arrow_hit`) count the hits. The armor triggers: events/damage.js (`hurt`, `low_hp`), events/life.js (`kill`), events/loops.js (`land`, and `rearmLowHealth`: today that's at 4 hearts).
 - engine/cast.js `castSteps` still takes a price for armor and for swings (`sure`). These scrolls skip it. A chain with a Hybrid in it pays on a button and not on armor.
-- The new scrolls: how to add one is in [docs/README.md](../README.md).
+- New armor triggers for Cinderproof (you catch fire) and Gillstone (you dive), and scrolls that every class can use.
+- The 14 new Strike scrolls and the five new Guard ones: how to add one is in [docs/README.md](../README.md).
 - Tests: t_hitmob, t_hits, t_ranger, t_armor, and a line for each new scroll in t_spells.
 
 **4. The weapon lines and Hold.**
