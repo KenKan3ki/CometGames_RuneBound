@@ -4,6 +4,9 @@ Read HANDOFF.md first (rules, state, tests, zipping). What to do next: ../BACKLO
 ## Where the code is (behavior_pack/scripts/)
 main.js only starts things. events/ = what the game tells us. engine/ = classes, casting, hits, screens, HUD, summons. content/ = one file per spell, rune, seal. food/ = Butcher Table, crops, kitchen. skills/ = side skills, learning, Scribing Desk. File by file: 0.23.1.
 
+## Planned, not built
+- **The scroll rework** (kinds of scrolls, main and sub, Hold on every weapon, hammers and other new weapons, new pictures): plans/scroll-rework.md. Read it before you touch triggers, casting, scrolls or their pictures.
+
 ## To add something, open
 - **A scroll:** 0.26.0 (steps, skill_kit.js), 0.22.0 (`shapes`, `does`), 0.24.1 (`stats`), 0.30.0 (how it's learned), 0.37.0 (its test), 0.42.0 (targets and party). The steps are also at the top of tools/add_spells.py.
 - **A 3D model for a scroll:** 0.46.0. **A rune:** 0.22.0. **A seal:** 0.23.1.

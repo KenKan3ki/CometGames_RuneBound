@@ -1,0 +1,301 @@
+rank	id	class	name	clutter	colors	pieces	lone	margin	breaks
+1	sky_volley	ranger	Sky Volley	117.5	5	15	32	0	colors,pieces,lone,margin
+2	knife_rain	rogue	Knife Rain	114.0	8	3	30	0	colors,lone,margin
+3	bone_wall	necromancer	Bone Wall	96.5	7	1	27	0	colors,lone,margin
+4	net_shot	ranger	Net Shot	84.0	6	1	32	0	colors,lone,margin
+5	stone_bastion	vanguard	Stone Bastion	78.0	8	1	20	0	colors,lone,margin
+6	frozen_tomb	mage	Frozen Tomb	77.0	10	1	21	0	colors,lone,margin
+7	void_rift	mage	Void Rift	69.0	4	10	20	0	pieces,lone,margin
+8	arrow_fence	ranger	Arrow Fence	66.5	7	1	19	0	colors,lone,margin
+9	bone_prison	necromancer	Bone Prison	63.0	10	1	18	0	colors,lone,margin
+10	razor_bloom	rogue	Razor Bloom	62.5	7	1	9	0	colors,lone,margin
+11	ricochet_shot	ranger	Ricochet Shot	62.5	11	1	17	0	colors,lone,margin
+12	lava_fissure	mage	Lava Fissure	62.0	6	1	22	0	colors,lone,margin
+13	summon_treant	summoner	Summon Ancient Treant	61.0	10	1	12	0	colors,lone,margin
+14	overbind	summoner	Overbind	60.0	8	1	13	0	colors,lone,margin
+15	elemental_storm	mage	Elemental Storm	59.0	10	1	13	0	colors,lone,margin
+16	headbutt	barbarian	Headbutt	59.0	16	3	5	0	colors,lone,margin
+17	night_falls	rogue	Night Falls	59.0	10	1	14	0	colors,lone,margin
+18	skewer	fighter	Skewer	59.0	12	1	13	0	colors,lone,margin
+19	straw_decoy	rogue	Straw Decoy	59.0	10	1	13	0	colors,lone,margin
+20	sword_wall	fighter	Sword Wall	59.0	10	1	7	0	colors,lone,margin
+21	rain_of_arrows	ranger	Rain of Arrows	58.0	8	3	10	0	colors,lone,margin
+22	bear_trap	ranger	Bear Trap	57.0	8	1	7	0	colors,lone,margin
+23	last_rites	cleric	Last Rites	56.0	10	8	7	0	colors,pieces,lone,margin
+24	army_dead	necromancer	Army of the Dead	55.5	5	1	19	0	colors,lone,margin
+25	caltrops	ranger	Caltrops	55.5	7	1	11	0	colors,lone,margin
+26	summon_dragon	summoner	Summon Spirit Dragon	55.5	9	1	10	0	colors,lone,margin
+27	summon_toad	summoner	Summon Bog Toad	55.5	13	1	8	0	colors,lone,margin
+28	venom_tips	ranger	Venom Tips	54.0	8	5	3	0	colors,pieces,lone,margin
+29	bodyguard	vanguard	Bodyguard	53.5	13	1	7	0	colors,lone,margin
+30	rough_landing	barbarian	Rough Landing	53.5	11	2	10	0	colors,lone,margin
+31	crater	vanguard	Crater	53.0	12	3	7	0	colors,lone,margin
+32	quick_stab	rogue	Quick Stab	52.5	9	5	6	0	colors,pieces,lone,margin
+33	requiem	bard	Requiem	52.5	7	8	9	0	colors,pieces,lone,margin
+34	soft_perch	summoner	Soft Perch	52.5	9	1	8	0	colors,lone,margin
+35	brace	vanguard	Brace	52.0	12	1	7	0	colors,lone,margin
+36	seismic_jump	barbarian	Seismic Jump	52.0	8	2	12	0	colors,lone,margin
+37	shield_bash	vanguard	Shield Bash	51.5	9	7	2	0	colors,pieces,margin
+38	thorn_guardian	summoner	Summon Thorn Guardian	51.5	9	1	11	0	colors,lone,margin
+39	upheaval	vanguard	Upheaval	51.5	11	4	6	0	colors,pieces,lone,margin
+40	twin_shadow	rogue	Twin Shadow	51.0	10	7	6	0	colors,pieces,lone,margin
+41	prayer	cleric	Prayer	50.5	9	7	6	0	colors,pieces,lone,margin
+42	resurrection	cleric	Resurrection	50.5	13	3	3	0	colors,lone,margin
+43	bull_rush	barbarian	Bull Rush	50.0	10	1	10	0	colors,lone,margin
+44	mountainfall	vanguard	Mountainfall	50.0	10	3	6	0	colors,lone,margin
+45	fetch	summoner	Fetch	49.5	9	1	7	0	colors,lone,margin
+46	spell_mirror	mage	Spell Mirror	49.5	11	1	9	0	colors,lone,margin
+47	grave_hands	necromancer	Grave Hands	49.0	6	1	12	0	colors,lone,margin
+48	low_sweep	fighter	Low Sweep	49.0	12	1	7	0	colors,lone,margin
+49	riposte	fighter	Riposte	49.0	12	2	5	0	colors,lone,margin
+50	split_the_earth	barbarian	Split the Earth	49.0	10	1	9	0	colors,lone,margin
+51	ghost_step	rogue	Ghost Step	48.5	13	1	5	0	colors,lone,margin
+52	heavy_landing	fighter	Heavy Landing	48.0	14	1	1	0	colors,margin
+53	parry	fighter	Parry	48.0	12	2	3	0	colors,lone,margin
+54	summon_beetle	summoner	Summon Crystal Beetle	48.0	8	1	7	0	colors,lone,margin
+55	guiding_hand	cleric	Guiding Hand	47.5	7	8	7	0	colors,pieces,lone,margin
+56	spirit_bolt	summoner	Spirit Bolt	47.0	8	1	10	0	colors,lone,margin
+57	arcane_barrage	mage	Arcane Barrage	46.5	3	6	9	0	pieces,lone,margin
+58	explosive_bolt	ranger	Explosive Bolt	46.5	13	1	3	0	colors,lone,margin
+59	marked_for_death	rogue	Marked for Death	46.5	11	1	8	0	colors,lone,margin
+60	plague_touch	necromancer	Plague Touch	46.5	7	6	8	0	colors,pieces,lone,margin
+61	rally_banner	vanguard	Rally Banner	46.5	9	1	8	0	colors,lone,margin
+62	rune_sentinel	summoner	Summon Rune Sentinel	46.5	7	1	8	0	colors,lone,margin
+63	cyclone_axe	barbarian	Cyclone Axe	46.0	10	2	5	0	colors,lone,margin
+64	last_word	fighter	Last Word	46.0	12	1	5	0	colors,lone,margin
+65	magic_missile	mage	Magic Missile	46.0	4	3	12	0	lone,margin
+66	shadow_chain	rogue	Shadow Chain	46.0	8	1	9	0	colors,lone,margin
+67	symphony	bard	Symphony	46.0	12	2	8	0	colors,lone,margin
+68	pommel_strike	fighter	Pommel Strike	45.5	9	4	4	0	colors,pieces,lone,margin
+69	summon_wisp	summoner	Summon Wisp	45.0	10	1	8	0	colors,lone,margin
+70	blessing	cleric	Blessing	44.0	6	6	4	0	colors,pieces,lone,margin
+71	soul_barrage	necromancer	Soul Barrage	44.0	4	4	10	0	pieces,lone,margin
+72	consecrate	cleric	Consecrate	43.5	5	7	4	0	colors,pieces,lone,margin
+73	pain_into_power	barbarian	Pain Into Power	43.5	9	1	8	0	colors,lone,margin
+74	poisoned_blade	rogue	Poisoned Blade	43.5	11	3	4	0	colors,lone,margin
+75	soft_light	cleric	Soft Light	43.5	5	8	7	0	colors,pieces,lone,margin
+76	stone_golem	summoner	Stone Golem	43.5	9	1	7	0	colors,lone,margin
+77	earth_spike	mage	Earth Spike	43.0	8	1	9	0	colors,lone,margin
+78	radiant_beam	cleric	Radiant Beam	43.0	4	1	13	0	lone,margin
+79	ground_rip	barbarian	Ground Rip	42.5	7	2	6	0	colors,lone,margin
+80	sacrifice	summoner	Sacrifice	42.5	7	1	5	0	colors,lone,margin
+81	summon_sprite	summoner	Summon Frost Sprite	42.5	5	1	6	0	colors,lone,margin
+82	power_chord	bard	Power Chord	42.0	8	6	4	0	colors,pieces,lone,margin
+83	shadow_bolt	necromancer	Shadow Bolt	42.0	6	1	10	0	colors,lone,margin
+84	war_cry	barbarian	War Cry	42.0	10	3	2	0	colors,margin
+85	magnet_slam	vanguard	Magnet Slam	41.5	9	2	5	0	colors,lone,margin
+86	rising_slash	fighter	Rising Slash	41.5	11	1	4	0	colors,lone,margin
+87	tornado	mage	Tornado	41.0	6	1	10	0	colors,lone,margin
+88	hamstring	fighter	Hamstring	40.5	9	1	5	0	colors,lone,margin
+89	quick_draw	ranger	Quick Draw	40.5	7	1	5	0	colors,lone,margin
+90	tumble	rogue	Tumble	40.5	9	3	6	0	colors,lone,margin
+91	retaliate	vanguard	Retaliate	40.0	6	3	4	0	colors,lone,margin
+92	wings_of_light	cleric	Wings of Light	40.0	6	5	6	0	colors,pieces,lone,margin
+93	disengage	ranger	Disengage	39.5	9	1	5	0	colors,lone,margin
+94	endless_fury	barbarian	Endless Fury	39.5	9	1	2	0	colors,margin
+95	eviscerate	rogue	Eviscerate	39.5	11	2	5	0	colors,lone,margin
+96	guard_stance	fighter	Guard Stance	39.5	9	1	4	0	colors,lone,margin
+97	metronome	bard	Metronome	39.5	9	3	5	0	colors,lone,margin
+98	sky_rush	fighter	Sky Rush	39.5	11	3	2	0	colors,margin
+99	skydrop	vanguard	Skydrop	39.5	9	5	1	0	colors,pieces,margin
+100	consume_the_dead	necromancer	Consume the Dead	38.5	7	5	6	0	colors,pieces,lone,margin
+101	fresh_trail	rogue	Fresh Trail	38.5	5	3	10	0	colors,lone,margin
+102	summon_wolf	summoner	Summon Spirit Wolf	38.5	7	1	4	0	colors,lone,margin
+103	chain_lightning	mage	Chain Lightning	38.0	6	1	8	0	colors,lone,margin
+104	earthbind	vanguard	Earthbind	38.0	10	1	3	0	colors,lone,margin
+105	last_guardian	summoner	Last Guardian	38.0	10	1	4	0	colors,lone,margin
+106	phase_step	mage	Phase Step	38.0	6	6	5	0	colors,pieces,lone,margin
+107	hunters_rhythm	ranger	Hunter's Rhythm	37.5	7	5	3	0	colors,pieces,lone,margin
+108	lunge	fighter	Lunge	37.5	9	5	0	0	colors,pieces,margin
+109	piercing_shot	ranger	Piercing Shot	37.5	11	1	2	0	colors,margin
+110	song_of_road	bard	Song of the Road	37.5	7	1	6	0	colors,lone,margin
+111	pack_hunt	ranger	Pack Hunt	37.0	6	2	8	0	colors,lone,margin
+112	quickening	rogue	Quickening	37.0	6	6	0	0	colors,pieces,margin
+113	summon_manta	summoner	Summon Sky Manta	37.0	8	1	6	0	colors,lone,margin
+114	twin_cut	fighter	Twin Cut	37.0	8	1	6	0	colors,lone,margin
+115	volley	ranger	Volley	37.0	6	2	6	0	colors,lone,margin
+116	assassinate	rogue	Assassinate	36.5	11	1	4	0	colors,lone,margin
+117	blood_oath	barbarian	Blood Oath	36.5	7	3	5	0	colors,lone,margin
+118	feast	necromancer	Feast	36.5	7	1	6	0	colors,lone,margin
+119	suppressing_fire	ranger	Suppressing Fire	36.5	5	6	1	0	colors,pieces,margin
+120	turn_undead	cleric	Turn Undead	36.5	9	3	1	0	colors,margin
+121	call_hawk	ranger	Call the Hawk	36.0	8	1	6	0	colors,lone,margin
+122	heavens_gate	cleric	Heaven's Gate	36.0	6	1	6	0	colors,lone,margin
+123	interpose	vanguard	Interpose	36.0	10	1	4	0	colors,lone,margin
+124	mend_pack	summoner	Mend the Pack	36.0	6	3	4	0	colors,lone,margin
+125	second_verse	bard	Second Verse	36.0	8	1	5	0	colors,lone,margin
+126	blizzard	mage	Blizzard	35.5	7	1	5	0	colors,lone,margin
+127	quick_tempo	bard	Quick Tempo	35.5	11	1	2	0	colors,margin
+128	blood_bond	summoner	Blood Bond	35.0	6	2	4	0	colors,lone,margin
+129	executioners_cut	fighter	Executioner's Cut	35.0	12	1	0	0	colors,margin
+130	lasting_light	cleric	Lasting Light	35.0	10	2	2	0	colors,margin
+131	loyal_shield	summoner	Loyal Shield	35.0	8	1	3	0	colors,lone,margin
+132	swan_song	bard	Swan Song	35.0	10	1	3	0	colors,lone,margin
+133	withering_field	necromancer	Withering Field	35.0	8	3	3	0	colors,lone,margin
+134	beacon_of_hope	cleric	Beacon of Hope	34.5	7	3	3	0	colors,lone,margin
+135	side_step	fighter	Side Step	34.5	7	5	3	0	colors,pieces,lone,margin
+136	twin_spirits	summoner	Twin Spirits	34.5	7	3	5	0	colors,lone,margin
+137	guard_spot	summoner	Guard Spot	34.0	8	1	5	0	colors,lone,margin
+138	last_rampart	vanguard	Last Rampart	34.0	6	1	5	0	colors,lone,margin
+139	soul_swap	necromancer	Soul Swap	34.0	8	3	2	0	colors,margin
+140	spirit_walk	necromancer	Spirit Walk	34.0	4	5	5	0	pieces,lone,margin
+141	thorn_leash	summoner	Thorn Leash	34.0	6	1	8	0	colors,lone,margin
+142	toxic_bloom	rogue	Toxic Bloom	34.0	6	1	2	0	colors,margin
+143	colossus	vanguard	Colossus	33.5	9	1	4	0	colors,lone,margin
+144	reckless_swing	barbarian	Reckless Swing	33.5	7	1	5	0	colors,lone,margin
+145	rockslide	barbarian	Rockslide	33.5	7	1	6	0	colors,lone,margin
+146	sand_in_eyes	rogue	Sand in the Eyes	33.5	5	3	6	0	colors,lone,margin
+147	smoke_arrow	ranger	Smoke Arrow	33.5	9	1	4	0	colors,lone,margin
+148	summon_raven	summoner	Summon Storm Raven	33.5	9	1	4	0	colors,lone,margin
+149	warpath	barbarian	Warpath	33.5	9	4	0	0	colors,pieces,margin
+150	wild_hunt	ranger	The Wild Hunt	33.5	7	1	4	0	colors,lone,margin
+151	dissonance	bard	Dissonance	33.0	8	1	3	0	colors,lone,margin
+152	divine_shield	cleric	Divine Shield	33.0	8	1	4	0	colors,lone,margin
+153	sonic_boom	bard	Sonic Boom	33.0	6	1	4	0	colors,lone,margin
+154	crippling_arrow	ranger	Crippling Arrow	32.5	9	1	3	0	colors,lone,margin
+155	deaths_door	necromancer	Death's Door	32.5	9	1	3	0	colors,lone,margin
+156	finale	bard	Finale	32.5	3	6	1	0	pieces,margin
+157	one_shot	ranger	One Shot	32.5	9	1	1	0	colors,margin
+158	plague_wind	necromancer	Plague Wind	32.5	7	1	5	0	colors,lone,margin
+159	puppet_dance	bard	Puppet Dance	32.5	7	1	7	0	colors,lone,margin
+160	summon_imp	summoner	Summon Ember Imp	32.5	9	1	2	0	colors,margin
+161	axe_storm	barbarian	Axe Storm	32.0	6	1	0	0	colors,margin
+162	binding_light	cleric	Binding Light	32.0	6	1	3	0	colors,lone,margin
+163	flurry	fighter	Flurry	32.0	10	1	1	0	colors,margin
+164	hew	barbarian	Hew	32.0	6	4	4	0	colors,pieces,lone,margin
+165	power_shot	ranger	Power Shot	32.0	8	3	3	0	colors,lone,margin
+166	throwing_axe	barbarian	Throwing Axe	32.0	6	5	2	0	colors,pieces,margin
+167	avenging_light	cleric	Avenging Light	31.5	5	1	1	0	colors,margin
+168	doom	necromancer	Doom	31.5	7	1	4	0	colors,lone,margin
+169	iron_will	fighter	Iron Will	31.5	7	1	6	0	colors,lone,margin
+170	perfect_poison	rogue	Perfect Poison	31.5	9	1	4	0	colors,lone,margin
+171	pillars_of_dawn	cleric	Pillars of Dawn	31.5	5	1	4	0	colors,lone,margin
+172	raise_champion	necromancer	Raise Champion	31.5	9	1	4	0	colors,lone,margin
+173	arcane_shield	mage	Arcane Shield	31.0	8	1	5	0	colors,lone,margin
+174	battle_focus	fighter	Battle Focus	31.0	10	1	0	0	colors,margin
+175	elemental_surge	mage	Elemental Surge	31.0	10	1	1	0	colors,margin
+176	fan_of_knives	rogue	Fan of Knives	31.0	8	1	4	0	colors,lone,margin
+177	grace_note	bard	Grace Note	31.0	6	1	5	0	colors,lone,margin
+178	gravity_well	mage	Gravity Well	31.0	4	3	4	0	lone,margin
+179	mana_tap	mage	Mana Tap	31.0	8	2	3	0	colors,lone,margin
+180	open_wounds	barbarian	Open Wounds	31.0	4	4	4	0	pieces,lone,margin
+181	soul_chain	necromancer	Soul Chain	31.0	4	1	3	0	lone,margin
+182	trophy_roar	barbarian	Trophy Roar	31.0	6	5	0	0	colors,pieces,margin
+183	anthem_of_heroes	bard	Anthem of Heroes	30.5	5	1	4	0	colors,lone,margin
+184	blade_rush	fighter	Blade Rush	30.5	7	3	1	0	colors,margin
+185	ground_pound	vanguard	Ground Pound	30.5	7	2	2	0	colors,margin
+186	song_of_valor	bard	Song of Valor	30.5	11	1	1	0	colors,margin
+187	unbroken	fighter	Unbroken	30.5	7	1	5	0	colors,lone,margin
+188	venom_slash	rogue	Venom Slash	30.5	3	3	6	0	lone,margin
+189	finisher	fighter	Finisher	30.0	10	1	0	0	colors,margin
+190	shadow_strike	rogue	Shadow Strike	30.0	10	1	2	0	colors,margin
+191	lifelink	cleric	Lifelink	29.5	5	1	7	0	colors,lone,margin
+192	soul_siphon	necromancer	Soul Siphon	29.5	7	2	3	0	colors,lone,margin
+193	corpse_burst	necromancer	Corpse Burst	29.0	6	1	1	0	colors,margin
+194	eagle_eye	ranger	Eagle Eye	29.0	8	1	0	0	colors,margin
+195	startle	bard	Startle	29.0	6	3	2	0	colors,margin
+196	cleave	fighter	Cleave	28.5	9	1	1	0	colors,margin
+197	song_of_stone	bard	Song of Stone	28.5	5	1	2	0	colors,margin
+198	undying_rage	barbarian	Undying Rage	28.5	7	1	1	0	colors,margin
+199	vengeful_roar	vanguard	Vengeful Roar	28.5	7	1	3	0	colors,lone,margin
+200	wall_of_sound	bard	Wall of Sound	28.5	7	1	0	0	colors,margin
+201	halo	cleric	Halo	28.0	8	1	2	0	colors,margin
+202	leap_slam	barbarian	Leap Slam	27.5	7	1	2	0	colors,margin
+203	pickpocket	rogue	Pickpocket	27.5	9	1	2	0	colors,margin
+204	titans_grip	vanguard	Titan's Grip	27.5	7	1	2	0	colors,margin
+205	aegis	cleric	Aegis	27.0	6	1	4	0	colors,lone,margin
+206	blade_dance	fighter	Blade Dance	27.0	8	2	0	0	colors,margin
+207	bloodlust	barbarian	Bloodlust	27.0	8	1	1	0	colors,margin
+208	comet_shower	mage	Comet Shower	27.0	4	1	3	0	lone,margin
+209	crescent_wave	fighter	Crescent Wave	27.0	4	5	0	0	pieces,margin
+210	shieldbreaker	vanguard	Shieldbreaker	27.0	6	1	0	0	colors,margin
+211	bone_storm	necromancer	Bone Storm	26.5	5	1	2	0	colors,margin
+212	curse	necromancer	Curse	26.5	5	1	2	0	colors,margin
+213	hunting_ground	ranger	Hunting Ground	26.5	5	1	3	0	colors,lone,margin
+214	stampede	vanguard	Stampede	26.5	7	3	0	0	colors,margin
+215	challenge	vanguard	Challenge	26.0	8	1	2	0	colors,margin
+216	crescendo	bard	Crescendo	26.0	8	3	0	0	colors,margin
+217	escape_artist	rogue	Escape Artist	26.0	6	2	3	0	colors,lone,margin
+218	pack_howl	summoner	Pack Howl	26.0	8	1	2	0	colors,margin
+219	song_focus	bard	Song of Focus	26.0	8	1	1	0	colors,margin
+220	bolster	summoner	Bolster	25.5	5	1	4	0	colors,lone,margin
+221	night_of_the_dead	necromancer	Night of the Dead	25.5	7	1	1	0	colors,margin
+222	rolling_landing	ranger	Rolling Landing	25.5	7	2	1	0	colors,margin
+223	purify	cleric	Purify	25.0	6	2	3	0	colors,lone,margin
+224	shatter_pitch	bard	Shatter Pitch	25.0	4	2	5	0	lone,margin
+225	throwing_knife	rogue	Throwing Knife	25.0	8	2	0	0	colors,margin
+226	water_jet	mage	Water Jet	25.0	4	1	4	0	lone,margin
+227	blink	mage	Blink	24.5	3	5	0	0	pieces,margin
+228	falling_star	fighter	Falling Star	24.5	7	1	2	0	colors,margin
+229	heartseeker	ranger	Heartseeker	24.5	7	1	1	0	colors,margin
+230	marked_prey	ranger	Marked Prey	24.5	7	1	2	0	colors,margin
+231	reapers_due	necromancer	Reaper's Due	24.5	7	1	2	0	colors,margin
+232	rolling_quake	vanguard	Rolling Quake	24.5	5	3	0	0	colors,margin
+233	arcane_bolt	mage	Arcane Bolt	24.0	4	2	4	0	lone,margin
+234	blood_taste	barbarian	Blood Taste	24.0	6	1	1	0	colors,margin
+235	bone_crack	barbarian	Bone Crack	24.0	4	3	1	0	margin
+236	static_step	mage	Static Step	24.0	6	2	1	0	colors,margin
+237	command	summoner	Command	23.5	5	1	5	0	colors,lone,margin
+238	dark_command	necromancer	Dark Command	23.5	5	1	5	0	colors,lone,margin
+239	vanish	rogue	Vanish	23.5	5	3	2	0	colors,margin
+240	low_blow	rogue	Low Blow	23.0	8	1	0	0	colors,margin
+241	meteor	mage	Meteor	23.0	6	1	1	0	colors,margin
+242	rend	barbarian	Rend	23.0	2	2	5	0	lone,margin
+243	sour_note	bard	Sour Note	23.0	4	3	1	0	margin
+244	swap_places	summoner	Swap Places	23.0	6	1	0	0	colors,margin
+245	guardians_vow	vanguard	Guardian's Vow	22.5	5	1	1	0	colors,margin
+246	life_tap	necromancer	Life Tap	22.5	7	1	0	0	colors,margin
+247	song_of_haste	bard	Song of Haste	22.5	3	4	0	0	pieces,margin
+248	whirlwind	fighter	Whirlwind	22.5	3	1	3	0	lone,margin
+249	double_axe	barbarian	Double Axe	22.0	6	1	0	0	colors,margin
+250	dread	necromancer	Dread	22.0	6	1	0	0	colors,margin
+251	earthshaker	barbarian	Earthshaker	22.0	6	1	0	0	colors,margin
+252	felling_blow	barbarian	Felling Blow	22.0	6	1	0	0	colors,margin
+253	oath	vanguard	Oath	22.0	6	1	1	0	colors,margin
+254	ballad_courage	bard	Ballad of Courage	21.0	6	1	0	0	colors,margin
+255	frost_nova	mage	Frost Nova	21.0	4	1	1	0	margin
+256	smite	cleric	Smite	21.0	4	3	0	0	margin
+257	smoke_screen	rogue	Smoke Screen	21.0	6	1	1	0	colors,margin
+258	sunder	fighter	Sunder	21.0	6	1	0	0	colors,margin
+259	camouflage	ranger	Camouflage	20.5	5	1	0	0	colors,margin
+260	crossing_blades	rogue	Crossing Blades	20.5	3	1	6	0	lone,margin
+261	engage_leap	vanguard	Engage Leap	20.5	5	2	0	0	colors,margin
+262	snare_trap	ranger	Snare Trap	20.5	3	1	2	0	margin
+263	discord	bard	Discord	20.0	4	1	0	0	margin
+264	holy_hammer	cleric	Holy Hammer	20.0	6	1	1	0	colors,margin
+265	ice_lance	mage	Ice Lance	20.0	4	1	4	0	lone,margin
+266	song_of_thorns	bard	Song of Thorns	20.0	6	1	2	0	colors,margin
+267	thunder_orb	mage	Thunder Orb	20.0	6	1	0	0	colors,margin
+268	martyr	cleric	Martyr	19.5	5	1	1	0	colors,margin
+269	penance	cleric	Penance	19.5	5	1	2	0	colors,margin
+270	raise_dead	necromancer	Raise Dead	19.5	5	1	1	0	colors,margin
+271	thick_hide	barbarian	Thick Hide	19.5	3	1	5	0	lone,margin
+272	bone_spear	necromancer	Bone Spear	19.0	6	1	0	0	colors,margin
+273	frost_armor	mage	Frost Armor	19.0	4	1	1	0	margin
+274	grave_chill	necromancer	Grave Chill	19.0	6	1	0	0	colors,margin
+275	song_of_tides	bard	Song of Tides	19.0	6	1	0	0	colors,margin
+276	cleansing_wave	cleric	Cleansing Wave	18.0	4	2	2	0	margin
+277	flame_wave	mage	Flame Wave	18.0	4	1	1	0	margin
+278	lullaby	bard	Lullaby	18.0	4	2	1	0	margin
+279	shield_wall	vanguard	Shield Wall	18.0	4	1	0	0	margin
+280	steadfast	vanguard	Steadfast	18.0	6	1	0	0	colors,margin
+281	gust	mage	Gust	17.5	3	1	2	0	margin
+282	bone_shield	necromancer	Bone Shield	17.0	4	1	0	0	margin
+283	cat_landing	rogue	Cat Landing	17.0	4	1	2	0	margin
+284	convergence	summoner	Convergence	17.0	4	1	0	0	margin
+285	song_of_mending	bard	Song of Mending	17.0	6	1	0	0	colors,margin
+286	grapple_bolt	ranger	Grapple Bolt	16.5	5	1	0	0	colors,margin
+287	hook_chain	vanguard	Hook Chain	16.5	3	1	2	0	margin
+288	mend	cleric	Mend	16.0	4	1	0	0	margin
+289	song_frost	bard	Song of Frost	16.0	4	1	1	0	margin
+290	divine_light	cleric	Divine Light	15.0	4	1	2	0	margin
+291	adrenaline	fighter	Adrenaline	14.5	5	1	0	0	colors,margin
+292	chain_hook	barbarian	Chain Hook	14.5	5	1	0	0	colors,margin
+293	sanctuary	cleric	Sanctuary	14.5	5	1	0	0	colors,margin
+294	second_wind	vanguard	Second Wind	14.5	5	1	0	0	colors,margin
+295	garrote	rogue	Garrote	14.0	4	1	0	0	margin
+296	thousand_cuts	fighter	Thousand Cuts	14.0	4	1	0	0	margin
+297	fireball	mage	Fireball	12.0	4	1	0	0	margin
+298	firebolt	mage	Firebolt	12.0	4	1	0	0	margin
+299	iron_skin	vanguard	Iron Skin	11.5	3	1	0	0	margin
+300	judgement	cleric	Judgement	11.5	3	1	0	0	margin

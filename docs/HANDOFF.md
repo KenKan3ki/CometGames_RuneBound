@@ -1,7 +1,7 @@
 # Runebound: read this first
 CometGames: Runebound, John's class RPG add-on for Minecraft Bedrock, namespace `mcrpg`. This page is the whole start: rules, state, how to build.
 What to do next is in BACKLOG.md, at the root of the repo. Everything else is one small file per version in notes/ (`notes/0.45.0.md`). **Open only what the task needs**; the list by subject is README.md, beside this page.
-"README.md, 0.45.0" or "HANDOFF.md, 0.45.0" in an older note means notes/0.45.0.md. All paths on this page start at the root of the repo, except notes/ and README.md, which are in docs/.
+"README.md, 0.45.0" or "HANDOFF.md, 0.45.0" in an older note means notes/0.45.0.md. All paths on this page start at the root of the repo, except notes/, plans/ and README.md, which are in docs/.
 The notes come from a work folder where the packs were in src/: read `src` or `src/` as the root of the repo. dist/, renders/, art/, food/ and skills/ are not in this repo.
 
 ## Rules (John's words)
@@ -12,6 +12,7 @@ The notes come from a work folder where the packs were in src/: read `src` or `s
 ## Where things stand (Dec 29, 2026)
 - **behavior_pack/ and resource_pack/ are version 0.48.1**, the same files as in Runebound-0.48.1.zip: ten classes, 300 scrolls, 60 runes. Not tried in game since 0.27.0, apart from the Kitchen Counter and Scribing Desk, which John said work (likely 0.39.0 or older).
 - Needs @minecraft/server 2.4.0; the Kitchen Counter, Scribing Desk and Arcane Table need Minecraft 26.70.
+- **Designed, not built: the scroll rework** (main and sub scrolls, four kinds, Hold for every class, new weapons, 300 new pictures). Everything John decided on Dec 29, what's still open and a build order: plans/scroll-rework.md. He decides when.
 - Still off: Fishing, until John's test (notes/0.30.0.md).
 - Tools and tests: tools/. Scripts that drew the pictures: art_scripts/.
 

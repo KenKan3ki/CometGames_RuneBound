@@ -1,0 +1,153 @@
+# The scroll rework: main and sub scrolls, four kinds, new weapons, new pictures
+
+Design talk with John on December 29, 2026. **Nothing on this page is in the add-on.** Version 0.48.1 still works the old way. John decides when each part gets built, and in what order.
+
+How to read it:
+- **[John]** he decided it. His words are in quotes.
+- **[idea]** we suggested it and he hasn't confirmed it. Ask him before you build it.
+
+Keep this page up to date after each decision. [BACKLOG.md](../../BACKLOG.md) only has a short row for each part and points here.
+
+## Why
+
+Today a weapon has a few triggers (right-click, crouch + right-click, hit a mob, and Hold on some) with 8 slots each. Every scroll on a trigger goes off in order, at full strength and full price. John, after playing:
+
+> using more than 1 scroll made it feel clanky and would just drain your bar too quickly. It soon became a "One scroll per action"
+
+So with 30 scrolls per class, he used about 3 per weapon. On "Hit a mob" it was worse: "it sucks always using mana (and sometimes alot) whenever you swing".
+
+## The design in short
+
+| Kind | Look | Goes on | Goes off | Pays with |
+| --- | --- | --- | --- | --- |
+| **Active** | Loose sheet, red wax seal | Weapon only | When you press a button | The class's bar. Main and sub scrolls live here |
+| **Hybrid** | Loose sheet, small steel shield | Weapon or armor | A button on the weapon, or armor's triggers | The class's bar |
+| **Strike** | Sealed shut, round label | Weapon | By itself, every few hits | Hits, never mana |
+| **Guard** | Sealed shut, shield label | Armor | By itself: you get hurt, land, kill a mob or are low on health | Not talked about. Today: the class's bar |
+
+A loose sheet is something you press. A sealed scroll goes off by itself. A shield always means armor.
+
+## Main and sub scrolls (Active)
+
+- **[John]** The first scroll on a button is the main one, the ones after it are subs: "make the first spell of a "action" like right click be considered the "main" scroll and then every other scroll after be the "sub" scroll and change their behavior".
+- **[John]** Subs are smaller copies. He saw these rules with the example below and said "yes it feels better":
+  - The main scroll has full power and full price.
+  - A sub is a small copy at half power and half price. It goes off where the main one lands.
+  - A buff as a sub lasts half as long instead, and reaches you and your party near that spot.
+  - A buff as the main one is full. An attack behind it goes off around you.
+  - Bard songs don't change.
+  - A rune still changes the scroll after it, and costs its share of that scroll's price.
+
+Example, a Mage's right-click, before the wand's 10% discount:
+
+| On the button | Role | Today | New |
+| --- | --- | --- | --- |
+| Homing + Fireball | Main | 24 + 40% = 34 mana | 34 |
+| Widen + Frost Nova | Sub | 20 + 50% = 30 | 15 |
+| Arcane Shield | Sub | 20 | 10 |
+| **Total** | | **84** | **59** |
+
+- **[idea]** At most three subs on a button.
+- **[idea]** Classes with a small bar, like the Fighter's 4 actions, pay for subs with a slower refill, the way their runes already do.
+- **[idea]** The On Hit rune makes the next sub full strength when the main one hits.
+- **[idea]** Build it for the Mage first, so he can feel it before the other nine.
+
+## The four kinds
+
+- **[John]** Scrolls are made for a place. It's his idea, instead of cheaper prices on some triggers: "specialized scrolls for the every hit and armor ones". He named offensive, defensive and hybrid, and "the names can change too". We proposed the name Strike and he uses it.
+- **[John]** This ends "Any trigger" (his choice of December 24, version 0.24.1). That freedom is "not even used/used very little".
+- **[John]** The Ranger's "Arrow hits a mob" is the bow's Strike spot ("this is good").
+- **[John]** Scrolls already on your gear that no longer fit go back to your bag, so nobody loses one ("this is good").
+
+### Strike scrolls
+
+- **[John]** They pay in hits, not mana: "pay In hits works well". A Strike scroll charges as you swing and goes off by itself every few hits. Stronger ones need more hits.
+- **[John]** He asked if they'd be too close to imbue seals. The answer he agreed to: a seal puts an element on every hit for 10 seconds, when you choose. A Strike scroll is a class trick with no element, always on.
+- **[idea]** At most two per weapon.
+- **[idea]** Tricks: every 4th hit a Vanguard staggers the mob, a Cleric heals the most hurt party member, a Necromancer's risen all jump on that mob.
+- **[idea]** Start with three per class. They have to be made new: none of the 30 Mage scrolls is a true Strike.
+
+### Which scroll is which kind
+
+- 46 scrolls can go on armor today (`armor: true`). They're the start for Guard and Hybrid.
+- **[idea]** The Mage's 30 are sorted in [kinds_mage.md](../../art_scripts/scroll_redesign/kinds_mage.md): 22 Active, 5 Hybrid, 3 Guard, 0 Strike. John saw the sheet and asked for no changes of kind. The least sure ones are marked there. The other classes come with their pictures.
+
+## Hold on every class weapon
+
+Today only the five caster weapons have Hold, and the Ranger's bow has Overdraw, which is close to it.
+
+- **[John]** Every class gets it: "we also need to refine the "hold to cast" and put it on every classes weapon. its just good to have another possible action".
+- **[John]** We make our own weapons for that: "we should just make custom weapons for each".
+- **[John]** Vanilla swords, axes and the mace still take scrolls, but have no Hold slot: "make a special exception and remove the hold to cast action on it" for the mace, then "Same exception" for swords and axes. So a diamond sword from a chest stays useful, and nobody has to test whether Minecraft reports a held button on vanilla weapons.
+- **[idea]** Holding casts a charged version of the main scroll, about 50% stronger for the same price.
+- **[idea]** Melee classes keep their full speed while they hold. Casters still slow down.
+- He was asked what bothers him about Hold today, and hasn't answered.
+
+### New weapon lines, wood to netherite
+
+- **Vanguard: hammers.**
+  - **[John]** "yes hammers", because "a mace isn't really a easy weapon to get". The mace stays a Vanguard weapon.
+  - **[John]** Falling adds damage like the mace, with a limit: "add it as a normal thing, just add a cap to it to make it different from the mace".
+  - **[idea]** Both hands, about 0.9 seconds between hits, more damage than a sword of the same material, a shove back, and a big square head on a long handle in the scythes' pixel style.
+- **Fighter and Barbarian: a line each. [John]** The names longsword and battleaxe are an **[idea]**.
+- **Rogue:** the daggers are already ours and only need Hold switched on.
+
+## Pictures
+
+- **[John]** All 300 get redrawn: "the scroll base item looks bad, so every scroll item looks bad. we need to redesign the base and every item."
+- **[John]** The shape says how it's used: "I like the idea that loose sheets are spells that are bound to a action like L2 and that sealed shut scrolls are armor/strike scrolls". The four marks: "It's clear enough".
+- **[John]** The pictures follow fixed rules, "to make sure they stay clean". 275 of today's 300 break them.
+- Rules, scripts and finished pictures: [art_scripts/scroll_redesign/](../../art_scripts/scroll_redesign/). Start with STYLE.md there. The Mage is finished, and John picked four of its pictures himself. **The other nine classes are being drawn and follow here.**
+- They are pictures only. Nothing goes in resource_pack/ until John says so.
+
+To draw a class: write `pictures/<class>.txt` (id, kind, 9 rows of 10 letters per scroll), then run `python3 draw_class.py <class> OUT` in that folder. It stops at any picture that breaks a rule. `ranking.tsv` lists today's pictures, the most cluttered first.
+
+## What the player reads
+
+- Every scroll and its Grimoire page already say "Goes on: ..." (`engine/facts.js`).
+- **[idea]** Let that line name the kind too, and add one Grimoire page that shows the four kinds with their pictures.
+- **[John]** Creative menu: one group per class and kind. "all the active scroll for summoner are in one category, all the Guard scrolls for summoner are in another category". Up to 40 groups.
+
+## Still open: ask John
+
+1. The ideas above, before the step that needs each one.
+2. What bothers him about Hold today.
+3. What do Guard scrolls pay with? The class's bar like today, or something else?
+4. Which runes work on Strike and Guard scrolls, and what does a rune cost on a scroll that pays in hits?
+5. The crossbow's Special bolt: we'd count it as a button, so Active and Hybrid. Nobody asked him.
+6. Do main and sub also count for several scrolls on one armor trigger? So far the talk was only about buttons.
+7. The kinds of the other 270 scrolls, class by class.
+
+## A build order that works
+
+Our suggestion, one zip per step. Paths start at behavior_pack/scripts/.
+
+**1. The kinds, the new pictures and the creative groups together,** because the picture tells you where the scroll goes.
+- Give every skill in content/spells/ a `kind`. It replaces `armor: true`.
+- engine/config.js: HAND_ACTIONS, HOLD_ACTION, BOW_ACTIONS, CROSSBOW_ACTIONS and ARMOR_ACTIONS say which kinds each trigger takes.
+- engine/gear_edit.js `fitsGear` only knows weapon or armor. It has to know the trigger. Its callers: engine/arcane_table.js (`refusal`) and engine/weapon_screen.js.
+- engine/gear.js: when a saved loadout is read, a scroll that no longer fits goes to `orphans`. `returnGearOrphans` already gives those back.
+- engine/facts.js for the "Goes on" line, which the lore and the Grimoire share. behavior_pack/item_catalog/crafting_item_catalog.json and the .lang files for the groups.
+- "Hit a mob" stays empty until step 3, so either build both in one go or tell him first.
+- Tests: t_anytrigger.mjs tests the rule that ends, so it goes or turns around. t_spells.mjs casts every scroll on every trigger. Also t_hitmob, t_armor, t_table, t_lore, t_rb, t_scrolls026 to 028.
+
+**2. Main and sub scrolls,** the Mage first.
+- engine/cast.js: `runChain` casts the steps in order, `castSpell` casts one. A flow rune can already move the rest of the chain to where a skill hit (`continueFrom`).
+- engine/runes.js `chainPrice` works out the price, and engine/weapon_screen.js `priceOf` shows it at the table.
+- Every skill needs an answer to "what am I as a sub?": an attack, a buff, a summon, a move. Summons and moves like Blink weren't talked about.
+- Tests: t_runes, t_runes2, t_spells, t_rb.
+
+**3. Strike scrolls.**
+- events/melee.js (`hit_mob`) and events/bow.js (`arrow_hit`) count the hits. No price goes through engine/cast.js.
+- The new scrolls: how to add one is in [docs/README.md](../README.md).
+- Tests: t_hitmob, t_hits, t_ranger, and a line for each new scroll in t_spells.
+
+**4. The weapon lines and Hold.**
+- engine/classes.js: `isCasterWeapon` is only used for Hold, so turn it into "has Hold". Leave the `caster` flag in CLASS alone: runes use it. `weaponClassOf` finds the class from the end of the item's id (`_sword`, `_axe`), so the new ids need a line there.
+- engine/gear.js `actionsOf` adds the Hold slot. events/right_click.js holds the start, the slowdown and the release.
+- Items need `minecraft:use_modifiers`, like the wands. The daggers don't have it yet.
+- The hammer's fall bonus is new code, with a cap.
+- Models, recipes, names: 0.21.0 and 0.45.0 in docs/notes/.
+- Tests: t_hold, t_vang, t_barb, t_rogue, t_dagtiers, t_table.
+
+After each step: `sh tools/runall.sh`, a note in docs/notes/, and the row in BACKLOG.md. The tests run in a copy of the game's rules, not in Minecraft, so John's own try decides.
