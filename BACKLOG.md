@@ -38,7 +38,6 @@ Not in this repo: the mob, armor and item skill, and its test mob Snuffwick. Joh
 
 | Importance | Item | What goes wrong | Smallest fix |
 | --- | --- | --- | --- |
-| **Medium** | Snuffwick gets stuck on one candle and slams twice | It always goes to the nearest candle, even one that is already out, and its busy time (1.74 s) is longer than its slam (1.6 s) | Pick a random candle, and shorten the second timer from 0.9 to 0.6 |
 | **Medium** | The skill's preview can load the wrong model | It accepts any model whose name starts the same: `wisp` can load `wisp_bolt` (`scripts/simulate.py`) | Compare the exact name |
 | **Medium** | The skill's motion check gives false alarms and misses clipping | It counts flat smoke as a solid part, reports turns too big, and only checks the parts you name (`scripts/anim_tool.py`) | Leave out flat sheets, measure the real turn, and add the "deeper than at rest" check |
 | **Medium** | The skill's release test isn't saved | The script that builds the examples before each release is in a temporary folder | Move it next to `build.py` |
