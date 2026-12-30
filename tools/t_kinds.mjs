@@ -42,6 +42,9 @@ const lang = ["en_US", "en_GB"].map((l) => readFileSync(`${BP}/../resource_pack/
 const wrong = spells.filter((d) => { const name = `mcrpg:itemGroup.name.scrolls_${d.cls ?? "any"}_${d.kind}`, own = JSON.parse(readFileSync(`${process.env.RB_ITEMS}/${d.id}.json`, "utf8"))["minecraft:item"].description.menu_category.group;
   return own !== name || groups.filter((g) => g.items.includes(`mcrpg:${d.id}`)).map((g) => g.group_identifier.name).join() !== name || !lang.every((t) => t.includes(`\n${name}=`)); });
 ok(!wrong.length && groups.filter((g) => /scrolls_/.test(g.group_identifier.name)).length === 41, `creative menu: every scroll in the group of its class and kind, 41 groups, all named ${wrong.slice(0, 3).map((d) => d.id)}`);
+const lv = Object.fromEntries(spells.map((d) => [`mcrpg:${d.id}`, d])), after = (a, b) => (a.level ?? 1) - (b.level ?? 1) || (a.name < b.name ? -1 : 1);
+const mixed = groups.filter((g) => /scrolls_/.test(g.group_identifier.name) && g.items.some((x, i) => i && after(lv[g.items[i - 1]], lv[x]) > 0));
+ok(!mixed.length, `creative menu: every scroll group goes from the lowest level to the highest ${mixed.map((g) => g.group_identifier.name)}`);
 
 // ---- Strike
 for (const d of spells.filter((x) => x.kind === "strike" && x.cls !== "ranger" && x.does.includes("damage") && !["finisher", "hamstring"].includes(x.id))) {

@@ -15,6 +15,10 @@ ok(L.itemLore("mcrpg:iron_hammer").join(" ").includes("Falls add damage"), "the 
 const item = (i) => JSON.parse(fs.readFileSync(`${process.env.RB_ITEMS}/${i}.json`))["minecraft:item"].components;
 for (const k of Object.keys(OF)) for (const m of TIERS) { const c = item(`${m}_${k}`); if (!c["minecraft:use_modifiers"] || (k !== "sabre" && c["minecraft:cooldown"].duration !== c["minecraft:swing_duration"].value)) ok(false, `${m}_${k}'s file`); }
 ok(["dagger", "wooden_dagger", "netherite_dagger", "umbral_chakram"].every((i) => item(i)["minecraft:use_modifiers"]), "daggers can be held");
+// 0.58.0: no swing on keyframes, they looked like 2 frames a second in the game (John, Dec 30). Formulas of v.attack_time only, as the game's own swing
+const RP = `${process.env.RB_ITEMS}/../../resource_pack`, keyed = ["player_held_weapons", "new_weapons", "held_weapons", "scythe"].filter((f) => fs.readFileSync(`${RP}/animations/${f}.animation.json`, "utf8").includes("anim_time_update"));
+const still = fs.readdirSync(`${RP}/attachables`).filter((f) => /swinging|swing_(first|third)/.test(fs.readFileSync(`${RP}/attachables/${f}`, "utf8")));
+ok(!keyed.length && !still.length, `no swing runs on keyframes ${[...keyed, ...still].slice(0, 4)}`);
 // 0.57.0: the relics too, but not the pitchfork, whose spear jab must stay the game's own
 const relics = Object.keys(CF.RELICS), held = relics.filter((t) => G.actionsOf("hand", t).some((a) => a.id === "hold"));
 ok(held.length === 9 && relics.filter((t) => !held.includes(t)).join() === "mcrpg:strawjack_pitchfork", `every relic melee weapon but the pitchfork has Hold (${held.length})`);

@@ -1,6 +1,6 @@
 # Runebound backlog
 
-Up to date for version 0.57.0. This is the only backlog: every session reads and changes it here.
+Up to date for version 0.58.0. This is the only backlog: every session reads and changes it here.
 
 **How to update it:** pull first, then move or edit the row in the same commit as the work. John decides the order, and nothing gets built from here until he says so. New ideas from him go under Next. Numbers in brackets are the version's note in `docs/notes/`.
 
@@ -20,7 +20,6 @@ Up to date for version 0.57.0. This is the only backlog: every session reads and
 
 | Item | What John asked for |
 | --- | --- |
-| **Bug, being fixed:** choppy weapon swings | "The hammer, sabre, great axe, dagger and scythe's hits look like they're moving at 2fps", in first and third person (Dec 30, after playing). The Amethyst Sword and the pitchfork are fine, so it isn't the game slowing down: those five swings are timed differently. First in line: "focus on making the weapons have a smooth animation" |
 | Main and sub scrolls: show which is which | "Add it to the backlog" (Dec 30), after he asked if anything marks them. Not started. Today it's only words: "sub" behind the name in the Arcane Table, a line when you add one, and "As a sub" in the Grimoire. **Our idea:** in the table's circle, the main scroll's slot is bigger with a gold ring and the subs are smaller. Draw a picture for him before building it |
 | Hawk: a sitting pose | "Hawk doesnt have a sitting pose". It can be told to sit, but looks the same as when it stands (`perch` in `hawk.animation.json`). |
 | Hawk for every class | "Any class should have access to the hawk since if you tame it and switch, its still your pet and follows you anyways". It does follow and fight after a switch, but only a Ranger can tame one, and only a Ranger gets Focus, XP and its sure hits (`engine/hawk.js`, `helper_hits.js` watchHelpers). Since 0.52.0 it grows with its Ranger's level and keeps that strength after a switch; with this it would grow with the level of the class you play |
@@ -82,6 +81,8 @@ The tests pass for all of these, but only John can say if they work in Minecraft
 | Old Strawjack | "add it to runebound": the scarecrow mini boss, found at night in plains or called with a pumpkin on a hay bale (0.55.0) | The fight itself worked in his test pack. With Runebound: if it is a good fight at level 5 with scrolls and seals, and if he drops the Worn Scroll |
 | Strawjack's Pitchfork | Held in both hands like the scythe, jabs like the spear, sends crows (0.55.0). No Hold for now (`noHold` in `RELICS`), because a use time may change its jab | If it still looks right with Runebound on, if scrolls on Hit a mob and combos go off with the jab, and if the scythe and the others still look the same. If the jab works, ask if it needs Hold too |
 | Wild crows | Flee, warn of monsters, steal shiny things, remember who feeds them, circle over your last death (0.55.0) | Feeding (hearts or smoke), gifts, theft and the circling. Fear and flight worked in his test pack |
+| Choppy weapon swings | "The hammer, sabre, great axe, dagger and scythe's hits look like they're moving at 2fps", in first and third person (0.57.0). Those five no longer use keyframes, like the Amethyst Sword and the pitchfork, which were smooth (0.58.0). The cause is likely, not proven | If all five are smooth now, in both views. If not, 0.58.0 names what to look at next |
+| Scrolls in level order | "in the category in the creative menu, the scrolls go from lowest level required to higherst level required": every scroll group does (0.58.0) | If the groups show in that order |
 | Hammers, sabres and great axes | "yes hammers", a "curved sabre" and a "double axe", from wood to netherite, for the Vanguard, Fighter and Barbarian, each with its own swing. Vanilla swords, axes and the mace still take scrolls, without Hold (0.55.0) | How they look and swing in your hand, if the hammer's fall bonus is fun or too strong, and if the damage feels right |
 | Hold on class weapons | "its just good to have another possible action": a held cast is 50% stronger for the same price, on caster weapons, the new weapons and daggers (0.55.0), and "Yes, add Hold" on the relic melee weapons, like the Amethyst Sword (0.57.0). Strawjack's Pitchfork has none until its jab is tried in Minecraft | If it works on the phone and the PS5, and if the bar shows |
 | 14 Strike and five Guard scrolls | Every class has at least three Strike scrolls, and the five Guard ones are for every class (0.55.0) | Which Strike goes off too often or too rarely, if Cinderproof and Gillstone go off in time, and if he finds where they go |

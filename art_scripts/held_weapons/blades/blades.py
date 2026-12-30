@@ -1,5 +1,6 @@
 """0.55.0: the held models, holds, wind-ups and swings of the hammer, the sabre and the great axe, wood to netherite; and the daggers' wind-up.
 python3 blades.py  -> pack/resource_pack (holds.py first: it writes the casters', daggers' and player files this builds on).
+Then always run unkey.py: it turns the keyed swings into formulas (0.58.0, John saw the keyed ones at "2fps").
 Sabre and axe: first person = John's picks in fp3.py (3 at .35 s, 2 at .65 s), third person = motion.py. Hammer: both hands like the scythe, its own overhead blow (.9 s)."""
 import sys,json,shutil;import holds;from holds import *
 import fp3,scythe_pose as S
