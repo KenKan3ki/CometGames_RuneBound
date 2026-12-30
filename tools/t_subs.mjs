@@ -3,7 +3,7 @@
 import { ItemStack, addMob, addPlayer, newWorld, run } from "./runesim.mjs";
 await import("./s/main.js");
 const { all, get } = await import("./s/engine/registry.js"), C = await import("./s/engine/classes.js"), G = await import("./s/engine/gear.js"), Q = await import("./s/engine/charge.js"), R = await import("./s/engine/runes.js");
-const { castAction } = await import("./s/engine/cast.js"), { st, forget } = await import("./s/engine/state.js"), E = await import("./s/engine/gear_edit.js"), W = await import("./s/engine/weapon_screen.js"), T = await import("./s/engine/page_text.js");
+const { castAction } = await import("./s/engine/cast.js"), { st, forget } = await import("./s/engine/state.js"), E = await import("./s/engine/gear_edit.js"), T = await import("./s/engine/page_text.js");
 const K = await import("./s/engine/config.js"), { everySecond } = await import("./s/events/loops.js");
 let bad = 0; const ok = (c, m) => { if (!c) bad++; console.log(c ? "ok  " : "FAIL", m); };
 const mage = all().filter((d) => d.type === "spell" && d.cls === "mage");
@@ -27,7 +27,7 @@ const his = ["homing", "fireball", "widen", "frost_nova", "arcane_shield"], pric
 ok(price.cost === 59 && price.parts.map((x) => x.cost).join() === "34,15,10", `John's example: ${price.parts.map((x) => x.cost).join(" + ")} = ${price.cost} mana`);
 ok(R.chainPrice(["firebolt", "firebolt"], { res: "mana" }).cost === 21, "the same scroll twice: the second is a sub too");
 ok(R.chainPrice(["lunge", "lunge"], { res: "actions" }).cost === 2 * get("lunge").cost, "a Fighter still pays every scroll in full");
-await scene(his, { wand: "mcrpg:wand_amethyst" }); { const m = mana(); castAction(p, "use"); const paid = m - mana(); ok(paid === wandCost(59, "mcrpg:wand_amethyst"), `what the button takes, with this wand's discount: ${paid}`); const x = W.priceOf(p, G.gearAt(p, "hand").data, "use", []); ok(x.cost === 59, `what the table says: ${x.text}`); }
+await scene(his, { wand: "mcrpg:wand_amethyst" }); { const m = mana(); castAction(p, "use"); const paid = m - mana(); ok(paid === wandCost(59, "mcrpg:wand_amethyst"), `what the button takes, with this wand's discount: ${paid}`); const x = E.priceOf(p, G.gearAt(p, "hand").data, "use", []); ok(x.cost === 59, `what the table says: ${x.text}`); }
 
 // ---- where they go off, and how strong
 await scene(["arcane_bolt", "frost_nova"]); { await use(60); ok(lost(near) === 0 && lost(far) > 0, `Frost Nova as a sub goes off at the far mob, not around you (near ${lost(near)}, far ${lost(far)})`); }

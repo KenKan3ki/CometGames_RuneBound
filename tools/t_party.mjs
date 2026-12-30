@@ -21,7 +21,7 @@ const at = (e) => { const d = [e.location.x - p.location.x, e.location.y + 1.2 -
 // ---- the switch
 await scene("arcane_bolt"); const q = other("a", 0, 5);
 ok(!P.partyOn(p) && !P.inParty(p, q) && P.inParty(p, p) && P.mayHit(p, q), "off at first: another player is a target, you never are");
-const gs = B.newState("book"); let r = B.renderGrimoire(p, gs), b = r.cells.find((c) => c.key === "party"); ok(b.text === "Party: off", "the Grimoire's button says so");
+const gs = B.newState(); let r = B.renderGrimoire(p, gs), b = r.cells.find((c) => c.key === "party"); ok(b.text === "Party: off", "the Grimoire's button says so");
 b.on(); r = B.renderGrimoire(p, gs); b = r.cells.find((c) => c.key === "party"); ok(b.text === "Party: on" && r.cells.some((c) => /in your party/.test(c.text ?? "")), "one press turns it on and says what it does");
 gs.gsel = "arcane_bolt"; ok(B.renderGrimoire(p, gs).cells.some((c) => c.key === "party" && c.on), "it's on every page of the Grimoire");
 forget("me"); ok(P.partyOn(p) && P.inParty(p, q) && !P.mayHit(p, q), "it's still on when you come back"); ok(!P.partyOn(q) && P.mayHit(q, p), "everyone has their own switch");

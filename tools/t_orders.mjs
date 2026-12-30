@@ -76,8 +76,8 @@ await scene("summoner"); { const a = call("mcrpg:spirit_wolf"), b = call("mcrpg:
   p.location = { x: 45, y: 64, z: 30 }; await run(25); ok(b.location.z === 0, "nearer than that: it stays"); }
 
 // ---- the Grimoire's button
-{ const gs = B.newState("book"); let r = B.renderGrimoire(p, gs), b = r.cells.find((c) => c.key === "orders"); ok(b?.text === "Summons: standby", "the Grimoire shows the mode"); b.on(); r = B.renderGrimoire(p, gs); ok(O.orderOf(p) === "sight" && r.cells.some((c) => c.text === "Summons: on sight") && r.cells.some((c) => /any monster/.test(c.text ?? "")), "and switches it from anywhere");
-  await scene("mage"); ok(!B.renderGrimoire(p, B.newState("book")).cells.some((c) => c.key === "orders"), "a class without summons has no such button"); }
+{ const gs = B.newState(); let r = B.renderGrimoire(p, gs), b = r.cells.find((c) => c.key === "orders"); ok(b?.text === "Summons: standby", "the Grimoire shows the mode"); b.on(); r = B.renderGrimoire(p, gs); ok(O.orderOf(p) === "sight" && r.cells.some((c) => c.text === "Summons: on sight") && r.cells.some((c) => /any monster/.test(c.text ?? "")), "and switches it from anywhere");
+  await scene("mage"); ok(!B.renderGrimoire(p, B.newState()).cells.some((c) => c.key === "orders"), "a class without summons has no such button"); }
 
 // ---- the party switch reaches them
 await scene("summoner"); { const a = call("mcrpg:spirit_wolf"); await run(75); setParty(p, true); await run(25); ok(seenBy(a) === WANT.sight[1], "Party on: they leave players alone"); setParty(p, false); await run(25); ok(seenBy(a) === WANT.sight[0], "Party off: rivals you fight are fair game again"); }

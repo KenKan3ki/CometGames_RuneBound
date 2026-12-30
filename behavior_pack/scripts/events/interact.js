@@ -3,7 +3,6 @@
 import { ItemStack, system, world } from "@minecraft/server";
 import { ARCANE_TABLE, CLASS_TABLE, MANA_CRYSTAL } from "../engine/config.js";
 import { renew } from "../engine/arcane_table.js";
-import { openTableScreen } from "../engine/book_screen.js";
 import { openClassTable } from "../engine/class_screen.js";
 import { onFeedHawk } from "../engine/hawk.js";
 import { isPlayer } from "../engine/player.js";
@@ -39,14 +38,13 @@ system.beforeEvents.startup.subscribe(({ blockComponentRegistry }) => {
   for (const id of Object.keys(TABLES))
     blockComponentRegistry.registerCustomComponent(id, { onPlayerInteract: ({ player }) => { if (isPlayer(player)) useTable(player, id); } });
 });
-/** 0.45.0: the Arcane Table is a chest the game opens by itself (engine/arcane_table.js). One from an older version gets its slots here; where the game
- *  can't give it any, the old screens still open. */
+/** 0.45.0: the Arcane Table is a chest the game opens by itself (engine/arcane_table.js). One from an older version gets its slots here. */
 function useArcaneTable(player, block) {
   if (block.getComponent("minecraft:inventory")?.container) return;
   const s = st(player), now = system.currentTick;
   if (now - (s.arcaneOpened ?? -99) < 10) return;
   s.arcaneOpened = now;
-  system.run(() => { if (player.isValid && !renew(block, player)) openTableScreen(player); });
+  system.run(() => { if (player.isValid) renew(block, player); });
 }
 
 world.afterEvents.playerInteractWithBlock.subscribe((ev) => {

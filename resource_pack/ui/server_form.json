@@ -31,30 +31,6 @@
   ],
   "controls": [
    {
-    "book@spellbook_form.book_screen": {
-     "bindings": [
-      {
-       "binding_type": "view",
-       "source_control_name": "spellbook_long_form",
-       "source_property_name": "(not ((#title_text - '§s§p§b§k§r') = #title_text))",
-       "target_property_name": "#visible"
-      }
-     ]
-    }
-   },
-   {
-    "editor@spellbook_form.editor_screen": {
-     "bindings": [
-      {
-       "binding_type": "view",
-       "source_control_name": "spellbook_long_form",
-       "source_property_name": "(not ((#title_text - '§s§p§e§d§r') = #title_text))",
-       "target_property_name": "#visible"
-      }
-     ]
-    }
-   },
-   {
     "grimoire@spellbook_form.grimoire_screen": {
      "bindings": [
       {
@@ -67,36 +43,12 @@
     }
    },
    {
-    "stand@spellbook_form.stand_screen": {
-     "bindings": [
-      {
-       "binding_type": "view",
-       "source_control_name": "spellbook_long_form",
-       "source_property_name": "(not ((#title_text - '§s§p§s§t§r') = #title_text))",
-       "target_property_name": "#visible"
-      }
-     ]
-    }
-   },
-   {
     "cls@spellbook_form.class_screen": {
      "bindings": [
       {
        "binding_type": "view",
        "source_control_name": "spellbook_long_form",
        "source_property_name": "(not ((#title_text - '§s§p§c§l§r') = #title_text))",
-       "target_property_name": "#visible"
-      }
-     ]
-    }
-   },
-   {
-    "wp@spellbook_form.weapon_screen": {
-     "bindings": [
-      {
-       "binding_type": "view",
-       "source_control_name": "spellbook_long_form",
-       "source_property_name": "(not ((#title_text - '§s§p§w§p§r') = #title_text))",
        "target_property_name": "#visible"
       }
      ]
@@ -125,7 +77,7 @@
       {
        "binding_type": "view",
        "source_control_name": "spellbook_long_form",
-       "source_property_name": "((#title_text - '§s§p§b§k§r') = #title_text) and ((#title_text - '§s§p§e§d§r') = #title_text) and ((#title_text - '§s§p§g§m§r') = #title_text) and ((#title_text - '§s§p§s§t§r') = #title_text) and ((#title_text - '§s§p§c§l§r') = #title_text) and ((#title_text - '§s§p§w§p§r') = #title_text) and ((#title_text - '§s§p§s§c§r') = #title_text)",
+       "source_property_name": "((#title_text - '§s§p§g§m§r') = #title_text) and ((#title_text - '§s§p§c§l§r') = #title_text) and ((#title_text - '§s§p§s§c§r') = #title_text)",
        "target_property_name": "#visible"
       }
      ],

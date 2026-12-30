@@ -5,6 +5,8 @@ import { attempt } from "../engine/attempt.js";
 import { giveItem } from "../engine/book.js";
 import { CLASS, classOf, levelOf } from "../engine/classes.js";
 import { isHelper } from "../engine/config.js";
+import { playerOf } from "../engine/helper_aim.js";
+import { blame } from "../engine/hits.js";
 import { newItem } from "../engine/lore.js";
 import { warn } from "../engine/notify.js";
 import { isPlayer, takeHeld } from "../engine/player.js";
@@ -14,9 +16,9 @@ import { gain } from "./side.js";
 
 export const WORN_SCROLL = "mcrpg:worn_scroll", PARCHMENT = "mcrpg:parchment";
 const AHEAD = 5, STUDY_XP = 250;
-/** Mob -> chance. The five gate bosses and Old Strawjack always, witches and evokers now and then, when a player (or their summon) kills them. */
+/** Mob -> chance. The five gate bosses always, witches and evokers now and then, when a player (or their summon) kills them. */
 const BOSSES = new Set(["minecraft:breeze", "minecraft:elder_guardian", "minecraft:ender_dragon", "minecraft:wither", "minecraft:warden"]);
-const CHANCE = { "mcrpg:strawjack": 1, "minecraft:witch": 0.05, "minecraft:evocation_illager": 0.05, "minecraft:evoker": 0.05 };
+const CHANCE = { "minecraft:witch": 0.05, "minecraft:evocation_illager": 0.05, "minecraft:evoker": 0.05 };
 
 export function studyWorn(player) {
   const cls = classOf(player);
@@ -40,10 +42,23 @@ export function studyWorn(player) {
   return undefined;
 }
 
+/** Old Strawjack can be called as often as you like, so his sure scroll comes once every `days` Minecraft days for each player. In between it's this chance. */
+export const STRAWJACK = { days: 3, chance: 0.1 };
+const JACK_KEY = "mcrpg:jack_scroll";
+function jackGives(player) {
+  const now = world.getAbsoluteTime(), last = player.getDynamicProperty(JACK_KEY);
+  if (typeof last === "number" && now >= last && now - last < STRAWJACK.days * 24000) return Math.random() < STRAWJACK.chance;
+  player.setDynamicProperty(JACK_KEY, now);
+  return true;
+}
+
 world.afterEvents.entityDie.subscribe(({ deadEntity, damageSource }) => {
-  const typeId = deadEntity?.typeId, boss = BOSSES.has(typeId);
-  if (!boss && !(CHANCE[typeId] && Math.random() < CHANCE[typeId])) return;
-  const by = damageSource?.damagingEntity;
-  if (!boss && !isPlayer(by) && !(by && isHelper(by.typeId))) return;
+  const typeId = deadEntity?.typeId, jack = typeId === "mcrpg:strawjack";
+  if (!BOSSES.has(typeId)) {
+    if (!jack && !(CHANCE[typeId] && Math.random() < CHANCE[typeId])) return;
+    const by = blame(deadEntity, damageSource)?.damagingEntity;
+    if (!isPlayer(by) && !(by && isHelper(by.typeId))) return;
+    if (jack) { const player = isPlayer(by) ? by : playerOf(by); if (!player || !jackGives(player)) return; }
+  }
   attempt("worn scroll", () => { const l = deadEntity.location; deadEntity.dimension.spawnItem(newItem(WORN_SCROLL), { x: l.x, y: l.y + 0.5, z: l.z }); });
 });

@@ -20,7 +20,7 @@ const key = Object.keys(props).find((k) => String(props[k]).includes('"summoner"
 console.log("summoner level", C.levelOf(p, "summoner"));
 const forms = [];
 const keep = (r) => forms.push({ t: r.form.t, bd: r.form.bd, b: r.form.b, on: r.cells.map((c, i) => (!c.hidden && !c.on ? i : -1)).filter((i) => i >= 0) });
-const gs = B.newState("book"); gs.gfilter = "spell"; keep(B.renderGrimoire(p, gs));
+const gs = B.newState(); gs.gfilter = "spell"; keep(B.renderGrimoire(p, gs));
 gs.gsel = "summon_wisp"; keep(B.renderGrimoire(p, gs));
 gs.gsel = "thorn_guardian"; gs.tool = null; keep(B.renderGrimoire(p, gs));
 writeFileSync(process.argv[2], JSON.stringify(forms));

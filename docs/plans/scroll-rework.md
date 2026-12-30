@@ -173,7 +173,7 @@ What to change in the code. Paths start at behavior_pack/scripts/.
 **A. The kinds and the creative groups. Built.**
 - Give every skill in content/spells/ a `kind`. It replaces `armor: true`.
 - engine/config.js: HAND_ACTIONS, HOLD_ACTION, BOW_ACTIONS, CROSSBOW_ACTIONS and ARMOR_ACTIONS say which kinds each trigger takes.
-- engine/gear_edit.js `fitsGear` only knows weapon or armor. It has to know the trigger. Its callers: engine/arcane_table.js (`refusal`) and engine/weapon_screen.js.
+- engine/gear_edit.js `fitsGear` only knows weapon or armor. It has to know the trigger. Its callers: engine/arcane_table.js (`refusal`) and engine/weapon_screen.js (gone since 0.61.0: its rules are in gear_edit.js).
 - engine/gear.js: when a saved loadout is read, a scroll that no longer fits goes to `orphans`. `returnGearOrphans` already gives those back.
 - engine/facts.js for the "Goes on" line, which the lore and the Grimoire share. behavior_pack/item_catalog/crafting_item_catalog.json and the .lang files for the groups.
 - Tests: t_kinds.mjs, and tools/anywhere.mjs for tests that put a skill on any trigger. Also t_hitmob, t_armor, t_table, t_lore, t_rb, t_scrolls026 to 028.
@@ -186,7 +186,7 @@ What to change in the code. Paths start at behavior_pack/scripts/.
 
 **C. Main and sub scrolls. Built** for the Mage.
 - engine/cast.js: `runChain` casts the steps in order, `castSpell` casts one. A flow rune can already move the rest of the chain to where a skill hit (`continueFrom`).
-- engine/runes.js `chainPrice` works out the price, and engine/weapon_screen.js `priceOf` shows it at the table.
+- engine/runes.js `chainPrice` works out the price, and engine/gear_edit.js `priceOf` shows it at the table.
 - Every skill needs an answer to "what am I as a sub?". The Mage's have one. Summons aren't thought through yet: for the Summoner, the Necromancer and the Ranger.
 - Tests: t_subs, t_runes, t_runes2, t_spells, t_rb.
 

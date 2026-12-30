@@ -167,12 +167,20 @@ const busy = () => { const p = fresh("mage", { 0: it(STAFF), 9: S("firebolt", 5)
   q.location = { x: 500, y: 64, z: 0 }; tick(q); ok(!A.__test.sessions.size && !box.some(Boolean), "walked off: free, and empty"); }
 { const p = busy(); under = "minecraft:hopper"; tick(p); ok(!box.some(Boolean), "a hopper put under it: the pictures are gone at once"); ok(!use(p) && /hopper/.test(p.bar), p.bar); under = "minecraft:stone"; carts = [1]; ok(!use(p), "a hopper minecart too"); carts = []; ok(use(p), "gone: it opens"); }
 { const p = fresh("mage", { 0: it(WAND) }); p.isSneaking = true; ok(use(p) && !A.__test.sessions.size, "sneaking with an item: the item is used, no table"); }
+// ---- where a rune lands, and what's refused with a reason (moved here from the old table's tests in 0.60.0)
+{ const p = fresh("mage", { 0: it("mcrpg:wand") }); ["firebolt", "homing", "blink", "far_reach"].forEach((id, k) => { p.inv[10 + k] = S(id); }); const all = count(p); use(p); for (const k of [10, 11, 12, 13]) quickIn(p, k);
+  ok(list(p.inv[0], 0).startsWith("homing,firebolt,far_reach,blink") && count(p) === all, `Far Reach goes in front of the last skill it works on: ${list(p.inv[0], 0)}`); }
+{ const p = fresh("summoner", { 0: it("mcrpg:summoning_staff"), 10: S("summon_wolf"), 11: S("homing") }); const all = count(p); use(p); quickIn(p, 10); quickIn(p, 11);
+  ok(list(p.inv[0], 0).startsWith("summon_wolf,,") && /does nothing on Summon Spirit Wolf/.test(name(50)) && count(p) === all, `Homing on a summon comes back: ${name(50)}`); }
+{ const p = fresh("fighter", { 0: it("minecraft:diamond_sword"), 10: S("fire_seal"), 11: S("frost_seal") }); const all = count(p); use(p); quickIn(p, 10); quickIn(p, 11);
+  ok(list(p.inv[0], SEALS) === "fire_seal,," && /One imbue seal per item: take Fire Seal out first/.test(name(50)) && count(p) === all, `a second imbue seal comes back: ${name(50)}`); }
+
 // ---- someone else's gear, and what a smaller item no longer holds
 { const p = fresh("mage", { 0: it(WAND), 3: it(STAFF) }), d = load(p.inv[0]); d.owner = "x"; d.ownerName = "Sam"; d.seals[0] = "fire_seal"; G.writeGear(p.inv[0], d); use(p); ok(name(0) === "Archmage Staff" && says(45, T.locked), "a wand bound to someone else: the next piece"); press(p, T.bag); ok(name(0) === "Archmage Staff" && /Bound to Sam/.test(name(50)), name(50)); quickIn(p, 0); ok(p.inv[0]?.typeId === WAND && name(0) === "Archmage Staff", "and it won't go on by hand"); }
 { const p = fresh("mage", { 0: it("mcrpg:wand") }); p.inv[0].setDynamicProperty("mcrpg:gear", JSON.stringify({ v: 1, binds: { use: ["firebolt", 0, 0, 0, "gust"], hurt: ["blink"] }, seals: [] })); const all = count(p); use(p); ok(p.inv.some((s) => real(s) && s.typeId === typeIdOf("gust")) && p.inv.some((s) => real(s) && s.typeId === typeIdOf("blink")) && count(p) === all, `scrolls in places it no longer has come back to you, once: ${all} ${count(p)}`); }
 
 // ---- an old table
-{ const p = fresh("mage", { 0: it(WAND) }); const old = table(0); let now; const d2 = { ...dim, setBlockType: (l, t) => { if (t !== "minecraft:air") now = table(SLOTS); }, getBlock: () => now }; old.dimension = d2; ok(A.renew(old, p) && /chest now/.test(p.bar), p.bar); const none = table(0); none.dimension = { ...dim, setBlockType() {}, getBlock: () => none }; ok(!A.renew(none, p), "a Minecraft without block slots: the old screens stay"); }
+{ const p = fresh("mage", { 0: it(WAND) }); const old = table(0); let now; const d2 = { ...dim, setBlockType: (l, t) => { if (t !== "minecraft:air") now = table(SLOTS); }, getBlock: () => now }; old.dimension = d2; A.renew(old, p); ok(now && /chest now/.test(p.bar), p.bar); now = undefined; A.renew(block, p); ok(!now, "a table that has its slots is left alone"); }
 
 // ---- thousands of random moves, every class: nothing lost, nothing doubled
 let seed = +(process.env.SEED ?? 7); const rnd = (n) => { seed = (seed * 1103515245 + 12345) % 2147483648; return Math.floor((seed / 2147483648) * n); };

@@ -1,6 +1,6 @@
 # Runebound backlog
 
-Up to date for version 0.60.0. This is the only backlog: every session reads and changes it here.
+Up to date for version 0.61.0. This is the only backlog: every session reads and changes it here.
 
 **How to update it:** pull first, then move or edit the row in the same commit as the work. John decides the order, and nothing gets built from here until he says so. New ideas from him go under Next. Numbers in brackets are the version's note in `docs/notes/`.
 
@@ -33,28 +33,7 @@ Up to date for version 0.60.0. This is the only backlog: every session reads and
 
 ## Found in the audit (December 30, 2026)
 
-Bugs and gaps from a read of the code, checked again in 0.55.0. **High:** players lose something for good. **Medium:** something works wrong in play or in the tools. **Low:** small, or can't happen yet. Nothing here is started.
-
-| Importance | Item | What goes wrong | Smallest fix |
-| --- | --- | --- | --- |
-| **High** | Soulbound gear is lost if you quit on the death screen | The seal takes the gear off the ground and keeps it only in memory until you respawn. Leaving clears that memory, so the item is gone. Happened in the mock game (`engine/seals.js` onPlayerDeath, `events/life.js` playerLeave) | When the player leaves, drop the waiting gear where they died, before `forget()`. Also test closing the whole world on the death screen: this may not cover it |
-| **Medium** | Wounded mobs heal when they load again | The game also sends `entitySpawn` for a mob that loads back in, and `growMob` then fills its health. From level 11 on, walking away and coming back undoes a fight. The healing happened in the mock game (`events/life.js`, `engine/levels.js` growMob) | Skip `growMob` when the event's `cause` is `Loaded` |
-| **Medium** | Mobs that burn to death give you nothing | A death by fire names no player, so there is no XP, no "Kill a mob" trigger and no Worn Scroll, also from Old Strawjack. Happened in the mock game; that Minecraft names nobody isn't confirmed (`events/life.js` creditOf and killerOf, `skills/worn.js`) | Remember which player last hurt a mob, and give them the kill if it dies within a few seconds |
-| **Medium** | The pitchfork's crow hurts your own summons and pets | It hurts whatever it touches first, except players: a summoned wolf, a tamed wolf and a villager each lost 3 health in the mock game (`mobs/pitchfork.js`) | Skip friends with `isFriend` (`engine/helper_aim.js`), and villagers |
-| **Medium** | Skills hurt Strawjack while he is a flock of crows | The game blocks damage then, but quick skills take health directly: 8 hits took 30 of his 160 in the mock game (`engine/hits.js` takeHealth) | `takeHealth` does nothing while his `mcrpg:state` is 2 |
-| **Medium** | Strawjack can be called endlessly for Worn Scrolls | A call costs a pumpkin and a hay bale, and he gives back 1 to 3 bales and always a Worn Scroll. Those teach 140 hidden skills (`mobs/strawjack.js`, `skills/worn.js`) | John decides. Idea: the sure scroll once every few Minecraft days for each player, a small chance after that |
-| **Medium** | The test run reports success when a test fails | `tools/runall.sh` prints the failure but ends with exit code 0, and `tools/pack.py` doesn't run it, so a broken version can be zipped | End with exit code 1 if anything failed, and run it from pack.py |
-| **Low** | The old Arcane Table screens can't be reached | They only open if the game can't give the table slots, and a game that old can't load the table. The rules for placing scrolls exist twice because of them (`engine/stand_screen.js`, parts of `weapon_screen.js`, `gear_edit.js` and `book_screen.js`) | Delete them, about 250 lines. Keep what the chest and the Grimoire use, and change the tests that use them |
-| **Low** | Skills also send the pitchfork's crows | The text says one hit in four, but a Fighter skill's hits count too: 200 of them sent 47 crows in the mock game (`mobs/pitchfork.js`) | Send them only where `events/damage.js` knows it was a swing (`swungNow`). First check that a spear jab counts as one |
-| **Low** | Crows over a grave can be farmed | Killed ones are replaced within seconds: 30 in a minute in the mock game, for feathers (`mobs/crow.js` vigil) | Make them once per death |
-| **Low** | The add-on allows Minecraft versions that are too old | The manifests say 1.21.130, but the Arcane Table, Kitchen Counter and Scribing Desk use format 1.26.20. Not tried on an old version | Set `min_engine_version` to 1.26.20 |
-
-Not in this repo: the mob, armor and item skill. John's other session has those files.
-
-| Importance | Item | What goes wrong | Smallest fix |
-| --- | --- | --- | --- |
-| **Low** | The skill's motion check gives false alarms | It counts flat smoke as a solid part and reports turns too big (`scripts/anim_tool.py` check). It no longer misses clipping: the skill has a check for that since v25 | Leave out flat sheets and measure the real turn |
-| **Low** | The same helper code exists two or three times | Older examples have their own copies, so a fix in one doesn't reach the others | Import them from the skill's `scripts/` folder |
+Nothing open. Every row about the add-on is fixed in 0.61.0 (three of them in 0.60.0): [docs/notes/0.61.0.md](docs/notes/0.61.0.md). The two about the mob, armor and item skill, which isn't in this repo, are in version 32 of that skill, from John's other session.
 
 ## On hold
 
@@ -78,6 +57,7 @@ The tests pass for all of these, but only John can say if they work in Minecraft
 | Old Strawjack | "add it to runebound": the scarecrow mini boss, found at night in plains or called with a pumpkin on a hay bale (0.55.0) | The fight itself worked in his test pack. With Runebound: if it is a good fight at level 5 with scrolls and seals, and if he drops the Worn Scroll |
 | Strawjack's Pitchfork | Held in both hands like the scythe, jabs like the spear, sends crows (0.55.0). No Hold for now (`noHold` in `RELICS`), because a use time may change its jab | If it still looks right with Runebound on, if scrolls on Hit a mob and combos go off with the jab, and if the scythe and the others still look the same. If the jab works, ask if it needs Hold too |
 | Wild crows | Flee, warn of monsters, steal shiny things, remember who feeds them, circle over your last death (0.55.0) | Feeding (hearts or smoke), gifts, theft and the circling. Fear and flight worked in his test pack |
+| The audit fixes | "do all the audit fixes in the backlog" (0.61.0). He was away, so some choices are ours: a sure Worn Scroll from Strawjack once every 3 Minecraft days, 1 in 10 in between, and the pack now asks for Minecraft 26.70 | **First:** if the pitchfork still sends crows, because that fix depends on how Minecraft reports a jab. If the pack loads with nothing about the minimum version. If Soulbound gear is there once, with its enchantments, after quitting on the death screen. If a mob that burns to death gives XP, and a wounded one is still wounded when you come back (above level 10). If every 3 days feels right |
 | Stronger imbue seals | "The imbued seals feel underwhelming", then "do both" and "All 4": 20 seconds, more damage, a burst every 4th hit, kills add time, hits refill it, your swings leave a trail, and one last burst at the end. The Ranger can use them now: look up and draw (0.60.0) | If the bursts stand out on the TV and the phone, if the trail hides anything in first person, if looking up and drawing works with a bow, if launched mobs take the fall, and if Storm is too strong |
 | Blink goes through plants | "Tp through grass is what i mean": Blink and seven others no longer take grass, flowers and crops for a wall, and they work from paths, slabs and snow (0.59.0) | If Blink takes you through tall grass and along a village path |
 | Choppy weapon swings | "The hammer, sabre, great axe, dagger and scythe's hits look like they're moving at 2fps", in first and third person (0.57.0). Those five no longer use keyframes, like the Amethyst Sword and the pitchfork, which were smooth (0.58.0). The cause is likely, not proven | If all five are smooth now, in both views. If not, 0.58.0 names what to look at next |

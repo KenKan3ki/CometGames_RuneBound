@@ -205,7 +205,8 @@ function vigil() {
     if (!near.length || [...air.values()].some((f) => f.ring === d)) continue;
     try {
       const mine = dim.getEntities({ type: CROW, location: { x: d.x, y: d.y, z: d.z }, maxDistance: 60 }).filter((e) => !air.get(e)?.ring).slice(0, LIFE.ringCrows);
-      while (mine.length < LIFE.ringCrows) { const a = mine.length * 2.1; mine.push(dim.spawnEntity(CROW, { x: d.x + Math.cos(a) * 20, y: d.y + LIFE.ringUp + 6, z: d.z + Math.sin(a) * 20 })); }
+      while (!d.called && mine.length < LIFE.ringCrows) { const a = mine.length * 2.1; mine.push(dim.spawnEntity(CROW, { x: d.x + Math.cos(a) * 20, y: d.y + LIFE.ringUp + 6, z: d.z + Math.sin(a) * 20 })); }
+      if (!d.called) { d.called = true; saveDeaths(); }           // once for each death: killed ones are not replaced
       for (const e of mine) system.runTimeout(() => { if (!e.isValid) return; const f = air.get(e); e.triggerEvent("mcrpg:stay"); if (f) { f.ring = d; f.goal = undefined; f.phase = "ring"; } else takeOff(e, { ring: d }); }, 2);
     } catch { /* not loaded yet: again later */ }
   }

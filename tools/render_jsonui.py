@@ -14,8 +14,7 @@ Z = 4
 DJ = "/usr/share/fonts/truetype/dejavu/"
 UI = json.load(open(os.environ.get("UI_JSON") or os.path.join(RP, "ui", "spellbook_form.json")))
 SCREEN = tuple(int(v) for v in os.environ.get("SCREEN", "0x0").split("x"))
-FLAGS = {"§s§p§b§k§r": "book_screen", "§s§p§e§d§r": "editor_screen", "§s§p§g§m§r": "grimoire_screen", "§s§p§s§t§r": "stand_screen",
-         "§s§p§c§l§r": "class_screen", "§s§p§w§p§r": "weapon_screen", "§s§p§s§c§r": "stats_screen"}
+FLAGS = {"§s§p§g§m§r": "grimoire_screen", "§s§p§c§l§r": "class_screen", "§s§p§s§c§r": "stats_screen"}
 MC = dict(zip("0123456789abcdefg", ["000000", "0000AA", "00AA00", "00AAAA", "AA0000", "AA00AA", "FFAA00", "AAAAAA",
                                      "555555", "5555FF", "55FF55", "55FFFF", "FF5555", "FF55FF", "FFFF55", "FFFFFF", "DDD605"]))
 _fonts = {}

@@ -281,23 +281,15 @@ export const heldCostMult = (mana, tool, typeId) => (mana ? TOOLS[tool].manaMult
  */
 export const BOOK_UI = {
   // cards1 / cards2: title marks; the Grimoire page makes room for one or two rows of number cards
-  flags: { grimoire: "§s§p§g§m§r", stand: "§s§p§s§t§r", cls: "§s§p§c§l§r", wp: "§s§p§w§p§r", stats: "§s§p§s§c§r", cards1: "§v§u§r", cards2: "§v§v§r" },
+  flags: { grimoire: "§s§p§g§m§r", cls: "§s§p§c§l§r", stats: "§s§p§s§c§r", cards1: "§v§u§r", cards2: "§v§v§r" },
   focus: "§z",                   // 0.15.0: the screen reopens with the controller cursor on the button carrying this
   empty: "§q",
   tip: "§t",                     // marks button text that has a hover tooltip (item cells)
   still: "§w",                   // 0.3.1: a cell with nothing to do when pressed; drawn without the button (not clickable)
   newFlag: "§n",                 // 0.16.0: an item cell with a small NEW badge (found but not opened yet)
   state: { normal: "§i", valid: "§j", dim: "§h", selected: "§p" },
-  // cls = the Class Table, stand = the Arcane Table's first screen, wp = one piece of gear (triggers + circle + bag),
-  // grim = the Grimoire, stats = your stats
+  // cls = the Class Table, grim = the Grimoire, stats = your stats
   cls: { tiles: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], head: 10, detail: 11, rows: [12, 13, 14, 15], desc: 16, open: 17, icon: 18, stats: 19, count: 20 },
-  wp: { triggers: [0, 1, 2, 3, 4], badges: [5, 6, 7, 8, 9], head: 10, rhead: 11, rmana: 12, medal: 13, medalBadge: 14,
-    ring4: [15, 16, 17, 18], ring6: [19, 20, 21, 22, 23, 24], ring8: [25, 26, 27, 28, 29, 30, 31, 32],
-    seal1: [33], seal2: [34, 35], seal3: [36, 37, 38], seal4: [39, 40, 41, 42],
-    barA: 43, barB: 44, bagHead: 45, takeAll: 46, undo: 47, bag: [48, 49, 50, 51, 52, 53, 54, 55, 56, 57], empty: 58,
-    msg: 59, back: 60, grimoire: 61, icon: 62,
-    // 0.15.1: each trigger row's slots as beads, 8 per row
-    beads: Array.from({ length: 5 }, (_, r) => Array.from({ length: 8 }, (_, j) => 63 + r * 8 + j)), count: 103 },
   grim: { cats: [0, 1, 2, 3, 4], head: 5, detail: 6, tools: [7, 8, 9, 10, 11], stats: [12, 13, 14], toList: 15, info: 16, bar: 17,
     tiles: Array.from({ length: 20 }, (_, i) => 18 + i), prev: 38, pageNo: 39, next: 40, hint: 41, back: 42, icon: 43, yourStats: 44,
     stats2: [45, 46, 47], turn: 48, party: 49, orders: 50, count: 51 },
@@ -305,12 +297,4 @@ export const BOOK_UI = {
   stats: { tabs2: [0, 1], tabs3: [2, 3, 4], tiles: [5, 6, 7, 8, 9, 10, 11, 12, 13, 14], bars: [15, 16, 17, 18, 19, 20, 21, 22, 23, 24],
     list: [25, 26, 27, 28, 29, 30], listBars: [31, 32, 33, 34, 35, 36], detail: 37, xp: 38, small: [39, 40, 41, 42, 43, 44], wide: [45, 46, 47],
     prev: 48, pageNo: 49, next: 50, back: 51, icon: 52, count: 53 },
-  stand: {
-    cards: [0, 1, 2, 3, 4], head: 5, tierHead: 6, tiers: [7, 8, 9, 10],
-    detail: 11, rows: [12, 13, 14, 15], badges: [16, 17, 18, 19], seals: 20,
-    open: 21, glyph: 22, icon: 23, empty: 24,
-    count: 25,
-  },
-  /** The price bar's picture: of 10 pips, how many are paid, over what you can hold, and (unused) a preview. */
-  manaBar: (full, over, ghost) => `textures/spellbook/book/mana/b${full}_${over}_${ghost}`,
 };

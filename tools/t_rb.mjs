@@ -9,7 +9,7 @@ const G = await import("./s/engine/gear.js");
 const { castAction } = await import("./s/engine/cast.js");
 const { BOOK_UI } = await import("./s/engine/config.js");
 const { st } = await import("./s/engine/state.js");
-const B = await import("./s/engine/book_screen.js");
+const E = await import("./s/engine/gear_edit.js");
 const CS = await import("./s/engine/class_screen.js");
 const HUD = await import("./s/engine/hud.js");
 await import("./s/engine/hud_source.js").then((m) => m.useSpellBookHud());
@@ -93,31 +93,10 @@ props["mcrpg:prog"] = JSON.stringify({ mage: { lvl: 5, xp: 0 }, fighter: { lvl: 
 ok(C.resMax(p, "mage") === 120 && C.resMax(p, "fighter") === 6, "max mana +5 per Mage level, +1 action at Fighter level 5 and 10");
 props["mcrpg:prog"] = JSON.stringify({ mage: { lvl: 1, xp: 0 }, fighter: { lvl: 1, xp: 0 } });
 
-// ---- Table rules
-const BS = B.__test;
-const sNew = BS.newState("table"); sNew.ref = { part: "hand", id: G.gearAt(p, "hand").id, typeId: "mcrpg:wand" }; sNew.view = "use";
-for (const [id, n] of [["lunge", 1], ["firebolt", 1], ["meteor", 1], ["empower", 1]]) container.addItem(new ItemStack("mcrpg:" + id, n));
-const ed = BS.renderWeapon(p, G.gearAt(p, "hand"), sNew);
-const names = ed.cells.filter((c) => c?.text && /mcrpg_|elem\//.test(c.icon ?? "")).map((c) => c.text).join("|");
-console.log("   list:", names.replace(/\n/g, " ").slice(0, 200));
-ok(names.includes("Firebolt") && names.includes("Empower") && !names.includes("Lunge") && names.includes("Meteor"), "wand Right-click list: Mage scrolls (Meteor too, 0.24.1) and general runes only (no Lunge)");
-sNew.view = "hold";
-const ed2 = BS.renderWeapon(p, G.gearAt(p, "hand"), sNew);
-ok(ed2.cells.some((c) => c?.text?.includes("Meteor")), "Meteor shows on the Hold trigger");
-const gearForm = BS.renderWeapon(p, G.gearAt(p, "hand"), { ...BS.newState("table"), ref: sNew.ref, view: "use" });
-ok(gearForm.form.t.startsWith(BOOK_UI.flags.wp) && BOOK_UI.wp.triggers.slice(0, 5).every((k) => gearForm.cells[k]?.on) && gearForm.cells.some((c) => c?.text?.startsWith("Hold")), "the wand's screen has 4 trigger buttons, Hold included, and Seals");
-// 0.15.0: one press puts a scroll in the next free slot; the cursor stays on that scroll
-const sAdd = { ...BS.newState("table"), ref: sNew.ref, view: "use" };
-const g0 = G.gearAt(p, "hand").data.binds.use.filter(Boolean).length;
-let fw = BS.renderWeapon(p, G.gearAt(p, "hand"), sAdd);
-const fbCell = fw.cells.find((c) => c?.key === "b:firebolt");
-sAdd.focus = { key: fbCell.key, alt: fbCell.alt }; fbCell.on();
-ok(G.gearAt(p, "hand").data.binds.use.filter(Boolean).length === g0 + 1 && G.gearAt(p, "hand").data.binds.use.includes("firebolt"), `one press on Firebolt binds it (${sAdd.msg})`);
-fw = BS.renderWeapon(p, G.gearAt(p, "hand"), sAdd);
-ok(fw.cells.filter((c) => c.focus).length === 1, "after a press the screen marks exactly one button for the cursor");
-const slotCell = fw.cells.find((c) => c?.key?.startsWith("s:") && c.icon?.includes("firebolt"));
-slotCell.on();
-ok(!G.gearAt(p, "hand").data.binds.use.includes("firebolt"), `pressing the filled slot gives Firebolt back (${sAdd.msg})`);
+// ---- Table rules (what the Arcane Table does with them: t_table.mjs)
+const wd = G.gearAt(p, "hand").data, fits = (id, on) => E.fitsGear(reg.get(id), wd, on);
+ok(["firebolt", "meteor", "empower"].every((id) => fits(id, "use")) && !fits("lunge", "use"), "a wand's Right-click takes Mage scrolls (Meteor too, 0.24.1) and general runes only (no Lunge)");
+ok(fits("meteor", "hold") && G.actionsOf("hand", "mcrpg:wand").map((a) => a.id).join() === "use,use_sneak,hit_mob,hold", "the wand has 4 triggers, Hold included, and Meteor fits on Hold");
 
 // ---- Class screen: first start gives the basic scroll
 delete props["mcrpg:class"]; delete props["mcrpg:started"]; delete props["mcrpg:prog"];
@@ -129,6 +108,7 @@ await CS.openFirstStart(p);
 const after = inv.filter((x) => x?.typeId === "mcrpg:lunge").reduce((t, x) => t + x.amount, 0);
 ok(log.first.t.startsWith(BOOK_UI.flags.cls) && log.first.b.length === S.count, "first-start screen uses the class layout with all its buttons");
 ok(C.classOf(p) === "fighter" && C.hasStarted(p) && after === before + 1, "Start as Fighter: class set, one Lunge scroll given");
+inv.fill(undefined);   // room for the scrolls a Mage is taught (every skill is level 1 here)
 answers.push(S.tiles[0]); answers.push(S.open);
 await CS.openClassTable(p);
 ok(C.classOf(p) === "mage" && inv.filter((x) => x?.typeId === "mcrpg:arcane_bolt").length === 0, "Class Table swap to Mage gives no extra scroll");

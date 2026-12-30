@@ -31,9 +31,6 @@ function roleLines(def) {
   return [`§5${ROLE_NAME[def.role] ?? "Spell"} spell.§r${sameEverywhere(def) ? " Works the same on any tool or armor." : ""}`];
 }
 
-/** Shorten a text to `max` letters. */
-export const shorten = (t, max) => (t.length > max ? `${t.slice(0, max - 1).trimEnd()}…` : t);
-
 /** The skills a rune works on, by name. */
 function skillsFor(def) {
   const names = all().filter((s) => s.type === "spell" && runeFits(def, s)).map((s) => s.name);

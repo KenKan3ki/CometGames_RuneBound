@@ -1,10 +1,10 @@
-// The rune rules one by one: costs as John agreed them, copies that really hurt twice, runes between skills, and where the weapon
-// screen puts a rune. Run: sh run_node.sh t_runes2.mjs
+// The rune rules one by one: costs as John agreed them, copies that really hurt twice, and runes between skills. Where the Arcane Table
+// puts a rune: t_table.mjs. Run: sh run_node.sh t_runes2.mjs
 process.env.RUNES_KEEP = "1"; process.argv[2] = "none";
 const { play, sum } = await import("./t_runes.mjs");
 import { ItemStack, addMob, addPlayer, newWorld, run, system } from "./runesim.mjs";
 const { get, all } = await import("./s/engine/registry.js"), C = await import("./s/engine/classes.js"), G = await import("./s/engine/gear.js"), R = await import("./s/engine/runes.js");
-const { castAction } = await import("./s/engine/cast.js"), { st } = await import("./s/engine/state.js"), B = (await import("./s/engine/book_screen.js")).__test;
+const { castAction } = await import("./s/engine/cast.js"), { st } = await import("./s/engine/state.js");
 let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log("FAIL", m); } else console.log("ok  ", m); };
 const cost = (list, cls) => R.chainPrice(list, { res: C.CLASS[cls].res }).cost, S = (id) => get(id);
 // ---- the cost list of Dec 24
@@ -63,27 +63,4 @@ const bp = await play(S("leap_slam"), [S("blood_price")], "group"); ok(bp.paid =
 const at = await play(S("firebolt"), [S("attune")], "next"), a0 = await play(S("firebolt"), [], "next"); ok(at.after[0] < a0.after[0], `Attune: Frost Nova right after costs ${at.after[0]}, not ${a0.after[0]}`);
 const ex = await play(S("smite"), [S("exorcism")], "weak2"), gr = await play(S("bone_spear"), [S("grave_gift")], "kill", { ticks: 60 });
 ok(gr.log.some((l) => /^risen/.test(l[1]) && l[2] === "spawn"), "Grave Gift: the mob it kills gets up as a risen");
-// ---- the weapon screen puts a rune in front of the skill it works on
-{
-  const w = newWorld(), p = addPlayer("me"); p.dp["mcrpg:class"] = "mage"; p.dp["mcrpg:prog"] = "{}"; p.inv[0] = new ItemStack("mcrpg:wand");
-  for (const id of ["firebolt", "blink", "homing", "empower", "twin", "far_reach"]) p.inv.splice(p.inv.findIndex((x) => !x), 1, new ItemStack(`mcrpg:${id}`, 3));
-  const g = G.gearAt(p, "hand"); G.saveGear(p, { part: "hand", typeId: "mcrpg:wand" }, g.data);
-  const s = B.newState("table"); s.ref = { part: "hand", id: G.gearAt(p, "hand").id, typeId: "mcrpg:wand" }; s.view = "use";
-  const press = (id) => { const f = B.renderWeapon(p, G.gearAt(p, "hand"), s); const c = f.cells.find((x) => x?.key === `b:${id}`); s.msg = ""; c.on(); return G.gearAt(p, "hand").data.binds.use.filter(Boolean).join(" "); };
-  press("firebolt"); const a = press("homing"); ok(a === "homing firebolt", `Firebolt, then Homing: the rune goes in front (${a}) "${s.msg}"`);
-  G.gearAt(p, "hand"); const before = G.gearAt(p, "hand").data.binds.use.join();
-  const slots = G.gearAt(p, "hand").data.size.slots; console.log("   slots on a wand:", slots);
-  const b = press("blink"); ok(b === "homing firebolt blink", `then Blink goes last (${b})`);
-  const c = press("far_reach"); ok(c === "homing firebolt far_reach blink", `Far Reach goes in front of the last skill it works on (${c}) "${s.msg}"`);
-  const f = B.renderWeapon(p, G.gearAt(p, "hand"), s); console.log("   cost line:", f.cells.map((x) => x?.text).find((x) => /§8 of /.test(x ?? "")));
-}
-{
-  const w = newWorld(), p = addPlayer("me"); p.dp["mcrpg:class"] = "summoner"; p.dp["mcrpg:prog"] = "{}"; p.inv[0] = new ItemStack("mcrpg:summoning_staff");
-  p.inv[1] = new ItemStack("mcrpg:summon_wolf", 2); p.inv[2] = new ItemStack("mcrpg:homing", 2);
-  G.saveGear(p, { part: "hand", typeId: "mcrpg:summoning_staff" }, G.gearAt(p, "hand").data);
-  const s = B.newState("table"); s.ref = { part: "hand", id: G.gearAt(p, "hand").id, typeId: "mcrpg:summoning_staff" }; s.view = "use";
-  for (const id of ["summon_wolf", "homing"]) { const f = B.renderWeapon(p, G.gearAt(p, "hand"), s); f.cells.find((x) => x?.key === `b:${id}`).on(); }
-  ok(G.gearAt(p, "hand").data.binds.use.filter(Boolean).join() === "summon_wolf" && /does nothing on Summon Spirit Wolf/.test(s.msg), `Homing on a summon is refused: "${s.msg}"`);
-  console.log(B.describe(get("homing")).join("\n")); console.log(B.describe(get("tempo")).join("\n"));
-}
 console.log(bad ? `${bad} FAILED` : "all passed"); process.exit(bad ? 1 : 0);

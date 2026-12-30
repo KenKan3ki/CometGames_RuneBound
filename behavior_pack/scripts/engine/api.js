@@ -31,7 +31,7 @@ import { hostile, jobXp, masteryOf } from "./levels.js";
 import { hitWithElement } from "./elements.js";
 import { imbueHit } from "./imbue.js";
 import { runHook, runeBoost } from "./runes.js";
-import { noteHit, signal, skillHurt, takeHealth, took, wasJustHit } from "./hits.js";
+import { noteHit, signal, skillHurt, struckBy, takeHealth, took, wasJustHit } from "./hits.js";
 import { kit } from "./skill_kit.js";
 
 /** What the runes on a summoning skill give the minion or risen it calls (Empower, Pack, Lasting, Lifebond, Second Life). */
@@ -406,7 +406,7 @@ const Ctx = {
   },
   isMarked(e) { return (marks.get(e.id) ?? 0) > system.currentTick; },
   /** @this {SpellCtx & Record<string, any>} */
-  burn(e, seconds) { try { e.setOnFire(seconds, true); } catch { /* fireproof */ } },
+  burn(e, seconds) { try { if (e.setOnFire(seconds, true) !== false) struckBy(e, this.player); } catch { /* fireproof */ } },
   /** @this {SpellCtx & Record<string, any>} */
   // 0.21.1: effects a spell gives a player (Haste, Resistance...) show no swirl of particles around them;
   // mobs keep theirs, so you can still see which ones are slowed or poisoned.

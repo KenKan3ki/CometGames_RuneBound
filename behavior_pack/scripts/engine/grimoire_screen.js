@@ -71,12 +71,11 @@ function grid(cells, player, st, found) {
   st.partySaid = undefined;
 }
 
-/** Back (from a page to the list or to your stats, from the list to your gear at the Arcane Table), the party switch and Your stats. */
+/** Back (from a page to the list or to your stats), the party switch and Your stats. */
 function header(cells, player, st) {
   const back = (on) => { cells[G.back] = { text: "Back", key: "back", on }; };
   if (st.gsel && st.gfrom === "stats") back(() => { const id = st.gsel; Object.assign(st, { gsel: null, gfrom: null, view: "stats", focus: { key: `k:${id}` } }); });
   else if (st.gsel) back(() => { st.gsel = null; });
-  else if (st.mode === "table") back(() => { st.view = st.gback ?? "seals"; st.focus = { key: "grimoire" }; });
   cells[G.yourStats] = { text: "Your stats", key: "stats", on: () => { Object.assign(st, { view: "stats", sback: "grimoire", gsel: null, gfrom: null, focus: null }); } };
   const cls = classOf(player);
   if (cls === "summoner" || cls === "necromancer") cells[G.orders] = { text: `Summons: ${ORDERS[orderOf(player)].short}`, key: "orders", on: () => { st.partySaid = `§8${ORDERS[nextOrder(player, helpersOf(player))].says}`; } };   // orders.js

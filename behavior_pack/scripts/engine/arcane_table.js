@@ -18,13 +18,12 @@ import { CLASS, weaponClassOf } from "./classes.js";
 import { ARCANE_TABLE, CHARGES } from "./config.js";
 import { markSeen, noteFound } from "./found.js";
 import { actionsOf, allGear, equippedGear, gearName, putGear, sealsOf } from "./gear.js";
-import { fitsGear, kindRefusal } from "./gear_edit.js";
+import { fitsGear, idleSlots, kindRefusal, priceOf, subHere } from "./gear_edit.js";
 import { glyphMode } from "./glyphs.js";
 import { newItem } from "./lore.js";
 import { warn } from "./notify.js";
 import { get, idOfType, typeIdOf } from "./registry.js";
 import { SHAPE_NAME, runeFits, runeForClass } from "./runes.js";
-import { idleSlots, priceOf, subHere } from "./weapon_screen.js";
 
 const range = (from, n) => Array.from({ length: n }, (_, i) => from + i);
 export const ROW = 8, SEALS = 4;   // slots in a trigger's row; the fifth row is the seals
@@ -330,15 +329,13 @@ export function tickTables() {
 }
 system.runInterval(tickTables, 1);
 
-/** A table from before 0.45.0 has no slots: put it down again in the same place. Returns false if this Minecraft can't give it slots. */
+/** A table from before 0.45.0 has no slots: put it down again in the same place. */
 export function renew(block, player) {
-  if (boxOf(block)) return true;
+  if (boxOf(block)) return;
   const { location, dimension } = block;
   dimension.setBlockType(location, "minecraft:air");
   dimension.setBlockType(location, ARCANE_TABLE);
-  if (!boxOf(dimension.getBlock(location))) return false;
   warn(player, "The Arcane Table is a chest now. Open it again.");
-  return true;
 }
 /** Before the game opens the table: may it? */
 export function onUse(ev) {

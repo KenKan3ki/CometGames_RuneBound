@@ -1,10 +1,11 @@
-"""python3 pack.py version: bump, copy src, drop extra PNG chunks (pixels untouched), zip, verify."""
+"""python3 pack.py version: run every test, bump, copy the packs, drop extra PNG chunks (pixels untouched), zip, verify."""
 import os,sys,re,json,struct,shutil,zipfile,collections;from pathlib import Path;from PIL import Image
-R=Path(os.environ.get('RB_ROOT',Path(__file__).resolve().parent.parent));v=sys.argv[1];n=[int(x) for x in v.split('.')];old=[0,60,0]
+R=Path(os.environ.get('RB_ROOT',Path(__file__).resolve().parent.parent));v=sys.argv[1];n=[int(x) for x in v.split('.')];old=[0,61,0]
+import subprocess
+if subprocess.run(['sh',str(R/'tools/runall.sh')]).returncode:sys.exit('NOT PACKED: a test failed (see above). Nothing was changed.')   # checks the screens' $variables too
 KEEP={b'IHDR',b'PLTE',b'tRNS',b'IDAT',b'IEND',b'gAMA',b'sRGB',b'cHRM',b'sBIT',b'bKGD',b'pHYs'}
 for p in('behavior_pack','resource_pack'):
     f=R/p/'manifest.json';s=f.read_text();s,k=re.subn(r'(\[\s*)%d,(\s*)%d,(\s*)%d(\s*\])'%tuple(old),lambda m:f'{m[1]}{n[0]},{m[2]}{n[1]},{m[3]}{n[2]}{m[4]}',s);json.loads(s);f.write_text(s);print(p,k)
-import subprocess;subprocess.run([sys.executable,str(Path(__file__).with_name('check_vars.py')),str(R/'resource_pack')],check=True)   # no zip with a $variable that nothing sets (0.43.1)
 D=Path('/tmp/w/rel');shutil.rmtree(D,ignore_errors=True)
 for p in('behavior_pack','resource_pack'):shutil.copytree(R/p,D/p)
 seen=collections.Counter();c=0

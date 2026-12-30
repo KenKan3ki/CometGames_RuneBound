@@ -5,7 +5,7 @@ import { ItemStack, addMob, addPlayer, newWorld, run, system, world } from "./ru
 await import("./s/main.js");
 const reg = await import("./s/engine/registry.js"), C = await import("./s/engine/classes.js"), G = await import("./s/engine/gear.js"), K = await import("./s/engine/config.js"), Q = await import("./s/engine/charge.js");
 const { castAction } = await import("./s/engine/cast.js"), { st, forget } = await import("./s/engine/state.js"), B = (await import("./s/engine/book_screen.js")).__test, E = await import("./s/engine/gear_edit.js");
-const { everySecond } = await import("./s/events/loops.js"), W = await import("./s/engine/weapon_screen.js");
+const { everySecond } = await import("./s/events/loops.js");
 let bad = 0; const ok = (c, m) => { if (!c) bad++; console.log(c ? "ok  " : "FAIL", m); };
 const WEAPON = { mage: "mcrpg:wand", fighter: "minecraft:iron_sword", vanguard: "minecraft:mace", barbarian: "minecraft:iron_axe", ranger: "minecraft:bow", rogue: "mcrpg:dagger", cleric: "mcrpg:sceptre", bard: "mcrpg:guitar", summoner: "mcrpg:summoning_staff", necromancer: "mcrpg:scythe" };
 const spells = reg.all().filter((d) => d.type === "spell"), CHEST = "minecraft:iron_chestplate";
@@ -100,5 +100,5 @@ await scene("bard", { hand: { hit_mob: ["song_of_valor"], use: ["discord"], hold
     for (const a of G.actionsOf(part, it.typeId)) for (const d of spells) { tries++; const may = (part === "chest" || d.cls === cls) && K.scrollGoes(d, a.id); if (E.fitsGear(d, data, a.id) !== may || (d.cls === cls && !E.kindRefusal(d, data, a.id) !== may)) off.push(`${d.id} on ${a.id}`); } }
   ok(!off.length, `${tries} tries: it goes on exactly where its kind says ${off.slice(0, 3)}`); }
 await scene("barbarian", { hand: { hit_mob: ["rend", "bone_crack"] } }); { const data = G.gearAt(p, "hand").data; ok(/2 Strike scrolls at most/.test(E.kindRefusal(reg.get("rend"), data, "hit_mob")) && /pick Hit a mob/.test(E.kindRefusal(reg.get("rend"), data, "use")) && /go on armor/.test(E.kindRefusal(reg.get("blood_taste"), data, "use")) && /only works on a button/.test(E.kindRefusal(reg.get("blood_price"), data, "hit_mob")), "and says why not"); }
-{ const x = W.priceOf(p, G.gearAt(p, "hand").data, "hit_mob", []); ok(x.cost === 0 && x.text === "every 5 hits", `the price line: ${x.text}`); }
+{ const x = E.priceOf(p, G.gearAt(p, "hand").data, "hit_mob", []); ok(x.cost === 0 && x.text === "every 5 hits", `the price line: ${x.text}`); }
 console.log(bad ? `${bad} FAILED` : "all passed"); process.exit(bad ? 1 : 0);

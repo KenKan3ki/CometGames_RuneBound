@@ -1,20 +1,13 @@
 // 0.16.0: the small button badge on each trigger's picture. The game says which input you used last
 // (controller, mouse and keyboard, touch) but not which brand of controller, so the badge style is a
-// setting on the Arcane Table (Auto picks PlayStation on a controller; Xbox players switch it once).
+// saved setting (Auto picks PlayStation on a controller). Its button was on the old Arcane Table screen: nothing changes it now.
 const KEY = "mcrpg:glyphs";
-export const GLYPH_MODES = ["auto", "ps", "xbox", "kb", "off"];
-export const GLYPH_NAME = { auto: "Auto", ps: "PlayStation", xbox: "Xbox", kb: "Keyboard", off: "No badges" };
+const GLYPH_MODES = ["auto", "ps", "xbox", "kb", "off"];
 
 /** @param {import("@minecraft/server").Player} player */
-export function glyphSetting(player) {
+function glyphSetting(player) {
   let v; try { v = player.getDynamicProperty(KEY); } catch { /* ignore */ }
   return GLYPH_MODES.includes(v) ? v : "auto";
-}
-/** @param {import("@minecraft/server").Player} player */
-export function nextGlyphSetting(player) {
-  const next = GLYPH_MODES[(GLYPH_MODES.indexOf(glyphSetting(player)) + 1) % GLYPH_MODES.length];
-  try { player.setDynamicProperty(KEY, next); } catch { /* ignore */ }
-  return next;
 }
 
 /** "ps" | "xbox" | "kb" | "off" for this player right now. */

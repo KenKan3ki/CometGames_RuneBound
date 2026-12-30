@@ -2,7 +2,7 @@
 import json, sys
 d = json.load(open(sys.argv[1])); forms = json.load(open(sys.argv[2]))
 BTN = {k for k, v in d.items() if isinstance(v, dict) and "common.button" in json.dumps(v)}
-FL = {"§s§p§b§k§r": "book_screen", "§s§p§e§d§r": "editor_screen", "§s§p§g§m§r": "grimoire_screen", "§s§p§s§t§r": "stand_screen", "§s§p§c§l§r": "class_screen", "§s§p§w§p§r": "weapon_screen", "§s§p§s§c§r": "stats_screen"}
+FL = {"§s§p§g§m§r": "grimoire_screen", "§s§p§c§l§r": "class_screen", "§s§p§s§c§r": "stats_screen"}
 def idx_map(scr):
     m = {}
     def walk(n, ci):

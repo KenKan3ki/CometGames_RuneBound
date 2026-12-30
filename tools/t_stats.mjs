@@ -15,7 +15,7 @@ p.selectedSlotIndex = 0; const equippable = { getEquipment: (s) => (s === "Mainh
 p.getComponent = (n) => (n === "minecraft:inventory" ? { container } : n === "minecraft:equippable" ? equippable : n === "minecraft:health" ? { currentValue: 15, effectiveMax: 28 } : undefined);
 C.setClass(p, "vanguard"); props["mcrpg:prog"] = JSON.stringify({ vanguard: { lvl: 5, xp: 0 }, mage: { lvl: 3, xp: 0 } });
 /** Play a visit: each step is a cell key or index looked up on the form that's open; the last one closes. */
-const st0 = () => ({ ...B.__test.newState("book"), view: "stats" });
+const st0 = () => ({ ...B.__test.newState(), view: "stats" });
 const get = (st) => renderStats(p, st);
 let st = st0(), r = get(st);
 const text = (r2, k) => r2.cells[k].text?.replace(/§./g, "");
@@ -46,7 +46,7 @@ const visit = async (open, picks) => { shown.length = 0; answers.length = 0; ans
 // 0.23.1: the number cards on a skill's page were gone in 0.23.0 (two cells had the same name in BOOK_UI.grim)
 {
   props["mcrpg:found"] = JSON.stringify(["firebolt"]);
-  const page = B.__test.renderGrimoire(p, { ...B.__test.newState("book"), view: "grimoire", gsel: "firebolt" });
+  const page = B.__test.renderGrimoire(p, { ...B.__test.newState(), view: "grimoire", gsel: "firebolt" });
   const cards = U.grim.stats.filter((k) => !page.cells[k].hidden).map((k) => text(page, k).replace("\n", " "));
   ok(cards.length > 1 && cards.some((c) => c.includes("damage")) && page.cells[U.grim.yourStats].on, `Firebolt's page shows its numbers: ${cards.join(", ")}`);
 }

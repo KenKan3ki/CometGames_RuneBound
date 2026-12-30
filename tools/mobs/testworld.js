@@ -57,3 +57,4 @@ export function step(who = ents) {
   return bumps;
 }
 /** Everybody gone. */ export const clear = () => { for (const e of ents) e.isValid = false; ents.length = 0; dim.set = {}; dim.wall = undefined; };
+export class MolangVariableMap {}

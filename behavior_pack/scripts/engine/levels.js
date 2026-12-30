@@ -240,6 +240,7 @@ export function checkExplore(player) {
 const nice = (id) => String(id).replace(/^minecraft:/, "").replace(/_/g, " ");
 
 // ---- Mobs that grow with class level ----
+export const TIER = "mcrpg:tier";   // on a mob that has grown: how far
 /** Grow a hostile mob that just spawned, by the level of the nearest player within 48 blocks: one tier per 10
  *  levels above the first ten. Each tier: +8 max health, +1 strength level, and +25% kill XP. The summons and risen grow at the same levels (helper_growth.js). */
 export function growMob(e, players) {
@@ -258,7 +259,7 @@ export function growMob(e, players) {
   try {
     e.addEffect("health_boost", forever, { amplifier: tier * 2 - 1, showParticles: false });
     e.addEffect("strength", forever, { amplifier: tier - 1, showParticles: false });
-    e.setDynamicProperty("mcrpg:tier", tier);
+    e.setDynamicProperty(TIER, tier);
     system.runTimeout(() => { try { e.getComponent("minecraft:health")?.resetToMaxValue(); } catch { /* gone */ } }, 1);
   } catch { /* immune or gone */ }
 }

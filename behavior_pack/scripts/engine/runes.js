@@ -43,7 +43,7 @@ export function runeFits(rune, skill) {
   return true;
 }
 
-/** Could this rune ever work for a class? (The weapon screen only shows those.) */
+/** Could this rune ever work for a class? (The Arcane Table only takes those.) */
 export const runeForClass = (rune, cls) => (!rune.cls || rune.cls === cls) && (!rune.casters || !!CLASS[cls]?.caster);
 
 /** What a rune adds, in words: "+50%", "half price", "+1 soul", "1 heart", "free". */
@@ -114,19 +114,6 @@ export function chainPrice(steps, { skip = () => false, res = undefined, player 
 
 /** Fighter: how many seconds until every action a chain used is back. */
 export const backIn = (price) => price.parts.reduce((t, p) => t + p.cost * ACTION_SECONDS * p.factor, 0);
-
-/** Runes before each skill of a chain that do nothing there: [{ rune, skill }] (skill undefined: no skill after it). */
-export function idleRunes(steps) {
-  const out = []; let mods = [];
-  for (const id of steps) {
-    const def = get(id);
-    if (!def) continue;
-    if (def.type === "rune" && def.kind === "modifier") mods.push(def);
-    else if (def.type === "spell") { for (const r of mods) if (!runeFits(r, def)) out.push({ rune: r, skill: def }); mods = []; }
-  }
-  for (const r of mods) out.push({ rune: r, skill: undefined });
-  return out;
-}
 
 /** Run one hook on every rune of this use of the skill. */
 export function runHook(ctx, hook, ...args) {

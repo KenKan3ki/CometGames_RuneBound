@@ -27,7 +27,6 @@ export function st(player) {
       hold: null,          // a caster's right-click hold: { start, sneak, typeId, slowed, done }
       tapPending: null,    // a right-click waiting a tick to see whether it turns into a hold
       firstStartAsked: 0,  // tick the first-start screen was last shown
-      savedItems: [],      // items a Soulbound seal saved, waiting for the respawn
     };
     states.set(player.id, s);
   }

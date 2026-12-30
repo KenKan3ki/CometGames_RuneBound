@@ -7,9 +7,10 @@ import { noteDrop } from "../engine/drops.js";
 import { weatherNow } from "../engine/charges.js";
 import { openFirstStart } from "../engine/class_screen.js";
 import { classOf, hasStarted } from "../engine/classes.js";
+import { blame } from "../engine/hits.js";
 import { forgetHud } from "../engine/hud.js";
 import { imbueKill } from "../engine/imbue.js";
-import { dropSigils, growMob, onKill as killXp } from "../engine/levels.js";
+import { TIER, dropSigils, growMob, onKill as killXp } from "../engine/levels.js";
 import { diedNow, killedNow, playerBack, playerFell } from "../engine/moments.js";
 import { isRisen, onMobDeath, ownerOfRisen } from "../engine/necro.js";
 import { isPlayer } from "../engine/player.js";
@@ -43,8 +44,9 @@ function dropCrystal(dead) {
 
 /** Was this dead mob undead? (Last Rites) */
 function undeadBody(e) { try { return e.matches({ families: ["undead"] }); } catch { return false; } }
-world.afterEvents.entityDie.subscribe(({ deadEntity, damageSource }) => {
+world.afterEvents.entityDie.subscribe(({ deadEntity, damageSource: named }) => {
   if (isPlayer(deadEntity)) { playerFell(deadEntity); return onPlayerDeath(deadEntity); }
+  const damageSource = blame(deadEntity, named);   // burned to death: whoever lit it
   const killer = killerOf(damageSource), mob = !isHelper(deadEntity?.typeId);   // the add-on's own entities aren't mobs
   const credit = mob ? creditOf(damageSource) : undefined;
   if (credit?.isValid) attempt("kill xp", () => killXp(credit, deadEntity));
@@ -71,15 +73,18 @@ world.afterEvents.playerSpawn.subscribe(({ player, initialSpawn }) => {
     // First join: the class screen (pick a class, get its first skill). Returning players just get a line.
     system.runTimeout(() => {
       if (!player.isValid) return;
+      if (player.getComponent("minecraft:health")?.currentValue > 0) onPlayerRespawn(player);   // left on the death screen: what Soulbound saved
       if (!hasStarted(player) && !classOf(player)) openFirstStart(player);
       else player.sendMessage(`§dCometGames: Runebound§r (test build). ${all().length} skills, runes and seals. Swap class at a §eClass Table§r, bind skills at an §eArcane Table§r.`);
     }, 60);
   }
   else { onPlayerRespawn(player); playerBack(player); }   // Resurrection
 });
-// Runebound: hostile mobs that spawn near a player grow with that player's class level (levels.js growMob).
-world.afterEvents.entitySpawn.subscribe(({ entity }) => {
-  try { if (entity?.typeId === "minecraft:item") noteDrop(entity); else if (!isPlayer(entity)) growMob(entity, world.getAllPlayers()); } catch { /* gone */ }
+// Runebound: hostile mobs that spawn near a player grow with that player's class level (levels.js growMob). Growing fills a mob's health, so one that loads
+// back in ("Loaded") only grows if it never did and isn't hurt: the game may also say "Loaded" for the first mobs of a structure.
+const settled = (e) => { const h = e.getComponent("minecraft:health"); return e.getDynamicProperty(TIER) !== undefined || (h && h.currentValue < h.effectiveMax); };
+world.afterEvents.entitySpawn.subscribe(({ entity, cause }) => {
+  try { if (entity?.typeId === "minecraft:item") noteDrop(entity); else if (!isPlayer(entity) && !(cause === "Loaded" && settled(entity))) growMob(entity, world.getAllPlayers()); } catch { /* gone */ }
 });
 world.afterEvents.playerLeave.subscribe(({ playerId }) => { forget(playerId); forgetHud(playerId); });
 world.afterEvents.weatherChange.subscribe(({ newWeather }) => weatherNow(newWeather));   // 0.49.0: the Storm Jar fills in the rain

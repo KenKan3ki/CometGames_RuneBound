@@ -1,4 +1,4 @@
-"""Runebound 0.15.0: fixes three in-game screen problems John found on 0.14.0, on the shipped spellbook_form.json.
+"""Runebound 0.15.0: fixes two in-game screen problems John found on 0.14.0, on the shipped spellbook_form.json.
 
 1. Stacked slots. scale_ui.py (0.3.1) made each slot of a stack panel 100% tall and pulled slot k back up with an offset
    of -k*100%. The game ignores a stack panel child's offset, so every slot after the first fell below the page: the
@@ -7,8 +7,6 @@
    which works in game), at offset 0.
 2. Screen size: the book box is 80% of the screen's height (was the full height less 4 px), so there's room above
    and below. The width still follows the book's shape.
-3. Class Table / Arcane Table cards: the second row overlapped the "How classes work" line, so the cards are 2 units
-   shorter and the second row starts 4 units higher.
 
     python3 fix_stacks.py UI_JSON          (rewrites it; running it twice changes nothing more)
 """
@@ -45,25 +43,10 @@ def fix(node, path):
 for name, v in d.items():
     fix(v, name)
 
-for s in ("book_screen", "editor_screen", "grimoire_screen", "stand_screen", "class_screen", "weapon_screen", "stats_screen"):
+for s in ("grimoire_screen", "class_screen", "stats_screen"):
     if s in d:
         d[s]["size"] = ["91%", "80%"]
 
-
-def cards(node, ci=None):
-    if isinstance(node, dict):
-        ci = node.get("collection_index", ci)
-        for c in node.get("controls", []) or []:
-            for k, v in c.items():
-                cj = v.get("collection_index", ci)
-                if k.startswith(f"c{cj}@spellbook_form.card_cell") and cj in range(5):
-                    v["size"] = [v["size"][0], f"{50 / 186 * 100:.4f}%"]
-                    v["offset"] = [v["offset"][0], f"{(12 if cj < 3 else 64) / 186 * 100:.4f}%"]
-                    n_fixed.append(("card", cj))
-                cards(v, cj)
-
-
-cards(d["stand_screen"])
 json.dump(d, open(P, "w"), indent=1, ensure_ascii=False)
 for f in n_fixed:
     print("fixed", *f)

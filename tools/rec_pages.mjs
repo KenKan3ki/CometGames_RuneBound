@@ -11,7 +11,7 @@ C.setClass(p, "mage");
 props["mcrpg:found"] = props["mcrpg:seen"] = JSON.stringify(all().map((d) => d.id));
 const [, , out, ...ids] = process.argv, forms = [], names = [], parts = {};
 for (const d of ids.length ? ids.map((i) => all().find((x) => x.id === i)) : all()) {
-  const st = B.newState("book"); Object.assign(st, { gsel: d.id, gfilter: d.type, focus: { key: `g:${d.id}` } });
+  const st = B.newState(); Object.assign(st, { gsel: d.id, gfilter: d.type, focus: { key: `g:${d.id}` } });
   let r = B.renderGrimoire(p, st), n = 0;
   for (;;) {
     forms.push({ t: r.form.t, bd: r.form.bd, b: r.form.b, on: r.cells.map((c, i) => (!c.hidden && !c.on ? i : -1)).filter((i) => i >= 0) }); names.push(`${d.id}_${++n}`);

@@ -1,4 +1,4 @@
-// Phase 4 checks in the mock game: element marks and reactions, imbue seals (charge, use, refill, one per item).
+// Phase 4 checks in the mock game: element marks and reactions, imbue seals (charge, use, refill). One per item: t_table.mjs.
 import { ItemStack, system } from "@minecraft/server";
 import { world, player, mob, run, log } from "./sim.mjs";
 const E = await import("./s/engine/elements.js");
@@ -7,7 +7,6 @@ const C = await import("./s/engine/classes.js");
 const G = await import("./s/engine/gear.js");
 const I = await import("./s/engine/imbue.js");
 const { st } = await import("./s/engine/state.js");
-const B = (await import("./s/engine/book_screen.js")).__test;
 let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log("FAIL", m); } else console.log("ok  ", m); };
 const a = mob("a", 0, 64, 3), b = mob("b", 2, 64, 3), c = mob("c", 0, 64, 12);
 for (const m of [a, b, c]) { m.getComponent = () => ({ currentValue: m.hp, effectiveMax: 20 }); m.matches = () => true; m.extinguishFire = () => { log.dmg.push([m.id, "out"]); }; }
@@ -67,17 +66,4 @@ ok(I.chargeOf(p, G.gearAt(p, "hand").id) >= 100, "it refills in 60 seconds once 
 // 0.60.0, two small bugs of the audit: a clock set back, and the list of reactions
 { const id = G.gearAt(p, "hand").id, was = props["mcrpg:imbue"]; props["mcrpg:imbue"] = JSON.stringify({ [id]: { c: 0, t: system.currentTick + 90000 } }); ok(I.chargeOf(p, id) === 100, "a world clock set back: the seal is full, not stuck"); props["mcrpg:imbue"] = was; }
 { const { cooldown } = E.__test; for (let k = 0; k < 400; k++) cooldown.set(`old${k}`, system.currentTick - 50); ctx().apply(a, { damage: 1 }, undefined, "water"); await run(12); ctx().apply(a, { damage: 1 }, undefined, "storm"); ok(cooldown.size < 5, `mobs that reacted long ago are forgotten (${cooldown.size} left)`); }
-// One imbue seal per item, only on the hand item
-const s0 = B.newState("table"); s0.ref = { part: "hand", typeId: "minecraft:diamond_sword" };
-inv[0] = new ItemStack("minecraft:diamond_sword");
-const d2 = G.gearAt(p, "hand").data; d2.seals[0] = "fire_seal";
-s0.sel = { from: "item", id: "frost_seal" };
-const fits = (await import("./s/engine/book_screen.js"));
-// fits() is internal: go through the editor render and check the socket states
-G.saveGear(p, { part: "hand", typeId: "minecraft:diamond_sword" }, d2);
-s0.view = "seals"; s0.sel = null; s0.ref = { part: "hand", id: G.gearAt(p, "hand").id, typeId: "minecraft:diamond_sword" };
-inv[1] = new ItemStack("mcrpg:frost_seal", 1);
-B.addItem(p, s0, "frost_seal");
-const sealsNow = G.gearAt(p, "hand").data.seals;
-ok(!sealsNow.includes("frost_seal") && /One imbue seal/.test(s0.msg), `a second imbue seal doesn't go on until the Fire Seal comes off (${s0.msg})`);
 console.log(bad ? `${bad} FAILED` : "all passed"); process.exit(bad ? 1 : 0);

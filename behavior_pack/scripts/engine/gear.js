@@ -14,7 +14,7 @@ import { isSub } from "./runes.js";
 import { MAX_CHARS, MAX_LINES, itemLore, sizeOf } from "./lore.js";
 
 const GEAR = "mcrpg:gear";
-const GEAR_ID = "mcrpg:gear_id";
+export const GEAR_ID = "mcrpg:gear_id";
 export const HOLDER = "mcrpg:holder";   // the player who last carried this piece (Soulbound finds it after death)
 
 export const PARTS = ["hand", "head", "chest", "legs", "feet"];
@@ -58,7 +58,7 @@ function loadoutOf(stack, part) {
 }
 
 /** A piece's loadout, padded to its size: { binds: { action: [ids] }, seals: [ids], owner?, ownerName?, orphans }.
- *  A copy of your own: the table screen changes it freely. */
+ *  A copy of your own: the Arcane Table changes it freely. */
 export function readGear(stack, part) {
   const { data } = loadoutOf(stack, part), binds = {};
   for (const action in data.binds) binds[action] = [...data.binds[action]];
@@ -224,7 +224,7 @@ export function saveGear(player, ref, data) {
   return true;
 }
 
-/** The piece a table screen is editing, if it's still in its spot. */
+/** The piece a ref points at, if it's still in its spot. */
 export function loadGear(player, ref) {
   const g = gearAt(player, ref.part);
   if (!g || g.stack.typeId !== ref.typeId) return undefined;

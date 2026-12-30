@@ -12,7 +12,7 @@ C.setClass(p, "mage"); props["mcrpg:found"] = props["mcrpg:seen"] = JSON.stringi
 const plain = (t) => t.replace(/§./g, "");
 /** Every part of a page: { cards, parts: [lines], title, form } */
 function open(id) {
-  const st = B.newState("book"); Object.assign(st, { gsel: id, gfilter: "all" }); const parts = [];
+  const st = B.newState(); Object.assign(st, { gsel: id, gfilter: "all" }); const parts = [];
   let r = B.renderGrimoire(p, st); const first = r;
   for (let k = 0; k < 9; k++) { parts.push(r.form.bd.split("\n")); const turn = r.cells[G.turn]; if (turn.hidden) break; turn.on(); if (!st.dpage) break; r = B.renderGrimoire(p, st); }
   const cards = [...G.stats, ...G.stats2].filter((k) => !first.cells[k].hidden).map((k) => plain(first.cells[k].text).split("\n"));
@@ -49,12 +49,12 @@ none(over, "cards and text fit on every page");
 const count = Object.values(pages).reduce((m, x) => { m[x.parts.length] = (m[x.parts.length] ?? 0) + 1; return m; }, {}); console.log("   pages by parts:", JSON.stringify(count));
 ok(Object.values(pages).every((x) => x.parts.length <= 3), `no page has more than 3 parts ${Object.entries(pages).filter(([, x]) => x.parts.length > 3).map(([id, x]) => `${id} ${x.parts.length}`).join(", ")}`);
 // ---- turning, and what isn't found yet
-const st = B.newState("book"); Object.assign(st, { gsel: "meteor", gfilter: "all" }); let r = B.renderGrimoire(p, st);
+const st = B.newState(); Object.assign(st, { gsel: "meteor", gfilter: "all" }); let r = B.renderGrimoire(p, st);
 const key = r.cells[G.turn].key; st.focus = { key }; r.cells[G.turn].on(); r = B.renderGrimoire(p, st);
 ok(r.cells[G.turn].focus && plain(r.cells[G.turn].text).startsWith("Page 2 of"), "the page button keeps the cursor");
 for (let k = pages.meteor.parts.length; k > 1; k--) { r.cells[G.turn].on(); r = B.renderGrimoire(p, st); } ok(plain(r.cells[G.turn].text).startsWith("Page 1 of"), "and goes round");
 st.dpage = 1; st.gsel = "firebolt"; r = B.renderGrimoire(p, st); ok(r.cells[G.turn].hidden || plain(r.cells[G.turn].text).startsWith("Page 1"), "another entry starts at its first part");
-props["mcrpg:found"] = "[]"; props["mcrpg:learned"] = "[]"; (await import("./s/skills/learn.js")).forgetLearned(p.id); r = B.renderGrimoire(p, Object.assign(B.newState("book"), { gsel: "meteor", gfilter: "all" }));
+props["mcrpg:found"] = "[]"; props["mcrpg:learned"] = "[]"; (await import("./s/skills/learn.js")).forgetLearned(p.id); r = B.renderGrimoire(p, Object.assign(B.newState(), { gsel: "meteor", gfilter: "all" }));
 ok([...G.stats, ...G.stats2, G.turn].every((k) => r.cells[k].hidden) && !r.form.bd.includes("meteor"), "a page you haven't found gives nothing away");
 ok(r.cells.length === G.count && r.form.b.length === G.count, "one button per cell of the layout");
 const long = P.paginate(["word ".repeat(200) + "end."], 5); ok(long.length === 1, "a sentence longer than a page doesn't hang");

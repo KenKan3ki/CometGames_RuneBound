@@ -47,12 +47,31 @@ export function took(e, n) {
 }
 export const takenNow = (e) => { const w = taken.get(e?.id); return w?.tick === system.currentTick ? w.n : 0; };
 
+/** Who last hurt a mob: you, or something of yours. A mob that dies of fire, a fall and so on within BLAME ticks is still your kill, as in the game's own loot. */
+const BLAME = 100, struck = new Map();   // mob id -> { by, tick }
+export function struckBy(mob, by) {
+  const now = system.currentTick;
+  struck.set(mob.id, { by, tick: now });
+  if (struck.size > 300) for (const [id, w] of struck) if (now - w.tick > BLAME) struck.delete(id);
+}
+/** It burns on: what lit it keeps counting for as long as that lasts. */
+export function stillBurning(mob) { const w = struck.get(mob.id); if (w && system.currentTick - w.tick <= BLAME) w.tick = system.currentTick; }
+/** A death's damage source, with whoever hurt the mob last if the game names nobody. */
+export function blame(mob, source) {
+  const w = source?.damagingEntity ? undefined : struck.get(mob?.id);
+  if (!w || system.currentTick - w.tick > BLAME || !w.by.isValid) return source;
+  return { cause: source?.cause, damagingProjectile: source?.damagingProjectile, damagingEntity: w.by };
+}
+
+/** Old Strawjack as a flock of crows: the game lets nothing hurt him, so health isn't taken directly either. */
+const isFlock = (e) => e.typeId === "mcrpg:strawjack" && e.getProperty("mcrpg:state") === 2;
+
 const healthOf = (e) => { try { return e.getComponent("minecraft:health"); } catch { return undefined; } };
 const fireProof = (e, cause) => { try { return (cause === "fire" || cause === "lava") && !!e.getComponent("minecraft:fire_immune"); } catch { return false; } };
 
 /** Take `amount` from a mob past its protection. opts: { cause, damagingEntity }. onDead runs if this kills it. */
 export function takeHealth(e, amount, opts, onDead) {
-  if (!e?.isValid || !(amount > 0) || fireProof(e, opts?.cause)) return 0;
+  if (!e?.isValid || !(amount > 0) || fireProof(e, opts?.cause) || isFlock(e)) return 0;
   if (e.typeId === "minecraft:player") return waitHit(e, amount, opts, onDead);
   const h = healthOf(e);
   if (!h) return 0;

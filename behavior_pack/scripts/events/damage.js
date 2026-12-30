@@ -11,7 +11,7 @@ import { HAWK, hawkHit } from "../engine/hawk.js";
 import { isFriend } from "../engine/helper_aim.js";
 import { plainArrowHurt, tippedHurt } from "../engine/hunter.js";
 import { wake } from "../engine/sleep.js";
-import { helperHit, noteHit, sawHit } from "../engine/hits.js";
+import { helperHit, noteHit, sawHit, stillBurning, struckBy } from "../engine/hits.js";
 import { imbueHit } from "../engine/imbue.js";
 import { hostile, jobXp } from "../engine/levels.js";
 import { CREEPER, creeperBang, creeperLit, onHit as necroHit, risenOf } from "../engine/necro.js";
@@ -23,6 +23,7 @@ import { lowTrinkets } from "../engine/relics.js";
 import { onLowHealth, sealsAnswer, weaponHurt } from "../engine/seals.js";
 import { onNearbyDamage } from "../engine/songs.js";
 import { st } from "../engine/state.js";
+import { jab, oddJab } from "../mobs/pitchfork.js";
 import { isMinion, minionHit, minionsOf, shareHurt } from "../engine/summons.js";
 
 // ---- What you deal (Rage and Frenzy, a Bard's Inspiration) ----
@@ -35,8 +36,9 @@ world.afterEvents.entityHurt.subscribe(({ hurtEntity, damage, damageSource }) =>
   onDealDamage(player, damage);
   onNearbyDamage(player, damage);   // phase 5: Bards near the fight gain Inspiration
   dealtNow(player, hurtEntity, damage);   // Bloodlust
-  if (swungNow(player, hurtEntity, damage, damageSource.cause))   // Blood Oath, Twin Shadow
-    attempt("seal damage", () => weaponHurt(player, hurtEntity, damage));   // Momentum, First Blood, Pin, Huntsman
+  const swung = swungNow(player, hurtEntity, damage, damageSource.cause);   // Blood Oath, Twin Shadow
+  if (swung) attempt("seal damage", () => weaponHurt(player, hurtEntity, damage));   // Momentum, First Blood, Pin, Huntsman
+  if (swung || oddJab(damageSource.cause)) attempt("pitchfork", () => jab(player, hurtEntity));
   if (classOf(player) !== "barbarian") return;
   // the Barbarian's class job: damage dealt in Frenzy (or with Rage half full or more), on hostile mobs
   if (hostile(hurtEntity) && (frenzy || getRes(player, "barbarian") >= 50)) jobXp(player, damage * 0.5);
@@ -53,6 +55,7 @@ world.afterEvents.entityHurt.subscribe(({ hurtEntity, damage, damageSource }) =>
   // runes: arrows a skill shot, and pets, minions and risen that a rune made stronger or pointed at this mob
   attempt("rune hit", () => {
     noteHit(hurtEntity);
+    if (isPlayer(d) || helperOwner(d)) struckBy(hurtEntity, d); else if (!d && /^fire(Tick)?$/.test(damageSource?.cause)) stillBurning(hurtEntity);
     if (isPlayer(hurtEntity)) sawHit(hurtEntity, damage);
     if (damage > 0) wake(hurtEntity);   // Lullaby
     if (isPlayer(d) && isPlayer(hurtEntity) && !mayHit(d, hurtEntity)) { if (isSkillArrow(damageSource?.damagingProjectile)) skillArrowHurt(damageSource.damagingProjectile, hurtEntity, damage); return; }   // your party: nothing extra

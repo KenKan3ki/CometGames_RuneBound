@@ -15,9 +15,14 @@ ok(["mcrpg:strawjack_fork", "mcrpg:strawjack_crow", "mcrpg:strawjack_crow_helper
 ok(L.killXp({ typeId: J, matches: () => true }) === 150 && L.killXp({ typeId: K, matches: () => false }) === 0, "Strawjack gives 150 XP, a crow none");
 
 const made = []; const dead = (typeId) => ({ typeId, id: "x" + made.length, isValid: true, location: { x: 0, y: 64, z: 0 }, dimension: { id: "minecraft:overworld", spawnItem: (s) => { made.push(s.typeId); return {}; }, playSound() {}, spawnParticle() {}, getEntities: () => [], getPlayers: () => [] }, matches: () => false, getComponent: () => undefined, getDynamicProperty: () => undefined, setDynamicProperty() {}, setProperty() {}, triggerEvent() {} });
-const me = { typeId: "minecraft:player", id: "me", isValid: true }, scrolls = () => made.filter((t) => t === "mcrpg:worn_scroll").length, worn = (subs.entityDie ?? []).map(([fn]) => fn).filter((fn) => /BOSSES|boss/.test(String(fn)));
-for (const fn of worn) for (let i = 0; i < 20; i++) fn({ deadEntity: dead(J), damageSource: { damagingEntity: me } }); ok(scrolls() === 20, `killed by a player he always drops a Worn Scroll (${scrolls()} of 20)`);
-made.length = 0; for (const fn of worn) for (let i = 0; i < 20; i++) fn({ deadEntity: dead(J), damageSource: { damagingEntity: { typeId: "minecraft:iron_golem" } } }); ok(scrolls() === 0, "killed by a golem he doesn't: no farm");
+const props = {}, me = { typeId: "minecraft:player", id: "me", isValid: true, getDynamicProperty: (k) => props[k], setDynamicProperty: (k, v) => { props[k] = v; } }, worn = subs.entityDie.map(([fn]) => fn).filter((fn) => /BOSSES/.test(String(fn)));
+const { STRAWJACK } = await import("./s/skills/worn.js"), DAY = 24000, R0 = Math.random; let time = 1e6; W.getAbsoluteTime = () => time;
+const kills = (n, by) => { made.length = 0; for (let i = 0; i < n; i++) for (const fn of worn) fn({ deadEntity: dead(J), damageSource: { damagingEntity: by } }); return made.filter((x) => x === "mcrpg:worn_scroll").length; };
+Math.random = () => 0.5; ok(worn.length === 1 && kills(1, me) === 1 && kills(5, me) === 0, "killed by a player he drops a Worn Scroll, and not again right after");
+time += STRAWJACK.days * DAY - 1; ok(kills(1, me) === 0, "just before the days are over: not yet"); time += 1; ok(kills(2, me) === 1, "after them: one sure scroll again");
+Math.random = R0; const now_and_then = kills(4000, me); ok(now_and_then > 320 && now_and_then < 480, `in between about one time in ten (${now_and_then} of 4000)`);
+time = 5; ok(kills(1, me) === 1, "the world's clock was set back: a sure one, not a wait of years");
+ok(kills(20, { typeId: "minecraft:iron_golem" }) === 0, "killed by a golem: none, no farm");
 
 const size = C.gearSize(F); ok(size.slots === 6 && size.seals === 2 && C.RELICS[F].tool === "sword", "the pitchfork is a Fighter's weapon with 6 slots and 2 seals");
 ok(JSON.stringify(itemLore?.(F) ?? "").includes("crow"), "its text says what it does");
