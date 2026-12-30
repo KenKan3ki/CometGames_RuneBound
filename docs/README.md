@@ -21,7 +21,7 @@ main.js only starts things. events/ = what the game tells us. engine/ = classes,
 - **Casting and damage:** 0.22.1 waits, Hold, Hit a mob; 0.24.1 Hold skills on any trigger; 0.25.1 no hearts on swings; 0.37.0 every spell tested; 0.42.0 other players, Party switch
 - **Scrolls:** 0.26.0 to 0.28.0 (104, 154, 204; skills on armor, low health skills); 0.30.0 learning; 0.39.0 (254); 0.44.0 (280); 0.46.0 (294, models); 0.48.0 (300); 0.48.2 (new pictures)
 - **Runes and seals:** 0.22.0 runes; 0.23.1 seals; 0.51.0 12 new seals
-- **Summons and risen:** 0.14.0 four minions, Dunelatch; 0.20.0 13 risen, sending away; 0.20.1 Wisp, Spirit Wolf; 0.38.0 hitting; 0.43.0 modes; 0.46.1 fall damage; 0.47.0 numbers and growth; 0.48.0 John's six; 0.48.1 Sky Manta fix, mana back
+- **Summons and risen:** 0.14.0 four minions, Dunelatch; 0.20.0 13 risen, sending away; 0.20.1 Wisp, Spirit Wolf; 0.38.0 hitting; 0.43.0 modes; 0.46.1 fall damage; 0.47.0 numbers and growth; 0.48.0 John's six; 0.48.1 Sky Manta fix, mana back; 0.52.0 the Ranger's hawk grows
 - **Armor and weapons:** 0.16.0 John's art, ten sets; 0.16.1 scythe size; 0.17.0 set bonuses; 0.18.0 Origami Armory; 0.19.1 John's own build, relics; 0.21.0 held models; 0.50.0 bonuses for John's five sets
 - **Trinkets:** 0.19.1 the first nine; 0.49.0 charges, six new ones, chests. The pouch and the ones still to come: plans/armor-scrolls-seals-trinkets-runes.md
 - **Book screens:** 0.14.1 old pipeline; 0.15.0 layouts; 0.15.1 spell texts; 0.20.2 the name Grimoire; 0.23.0 lore, stats screen; 0.24.1 Grimoire pages; 0.45.0 Arcane Table

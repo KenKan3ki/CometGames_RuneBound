@@ -1,7 +1,7 @@
 // 0.47.0 The summons and risen grow with their player, at the same levels and as fast as the enemies do (levels.js growMob): at 11, 21, 31 and 41.
 // Health: half of their own more each time (a zombie goes from 20 to 28, but hits up to five times as hard: this keeps the fight even). Hits: what a level of Strength adds, worked out here and not given as
 // the effect, because Strength does nothing for a shot and would swallow Bolster's.
-// One that already stands grows when its player gets there (summons.js and necro.js look every second). The Ranger's hawk doesn't grow.
+// One that already stands grows when its player gets there (summons.js and necro.js look every second; for the Ranger's hawk, helper_hits.js).
 import { classOf, levelOf } from "./classes.js";
 import { HELPERS } from "./helper_stats.js";
 import { system } from "@minecraft/server";
@@ -48,8 +48,9 @@ export function growHelpers(player, list) {
     if (was === stage || !HELPERS[e.typeId]) continue;
     try {
       const old = boostOf(e), text = read(e, KEEP);
-      // one from before 0.47.0 knows nothing: what it has is the Golden Staff's
-      const keep = typeof text === "string" ? JSON.parse(text) : { extra: old, times: read(e, "mcrpg:champion") ? 2 : 1 };
+      // one from before 0.47.0 (a hawk: 0.52.0) knows nothing: what it has is the Golden Staff's, and what its world may have saved of its old, lower health is made up for
+      const times = read(e, "mcrpg:champion") ? 2 : 1;
+      const keep = typeof text === "string" ? JSON.parse(text) : { extra: 2 * old + HELPERS[e.typeId].health * times - e.getComponent("minecraft:health").effectiveMax, times };
       const { own, boost } = healthAt(e.typeId, stage, keep), gain = typeof was === "number" ? boost - old : own + boost;
       e.setDynamicProperty(STAGE, stage); e.setDynamicProperty(KEEP, JSON.stringify(keep));
       setBoost(e, boost);
@@ -57,7 +58,7 @@ export function growHelpers(player, list) {
     } catch { /* gone */ }
   }
 }
-/** How many times harder than its file says this helper hits now (hits.js helperMult). A pet or the hawk: 1. */
+/** How many times harder than its file says this helper hits now (hits.js helperMult). A pet: 1. */
 export function hitGrowth(e) {
   const h = HELPERS[e?.typeId];
   return h?.hit ? stronger(h.hit, Number(read(e, STAGE)) || 0) / (h.file ?? h.hit) : 1;

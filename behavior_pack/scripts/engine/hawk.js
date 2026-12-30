@@ -5,6 +5,7 @@
 import { system, world } from "@minecraft/server";
 import { classOf, gainRes } from "./classes.js";
 import { isHelper } from "./config.js";
+import { startHealth } from "./helper_growth.js";
 import { hostile, jobXp } from "./levels.js";
 import { notify, warn } from "./notify.js";
 import { isPlayer } from "./player.js";
@@ -28,7 +29,9 @@ export function onFeedHawk(ev) {
     let h; try { h = world.getEntity(id); } catch { return; }
     if (!h?.isValid || !isTamed(h) || h.getDynamicProperty(HAWK_OWNER)) return;
     h.setDynamicProperty(HAWK_OWNER, player.id);
-    if (player.isValid) notify(player, "§aThe hawk is yours. Hit or shoot a mob and it dives at it.", 80);
+    if (!player.isValid) return;
+    startHealth(player, h);   // as strong as your level
+    notify(player, "§aThe hawk is yours. Hit or shoot a mob and it dives at it.", 80);
   }, wait);
 }
 /** A tamed hawk hit a mob (events/damage.js). */

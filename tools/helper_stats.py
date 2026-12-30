@@ -12,6 +12,8 @@ for id, s in stats.items():
     p = files[id]; t = was = open(p, encoding="utf-8").read(); e = load(t); base = e["components"]["minecraft:health"]["max"]
     def health(m):
         k = 2 if float(re.search(r'"max"\s*:\s*([\d.]+)', m[0])[1]) > base else 1   # a champion's group: double
+        if id == "mcrpg:hawk" and k == 1: return m[0]   # a wild hawk keeps its own; the tamed one's group gets the numbers, not doubled
+        if id == "mcrpg:hawk": k = 1
         return re.sub(r'("(?:value|max)"\s*:\s*)[\d.]+', lambda x: x[1] + str(s["health"] * k), m[0])
     t = re.sub(r'"minecraft:health"\s*:\s*\{[^}]*\}', health, t)
     if s["hit"] and "file" not in s and not s.get("script"):
@@ -20,5 +22,5 @@ for id, s in stats.items():
             q = files[shot]; u = open(q, encoding="utf-8").read()
             v = re.sub(r'("impact_damage"\s*:\s*\{\s*"damage"\s*:\s*)[\d.]+', lambda x: x[1] + str(s["hit"]), u); assert v.count(f'"damage": {s["hit"]}') == 1, q
             if v != u: open(q, "w", encoding="utf-8").write(v)
-        else: t = re.sub(r'("minecraft:attack"\s*:\s*\{\s*"damage"\s*:\s*)[\d.]+', lambda x: x[1] + str(s["hit"]), t)
+        else: t = re.sub(r'("mcrpg:hawk_tame".*?"minecraft:attack"\s*:\s*\{\s*"damage"\s*:\s*)[\d.]+' if id == "mcrpg:hawk" else r'("minecraft:attack"\s*:\s*\{\s*"damage"\s*:\s*)[\d.]+', lambda x: x[1] + str(s["hit"]), t, flags=re.S)
     if t != was: open(p, "w", encoding="utf-8").write(t); print(p.split("/")[-1], s)

@@ -14,6 +14,7 @@ import { HAWK, hawkHit, isTamed } from "./hawk.js";
 import { HELPERS } from "./helper_stats.js";
 import { giveBack, helperMult, takeHealth, wasJustHit, wasProtected } from "./hits.js";
 import { hostile } from "./levels.js";
+import { growHelpers } from "./helper_growth.js";
 import { orderFor } from "./orders.js";
 import { isPlayer } from "./player.js";
 import { isMinion, minionHit, minionsOf } from "./summons.js";
@@ -29,7 +30,7 @@ export const FIGHTERS = {
   "mcrpg:storm_raven": { damage: HELPERS["mcrpg:storm_raven"].hit, every: 27, reach: 1.6 },
   "mcrpg:crystal_beetle": { damage: HELPERS["mcrpg:crystal_beetle"].hit, every: 22, reach: 1.5 },
   "mcrpg:ancient_treant": { damage: HELPERS["mcrpg:ancient_treant"].hit, every: 34, reach: 2 },
-  [HAWK]: { damage: 4, every: 18, reach: 1.4 },
+  [HAWK]: { damage: HELPERS[HAWK].hit, every: 18, reach: 1.4 },
   "mcrpg:risen_zombie": risen("zombie"), "mcrpg:risen_drowned": risen("drowned"), "mcrpg:risen_zombie_villager": risen("zombie_villager"), "mcrpg:risen_spider": risen("spider"),
   "mcrpg:risen_husk": risen("husk", ["weakness", 100, 0]),
   "mcrpg:risen_zombified_piglin": risen("zombified_piglin"),
@@ -71,7 +72,7 @@ export function watchHelpers(player) {
   const c = classOf(player), list = [];
   if (c === "summoner") for (const m of minionsOf(player)) list.push(m.entity);
   else if (c === "necromancer") for (const m of risenOf(player)) list.push(m.entity);
-  else if (c === "ranger") { try { for (const h of player.dimension.getEntities({ type: HAWK, location: player.location, maxDistance: 32 })) if (isTamed(h) && ownerId(h) === player.id) list.push(h); } catch { /* unloaded */ } }
+  else if (c === "ranger") { try { for (const h of player.dimension.getEntities({ type: HAWK, location: player.location, maxDistance: 32 })) if (isTamed(h) && ownerId(h) === player.id) list.push(h); } catch { /* unloaded */ } growHelpers(player, list); }
   for (const e of list) if (FIGHTERS[e.typeId] && !fighters.has(e.id)) fighters.set(e.id, { e, kind: FIGHTERS[e.typeId], since: system.currentTick, near: undefined, landed: -99 });
   if (fighters.size && loop === undefined) loop = system.runInterval(look, EVERY);
 }

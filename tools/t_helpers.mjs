@@ -213,10 +213,10 @@ if (!only || "creeper".includes(only)) for (const mob of Object.keys(MOBS)) for 
 // ---- 0.47.0: strong enough, and growing ----
 if (!only || "growth".includes(only) || HELPERS[`mcrpg:${only}`]) {
   const G = await import("./s/engine/helper_growth.js"), H = await import("./s/engine/hits.js"), LV = [1, 11, 21, 31, 41], ALL = Object.keys(HELPERS), MANTA = "mcrpg:sky_manta", pc = (x) => `${Math.round(x * 100)}%`;
-  ok(ALL.length === 26 && Object.entries(RAW).filter(([, r]) => famOf(r["minecraft:entity"]).some((f) => /^mcrpg_(minion|risen)$/.test(f))).every(([id]) => HELPERS[id]), `every summon and risen has its numbers (${ALL.length})`);
+  ok(ALL.length === 27 && Object.entries(RAW).filter(([, r]) => famOf(r["minecraft:entity"]).some((f) => /^mcrpg_(minion|risen)$/.test(f))).every(([id]) => HELPERS[id]), `every summon, risen and the hawk has its numbers (${ALL.length})`);
   for (const id of ALL) {
     const h = HELPERS[id], c = all(id), sh = c["minecraft:shooter"]?.def, file = sh ? FILES[sh].components["minecraft:projectile"].on_hit.impact_damage.damage : c["minecraft:attack"]?.damage ?? 0, big = FILES[id].component_groups["mcrpg:champion"]?.["minecraft:health"].max;
-    ok(FILES[id].components["minecraft:health"].max === h.health && FILES[id].components["minecraft:health"].value === h.health && (h.script || file === (h.file ?? h.hit)), `${short(id)}: helper_stats.js says what its file says (${h.health}, ${h.hit})`);
+    ok(c["minecraft:health"].max === h.health && c["minecraft:health"].value === h.health && (h.script || file === (h.file ?? h.hit)), `${short(id)}: helper_stats.js says what its file says (${h.health}, ${h.hit})`);
     if (/risen/.test(id)) ok(big === 2 * h.health, `${short(id)}: a champion has double (${big})`);
     if (id === MANTA) continue;   // it doesn't fight
     const tank = /golem|guardian|treant|beetle|dragon/.test(id), line = [];
@@ -230,8 +230,6 @@ if (!only || "growth".includes(only) || HELPERS[`mcrpg:${only}`]) {
     }
     console.log(`   1v1 ${short(id)}: ${line.join(", ")} left at levels ${LV.join(", ")}`);
   }
-  // the hawk stays as it was
-  { const a = await duel("mcrpg:hawk", { lvl: 1 }), b = await duel("mcrpg:hawk", { lvl: 41 }); ok(a.max === 16 && b.max === 16, `the hawk doesn't grow (${a.max}, ${b.max})`); console.log(`   the hawk against a zombie: ${a.won ? "wins with " + pc(a.left) : "loses"} at level 1, ${b.won ? "wins" : "loses"} at 41`); }
   // runes, staffs and champions on top of it
   const one = async (lvl, make, wait = 5) => { W = newWorld({ wall: 1e6 }); await run(1); const p = addPlayer("me", -3, -3); W.players = [p]; forget("me"); const cls = make.cls; p.dp["mcrpg:class"] = cls; p.dp["mcrpg:prog"] = JSON.stringify({ [cls]: { lvl, xp: 0 } }); p.dp["mcrpg:started"] = true; C.setRes(p, cls, 1e6);
     const spawn = W.dim.spawnEntity; W.dim.spawnEntity = (type, l) => { const e = spawn(type, l), h = HELPERS[type]?.health; if (h) { e.max = e.hp = h; e.triggerEvent = (n) => { if (n === "mcrpg:champion") e.max = e.hp = 2 * h; }; } return e; };
@@ -248,10 +246,19 @@ if (!only || "growth".includes(only) || HELPERS[`mcrpg:${only}`]) {
   // one from before 0.47.0, with the Golden Staff's hearts
   { const { e } = await one(21, { cls: "summoner", f: (p) => { const e = summon(p, "mcrpg:spirit_wolf", at, { hearts: 4 }); return e; } }); delete e.dp["mcrpg:stage"]; delete e.dp["mcrpg:health"]; e.fx.health_boost.amplifier = 1; e.hp = 20; await run(45); ok(e.health.effectiveMax === 56 && e.hp > 50, `a wolf called in 0.46.1 grows too (${e.hp} of ${e.health.effectiveMax})`); }
   ok(near(H.helperMult({ typeId: "minecraft:wolf", getDynamicProperty: () => undefined }, mob, "me"), 1), "a vanilla pet hits as always");
+  // 0.52.0 the hawk: tamed at level 21, one your world already had, and a wild one
+  { const HK = await import("./s/engine/hawk.js"), own = HELPERS["mcrpg:hawk"], wild = FILES["mcrpg:hawk"].component_groups["mcrpg:hawk_wild"];
+    ok(wild["minecraft:health"].max === 10 && wild["minecraft:attack"].damage === 3 && FILES["mcrpg:hawk"].components["minecraft:health"].max === 10, "a wild hawk is as weak as before");
+    const hawk = (max, tame, hp = max) => ({ cls: "ranger", f: (p) => { const e = p.dimension.spawnEntity("mcrpg:hawk", at); e.triggerEvent = () => {}; e.max = max; e.hp = hp; if (tame) { e.owner = "me"; e.dp["mcrpg:owner"] = "me"; } return dress(e, box("mcrpg:hawk")); } });
+    { const { p, e } = await one(21, hawk(10)), { ItemStack } = await import("./strict.mjs"); HK.onFeedHawk({ player: p, target: e, itemStack: new ItemStack("minecraft:rabbit") }); e.owner = "me"; e.max = e.hp = own.health; await run(30);
+      ok(e.dp["mcrpg:owner"] === "me" && e.health.effectiveMax === 2 * own.health && e.hp === 2 * own.health && near(H.helperMult(e, mob, "me") * own.hit, G.stronger(own.hit, 2)), `a hawk tamed at level 21 is grown at once (${e.hp} of ${e.health.effectiveMax})`); }
+    for (const max of [16, own.health]) { const { e, level } = await one(21, hawk(max, true, 5)); await run(45); ok(e.health.effectiveMax === 2 * own.health && e.hp === 2 * own.health, `a hawk from before 0.52.0 that kept ${max} health grows too (${e.hp} of ${e.health.effectiveMax})`);
+      e.hp = 10; level(31); await run(45); ok(e.health.effectiveMax === 2.5 * own.health + 2 && e.hp === 26, `and at level 31 it gets what it grew by (${e.hp} of ${e.health.effectiveMax})`); }
+    { const { e } = await one(41, hawk(10)); await run(45); ok(e.health.effectiveMax === 10 && H.helperMult(e, mob, "me") === 1, "a wild hawk near a Ranger doesn't grow"); } }
   // the Grimoire says how strong it is now
   { const T = await import("./s/engine/page_text.js"), R = await import("./s/engine/registry.js"), { p, level } = await one(1, wolf()); const say = (id) => T.helperLine(p, R.get(id));
     ok(say("summon_wolf") === "§5At your level:§r 12 hearts, 3 hearts a hit. Grows again at level 11, like the enemies.", `the wolf's page at level 1: ${say("summon_wolf")}`);
-    level(45); ok(say("summon_wolf").includes("36 hearts") && say("summon_wolf").includes("Fully grown"), `and at level 45: ${say("summon_wolf")}`); ok(say("command") === undefined, "other skills say nothing of it"); }
+    level(45); ok(say("summon_wolf").includes("36 hearts") && say("summon_wolf").includes("Fully grown"), `and at level 45: ${say("summon_wolf")}`); ok(say("call_hawk").startsWith("§5At your level:§r your hawk has 14 hearts, 2.5 hearts a hit."), `the hawk's: ${say("call_hawk")}`); ok(say("command") === undefined, "other skills say nothing of it"); }
   W.players = [];
 }
 // ---- 0.48.0: what John's six do beside hitting (engine/beasts.js) ----

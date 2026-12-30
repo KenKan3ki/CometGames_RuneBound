@@ -20,6 +20,8 @@ export const HELPERS = {
   "mcrpg:ancient_treant": { health: 90, hit: 10 },
   "mcrpg:spirit_dragon": { health: 120, hit: 4, script: true },
   "mcrpg:sky_manta": { health: 40, hit: 0 },
+  // 0.52.0. The Ranger's hawk once it's tamed (its hawk_tame group); a wild one keeps 10 and 3
+  "mcrpg:hawk": { health: 28, hit: 5 },
   "mcrpg:risen_zombie": fists, "mcrpg:risen_drowned": fists, "mcrpg:risen_zombie_villager": fists, "mcrpg:risen_husk": fists,
   "mcrpg:risen_zombified_piglin": { health: 24, hit: 7 },
   "mcrpg:risen_wither_skeleton": { health: 24, hit: 6 },
