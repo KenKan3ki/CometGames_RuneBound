@@ -73,7 +73,7 @@ The tests pass for all of these, but only John can say if they work in Minecraft
 | Summons and risen | Hit what they attack, take no fall damage, beat a zombie and grow with the enemies (0.38.0, 0.46.1, 0.47.0) | If any still misses, and if the flying ones flash red when they land |
 | Summon modes | Standby, attack on sight, attack only what I hit, defend, one mode for all of them (0.43.0) | If they stop at once when the mode changes |
 | Scrolls | Around 30 for every class: all 300 are in, 30 per class (0.26.0 to 0.48.0) | If the new models of 0.46.0 show and move right |
-| Arcane Table | A chest screen that shows all your gear, in the book look (0.45.0) | John tried it: it works, but refreshes oddly and feels slow (see Next). Which device that was isn't known, so still ask about the PS5 controller and the phone |
+| Arcane Table | A chest screen that shows all your gear, in the book look (0.45.0) | John has used it: it refreshes oddly and feels slow (see Next). Which device that was isn't known, so still ask about the PS5 controller and the phone |
 | Party switch | Spells work on other players, with a quick on and off (0.42.0) | Spells on a second player, with the switch on and off |
 | Kitchen Counter and Scribing Desk | Like a crafting table, no wait, less text (0.40.0, 0.41.0, 0.43.1) | John said both work, likely on an older version. Pressing the finished item isn't confirmed |
 | Food | A butcher table where carcasses are cut into ribs, loins and other parts, new crops, and more recipes like sandwiches. Seven crops and 49 meals are in (0.29.0 to 0.36.0) | Chopping, crops and what the meals do |
