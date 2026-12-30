@@ -82,6 +82,21 @@ Today a scroll on armor takes its full price from your bar each time its trigger
 
 - **[John]** A Hybrid scroll costs mana on a button, and charges like this on armor.
 
+### Five new Guard scrolls
+
+**[John]** A scroll does something, a seal is always on or adds a power to your hits ("Yes, good split"). So five armor seals from the content plan become Guard scrolls:
+
+| Scroll | What it does | When it went off as a seal |
+| --- | --- | --- |
+| Rebuke | Pushes back every mob within 3 blocks | You get hit |
+| Slipstream | Speed II for 3 seconds | You get hit |
+| Last Light | Heals 4 hearts | You drop below 3 hearts |
+| Cinderproof | Fire Resistance for 10 seconds | You start to burn |
+| Gillstone | You breathe under water for 30 seconds | You dive |
+
+- Rebuke and Slipstream fit Get hurt, and Last Light fits Low health. Cinderproof and Gillstone fit none of the four triggers.
+- Scrolls belong to a class, and seals didn't. Nobody chose a class or a level for these five.
+
 ### Runes on Strike and Guard scrolls
 
 - **[John]** A rune costs its usual share, but in charge instead of mana ("Good"). Widen (+50%) turns every 4 hits into every 6, and 5 hearts into 7 and a half.
@@ -135,7 +150,8 @@ To draw a class: write `pictures/<class>.txt` (id, kind, 9 rows of 10 letters pe
 3. What a rune costs on Land and Low health, where nothing counts up (our idea is above). And do all runes work on Strike and Guard scrolls?
 4. The crossbow's Special bolt: we'd count it as a button, so Active and Hybrid. Nobody asked him.
 5. Do main and sub also count for several scrolls on one armor trigger? So far the talk was only about buttons.
-6. The kinds of the other 270 scrolls. Their pictures already show the kind we suggest for each. All 300 together: 201 Active, 44 Guard, 38 Hybrid, 17 Strike.
+6. The five new Guard scrolls: which class gets each one, or can every class use them? And what sets off Cinderproof and Gillstone?
+7. The kinds of the other 270 scrolls. Their pictures already show the kind we suggest for each. All 300 together: 201 Active, 44 Guard, 38 Hybrid, 17 Strike.
 
 ## A build order that works
 

@@ -10,7 +10,7 @@ Runes fit a kind of skill, with three extra for each class, and trinkets should 
 | --- | --- | --- | --- |
 | Runes | 3 | 57, and 16 for later | Each rune fits a kind of skill (Shot, Area, Summon, Song...). 30 are general, and each class gets 3 of its own |
 | Trinkets | 9 | 18 | They hold 2 to 6 charges, fill slowly anywhere and fast in one kind of place. No cooldowns |
-| Seals | 6 | 40 | 7 to switch on, 14 for weapons, 13 for armor, 6 for any gear |
+| Seals | 6 | 35 | 7 to switch on, 14 for weapons, 8 for armor, 6 for any gear |
 | Armor | 15 sets | 85 sets | 10 per class, each with a look, a recipe and a full set bonus |
 | Scrolls | 54 | 246 | 30 per class, with level, cost, trigger and kind |
 
@@ -26,10 +26,10 @@ I read “around 30 scrolls minimum” as 30 per class in all, counting the ones
 
 ## What I’d build first
 
-1. **The runes are built (0.22.0). The seal system is next.** Seals would take functions like runes do now. It’s code only, needs no art, and the 40 new seals plug into it.
+1. **The runes are built (0.22.0). The seal system is next.** Seals would take functions like runes do now. It’s code only, needs no art, and the 35 new seals plug into it.
 2. **Your seven trinkets on charges, and a bonus for your five sets.** No new art here either, so you’d have something to test quickly.
 3. **The first five new scrolls of each class.** 50 scrolls, up to level 11, and only one needs a model (Caltrops). This is also when the armor triggers get their first scrolls.
-4. **12 seals.** For example Momentum, First Blood, Toll, Huntsman, Pin, Soft Landing, Barbed, Rebuke, Last Light, Everlast, Venom and Bramble.
+4. **10 seals.** For example Momentum, First Blood, Toll, Huntsman, Pin, Soft Landing, Barbed, Everlast, Venom and Bramble.
 5. **Two armor sets per class at a time.** They need the most art: 340 icons in all.
 
 The summoned creatures and everything marked Hard come last.
@@ -296,11 +296,18 @@ How to build it, not tested yet. He asked if it would use dynamic properties or 
 - **If that fails:** the pouch saves what's in it as dynamic properties on itself.
 - Trinkets hold their numbers and what they do in `engine/relics.js` (`TRINKETS`, `useTrinket`). They still have cooldowns there.
 
+## Decided on December 29: charges, and found in chests
+
+- **[John]** Every trinket you can use again works on charges, the old ones too: "Yes, all on charges".
+- **[John]** You find trinkets, you don't craft them: "trinkets shouldnt be craftable". The old ones lose their recipe. Only the Jack Bomb and the Plague Vial keep one, because they're used up.
+- **[John]** Each one hides in chests where it makes sense, in about one chest out of three ("Yes, do it that way"). Tide Pearl: shipwrecks and ocean ruins. Vine Hook: jungle temples. Echo Bell: ancient cities. Ender Anchor: End cities. Evoker Signet: woodland mansions. The others get a place the same way.
+- Being built now, together with the six new ones.
+
 ## What sets them apart from seals
 
 |  | Seal | Trinket |
 | --- | --- | --- |
-| Where it goes | Into a socket on your gear | Its own item, in your hotbar |
+| Where it goes | Into a socket on your gear | Its own item, in your hotbar or the pouch |
 | What it changes | How your gear and your class fight | What you can do in the world: travel, light, mining, a way out |
 | What it draws | Plain mana from the air, faster near amethyst | One kind of mana, from the places that hold it |
 | How you use it | By itself, or look up + right-click | Hold it and right-click, or just carry it |
@@ -337,7 +344,7 @@ The harder the source is to reach, the more charges the trinket holds. Scripts c
 
 ## The nine you have
 
-Seven become charged trinkets and keep what they do. The Jack Bomb and the Plague Vial are used up when you throw them, so I’d move them to a group of their own, Throwables.
+Seven become charged trinkets and keep what they do. The Jack Bomb and the Plague Vial are used up when you throw them, so I’d move them to a group of their own, Throwables. They keep their recipes.
 
 | Trinket | Mana | Charges | One comes back near its source after | What one charge does |
 | --- | --- | --- | --- | --- |
@@ -381,14 +388,15 @@ That makes 25 trinkets with your seven, plus the two throwables.
 
 ## Where to find them
 
-To keep “everything earned by exploring or smithing”, each trinket could turn up where its mana is strong: the Tide Pearl in shipwrecks and ocean ruins, the Miner’s Canary in mineshafts, the Ender Anchor in End cities. Recipes can stay for the simple ones, like the ones you made for the Ember Lantern and the Blood Chalice.
+To keep “everything earned by exploring or smithing”, each trinket could turn up where its mana is strong: the Tide Pearl in shipwrecks and ocean ruins, the Miner’s Canary in mineshafts, the Ender Anchor in End cities. Decided on December 29, without recipes: see "Decided on December 29" above.
 
 # Seals
 
-Here are 40 new seals, on top of the six you have (Fire, Frost, Storm, Water, Wind and Soulbound). None of them repeats a seal from SpellBook, so those 21 can still come back later.
+**[John]** on December 29: a scroll does something, and a seal is always on or adds a power to your hits ("Yes, good split"). So the five armor seals that charged up and went off by themselves are Guard scrolls now: Rebuke, Last Light, Slipstream, Cinderproof and Gillstone. What they do is in [scroll-rework.md](scroll-rework.md).
+
+Here are 35 new seals, on top of the six you have (Fire, Frost, Storm, Water, Wind and Soulbound). None of them repeats a seal from SpellBook, so those 21 can still come back later.
 
 - **Recipe:** an amethyst shard and a gold ingot, as now, plus the item in the “Third item” column.
-- **Stored seals:** some hold one big effect. They empty when they go off and fill again from the air in the time shown, three times faster near amethyst. That replaces a cooldown, like the imbue seals.
 - **Stacking:** the same seal on two pieces counts once.
 
 ## Imbue seals (7)
@@ -426,7 +434,7 @@ They sit on your class weapon and always work.
 | Pin | Tripwire hook | 25% more damage to slowed, rooted or frozen mobs |
 | Deep Breath | Turtle scute | Hold skills charge 25% faster (casters only). To test in game |
 
-## Armor seals (13)
+## Armor seals (8)
 
 | Seal | Third item | What it does |
 | --- | --- | --- |
@@ -434,11 +442,6 @@ They sit on your class weapon and always work.
 | Barbed | Cactus | Mobs that hit you up close take 1 heart |
 | Shellback | Shulker shell | Crouching below half health gives Resistance I |
 | Rampart | Stone bricks | Standing still for 2 seconds gives Resistance I until you move |
-| Rebuke | Piston | Stored, 30 seconds: a hit on you pushes back every mob within 3 blocks |
-| Last Light | Golden apple | Stored, 3 minutes: heals 4 hearts when you drop below 3 |
-| Slipstream | Phantom membrane | Stored, 20 seconds: Speed II for 3 seconds after a hit |
-| Cinderproof | Magma cream | Stored, 60 seconds: the first burn gives Fire Resistance for 10 seconds |
-| Gillstone | Pufferfish | Stored, 60 seconds: breathe under water for the first 30 seconds of a dive |
 | Evergreen | Moss block | Out of a fight, heal half a heart every 5 seconds |
 | Purity | Milk bucket | Poison, Wither and Weakness last half as long |
 | Kinship | Candle | 5% more damage for each other player within 8 blocks, up to 20% |
@@ -450,14 +453,14 @@ They sit on your class weapon and always work.
 | --- | --- | --- |
 | Ledger | Book and quill | 10% more class XP |
 | Everlast | Obsidian | This item wears out half as fast |
-| Wellspring | Heart of the sea | The imbue and stored seals on this item fill 50% faster |
+| Wellspring | Heart of the sea | The imbue seal on this item fills 50% faster |
 | Slow Burn | Coal block | The imbue seal on this item lasts 5 seconds longer |
 | Gleaner | Hopper | What your kills drop goes straight to your bag |
 | Trophy | Item frame | Counts this weapon’s kills. Every 100 gives 1% more damage, up to 5% |
 
 ## What to change in the code first
 
-The engine already calls functions on a seal when a skill hits, when you cast and when your health is low, but no seal uses them yet, and what an imbue seal does is written into the engine, not into the seal. Before adding 40, I’d give every seal the same shape as a rune: one file with its own functions.
+The engine already calls functions on a seal when a skill hits, when you cast and when your health is low, but no seal uses them yet, and what an imbue seal does is written into the engine, not into the seal. Before adding 35, I’d give every seal the same shape as a rune: one file with its own functions.
 
 ```js
 export default {
@@ -465,17 +468,9 @@ export default {
   recipe: ["minecraft:amethyst_shard", "minecraft:gold_ingot", "minecraft:bell"],
   onKill(ctx) { ctx.heal(ctx.player, 2); },          // 2 health points = 1 heart
 };
-
-export default {
-  id: "last_light", type: "seal", name: "Last Light", goesOn: "armor",
-  recipe: ["minecraft:amethyst_shard", "minecraft:gold_ingot", "minecraft:golden_apple"],
-  stored: 180,                                       // seconds to fill again
-  lowHealthAt: 6,
-  onLowHealth(ctx) { ctx.heal(ctx.player, 8); return true; },   // true empties it
-};
 ```
 
-With `onHit`, `onKill`, `onHurt`, `onLowHealth`, `onCast`, `onTick` and `onImbueHit`, all 40 fit this shape.
+With `onHit`, `onKill`, `onHurt`, `onCast`, `onTick` and `onImbueHit`, all 35 fit this shape.
 
 # Armor sets
 
