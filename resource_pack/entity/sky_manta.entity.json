@@ -34,7 +34,7 @@
     "pre_animation": [
      "variable.ride = math.clamp(variable.ride + ((query.has_rider) ? 1.6 : -1.6) * query.delta_time, 0.0, 1.0);",
      "variable.ride_e = variable.ride * variable.ride * (3.0 - 2.0 * variable.ride);",
-     "variable.amp = math.clamp(0.55 + 0.45 * math.min(1.0, query.modified_move_speed * 1.5) + query.vertical_speed * 0.5, 0.35, 1.25) * math.clamp((query.life_time - 1.5) * 2.0, 0.0, 1.0);",
+     "variable.amp = math.clamp(0.85 + 0.15 * math.min(1.0, query.modified_move_speed * 1.5) + query.vertical_speed * 0.5, 0.35, 1.25) * math.clamp((query.life_time - 1.5) * 2.0, 0.0, 1.0);",
      "variable.flap = math.mod(variable.flap + query.delta_time * (110.0 + 130.0 * math.min(1.0, query.modified_move_speed) + 60.0 * math.max(0.0, query.vertical_speed)), 720.0);",
      "variable.bank = math.clamp(variable.bank + (math.clamp(query.yaw_speed * -4.0, -24.0, 24.0) - variable.bank) * math.min(1.0, query.delta_time * 4.0), -24.0, 24.0);"
     ],

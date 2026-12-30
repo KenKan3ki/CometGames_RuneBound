@@ -1596,7 +1596,7 @@
    "bones": {
     "body": {
      "rotation": [
-      "-26.0 * variable.climb - 20.0 * variable.sink",
+      "-26.0 * variable.climb - 20.0 * variable.sink - 14.0 * (1.0 - math.min(1.0, query.modified_move_speed))",
       0,
       "variable.bank"
      ]

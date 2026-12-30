@@ -33,6 +33,7 @@
      "variable.heat_e = 0.0;",
      "variable.cue = 0.0;",
      "variable.fade = 0.0;",
+     "variable.glide = 0.0;",
      "variable.amp = 0.0;",
      "variable.flap = 0.0;",
      "variable.bank = 0.0;"
@@ -42,8 +43,9 @@
      "variable.cue = query.is_charged ? math.min(1.0, variable.cue + 1.6 * query.delta_time) : (variable.fade > 0.0 ? variable.cue : 0.0);",
      "variable.heat = variable.cue * variable.fade;",
      "variable.heat_e = variable.heat * variable.heat * (3.0 - 2.0 * variable.heat);",
-     "variable.amp = math.clamp(0.62 + math.sin(query.life_time * 36.0 + 40.0) * 0.7 + query.vertical_speed * 0.5, 0.18, 1.0) * (1.0 - 0.45 * variable.heat_e) * math.clamp((query.life_time - 1.7) * 2.0, 0.0, 1.0);",
-     "variable.flap = math.mod(variable.flap + query.delta_time * (210.0 + 150.0 * variable.amp), 360.0);",
+     "variable.glide = variable.glide + (math.clamp((query.modified_move_speed - 0.6) * 4.0, 0.0, 1.0) * ((math.sin(query.life_time * 36.0 + 40.0) > 0.6 && query.vertical_speed < 0.3) ? 1.0 : 0.0) - variable.glide) * math.min(1.0, query.delta_time * 3.0);",
+     "variable.amp = (1.0 - 0.8 * variable.glide) * (1.0 - 0.45 * variable.heat_e) * math.clamp((query.life_time - 1.7) * 2.0, 0.0, 1.0);",
+     "variable.flap = math.mod(variable.flap + query.delta_time * (210.0 + 150.0 * variable.amp) * (1.0 - 0.3 * math.cos(variable.flap)), 360.0);",
      "variable.bank = math.clamp(variable.bank + (math.clamp(query.yaw_speed * -4.0, -26.0, 26.0) - variable.bank) * math.min(1.0, query.delta_time * 4.0), -26.0, 26.0);"
     ],
     "animate": [

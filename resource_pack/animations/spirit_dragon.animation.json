@@ -7,7 +7,7 @@
     "root": {
      "position": [
       0,
-      "math.sin(variable.flap * 1.0 + 205.0) * -2.4 * variable.amp + math.sin(query.life_time * 40.0 + 0.0) * 1.2",
+      "math.sin(variable.flap * 1.0 + 205.0) * 2.4 * variable.amp + math.sin(query.life_time * 40.0 + 0.0) * 1.2",
       0
      ]
     },

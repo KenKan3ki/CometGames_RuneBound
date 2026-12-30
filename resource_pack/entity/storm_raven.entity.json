@@ -31,6 +31,8 @@
      "variable.hunt_e = 0.0;",
      "variable.strike = 0.0;",
      "variable.busy = 0.0;",
+     "variable.glide = 0.0;",
+     "variable.bank = 0.0;",
      "variable.beat = 0.0;",
      "variable.flap = 0.0;",
      "variable.spark = 0.0;"
@@ -40,8 +42,10 @@
      "variable.hunt_e = variable.hunt * variable.hunt * (3.0 - 2.0 * variable.hunt);",
      "variable.strike = (query.property('mcrpg:strike') && variable.strike <= 0.0) ? 1.35 : math.max(0.0, variable.strike - query.delta_time);",
      "variable.busy = math.clamp(variable.busy + ((variable.strike > 0.25) ? 9.0 : -4.0) * query.delta_time, 0.0, 1.0);",
-     "variable.beat = math.clamp(0.62 + math.sin(query.life_time * 48.0 + 40.0) * 1.0 - math.min(1.0, query.modified_move_speed) * 0.1 + query.vertical_speed * 0.6, 0.12, 1.0) * (1.0 - variable.busy) * math.clamp((query.life_time - 1.0) * 3.0, 0.0, 1.0);",
-     "variable.flap = math.mod(variable.flap + query.delta_time * (420.0 + 260.0 * variable.beat), 360.0);",
+     "variable.glide = variable.glide + (math.clamp((query.modified_move_speed - 0.6) * 4.0, 0.0, 1.0) * ((math.sin(query.life_time * 48.0 + 40.0) > 0.6 && query.vertical_speed < 0.3) ? 1.0 : 0.0) - variable.glide) * math.min(1.0, query.delta_time * 3.0);",
+     "variable.bank = math.clamp(variable.bank + (math.clamp(query.yaw_speed * -4.0, -26.0, 26.0) - variable.bank) * math.min(1.0, query.delta_time * 4.0), -26.0, 26.0);",
+     "variable.beat = (1.0 - 0.85 * variable.glide) * (1.0 - variable.busy) * math.clamp((query.life_time - 1.0) * 3.0, 0.0, 1.0);",
+     "variable.flap = math.mod(variable.flap + query.delta_time * (420.0 + 260.0 * variable.beat) * (1.0 - 0.3 * math.cos(variable.flap)), 360.0);",
      "variable.spark = (variable.strike > 0.60 && variable.strike < 1.05) || query.life_time < 0.45 ? 2.0 : (math.mod(math.floor(query.life_time * 12.0), 31.0) < 2.0 || math.mod(math.floor(query.life_time * 12.0), 47.0) == 9.0 ? 1.0 : 0.0);"
     ],
     "animate": [

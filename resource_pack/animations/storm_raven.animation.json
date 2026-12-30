@@ -7,13 +7,13 @@
     "root": {
      "position": [
       0,
-      "math.sin(variable.flap * 1.0 + 200.0) * -1.6 * variable.beat + math.sin(query.life_time * 70.0 + 0.0) * 0.7",
+      "math.sin(variable.flap * 1.0 + 200.0) * 1.6 * variable.beat + math.sin(query.life_time * 70.0 + 0.0) * 0.7",
       "math.sin(query.life_time * 41.0 + 0.0) * 0.6"
      ],
      "rotation": [
-      "math.min(1.0, query.modified_move_speed) * 12.0 - 8.0",
+      "math.min(1.0, query.modified_move_speed) * 22.0 - 18.0",
       0,
-      "math.sin(query.life_time * 37.0 + 0.0) * 4.0 * (1.0 - variable.beat)"
+      "variable.bank + math.sin(query.life_time * 37.0 + 0.0) * 4.0 * (1.0 - variable.beat)"
      ]
     },
     "body": {

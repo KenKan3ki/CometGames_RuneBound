@@ -89,6 +89,10 @@ for (const [what, x, want] of [["a mistake", new TypeError("oops"), 1], ["the ed
   console.warn = (...a) => said.push(a.join(" ")); await run(200, () => carry(e)); console.warn = old; ok(said.filter((s) => s.includes("storm_raven fight")).length === want, `${what} in its step is told ${want} times (${said.length}: ${said[0]})`); }
 { const j = FILES[HAWK], s = j.component_groups["mcrpg:hawk_tame"]["minecraft:environment_sensor"].triggers; ok(s.length === 2 && s.every((x) => j.events[x.event].set_property["mcrpg:sits"] === x.filters.all_of[0].value && j.description.properties["mcrpg:sits"]), "sitting down and standing up tell the script, a hawk that sat before too"); ok(j.component_groups["mcrpg:hawk_wild"]["minecraft:navigation.fly"] && j.component_groups["mcrpg:hawk_wild"]["minecraft:movement"].value > 0, "a wild hawk still flies the game's way"); }
 
+// the wings never stop while it hangs in the air: a glide only comes with speed (they stood still up to 4 seconds before 0.68.0)
+for (const n of ["storm_raven", "spirit_dragon", "hawk", "crow"]) { const pre = JSON.parse(readFileSync(`${DIR}/../../resource_pack/entity/${n}.entity.json`, "utf8").replace(/^\s*\/\/.*$/gm, ""))["minecraft:client_entity"].description.scripts.pre_animation, line = (v) => pre.find((l) => l.startsWith(`variable.${v} =`)) ?? "";
+  ok(line("glide").includes("query.modified_move_speed") && !["beat", "amp", "flap"].some((v) => line(v).includes("math.sin(query.life_time")), `${n}: its wings rest only while it flies on`); }
+
 // ---- the shots ----
 for (const [id, bolt] of [["mcrpg:wisp", "mcrpg:wisp_bolt"], ["mcrpg:ember_imp", "mcrpg:ember_bolt"], ["mcrpg:frost_sprite", "mcrpg:frost_shard"], ["mcrpg:rune_sentinel", "mcrpg:rune_bolt"]]) {
   const n = short(id), f = FILES[bolt]; ok(!f.components["minecraft:projectile"] && f.components["minecraft:damage_sensor"].triggers[0].deals_damage === false && f.components["minecraft:physics"].has_collision === false, `${short(bolt)}: nothing can hurt it, so nothing can kill it out loud`);
