@@ -15,6 +15,7 @@ LEGS = {"minecraft:movement.basic": {}, "minecraft:navigation.walk": {"avoid_dam
 WINGS = ["minecraft:flying_speed", "minecraft:movement.fly", "minecraft:navigation.fly"]                 # the game's own flying: none of it is left, as with the crow
 LOOKS = [B + "random_hover", B + "follow_owner", B + "teleport_to_owner", B + "look_at_player", B + "random_look_around"]   # and nothing else that turns or moves them
 flag = {"type": "bool", "default": False, "client_sync": True}
+POSE = {"type": "int", "range": [0, 3], "default": 0, "client_sync": True}   # helper_fly.js
 load = lambda p: json.loads(re.sub(r"^\s*//.*$", "", open(p, encoding="utf-8").read(), flags=re.M))
 def save(p, j): open(p, "w", encoding="utf-8").write(json.dumps(j, indent=2, ensure_ascii=False) + "\n")
 swap = lambda out, into: {"sequence": [*([{"remove": {"component_groups": out}}] if out else []), *([{"add": {"component_groups": into}}] if into else [])]}
@@ -30,7 +31,7 @@ for p in sorted(glob.glob(f"{SRC}/behavior_pack/entities/*.json")):
         e["components"] = {**m["components"], "minecraft:timer": {"looping": False, "time": 3, "time_down_event": {"event": "mcrpg:despawn"}}}
         e["component_groups"], e["events"] = m["component_groups"], m["events"]
     elif id == "mcrpg:hawk":
-        d["properties"] = {"mcrpg:hunt": flag, "mcrpg:strike": flag, "mcrpg:sits": flag, "mcrpg:dive": flag}
+        d["properties"] = {"mcrpg:hunt": flag, "mcrpg:strike": flag, "mcrpg:sits": flag, "mcrpg:dive": flag, "mcrpg:pose": POSE}
         wild, tame = g["mcrpg:hawk_wild"], g["mcrpg:hawk_tame"]   # a wild one still flies and fights the game's way
         if B + "delayed_attack" in c:
             for k in [B + "delayed_attack", "minecraft:movement", *WINGS, *LOOKS]:
@@ -68,7 +69,7 @@ for p in sorted(glob.glob(f"{SRC}/behavior_pack/entities/*.json")):
             for k in WINGS + LOOKS: c.pop(k, None); g["mcrpg:bound"].pop(k, None); g["mcrpg:arriving"].pop(k, None); g["mcrpg:waiting"].pop(k, None)
             c.update({**STILL, **LEGS}); g["mcrpg:moving"] = STILL
         if id in LANDS:   # gravity comes and goes with a group, as with the hawk
-            d["properties"]["mcrpg:pose"] = {"type": "int", "range": [0, 3], "default": 0, "client_sync": True}
+            d["properties"]["mcrpg:pose"] = POSE
             c.pop("minecraft:physics", None); g["mcrpg:up"], g["mcrpg:down"] = {"minecraft:physics": {"has_gravity": False}}, {"minecraft:physics": {}}
             ev["minecraft:entity_spawned"] = {"add": {"component_groups": ["mcrpg:arriving", "mcrpg:up"]}}
             ev["mcrpg:take_off"], ev["mcrpg:land"] = swap(["mcrpg:down"], ["mcrpg:up"]), swap(["mcrpg:up"], ["mcrpg:down"])

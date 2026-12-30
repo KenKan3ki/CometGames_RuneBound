@@ -196,7 +196,8 @@ function stroll(f, home, now) {
   if (!s.to && (now >= s.at || (far && now >= s.at - 60))) {
     const a = Math.atan2(l.x - home.x, l.z - home.z) + (Math.random() - 0.5) * (far ? 1 : 2.4), r = 1.4 + more + Math.random() * 1.2, to = floorAt(e.dimension, home.x + Math.sin(a) * r, l.y + 1.4, home.z + Math.cos(a) * r, 2.6);
     // a bit farther round you, never through you
-    if (to && clear(e.dimension, V.up(l, 0.6), V.up(to, 0.6))) Object.assign(s, { to, end: now + 120 }); else s.at = now + 20 + (far ? 60 : 0);   // no way there: another try in a second
+    if (to && clear(e.dimension, V.up(l, 0.6), V.up(to, 0.6))) { Object.assign(s, { to, end: now + 120 }); f.yaw = undefined; }   // the game may have turned it (the hawk looks round by itself)
+    else s.at = now + 20 + (far ? 60 : 0);   // no way there: another try in a second
   }
   if (!s.to) return;
   const dx = s.to.x - l.x, dz = s.to.z - l.z, d = Math.hypot(dx, dz), way = deg({ x: dx, z: dz });

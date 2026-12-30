@@ -1,4 +1,4 @@
-"""What the flyers' clips share (raven.py, dragon.py). The script tells which one with the property mcrpg:pose (engine/helper_fly.js):
+"""What the flyers' clips share (raven.py, dragon.py, hawk.py). The script tells which one with the property mcrpg:pose (engine/helper_fly.js):
 0 in the air, 1 landing, 2 on the ground, 3 crouching to jump."""
 import json, sys
 RP = sys.argv[1] + "/resource_pack/"
@@ -26,6 +26,9 @@ def ground(quick=7.0, close=2.4, brake=3.5):   # how fast it's down, shuts its w
             "variable.pace = variable.ground_e * math.clamp(query.modified_move_speed * 6.0 - 0.2, 0.0, 1.0);"]
 def lean(most, speed): return [f"variable.bank = math.lerp(variable.bank, math.clamp(math.min_angle(query.body_y_rotation - variable.yaw) / math.max(query.delta_time, 0.001) * -0.22, -{most}, {most}), math.min(1.0, query.delta_time * {speed}));",   # the crow's lean, which John saw and approved
                                "variable.yaw = query.body_y_rotation;"]
+leap_controller = {"initial_state": "no", "states": {
+    "no": {"transitions": [{"up": f"{P} == 3"}]},
+    "up": {"animations": ["leap"], "transitions": [{"no": f"query.all_animations_finished && {P} != 3"}], "blend_transition": 0.1}}}
 def build(name, clips, new, beat, always=()):
     """clips: stand, fold, walk, flare, leap. new: pre_animation lines. beat: the variable of how big its wings beat. always: bones of its fly clip that go on on the ground."""
     A = f"animation.mcrpg.{name}."; f = f"animations/{name}.animation.json"; j = load(f); a = j["animations"]
@@ -36,9 +39,7 @@ def build(name, clips, new, beat, always=()):
         if w: a[A + clip] = {"loop": True, "bones": w}
     save(f, j)
     f = f"animation_controllers/{name}.animation_controllers.json"; j = load(f)
-    j["animation_controllers"][f"controller.animation.mcrpg.{name}.leap"] = {"initial_state": "no", "states": {
-        "no": {"transitions": [{"up": f"{P} == 3"}]},
-        "up": {"animations": ["leap"], "transitions": [{"no": f"query.all_animations_finished && {P} != 3"}], "blend_transition": 0.1}}}
+    j["animation_controllers"][f"controller.animation.mcrpg.{name}.leap"] = leap_controller
     save(f, j)
     f = f"entity/{name}.entity.json"; j = load(f); d = j["minecraft:client_entity"]["description"]; s = d["scripts"]; own = [*clips, "wings", *(["glow"] if always else [])]
     for k in own: d["animations"][k] = A + k

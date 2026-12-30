@@ -23,27 +23,48 @@
     "hurt": "animation.mcrpg.hawk.hurt",
     "die": "animation.mcrpg.hawk.die",
     "attack_controller": "controller.animation.mcrpg.hawk.attack",
-    "notice_controller": "controller.animation.mcrpg.hawk.notice"
+    "notice_controller": "controller.animation.mcrpg.hawk.notice",
+    "walk": "animation.mcrpg.hawk.walk",
+    "flare": "animation.mcrpg.hawk.flare",
+    "leap": "animation.mcrpg.hawk.leap",
+    "wings": "animation.mcrpg.hawk.wings",
+    "fold": "animation.mcrpg.hawk.fold",
+    "leap_controller": "controller.animation.mcrpg.hawk.leap"
    },
    "scripts": {
     "initialize": [
      "variable.strike = 0.0;",
      "variable.busy = 0.0;",
-     "variable.fold = 0.0;",
-     "variable.fold_e = 0.0;",
      "variable.dive = 0.0;",
      "variable.dive_e = 0.0;",
      "variable.stroke = 0.0;",
      "variable.glide = 0.0;",
-     "variable.bank = 0.0;",
      "variable.beat = 0.0;",
-     "variable.gait_hop = 0.0;",
      "variable.sit = 0.0;",
-     "variable.sit_e = 0.0;"
+     "variable.sit_e = 0.0;",
+     "variable.fold = 0.0;",
+     "variable.fold_e = 0.0;",
+     "variable.shut = 0.0;",
+     "variable.shut_e = 0.0;",
+     "variable.flare = 0.0;",
+     "variable.flare_e = 0.0;",
+     "variable.pace = 0.0;",
+     "variable.step = 0.0;",
+     "variable.bank = 0.0;",
+     "variable.yaw = query.body_y_rotation;",
+     "variable.gait_hop = 0.0;"
     ],
     "pre_animation": [
-     "variable.fold = math.clamp(variable.fold + (((query.is_on_ground || query.is_sitting || query.is_riding) && query.is_alive) ? 2.6 : -3.4) * query.delta_time, 0.0, 1.0);",
+     "variable.fold = math.clamp(variable.fold + (((query.is_tamed && !query.is_sitting && !query.is_riding ? query.property('mcrpg:pose') >= 2 : (query.is_on_ground || query.is_sitting || query.is_riding)) && query.is_alive) ? 6.0 : -6.0) * query.delta_time, 0.0, 1.0);",
      "variable.fold_e = variable.fold * variable.fold * (3.0 - 2.0 * variable.fold);",
+     "variable.shut = math.clamp(variable.shut + (((query.is_tamed && !query.is_sitting && !query.is_riding ? query.property('mcrpg:pose') >= 2 : (query.is_on_ground || query.is_sitting || query.is_riding)) && query.property('mcrpg:pose') != 3 && query.is_alive) ? 2.4 : -5.0) * query.delta_time, 0.0, 1.0);",
+     "variable.shut_e = variable.shut * variable.shut * (3.0 - 2.0 * variable.shut);",
+     "variable.flare = math.clamp(variable.flare + ((query.property('mcrpg:pose') == 1 && query.is_alive) ? 3.5 : -5.0) * query.delta_time, 0.0, 1.0);",
+     "variable.flare_e = variable.flare * variable.flare * (3.0 - 2.0 * variable.flare);",
+     "variable.pace = (query.is_tamed ? 1.0 : 0.0) * variable.fold_e * (1.0 - variable.sit_e) * math.clamp(query.modified_move_speed * 6.0 - 0.2, 0.0, 1.0);",
+     "variable.step = math.mod(query.modified_distance_moved * 164.0, 360.0);",
+     "variable.bank = math.lerp(variable.bank, math.clamp(math.min_angle(query.body_y_rotation - variable.yaw) / math.max(query.delta_time, 0.001) * -0.22, -34.0, 34.0), math.min(1.0, query.delta_time * 5.0));",
+     "variable.yaw = query.body_y_rotation;",
      "variable.sit = math.clamp(variable.sit + ((query.is_sitting && query.is_alive) ? 1.6 : -2.6) * query.delta_time, 0.0, 1.0);",
      "variable.sit_e = variable.sit * variable.sit * (3.0 - 2.0 * variable.sit);",
      "variable.strike = ((variable.attack_time > 0.0 || query.is_delayed_attacking || query.property('mcrpg:strike')) && variable.strike <= 0.0) ? 0.9 : math.max(0.0, variable.strike - query.delta_time);",
@@ -51,18 +72,30 @@
      "variable.dive = math.clamp(variable.dive + (((query.property('mcrpg:dive') || ((query.property('mcrpg:hunt') || (query.has_target && !query.is_tamed)) && !query.is_tamed && query.vertical_speed < -1.0)) && variable.strike <= 0.0 && variable.fold < 0.2) ? 2.2 : -5.0) * query.delta_time, 0.0, 1.0);",
      "variable.dive_e = variable.dive * variable.dive * (3.0 - 2.0 * variable.dive);",
      "variable.glide = variable.glide + (math.clamp((query.modified_move_speed - 0.6) * 4.0, 0.0, 1.0) * ((math.sin(query.life_time * 52.0 + 40.0) > 0.6 && query.vertical_speed < 0.3) ? 1.0 : 0.0) - variable.glide) * math.min(1.0, query.delta_time * 3.0);",
-     "variable.bank = math.clamp(variable.bank + (math.clamp(query.yaw_speed * -4.0, -26.0, 26.0) - variable.bank) * math.min(1.0, query.delta_time * 4.0), -26.0, 26.0);",
      "variable.beat = (1.0 - 0.88 * variable.glide * (1.0 - variable.fold_e)) * (1.0 - 0.75 * variable.dive_e) * (1.0 - variable.busy);",
      "variable.stroke = math.mod(variable.stroke + query.delta_time * (380.0 + 190.0 * variable.beat) * (1.0 - 0.3 * math.cos(variable.stroke)), 360.0);",
-     "variable.gait_hop = math.abs(math.sin(query.modified_distance_moved * 40.0)) * math.min(1.0, query.modified_move_speed * 1.5);"
+     "variable.gait_hop = math.abs(math.sin(query.modified_distance_moved * 40.0)) * math.min(1.0, query.modified_move_speed * 1.5) * (query.is_tamed ? 0.0 : 1.0);"
     ],
     "animate": [
      {
       "fly": "1.0 - variable.fold_e"
      },
      {
+      "wings": "1.0 - variable.shut_e"
+     },
+     {
       "perch": "variable.fold_e * (1.0 - variable.sit_e)"
      },
+     {
+      "fold": "variable.shut_e * (1.0 - variable.sit_e)"
+     },
+     {
+      "walk": "variable.pace"
+     },
+     {
+      "flare": "variable.flare_e * (1.0 - variable.fold_e)"
+     },
+     "leap_controller",
      {
       "sit": "variable.fold_e * variable.sit_e"
      },
