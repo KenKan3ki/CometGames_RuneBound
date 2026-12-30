@@ -6,7 +6,7 @@ import { get } from "./registry.js";
 import { pocketOf } from "./pockets.js";
 import * as V from "./vec.js";
 import { st } from "./state.js";
-import { groundAt } from "./models.js";
+import { groundAt, open } from "./models.js";
 import { marksOf } from "./elements.js";
 import { bagDrops } from "./drops.js";
 import { giveBack, noteHit, takeHealth } from "./hits.js";
@@ -216,9 +216,9 @@ export const kit = {
     for (const deg of [0, 35, -35, 70, -70]) {
       const dir = V.rotY(away, deg); let end, n = 0;
       for (let k = 1; k <= far; k++) {
-        const at = this.groundAt(V.add(from, V.scale(dir, k))), a = this.block(at), b = this.block(V.up(at, 1)), under = this.block(V.up(at, -1));
-        if (!a?.isAir || !b?.isAir || Math.abs(at.y - from.y) > k * 0.8 + 1.1) break;
-        if (under && !under.isAir && !under.isLiquid) { end = at; n = k; }   // never out over a drop, water or lava
+        const at = this.standAt(this.groundAt(V.add(from, V.scale(dir, k)))), under = this.block(V.up(at, -1));
+        if (!this.roomAt(at) || Math.abs(at.y - from.y) > k * 0.8 + 1.1) break;
+        if (under && !open(under) && !under.isLiquid) { end = at; n = k; }   // never out over a drop, water or lava
       }
       if (n > long + 1) { best = end; long = n; }
       if (long >= far) break;

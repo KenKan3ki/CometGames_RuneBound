@@ -57,10 +57,21 @@ function exitPuff(dim, name, at, scale = 1) {
 }
 
 /** Blocks a model can stand in (plants, snow layers, torches...), like air. */
-const PASSABLE = /^minecraft:(air|short_grass|tall_grass|fern|large_fern|.*_flower|dandelion|poppy|.*_tulip|blue_orchid|allium|azure_bluet|oxeye_daisy|cornflower|lily_of_the_valley|wither_rose|sunflower|lilac|rose_bush|peony|torchflower|pitcher_plant|.*_sapling|dead_bush|sweet_berry_bush|.*_mushroom|crimson_roots|warped_roots|nether_sprouts|seagrass|kelp|snow_layer|.*torch|vine|.*_vines|glow_lichen|sculk_vein|.*carpet|rail|.*_rail|lever|.*_button|.*pressure_plate|tripwire|redstone_wire|.*_sign|.*_banner|cobweb|wheat|carrots|potatoes|beetroot|reeds|sugar_cane|pink_petals|wildflowers|leaf_litter|hanging_roots|spore_blossom|light_block.*|structure_void)$/;
+const PASSABLE = /^(?:mcrpg:.*_crop|minecraft:(?!chorus_flower$)(air|short_grass|tall_grass|fern|large_fern|.*_flower|dandelion|poppy|.*_tulip|blue_orchid|allium|azure_bluet|oxeye_daisy|cornflower|lily_of_the_valley|wither_rose|sunflower|lilac|rose_bush|peony|torchflower|pitcher_plant|.*_sapling|dead_bush|deadbush|bush|firefly_bush|short_dry_grass|tall_dry_grass|.*_eyeblossom|tallgrass|double_plant|sweet_berry_bush|.*_mushroom|crimson_roots|crimson_fungus|warped_fungus|nether_wart|warped_roots|nether_sprouts|seagrass|kelp|snow_layer|.*torch|vine|.*_vines|cave_vines.*|glow_lichen|sculk_vein|.*carpet|rail|.*_rail|lever|.*_button|.*pressure_plate|tripwire|trip_wire|redstone_wire|.*_sign|.*_banner|cobweb|web|wheat|carrots|potatoes|beetroot|melon_stem|pumpkin_stem|torchflower_crop|pitcher_crop|mangrove_propagule|small_dripleaf_block|reeds|sugar_cane|pink_petals|wildflowers|leaf_litter|hanging_roots|pale_hanging_moss|spore_blossom|light_block.*|structure_void))$/;
 /** Blocks lower than a full block: a model may stand inside their block space. */
 const LOW = /slab|stairs|farmland|grass_path|dirt_path|daylight_detector|_bed$|chest|enchanting_table|lectern|stonecutter|cake|candle|composter|scaffolding|campfire/;
-const open = (b) => b.isAir || PASSABLE.test(b.typeId ?? "");
+/** Nothing solid here: air, grass, flowers, torches... Water isn't open, but what grows in it is. */
+export const open = (b) => b.isAir || PASSABLE.test(b.typeId ?? "");
+/** 0.59.0: may you be put here? Open, out of the water, and no deep snow. (Blink used to stop at the first blade of grass.) */
+export function roomIn(b) {
+  if (!b || !open(b) || b.isWaterlogged || /seagrass|kelp|web$/.test(b.typeId ?? "")) return false;   // a cobweb would hold you
+  return b.typeId !== "minecraft:snow_layer" || (b.permutation?.getState("height") ?? 0) < 3;
+}
+/** Low enough to walk up: a bottom slab, or snow up to your knees. */
+export function isStep(b) {
+  if (b?.typeId === "minecraft:snow_layer") return (b.permutation?.getState("height") ?? 0) <= 4;
+  return /_slab$/.test(b?.typeId ?? "") && !/double/.test(b.typeId) && b.permutation?.getState("minecraft:vertical_half") !== "top";
+}
 
 /**
  * 0.21.1: where a model or spike should stand so it neither floats nor starts buried (tornados used to clip

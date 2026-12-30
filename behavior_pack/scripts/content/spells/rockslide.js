@@ -26,8 +26,8 @@ export default {
           ctx.debris(pos, "earth", { count: 10, speed: 4 });
           let gone = 0;
           const roll = () => {
-            const next = v.add(pos, v.scale(dir, 0.6)), g = ctx.groundAt(v.up(next, 1.2)), wall = ctx.block(v.up(g, 0.4));
-            if (gone >= far - 1.4 || g.y - pos.y > 1.1 || (wall && !wall.isAir && !wall.isLiquid)) { box?.remove(); ctx.sound("dig.stone", pos, { volume: 1, pitch: 0.7 }); if (k === 4) l.done(); return; }
+            const next = v.add(pos, v.scale(dir, 0.6)), g = ctx.groundAt(v.up(next, 1.2));
+            if (gone >= far - 1.4 || g.y - pos.y > 1.1 || ctx.wallAt(v.up(g, 0.6))) { box?.remove(); ctx.sound("dig.stone", pos, { volume: 1, pitch: 0.7 }); if (k === 4) l.done(); return; }
             gone += 0.6; pos = { ...next, y: Math.max(g.y, pos.y - 0.6) };
             box?.move(v.up(pos, 0.55), dir);
             const n = Math.round(gone / 0.6);

@@ -21,7 +21,7 @@ export default {
         const { v } = ctx, fwd = v.norm(v.flat(ctx.aimed(ctx.reach(10)))), sure = ctx.sure(), l = ctx.landLater(), start = v.up(ctx.here, 1.2);
         const side = { x: -fwd.z, y: 0, z: fwd.x }, seen = [new Set(), new Set()];
         let far = ctx.reach(10);
-        for (let d = 1; d <= far; d += 0.5) { const b = ctx.block(v.add(start, v.scale(fwd, d))); if (b && !b.isAir && !b.isLiquid) { far = d - 0.5; break; } }
+        for (let d = 1; d <= far; d += 0.5) if (ctx.wallAt(v.add(start, v.scale(fwd, d)))) { far = d - 0.5; break; }
         const box = ctx.model("holy_hammer", start, { dir: fwd });
         ctx.sound("item.trident.throw", start, { volume: 1, pitch: 0.7 }); ctx.sound("beacon.power", start, { volume: 0.4, pitch: 1.8 });
         let was = start;

@@ -16,6 +16,7 @@ import { growHelpers, startHealth } from "./helper_growth.js";
 import { HELPER_DMG } from "./hits.js";
 import { eager, enlist, obey } from "./orders.js";
 import { mayHit } from "./party.js";
+import { open, roomIn } from "./models.js";
 
 export const MINIONS = {
   "mcrpg:spirit_wolf": { name: "Spirit Wolf", bound: 20 },
@@ -291,7 +292,7 @@ export function spotNear(player, dist = 2) {
     try {
       const b = player.dimension.getBlock({ x: Math.floor(x), y: Math.floor(l.y) + dy - 1, z: Math.floor(z) });
       const above = player.dimension.getBlock({ x: Math.floor(x), y: Math.floor(l.y) + dy, z: Math.floor(z) });
-      if (b && !b.isAir && !b.isLiquid && above?.isAir) return { x, y: Math.floor(l.y) + dy, z };
+      if (b && !open(b) && !b.isLiquid && roomIn(above)) return { x, y: Math.floor(l.y) + dy, z };
     } catch { break; }
   }
   return { x: l.x, y: l.y, z: l.z };

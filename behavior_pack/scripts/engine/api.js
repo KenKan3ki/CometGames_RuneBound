@@ -23,7 +23,7 @@ import { isPlayer } from "./player.js";
 import * as V from "./vec.js";
 import * as FX from "./fx.js";
 import { launch } from "./projectile.js";
-import { groundAt, spawnModel } from "./models.js";
+import { groundAt, isStep, open, roomIn, spawnModel } from "./models.js";
 import { slash as slashFx } from "./looks.js";
 import { getMana, maxMana, setMana } from "./mana.js";
 import { addUlt, ULT_PER_DAMAGE, ULT_PER_HIT, ULT_PER_KILL } from "./ultimate.js";
@@ -457,10 +457,14 @@ const Ctx = {
   /** @this {SpellCtx & Record<string, any>} */
   walk(maxDist, dir = this.dir) {
     let safe;
+    const from = this.standAt(this.player.location);
     for (let d = 1; d <= maxDist; d += 0.5) {
-      const feet = V.add(this.player.location, V.scale(dir, d));
-      const a = this.block(feet), b = this.block(V.up(feet, 1));
-      if (!a || !b || !a.isAir || !b.isAir) break;
+      let feet = V.add(from, V.scale(dir, d));
+      if (!this.roomAt(feet)) {
+        if (!isStep(this.block(feet))) break;
+        feet = { ...feet, y: Math.floor(feet.y) + 1 };
+        if (!this.roomAt(feet)) break;
+      }
       safe = feet;
     }
     if (safe) this.teleport(safe);
@@ -485,6 +489,18 @@ const Ctx = {
   // ---- Blocks ----
   /** @this {SpellCtx & Record<string, any>} */
   block(loc) { try { return this.dim.getBlock(V.floor(loc)); } catch { return undefined; } },
+  /** Can you stand here, feet and head? Plants are fine; walls, water and lava aren't. */
+  /** @this {SpellCtx & Record<string, any>} */
+  roomAt(loc) { return roomIn(this.block(loc)) && roomIn(this.block(V.up(loc, 1))); },
+  /** Standing on a path, farmland, a slab or deep snow, your feet are inside that block: the place just above it. Anywhere else, `loc` as it is. */
+  /** @this {SpellCtx & Record<string, any>} */
+  standAt(loc) {
+    const b = this.block(loc), y = Math.floor(loc.y);
+    return b && loc.y > y && !roomIn(b) && !b.isLiquid && (!open(b) || b.typeId === "minecraft:snow_layer") ? { ...loc, y: y + 1 } : loc;
+  },
+  /** Would something thrown stop here? Not at plants or in water. */
+  /** @this {SpellCtx & Record<string, any>} */
+  wallAt(loc) { const b = this.block(loc); return !!b && !open(b) && !b.isLiquid; },
   /** Break a block like a player would (it drops). Refuses bedrock, portals, command blocks... */
   /** @this {SpellCtx & Record<string, any>} */
   breakBlock(b) {

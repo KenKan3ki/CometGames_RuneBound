@@ -49,4 +49,10 @@ g.data.binds.hold = ["meteor"]; G.saveGear(p, { part: "hand", typeId: "mcrpg:wan
 // a new click a moment later works again
 await run(20); props["mcrpg:mana"] = 100; fire("itemUse"); fire("itemStartUse"); await run(3); fire("itemReleaseUse"); await run(5);
 ok(mana() === 93, `the next real click casts again (mana ${mana()})`);
+// 0.59.0: aiming at a block (the ground in front of you) counts as the same press: a hold casts only Hold, a click still casts Right-click once
+const onBlock = () => { for (const fn of subs.playerInteractWithBlock ?? []) fn({ player: p, itemStack: wand.clone(), block: { typeId: "minecraft:stone" }, isFirstEvent: true }); };
+await run(40); props["mcrpg:mana"] = 100; onBlock(); fire("itemUse"); fire("itemStartUse"); await run(20); const early = mana(); await run(12); fire("itemReleaseUse"); await run(5);
+ok(early === 100 && mana() === 64, `held while aiming at a block: Meteor only (mana ${early}, ${mana()})`);
+await run(40); props["mcrpg:mana"] = 100; onBlock(); fire("itemUse"); fire("itemStartUse"); await run(3); fire("itemReleaseUse"); await run(5); ok(mana() === 93, `a click on a block casts once (mana ${mana()})`);
+await run(40); props["mcrpg:mana"] = 100; onBlock(); await run(5); ok(mana() === 93, `and also when the game sends nothing else (mana ${mana()})`);
 console.log(bad ? `${bad} FAILED` : "all passed"); process.exit(bad ? 1 : 0);

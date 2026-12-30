@@ -10,7 +10,7 @@ import { isPlayer } from "../engine/player.js";
 import { isBookType } from "../engine/registry.js";
 import { onInteract as sendAway } from "../engine/send_away.js";
 import { st } from "../engine/state.js";
-import { rightClick } from "./right_click.js";
+import { pressUse } from "./right_click.js";
 
 // Blocks whose right-click already does something; using an item on them shouldn't cast.
 const INTERACTIVE = /chest|barrel|shulker|door|gate|button|lever|table|furnace|smoker|anvil|bed|bell|hopper|dispenser|dropper|crafter|loom|grindstone|stonecutter|lectern|beacon|brewing|cauldron|composter|jukebox|note_block|repeater|comparator|campfire|sign|frame|decorated_pot|chiseled_bookshelf|respawn_anchor|lodestone|ender_chest|vault|trial_spawner|kitchen_counter|scribing_desk/;
@@ -55,7 +55,7 @@ world.afterEvents.playerInteractWithBlock.subscribe((ev) => {
   if (TABLES[ev.block.typeId]) return useTable(ev.player, ev.block.typeId);
   if (!ev.itemStack) return;
   if (INTERACTIVE.test(ev.block.typeId) || isBookType(ev.itemStack.typeId)) return;
-  rightClick(ev.player, ev.itemStack);
+  pressUse(ev.player, ev.itemStack);
 });
 
 // ---- Mana Crystals are also found in amethyst geodes (0.14.0): breaking a cluster can drop one ----

@@ -26,7 +26,7 @@ export default {
           const e = next, from = { ...ctx.player.location };
           if (!e?.isValid) { l.done(); return; }
           seen.add(e.id);
-          const at = { ...e.location }, away = v.norm(v.flat(v.sub(at, from))), to = [1.2, 0.8, 0].map((d) => v.add(at, v.scale(away, d))).find((p) => ctx.block(p)?.isAir && ctx.block(v.up(p, 1))?.isAir) ?? at;
+          const at = { ...e.location }, away = v.norm(v.flat(v.sub(at, from))), to = [1.2, 0.8, 0].map((d) => ctx.standAt(v.add(at, v.scale(away, d)))).find((p) => ctx.roomAt(p)) ?? at;
           ctx.smoke(v.up(from, 0.8), "shadow", { count: 9, speed: 1, size: 0.26, radius: 0.4, color: dark });
           ctx.streak(v.up(from, 1), v.up(to, 1), "shadow", { step: 0.35, size: 0.14 });
           ctx.teleport(to, { facingLocation: v.up(at, 1) });

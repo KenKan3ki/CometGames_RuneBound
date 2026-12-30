@@ -35,6 +35,16 @@ export function rightClick(player, itemStack, sneak = player.isSneaking) {
   castAction(player, sneak ? "use_sneak" : "use");
 }
 
+/** The use button went down, in the air or (0.59.0) on a block: a weapon with a Hold skill waits to see if it becomes a hold, anything else casts now. */
+export function pressUse(player, itemStack) {
+  const s = st(player), now = system.currentTick;
+  if (!canHold(itemStack?.typeId) || !isBound(player, "hold") || lookingUp(player)) return rightClick(player, itemStack);
+  if (s.hold || now - (s.lastHoldEnd ?? -99) <= 3) return undefined;   // already holding, or the use event of a hold that just ended
+  if (now - (s.holdFiredAt ?? -99) <= AFTER_HOLD) return undefined;     // 0.1.1: still the same press as a hold that just fired
+  s.tapPending = { tick: now, sneak: player.isSneaking, typeId: itemStack.typeId };
+  return undefined;
+}
+
 /** Looking up steeply: right-click is the imbue seal's, not a skill's. */
 function lookingUp(player) { try { return player.getRotation().x <= -LOOK_UP_RESERVED; } catch { return false; } }
 
@@ -55,14 +65,7 @@ world.afterEvents.itemUse.subscribe(({ source: player, itemStack }) => {
   if (isBow(itemStack.typeId)) return;                                       // the Ranger's bow casts on overdraw (below)
   if (isCrossbow(itemStack.typeId)) return crossbowUse(player);
   if (justSentAway(player)) return;                                          // 0.20.0
-  const s = st(player), now = system.currentTick;
-  if (canHold(itemStack.typeId) && isBound(player, "hold") && !lookingUp(player)) {
-    if (s.hold || now - (s.lastHoldEnd ?? -99) <= 3) return;   // already holding, or the use event of a hold that just ended
-    if (now - (s.holdFiredAt ?? -99) <= AFTER_HOLD) return;     // 0.1.1: still the same press as a hold that just fired
-    s.tapPending = { tick: now, sneak: player.isSneaking, typeId: itemStack.typeId };
-    return;
-  }
-  rightClick(player, itemStack);
+  pressUse(player, itemStack);
 });
 
 // ---- Hold to charge ----

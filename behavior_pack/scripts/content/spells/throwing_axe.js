@@ -21,8 +21,7 @@ export default {
         const start = v.up(ctx.player.location, 1.2);
         let far = 10 * (ctx.mod.rangeMult ?? 1);
         for (let d = 1; d <= far; d += 0.5) {
-          const b = ctx.block(v.add(start, v.scale(fwd, d)));
-          if (b && !b.isAir && !b.isLiquid) { far = d - 0.5; break; }
+          if (ctx.wallAt(v.add(start, v.scale(fwd, d)))) { far = d - 0.5; break; }
         }
         ctx.sound("item.trident.throw", start, { volume: 0.8, pitch: 0.8 });
         const axe = ctx.model("axe", start, { dir: fwd });
