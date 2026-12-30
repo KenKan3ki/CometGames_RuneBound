@@ -2,11 +2,11 @@ summon_wolf Active qq......qq qQq....qQq qQQqqqqQQq qQQQQQQQQq qCCQQQQCCq .qQwww
 summon_imp Active oo......oo oOo....oOo .oOooooOo. .oOOOOOOo. .oyyOOyyo. .oOOOOOOo. .oOkkkkOo. ..oOOOOo.. ...oooo...
 summon_wisp Active ....nn.... ...nNNn... ..nNeeNn.. nnnekkennn nNneeeenNn .nNneenNn. ..nNnnNn.. ...nnnn... ..........
 summon_sprite Active b........b bbb....bbb bccbbbbccb bccBbbBccb .bcBbbBcb. ..bbbbbb.. .bccbbccb. .bcb..bcb. .bb....bb.
-summon_toad Active .nn....nn. nyynnnnyyn nyyNNNNyyn nNNNNNNNNn nnnnnnnnnn nNOOOOOONn .nOOOOOOn. .nnnnnnnn. nnn....nn.
+summon_spider Active ..dRRRRd.. k.dRRRRd.k .kdRRRRdk. ..kkkkkk.. kkkwkkwkkk ..kkkkkk.. .kkkkkkkk. k.k....k.. ..k....k..
 summon_raven Active ..kkkk.... .kbbbbk... kbbyybssss kbbbbsssss kbbbbsss.. kbyybk.... kbbyybbk.. kbbbybbbk. kkkkkkkkk.
 summon_beetle Active ..v..v.... .vLvvLv... .vLvvLv.mm mmmmmmmmMm mMMMMMMMm. mMMMMMMMMm mMMMMMMMm. .mmmmmmm.. .m..m..m..
 summon_manta Active ...b.b.... ..bBbBb... .bBBCBBb.. bBBBCBBBb. bBbBBBbBb. bb.bBb.bb. b...bb.y.. .....byyy. .......y..
-summon_treant Active .nn.nn.nn. nNNnNNnNNn nNNNNNNNNn .nnnnnnnn. ..dddddd.. .dyyddyyd. .dddddddd. .ddyyyydd. ddd.dd.dd.
+summon_mammoth Active ..dddddd.. .dDDDDDDd. dddDDDDddd dDdCDDCdDd dDdDDDDdDd dddwDDwddd .dwwDDwwd. .dwddDdwd. ..d.dd.d..
 summon_dragon Active tt......tt tTt....tTt .tTttttTt. .tTTTTTTt. .twwTTwwt. .tTTTTTTt. ..tTwwTt.. ..twwwwt.. ...tttt...
 thorn_guardian Active nnnnnnnnn. nNNrrrNNn. nNrRRRrNn. nNrRrRrNn. nNrRRRrNn. nNNrrrNNn. .nNNNNNn.. ..nNNNn... ...nnn....
 stone_golem Active .NNNNNNNN. mNNMNNMNNm mMMMMMMMMm mmmmMMmmmm mCCMMMMCCm mMMMMMMMMm mMMmmmmMMm mMMMMMMMm. .mmmmmmm..

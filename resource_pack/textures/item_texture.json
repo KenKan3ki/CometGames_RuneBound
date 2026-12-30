@@ -563,6 +563,15 @@
     "mcrpg_evoker_signet": {
       "textures": "textures/items/mcrpg_evoker_signet"
     },
+    "mcrpg_trinket_pouch": {
+      "textures": "textures/items/mcrpg_trinket_pouch"
+    },
+    "mcrpg_trinket_pouch_open_back": {
+      "textures": "textures/items/mcrpg_trinket_pouch_open_back"
+    },
+    "mcrpg_trinket_pouch_open_front": {
+      "textures": "textures/items/mcrpg_trinket_pouch_open_front"
+    },
     "mcrpg_frostheart": {
       "textures": "textures/items/mcrpg_frostheart"
     },
@@ -2084,11 +2093,11 @@
     "mcrpg_summon_raven": {
       "textures": "textures/items/mcrpg_summon_raven"
     },
-    "mcrpg_summon_toad": {
-      "textures": "textures/items/mcrpg_summon_toad"
+    "mcrpg_summon_spider": {
+      "textures": "textures/items/mcrpg_summon_spider"
     },
-    "mcrpg_summon_treant": {
-      "textures": "textures/items/mcrpg_summon_treant"
+    "mcrpg_summon_mammoth": {
+      "textures": "textures/items/mcrpg_summon_mammoth"
     },
     "mcrpg_tide_pearl": {
       "textures": "textures/items/mcrpg_tide_pearl"

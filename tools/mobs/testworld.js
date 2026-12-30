@@ -58,3 +58,4 @@ export function step(who = ents) {
 }
 /** Everybody gone. */ export const clear = () => { for (const e of ents) e.isValid = false; ents.length = 0; dim.set = {}; dim.wall = undefined; };
 export class MolangVariableMap {}
+export const ButtonState = { Pressed: "Pressed", Released: "Released" }, InputButton = { Jump: "Jump", Sneak: "Sneak" };

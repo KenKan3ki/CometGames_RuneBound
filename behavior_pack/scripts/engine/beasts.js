@@ -1,8 +1,8 @@
-// 0.48.0 What the six summons with John's models do that their entity files can't say (tools/make_beasts.py makes those):
-//   Bog Toad        its tongue pulls in an enemy that's 3 to 8 blocks away, every 4 seconds
+// 0.48.0 What these six summons do that their entity files can't say (0.68.0: the spider and the mammoth took the place of the toad and the treant):
+//   Spindle Spider  its thread reels in an enemy that's 3 to 8 blocks away, every 4 seconds
 //   Storm Raven     its claws carry lightning: a wet mob is Shocked (elements.js)
 //   Crystal Beetle  opens its shell every 8 seconds and the monsters around it turn on it; what hits it is hurt by the crystals
-//   Ancient Treant  its stomp hits and holds everything within 4 blocks
+//   Frost Mammoth   its stomp hits everything within 4 blocks and freezes it to the spot
 //   Spirit Dragon   breathes soul fire along a line for 3 seconds, every 5 seconds
 //   Sky Manta       carries you for a minute, and never drops you
 // Who they may go for, their mode, your party: wants() in helper_hits.js, as for all of them. Every hit grows with your level by itself (hits.js helperMult).
@@ -22,7 +22,7 @@ import { isPlayer } from "./player.js";
 import { minionHits, minionLeaves, ownerOf, release } from "./summons.js";
 import * as V from "./vec.js";
 
-export const TONGUE = { from: 3, to: 8, every: 80 }, FLARE = { radius: 8, every: 160, open: 30 }, SHELL = 2, STOMP = 4;
+export const THREAD = { from: 3, to: 8, every: 80 }, FLARE = { radius: 8, every: 160, open: 30 }, SHELL = 2, STOMP = 4;
 export const BREATH = { range: 8, wide: 1, every: 100, wait: 10, ticks: 60, pulse: 10 };
 export const RIDE = 60;   // seconds
 const THORNS = /** @type {import("@minecraft/server").EntityDamageCause} */ ("thorns");
@@ -33,22 +33,23 @@ const boss = (e) => /wither$|ender_dragon|warden|elder_guardian/.test(e?.typeId 
 const tell = (e, event) => { try { e.triggerEvent(event); } catch { /* gone */ } };
 const mid = (e) => bodyOf(e).center;
 
-// ---- Bog Toad ----
-function tongue(e, s) {
-  const m = foes(e, TONGUE.to, TONGUE.from).find((x) => !boss(x) && Math.abs(x.location.y - e.location.y) < 4);
+// ---- Spindle Spider ----
+const RED = [0.86, 0.2, 0.28];
+function reel(e, s) {
+  const m = foes(e, THREAD.to, THREAD.from).find((x) => !boss(x) && Math.abs(x.location.y - e.location.y) < 4);
   if (!m) return;
-  s.next = system.currentTick + TONGUE.every;
-  try { e.lookAt(mid(m)); e.playAnimation("animation.mcrpg.bog_toad.attack", { blendOutTime: 0.1 }); } catch { /* it only looks less good */ }
-  FX.sound(e.dimension, "mob.frog.tongue", e.location, { volume: 1, pitch: 0.8 });
-  // the tongue of his clip is two and a half blocks long; the rest of the way is drawn
-  const draw = (share) => { const a = V.up(e.location, 0.55), d = V.sub(mid(m), a), n = Math.max(2, Math.round(V.len(d) / 0.3)); for (let k = 3; k <= n * share; k++) FX.glow(e.dimension, V.add(a, V.scale(d, k / n)), FX.elementOf("poison"), { color: [0.86, 0.28, 0.36], shape: "twinkle", size: 0.17, life: 0.12 }); };
+  s.next = system.currentTick + THREAD.every;
+  try { e.lookAt(mid(m)); e.playAnimation("animation.mcrpg.spindle_spider.attack", { blendOutTime: 0.1 }); } catch { /* it only looks less good */ }
+  FX.sound(e.dimension, "random.bow", e.location, { volume: 0.8, pitch: 1.5 });
+  // the thread in the clip is two and a half blocks long; the rest of the way is drawn
+  const draw = (share) => { const a = V.up(e.location, 0.85), d = V.sub(mid(m), a), n = Math.max(2, Math.round(V.len(d) / 0.3)); for (let k = 3; k <= n * share; k++) FX.glow(e.dimension, V.add(a, V.scale(d, k / n)), FX.elementOf("arcane"), { color: RED, shape: "twinkle", size: 0.17, life: 0.12 }); };
   for (let t = 6; t <= 16; t++) system.runTimeout(() => { if (alive(e) && m.isValid) try { draw(Math.min(1, (t - 5) / 4)); } catch { /* gone */ } }, t);
   const tug = (k) => { if (!alive(e) || !alive(m)) return; const d = V.sub(e.location, m.location), far = Math.hypot(d.x, d.z); if (far > 2) try { const f = V.scale(V.flat(d), Math.min(2.6, 0.3 + far * 0.2) * k); m.applyKnockback({ x: f.x, z: f.z }, 0.32); } catch { /* can't be pushed */ } };
   system.runTimeout(() => {
     if (!alive(e) || !alive(m) || !wants(e, m)) return;
     land(e, m, { damage: HELPERS[e.typeId].hit });
-    FX.sound(e.dimension, "mob.frog.eat", m.location, { volume: 0.8, pitch: 1 });
-    FX.burst(e.dimension, mid(m), FX.elementOf("poison"), { count: 8, speed: 2.5, size: 0.12, color: [0.86, 0.28, 0.36] });
+    FX.sound(e.dimension, "random.bowhit", m.location, { volume: 0.8, pitch: 1.2 });
+    FX.burst(e.dimension, mid(m), FX.elementOf("arcane"), { count: 8, speed: 2.5, size: 0.12, color: RED });
     system.runTimeout(() => tug(1), 1); system.runTimeout(() => tug(0.8), 10);
   }, 9);
 }
@@ -83,20 +84,20 @@ world.afterEvents.entityHurt.subscribe(({ hurtEntity, damageSource }) => {
   } catch { /* gone */ } });
 });
 
-// ---- Ancient Treant and Storm Raven: when they land a hit ----
+// ---- Frost Mammoth and Storm Raven: when they land a hit ----
 minionHits.push((e, mob, damage) => {
   if (e.typeId === "mcrpg:storm_raven") {
     const p = ownerOf(e);
     if (p && alive(mob)) hitWithElement(makeCtx(p, "staff", { cls: "summoner" }), mob, "storm", damage);
     FX.burst(e.dimension, mid(mob), FX.elementOf("storm"), { count: 8, speed: 4, size: 0.12 });
-  } else if (e.typeId === "mcrpg:ancient_treant") {
+  } else if (e.typeId === "mcrpg:frost_mammoth") {
     const s = stateOf(e);
     if (system.currentTick - (s.stomp ?? -99) < 12) return;   // the hits of this same stomp
     s.stomp = system.currentTick;
     const at = V.up(e.location, 0.15);
-    FX.ring(e.dimension, at, FX.elementOf("nature"), { radius: 0.8, count: 44, speed: STOMP * 2.4, size: 0.2, life: 0.45 });
-    FX.sound(e.dimension, "dig.wood", e.location, { volume: 1, pitch: 0.4 });
-    const hold = (m) => { try { m.addEffect("slowness", 40, { amplifier: 6, showParticles: true }); FX.rise(e.dimension, m.location, FX.elementOf("nature"), { count: 8, radius: 0.5, size: 0.14, life: 0.8 }); } catch { /* immune */ } };
+    FX.ring(e.dimension, at, FX.elementOf("frost"), { radius: 0.8, count: 44, speed: STOMP * 2.4, size: 0.2, life: 0.45 });
+    FX.sound(e.dimension, "random.glass", e.location, { volume: 1, pitch: 0.5 });
+    const hold = (m) => { try { m.addEffect("slowness", 40, { amplifier: 6, showParticles: true }); FX.rise(e.dimension, m.location, FX.elementOf("frost"), { count: 8, radius: 0.5, size: 0.14, life: 0.8 }); } catch { /* immune */ } };
     if (alive(mob)) hold(mob);
     for (const m of foes(e, STOMP)) if (m.id !== mob.id && Math.abs(m.location.y - e.location.y) < 2) { land(e, m, { damage: HELPERS[e.typeId].hit }); if (alive(m)) hold(m); }
   }
@@ -163,7 +164,7 @@ function carry(e, s, owner) {
 const dropped = (id) => { const s = state.get(id); if (s?.rider) { soft(s.rider); s.rider = undefined; } };
 world.afterEvents.entityDie.subscribe(({ deadEntity }) => { if (deadEntity?.typeId === "mcrpg:sky_manta") dropped(deadEntity.id); });
 
-const DO = { "mcrpg:bog_toad": tongue, "mcrpg:crystal_beetle": flare, "mcrpg:spirit_dragon": breathe, "mcrpg:sky_manta": carry };
+const DO = { "mcrpg:spindle_spider": reel, "mcrpg:crystal_beetle": flare, "mcrpg:spirit_dragon": breathe, "mcrpg:sky_manta": carry };
 /** Every second: the player's living summons (their entities). */
 export function tickBeasts(player, list) {
   if (fights.rest) return;   // tests of single skills

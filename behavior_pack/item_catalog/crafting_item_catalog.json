@@ -1023,7 +1023,7 @@
               "mcrpg:summon_imp",
               "mcrpg:swap_places",
               "mcrpg:summon_sprite",
-              "mcrpg:summon_toad",
+              "mcrpg:summon_spider",
               "mcrpg:thorn_guardian",
               "mcrpg:rune_sentinel",
               "mcrpg:summon_raven",
@@ -1034,7 +1034,7 @@
               "mcrpg:pack_howl",
               "mcrpg:summon_manta",
               "mcrpg:overbind",
-              "mcrpg:summon_treant",
+              "mcrpg:summon_mammoth",
               "mcrpg:convergence",
               "mcrpg:summon_dragon"
             ]
@@ -1167,6 +1167,7 @@
               "mcrpg:vine_hook",
               "mcrpg:ender_anchor",
               "mcrpg:saints_knucklebone",
+              "mcrpg:trinket_pouch",
               "mcrpg:jack_bomb",
               "mcrpg:plague_vial"
             ]

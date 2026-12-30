@@ -273,11 +273,11 @@ export const ICON_CODE = {
   summon_beetle: "kk",
   summon_dragon: "kl",
   summon_imp: "km",
-  summon_manta: "kn",
-  summon_raven: "ko",
-  summon_sprite: "kp",
-  summon_toad: "kq",
-  summon_treant: "kr",
+  summon_mammoth: "kn",
+  summon_manta: "ko",
+  summon_raven: "kp",
+  summon_spider: "kq",
+  summon_sprite: "kr",
   summon_wisp: "ks",
   summon_wolf: "kt",
   sunbrand: "ku",
@@ -321,3 +321,20 @@ export const ICON_CODE = {
   wings_of_light: "mg",
   withering_field: "mh",
 };
+/** The trinkets that go in a pouch, and the numbers over them: [lit, quiet][charges], the last one for a trinket that never runs out. @type {Record<string, string>} */
+export const TRINKET_CODE = {
+  "mcrpg:blood_chalice": "xa",
+  "mcrpg:echo_bell": "xb",
+  "mcrpg:ember_lantern": "xc",
+  "mcrpg:ender_anchor": "xd",
+  "mcrpg:evoker_signet": "xe",
+  "mcrpg:frostheart": "xf",
+  "mcrpg:magpie_hook": "xg",
+  "mcrpg:raven_feather": "xh",
+  "mcrpg:saints_knucklebone": "xi",
+  "mcrpg:star_compass": "xj",
+  "mcrpg:storm_jar": "xk",
+  "mcrpg:tide_pearl": "xl",
+  "mcrpg:vine_hook": "xm",
+};
+export const CHARGE_CODE = [["ya", "yb", "yc", "yd", "ye", "yf", "yg", "yh"], ["yi", "yj", "yk", "yl", "ym", "yn", "yo", "yp"]];

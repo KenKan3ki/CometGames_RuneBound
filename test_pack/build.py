@@ -1,5 +1,5 @@
-"""The test pack: Runebound as it is in its zip + Tollshell, Fathom and the Shipwreck Tools + the test book. Nothing of the originals is changed on disk.
-Usage: python3 build.py <Runebound-x.y.z.zip> <version, like 1.0.0> <out folder> [test ids, like bags,pouch,atlas: only these, in this order; none: all]   (the three small packs are read from PACKS=<folder>, by default packs/ beside this file)
+"""The test pack: Runebound as it is in its zip + Fathom and the Shipwreck Tools + the test book. Nothing of the originals is changed on disk.
+Usage: python3 build.py <Runebound-x.y.z.zip> <version, like 1.0.0> <out folder> [test ids, like bags,pouch,atlas: only these, in this order; none: all]   (the two small packs are read from PACKS=<folder>, by default packs/ beside this file)
 """
 import json, os, re, shutil, sys, zipfile
 from pathlib import Path
@@ -7,7 +7,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 RB, VERSION, OUT = Path(sys.argv[1]), [int(x) for x in sys.argv[2].split('.')], Path(sys.argv[3])
 P = Path(os.environ.get('PACKS', HERE / 'packs'))
-SMALL = [P / 'tollshell/Tollshell_1.0.1.zip', P / 'fathom_armor/FathomArmor_1.0.1.zip', P / 'shipwreck_tools/Shipwreck_Tools_1.0.0.zip']
+SMALL = [P / 'fathom_armor/FathomArmor_1.0.1.zip', P / 'shipwreck_tools/Shipwreck_Tools_1.0.0.zip']
 D = OUT / 'pack'
 shutil.rmtree(D, ignore_errors=True)
 BP, RP = D / 'behavior_pack', D / 'resource_pack'
@@ -60,6 +60,19 @@ def bag(letter, color, slots=64, nested=True, view=12, allowed=False, weight=Tru
          storage_weight_limit={'max_weight_limit': 64}, bundle_interaction={'num_viewable_slots': view}, **({'storage_weight_modifier': {'weight_in_storage_item': 4}} if weight else {}))
 bag('A', 'red'); bag('B', 'blue', slots=3); bag('C', 'green', allowed=True); bag('D', 'yellow', nested=False); bag('E', 'purple', view=3); bag('F', 'white', 3, False, 3, True, False)
 item('bag_g', 'Bag G', 'bundle_black')
+# byhand: the bag screen counts 64 / max_stack_size for each item, a script the modifier. pouch_48 with charms that stack to 4 (16 each), pouch_3 with charms that stack to 64 (1 each)
+ART = {'red': 'mcrpg_blood_chalice', 'blue': 'mcrpg_storm_jar', 'gold': 'mcrpg_evoker_signet', 'green': 'mcrpg_vine_hook'}
+KINDS = {'four': ('Charm', 4), 'small': ('Small Charm', 64)}
+for kind, (word, most) in KINDS.items():
+    for c, icon in ART.items(): item(f'{kind}_{c}', f'{c.title()} {word}', icon, max_stack_size=most)
+# a charm that doesn't stack but is a storage item too (without bundle_interaction, so nothing goes into it by hand): as a bundle in a bundle it may count by its modifier on the screen as well
+for name, title, icon, more in (('bar', 'Big Charm', ART['gold'], {'durability': {'max_durability': 100, 'damage_chance': {'min': 0, 'max': 0}}}), ('plain', 'Plain Big Charm', ART['red'], {})):
+    item(f'big_{name}', title, icon, storage_item={'max_slots': 1, 'allow_nested_storage_items': False}, storage_weight_limit={'max_weight_limit': 1}, storage_weight_modifier={'weight_in_storage_item': 16}, **more)
+for limit, title, color, inside in ((48, 'Pouch A', 'cyan', [f'rbtest:four_{c}' for c in ART] + ['rbtest:big_bar', 'rbtest:big_plain']), (3, 'Pouch B', 'purple', [f'rbtest:small_{c}' for c in ART])):
+    item(f'pouch_{limit}', title, {'default': f'bundle_{color}', 'bundle_open_back': f'bundle_{color}_open_back', 'bundle_open_front': f'bundle_{color}_open_front'}, storage_item={'max_slots': 64, 'allow_nested_storage_items': True, 'allowed_items': inside},
+         storage_weight_limit={'max_weight_limit': limit}, storage_weight_modifier={'weight_in_storage_item': 4}, bundle_interaction={'num_viewable_slots': 12})
+item('pouch_free', 'Pouch C', {'default': 'bundle_white', 'bundle_open_back': 'bundle_white_open_back', 'bundle_open_front': 'bundle_white_open_front'}, storage_item={'max_slots': 3, 'allow_nested_storage_items': True, 'allowed_items': ['rbtest:charm_plain']},
+     storage_weight_modifier={'weight_in_storage_item': 4}, bundle_interaction={'num_viewable_slots': 12})   # no weight limit: three slots
 WHICH = sys.argv[4].split(',') if len(sys.argv) > 4 else None
 (BP / 'scripts/tests/which.js').write_text(f'// Written by build.py: the version, and the tests in this pack (null: all of them).\nexport const PACK = {json.dumps(sys.argv[2])}, WHICH = {json.dumps(WHICH)};\n', 'utf-8')
 dump(BP / 'entities/rbtest_dummy.json', {'format_version': '1.21.60', 'minecraft:entity': {'description': {'identifier': 'rbtest:dummy', 'is_spawnable': False, 'is_summonable': True}, 'components': {
@@ -85,7 +98,7 @@ IDS = {'behavior_pack': ('4f0c1b0e-6a39-4f7e-9d0f-0b1f6f1f5a01', ['4f0c1b0e-6a39
 old = {side: load(D / side / 'manifest.json')['header']['uuid'] for side in IDS}
 for side, (head, mods) in IDS.items():
     f = D / side / 'manifest.json'; m = load(f)
-    m['header'].update(uuid=head, version=VERSION, name='Runebound TEST PACK', description=f'Runebound {rb_version}, Tollshell, Fathom and Shipwreck Tools with the test book. Use it alone, in a new world.')
+    m['header'].update(uuid=head, version=VERSION, name='Runebound TEST PACK', description=f'Runebound {rb_version}, Fathom and Shipwreck Tools with the test book. Use it alone, in a new world.')
     assert len(m['modules']) == len(mods)
     for x, u in zip(m['modules'], mods):
         x.update(uuid=u, version=VERSION)

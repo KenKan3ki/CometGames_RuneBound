@@ -14,7 +14,7 @@ import { ItemStack } from "@minecraft/server";
 import { ARCANE_TABLE, CLASS_TABLE, HAMMER_FALL, KIND_NAME, MANA_CRYSTAL, MANA_CRYSTAL_BONUS, MANA_CRYSTAL_MAX, RELICS, TOOLS, WANDS, gearSize, isHammer, takesMace, weaponKind } from "./config.js";
 import { CLASS, canHold, weaponClassOf } from "./classes.js";
 import { SET_BONUS, armorSetOf, setBonusText, setName } from "./armor_sets.js";
-import { FASTER, SOURCES } from "./charges.js";
+import { FASTER, sourceOf } from "./charges.js";
 import { plainTrinket } from "./compass.js";
 import { ELEMENT_NAME } from "./codex.js";
 import { aboutText, factsOf } from "./facts.js";
@@ -23,7 +23,7 @@ import { TRINKETS } from "./relics.js";
 import { get, idOfType, isBookType } from "./registry.js";
 import { CHEESE_ITEM, KINDS, MEAL, clock, inBowl, secondsOf } from "../food/meals.js";
 /** 0.30.0: the items of the Scribing Desk. */
-const NOTES = { "mcrpg:butcher_table": ["6", "For meat", "Put a carcass, chicken, rabbit or fish on it, then chop it with a Cleaver."], "mcrpg:cleaver": ["6", "For the Butcher Table", "Right-click the table to chop what lies on it."], "mcrpg:worn_scroll": ["d", "Faded, but still readable", "Right-click: learn a hidden skill of your class and keep its scroll. If nothing happens, come back at a higher level."], "mcrpg:parchment": ["6", "For writing scrolls", "Used at the Scribing Desk, with ink."], "mcrpg:scribing_desk": ["6", "For scrolls", "Write copies of the skills you know."] };
+const NOTES = { "mcrpg:trinket_pouch": ["6", "Holds 3 trinkets", "Fill it in your bag, like a bundle. Right-click: use the picked one. Crouch + right-click: pick the next. Ones that work by themselves work in here too."], "mcrpg:butcher_table": ["6", "For meat", "Put a carcass, chicken, rabbit or fish on it, then chop it with a Cleaver."], "mcrpg:cleaver": ["6", "For the Butcher Table", "Right-click the table to chop what lies on it."], "mcrpg:worn_scroll": ["d", "Faded, but still readable", "Right-click: learn a hidden skill of your class and keep its scroll. If nothing happens, come back at a higher level."], "mcrpg:parchment": ["6", "For writing scrolls", "Used at the Scribing Desk, with ink."], "mcrpg:scribing_desk": ["6", "For scrolls", "Write copies of the skills you know."] };
 
 export const MAX_LINES = 20, MAX_CHARS = 50;
 /** A line's length as the game may count it (UTF-8 bytes). */
@@ -94,7 +94,7 @@ function armorLore(typeId, set) {
 
 const span = (s) => (s < 60 ? `${s} s` : s % 60 ? `${Math.floor(s / 60)} min ${s % 60} s` : `${s / 60} min`);
 function trinketLore(t) {
-  const time = t.one ? fact("Uses", "1") : t.charges ? [...fact("Charges", `${t.charges}`), ...fact("One comes back in", span(t.refill * FASTER)), ...(SOURCES[t.mana].kills ? fact("Or", `${SOURCES[t.mana].kills} mobs dying near you`, "b") : fact("4 times faster", SOURCES[t.mana].text, "b"))] : t.cd > 2 ? fact("Ready again in", `${t.cd} seconds`) : [];
+  const time = t.one ? fact("Uses", "1") : t.charges ? [...fact("Charges", `${t.charges}`), ...fact("One comes back in", span(t.refill * FASTER)), ...(t.ground ? fact("But only", "while you're on the ground", "b") : sourceOf(t).kills ? fact("Or", `${sourceOf(t).kills} mobs dying near you`, "b") : fact("4 times faster", sourceOf(t).text, "b"))] : t.cd > 2 ? fact("Ready again in", `${t.cd} seconds`) : [];
   return [...say("6", "Trinket · any class"), ...time, GAP, ...say("7", `${t.passive ? "By itself" : "Right-click"}: ${t.about(t)}`)];
 }
 

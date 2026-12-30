@@ -17,11 +17,11 @@
 //             {bar} {heart} {who} = that part glows: why something didn't work (refuse.js)
 //   subtitle  "spellicon:" + the icon of the spell in use (two letters, hud_icons.js), for the bar under the crosshair, then the spell row right of the
 //             hotbar (0.25.0): 4 triggers of 9 places from the bottom up, three letters each: the cell (Q none, R quiet, S in use, T costs too much,
-//             A-P a trigger's sign) and the icon. The screen file cuts it at fixed spots, so the length never changes.
+//             A-P a trigger's sign, U V the tab for a trinket's charges) and the icon. With a Trinket Pouch in hand: a column for each trinket. The screen file cuts it at fixed spots, so the length never changes.
 // The screen file reads these with string tests, so changing a code means changing it there too. tools/t_hud.mjs makes sure that no code
 // can be mistaken for another.
 import { GameMode, system, world } from "@minecraft/server";
-import { ICON_CODE } from "./hud_icons.js";
+import { CHARGE_CODE, ICON_CODE, TRINKET_CODE } from "./hud_icons.js";
 import { nameHold, tickMessages } from "./notify.js";
 import { glowing } from "./refuse.js";
 import { st } from "./state.js";
@@ -57,7 +57,7 @@ function buildHud(p) {
   if (survival && r0.mana > 0 && n === 0) n = 1;
   let r = n;
   let flags = "";
-  if (r0.showSlot && !r0.hidden) {
+  if (r0.showSlot) {
     flags += "#";
     const cost = r0.cost ?? 0;
     if (cost > r0.mana) {
@@ -87,15 +87,24 @@ function buildHud(p) {
 }
 const ROW_TRIGGERS = 4, ROW_HEIGHT = 9;
 /** The spell row's codes, three letters for each place: a column of 9 for each trigger, from the bottom up (its spells, then its sign). */
-function spellRow({ row = [], active }, tooDear) {
+function spellRow({ row = [], active, pouch }, tooDear) {
+  if (pouch) row = pouch;
   let t = "";
   for (let c = 0; c < ROW_TRIGGERS; c++) {
+    if (pouch) { t += pouchColumn(row[c]); continue; }
     const { action, spells = [] } = row[c] ?? {}, on = action === active;
     const cell = on ? (tooDear ? "T" : "S") : "R", places = action ? (spells.length ? spells.map((id) => cell + (ICON_CODE[id] ?? "aa")) : [cell + "aa"]) : [];
     if (action) places.push(SIGN[action][on ? 0 : 1] + "aa");
     for (let r = 0; r < ROW_HEIGHT; r++) t += places[r] ?? "Qaa";
   }
   return t;
+}
+/** A trinket in the pouch: its picture, and its charges on a tab above it (U lit, V quiet). Red and picked: it's empty. {}: a free place, undefined: nothing. */
+function pouchColumn(it) {
+  if (!it) return "Qaa".repeat(ROW_HEIGHT);
+  if (!it.id) return "Raa" + "Qaa".repeat(ROW_HEIGHT - 1);
+  const { on, charges: n } = it;
+  return (on ? (n === 0 ? "T" : "S") : "R") + (TRINKET_CODE[it.id] ?? "aa") + (on ? "U" : "V") + CHARGE_CODE[on ? 0 : 1][n ?? CHARGE_CODE[0].length - 1] + "Qaa".repeat(ROW_HEIGHT - 2);
 }
 /** Each trigger's sign (textures/spell_ui/row, o_X), and the quiet one. */
 const SIGN = { use: "AI", use_sneak: "BJ", hit_mob: "CK", hold: "DL", draw: "EM", draw_sneak: "FN", arrow_hit: "GO", bolt: "HP" };

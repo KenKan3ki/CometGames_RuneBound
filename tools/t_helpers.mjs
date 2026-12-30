@@ -203,7 +203,7 @@ async function duel(id, { lvl = 1, up, far = 8, make, hard = 1 } = {}) {
 }
 const pct = (a, b) => Math.round(100 * a / Math.max(1, b));
 const SHOOT = ["mcrpg:wisp", "mcrpg:ember_imp", "mcrpg:frost_sprite", "mcrpg:rune_sentinel", ...RISEN.filter((r) => all(r)["minecraft:behavior.ranged_attack"])];
-const FIGHT = ["mcrpg:spirit_wolf", "mcrpg:stone_golem", "mcrpg:thorn_guardian", "mcrpg:bog_toad", "mcrpg:storm_raven", "mcrpg:crystal_beetle", "mcrpg:ancient_treant", "mcrpg:hawk", ...RISEN.filter((r) => !all(r)["minecraft:behavior.ranged_attack"] && r !== "mcrpg:risen_creeper")];
+const FIGHT = ["mcrpg:spirit_wolf", "mcrpg:stone_golem", "mcrpg:thorn_guardian", "mcrpg:spindle_spider", "mcrpg:storm_raven", "mcrpg:crystal_beetle", "mcrpg:frost_mammoth", "mcrpg:hawk", ...RISEN.filter((r) => !all(r)["minecraft:behavior.ranged_attack"] && r !== "mcrpg:risen_creeper")];
 const short = (id) => id.replace("mcrpg:", "").replace(/_/g, " "), score = {};
 const only = process.argv.slice(2).find((a) => a !== "-v");
 for (const id of SHOOT.filter((x) => !only || x.includes(only))) {
@@ -219,7 +219,7 @@ for (const id of SHOOT.filter((x) => !only || x.includes(only))) {
 }
 for (const id of FIGHT.filter((x) => !only || x.includes(only))) {
   const c = all(id), dmg = HELPERS[id].hit, every = KINDS[id]?.every ?? 20; let sum = 0, n = 0;
-  const one = async (k, least) => { const r = await fight(id, { far: 3, ...k }), most = 400 / every * dmg; sum += r.took / most; n++; ok(r.took >= most * least, `${short(id)} on a ${k.mob ?? "zombie"} ${k.move ?? "still"}${k.sword ? " that you hit too" : ""}: ${pct(r.took, most)}% of its hits land`); ok(r.took <= Math.max(most * (id === "mcrpg:bog_toad" ? 1.4 : 1.12), most + dmg), `${short(id)} ${k.mob ?? "zombie"} ${k.move ?? "still"}: no more than its page says (${pct(r.took, most)}%)`); };
+  const one = async (k, least) => { const r = await fight(id, { far: 3, ...k }), most = 400 / every * dmg; sum += r.took / most; n++; ok(r.took >= most * least, `${short(id)} on a ${k.mob ?? "zombie"} ${k.move ?? "still"}${k.sword ? " that you hit too" : ""}: ${pct(r.took, most)}% of its hits land`); ok(r.took <= Math.max(most * (id === "mcrpg:spindle_spider" ? 1.4 : 1.12), most + dmg), `${short(id)} ${k.mob ?? "zombie"} ${k.move ?? "still"}: no more than its page says (${pct(r.took, most)}%)`); };
   for (const mob of Object.keys(MOBS)) for (const move of MOBS[mob][2] ? ["still", ...(id === "mcrpg:hawk" ? ["flying about"] : [])] : ["still", "walking across", "strafing", "coming closer"]) await one({ mob, move, sword: id === "mcrpg:hawk" ? 150 : 0 }, 0.75);
   await one({ sword: 12 }, 0.7); await one({ sword: 12, mob: "ravager", move: "strafing" }, 0.7); await one({ sword: 25, move: "walking across" }, 0.7);
   const cow = await fight(id, { cow: true, far: 1.5 }); ok(cow.took === 0, `${short(id)} leaves a cow alone (${cow.took})`);
@@ -244,14 +244,14 @@ if (!only || "growth".includes(only) || HELPERS[`mcrpg:${only}`]) {
     ok(c["minecraft:health"].max === h.health && c["minecraft:health"].value === h.health && (h.script || file === (h.file ?? h.hit)), `${short(id)}: helper_stats.js says what its file says (${h.health}, ${h.hit})`);
     if (/risen/.test(id)) ok(big === 2 * h.health, `${short(id)}: a champion has double (${big})`);
     if (id === MANTA) continue;   // it doesn't fight
-    const tank = /toad|golem|guardian|treant|beetle|dragon/.test(id) || (KINDS[id]?.bolt && KINDS[id].fly), line = [];
+    const tank = /spindle|golem|guardian|mammoth|beetle|dragon/.test(id) || (KINDS[id]?.bolt && KINDS[id].fly), line = [];
     for (const lvl of LV) {
       const r = await duel(id, { lvl }), near = await duel(id, { lvl, far: 3 }), hard = await duel(id, { lvl, hard: 1.5 });
       line.push(pc(r.left));
       ok(r.won && r.left >= 0.35 && (tank || r.left <= 0.85), `${short(id)} at level ${lvl} beats a zombie of ${r.foe} health with about half its health left (${pc(r.left)} of ${r.max})`);
       ok(near.won && near.left >= 0.1, `${short(id)} at level ${lvl}, a zombie 3 blocks away: it still wins (${pc(near.left)})`);
       ok(hard.won && hard.left > 0, `${short(id)} at level ${lvl} against a zombie on Hard: it still wins (${pc(hard.left)})`);
-      if (lvl > 1) { const up = await duel(id, { lvl: 1, up: lvl }); ok(up.max === r.max && up.full === r.full && up.won && (h.script || id === "mcrpg:bog_toad" || Math.abs(up.left - r.left) < 0.02), `${short(id)} that stands when you reach level ${lvl} is as strong as a new one (${up.full} of ${up.max}, ${pc(up.left)})`); }
+      if (lvl > 1) { const up = await duel(id, { lvl: 1, up: lvl }); ok(up.max === r.max && up.full === r.full && up.won && (h.script || id === "mcrpg:spindle_spider" || Math.abs(up.left - r.left) < 0.02), `${short(id)} that stands when you reach level ${lvl} is as strong as a new one (${up.full} of ${up.max}, ${pc(up.left)})`); }
     }
     console.log(`   1v1 ${short(id)}: ${line.join(", ")} left at levels ${LV.join(", ")}`);
   }
@@ -293,21 +293,21 @@ if (!only || "beasts".includes(only)) {
     const spawn = W.dim.spawnEntity; W.dim.spawnEntity = (type, l) => { const e = spawn(type, l), h = HELPERS[type]?.health; if (h) { e.max = e.hp = h; dress(e, box(type)); e.told = []; e.triggerEvent = (n) => { ok(!!FILES[type].events[n] || n === "mcrpg:mortal", `${short(type)} knows the event ${n}`); e.told.push(n); }; } return e; }; };
   const call = (n, at = { x: 0, y: 64, z: 0 }) => callIt(p, "mcrpg:" + n, at), zomb = (n, x, z, o = {}) => dress(addMob(n, x, z, { max: 1000, type: "minecraft:zombie", families: ["monster", "undead", "zombie"], ...o }), { w: o.w ?? 0.6, h: o.h ?? 1.9 });
   const pushes = (n) => W.log.filter((l) => l[1] === n && l[2] === "kb"), fxOf = (n, id) => W.log.some((l) => l[1] === n && l[2] === "fx" && l[3] === id);
-  // Bog Toad
-  await world1(); { const e = call("bog_toad"), z = zomb("z", 0, 7), c = zomb("cow", 1, 6, { type: "minecraft:cow", families: ["cow"] }); await run(110);
-    ok(z.max - z.hp === 6 && pushes("z").length >= 2 && pushes("z").every((l) => l[4] < -0.5), `the toad's tongue takes 3 hearts and pulls it in (${(z.max - z.hp) / 2}, ${pushes("z").map((l) => l[4])})`); ok(e.played?.includes("animation.mcrpg.bog_toad.attack"), "with John's own clip"); ok(c.hp === c.max && !pushes("cow").length, "not the cow");
+  // Spindle Spider
+  await world1(); { const e = call("spindle_spider"), z = zomb("z", 0, 7), c = zomb("cow", 1, 6, { type: "minecraft:cow", families: ["cow"] }); await run(110);
+    ok(z.max - z.hp === 6 && pushes("z").length >= 2 && pushes("z").every((l) => l[4] < -0.5), `the spider's thread takes 3 hearts and pulls it in (${(z.max - z.hp) / 2}, ${pushes("z").map((l) => l[4])})`); ok(e.played?.includes("animation.mcrpg.spindle_spider.attack"), "with its own clip"); ok(c.hp === c.max && !pushes("cow").length, "not the cow");
     const n = pushes("z").length; await run(80); ok(pushes("z").length > n, "and again 4 seconds later"); O.setOrder(p, "standby", [e]); const m = pushes("z").length; await run(120); ok(pushes("z").length === m, "not on standby"); }
-  await world1(); { call("bog_toad"); const z = zomb("z", 0, 12), b = zomb("b", 0, 6, { type: "minecraft:warden", families: ["monster", "warden"] }); await run(160); ok(z.hp === z.max && !pushes("b").length, "nothing 12 blocks away, and no pulling a Warden"); }
-  await world1({ wall: 3 }); { call("bog_toad"); const z = zomb("z", 0, 6); await run(160); ok(z.hp === z.max, "not through a wall"); }
+  await world1(); { call("spindle_spider"); const z = zomb("z", 0, 12), b = zomb("b", 0, 6, { type: "minecraft:warden", families: ["monster", "warden"] }); await run(160); ok(z.hp === z.max && !pushes("b").length, "nothing 12 blocks away, and no pulling a Warden"); }
+  await world1({ wall: 3 }); { call("spindle_spider"); const z = zomb("z", 0, 6); await run(160); ok(z.hp === z.max, "not through a wall"); }
   // against players
-  for (const [party, want] of [[false, true], [true, false]]) { await world1(); setParty(p, party); const r = dress(addPlayer("rival", 0, 6), { w: 0.6, h: 1.8 }); W.players = [p, r]; const e = call("bog_toad"); await run(70); const L0 = W.log.length; p.applyDamage(1, { cause: "entityAttack", damagingEntity: r }); await run(60); const got = W.log.slice(L0).some((l) => l[1] === "rival" && l[2] === "dmg"); ok(got === want, `the toad on a player who hit you, ${party ? "in" : "outside"} your party: ${got ? "goes for them" : "leaves them"}`); }
+  for (const [party, want] of [[false, true], [true, false]]) { await world1(); setParty(p, party); const r = dress(addPlayer("rival", 0, 6), { w: 0.6, h: 1.8 }); W.players = [p, r]; const e = call("spindle_spider"); await run(70); const L0 = W.log.length; p.applyDamage(1, { cause: "entityAttack", damagingEntity: r }); await run(60); const got = W.log.slice(L0).some((l) => l[1] === "rival" && l[2] === "dmg"); ok(got === want, `the spider on a player who hit you, ${party ? "in" : "outside"} your party: ${got ? "goes for them" : "leaves them"}`); }
   // Crystal Beetle
   await world1(); { const e = call("crystal_beetle"), zs = [zomb("a", 0, 6), zomb("b", 5, 0), zomb("c", -4, -4)], cow = zomb("cow", 2, 2, { type: "minecraft:cow", families: ["cow"] }), far = zomb("far", 0, 12); await run(120);
     ok(zs.every((z) => z.max - z.hp === 1 && z.last?.damagingEntity === e), `the beetle's flare touches every monster within 8 blocks, so they turn on it (${zs.map((z) => z.max - z.hp)})`); ok(cow.hp === cow.max && far.hp === far.max, "not the cow, and not one 12 blocks away"); ok(e.told.includes("mcrpg:flare_on") && e.told.includes("mcrpg:flare_off"), "its shell opens and closes");
     const a = zs[0], h = a.hp; await run(20); e.applyDamage(3, { cause: "entityAttack", damagingEntity: a }); await run(3); ok(h - a.hp === 2, `what hits it loses a heart (${(h - a.hp) / 2})`); const q = zomb("q", 0, 9), hq = q.hp; e.applyDamage(3, { cause: "projectile", damagingEntity: q }); await run(3); ok(q.hp === hq, "an arrow from afar doesn't get hurt back"); }
-  // Ancient Treant
-  await world1({ lvl: 41 }); { const e = call("ancient_treant"), z = zomb("z", 0, 2), near = zomb("near", 3, 0), far = zomb("far", 0, 7), cow = zomb("cow", -2, 1, { type: "minecraft:cow", families: ["cow"] }), wolf = dress(addMob("mine", 1, 2, { type: "mcrpg:spirit_wolf", families: ["mcrpg_minion"], owner: "me", max: 100 }), { w: 0.6, h: 0.9 }); await run(70); z.applyDamage(10, { cause: "entityAttack", damagingEntity: e }); await run(4);
-    ok(near.hp < near.max && Math.abs((near.max - near.hp) - (z.max - z.hp)) < 0.1, `the treant's stomp hits everything within 4 blocks as hard as its target (${(z.max - z.hp).toFixed(1)}, ${(near.max - near.hp).toFixed(1)})`); ok(fxOf("z", "slowness") && fxOf("near", "slowness"), "and holds them"); ok(far.hp === far.max && cow.hp === cow.max && wolf.hp === wolf.max, "not one 7 blocks away, no cow, no summon of yours"); }
+  // Frost Mammoth
+  await world1({ lvl: 41 }); { const e = call("frost_mammoth"), z = zomb("z", 0, 2), near = zomb("near", 3, 0), far = zomb("far", 0, 7), cow = zomb("cow", -2, 1, { type: "minecraft:cow", families: ["cow"] }), wolf = dress(addMob("mine", 1, 2, { type: "mcrpg:spirit_wolf", families: ["mcrpg_minion"], owner: "me", max: 100 }), { w: 0.6, h: 0.9 }); await run(70); z.applyDamage(10, { cause: "entityAttack", damagingEntity: e }); await run(4);
+    ok(near.hp < near.max && Math.abs((near.max - near.hp) - (z.max - z.hp)) < 0.1, `the mammoth's stomp hits everything within 4 blocks as hard as its target (${(z.max - z.hp).toFixed(1)}, ${(near.max - near.hp).toFixed(1)})`); ok(fxOf("z", "slowness") && fxOf("near", "slowness"), "and holds them"); ok(far.hp === far.max && cow.hp === cow.max && wolf.hp === wolf.max, "not one 7 blocks away, no cow, no summon of yours"); }
   // Storm Raven
   await world1(); { const e = call("storm_raven"), z = zomb("z", 0, 1.5), y = zomb("y", 2, 2); z.isInWater = true; y.isInWater = true; await run(70); const h = y.hp; z.applyDamage(8, { cause: "entityAttack", damagingEntity: e }); await run(3); ok(z.max - z.hp >= 8 && y.hp < h, `the raven Shocks a wet mob and the bolt jumps to another wet one (${h - y.hp})`); }
   // Spirit Dragon

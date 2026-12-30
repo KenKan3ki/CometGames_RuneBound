@@ -5,14 +5,17 @@ import { chargesOf, mobDied, spend, tickCharges } from "./charges.js";
 import { isHelper, LOW_HEALTH, RELICS } from "./config.js";
 import { classOf, gainRes, getRes, resMax, unitName, resOf } from "./classes.js";
 import { makeCtx } from "./api.js";
+import { inventoryOf } from "./book.js";
 import { plainTrinket } from "./compass.js";
 import * as FX from "./fx.js";
 import { hostile } from "./levels.js";
 import { notify } from "./notify.js";
+import { POUCH, lookInside, pickNext } from "./pouch.js";
 import { fizz, glow, refuse } from "./refuse.js";
 import { isPlayer, takeHeld } from "./player.js";
 import { st } from "./state.js";
 import * as V from "./vec.js";
+import { throwHook } from "./vine_hook.js";
 
 const ctxOf = (player) => makeCtx(player, "other", { cls: classOf(player) });
 
@@ -35,7 +38,8 @@ const COMPASS = ["south", "south-west", "west", "north-west", "north", "north-ea
  *  happened, so there is no cooldown and nothing is used up. The other fields are the trinket's numbers (damage and hurt in
  *  health points, secs in seconds, radius in blocks): use() and the lore text in about() both read them.
  *  0.49.0, charges in place of cd: charges = how many it holds, mana = where they come back fast (charges.js SOURCES), refill = seconds
- *  for one there (4 times that anywhere else). passive: it works by itself while you carry it. */
+ *  for one there (4 times that anywhere else). No mana: no such place. ground: they only come back once you've stood on the ground since the last use.
+ *  quiet: no text, the bar on the item says it. passive: it works by itself while you carry it. */
 export const TRINKETS = {
   "mcrpg:blood_chalice": { name: "Blood Chalice", mana: "life", charges: 3, refill: 40, hurt: 4, share: 0.4,
     about: (t) => `trade ${hearts(t.hurt)} for ${pct(t.share)}% of your class bar (mana, rage and so on).`, use(ctx, player) {
@@ -75,9 +79,9 @@ export const TRINKETS = {
   } },
   "mcrpg:star_compass": { cd: 2, about: () => "shows how far your bed is, and which way. Sleep in one first.", use(ctx, player) {
     const p = player.getSpawnPoint();
-    if (!p) { refuse(player); return; }   // sleep in a bed first
+    if (!p) { refuse(player, "here"); return; }   // sleep in a bed first
     const dim = p.dimension?.id ?? "minecraft:overworld";
-    if (dim !== player.dimension.id) { refuse(player); return; }
+    if (dim !== player.dimension.id) { refuse(player, "here"); return; }
     const dx = p.x - player.location.x, dz = p.z - player.location.z, d = Math.round(Math.hypot(dx, dz));
     // 0 = south (+z), a quarter turn on = west (-x), as the game counts it
     const k = Math.round((Math.atan2(-dx, dz) / (Math.PI / 4)) + 8) % 8;
@@ -86,7 +90,7 @@ export const TRINKETS = {
   "mcrpg:storm_jar": { name: "Storm Jar", mana: "storm", charges: 6, refill: 20, damage: 8, jump: 5, more: 2,
     about: (t) => `lightning hits the mob you aim at for ${hearts(t.damage)}, then jumps to ${t.more} more for ${hearts(t.jump)} each.`, use(ctx, player) {
     const aim = ctx.ray(20), e = aim.entity && ctx.isFoe(aim.entity) ? aim.entity : foes(ctx, aim.point, 3)[0];
-    if (!e) { refuse(player); return false; }
+    if (!e) { refuse(player, "far"); return false; }
     ctx.streak(ctx.origin, V.up(e.location, 1), "storm", { step: 0.3, size: 0.14 }); ctx.sound("ambient.weather.lightning.impact", e.location, { volume: 0.6, pitch: 1.4 });
     // it jumps by hand: chainFrom() would also pick other players
     const near = foes(ctx, e.location, 6).filter((o) => o.id !== e.id).sort((a, b) => V.dist(a.location, e.location) - V.dist(b.location, e.location)).slice(0, this.more);
@@ -117,26 +121,22 @@ export const TRINKETS = {
   } },
   "mcrpg:magpie_hook": { name: "Magpie Hook", mana: "metal", charges: 2, refill: 20, radius: 10, about: (t) => `items on the ground within ${t.radius} blocks fly to you.`, use(ctx, player) {
     let items = []; try { items = ctx.dim.getEntities({ type: "minecraft:item", location: player.location, maxDistance: this.radius }); } catch { /* unloaded */ }
-    if (!items.length) { refuse(player); return false; }
+    if (!items.length) { refuse(player, "none"); return false; }
     ctx.sound("mob.parrot.fly", player.location); ctx.wave(V.up(player.location, 0.2), "gold", { radius: 0.5, count: 24, speed: 8, size: 0.12, life: 0.5 });
     const each = (fn) => { if (player.dimension.id === ctx.dim.id) for (const e of items) if (e.isValid) { const to = V.sub(V.up(player.location, 0.6), e.location), d = V.len(to); if (d > 1) try { fn(e, to, d); } catch { /* picked up */ } } };
     for (let k = 0; k < 10; k++) ctx.later(k * 2 + 1, () => each((e, to, d) => { e.clearVelocity(); e.applyImpulse(V.scale(to, Math.min(0.9, 0.25 + d * 0.08) / d)); if (k % 3 === 0) ctx.glow(V.up(e.location, 0.2), "gold", { size: 0.1 }); }));
     ctx.later(24, () => each((e) => e.teleport(player.location)));   // the ones a wall stopped
   } },
-  "mcrpg:echo_bell": { name: "Echo Bell", mana: "crystal", charges: 2, refill: 20, radius: 24, secs: 8, about: (t) => `marks every hostile mob within ${t.radius} blocks for ${t.secs} seconds, through walls too. Only you see the marks.`, use(ctx, player) {
+  "mcrpg:echo_bell": { name: "Echo Bell", mana: "crystal", charges: 2, refill: 20, radius: 24, secs: 8, about: (t) => `marks every hostile mob within ${t.radius} blocks for ${t.secs} seconds, through walls too. Only you see the marks. A second, low ring: nobody is there.`, use(ctx, player) {
     const mobs = foes(ctx, player.location, this.radius).filter((e) => !isPlayer(e) && !isHelper(e.typeId) && hostile(e))
       .sort((a, b) => V.dist(a.location, player.location) - V.dist(b.location, player.location));
     ctx.sound("block.bell.hit", player.location, { pitch: 1.3 }); ctx.wave(V.up(player.location, 1), "arcane", { radius: 0.5, count: 40, speed: 12, size: 0.14, life: 0.6 });
-    if (!mobs.length) { notify(player, `§aNo hostile mobs within ${this.radius} blocks`); return false; }
+    if (!mobs.length) { ctx.later(7, () => { ctx.sound("block.bell.hit", player.location, { pitch: 0.6 }); refuse(player, "none"); }); return false; }   // a second, low ring
     notify(player, `§d${mobs.length} hostile mob${mobs.length === 1 ? "" : "s"} near you`);
     for (let k = 0; k < this.secs * 4; k++) ctx.later(k * 5 + 1, () => { if (player.dimension.id === ctx.dim.id) for (const e of mobs.slice(0, 30)) if (e.isValid) echoMark(ctx, player, e); });
   } },
-  "mcrpg:vine_hook": { name: "Vine Hook", mana: "growth", charges: 2, refill: 20, range: 20, about: (t) => `pulls you to the block you look at, up to ${t.range} blocks away. Crouch to let go.`, use(ctx, player) {
-    const hit = ctx.wall(this.range);
-    if (!hit) { refuse(player); return false; }
-    if (hit.dist < 3) { refuse(player, "no", hit.point); return false; }
-    vinePull(ctx, player, hit);
-  } },
+  "mcrpg:vine_hook": { name: "Vine Hook", charges: 6, refill: 1, ground: true, quiet: true, range: 24, about: (t) => `hooks the block you look at, up to ${t.range} blocks away. Above you: swing on the rope, look to steer, walk forward or back to climb. Anywhere else: it pulls you there. Jump lets go, crouch lets you down softly.`,
+    use(ctx, player) { return throwHook(ctx, player, this.range); } },
   "mcrpg:ender_anchor": { name: "Ender Anchor", mana: "void", charges: 4, refill: 40, mins: 5, about: (t) => `marks the spot you stand on. Right-click again within ${t.mins} minutes to go back to it. The trip takes one charge.`, use(ctx, player) {
     const at = anchorOf(player), l = player.location;
     if (!at) {
@@ -165,29 +165,6 @@ function echoMark(ctx, player, mob) {
   const eye = player.getHeadLocation(), to = V.sub(V.up(mob.location, ctx.headOf(mob) + 0.4), eye), far = V.len(to), dir = V.norm(to), wall = ctx.wall(far, eye, dir);
   const d = wall ? Math.max(0.6, wall.dist - 0.25) : far;
   FX.glow(player, ctx.forward(d, eye, dir), FX.elementOf("arcane"), { shape: "star", size: 0.04 + d * 0.022, life: 0.35, color: wall ? [0.75, 0.45, 1] : [1, 0.6, 1] });
-}
-
-/** The Vine Hook: small tugs toward the block until you're there, stuck, or let go by crouching. (applyImpulse doesn't move players.) */
-function vinePull(ctx, player, hit) {
-  const side = hit.face !== "Up" && hit.face !== "Down", b = hit.block.location, top = b.y + 1, on = { x: b.x + 0.5, y: top, z: b.z + 0.5 };
-  const ledge = side && ctx.roomAt(on);   // room to stand on that block: over its edge first, then onto it, without a hop at the end
-  const near = V.sub(hit.point, V.scale(ctx.dir, 0.6));
-  near.y = ledge ? top + 0.3 : hit.face === "Up" ? hit.point.y : hit.point.y - (hit.face === "Down" ? 2 : 0.6);   // your feet: on it, under it, or beside it
-  ctx.sound("random.bow", player.location, { pitch: 0.7 }); ctx.sound("dig.vines", hit.point);
-  let last = player.location, stuck = 0, over = false;
-  // 0.66.0: a push every tick at one speed. With one every second tick, gravity and air slowed you down in between: that was the stutter John saw.
-  const tug = (k) => {
-    if (player.dimension.id !== ctx.dim.id) return;
-    const at = player.location; over ||= ledge && at.y >= top;
-    const to = V.sub(over ? on : near, at), d = V.len(to);
-    stuck = k && V.dist(at, last) < 0.08 ? stuck + 1 : 0; last = at;
-    if ((d < 0.6 && (over || !ledge)) || k >= 60 || stuck >= 10 || (k && player.isSneaking)) { if (!player.isOnGround) ctx.effect(player, "slow_falling", 40); return; }
-    const v = V.scale(to, Math.min(0.75, 0.35 + k * 0.15, 0.35 + d * 0.2) / Math.max(d, 0.01));   // eases in, then out near the end
-    ctx.push(player, v, v.y + 0.04);   // 0.04: half of what gravity takes in a tick, in case a push comes a tick late
-    if (k % 4 === 0) ctx.streak(V.up(at, 1), hit.point, "nature", { step: 0.6, size: 0.1, life: 0.25 });
-    ctx.later(1, () => tug(k + 1));
-  };
-  tug(0);
 }
 
 const ANCHOR = "mcrpg:anchor";
@@ -225,12 +202,28 @@ function useCharge(player, typeId, t) {
   s.trinketPress = now;
   if (again) return;   // the button held down: one use a press
   const has = Math.floor(chargesOf(player, TRINKETS, typeId));
-  if (t.passive || has < 1) return fizz(player, has);   // one that works by itself: a mote for each charge
+  if (t.passive || has < 1) return fizz(player, has, "gold", 1, t.charges);   // one that works by itself: a mote for each charge
   let done;
   try { done = t.use(ctxOf(player), player); } catch (e) { console.warn(`[runebound] ${typeId}: ${e}`); return; }
   if (done === false || creative(player)) return;
   spend(player, TRINKETS, typeId);
-  notify(player, `§b${t.name}: §f${Math.floor(chargesOf(player, TRINKETS, typeId))} of ${t.charges} charges left`);
+  if (!t.quiet) notify(player, `§b${t.name}: §f${Math.floor(chargesOf(player, TRINKETS, typeId))} of ${t.charges} charges left`);
+}
+/** Right-click with the Trinket Pouch: use the picked trinket. Crouching: pick the next one. */
+export function usePouch(player, stack, sneak) {
+  const { pick } = lookInside(player, stack, TRINKETS);
+  if (!sneak) { if (pick) useTrinket(player, pick); else refuse(player); return; }
+  const s = st(player), now = system.currentTick, again = now - (s.pouchPress ?? -99) < 6;
+  s.pouchPress = now;
+  if (again) return;   // the button held down: one step a press
+  if (pickNext(player, stack, TRINKETS)) { try { player.playSound("random.click", { volume: 0.5, pitch: 1.4 }); } catch { /* left */ } } else refuse(player);
+}
+/** What the HUD shows while you hold a pouch, one for each kind and then the free places: { id, on, charges } (charges undefined: it never runs out). Undefined with anything else in hand. */
+export function heldPouch(player) {
+  const stack = inventoryOf(player)?.getItem(player.selectedSlotIndex);
+  if (stack?.typeId !== POUCH) return undefined;
+  const { kinds, pick, free } = lookInside(player, stack, TRINKETS);
+  return [...kinds.map((id) => ({ id, on: id === pick, charges: TRINKETS[id].charges ? Math.floor(chargesOf(player, TRINKETS, id) + 1e-6) : undefined })), ...Array(free).fill({})];
 }
 /** A hit left you alive with little health (events/damage.js): the trinkets that work by themselves. Once until you're back at 4 hearts. */
 export function lowTrinkets(player) {

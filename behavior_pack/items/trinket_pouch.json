@@ -1,0 +1,69 @@
+{
+  "format_version": "1.21.130",
+  "minecraft:item": {
+    "description": {
+      "identifier": "mcrpg:trinket_pouch",
+      "menu_category": {
+        "category": "items",
+        "group": "mcrpg:itemGroup.name.relics"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "mcrpg_trinket_pouch",
+          "bundle_open_back": "mcrpg_trinket_pouch_open_back",
+          "bundle_open_front": "mcrpg_trinket_pouch_open_front"
+        }
+      },
+      "minecraft:display_name": {
+        "value": "Trinket Pouch"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:storage_item": {
+        "max_slots": 64,
+        "allow_nested_storage_items": true,
+        "allowed_items": [
+          "mcrpg:blood_chalice",
+          "mcrpg:echo_bell",
+          "mcrpg:ember_lantern",
+          "mcrpg:ender_anchor",
+          "mcrpg:evoker_signet",
+          "mcrpg:frostheart",
+          "mcrpg:magpie_hook",
+          "mcrpg:raven_feather",
+          "mcrpg:saints_knucklebone",
+          "mcrpg:storm_jar",
+          "mcrpg:tide_pearl",
+          "mcrpg:vine_hook",
+          "mcrpg:star_compass",
+          "mcrpg:star_compass_00",
+          "mcrpg:star_compass_01",
+          "mcrpg:star_compass_02",
+          "mcrpg:star_compass_03",
+          "mcrpg:star_compass_04",
+          "mcrpg:star_compass_05",
+          "mcrpg:star_compass_06",
+          "mcrpg:star_compass_07",
+          "mcrpg:star_compass_08",
+          "mcrpg:star_compass_09",
+          "mcrpg:star_compass_10",
+          "mcrpg:star_compass_11",
+          "mcrpg:star_compass_12",
+          "mcrpg:star_compass_13",
+          "mcrpg:star_compass_14",
+          "mcrpg:star_compass_15"
+        ]
+      },
+      "minecraft:storage_weight_limit": {
+        "max_weight_limit": 48
+      },
+      "minecraft:storage_weight_modifier": {
+        "weight_in_storage_item": 4
+      },
+      "minecraft:bundle_interaction": {
+        "num_viewable_slots": 12
+      }
+    }
+  }
+}

@@ -1,4 +1,4 @@
-summon_wolf summon_imp summon_wisp summon_sprite summon_toad summon_raven summon_beetle summon_manta summon_treant summon_dragon thorn_guardian stone_golem rune_sentinel | a summon locks mana, so you choose when
+summon_wolf summon_imp summon_wisp summon_sprite summon_spider summon_raven summon_beetle summon_manta summon_mammoth summon_dragon thorn_guardian stone_golem rune_sentinel | a summon locks mana, so you choose when
 twin_spirits overbind sacrifice pack_howl | a choice for the next seconds of the fight
 command convergence guard_spot swap_places thorn_leash | needs what you look at
 fetch | brings you items, nothing to do with a fight
@@ -9,4 +9,4 @@ blood_bond | after a kill
 last_guardian | on Low health
 loyal_shield | on Get hurt
 soft_perch | on Land
-> The six summons with John's own models (toad, raven, beetle, manta, treant, dragon) show the same creatures as the pictures he approved.
+> The summons with John's own models (raven, beetle, manta, dragon) show the same creatures as the pictures he approved.

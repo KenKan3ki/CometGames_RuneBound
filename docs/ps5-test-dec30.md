@@ -37,3 +37,16 @@ What each number means: test_pack/README.md. His photos and videos are not in th
 
 ## Phone run
 12:49: "I wont do the phone right now, just add it to the backlog if its still pertinent": it is, for touch and the small screen.
+
+## Test pack 1.1.0 (Runebound 0.66.0), 15:44
+- **Works:** the armor recipes, summon modes, the flying summons, the Tollshell, the Bear Trap (at a shot halfway up; straight up is kept for the imbue seal), the pouch by button.
+- **Summons that hit:** all twelve hurt something. The Bog Toad, Spirit Dragon and Storm Raven looked wrong to him.
+- **Star Compass:** it points right and the arm stays still. "Just fix how its held", "And you cant really see it in 1st person": fixed in 0.69.0.
+- **Vine Hook:** up 6.1 blocks in 0.9 s, not smooth. He then asked for "kinda like spiderman swinging".
+- **Seven bags:** six took one charm by hand, the pouch of 1.0.8 took none.
+- **Arcane Table, Kitchen Counter, Scribing Desk:** empty, a fault of 0.66.0, fixed in 0.67.0.
+
+## Test pack 1.1.3 (Runebound 0.67.0), 17:23: all four work
+- **Rope swing:** way A smooth and better, way B not. A is the Vine Hook of 0.69.0.
+- **Arcane Table, Kitchen Counter and Scribing Desk** work again.
+- **Pouch filled by hand:** exactly three go in, and charges and bars are kept.

@@ -80,6 +80,18 @@ export function arrow(dim, loc, el, o = {}) { spawn(dim, "mcrpg:arrow", loc, o.c
 /** 0.18.0: glinting splinters thrown out that fall (ice, crystal, glass). */
 export function shard(dim, loc, el, o = {}) { spawn(dim, "mcrpg:shard", loc, o.color ?? el[o.which ?? "core"], { count: 8, speed: 4, size: 0.12, life: 0.7, radius: 0.2, gravity: -9, ...o }); }
 
+/** 0.69.0: the Vine Hook's rope from `from` to the hook at `to`, for a tenth of a second. moves: blocks a second of the near end, so that the rope swings along
+ *  between two drawings. It gets thicker far away, to show on a TV. */
+export function rope(dim, from, to, moves) {
+  const way = { x: to.x - from.x, y: to.y - from.y, z: to.z - from.z }, far = Math.hypot(way.x, way.y, way.z) || 1, n = Math.ceil(far / 1.5), draw = (id, k, size) => {
+    const m = new MolangVariableMap(), by = 1 - k, speed = Math.hypot(moves.x, moves.y, moves.z);
+    for (const [name, v] of Object.entries({ dx: way.x / far, dy: way.y / far, dz: way.z / far, vx: moves.x, vy: moves.y, vz: moves.z, speed: speed * by, len: far / n * 0.52, ...size })) m.setFloat(`variable.${name}`, v);
+    try { dim.spawnParticle(id, { x: from.x + way.x * k, y: from.y + way.y * k, z: from.z + way.z * k }, m); } catch { /* unloaded */ }
+  };
+  for (let i = 0; i < n; i++) draw("mcrpg:vine_rope", (i + 0.5) / n, { size: 0.13 + 0.02 * far * (i + 0.5) / n, leaf: i % 2 });
+  draw("mcrpg:vine_rope_hook", Math.max(0, 1 - 0.35 / far), { size: 0.4 + far * 0.015 });
+}
+
 /** Play a sound with a little random pitch, so repeated casts don't sound identical. */
 export function sound(dim, id, loc, o = {}) {
   if (!id) return;

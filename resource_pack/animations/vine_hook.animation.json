@@ -1,0 +1,45 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.mcrpg.held.vine_hook.hf": {
+      "loop": true,
+      "bones": {
+        "held": {
+          "position": [
+            0.53,
+            23.82,
+            -1.57
+          ]
+        },
+        "pose": {
+          "rotation": [
+            -27.22,
+            -147.91,
+            -19.16
+          ],
+          "scale": 0.8
+        }
+      }
+    },
+    "animation.mcrpg.held.vine_hook.ht": {
+      "loop": true,
+      "bones": {
+        "held": {
+          "position": [
+            0,
+            22,
+            -1
+          ]
+        },
+        "pose": {
+          "rotation": [
+            178.78,
+            -5.52,
+            85.01
+          ],
+          "scale": 0.8
+        }
+      }
+    }
+  }
+}

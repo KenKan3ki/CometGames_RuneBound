@@ -1,4 +1,4 @@
-// 10. The 14 scrolls with new models, cast one after another. 11 to 13. Tollshell, Fathom and the Shipwreck Tools.
+// 10. The 14 scrolls with new models, cast one after another. 11 and 12. Fathom and the Shipwreck Tools.
 import { EquipmentSlot } from "@minecraft/server";
 import { castAction } from "../engine/cast.js";
 import { get } from "../engine/registry.js";
@@ -54,30 +54,6 @@ function aim(t, step) {
   t.later(100, () => { t.d[step] = 0; t.at = t.now(); if (step === "sky") t.d.pitch = Math.round(-t.p.getRotation().x); t.fill(); t.good("Bear Trap!"); castAction(t.p, "draw"); });
   t.later(240, () => (step === "ground" ? aim(t, "sky") : t.ask("Did you see a trap on the ground both times, and did it look right?", "Yes, both", "No", (y) => { t.d.looks = y; t.done(); })));
 }
-
-export const tollshell = {
-  id: "tollshell", name: "Tollshell", where: "one", minutes: 1,
-  intro: "The hermit crab in a fallen bell. It drops in front of you. It leaves you alone until you hit it.",
-  start(t) {
-    t.survive();
-    t.hold("minecraft:iron_sword");
-    const e = t.spawn("test:tollshell", t.spot(5));
-    t.crab = e.id;
-    Object.assign(t.d, { hits: 0, back: 0 });
-    t.every(20, () => { try { t.p.getComponent("minecraft:health").resetToMaxValue(); } catch { /* dead */ } });
-    t.say("Hit it once, then stand still: let it hit down a few times, and see it hide in its bell. Watch its size and the bell.");
-  },
-  lines(t) { return ["Hit it once, then let it hit down a few times, and see it hide. Watch its size and the bell.", `You hit it ${t.d.hits} times, it hit you ${t.d.back} times.`]; },
-  buttons(t) { return [["I've seen enough", () => crabLooks(t)]]; },
-  result(t) { return { v: t.d.looks === undefined ? "part" : t.d.looks && t.d.size ? "ok" : "bad", n: `hit ${t.d.hits} hit-back ${t.d.back} died ${t.d.died ? 1 : 0} size ${t.d.size === undefined ? "?" : +t.d.size} looks ${t.d.looks === undefined ? "?" : +t.d.looks}` }; },
-  hurt(t, ev) {
-    const by = ev.damageSource.damagingEntity;
-    if (ev.hurtEntity.id === t.crab && by?.id === t.p.id) t.d.hits++;
-    if (ev.hurtEntity.id === t.p.id && by?.id === t.crab) t.d.back++;
-  },
-  died(t, ev) { if (ev.deadEntity.id === t.crab) { t.d.died = true; t.later(40, () => crabLooks(t)); } },
-};
-const crabLooks = (t) => t.ask("When it hit down and when it hid, did the crab keep its size, with the bell always on it?", "Yes", "No", (s) => { t.d.size = s; t.ask("Did the rest look, move and sound right?", "Yes", "Something was off", (y) => { t.d.looks = y; t.done(); }); });
 
 const SUIT = { Head: "test:fathom_helmet", Chest: "test:fathom_chestplate", Legs: "test:fathom_leggings", Feet: "test:fathom_boots" };
 export const fathom = {

@@ -15,10 +15,10 @@ export const HELPERS = {
   "mcrpg:thorn_guardian": { health: 50, hit: 6, script: true },
   "mcrpg:rune_sentinel": { health: 36, hit: 7, script: true },
   // 0.48.0. The dragon's hit is one of the two bursts its breath makes in a second (beasts.js); the manta only carries you
-  "mcrpg:bog_toad": { health: 32, hit: 6, script: true },
+  "mcrpg:spindle_spider": { health: 32, hit: 6, script: true },
   "mcrpg:storm_raven": { health: 28, hit: 8, script: true },
   "mcrpg:crystal_beetle": { health: 44, hit: 5, script: true },
-  "mcrpg:ancient_treant": { health: 90, hit: 10, script: true },
+  "mcrpg:frost_mammoth": { health: 90, hit: 10, script: true },
   "mcrpg:spirit_dragon": { health: 120, hit: 4, script: true },
   "mcrpg:sky_manta": { health: 40, hit: 0 },
   // 0.52.0. The Ranger's hawk once it's tamed (its hawk_tame group); a wild one keeps 10 and 3

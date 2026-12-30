@@ -279,7 +279,7 @@ Good runes that aren’t needed to start.
 
 A trinket is a small item you carry that does one thing, for any class, on a charge it draws from the place you’re in. The Ember Lantern drinks heat, so it fills fast beside lava. The Raven Feather drinks open sky, so it fills fast on a mountain.
 
-## The Trinket Pouch (December 29, not built)
+## The Trinket Pouch (December 29, in since 0.69.0)
 
 Newer than the rest of this chapter. **[John]** he decided it, **[idea]** we suggested it and he hasn't confirmed it.
 
@@ -289,7 +289,9 @@ Newer than the rest of this chapter. **[John]** he decided it, **[idea]** we sug
 - **[idea]** A bigger pouch with four or five places as a reward later.
 - **[John]** These six new ones first, "yes add them in" (in the add-on since 0.49.0, before the pouch): Tide Pearl, Magpie Hook, Echo Bell, Vine Hook, Ender Anchor, Saint's Knucklebone.
 
-How to build it, not tested yet. He asked if it would use dynamic properties or an entity:
+**As built:** [docs/notes/0.69.0.md](../notes/0.69.0.md). It's a real bundle, found in End cities and woodland mansions, with a bar like the scrolls' while you hold it.
+
+The plan from before it was built. He asked if it would use dynamic properties or an entity:
 - **The plan:** a real bundle of our own (`minecraft:storage_item` and `minecraft:bundle_interaction`), so the trinkets stay real items inside it and nothing can be copied. The charges are dynamic properties on each trinket, so they stay with it.
 - **No entity:** it would have to follow you, and trinkets could get lost with it.
 - **The pouch waits for John's test.** The test pack has to show if scripts can read the bundle in the version we use, and if right-click is free or makes the bundle drop its items.
@@ -369,7 +371,7 @@ Seven become charged trinkets and keep what they do. The Jack Bomb and the Plagu
 | Backwards Hourglass | Void | 4 | 120 s | Puts you where you were 4 seconds ago, with the health you had then |
 | Swamp Charm | Water | 2 | 40 s | Removes your bad effects |
 | Pocket Campfire | Heat | 2 | 40 s | Drops a small camp for 15 seconds. Players near it heal half a heart every 2 seconds. **Model** |
-| Vine Hook | Growth | 2 | 20 s | Pulls you to the block you look at, up to 20 blocks away |
+| Vine Hook | Growth | 2 | 20 s | Pulls you to the block you look at, up to 20 blocks away. **A rope swing with 6 hooks since 0.69.0** |
 | Merchant’s Scale | Metal | 2 | 120 s | Village Hero for a minute, for cheaper trades |
 
 ## New ones that work while you carry them
@@ -954,7 +956,7 @@ The Summoner already has nine scrolls, so this adds 21. Only six call a new mini
 | Blood Bond | 9 | 0 | **Kill a mob** | Aid | When you kill, your most hurt minion heals 2 hearts |
 | Swap Places | 11 | 15 | Right-click | Move | You trade places with the minion you look at |
 | Loyal Shield | 13 | 10 | **Get hurt** | Aid | Half of the hit is healed back, and your nearest minion takes it for you |
-| Summon Bog Toad | 14 | 15, locks 25 | Right-click | Summon | 12 hearts. Its tongue pulls a mob 8 blocks and deals 1.5 hearts. **Model** |
+| Summon Spindle Spider (was the Bog Toad until 0.68.0) | 14 | 15, locks 25 | Right-click | Summon | 16 hearts. Its thread pulls a mob 8 blocks and deals 3 hearts. **Model** |
 | Mend the Pack | 16 | 20 | Crouch | Aid | All your minions heal 5 hearts |
 | Soft Perch | 18 | 5 | **Land** | Aid | If you have a minion near, it catches you: the fall is healed back |
 | Summon Storm Raven | 21 | 18, locks 25 | Right-click | Summon | 6 hearts, flies. Each dive zaps for 1.5 hearts and Shocks Wet mobs. **Model** |
@@ -966,7 +968,7 @@ The Summoner already has nine scrolls, so this adds 21. Only six call a new mini
 | Last Guardian | 33 | 40 | **Low health** | Summon | A Stone Golem rises for 10 seconds and locks nothing |
 | Summon Sky Manta | 35 | 35, locks 60 | Hold | Summon | A flying mount for a minute. **Model**, **Hard:** steering something that flies needs its own test first |
 | Overbind | 38 | 30 | Crouch | Aid | For 20 seconds you can lock 40 more mana. When it ends, the extra minions leave |
-| Summon Ancient Treant | 41 | 45, locks 70 | Hold | Summon | 45 hearts. Its stomp holds mobs within 4 blocks for 2 seconds. **Model** |
+| Summon Frost Mammoth (was the Ancient Treant until 0.68.0) | 41 | 45, locks 70 | Hold | Summon | 45 hearts. Its stomp freezes mobs within 4 blocks to the spot for 2 seconds. **Model** |
 | Convergence | 45 | 50 | Crouch | Summon, Area | All your minions rush the mob you look at and strike together: 3 hearts for each, and none of them is hurt |
 | Summon Spirit Dragon | 50 | 60, locks 80 | Hold | Summon | 60 hearts, flies, and breathes along a line for 4 hearts a second. It fills your whole limit alone. **Model** |
 

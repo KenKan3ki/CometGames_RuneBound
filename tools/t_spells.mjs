@@ -214,8 +214,8 @@ summon_imp | 0
 summon_manta | 0
 summon_raven | 0
 summon_sprite | 0
-summon_toad | 0
-summon_treant | 0
+summon_spider | 0
+summon_mammoth | 0
 summon_wisp | 0
 summon_wolf | 0
 sunder | 5
@@ -476,7 +476,7 @@ const OWN = {
   army_dead: async () => { const d = await set("army_dead"); await cast(d, 60); const one = N.risenOf(p).length; const e = await scene("army_dead", "use", { bare: true }); await cast(e, 60); return [one >= 1 && N.risenOf(p).length === 2, `raises the dead around you (${one}), or 2 zombies (${N.risenOf(p).length})`]; },
   summon_wolf: summons("summon_wolf", "mcrpg:spirit_wolf"),
   // what each of these does: t_helpers.mjs
-  summon_toad: summons("summon_toad", "mcrpg:bog_toad"), summon_raven: summons("summon_raven", "mcrpg:storm_raven"), summon_beetle: summons("summon_beetle", "mcrpg:crystal_beetle"), summon_manta: summons("summon_manta", "mcrpg:sky_manta"), summon_treant: summons("summon_treant", "mcrpg:ancient_treant"), summon_dragon: summons("summon_dragon", "mcrpg:spirit_dragon"),
+  summon_spider: summons("summon_spider", "mcrpg:spindle_spider"), summon_raven: summons("summon_raven", "mcrpg:storm_raven"), summon_beetle: summons("summon_beetle", "mcrpg:crystal_beetle"), summon_manta: summons("summon_manta", "mcrpg:sky_manta"), summon_mammoth: summons("summon_mammoth", "mcrpg:frost_mammoth"), summon_dragon: summons("summon_dragon", "mcrpg:spirit_dragon"),
   summon_wisp: summons("summon_wisp", "mcrpg:wisp"), stone_golem: summons("stone_golem", "mcrpg:stone_golem"), summon_imp: summons("summon_imp", "mcrpg:ember_imp"), summon_sprite: summons("summon_sprite", "mcrpg:frost_sprite"), thorn_guardian: summons("thorn_guardian", "mcrpg:thorn_guardian"), rune_sentinel: summons("rune_sentinel", "mcrpg:rune_sentinel"),
   wings_of_light: async () => { const d = await set("wings_of_light"), k = kb(await cast(d), "me"); return [k?.[5] > 1, "you rise"]; },
   tumble: async () => { const d = await set("tumble"), k = kb(await cast(d), "me"); return [Math.hypot(k?.[3] ?? 0, k?.[4] ?? 0) > 1, "you roll"]; },

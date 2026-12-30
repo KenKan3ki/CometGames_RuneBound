@@ -1,0 +1,60 @@
+{
+ "format_version": "1.10.0",
+ "animation_controllers": {
+  "controller.animation.mcrpg.spindle_spider.attack": {
+   "initial_state": "default",
+   "states": {
+    "default": {
+     "transitions": [
+      {
+       "attacking": "query.property('mcrpg:strike')"
+      }
+     ],
+     "blend_transition": 0.05
+    },
+    "attacking": {
+     "animations": [
+      "attack"
+     ],
+     "transitions": [
+      {
+       "default": "query.all_animations_finished"
+      }
+     ],
+     "blend_transition": 0.12
+    }
+   }
+  },
+  "controller.animation.mcrpg.spindle_spider.notice": {
+   "initial_state": "calm",
+   "states": {
+    "calm": {
+     "transitions": [
+      {
+       "noticing": "query.property('mcrpg:hunt') && query.life_time > 2.0"
+      }
+     ],
+     "blend_transition": 0.05
+    },
+    "noticing": {
+     "animations": [
+      "notice"
+     ],
+     "transitions": [
+      {
+       "hunting": "query.all_animations_finished || query.property('mcrpg:strike')"
+      }
+     ],
+     "blend_transition": 0.2
+    },
+    "hunting": {
+     "transitions": [
+      {
+       "calm": "!query.property('mcrpg:hunt')"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

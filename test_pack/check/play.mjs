@@ -8,7 +8,7 @@ import * as Sim from "./runesim.mjs";
 const V = JSON.parse(readFileSync("vanilla.json", "utf8")), OWN = new Set(readdirSync(process.env.RB_ITEMS).map((f) => JSON.parse(readFileSync(`${process.env.RB_ITEMS}/${f}`, "utf8"))["minecraft:item"].description.identifier));
 const itemsOk = new Set([...V.items, ...V.blocks]), blocksOk = new Set(V.blocks), unknown = new Set();
 let bundle = { dropsOnUse: true, cancelWorks: true };   // how the unknown parts of the real bundle behave. keepsNumbers: false = dynamic properties inside are lost, scripts: false = a script can't fill it
-const isPouch = (s) => /^(rbtest:bag_[a-f]|minecraft:bundle)$/.test(s?.typeId ?? ""), isBag = (s) => isPouch(s) || s?.typeId === "rbtest:bag_g";
+const isPouch = (s) => /^(rbtest:(bag_[a-f]|pouch_\w+)|minecraft:bundle)$/.test(s?.typeId ?? ""), isBag = (s) => isPouch(s) || s?.typeId === "rbtest:bag_g";
 const MAX = Object.fromEntries(readdirSync(process.env.RB_ITEMS).map((f) => JSON.parse(readFileSync(`${process.env.RB_ITEMS}/${f}`, "utf8"))["minecraft:item"]).filter((x) => x.components["minecraft:durability"]).map((x) => [x.description.identifier, x.components["minecraft:durability"].max_durability]));
 const proto = ItemStack.prototype, clone0 = proto.clone;
 proto.clone = function () { if (!itemsOk.has(this.typeId) && !OWN.has(this.typeId) && !/^(mcrpg|minecraft:(air|item))/.test(this.typeId)) unknown.add(this.typeId); const c = clone0.call(this); if (this.box) c.box = this.box.map((x) => x?.clone()); if (this.wear) c.wear = this.wear; return c; };
@@ -17,7 +17,7 @@ proto.getComponent = function (n) {
   if (n === "inventory" && isPouch(this)) {
     this.box ??= [undefined, undefined, undefined];
     const box = this.box;
-    return { container: { size: 3, weight: 0, containerRules: {}, getItem: (i) => box[i]?.clone(), setItem(i, s) { if (s && bundle.scripts === false) throw Object.assign(new Error("rules"), { reason: "OverWeightLimit" }); box[i] = s?.clone(); if (box[i] && bundle.keepsNumbers === false) box[i].dp = {}; }, addItem(s) { const k = box.findIndex((x) => !x); if (k < 0) return s; this.setItem(k, s); return undefined; } } };
+    return { container: { size: box.length, weight: 0, containerRules: {}, getItem: (i) => box[i]?.clone(), setItem(i, s) { if (s && bundle.scripts === false) throw Object.assign(new Error("rules"), { reason: "OverWeightLimit" }); box[i] = s?.clone(); if (box[i] && bundle.keepsNumbers === false) box[i].dp = {}; }, addItem(s) { const k = box.findIndex((x) => !x); if (k < 0) return s; this.setItem(k, s); return undefined; } } };
   }
   if (n === "enchantable") return { addEnchantments() {}, getEnchantments: () => [], getEnchantment() {} };
   if (n === "durability") { const s = this; return { maxDurability: MAX[s.typeId] ?? 250, get damage() { return s.wear ?? 0; }, set damage(v) { s.wear = v; } }; }
@@ -64,7 +64,7 @@ let noManta = false;
 dim.spawnEntity = (id, l) => {
   if (noManta && id === "mcrpg:sky_manta") throw new Error("not a valid entity");
   const e = spawn0(id, l); e.dimension = dim; e.setProperty ??= () => {}; e.getProperty ??= () => 0; e.getVelocity ??= () => ({ x: 0, y: 0, z: 0 });
-  if (id === "rbtest:dummy") { e.max = e.hp = 10000; e.families = ["monster"]; } else if (/husk|sheep|tollshell/.test(id)) { e.max = e.hp = 20; e.families = id.includes("husk") ? ["monster"] : ["mob"]; }
+  if (id === "rbtest:dummy") { e.max = e.hp = 10000; e.families = ["monster"]; } else if (/husk|sheep/.test(id)) { e.max = e.hp = 20; e.families = id.includes("husk") ? ["monster"] : ["mob"]; }
   e.health.resetToMaxValue ??= () => { e.hp = e.max; };
   if (id === "mcrpg:hawk") { e.max = e.hp = 10; const g = e.getComponent.bind(e); e.getComponent = (n) => (n === "minecraft:is_tamed" ? (e.owner ? {} : undefined) : n === "minecraft:tameable" ? { tame(o) { e.owner = o.id; e.max = e.hp = 28; }, tamedToPlayerId: e.owner } : g(n)); }
   if (id === "mcrpg:sky_manta") { const g = e.getComponent.bind(e); e.riders = []; e.getComponent = (n) => (n === "minecraft:rideable" ? { getRiders: () => e.riders, ejectRider() { e.riders = []; } } : g(n)); }
@@ -170,6 +170,33 @@ async function pouch(how, want, { deaf } = {}) {
 }
 await pouch({ dropsOnUse: false }, "ok"); await pouch({}, "bad"); ok(/A in 1 use 0 cancel 1 out 1 drop 1 rejoin 1 \| G in 1 out 1 drop 1 rejoin 1/.test(res("pouch").n), "a plain press empties it, the rest works"); await pouch({ cancelWorks: false }, "bad"); await pouch({ keepsNumbers: false }, "bad"); await pouch({ scripts: false }, "bad"); ok(/A in 0 use \? .* G in 1 out 1 drop 1 rejoin 1 \| OverWeight/.test(res("pouch").n), "a step on an empty pouch says ?"); await pouch({ loses: true }, "bad"); await pouch({}, "bad", { deaf: true });
 
+// ---- 2c. the pouch he fills by hand. fits: how many the screen and the scripts let in, for each kind
+async function byhand(want, fits = {}, how = {}) {
+  bundle = { dropsOnUse: true, cancelWorks: true, ...how };
+  const t = await start("byhand"), POUCH = "rbtest:pouch_48", box = (id) => (p.inv[find(id)].box ??= [undefined, undefined, undefined]);
+  for (let k = 0; k < 12 && B.current(p); k++) {
+    const was = t.d.step;
+    if (was === "out") {
+      if (how.stuck) { await book(); await press(/charm doesn't/); continue; }
+      const b = box(POUCH), i = b.findIndex(Boolean), x = b[i].clone(); x.amount = 1; if (b[i].amount > 1) b[i].amount--; else b[i] = undefined; p.bag.addItem(x); await step(5); ok(t.d.out, "seen: one came out");
+      if (how.dirt) { b[b.findIndex((y) => !y)] = p.inv[find("minecraft:dirt")]; p.inv[find("minecraft:dirt")] = undefined; await step(40); } else { await book(); await press(/dirt doesn't/); }
+    } else if (was === "press") {
+      pick(POUCH); p.isSneaking = true; await use(); await step(14); ok(t.d.crouch === undefined, "crouch before the plain press does nothing"); p.isSneaking = false; await use(); await step(16); p.isSneaking = true; await use(); await step(50); p.isSneaking = false;
+      if (B.current(p) && t.d.step === was) { await book(); await press(/doesn't work/); }
+    } else {
+      const bag = { free: "rbtest:pouch_free", small: "rbtest:pouch_3", moj: "minecraft:bundle" }[was] ?? POUCH, charm = /^rbtest:(four_|big_|small_|charm_plain)/, b = box(bag), n = fits[was] ?? (was === "moj" ? 4 : 3);
+      ok(p.inv.filter((x) => charm.test(x?.typeId)).reduce((a, x) => a + x.amount, 0) === 4 && !b.some(Boolean) && p.inv.filter(isPouch).length === 1, `${was}: one empty pouch, four charms`);
+      for (let j = 0; j < n; j++) { const i = p.inv.findIndex((x) => charm.test(x?.typeId)), x = p.inv[i], one = x.clone(); one.amount = 1; const on = b.find((y) => y?.typeId === x.typeId && y.maxAmount > y.amount); if (on) on.amount++; else if (b.includes(undefined)) b[b.indexOf(undefined)] = one; else b.push(one); if (x.amount > 1) x.amount--; else p.inv[i] = undefined; await step(5); }
+      ok(t.d[was] === n, `${was}: ${n} seen (${t.d[was]})`); await book(); await press(/takes no more/);
+    }
+    ok(!B.current(p) || t.d.step !== was, `byhand: past ${was}`);
+  }
+  return over("byhand", want);
+}
+await byhand("ok"); ok(/^four 3 out 1 dirt 0 L2 1 crouch 1 \| same 3 in 1 \| bar 3 kept 1 \| small 3 \| moj 4 \| script four 3, same 3/.test(res("byhand").n), "every number"); ok(res("byhand").n.length < 180, "short enough for the page");
+await byhand("bad", { bar: 1 }); ok(/bar 1 kept 1 nobar 3 free 3/.test(res("byhand").n), "without the bar only when it failed"); await byhand("part", { four: 0 }); await byhand("bad", { four: 4 }, { dirt: true, cancelWorks: false }); await byhand("bad", {}, { scripts: false }); ok(/L2 1 crouch 0 .* OverWeight/.test(res("byhand").n), "a script can't fill it"); await byhand("part", {}, { stuck: true });
+for (const id of ["minecraft:bundle", "minecraft:dirt"]) { p.inv[20] = new ItemStack(id); B.begin(p, test("byhand")); await step(2); ok(!B.current(p) && find(id) === 20, `his own ${id} isn't touched`); p.inv[20] = undefined; screen = undefined; }
+bundle = { dropsOnUse: true, cancelWorks: true };
 // ---- 3. hold, 4. hammer
 {
   const t = await start("hold"); const dummy = by("rbtest:dummy")[0];
@@ -214,7 +241,7 @@ async function watch(want, { wins = true, keeps = true, grows = true, picks } = 
   ok(t.d.hawk.first === 28 && t.d.hawk.grown === (grows ? 84 : 28), `an old hawk grows (${JSON.stringify(t.d.hawk)})`);
   const foe = by("minecraft:husk").at(-1); await swing(foe, 1);
   if (wins) while (!foe.dead) { foe.applyDamage(10, { cause: "entityAttack", damagingEntity: e }); e.applyDamage(3, { cause: "entityAttack", damagingEntity: foe }); await step(12); } else { e.applyDamage(500, { cause: "entityAttack", damagingEntity: foe }); await step(12); }
-  await step(40); if (picks) { await press(/Some/); await press(/^Bog Toad/); await press(/That's all/); } else await press(/all looked right/);
+  await step(40); if (picks) { await press(/Some/); await press(/^Spindle Spider/); await press(/That's all/); } else await press(/all looked right/);
   if (wins) {
     ok(t.d.step === "rejoin", `leave (${t.d.step})`); world.__emit("playerLeave", { playerId: p.id }); await step(3); ok(!B.current(p), "he left"); if (!keeps) { delete e.fx.health_boost; e.dp["mcrpg:stage"] = 4; }
     world.__emit("playerSpawn", { player: p, initialSpawn: true }); await step(240);
@@ -222,7 +249,7 @@ async function watch(want, { wins = true, keeps = true, grows = true, picks } = 
   await over("watch", want);
 }
 await watch("ok"); await watch("bad", { wins: false }); await watch("bad", { keeps: false }); await watch("bad", { grows: false }); await watch("bad", { picks: true });
-ok(/fall hurt Storm Raven/.test(res("watch").n) && /looked wrong Bog Toad/.test(res("watch").n), "both are noted");
+ok(/fall hurt Storm Raven/.test(res("watch").n) && /looked wrong Spindle Spider/.test(res("watch").n), "both are noted");
 // ---- 7b. the short ones: do they hit, and the new flying
 {
   await start("strikes"); for (let i = 0; i < 900 && !screen; i++) { await step(5); const foe = by("minecraft:husk")[0]; if (foe && !(i % 4)) for (const m of S.minionsOf(p)) { foe.hp = 20; foe.applyDamage(1, { cause: "entityAttack", damagingEntity: m.entity }); } }
@@ -268,36 +295,55 @@ const slotOf = (b, f) => b.box.findIndex((s) => s && f(s, (s.nameTag ?? "").repl
 }
 // ---- 11 to 13
 {
-  const t = await start("tollshell"), c = by("test:tollshell")[0]; await swing(c); p.applyDamage(3, { cause: "entityAttack", damagingEntity: c }); await step(5); await swing(c, 30); void t; await press(/^Yes/); await press(/^Yes/); await over("tollshell", "ok");
   p.eq.Head = new ItemStack("minecraft:iron_helmet"); await start("fathom"); ok(p.eq.Chest?.typeId === "test:fathom_chestplate" && p.cam === "minecraft:third_person_front", "worn, camera in front"); await step(330); await press(/^Yes/); for (let k = 0; k < 60 && B.current(p); k++) await step(); ok(res("fathom").v === "ok", "fathom works"); console.log("fathom    " + res("fathom").n); ok(find("minecraft:iron_helmet") >= 0 && !p.eq.Head && !p.eq.Chest && !p.cam, "his own armor is in the bag"); p.inv[find("minecraft:iron_helmet")] = undefined;
   for (let a = 0; a < 6.3; a += 0.21) { p.look = { x: Math.sin(a), y: -0.2, z: Math.cos(a) }; const q = await start("tools"); ok(new Set((q?.blocks ?? []).map(at)).size === 4, `four places for four blocks, looking ${a.toFixed(2)}`); q?.done("part"); } p.look = { x: 0, y: 0, z: 1 };
   const u = await start("tools"); [["minecraft:air"], ["minecraft:stripped_oak_log"], ["minecraft:grass_path"], ["minecraft:farmland"]].forEach(([id], i) => place(u.blocks[i], id)); for (const s of p.inv) if (/^test:/.test(s?.typeId)) s.wear = 1; await step(10); await press(/^Yes/); await over("tools", "ok");
 }
 // ---- 14. the trinkets: the real scripts, with a tower to be pulled onto and a tank
-async function trinkets(want, { pull = true, breathe = true, says = [/^Yes/, /^Yes/, /^Yes/, /^No/, /^Yes/], fails, only } = {}) {
+async function trinkets(want, { breathe = true, says = [/^Yes/, /^Yes/, /^No/, /^Yes/], fails } = {}) {
   p.location = { x: 0.5, y: 64, z: 0.5 }; p.look = { x: 0, y: 0, z: 1 };
-  const t = await start(only ?? "trinkets"), b = t.base, ray = dim.getBlockFromRay, kb = p.applyKnockback, marks = [];
+  const t = await start("trinkets"), b = t.base, ray = dim.getBlockFromRay, marks = [];
   p.spawnParticle = (id, l) => marks.push(l);
-  // the tower stops a look; a tug moves him, up to the top edge and over it
+  // the tower stops a look
   dim.getBlockFromRay = (from, dir, o) => { const d = (b.z - 1.5 - from.z) / dir.z; const l = { x: from.x + dir.x * d, y: from.y + dir.y * d, z: b.z - 1.5 }; return dir.z > 0 && d > 0 && d <= o.maxDistance && l.y < b.y + 6 && Math.abs(l.x - b.x) < 1.5 ? { block: { typeId: "minecraft:stone_bricks", location: { x: Math.floor(l.x), y: Math.floor(l.y), z: Math.floor(l.z) } }, face: "North", faceLocation: { x: l.x % 1, y: l.y % 1, z: 0 } } : ray(from, dir, o); };
-  ok(near("minecraft:stone_bricks") && !!near("minecraft:water") !== !!only, "a tower, and a tank for the pearl");
-  if (fails) for (const _ of [1, 2, 3]) { await book(); await press(/doesn't work/); await step(3); }
+  ok(near("minecraft:stone_bricks") && !!near("minecraft:water"), "a tower, and a tank for the pearl");
+  if (fails) for (const _ of [1, 2]) { await book(); await press(/doesn't work/); await step(3); }
   else {
-    if (!only) { ok(held()?.typeId === "mcrpg:echo_bell", "he holds the bell"); await use(); await step(150); ok(marks.length > 20 && marks.filter((l) => l.z < b.z - 1.5).length > 20, `the star is on his side of the tower (${marks.length})`); ok(held().getComponent("durability").damage === 500, "the bar is half full");
-    await press(says[0]); await press(says[1]); } ok(held()?.typeId === "mcrpg:vine_hook", "then the hook");
-    p.look = V3({ x: b.x - p.location.x, y: b.y + 5.7 - p.location.y - 1.6, z: b.z - 1.5 - p.location.z });
-    p.applyKnockback = (h, up) => { if (!pull) return; p.isOnGround = false; const l = p.location; p.location = { x: l.x + h.x * 2, y: l.y + (up - 0.08) * 2, z: l.z + h.z * 2 }; if (Math.abs(up - 0.45) < 1e-9) { p.location = { x: b.x, y: b.y + 6, z: b.z }; p.isOnGround = true; } };
-    await use(); for (let i = 0; i < 100 && !screen; i++) await step(); if (!pull) { p.isOnGround = true; ok(!screen, "one more try"); await use(); }
-    await press(says[2]); p.applyKnockback = kb; p.isOnGround = true;
-    if (!only) { ok(held()?.typeId === "mcrpg:tide_pearl" && Math.abs(p.location.z - t.tank.z) < 1, "in the tank with the pearl"); p.isInWater = true; await use(); ok(!!p.getEffect("conduit_power"), "the pearl works");
-    let n = 0; for (; n < 600 && !screen; n++) await step(); ok(n > 100 && n < 330, `the charge is back in ${n / 20} s`); await press(says[3]); if (!breathe) p.applyDamage(2, { cause: "drowning" });
-    ok(!screen, "not 20 seconds yet"); for (let i = 0; i < 400 && !screen; i++) await step(); await press(says[4]); p.isInWater = false; }
+    ok(held()?.typeId === "mcrpg:echo_bell", "he holds the bell"); await use(); await step(150); ok(marks.length > 20 && marks.filter((l) => l.z < b.z - 1.5).length > 20, `the star is on his side of the tower (${marks.length})`); ok(held().getComponent("durability").damage === 500, "the bar is half full");
+    await press(says[0]); await press(says[1]);
+    ok(held()?.typeId === "mcrpg:tide_pearl" && Math.abs(p.location.z - t.tank.z) < 1, "in the tank with the pearl"); p.isInWater = true; await use(); ok(!!p.getEffect("conduit_power"), "the pearl works");
+    let n = 0; for (; n < 600 && !screen; n++) await step(); ok(n > 100 && n < 330, `the charge is back in ${n / 20} s`); await press(says[2]); if (!breathe) p.applyDamage(2, { cause: "drowning" });
+    ok(!screen, "not 20 seconds yet"); for (let i = 0; i < 400 && !screen; i++) await step(); await press(says[3]); p.isInWater = false;
   }
-  await over(only ?? "trinkets", want); dim.getBlockFromRay = ray; p.applyKnockback = kb; delete p.spawnParticle; ok(!near("minecraft:water") && !near("minecraft:glass") && !near("minecraft:stone_bricks"), "nothing is left standing");
+  await over("trinkets", want); dim.getBlockFromRay = ray; delete p.spawnParticle; ok(!near("minecraft:water") && !near("minecraft:glass") && !near("minecraft:stone_bricks"), "nothing is left standing");
   p.location = { x: 0, y: 64, z: 0 }; p.look = { x: 0, y: 0, z: 1 };
 }
 const V3 = (v) => { const n = Math.hypot(v.x, v.y, v.z); return { x: v.x / n, y: v.y / n, z: v.z / n }; };
-await trinkets("bad", { fails: true }); await trinkets("bad", { pull: false }); await trinkets("bad", { breathe: false }); await trinkets("bad", { says: [/^No/, /^No/, /^No/, /^Yes/, /^No/] }); await trinkets("ok"); await trinkets("ok", { only: "hook" }); await trinkets("bad", { only: "hook", says: [0, 0, /^No/] });
+await trinkets("bad", { fails: true }); await trinkets("bad", { breathe: false }); await trinkets("bad", { says: [/^No/, /^No/, /^Yes/, /^No/] }); await trinkets("ok");
+// ---- the Vine Hook: the real one, with Minecraft's own movement (as in tools/t_hook.mjs): pushes a tick late, gravity, air, collisions
+async function grapple(want, { says = [/^Yes/, /^Yes/, /^Yes/, /^No/], skip } = {}) {
+  p.location = { x: 0.5, y: 64, z: 0.5 }; p.look = { x: 0, y: 0, z: 1 }; const kept = { applyKnockback: p.applyKnockback, applyImpulse: p.applyImpulse, removeEffect: p.removeEffect }, ray = dim.getBlockFromRay, F = Math.floor, late = [], sub = (a, b) => ({ x: a.x - b.x, y: a.y - b.y, z: a.z - b.z }); let v = { x: 0, y: 0, z: 0 }, jump = false, move = 0, hurt = 0;
+  const isIn = (l) => l.y < 64 || !dim.getBlock(l).isAir;
+  p.applyKnockback = (h, up) => late.push([system.currentTick, true, { x: h.x, y: up, z: h.z }]); p.applyImpulse = (i) => late.push([system.currentTick, false, i]); Object.assign(p.inputInfo, { getButtonState: () => (jump ? "Pressed" : "Released"), getMovementVector: () => ({ x: 0, y: move }) });
+  dim.getBlockFromRay = (from, dir, { maxDistance }) => { let last = { x: F(from.x), y: F(from.y), z: F(from.z) }; for (let k = 0; k <= maxDistance; k += 0.03) { const q = { x: from.x + dir.x * k, y: from.y + dir.y * k, z: from.z + dir.z * k }, b = { x: F(q.x), y: F(q.y), z: F(q.z) }; if (isIn(q)) return { block: { typeId: "minecraft:stone", location: b }, face: last.y > b.y ? "Up" : last.y < b.y ? "Down" : last.x > b.x ? "East" : last.x < b.x ? "West" : last.z > b.z ? "South" : "North", faceLocation: sub(q, b) }; last = b; } return undefined; };
+  const hit = (l) => { for (const x of [-0.3, 0.3]) for (const z of [-0.3, 0.3]) for (const y of [0, 0.9, 1.79]) if (isIn({ x: l.x + x, y: l.y + y, z: l.z + z })) return true; return false; };
+  const fly = async (n = 1, stop) => { for (let i = 0; i < n && !stop?.(); i++) { const was = p.location; await step(); if (p.location !== was) v = { x: 0, y: 0, z: 0 }; for (const m of late.filter((x) => x[0] < system.currentTick)) { late.splice(late.indexOf(m), 1); v = m[1] ? { ...m[2] } : { x: v.x + m[2].x, y: v.y + m[2].y, z: v.z + m[2].z }; }
+    let l = p.location; for (const a of ["y", "x", "z"]) { const parts = Math.ceil(Math.abs(v[a]) / 0.2) || 1; for (let k = 0; k < parts; k++) { const to = { ...l, [a]: l[a] + v[a] / parts }; if (hit(to)) { if (a === "y" && v.y < -1.1 && !p.getEffect("slow_falling")) hurt++; if (a === "y" && v.y < 0) l = { ...l, y: F(l.y + 0.001) }; v[a] = 0; break; } l = to; } }
+    p.location = l; p.isOnGround = hit({ ...l, y: l.y - 0.01 }); const slow = p.getEffect("slow_falling"), drag = p.isOnGround ? 0.546 : 0.91; v = { x: v.x * drag, y: slow ? Math.max(v.y - 0.01, -0.12) : (v.y - 0.08) * 0.98, z: v.z * drag }; } };
+  const t = await start("grapple"), aim = (l) => { p.look = V3({ x: l.x - p.location.x, y: l.y - p.location.y - 1.6, z: l.z - p.location.z }); }, shoot = async () => { world.__emit("before_itemUse", { source: p, itemStack: held() }); world.__emit("itemUse", { source: p, itemStack: held() }); await fly(2); };
+  ok(p.location.y === 71 && held()?.typeId === "mcrpg:vine_hook", "on the start platform with the real hook"); await fly(25);
+  if (skip) for (let k = 0; k < 3; k++) { await book(); await press(skip); }
+  else {
+    aim({ x: 0.5, y: 79, z: 11.5 }); await shoot(); ok(t.h?.mode === "swing", "on the rope"); p.look = { x: 0, y: 0, z: 1 }; await fly(30); move = 1; await fly(25); move = 0; await fly(4); move = -1; await fly(25); move = 0; ok(t.d.swing === true, `climbed ${t.d.up.toFixed(1)} up, ${t.d.down.toFixed(1)} down`); await fly(4); ok(t.d.step === "wall", "step 2");
+    jump = true; await fly(3); jump = false; await fly(120, () => p.isOnGround); p.location = { x: t.tower.x, y: 64, z: t.tower.z - 7 }; await fly(3);   // the gold block is 9 away
+     aim({ x: t.tower.x, y: t.tower.y - 0.5, z: t.tower.z - 1.5 }); await shoot(); p.look = V3({ x: 0, y: 0.3, z: 1 }); await fly(50); move = 1; await fly(160, () => t.d.wall); move = 0; ok(t.d.wall === true, `up the tower (${p.location.y.toFixed(1)})`); await fly(35); ok(t.d.step === "pull", "step 3");
+    p.location = { x: t.tower.x, y: t.tower.y, z: t.tower.z - 1.4 }; await fly(3); aim({ x: t.gold.x, y: t.gold.y + 1, z: t.gold.z }); await shoot(); await fly(90, () => t.d.pull); ok(t.d.pull === true && !hurt, `down at the gold block, unhurt (${p.location.y.toFixed(1)}, ${hurt})`); await fly(40, () => screen);
+  }
+  for (const s of says) await press(s);
+  await over("grapple", want); ok(!near("minecraft:moss_block") && !near("minecraft:stone_bricks") && !near("minecraft:gold_block"), "everything it built is gone"); Object.assign(p, kept, { isOnGround: true, location: { x: 0, y: 64, z: 0 }, look: { x: 0, y: 0, z: 1 } }); dim.getBlockFromRay = ray; p.removeEffect("slow_falling"); S0.st(p).hook = undefined;
+}
+const S0 = await import("./s/engine/state.js");
+await grapple("bad", { skip: /doesn't work/ }); await grapple("part", { skip: /Skip this/ }); await grapple("bad", { says: [/^No/, /^Yes/, /^Yes/, /^Yes/] }); await grapple("ok");
 // ---- 15. the Star Compass
 async function compass(want, { says = [/^Yes/, /^Yes/, /^No/, /^Yes/], leave, twice, only } = {}) {
   p.location = { x: 0.5, y: 64, z: 0.5 }; p.yaw = 0; const mine = p.bed = { x: 7, y: 70, z: -9, dimension: dim }, t = await start(only ? "arm" : "compass");
@@ -375,11 +421,11 @@ await start("seals"); for (let i = 0; i < 5; i++) { await book(); await press(/d
 // ---- the pages around the tests
 await book(); ok(/All done/.test(screen.form.bd), `all done (${screen.form.bd})`); await press(/^Results/);
 ok(screen.form.t.startsWith("§r§b§t§r"), "the wide page"); const text = screen.form.bd.replace(/§./g, "").split("\n"); ok(text.length === COUNT, `${COUNT} lines`); console.log("\n" + text.join("\n")); ok(warns.some((w) => w.includes("RESULTS on phone")), "and in the content log"); await press(/chat/); ok(p.said.at(-1).startsWith(`${COUNT}. ${B.TESTS.at(-1).name}`), "in the chat too");
-p.clientSystemInfo.platformType = "Console"; p.inputInfo.lastInputModeUsed = "Gamepad"; await book(); if (COUNT > 15) ok(/^7 of 19/.test(screen.form.bd), `the PS5 has the seven that need both (${screen.form.bd})`); await closeForm();
+p.clientSystemInfo.platformType = "Console"; p.inputInfo.lastInputModeUsed = "Gamepad"; await book(); if (COUNT > 15) ok(/^7 of 18/.test(screen.form.bd), `the PS5 has the seven that need both (${screen.form.bd})`); await closeForm();
 p.isSneaking = true; await book(); p.isSneaking = false; ok(/PS5/.test(screen.form.t), "crouch: the results at once"); await closeForm();
 // skipping, stopping, starting twice, no room, a full bag, a test that breaks
-await book(); await press(/^2\. /); await press(/Skip/); ok(res(B.TESTS[1].id).v === "skip", "skipped"); await closeForm();
-await start("hammer"); await start("tollshell"); ok(res("hammer").v === "part", "starting another one stops the first"); await book(); await press(/again/); ok(B.current(p)?.test.id === "tollshell", "again"); await book(); await press(/Stop here/); await over("tollshell", "part");
+if (COUNT > 1) { await book(); await press(/^2\. /); await press(/Skip/); ok(res(B.TESTS[1].id).v === "skip", "skipped"); await closeForm(); }
+await start("hammer"); await start("fathom"); ok(res("hammer").v === "part", "starting another one stops the first"); await book(); await press(/again/); ok(B.current(p)?.test.id === "fathom", "again"); await book(); await press(/Stop here/); await over("fathom", "part");
 const roof = dim.getBlock; dim.getBlock = (l) => ({ ...roof(l), typeId: "minecraft:stone", isAir: false }); screen = undefined; B.begin(p, test("table")); await step(3); ok(!B.current(p) && /open, flat ground/.test(say()), `no room is said (${say()})`); dim.getBlock = roof; clean("no room");
 p.inv = p.inv.map((x, i) => x ?? (i < 32 ? new ItemStack("minecraft:cobblestone", 64) : undefined)); B.begin(p, test("hold")); ok(!B.current(p) && /too full/.test(say()), "a full bag is said"); p.inv = p.inv.map((x) => (x?.typeId === "minecraft:cobblestone" ? undefined : x));
 { const bad = pages.map((f) => f.t).filter((t) => /^[\d.+-]/.test(t.replace(/§./g, ""))); ok(!bad.length, `no page title starts with a number (${[...new Set(bad)].join(", ")})`); }

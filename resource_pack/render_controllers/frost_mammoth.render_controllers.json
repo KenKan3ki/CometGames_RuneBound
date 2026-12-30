@@ -1,0 +1,68 @@
+{
+ "format_version": "1.8.0",
+ "render_controllers": {
+  "controller.render.mcrpg.frost_mammoth": {
+   "arrays": {
+    "textures": {
+     "Array.skin": [
+      "Texture.t0",
+      "Texture.t1"
+     ]
+    }
+   },
+   "geometry": "Geometry.default",
+   "materials": [
+    {
+     "*": "Material.default"
+    }
+   ],
+   "textures": [
+    "Array.skin[variable.lit]"
+   ],
+   "part_visibility": [
+    {
+     "*": true
+    },
+    {
+     "slab_f": "query.life_time < 2.25"
+    },
+    {
+     "slab_g": "query.life_time < 2.25"
+    },
+    {
+     "slab_b": "query.life_time < 2.25"
+    },
+    {
+     "slab_l": "query.life_time < 2.25"
+    },
+    {
+     "slab_r": "query.life_time < 2.25"
+    },
+    {
+     "slab_t": "query.life_time < 2.25"
+    },
+    {
+     "spike0": "variable.stamp > 0.0 && query.is_alive"
+    },
+    {
+     "spike1": "variable.stamp > 0.0 && query.is_alive"
+    },
+    {
+     "spike2": "variable.stamp > 0.0 && query.is_alive"
+    },
+    {
+     "spike3": "variable.stamp > 0.0 && query.is_alive"
+    },
+    {
+     "spike4": "variable.stamp > 0.0 && query.is_alive"
+    },
+    {
+     "spike5": "variable.stamp > 0.0 && query.is_alive"
+    },
+    {
+     "spike6": "variable.stamp > 0.0 && query.is_alive"
+    }
+   ]
+  }
+ }
+}
