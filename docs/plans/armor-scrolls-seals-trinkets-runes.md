@@ -21,7 +21,7 @@ I read “around 30 scrolls minimum” as 30 per class in all, counting the ones
 **Settled on December 24:** runes fit a kind of skill, with about 30 general ones and 3 per class to start. Still open:
 
 1. **A class for your five sets?** I suggest Knight for the Fighter, Castle for the Vanguard, Frost Warden for the Mage, Atlas for the Ranger and Washi for the Rogue.
-2. **Three trinkets at a time?** I suggest that only the first three in your hotbar work, so carrying all of them isn’t the best move.
+2. **Three trinkets at a time?** Settled on December 29: three, in a Trinket Pouch (see Trinkets).
 3. **Scrolls above level 30 as loot?** I suggest finding them in dungeons and from bosses, not getting them for free at a level.
 
 ## What I’d build first
@@ -279,6 +279,23 @@ Good runes that aren’t needed to start.
 
 A trinket is a small item you carry that does one thing, for any class, on a charge it draws from the place you’re in. The Ember Lantern drinks heat, so it fills fast beside lava. The Raven Feather drinks open sky, so it fills fast on a mountain.
 
+## The Trinket Pouch (December 29, not built)
+
+Newer than the rest of this chapter. **[John]** he decided it, **[idea]** we suggested it and he hasn't confirmed it.
+
+- **[John]** One hotbar slot holds three trinkets: "I like the pouch". It replaces "only the first three trinkets in your hotbar work", because that "limits the player".
+- **[John]** Right-click uses the trinket that's picked. Crouch + right-click switches to the next, and its name and charges show on screen.
+- **[John]** Trinkets that work by themselves, like Saint's Knucklebone, work from inside the pouch, even when you aren't holding it.
+- **[idea]** A bigger pouch with four or five places as a reward later.
+- **[idea]** These six new ones first: Tide Pearl, Magpie Hook, Echo Bell, Vine Hook, Ender Anchor, Saint's Knucklebone.
+
+How to build it, not tested yet. He asked if it would use dynamic properties or an entity:
+- **The plan:** a real bundle of our own (`minecraft:storage_item` and `minecraft:bundle_interaction`), so the trinkets stay real items inside it and nothing can be copied. The charges are dynamic properties on each trinket, so they stay with it.
+- **No entity:** it would have to follow you, and trinkets could get lost with it.
+- **A test pack is being made.** It has to show if scripts can read the bundle in the version we use, and if right-click is free or makes the bundle drop its items.
+- **If that fails:** the pouch saves what's in it as dynamic properties on itself.
+- Trinkets hold their numbers and what they do in `engine/relics.js` (`TRINKETS`, `useTrinket`). They still have cooldowns there.
+
 ## What sets them apart from seals
 
 |  | Seal | Trinket |
@@ -293,7 +310,7 @@ A trinket is a small item you carry that does one thing, for any class, on a cha
 
 1. **Charge, not cooldown.** Each trinket holds a few charges, listed below. A use takes one, and you can use it again as long as one is left. This also fits your “no cooldowns” rule, which today’s trinkets break with their 30 to 120 second waits.
 2. **It fills everywhere, slowly.** So it’s never useless. It fills four times faster near its source. The times in the tables are for near the source, so 40 seconds there is 160 seconds anywhere else.
-3. **The first three count.** Only the first three trinkets in your hotbar, from the left, draw mana and work. No new screen is needed, and carrying ten of them gives nothing extra.
+3. **Three count, in the pouch.** Only the trinkets in your Trinket Pouch draw mana and work (see above).
 4. **One charge per kind.** Two Frostheart in your bag share the same charges, so copies don’t help.
 5. **No class needed.** A trinket never spends your class bar. The Blood Chalice is the one that fills it.
 

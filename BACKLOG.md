@@ -10,11 +10,11 @@ Up to date for version 0.48.1. This is the only backlog: every session reads and
 | --- | --- | --- |
 | Armor sets | At least 10 sets for every class | Pick from the 85 listed in [the content plan](docs/plans/armor-scrolls-seals-trinkets-runes.md) |
 | Seals | At least 30 new seals | Pick from the 40 listed in the content plan. Six are in the add-on |
-| Trinkets | Work out what they are. They draw mana from the environment like seals do, to do certain actions. Each holds a couple of charges, based on how annoying it is to refill. To look into more | Pick from the 18 listed in the content plan. The nine in the add-on still have cooldowns, not charges. Also say if only the first three trinkets in the hotbar should work |
+| Trinkets | Charges drawn from places in the world, and a Trinket Pouch: one hotbar slot that holds three ("I like the pouch"). The nine in the add-on still have cooldowns. Rules, the pouch and the 18 new ones: [the content plan](docs/plans/armor-scrolls-seals-trinkets-runes.md#trinkets) | Try the pouch in the test pack when it's ready, and pick the first new ones. Six are suggested there |
 | Fishing | The seventh side skill | Try the fishing test pack in game and send a picture of its result page. Fishing stays off until then (0.30.0) |
 | Classes for his five sets | Not his ask, a suggestion: give Knight, Castle, Frost Warden, Atlas and Washi a class and a set bonus | Say if these fit: Knight for the Fighter, Castle for the Vanguard, Frost Warden for the Mage, Atlas for the Ranger, Washi for the Rogue |
 | Main and sub scrolls | The first scroll on a button is the main one, the ones after it are smaller, cheaper copies, so 8 slots on one button are worth filling: "yes it feels better". Rules and mana example: [scroll rework](docs/plans/scroll-rework.md) | Say when to build it, and answer the open questions on that page |
-| Kinds of scrolls | Four kinds, each made for its place: Active (buttons), Strike (every few hits, pays in hits), Guard (armor), Hybrid (buttons or armor). What each one's look means is there too: [scroll rework](docs/plans/scroll-rework.md) | Say when to build it. Suggested first step, together with the new pictures and the creative groups |
+| Kinds of scrolls | Four kinds, each made for its place: Active (buttons), Strike (every few hits), Guard (armor), Hybrid (buttons or armor). Strike and Guard never use mana: they charge from hits, lost hearts or kills. What each one's look means is there too: [scroll rework](docs/plans/scroll-rework.md) | Say when to build it. Suggested first step, together with the new pictures and the creative groups |
 
 ## Next
 

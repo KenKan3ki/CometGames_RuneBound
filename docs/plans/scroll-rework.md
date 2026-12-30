@@ -21,11 +21,11 @@ So with 30 scrolls per class, he used about 3 per weapon. On "Hit a mob" it was 
 | Kind | Look | Goes on | Goes off | Pays with |
 | --- | --- | --- | --- | --- |
 | **Active** | Loose sheet, red wax seal | Weapon only | When you press a button | The class's bar. Main and sub scrolls live here |
-| **Hybrid** | Loose sheet, small steel shield | Weapon or armor | A button on the weapon, or armor's triggers | The class's bar |
+| **Hybrid** | Loose sheet, small steel shield | Weapon or armor | A button on the weapon, or armor's triggers | The class's bar on a button, its own charge on armor |
 | **Strike** | Sealed shut, round label | Weapon | By itself, every few hits | Hits, never mana |
-| **Guard** | Sealed shut, shield label | Armor | By itself: you get hurt, land, kill a mob or are low on health | Not talked about. Today: the class's bar |
+| **Guard** | Sealed shut, shield label | Armor | By itself: you get hurt, land, kill a mob or are low on health | Its own charge, never mana |
 
-A loose sheet is something you press. A sealed scroll goes off by itself. A shield always means armor.
+So the whole bar is for the scrolls you press. A loose sheet is something you press. A sealed scroll goes off by itself. A shield always means armor.
 
 ## Main and sub scrolls (Active)
 
@@ -66,6 +66,21 @@ Example, a Mage's right-click, before the wand's 10% discount:
 - **[idea]** At most two per weapon.
 - **[idea]** Tricks: every 4th hit a Vanguard staggers the mob, a Cleric heals the most hurt party member, a Necromancer's risen all jump on that mob.
 - **[idea]** Start with three per class. They have to be made new: none of the 30 Mage scrolls is a true Strike.
+
+### Guard scrolls
+
+Today a scroll on armor takes its full price from your bar each time its trigger happens, and does nothing if you can't pay. That's the same drain as on the sword.
+
+- **[John]** No mana. Each one charges from its own trigger, and stronger scrolls need more ("I like that"). The numbers below are an **[idea]**:
+
+| Trigger | Goes off |
+| --- | --- |
+| Get hurt | After you lost a set number of hearts, like 5. Hearts and not hits, or standing in fire would charge it in seconds |
+| Kill a mob | Every few kills |
+| Land | On a big fall, then it needs about 10 seconds |
+| Low health | Once, then only again after you healed above half |
+
+- **[John]** A Hybrid scroll costs mana on a button, and charges like this on armor.
 
 ### Which scroll is which kind
 
@@ -112,11 +127,10 @@ To draw a class: write `pictures/<class>.txt` (id, kind, 9 rows of 10 letters pe
 
 1. The ideas above, before the step that needs each one.
 2. What bothers him about Hold today.
-3. What do Guard scrolls pay with? The class's bar like today, or something else?
-4. Which runes work on Strike and Guard scrolls, and what does a rune cost on a scroll that pays in hits?
-5. The crossbow's Special bolt: we'd count it as a button, so Active and Hybrid. Nobody asked him.
-6. Do main and sub also count for several scrolls on one armor trigger? So far the talk was only about buttons.
-7. The kinds of the other 270 scrolls, class by class.
+3. Which runes work on Strike and Guard scrolls, and what does a rune cost on a scroll that has a charge and no price? Asked on December 29, no answer yet.
+4. The crossbow's Special bolt: we'd count it as a button, so Active and Hybrid. Nobody asked him.
+5. Do main and sub also count for several scrolls on one armor trigger? So far the talk was only about buttons.
+6. The kinds of the other 270 scrolls, class by class.
 
 ## A build order that works
 
@@ -137,10 +151,11 @@ Our suggestion, one zip per step. Paths start at behavior_pack/scripts/.
 - Every skill needs an answer to "what am I as a sub?": an attack, a buff, a summon, a move. Summons and moves like Blink weren't talked about.
 - Tests: t_runes, t_runes2, t_spells, t_rb.
 
-**3. Strike scrolls.**
-- events/melee.js (`hit_mob`) and events/bow.js (`arrow_hit`) count the hits. No price goes through engine/cast.js.
+**3. Strike and Guard scrolls charge.**
+- events/melee.js (`hit_mob`) and events/bow.js (`arrow_hit`) count the hits. The armor triggers: events/damage.js (`hurt`, `low_hp`), events/life.js (`kill`), events/loops.js (`land`, and `rearmLowHealth`: today that's at 4 hearts).
+- engine/cast.js `castSteps` still takes a price for armor and for swings (`sure`). These scrolls skip it. A chain with a Hybrid in it pays on a button and not on armor.
 - The new scrolls: how to add one is in [docs/README.md](../README.md).
-- Tests: t_hitmob, t_hits, t_ranger, and a line for each new scroll in t_spells.
+- Tests: t_hitmob, t_hits, t_ranger, t_armor, and a line for each new scroll in t_spells.
 
 **4. The weapon lines and Hold.**
 - engine/classes.js: `isCasterWeapon` is only used for Hold, so turn it into "has Hold". Leave the `caster` flag in CLASS alone: runes use it. `weaponClassOf` finds the class from the end of the item's id (`_sword`, `_axe`), so the new ids need a line there.
