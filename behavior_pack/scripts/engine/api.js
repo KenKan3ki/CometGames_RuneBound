@@ -2,7 +2,7 @@
 // so content files never import "@minecraft/server" directly.
 //
 // Always call methods as ctx.method(...) (they use `this`).
-import { bonusOf } from "./armor_sets.js";
+import { bonusOf, topUp } from "./armor_sets.js";
 import { EquipmentSlot, system } from "@minecraft/server";
 import { shootArrow } from "./arrows.js";
 import { isPlaying, songsOf, spendAllInspiration, toggleSong } from "./songs.js";
@@ -543,11 +543,13 @@ const Ctx = {
     const name = this.el(typeof el === "string" ? el : el ? FX.elementName(el) : "arcane");
     el = FX.elementOf(name);
     let dealt = 0;
-    if (hits.damage) dealt = this.hurt(e, hits.damage * (hits.vs?.(e) ?? 1), hits.cause && !m.element ? hits.cause : el.cause ?? "magic", name);
+    // the Frost Warden set: a Mage's frost skills hit harder and slow for longer (trigger: a skill, not a seal or a trinket)
+    const cold = name === "frost" && this.cls === "mage" && !!this.trigger, longer = cold ? bonusOf(this.player, "mage", "slow", 0) : 0;
+    if (hits.damage) dealt = this.hurt(e, hits.damage * (hits.vs?.(e) ?? 1) * (cold ? bonusOf(this.player, "mage", "frost", 1) : 1), hits.cause && !m.element ? hits.cause : el.cause ?? "magic", name);
     if (!e.isValid) return dealt;
     if (hits.burn || m.ignite) this.burn(e, Math.max(hits.burn ?? 0, m.ignite ?? 0));
-    if (hits.slow) this.effect(e, "slowness", hits.slow[0], hits.slow[1] ?? 0);
-    if (m.frostbite) this.effect(e, "slowness", 80, 2);
+    if (hits.slow) this.effect(e, "slowness", hits.slow[0] + longer, hits.slow[1] ?? 0);
+    if (m.frostbite) this.effect(e, "slowness", 80 + longer, 2);
     if (m.venom) this.effect(e, "poison", 100, 1);
     if (m.decay) this.effect(e, "wither", 100, 1);
     for (const [fx, t, lvl] of hits.effects ?? []) this.effect(e, fx, t, lvl ?? 0);
@@ -713,7 +715,12 @@ const Ctx = {
   /** @this {SpellCtx & Record<string, any>} */
   jobXp(n) { jobXp(this.player, n); },
   /** Phase 5 (Vanguard): mark a mob as taunted for `ticks` (Rogues will hit taunted mobs harder). */
-  taunt(e, ticks = 200) { tauntMob(e, ticks); },
+  taunt(e, ticks = 200) {
+    tauntMob(e, ticks);
+    if (isPlayer(e) || !bonusOf(this.player, "vanguard", "weaken", false)) return;
+    topUp(e, "weakness", ticks, true);   // the Castle set, for as long as the taunt: looked at again in case a stun's stronger Weakness replaced it and ended
+    for (let t = 40; t < ticks; t += 40) this.later(t, () => topUp(e, "weakness", ticks - t, true));
+  },
   /** Phase 5 (Rogue): combo points. */
   combo() { return comboPoints(this.player); },
   addCombo(n = 1) { const c = addCombo(this.player, n); notify(this.player, `Combo ${comboText(c)}`, 30); return c; },

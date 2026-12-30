@@ -1,5 +1,6 @@
 // Runebound Fighter: the combo ender. Bind it to "Hit a mob": it fires on the third hit of a combo (hits less
 // than 2 seconds apart; events/melee.js counts them) and starts the count again. Other hits pass by quietly, for free.
+import { bonusOf } from "../../engine/armor_sets.js";
 import { st } from "../../engine/state.js";
 
 export default {
@@ -27,7 +28,7 @@ export default {
         ctx.slash("steel", "x", 3);
         ctx.sound("random.anvil_land", ctx.player.location, { volume: 0.35, pitch: 1.6 });
         if (!e) return undefined;
-        ctx.apply(e, { damage: 7, knock: 0.8, up: 0.2 }, ctx.flatDir, "steel");
+        ctx.apply(e, { damage: 7 * bonusOf(ctx.player, "fighter", "finisher", 1), knock: 0.8, up: 0.2 }, ctx.flatDir, "steel");
         ctx.burst(v.up(e.location, 1), "steel", { count: 14, speed: 4, size: 0.14 });
         ctx.shake(0.12, 0.15);
         return ctx.hitEntity(e);

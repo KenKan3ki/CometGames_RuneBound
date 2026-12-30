@@ -27,7 +27,7 @@ I read “around 30 scrolls minimum” as 30 per class in all, counting the ones
 ## What I’d build first
 
 1. **The runes are built (0.22.0). The seal system is next.** Seals would take functions like runes do now. It’s code only, needs no art, and the 35 new seals plug into it.
-2. **A bonus for your five sets.** The trinkets are on charges since 0.49.0. No new art here either, so you’d have something to test quickly.
+2. **Done:** the trinkets are on charges (0.49.0), and your five sets have a bonus (0.50.0).
 3. **The first five new scrolls of each class.** 50 scrolls, up to level 11, and only one needs a model (Caltrops). This is also when the armor triggers get their first scrolls.
 4. **The first 12 seals.** Picked on December 29 and being built: Momentum, First Blood, Pin, Toll, Huntsman, Venom, Bramble, Soft Landing, Barbed, Evergreen, Everlast and Gleaner.
 5. **Two armor sets per class at a time.** They need the most art: 340 icons in all.
@@ -476,7 +476,7 @@ With `onHit`, `onKill`, `onHurt`, `onCast`, `onTick` and `onImbueHit`, all 35 fi
 
 # Armor sets
 
-Every class gets 10 sets: the ten class sets you have, your own five sets, and 85 new ones. **[John]** picked the classes for his five on December 29: "Yes, those classes". He said "Yes, build it" to their bonuses and to recipes for Atlas and Washi, as in the tables below. Being built now, and it needs no new art.
+Every class gets 10 sets: the ten class sets you have, your own five sets, and 85 new ones. **[John]** picked the classes for his five on December 29: "Yes, those classes". He said "Yes, build it" to their bonuses and to recipes for Atlas and Washi. All in since 0.50.0: [notes/0.50.0.md](../notes/0.50.0.md).
 
 - **Bonus:** you need all four pieces and the right class, as now. Anyone can still wear a set for its armor.
 - **Recipe:** the base piece plus 2 of the material, as now. “Iron + string” means an iron helmet and 2 string for the helmet. No two sets share a recipe.

@@ -4,6 +4,7 @@ import { isDagger, isHelper } from "../engine/config.js";
 import { makeCtx } from "../engine/api.js";
 import { attempt } from "../engine/attempt.js";
 import { castAction } from "../engine/cast.js";
+import { bonusOf } from "../engine/armor_sets.js";
 import { addCombo, classOf, comboText, isTaunted, onHitMob } from "../engine/classes.js";
 import { noteHit } from "../engine/hits.js";
 import { hitNow } from "../engine/moments.js";
@@ -50,7 +51,7 @@ world.afterEvents.entityHitEntity.subscribe(({ damagingEntity: player, hitEntity
 // ---- Phase 5: the Rogue's dagger hits: a combo point each; from behind (a backstab) and from stealth they hurt more.
 export function rogueHit(player, mob) {
   const s = st(player), now = system.currentTick;
-  const c = addCombo(player, 1);
+  let c = addCombo(player, 1);
   let extra = 0, what = "";
   let behind = false;
   try {
@@ -63,6 +64,7 @@ export function rogueHit(player, mob) {
   if ((s.vanishUntil ?? 0) > now) {   // the first hit out of Vanish
     extra += 6; what = "§5From the shadows! ";
     s.vanishUntil = 0;
+    c = addCombo(player, bonusOf(player, "rogue", "ambush", 0));   // the Washi set: 2 more
     try { player.removeEffect("invisibility"); } catch { /* ignore */ }
   }
   if (isTaunted(mob)) extra += 1;

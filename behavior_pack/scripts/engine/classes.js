@@ -12,7 +12,7 @@
 import { system } from "@minecraft/server";
 import { RELICS, WANDS, isDagger, isInstrument, isSceptre, isScythe, isStaff } from "./config.js";
 import { getMana, maxMana, setMana } from "./mana.js";
-import { bonusOf } from "./armor_sets.js";
+import { bonusOf, topUp } from "./armor_sets.js";
 import { st } from "./state.js";
 import { barGain, mealHealth, moreToBind, songGain, trickle } from "../food/meal_effect.js";   // 0.31.0: what a meal adds
 
@@ -255,6 +255,12 @@ export function tickPassives(player) {
     } else if (want && (has < want || (ours && fx.duration < 200))) player.addEffect("health_boost", 600, { amplifier: want - 1, showParticles: false });
   } catch { /* ignore */ }
   if (gave !== want || mark === true) player.setDynamicProperty(BOOST_KEY, want || undefined);
+}
+/** The Atlas set, called every second: Speed I once a Ranger hasn't fought for 10 seconds. Given a moment at a time, so it's gone about 2 seconds
+ * after a fight starts or a piece comes off. */
+export function tickCalm(player) {
+  const calm = classOf(player) === "ranger" ? bonusOf(player, "ranger", "calm", 0) : 0;
+  if (calm && system.currentTick - (st(player).lastCombat ?? -99999) >= calm) topUp(player, "speed", 50);
 }
 // ---- Rogue combo points: +1 per dagger hit on a mob (and from some skills), up to 5; finishers spend them all.
 // They fade after 10 s out of a fight.

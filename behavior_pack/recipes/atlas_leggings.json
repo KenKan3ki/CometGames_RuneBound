@@ -1,0 +1,27 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "mcrpg:recipe_atlas_leggings"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "item": "minecraft:iron_leggings"
+      },
+      {
+        "item": "minecraft:empty_map",
+        "data": 0
+      },
+      {
+        "item": "minecraft:empty_map",
+        "data": 0
+      }
+    ],
+    "result": {
+      "item": "origami:atlas_leggings"
+    }
+  }
+}

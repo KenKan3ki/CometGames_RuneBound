@@ -1,7 +1,7 @@
 // What the stats screen shows (stats_screen.js draws it). Everything is read from the files that use the numbers.
 import { SCYTHES, TOOLS, WANDS, toolOf } from "./config.js";
 import { CLASS, RESOURCES, classOf, getRes, levelOf, resMax, resOf, weaponClassOf } from "./classes.js";
-import { SET_BONUS, SET_CLASS, bonusOf, piecesOf, setBonusText } from "./armor_sets.js";
+import { SET_CLASS, bonusOf, piecesOf, setBonusText, setName } from "./armor_sets.js";
 import { units } from "./codex.js";
 import { equippedGear, sealsOf } from "./gear.js";
 import { chargeOf, imbueSealOf } from "./imbue.js";
@@ -69,15 +69,15 @@ export function shortStats(player, cls) {
   return out;
 }
 
-/** The long ones, a full line each: the next gate, the class's armor set, and your imbue seal or Mana Crystals. */
+/** The long ones, a full line each: the next gate, the class's armor sets (the one you wear most of first), and your imbue seal. There's room for three. */
 export function longStats(player, cls) {
   const cap = levelCap(player), gate = GATES.find((g) => g.lvl === cap && !openGates(player).has(g.lvl));
   const out = [gate ? { icon: `textures/items/mcrpg_${gate.sigil}`, name: `Next gate: level ${gate.lvl}`, value: gate.how }
     : { icon: "textures/items/mcrpg_warden_sigil", name: "Every gate is open", value: "Level 50, then mastery" }];
-  const set = Object.keys(SET_BONUS).find((k) => SET_CLASS[k] === cls), worn = piecesOf(player, set);
-  out.push({ icon: `textures/items/${set}_chestplate`, name: `${set[0].toUpperCase()}${set.slice(1)} set: ${worn === 4 ? "complete" : `${worn} of 4`}`,
-    value: setBonusText(set).replace(/^./, (c) => c.toUpperCase()) });
   const hand = classOf(player) === cls ? equippedGear(player).find((g) => g.part === "hand") : undefined, seal = hand && imbueSealOf(hand.data);
+  const sets = Object.keys(SET_CLASS).filter((k) => SET_CLASS[k] === cls).map((set) => ({ set, worn: piecesOf(player, set) })).sort((a, b) => b.worn - a.worn);
+  for (const { set, worn } of sets.slice(0, seal ? 1 : 2)) out.push({ icon: `textures/items/${set}_chestplate`, name: `${setName(set)} set: ${worn === 4 ? "complete" : `${worn} of 4`}`,
+    value: setBonusText(set).replace(/^./, (c) => c.toUpperCase()) });
   if (seal) {
     const full = Math.floor(chargeOf(player, hand.id ?? hand.stack.typeId));
     out.push({ icon: iconPath(seal), name: get(seal).name, value: full >= 100 ? "Ready: look up + right-click" : `${full}% full` });

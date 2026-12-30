@@ -5,7 +5,7 @@ import { tickArrows } from "../engine/arrows.js";
 import { attempt } from "../engine/attempt.js";
 import { giveItem } from "../engine/book.js";
 import { castAction } from "../engine/cast.js";
-import { classOf, tickPassives, tickResource } from "../engine/classes.js";
+import { classOf, tickCalm, tickPassives, tickResource } from "../engine/classes.js";
 import { equippedGear, returnGearOrphans, rememberHolder, sealsOf } from "../engine/gear.js";
 import { tickBeasts } from "../engine/beasts.js";
 import { watchHelpers } from "../engine/helper_hits.js";
@@ -83,6 +83,7 @@ export function everySecond() {
     tickResource(player, s.seals, classOf(player) === "mage" ? sealProduct(s.seals, "regenMult") : 1);
     sealsAnswer(player, "onTick");
     tickPassives(player);     // the Vanguard's extra hearts
+    tickCalm(player);         // the Atlas set's Speed
     tickSongs(player);        // the Bard's songs
     tickSummons(player);      // the Summoner's minions and their bound mana
     tickNecro(player);        // the Necromancer's risen crumble on a class swap

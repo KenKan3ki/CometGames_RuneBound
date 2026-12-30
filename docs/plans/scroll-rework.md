@@ -1,6 +1,6 @@
 # The scroll rework: main and sub scrolls, four kinds, new weapons, new pictures
 
-Design talk with John on December 29, 2026. **Only the new pictures are in the add-on, since 0.48.2** (see Pictures). Everything else still works the old way. John decides when each part gets built, and in what order.
+Design talk with John on December 29, 2026. **Only the new pictures are in the add-on, since 0.48.2** (see Pictures). Everything else still works the old way. **It's being built, in three zips** ("Yes, go ahead", December 29). What's in each zip is at the bottom.
 
 How to read it:
 - **[John]** he decided it. His words are in quotes.
@@ -50,7 +50,7 @@ Example, a Mage's right-click, before the wand's 10% discount:
 - **[John]** At most four scrolls on a button, one main and three subs ("All good", to six points on December 29).
 - **[John]** Classes with a small bar, like the Fighter's 4 actions, pay for a sub with a slightly slower refill, not a whole action, the way their runes already do ("All good").
 - **[idea]** The On Hit rune makes the next sub full strength when the main one hits.
-- **[idea]** Build it for the Mage first, so he can feel it before the other nine.
+- **[John]** The Mage gets it first, so he can feel it before the other nine ("Yes, go ahead").
 
 ## The four kinds
 
@@ -125,7 +125,7 @@ Today only the five caster weapons have Hold, and the Ranger's bow has Overdraw,
   - **[John]** "yes hammers", because "a mace isn't really a easy weapon to get". The mace stays a Vanguard weapon.
   - **[John]** Falling adds damage like the mace, with a limit: "add it as a normal thing, just add a cap to it to make it different from the mace".
   - **[idea]** Both hands, about 0.9 seconds between hits, more damage than a sword of the same material, a shove back, and a big square head on a long handle in the scythes' pixel style.
-- **Fighter and Barbarian: a line each. [John]** The names longsword and battleaxe are an **[idea]**.
+- **Fighter and Barbarian: a line each. [John]** Longswords for the Fighter, battleaxes for the Barbarian ("Yes, go ahead", to a plan with those names).
 - **Rogue:** the daggers are already ours and only need Hold switched on.
 
 ## Pictures
@@ -152,33 +152,39 @@ To draw a class: write `pictures/<class>.txt` (id, kind, 9 rows of 10 letters pe
 4. The crossbow's Special bolt: we'd count it as a button, so Active and Hybrid. Nobody asked him.
 5. The kinds of the other 270 scrolls. Their pictures already show the kind we suggest for each. All 300 together: 201 Active, 44 Guard, 38 Hybrid, 17 Strike.
 
-## A build order that works
+## The build order
 
-Our suggestion, one zip per step. Paths start at behavior_pack/scripts/.
+**[John]** "Yes, go ahead": three zips, so he can try each part. They start after the zips for armor (0.50.0) and seals. He sees the pictures of the new weapons and scrolls before they go in.
 
-**1. The kinds and the creative groups together.** The new pictures are already in, so from here on they tell the truth about where a scroll goes.
+1. **The four kinds:** parts A and B below. Each scroll only goes where its picture says, Strike pays in hits, Guard charges by itself, and the creative menu gets its groups.
+2. **Main and sub scrolls:** part C, for the Mage first.
+3. **New weapons and scrolls:** part D, hammers, longswords and battleaxes with Hold, then the 14 Strike and five Guard scrolls.
+
+What to change in the code. Paths start at behavior_pack/scripts/.
+
+**A. The kinds and the creative groups.** The new pictures are already in, so from here on they tell the truth about where a scroll goes.
 - Give every skill in content/spells/ a `kind`. It replaces `armor: true`.
 - engine/config.js: HAND_ACTIONS, HOLD_ACTION, BOW_ACTIONS, CROSSBOW_ACTIONS and ARMOR_ACTIONS say which kinds each trigger takes.
 - engine/gear_edit.js `fitsGear` only knows weapon or armor. It has to know the trigger. Its callers: engine/arcane_table.js (`refusal`) and engine/weapon_screen.js.
 - engine/gear.js: when a saved loadout is read, a scroll that no longer fits goes to `orphans`. `returnGearOrphans` already gives those back.
 - engine/facts.js for the "Goes on" line, which the lore and the Grimoire share. behavior_pack/item_catalog/crafting_item_catalog.json and the .lang files for the groups.
-- "Hit a mob" stays empty until step 3, so either build both in one go or tell him first.
+- Until the 14 new Strike scrolls are in, the Mage has nothing for "Hit a mob", and most classes have one or two.
 - Tests: t_anytrigger.mjs tests the rule that ends, so it goes or turns around. t_spells.mjs casts every scroll on every trigger. Also t_hitmob, t_armor, t_table, t_lore, t_rb, t_scrolls026 to 028.
 
-**2. Main and sub scrolls,** the Mage first.
+**B. Strike and Guard scrolls charge.**
+- events/melee.js (`hit_mob`) and events/bow.js (`arrow_hit`) count the hits. The armor triggers: events/damage.js (`hurt`, `low_hp`), events/life.js (`kill`), events/loops.js (`land`, and `rearmLowHealth`: today that's at 4 hearts).
+- engine/cast.js `castSteps` still takes a price for armor and for swings (`sure`). These scrolls skip it. A chain with a Hybrid in it pays on a button and not on armor.
+- In the third zip: new armor triggers for Cinderproof (you catch fire) and Gillstone (you dive), and scrolls that every class can use.
+- In the third zip: the 14 new Strike scrolls and the five new Guard ones. How to add one is in [docs/README.md](../README.md).
+- Tests: t_hitmob, t_hits, t_ranger, t_armor, and a line for each new scroll in t_spells.
+
+**C. Main and sub scrolls,** the Mage first.
 - engine/cast.js: `runChain` casts the steps in order, `castSpell` casts one. A flow rune can already move the rest of the chain to where a skill hit (`continueFrom`).
 - engine/runes.js `chainPrice` works out the price, and engine/weapon_screen.js `priceOf` shows it at the table.
 - Every skill needs an answer to "what am I as a sub?": an attack, a buff, a summon, a move. Summons and moves like Blink weren't talked about.
 - Tests: t_runes, t_runes2, t_spells, t_rb.
 
-**3. Strike and Guard scrolls charge.**
-- events/melee.js (`hit_mob`) and events/bow.js (`arrow_hit`) count the hits. The armor triggers: events/damage.js (`hurt`, `low_hp`), events/life.js (`kill`), events/loops.js (`land`, and `rearmLowHealth`: today that's at 4 hearts).
-- engine/cast.js `castSteps` still takes a price for armor and for swings (`sure`). These scrolls skip it. A chain with a Hybrid in it pays on a button and not on armor.
-- New armor triggers for Cinderproof (you catch fire) and Gillstone (you dive), and scrolls that every class can use.
-- The 14 new Strike scrolls and the five new Guard ones: how to add one is in [docs/README.md](../README.md).
-- Tests: t_hitmob, t_hits, t_ranger, t_armor, and a line for each new scroll in t_spells.
-
-**4. The weapon lines and Hold.**
+**D. The weapon lines and Hold.**
 - engine/classes.js: `isCasterWeapon` is only used for Hold, so turn it into "has Hold". Leave the `caster` flag in CLASS alone: runes use it. `weaponClassOf` finds the class from the end of the item's id (`_sword`, `_axe`), so the new ids need a line there.
 - engine/gear.js `actionsOf` adds the Hold slot. events/right_click.js holds the start, the slowdown and the release.
 - Items need `minecraft:use_modifiers`, like the wands. The daggers don't have it yet.
@@ -186,4 +192,4 @@ Our suggestion, one zip per step. Paths start at behavior_pack/scripts/.
 - Models, recipes, names: 0.21.0 and 0.45.0 in docs/notes/.
 - Tests: t_hold, t_vang, t_barb, t_rogue, t_dagtiers, t_table.
 
-After each step: `sh tools/runall.sh`, a note in docs/notes/, and the row in BACKLOG.md. The tests run in a copy of the game's rules, not in Minecraft, so John's own try decides.
+After each zip: `sh tools/runall.sh`, a note in docs/notes/, and the row in BACKLOG.md. The tests run in a copy of the game's rules, not in Minecraft, so John's own try decides.

@@ -13,7 +13,7 @@
 import { ItemStack } from "@minecraft/server";
 import { ARCANE_TABLE, CLASS_TABLE, MANA_CRYSTAL, MANA_CRYSTAL_BONUS, MANA_CRYSTAL_MAX, RELICS, TOOLS, WANDS, gearSize, weaponKind } from "./config.js";
 import { CLASS, weaponClassOf } from "./classes.js";
-import { SET_BONUS, armorSetOf, setBonusText } from "./armor_sets.js";
+import { SET_BONUS, armorSetOf, setBonusText, setName } from "./armor_sets.js";
 import { FASTER, SOURCES } from "./charges.js";
 import { ELEMENT_NAME } from "./codex.js";
 import { aboutText, factsOf } from "./facts.js";
@@ -83,7 +83,7 @@ function weaponLore(typeId, cls) {
 
 function armorLore(typeId, set) {
   const b = SET_BONUS[set], out = [];
-  if (b) out.push(...say("d", `${CLASS[b.cls].name} armor · ${upper(set)} set`), ...fact("All 4 pieces", setBonusText(set), "e"), ...say("7", `Only while you're a ${CLASS[b.cls].name}.`));
+  if (b) out.push(...say("d", `${CLASS[b.cls].name} armor · ${setName(set)} set`), ...fact("All 4 pieces", setBonusText(set), "e"), ...say("7", `Only while you're a ${CLASS[b.cls].name}.`));
   else out.push(...say("d", "Armor · any class"));
   return [...out, ...holds(typeId, true)];
 }

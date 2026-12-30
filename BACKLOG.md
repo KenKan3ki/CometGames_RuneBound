@@ -1,6 +1,6 @@
 # Runebound backlog
 
-Up to date for version 0.49.0. This is the only backlog: every session reads and changes it here.
+Up to date for version 0.50.0. This is the only backlog: every session reads and changes it here.
 
 **How to update it:** pull first, then move or edit the row in the same commit as the work. John decides the order, and nothing gets built from here until he says so. New ideas from him go under Next. Numbers in brackets are the version's note in `docs/notes/`.
 
@@ -14,8 +14,6 @@ Up to date for version 0.49.0. This is the only backlog: every session reads and
 | More trinkets | 15 are in the add-on, 12 more are planned | Pick which come next: [the content plan](docs/plans/armor-scrolls-seals-trinkets-runes.md#trinkets) |
 | Fishing | The seventh side skill | Try the fishing test pack in game and send a picture of its result page. Fishing stays off until then (0.30.0) |
 | Toad and tree summons | "the toad and the tree summon will be replaced soon": Summon Bog Toad and Summon Ancient Treant. He didn't say with what. **Don't polish these two meanwhile** | Bring what replaces them |
-| Main and sub scrolls | The first scroll on a button is the main one, the ones after it are smaller, cheaper copies, so more than one scroll on a button is worth it, four at most: "yes it feels better". Rules and mana example: [scroll rework](docs/plans/scroll-rework.md) | Say when to build it, and answer the open questions on that page |
-| Kinds of scrolls | Four kinds, each made for its place: Active (buttons), Strike (every few hits), Guard (armor), Hybrid (buttons or armor). Strike and Guard never use mana: they charge from hits, lost hearts or kills. 14 new Strike scrolls and five new Guard ones come with it, so every class has at least three Strike scrolls. What each one's look means is there too: [scroll rework](docs/plans/scroll-rework.md) | Say when to build it. Suggested first step, together with the creative groups |
 
 ## Next
 
@@ -26,10 +24,11 @@ Up to date for version 0.49.0. This is the only backlog: every session reads and
 | Hawk: a sitting pose | "Hawk doesnt have a sitting pose". It can be told to sit, but looks the same as when it stands (`perch` in `hawk.animation.json`). Goes well with Fix the hawk |
 | Hawk for every class | "Any class should have access to the hawk since if you tame it and switch, its still your pet and follows you anyways". It does follow and fight after a switch, but only a Ranger can tame one, and only a Ranger gets Focus, XP and its sure hits (`engine/hawk.js`, `helper_hits.js` watchHelpers). Goes with Fix the hawk: it then grows with the level of the class you play |
 | The first 12 seals | "Those 12 are good": Momentum, First Blood, Pin, Toll, Huntsman, Venom, Bramble, Soft Landing, Barbed, Evergreen, Everlast and Gleaner. Being made, pictures first. What each one does: [the content plan](docs/plans/armor-scrolls-seals-trinkets-runes.md#seals) |
-| A class and a bonus for his five sets | "Yes, those classes": Knight for the Fighter, Castle for the Vanguard, Frost Warden for the Mage, Atlas for the Ranger, Washi for the Rogue. "Yes, build it": being built, with recipes for Atlas (iron + empty map) and Washi (iron + paper), which only creative has today. The bonus needs all four pieces and the right class. Each bonus: [the content plan](docs/plans/armor-scrolls-seals-trinkets-runes.md#armor-sets) |
 | Star Compass: a needle that turns | "the compass doesnt move its needle like the normal compass". A needle that turns toward your bed is made. He tries it in the test pack first, then it goes in the add-on |
-| Hold on every class weapon | "its just good to have another possible action". Our own weapons get it. Vanilla swords, axes and the mace keep scrolls without a Hold slot. Needs a new weapon line for the Fighter and one for the Barbarian: [scroll rework](docs/plans/scroll-rework.md) |
-| Vanguard: hammers | "yes hammers", from wood to netherite, with the mace's fall bonus up to a cap. The mace stays a Vanguard weapon. Bone Maul and Dawnhammer already count as maces (`RELICS` in `engine/config.js`). The rest: [scroll rework](docs/plans/scroll-rework.md) |
+| Kinds of scrolls | Four kinds, each made for its place: Active (buttons), Strike (every few hits), Guard (armor), Hybrid (buttons or armor). Strike and Guard never use mana: they charge from hits, lost hearts or kills. 14 new Strike scrolls and five new Guard ones come with it, so every class has at least three Strike scrolls. What each one's look means is there too: [scroll rework](docs/plans/scroll-rework.md). First of three zips, together with the creative groups below: "Yes, go ahead" |
+| Main and sub scrolls | The first scroll on a button is the main one, the ones after it are smaller, cheaper copies, so more than one scroll on a button is worth it, four at most: "yes it feels better". Rules and mana example: [scroll rework](docs/plans/scroll-rework.md). Second of three zips, for the Mage first |
+| Hold on every class weapon | "its just good to have another possible action". Our own weapons get it. Vanilla swords, axes and the mace keep scrolls without a Hold slot. Longswords for the Fighter and battleaxes for the Barbarian come with it: [scroll rework](docs/plans/scroll-rework.md). Third of three zips |
+| Vanguard: hammers | "yes hammers", from wood to netherite, with the mace's fall bonus up to a cap. The mace stays a Vanguard weapon. Bone Maul and Dawnhammer already count as maces (`RELICS` in `engine/config.js`). The rest: [scroll rework](docs/plans/scroll-rework.md). Comes in the third zip |
 | Vanguard: Resolve from being close | "being hit gives more and you passively regen some when being close", so nobody has to get hit on purpose. Today only hits fill it, 10 for each heart you lose, and it fades 10 seconds after a fight (`RESOURCES.resolve` in `engine/classes.js`) |
 | No "not enough mana" message | "make the mana bar glow or smt instead", for every class's bar. The messages are in `engine/cast.js` (pay, payRes) and `engine/songs.js`. The Mage's "press again to overcharge" is one of them |
 | Spells go off with no mob there | "those spells should activate regardless", with their sound and particles: "i dont want to limit the player in any way". 45 scrolls show "No mob in reach" or "Look at a mob", take their price and do nothing (Headbutt, Shadow Strike, Curse, Chain Lightning...). Five more wait for a poisoned or bleeding mob, two mobs, or a third hit. Ask him if a cast that hits nobody still costs its full price |
@@ -76,6 +75,7 @@ The tests pass for all of these, but only John can say if they work in Minecraft
 | Summon modes | Standby, attack on sight, attack only what I hit, defend, one mode for all of them (0.43.0) | If they stop at once when the mode changes |
 | Scrolls | Around 30 for every class: all 300 are in, 30 per class (0.26.0 to 0.48.0) | If the new models of 0.46.0 show and move right |
 | Trinkets | Six new ones, "Yes, all on charges", and found in chests: "trinkets shouldnt be craftable" (0.49.0) | If the charge bar shows on phone and TV and the item stays still when a charge comes back, how the Vine Hook pulls, if the Echo Bell's marks show on walls, and if you see and breathe under water with the Tide Pearl |
+| His five armor sets | A class and a bonus: Knight for the Fighter, Castle for the Vanguard, Frost Warden for the Mage, Atlas for the Ranger, Washi for the Rogue. Recipes for Atlas and Washi armor (0.50.0) | If empty maps work in the Atlas recipe, if Atlas's Speed comes and goes smoothly, and if taunted mobs feel weaker |
 | New scroll pictures | "we need to redesign the base and every item": all 300 redrawn (0.48.2). Rules and scripts: [art_scripts/scroll_redesign](art_scripts/scroll_redesign/STYLE.md) | If they read well in the bag, the Grimoire, the Arcane Table and the spell row. The seals and shields mean nothing until the four kinds are built |
 | Arcane Table | A chest screen that shows all your gear, in the book look (0.45.0) | John has used it: it refreshes oddly and feels slow (see Next). Which device that was isn't known, so still ask about the PS5 controller and the phone |
 | Party switch | Spells work on other players, with a quick on and off (0.42.0) | Spells on a second player, with the switch on and off |
@@ -107,7 +107,7 @@ From the design plan in [docs/plans/classes-design-and-research.md](docs/plans/c
 
 ## Offered or found, not asked for
 
-- Offered, no answer from John yet: a wolf for the Ranger, recipes for the Washi and Atlas gear, and HUD extras like minion health or a level-up banner (0.24.0)
+- Offered, no answer from John yet: a wolf for the Ranger, recipes for the Washi and Atlas tools (the armor has them since 0.50.0), and HUD extras like minion health or a level-up banner (0.24.0)
 - Xbox players have no button to switch the button pictures since the Arcane Table became a chest (0.45.0)
 - A hopper under the Kitchen Counter or Scribing Desk could pull out the pictures in their slots. Only the Arcane Table checks for one (0.45.0)
 - The Golden Sceptre's icon has three loose pixels that may float in the hand (0.16.0)
