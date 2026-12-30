@@ -15,6 +15,10 @@ ok(L.itemLore("mcrpg:iron_hammer").join(" ").includes("Falls add damage"), "the 
 const item = (i) => JSON.parse(fs.readFileSync(`${process.env.RB_ITEMS}/${i}.json`))["minecraft:item"].components;
 for (const k of Object.keys(OF)) for (const m of TIERS) { const c = item(`${m}_${k}`); if (!c["minecraft:use_modifiers"] || (k !== "sabre" && c["minecraft:cooldown"].duration !== c["minecraft:swing_duration"].value)) ok(false, `${m}_${k}'s file`); }
 ok(["dagger", "wooden_dagger", "netherite_dagger", "umbral_chakram"].every((i) => item(i)["minecraft:use_modifiers"]), "daggers can be held");
+// 0.57.0: the relics too, but not the pitchfork, whose spear jab must stay the game's own
+const relics = Object.keys(CF.RELICS), held = relics.filter((t) => G.actionsOf("hand", t).some((a) => a.id === "hold"));
+ok(held.length === 9 && relics.filter((t) => !held.includes(t)).join() === "mcrpg:strawjack_pitchfork", `every relic melee weapon but the pitchfork has Hold (${held.length})`);
+ok(relics.every((t) => { const c = item(t.split(":")[1]), on = held.includes(t); return !!c["minecraft:use_modifiers"] === on && !!c["minecraft:tags"]?.tags.includes("mcrpg:cast_blade") === on && L.itemLore(t).join(" ").includes("Hold right-click") === on; }), "its file and its lore say the same");
 // a held cast does half as much again for the same price
 async function cast(cls, weapon, id, act) {
   const w = newWorld(); await run(1); const p = addPlayer("p" + system.currentTick); w.players = [p];
@@ -22,7 +26,7 @@ async function cast(cls, weapon, id, act) {
   const m = addMob("near", 0, 2.6, { max: 1000 }), g = G.gearAt(p, "hand"); st(p).lastCast = -999; st(p).cp = 3; st(p).comboAt = system.currentTick; st(p).lastCombat = system.currentTick; g.data.binds[act] = [id]; G.saveGear(p, { part: "hand", typeId: weapon }, g.data);
   C.setRes(p, cls, C.resMax(p, cls)); const had = C.getRes(p, cls); await run(12); const before = C.getRes(p, cls); castAction(p, act); const paid = before - C.getRes(p, cls); await run(60); return { hurt: 1000 - m.hp, paid, had };
 }
-for (const [cls, weapon, id] of [["fighter", "mcrpg:iron_sabre", "lunge"], ["vanguard", "mcrpg:iron_hammer", "shield_bash"], ["barbarian", "mcrpg:iron_great_axe", "hew"], ["rogue", "mcrpg:dagger", "shadow_strike"], ["mage", "mcrpg:wand", "arcane_bolt"]]) {
+for (const [cls, weapon, id] of [["fighter", "mcrpg:iron_sabre", "lunge"], ["vanguard", "mcrpg:iron_hammer", "shield_bash"], ["barbarian", "mcrpg:iron_great_axe", "hew"], ["rogue", "mcrpg:dagger", "shadow_strike"], ["fighter", "mcrpg:amethyst_sword", "lunge"], ["barbarian", "mcrpg:quartz_axe", "hew"], ["vanguard", "mcrpg:dawnhammer", "shield_bash"], ["mage", "mcrpg:wand", "arcane_bolt"]]) {
   const a = await cast(cls, weapon, id, "use"), b = await cast(cls, weapon, id, "hold");
   ok(a.hurt > 0 && Math.abs(b.hurt - a.hurt * 1.5) < 0.6 && Math.abs(a.paid - b.paid) < 0.01, `${cls}'s ${get(id).name}: ${a.hurt.toFixed(1)} on a button, ${b.hurt.toFixed(1)} held, both for ${a.paid}`);
 }

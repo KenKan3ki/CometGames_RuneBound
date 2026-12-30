@@ -37,6 +37,15 @@
             "repair_amount": "query.max_durability * 0.25"
           }
         ]
+      },
+      "minecraft:tags": {
+        "tags": [
+          "mcrpg:cast_blade"
+        ]
+      },
+      "minecraft:use_modifiers": {
+        "use_duration": 72000,
+        "movement_modifier": 1.0
       }
     }
   }

@@ -116,7 +116,7 @@ Before 0.55.0 only the five caster weapons had Hold, and the Ranger's bow has Ov
 - **[John]** We make our own weapons for that: "we should just make custom weapons for each".
 - **[John]** Vanilla swords, axes and the mace still take scrolls, but have no Hold slot: "make a special exception and remove the hold to cast action on it" for the mace, then "Same exception" for swords and axes. So a diamond sword from a chest stays useful, and nobody has to test whether Minecraft reports a held button on vanilla weapons.
 - **[idea]** Holding casts a charged version of the main scroll, about 50% stronger for the same price. Built that way, on caster weapons too.
-- Not decided: Hold on the relic melee weapons, like the Amethyst Sword. He has been asked.
+- **[John]** The relic melee weapons have it too ("Yes, add Hold", 0.57.0). Strawjack's Pitchfork doesn't until its jab is tried in Minecraft: a use time may change it.
 - **[idea]** Melee classes keep their full speed while they hold. Casters still slow down.
 - He was asked what bothers him about Hold today, and hasn't answered.
 

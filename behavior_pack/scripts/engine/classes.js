@@ -147,8 +147,8 @@ export function weaponClassOf(typeId) {
 /** Does this held item take skills in this build? (Only the ready classes' weapons do.) */
 export const isClassWeapon = (typeId) => !!CLASS[weaponClassOf(typeId)]?.ready;
 export const isCasterWeapon = (typeId) => !!CLASS[weaponClassOf(typeId)]?.caster && isClassWeapon(typeId);
-/** Does this weapon get the Hold trigger? The casters' weapons, and (0.55.0) our hammers, sabres, great axes and daggers. The bow has Overdraw. */
-export const canHold = (typeId) => isCasterWeapon(typeId) || !!ownMelee(typeId) || isDagger(typeId);
+/** Does this weapon get the Hold trigger? The casters' weapons, and (0.55.0) our hammers, sabres, great axes and daggers, and (0.57.0) the relic melee weapons. The bow has Overdraw. */
+export const canHold = (typeId) => isCasterWeapon(typeId) || !!ownMelee(typeId) || isDagger(typeId) || (!!RELICS[typeId] && !RELICS[typeId].noHold);
 
 /** "mana", "rage" and the like have no plural; "action", "soul" do. */
 const UNCOUNTED = new Set(["mana", "resolve", "rage", "focus", "energy", "faith", "inspiration"]);

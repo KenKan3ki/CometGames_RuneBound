@@ -19,7 +19,7 @@ import { ARCANE_TABLE, CHARGES } from "./config.js";
 import { markSeen, noteFound } from "./found.js";
 import { actionsOf, allGear, equippedGear, gearName, putGear, sealsOf } from "./gear.js";
 import { fitsGear, kindRefusal } from "./gear_edit.js";
-import { glyphMode, triggerName } from "./glyphs.js";
+import { glyphMode } from "./glyphs.js";
 import { newItem } from "./lore.js";
 import { warn } from "./notify.js";
 import { get, idOfType, typeIdOf } from "./registry.js";
@@ -35,17 +35,18 @@ const LAST_SCROLL = 35;
 
 // What a picture says, hidden in its name as colour codes (arcane_ui.py: tok). A digit and then a letter, so two codes side by side never make a third.
 const tok = (n) => `§${Math.floor(n / 6)}§${"abcdef"[n % 6]}`;
-export const T = { row: 0, worn: 5, bag: 9, more: 14, scroll: 15, open: 16, hidden: 17, locked: 18, none: 19, size: 20, idle: 23, act: 24, badge: 36 };
+export const T = { row: 0, worn: 5, bag: 9, more: 14, scroll: 15, open: 16, hidden: 17, locked: 18, none: 19, size: 20, idle: 23, act: 24, badge: 36, view: 42, on: 47, seals: 52, keys: 55 };
 export const ACT = ["use", "use_sneak", "hit_mob", "hold", "draw", "draw_sneak", "arrow_hit", "bolt", "hurt", "land", "kill", "low_hp"];
 const BADGE = { ps: 0, xbox: 2, kb: 4 };   // then the use button, and one more for the hit button
+// The title's name also says all the screen has to know about the rows and the circle: which row is open (view), which ones there are (on), their triggers
+// (act), sizes and badges. A press empties the slot you pressed until the script fills it again, so nothing you look at may hang on a row's own slot.
 const GHOST = "§r§g§h§r", BLANK = "mcrpg:kitchen_blank";
 const says = (name, n) => name.includes(tok(n));
 const WORN = ["head", "chest", "legs", "feet"];
-/** Shorter names where the screen's own would be too long for a phone. */
-const SHORT = { draw_sneak: "Crouch + draw" };
 
-const NEAR = 6, HOLD = 200, SAY = 100;   // blocks; ticks a table stays yours after you looked away; ticks a message stays
-const sessions = new Map();   // table's place -> { who, block, ref: { id, typeId, worn, part, slot }, view: open row, page of the bag's gear, drawn, lifted, msg, look }
+const NEAR = 6, HOLD = 200, SAY = 100, AGAIN = 10;   // blocks; ticks a table stays yours after you looked away; ticks a message stays; ticks until a full look when nothing moved
+const sessions = new Map();   // table's place -> { who, block, ref: { id, typeId, worn, part, slot }, view: open row, page of the bag's gear, drawn, lifted, msg, look,
+//                             dirty: something in the bag changed, next: tick of the next full look, empty: how many of the table's slots were empty after the last }
 const placeOf = (b) => `${b.dimension.id} ${b.location.x} ${b.location.y} ${b.location.z}`;
 const boxOf = (b) => { try { return b.typeId === ARCANE_TABLE ? b.getComponent("minecraft:inventory")?.container : undefined; } catch { return undefined; } };
 const sessionOf = (player) => [...sessions.values()].find((s) => s.who === player.id);
@@ -56,10 +57,11 @@ const isScrollSlot = (i) => i >= SLOT.scrolls && i <= LAST_SCROLL;
 const listOf = (g, r) => (r === SEALS ? g.data.seals : g.data.binds[actionsOf(g.part, g.stack.typeId)[r]?.id]);
 
 /** The piece on the table, wherever it is now: in its old place, else anywhere on the player with the same id. */
-function pieceOf(player, s) {
+function pieceOf(player, s, all) {
   const ref = s.ref;
   if (!ref) return undefined;
-  const all = allGear(player), same = (g) => g.stack.typeId === ref.typeId && g.id === ref.id;
+  all ??= allGear(player);
+  const same = (g) => g.stack.typeId === ref.typeId && g.id === ref.id;
   const g = all.find((x) => same(x) && x.worn === ref.worn && (x.worn ? x.part === ref.part : x.slot === ref.slot)) ?? all.find(same);
   if (g) Object.assign(ref, { worn: g.worn, part: g.part, slot: g.slot });
   return g;
@@ -173,22 +175,28 @@ function move(player, s, r, p, id, i) {
 }
 /** Which scroll a picture stands for: [row, place] of the slot it was drawn in. */
 const FROM = new RegExp(`${tok(T.scroll)}§r§([0-9])§r§([0-9])`), source = (name) => { const m = FROM.exec(name); return m ? [+m[1], +m[2]] : undefined; };
+/** Is a picture where it doesn't belong? Any but its own scroll in a place of the circle, or a scroll in the middle: somebody put it there with the cursor. */
+function astray(i, name) {
+  const from = source(name), [r, p] = where(i);
+  return isScrollSlot(i) ? !from || from[0] !== r || from[1] !== p : i === SLOT.medal && !!from;
+}
 
 // ---------------------------------------------------------------- pictures
 
+// look() has just read every slot, so s.drawn says what's in the table: undefined is an empty slot. Only what's different is written.
 function put(box, s, i, typeId, name, make) {
   const now = `${typeId} ${name}`;
-  if (s.drawn[i] === now && isGhost(box.getItem(i))) return;
+  if (s.drawn[i] === now) return;
   const it = make?.() ?? new ItemStack(typeId, 1);
   it.nameTag = GHOST + name;
   box.setItem(i, it);
   s.drawn[i] = now;
 }
-const clear = (box, s, i) => { if (box.getItem(i)) box.setItem(i, undefined); s.drawn[i] = undefined; };
+const clear = (box, s, i) => { if (s.drawn[i] !== undefined) box.setItem(i, undefined); s.drawn[i] = undefined; };
 const HIDE = tok(T.hidden);
 
 function draw(box, s, player) {
-  const all = allGear(player), g = pieceOf(player, s), acts = g ? actionsOf(g.part, g.stack.typeId) : [], is = (x) => !!g && x.worn === g.worn && (x.worn ? x.part === g.part : x.slot === g.slot);
+  const all = allGear(player), g = pieceOf(player, s, all), acts = g ? actionsOf(g.part, g.stack.typeId) : [], is = (x) => !!g && x.worn === g.worn && (x.worn ? x.part === g.part : x.slot === g.slot);
   for (const x of all) if (!x.worn) s.slots.set(key(x.stack), x.slot);   // where a piece was, for when it's dropped on the table
   if (s.view !== SEALS && g && !acts[s.view]) s.view = 0;
   const gear = (i, x, press) => put(box, s, i, x.stack.typeId, `${tok(press)}${is(x) ? tok(T.open) : ""}${lockedFor(player, x) ? tok(T.locked) : ""}§r§f${gearName(x.stack)}`);
@@ -198,28 +206,24 @@ function draw(box, s, player) {
   s.page %= pages; s.list = mine.slice(s.page * per, (s.page + 1) * per);
   SLOT.bag.forEach((i, k) => { if (s.list[k] && k < per) gear(i, s.list[k], T.bag + k); else if (many && k === n - 1) put(box, s, i, BLANK, `${tok(T.more)}§r§fPage ${s.page + 1} of ${pages}`); else put(box, s, i, BLANK, HIDE); });
   // the middle, the triggers, the circle
-  if (g) put(box, s, SLOT.medal, g.stack.typeId, `§r§f${gearName(g.stack)}`); else clearReal(box, s, SLOT.medal);
-  const mode = glyphMode(player);
-  SLOT.rows.forEach((i, r) => {
-    const a = acts[r], list = g && listOf(g, r);
-    if (!list) return put(box, s, i, BLANK, HIDE);
-    const badge = r !== SEALS && BADGE[mode] !== undefined ? { use: 0, use_sneak: 0, hold: 0, hit_mob: 1 }[a.id] : undefined;
-    return put(box, s, i, BLANK, `${tok(T.row + r)}${s.view === r ? tok(T.open) : ""}${tok(T.size + (r === SEALS ? list.length - 1 : list.length / 2 - 2))}${a && r !== SEALS ? tok(T.act + ACT.indexOf(a.id)) : ""}${badge === undefined ? "" : tok(T.badge + BADGE[mode] + badge)}§r${r === SEALS ? "Seals" : SHORT[a.id] ?? triggerName(a, mode)}`);
-  });
+  if (g) put(box, s, SLOT.medal, g.stack.typeId, `§r§f${gearName(g.stack)}`); else clear(box, s, SLOT.medal);
+  SLOT.rows.forEach((i, r) => put(box, s, i, BLANK, g && listOf(g, r) ? tok(T.row + r) : HIDE));   // only something to press
   for (let i = SLOT.scrolls; i <= LAST_SCROLL; i++) {
     const [r, p] = where(i), list = g && listOf(g, r), id = list?.[p];
-    if (!list || p >= list.length) put(box, s, i, BLANK, HIDE);
-    else if (id && !s.lifted.has(i)) put(box, s, i, typeIdOf(id), `${tok(T.scroll)}§r§${r}§r§${p}${r !== SEALS && idleSlots(list).has(p) ? tok(T.idle) : ""}§r§f${get(id).name}${r !== SEALS && subHere(list.slice(0, p), get(id)) ? "§7 · sub" : ""}`, () => newItem(typeIdOf(id)));
-    else if (r === s.view) clearReal(box, s, i);   // empty for real: this is where a scroll can go
-    else put(box, s, i, BLANK, tok(T.none));        // an empty place of another trigger: filled, so a quick move never lands there
+    if (id && !s.lifted.has(i)) put(box, s, i, typeIdOf(id), `${tok(T.scroll)}§r§${r}§r§${p}${r !== SEALS && idleSlots(list).has(p) ? tok(T.idle) : ""}§r§f${get(id).name}${r !== SEALS && subHere(list.slice(0, p), get(id)) ? "§7 · sub" : ""}`, () => newItem(typeIdOf(id)));
+    else clear(box, s, i);   // empty for real. A quick move may land in another trigger's row: arrive() puts it on the open one
   }
   // the title: a message, or the piece's name. Then the price
   const full = inventoryOf(player).emptySlotsCount === 0, text = s.msgUntil > system.currentTick && s.msg ? s.msg : full ? "§cYour bag is full: free one slot" : g ? gearName(g.stack) : all.length ? "Press a piece of your gear" : "You carry no gear that takes scrolls";
-  put(box, s, SLOT.title, BLANK, text);
+  put(box, s, SLOT.title, BLANK, `${g ? state(player, s, g, acts) : ""}§r${text}`);
   put(box, s, SLOT.cost, BLANK, g && s.view !== SEALS ? price(player, g, acts[s.view].id) : g ? "§8held or worn" : "");
 }
-/** Empty a slot, but only of a picture: something real in it is looked at in the next tick. */
-function clearReal(box, s, i) { if (isGhost(box.getItem(i))) box.setItem(i, undefined); s.drawn[i] = undefined; }
+/** The codes in front of the title (see T). */
+function state(player, s, g, acts) {
+  const mode = glyphMode(player), size = g.data.binds[acts[0].id].length, seals = g.data.seals.length;
+  return [T.view + s.view, ...acts.flatMap((a, r) => [T.on + r, T.act + ACT.indexOf(a.id)]), T.on + SEALS, T.size + size / 2 - 2, ...(seals ? [T.seals + seals - 1] : []),
+    ...(acts[0].id === "use" && BADGE[mode] !== undefined ? [T.badge + BADGE[mode], T.badge + BADGE[mode] + 1] : []), ...(mode === "kb" ? [T.keys] : [])].map(tok).join("");
+}
 /** "34 of 100 mana", with two codes for the bar: how many of its 20 parts are paid, and how many are more than you can hold. */
 function price(player, g, view) {
   const seals = sealsOf([...equippedGear(player).filter((x) => x.part !== g.part), g]), { cost, max, text } = priceOf(player, g.data, view, seals), per = Math.max(max, cost, 1) / 20;
@@ -237,9 +241,9 @@ function press(player, s, picture, slot) {
   if (from) return takeOut(player, s, ...from, idOfType(picture.typeId), slot);
   if (says(name, T.none) || says(name, T.hidden)) return undefined;
   if (says(name, T.more)) { s.page++; return undefined; }
-  const r = hit(T.row, 5), w = hit(T.worn, 4), b = hit(T.bag, 5), all = allGear(player);
+  const r = hit(T.row, 5), w = hit(T.worn, 4), b = hit(T.bag, 5);
   if (w !== undefined || b !== undefined) {
-    const was = b !== undefined ? s.list?.[b] : undefined;
+    const all = allGear(player), was = b !== undefined ? s.list?.[b] : undefined;
     const g = w !== undefined ? all.find((x) => x.worn && x.part === WORN[w]) : all.find((x) => !x.worn && x.slot === was?.slot && key(x.stack) === key(was.stack));
     if (g && g.stack.typeId === picture.typeId) choose(player, s, g);
   } else if (r !== undefined && s.ref) { s.view = r; s.msg = ""; s.lifted.clear(); }
@@ -250,15 +254,25 @@ function press(player, s, picture, slot) {
 export function look(s, player) {
   const box = boxOf(s.block);
   if (!box) return;
+  s.dirty = false; s.next = system.currentTick + AGAIN;
   for (let i = 0; i < SLOTS; i++) {
     const it = box.getItem(i), drawn = s.drawn[i];
     if (!it) { if (drawn && isScrollSlot(i)) s.lifted.set(i, system.currentTick); if (drawn) s.drawn[i] = undefined; continue; }   // picked up: not drawn again until it's put down
     if (!isGhost(it)) { box.setItem(i, undefined); s.drawn[i] = undefined; arrive(player, s, it, i); continue; }
-    const from = says(it.nameTag, T.scroll) && isScrollSlot(i) && source(it.nameTag), [r, p] = isScrollSlot(i) ? where(i) : [];
-    if (from && (from[0] !== r || from[1] !== p)) { move(player, s, ...from, idOfType(it.typeId), i); s.lifted.clear(); clear(box, s, i); }
+    const name = it.nameTag ?? "", from = source(name);
+    if (astray(i, name)) { if (from && isScrollSlot(i)) { move(player, s, ...from, idOfType(it.typeId), i); s.lifted.clear(); } box.setItem(i, undefined); s.drawn[i] = undefined; }
+    else s.drawn[i] ??= "a picture from before";   // the scripts started again: drawn over
   }
   for (const [i, at] of s.lifted) if (system.currentTick - at > SAY) s.lifted.delete(i);
   draw(box, s, player);
+  s.empty = SLOTS - s.drawn.filter(Boolean).length;
+}
+/** Has anything on the table moved since the last look? Reads only what the cursor can take or swap: the middle and the open row's scrolls. A press on any
+ *  other picture is heard by onBag. */
+function touched(s, box) {
+  if (box.emptySlotsCount !== s.empty) return true;
+  const open = range(s.view === SEALS ? SLOT.seals : SLOT.scrolls + s.view * ROW, s.view === SEALS ? 3 : ROW);
+  return [SLOT.medal, ...open].some((i) => { const it = s.drawn[i] && box.getItem(i); return s.drawn[i] && (!isGhost(it) || astray(i, it.nameTag ?? "")); });
 }
 
 // ---------------------------------------------------------------- opening and closing
@@ -309,11 +323,12 @@ export function tickTables() {
   const players = new Map(world.getAllPlayers().map((p) => [p.id, p]));
   for (const s of [...sessions.values()]) attempt("arcane table", () => {
     const p = players.get(s.who), dead = p && (p.getComponent("minecraft:health")?.currentValue ?? 1) <= 0;
-    if (!p?.isValid || dead || !boxOf(s.block) || far(s, p) || (away(s, p) && system.currentTick - s.left > HOLD) || hopperAt(s.block)) end(s, dead ? undefined : p);
-    else look(s, p);
+    s.odd = !s.odd;   // a hopper takes its time: looked for every other tick
+    if (!p?.isValid || dead || !boxOf(s.block) || far(s, p) || (away(s, p) && system.currentTick - s.left > HOLD) || (s.odd && hopperAt(s.block))) end(s, dead ? undefined : p);
+    else if (s.dirty || system.currentTick >= s.next || touched(s, boxOf(s.block))) look(s, p);
   });
 }
-system.runInterval(tickTables, 2);
+system.runInterval(tickTables, 1);
 
 /** A table from before 0.45.0 has no slots: put it down again in the same place. Returns false if this Minecraft can't give it slots. */
 export function renew(block, player) {
@@ -339,9 +354,9 @@ export function onUse(ev) {
 world.beforeEvents.playerInteractWithBlock.subscribe(onUse);
 world.afterEvents.playerLeave.subscribe(({ playerId }) => { const s = [...sessions.values()].find((x) => x.who === playerId); if (s) attempt("arcane table", () => end(s)); });
 export function onBag({ player, itemStack, slot }) {
-  if (!isGhost(itemStack)) return;
   const s = sessionOf(player);
-  if (!s) return;   // food/counter.js takes the picture away, whoever's it is
+  if (!s) return;   // food/counter.js takes a picture away, whoever's it is
+  if (!isGhost(itemStack)) { s.dirty = true; return; }   // your gear may have changed: look again in the next tick
   attempt("arcane table", () => { clearGhost(player, slot); press(player, s, itemStack, slot); look(s, player); });
 }
 world.afterEvents.playerInventoryItemChange.subscribe(onBag);

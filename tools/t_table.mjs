@@ -17,7 +17,7 @@ function person(id, cls = "mage") {
   Object.assign(p, { id, name: id, typeId: "minecraft:player", isValid: true, selectedSlotIndex: 0, location: { x: 1, y: 64, z: 1 }, dimension: dim, inv, worn, hp: 20, cursor: undefined, sendMessage() {}, playSound() {}, getGameMode: () => "Survival",
     getDynamicProperty: (k) => props[k], setDynamicProperty: (k, v) => { if (v === undefined) delete props[k]; else props[k] = v; }, getRotation: () => ({ x: 0, y: turn }), turn() { turn += 20; },
     onScreenDisplay: { setActionBar(t) { p.bar = t; }, setTitle() {}, updateSubtitle() {} } });
-  const bag = { size: 36, get emptySlotsCount() { return inv.filter((x) => !x).length; }, getItem: (i) => inv[i]?.clone(), setItem: (i, s) => { inv[i] = s?.clone(); p.changed?.push(i); }, addItem: (s) => { const rest = fill(inv, s.clone(), (i) => p.changed?.push(i)); return rest; } };
+  const bag = { size: 36, get emptySlotsCount() { return inv.filter((x) => !x).length; }, getItem: (i) => { did.bagRead++; return inv[i]?.clone(); }, setItem: (i, s) => { did.bagWrote++; inv[i] = s?.clone(); p.changed?.push(i); }, addItem: (s) => { const rest = fill(inv, s.clone(), (i) => p.changed?.push(i)); return rest; } };
   p.getComponent = (n) => (n === "minecraft:inventory" ? { container: bag } : n === "minecraft:equippable" ? { getEquipment: (s) => (s === "Mainhand" ? inv[p.selectedSlotIndex]?.clone() : worn[s]?.clone()), setEquipment: (s, x) => { if (s === "Mainhand") inv[p.selectedSlotIndex] = x?.clone(); else worn[s] = x?.clone(); return true; } } : n === "minecraft:health" ? { currentValue: p.hp, effectiveMax: 20 } : undefined);
   C.setClass(p, cls); return p;
 }
@@ -30,14 +30,16 @@ function fill(to, s, changed = () => {}) {
   return s.amount ? s : undefined;
 }
 let box, block, placed = 0;
+/** How many slots the script read and wrote: the table's and the bag's. EVERY=2 is for the versions that looked every other tick (0.45.0 to 0.54.0). */
+const did = { read: 0, wrote: 0, bagRead: 0, bagWrote: 0 }, EVERY = +(process.env.EVERY ?? 1);
 function table(n = SLOTS) {
   box = Array(n).fill(undefined); const b = box;
-  const c = { size: n, getItem: (i) => b[i]?.clone(), setItem: (i, s) => { if (i >= n) throw new Error("no such slot"); b[i] = s?.clone(); } };
+  const c = { size: n, get emptySlotsCount() { did.read++; return n - b.filter(Boolean).length; }, getItem: (i) => { did.read++; return b[i]?.clone(); }, setItem: (i, s) => { if (i >= n) throw new Error("no such slot"); did.wrote++; b[i] = s?.clone(); } };
   return block = { typeId: "mcrpg:arcane_table", location: { x: 5 * placed++, y: 64, z: 0 }, dimension: dim, getComponent: () => (n ? { container: c } : undefined), box: b };
 }
 /** Tell the script about each slot of the bag that changed, like playerInventoryItemChange. */
-function events(p) { for (let k = 0; p.changed?.length && k < 200; k++) { const i = p.changed.shift(); if (p.inv[i]) { const ev = { player: p, itemStack: p.inv[i].clone(), slot: i }; CO.pressed(ev); A.onBag(ev); } } p.changed = []; }
-const tick = (p, n = 1) => { for (let i = 0; i < n; i++) { system.currentTick += 2; A.tickTables(); } if (p) events(p); };
+function events(p) { for (let k = 0; p.changed?.length && k < 200; k++) { const i = p.changed.shift(), ev = { player: p, itemStack: p.inv[i]?.clone(), slot: i }; CO.pressed(ev); A.onBag(ev); } p.changed = []; }
+const tick = (p, n = 1) => { for (let i = 0; i < 2 * n; i++) { system.currentTick++; if (system.currentTick % EVERY === 0) A.tickTables(); } if (p) events(p); };
 /** Quick move out of the table (a press on a picture does just this) or out of the bag. */
 const quick = (p, i, late = false) => { const it = box[i]; if (!it) return; p.changed = []; const left = fill(p.inv, it.clone(), (k) => p.changed.push(k)); box[i] = left; if (late) tick(); events(p); tick(p); };
 const quickIn = (p, i) => { const it = p.inv[i]; if (!it) return; p.changed = []; p.inv[i] = fill(box, it.clone()); tick(p); };
@@ -56,6 +58,11 @@ function count(...players) {
 }
 const name = (i) => box[i]?.nameTag?.replace("§r§g§h§r", "").replace(/§./g, "") ?? "", says = (i, n) => !!box[i]?.nameTag?.includes(tok(n)), row = (r, n = 8) => box.slice(1 + 8 * r, 1 + 8 * r + n).map((s) => (s ? (isGhost(s) ? idOfType(s.typeId) ?? "-" : `REAL ${s.typeId}`) : "")).join();
 const load = (s) => G.readGear(s, G.partOf(s)), at = (r, k) => (r === SEALS ? 33 + k : 1 + 8 * r + k), list = (s, r) => { const d = load(s); return (r === SEALS ? d.seals : Object.values(d.binds)[r]).map((x) => x ?? "").join(); };
+/** What the screen is told about the rows, in the title's codes: the open one, and the names of those that show. */
+const open = () => [0, 1, 2, 3, 4].findIndex((r) => says(50, T.view + r)), names = () => [0, 1, 2, 3, 4].filter((r) => says(50, T.on + r)).map((r) => (r === SEALS ? "Seals" : shown(A.ACT.slice(...[[0, 1], [1, 2], [2, 3], [3, 4]][r]).concat({ 0: ["draw", "bolt", "hurt"], 1: ["draw_sneak", "land"], 2: ["arrow_hit", "kill"], 3: ["low_hp"] }[r]).find((a) => says(50, T.act + A.ACT.indexOf(a)))))),
+  places = () => 4 + 2 * [0, 1, 2].findIndex((k) => says(50, T.size + k)), sockets = () => 1 + [0, 1, 2].findIndex((k) => says(50, T.seals + k));
+const { triggerName } = await import("./s/engine/glyphs.js"), { ACTIONS } = await import("./s/engine/config.js");
+const shown = (a, mode = says(50, T.keys) ? "kb" : "ps") => (a === "draw_sneak" ? "Crouch + draw" : triggerName(ACTIONS.find((x) => x.id === a), mode));   // the full name is too long for a phone
 const press = (p, what) => { const i = box.findIndex((s) => s && says(box.indexOf(s), what)); if (i < 0) throw new Error("no picture " + what); quick(p, i); };
 globalThis.__players = [];
 const WAND = "mcrpg:wand_frost", STAFF = "mcrpg:staff_archmage";
@@ -68,9 +75,9 @@ const it = (t, n) => new ItemStack(t, n);
   ok(SLOT.worn.map(name).join() === "Runecaster's Hood,,,Diamond Boots" && says(42, T.none), `what you wear: ${SLOT.worn.map(name)}`);
   ok(SLOT.bag.map(name).join() === "Diamond Sword,Frost Wand,Iron Helmet,Elytra,", `and what's in your bag, no pickaxe or bread: ${SLOT.bag.map(name)}`);
   ok(name(SLOT.medal) === "Runecaster's Hood" && says(41, T.open), "nothing that takes scrolls in your hand: the first piece you wear is on the table");
-  ok(SLOT.rows.map(name).join() === "Get hurt,Land,Kill a mob,Low health,Seals", `with armor's triggers: ${SLOT.rows.map(name)}`);
-  press(p, T.bag + 1); ok(name(SLOT.medal) === "Frost Wand" && p.inv[12]?.typeId === WAND && SLOT.rows.map(name).join() === "Use,Crouch + use,Hit a mob,Hold use,Seals", `press the wand: it's on the table and still in your bag (${SLOT.rows.map(name)})`);
-  press(p, T.bag + 2); ok(name(0) === "Iron Helmet" && name(36) === "Get hurt", "a helmet in the bag has a helmet's triggers"); press(p, T.worn + 3); ok(name(0) === "Diamond Boots" && says(44, T.open) && !says(46, T.open), "the boots you wear, without taking them off");
+  ok(names().join() === "Get hurt,Land,Kill a mob,Low health,Seals", `with armor's triggers: ${names()}`);
+  press(p, T.bag + 1); ok(name(SLOT.medal) === "Frost Wand" && p.inv[12]?.typeId === WAND && names().join() === "Use,Crouch + use,Hit a mob,Hold use,Seals", `press the wand: it's on the table and still in your bag (${names()})`);
+  press(p, T.bag + 2); ok(name(0) === "Iron Helmet" && names()[0] === "Get hurt", "a helmet in the bag has a helmet's triggers"); press(p, T.worn + 3); ok(name(0) === "Diamond Boots" && says(44, T.open) && !says(46, T.open), "the boots you wear, without taking them off");
   ok(p.worn.Feet && count(p) === all && !p.inv.some(isGhost), "nothing moved, no picture left in the bag"); }
 // the held weapon first; many pieces turn pages
 { const p = fresh("fighter", Object.fromEntries([...Array(12).keys()].map((i) => [i, it("minecraft:iron_sword")]))); p.selectedSlotIndex = 7; use(p);
@@ -82,7 +89,7 @@ const it = (t, n) => new ItemStack(t, n);
 
 // ---- scrolls in and out, every way the game lets you
 { const p = fresh("mage", { 0: it(STAFF), 9: S("firebolt", 5), 10: S("gust"), 11: S("empower", 2), 12: S("fire_seal"), 13: S("cleave"), 14: it("minecraft:dirt", 30), 15: S("twin"), 16: S("storm_seal") });
-  const all = count(p); use(p); ok(row(0) === ",,,,,,,", "8 empty places on the open trigger, really empty"); ok([1, 2, 3].every((r) => row(r) === "-,-,-,-,-,-,-,-"), "the others are filled with blanks, so a quick move can't land there");
+  const all = count(p); use(p); ok(row(0) === ",,,,,,,", "8 empty places on the open trigger, really empty"); ok([1, 2, 3].every((r) => row(r) === ",,,,,,,"), "the other triggers' too: a new trigger writes none of them again");
   quickIn(p, 9); ok(list(p.inv[0], 0) === "firebolt,,,,,,," && p.inv.find((s) => s?.typeId === typeIdOf("firebolt"))?.amount === 4 && row(0).startsWith("firebolt,,"), `a quick move puts one on, the other 4 come back (${row(0)})`); ok(count(p) === all, "counted");
   quickIn(p, 11); ok(list(p.inv[0], 0) === "empower,firebolt,,,,,,", `a rune goes in front of the skill it changes: ${list(p.inv[0], 0)}`);
   click(p, p.inv, 10); click(p, box, at(0, 5)); ok(!p.cursor && list(p.inv[0], 0) === "empower,firebolt,,,,gust,,", `dropped with the cursor: just where you put it (${list(p.inv[0], 0)})`);
@@ -90,8 +97,8 @@ const it = (t, n) => new ItemStack(t, n);
   quickIn(p, 14); ok(p.inv.some((s) => s?.typeId === "minecraft:dirt" && s.amount === 30) && /Only scrolls/.test(name(50)), `dirt too: ${name(50)}`);
   quickIn(p, 12); ok(list(p.inv[0], SEALS) === "fire_seal,," && /in Seals/.test(name(50)), `a seal finds its own place: ${name(50)}`); quickIn(p, 16); ok(list(p.inv[0], SEALS) === "fire_seal,," && /One imbue seal/.test(name(50)), `one imbue seal: ${name(50)}`);
   ok(count(p) === all, "counted"); ok(/^\d+ of \d+ mana$/.test(name(51)), `the price: ${name(51)}`);
-  press(p, T.row + 1); ok(says(37, T.open) && row(1) === ",,,,,,," && row(0) === "empower,firebolt,-,-,-,gust,-,-", `the next trigger: ${row(0)}`);
-  quickIn(p, p.inv.findIndex((s) => s?.typeId === typeIdOf("firebolt"))); ok(list(p.inv[0], 1) === "firebolt,,,,,,,", "the same scroll on a second trigger"); press(p, T.row);
+  press(p, T.row + 1); ok(open() === 1 && row(1) === ",,,,,,," && row(0) === "empower,firebolt,,,,gust,,", `the next trigger: ${row(0)}`);
+  quickIn(p, p.inv.findIndex((s) => s?.typeId === typeIdOf("firebolt"))); ok(list(p.inv[0], 1) === "firebolt,,,,,,,", "the same scroll on a second trigger: it goes to the open one, though the first has the first empty slot"); press(p, T.row);
   quick(p, at(0, 5)); ok(list(p.inv[0], 0) === "empower,firebolt,,,,,," && p.inv.some((s) => real(s) && s.typeId === typeIdOf("gust")), "quick move out: it's a real scroll in your bag"); ok(count(p) === all, "counted");
   quick(p, at(0, 1), true); ok(list(p.inv[0], 0) === "empower,,,,,,," && count(p) === all, "the same when the bag's event comes after the table's own look"); quickIn(p, p.inv.findIndex((s) => s?.typeId === typeIdOf("firebolt")));
   click(p, box, at(0, 1)); ok(isGhost(p.cursor) && row(0) === "empower,,,,,,,", "picked up with the cursor: its place shows empty"); click(p, box, at(0, 4)); ok(!p.cursor && list(p.inv[0], 0) === "empower,,,,firebolt,,,", `moved along the circle: ${list(p.inv[0], 0)}`);
@@ -105,10 +112,14 @@ const it = (t, n) => new ItemStack(t, n);
   quickIn(p, 11); if (!R.runeFits(get("twin"), get("blink"))) ok(/does nothing on Blink/.test(name(50)) && p.inv.some((s) => s?.typeId === typeIdOf("twin")), `and one that fits nothing here stays yours: ${name(50)}`); quickIn(p, 12); quickIn(p, p.inv.findIndex((s) => s?.typeId === typeIdOf("twin"))); ok(list(p.inv[0], 0).includes("twin,firebolt"), list(p.inv[0], 0)); ok(count(p) === all, "counted"); }
 // full circle, armor's own rules, a class rune
 { const p = fresh("mage", { 0: it("mcrpg:wand"), 9: S("firebolt", 9), 10: S("frost_armor", 2), 11: S("soulbound"), 12: S("carnage") }, { Chest: it("minecraft:iron_chestplate") }), all = count(p); use(p);
-  ok(row(0).startsWith(",,,,-,"), "a wand has 4 places"); for (let k = 0; k < 5; k++) quickIn(p, p.inv.findIndex((s) => s?.typeId === typeIdOf("firebolt"))); ok(list(p.inv[0], 0) === "firebolt,firebolt,firebolt,firebolt" && p.inv.find((s) => s?.typeId === typeIdOf("firebolt")).amount === 5, `4 fit: ${name(50)}`);
+  ok(places() === 4, "a wand has 4 places"); for (let k = 0; k < 5; k++) quickIn(p, p.inv.findIndex((s) => s?.typeId === typeIdOf("firebolt"))); ok(list(p.inv[0], 0) === "firebolt,firebolt,firebolt,firebolt" && p.inv.find((s) => s?.typeId === typeIdOf("firebolt")).amount === 5, `4 fit: ${name(50)}`);
   press(p, T.worn + 1); ok(name(0) === "Iron Chestplate", "the chestplate you wear"); quickIn(p, p.inv.findIndex((s) => s?.typeId === typeIdOf("firebolt"))); ok(/button of your weapon/.test(name(50)), name(50)); quickIn(p, p.inv.findIndex((s) => s?.typeId === typeIdOf("frost_armor"))); ok(list(p.worn.Chest, 0).startsWith("frost_armor,"), `an armor skill goes on: ${list(p.worn.Chest, 0)}`);
-  press(p, T.row + 4); ok(row(0) === "frost_armor,-,-,-,-,-,-,-" && box.slice(33, 35).every((s) => !s) && says(35, T.hidden), "seals: 2 places on iron"); quickIn(p, p.inv.findIndex((s) => s?.typeId === typeIdOf("frost_armor"))); ok(/Pick a trigger/.test(name(50)), name(50)); quickIn(p, 11); ok(list(p.worn.Chest, SEALS) === "soulbound,", name(50)); ok(count(p) === all, "counted");
+  press(p, T.row + 4); ok(row(0) === "frost_armor,,,,,,," && box.slice(33, 36).every((s) => !s) && sockets() === 2 && open() === SEALS, "seals: 2 places on iron"); quickIn(p, p.inv.findIndex((s) => s?.typeId === typeIdOf("frost_armor"))); ok(/Pick a trigger/.test(name(50)), name(50)); quickIn(p, 11); ok(list(p.worn.Chest, SEALS) === "soulbound,", name(50)); ok(count(p) === all, "counted");
   press(p, T.bag); press(p, T.row + 1); quickIn(p, 12); ok(/rune|caster/.test(name(50)), `Carnage on a wand: ${name(50)}`); ok(count(p) === all, "counted"); }
+
+// a scroll that goes on one trigger only (0.55.0), and a weapon of ours with Hold
+{ const p = fresh("fighter", { 0: it("mcrpg:iron_sabre"), 9: S("last_light") }, { Chest: it("minecraft:iron_chestplate") }), all = count(p); use(p); ok(names().join() === "Use,Crouch + use,Hit a mob,Hold use,Seals", `a sabre has Hold: ${names()}`); press(p, T.worn + 1);
+  quickIn(p, 9); ok(/goes on Low health/.test(name(50)) && list(p.worn.Chest, 0) === ",,,,,", `Last Light on Get hurt: ${name(50)}`); press(p, T.row + 3); quickIn(p, p.inv.findIndex((s) => s?.typeId === typeIdOf("last_light"))); ok(list(p.worn.Chest, 3).startsWith("last_light") && count(p) === all, `and on Low health: ${list(p.worn.Chest, 3)} ${name(50)}`); }
 
 // ---- gear on the table by hand, and gear that moves while it's there
 { const p = fresh("fighter", { 0: it("minecraft:bread"), 5: it("minecraft:diamond_sword"), 6: it("minecraft:iron_sword"), 9: S("cleave", 3), 10: it("minecraft:iron_boots") }), all = count(p); use(p); ok(name(0) === "Diamond Sword", "the first in the bag");
@@ -117,9 +128,27 @@ const it = (t, n) => new ItemStack(t, n);
   click(p, p.inv, 25); const c = p.inv.findIndex((s) => s?.typeId === typeIdOf("cleave")); ok(!A.__test.pieceOf(p, A.__test.sessionOf(p)), "sword on the cursor: not on you"); { const s = p.inv[c]; p.inv[c] = undefined; box[SLOT.medal] = s; tick(p); } ok(p.inv.some((s) => s?.typeId === typeIdOf("cleave")) && count(p) === all, `then a scroll just comes back: ${name(50)}`);
   drop(p); tick(p, 3); ok(count(p) === all && list(ground[0], 0) === "cleave,cleave,,,,", "thrown away with its scrolls on it"); }
 
+// ---- pictures put where they don't belong
+{ const p = fresh("mage", { 0: it(STAFF), 9: S("firebolt"), 10: S("gust") }); use(p); quickIn(p, 9); quickIn(p, 10); const all = count(p), was = JSON.stringify(box.map((s) => s?.nameTag));
+  click(p, box, at(0, 0)); click(p, box, at(0, 1)); ok(isGhost(p.cursor) && list(p.inv[0], 0) === "gust,firebolt,,,,,,", `one picture dropped on another: they change places (${list(p.inv[0], 0)})`); drop(p); tick(p, 60); ok(row(0) === "gust,firebolt,,,,,,", "and both show");
+  click(p, box, at(0, 0)); click(p, box, SLOT.medal); drop(p); tick(p, 60); ok(name(0) === "Archmage Staff" && row(0) === "gust,firebolt,,,,,,", "a scroll's picture in the middle: the staff is back"); click(p, box, SLOT.medal); click(p, box, at(0, 1)); drop(p); tick(p, 60); click(p, box, SLOT.medal); click(p, box, at(0, 6)); tick(p, 60);
+  ok(name(0) === "Archmage Staff" && row(0) === "gust,firebolt,,,,,," && count(p) === all, `the staff's picture on a scroll or an empty place: gone, all as it was (${row(0)})`); }
+// a scroll that arrives while other rows are empty and the open one is full
+{ const p = fresh("mage", { 0: it("mcrpg:wand"), 9: S("firebolt", 9), 10: S("fire_seal") }), all = count(p); use(p); press(p, T.row + 1); for (let k = 0; k < 5; k++) quickIn(p, p.inv.findIndex((s) => s?.typeId === typeIdOf("firebolt")));
+  ok(list(p.inv[0], 1) === "firebolt,firebolt,firebolt,firebolt" && list(p.inv[0], 0) === ",,," && /Every slot is full|at most/.test(name(50)), `the open trigger is full: it comes back, and none lands on a closed one (${name(50)})`); quickIn(p, 10); ok(list(p.inv[0], SEALS).startsWith("fire_seal") && count(p) === all, "a seal still goes on"); }
+
+// ---- how much it reads and writes (0.45.0 to 0.54.0: 16 slots written for a new trigger, 1,760 read in an idle second)
+{ const p = fresh("mage", { 0: it(STAFF), 1: it("minecraft:diamond_sword"), 3: it(WAND), 9: S("firebolt", 5), 10: S("gust"), 11: S("empower", 2), 12: S("fire_seal"), 14: it("minecraft:dirt", 30), 15: S("meteor"), 16: S("blink") }, { Head: it("mcrpg:runecaster_helmet"), Chest: it("mcrpg:runecaster_chestplate") }); C.setClass(p, "mage");
+  use(p); quickIn(p, 9); quickIn(p, 11); quickIn(p, 12); press(p, T.row + 1); quickIn(p, 16); press(p, T.row); tick(p, 60);
+  const cost = (what, f, wrote, read) => { tick(p, 10); Object.assign(did, { read: 0, wrote: 0, bagRead: 0, bagWrote: 0 }); f(); const reads = did.read + did.bagRead; console.log(`cost: ${what}: ${did.wrote} table slots written, ${reads} read`); ok(did.wrote <= wrote && reads <= read, `${what}: at most ${wrote} written, ${read} read`); };
+  cost("a second with nothing touched", () => tick(p, 10), 0, 400);
+  cost("press another trigger", () => press(p, T.row + 1), 3, 250); cost("back to the first", () => press(p, T.row), 3, 250); cost("press the seals", () => press(p, T.row + 4), 3, 250); press(p, T.row);
+  cost("press the wand in the bag", () => press(p, T.bag + 2), 9, 300); cost("back to the staff", () => press(p, T.bag), 9, 300); cost("press a helmet you wear", () => press(p, T.worn), 9, 300); press(p, T.bag);
+  cost("put a scroll on", () => quickIn(p, 10), 5, 500); cost("take a scroll out", () => quick(p, at(0, 1)), 5, 500); }
+
 // ---- a full bag
 { const p = fresh("mage", { 0: it(WAND), 1: S("firebolt") }); use(p); quickIn(p, 1); for (let i = 1; i < 36; i++) p.inv[i] = it("minecraft:dirt", 64); tick(p, 60); const all = count(p); ok(/bag is full/.test(name(50)), name(50));
-  quick(p, at(0, 0)); ok(list(p.inv[0], 0).startsWith("firebolt") && count(p) === all, "a full bag: the scroll stays on the wand"); quick(p, 37); ok(says(36, T.open), "and a press does nothing"); click(p, box, at(0, 0)); click(p, p.inv, 9); ok(count(p) === all, "swapped with the dirt on the cursor: counted"); click(p, box, at(0, 3)); close(p); ok(count(p) === all, `and closed with it: counted (${ground.length} on the ground)`); }
+  quick(p, at(0, 0)); ok(list(p.inv[0], 0).startsWith("firebolt") && count(p) === all, "a full bag: the scroll stays on the wand"); quick(p, 37); ok(open() === 0, "and a press does nothing"); click(p, box, at(0, 0)); click(p, p.inv, 9); ok(count(p) === all, "swapped with the dirt on the cursor: counted"); click(p, box, at(0, 3)); close(p); ok(count(p) === all, `and closed with it: counted (${ground.length} on the ground)`); }
 
 // ---- closing, breaking, leaving, dying: at any moment
 const busy = () => { const p = fresh("mage", { 0: it(STAFF), 9: S("firebolt", 5), 10: S("gust"), 11: S("fire_seal") }, { Chest: it("minecraft:iron_chestplate") }); use(p); quickIn(p, 9); quickIn(p, 10); quickIn(p, 11); return p; };
@@ -149,7 +178,7 @@ const busy = () => { const p = fresh("mage", { 0: it(STAFF), 9: S("firebolt", 5)
 let seed = +(process.env.SEED ?? 7); const rnd = (n) => { seed = (seed * 1103515245 + 12345) % 2147483648; return Math.floor((seed / 2147483648) * n); };
 const { all: every } = await import("./s/engine/registry.js"); let moves = 0;
 for (const cls of C.CLASSES.filter((c) => c.ready)) {
-  const weapons = { mage: [STAFF, "mcrpg:wand"], fighter: ["minecraft:diamond_sword", "minecraft:stone_sword"], barbarian: ["minecraft:netherite_axe"], vanguard: ["minecraft:mace"], ranger: ["minecraft:bow", "minecraft:crossbow"], rogue: ["mcrpg:dagger"], cleric: ["mcrpg:sceptre"], bard: ["mcrpg:guitar"], summoner: ["mcrpg:summoning_staff"], necromancer: ["mcrpg:scythe"] }[cls.id];
+  const weapons = { mage: [STAFF, "mcrpg:wand"], fighter: ["minecraft:diamond_sword", "mcrpg:stone_sabre"], barbarian: ["minecraft:netherite_axe", "mcrpg:iron_great_axe"], vanguard: ["minecraft:mace", "mcrpg:diamond_hammer"], ranger: ["minecraft:bow", "minecraft:crossbow"], rogue: ["mcrpg:dagger"], cleric: ["mcrpg:sceptre"], bard: ["mcrpg:guitar"], summoner: ["mcrpg:summoning_staff"], necromancer: ["mcrpg:scythe"] }[cls.id];
   const p = fresh(cls.id, {}, { Chest: it("minecraft:diamond_chestplate"), Head: it("minecraft:leather_helmet") }), pool = every().filter((d) => d.type !== "spell" || d.cls === cls.id || rnd(12) === 0);
   weapons.forEach((w, i) => { p.inv[i] = it(w); p.inv[i + 4] = it(w); }); for (let i = 9; i < 33; i++) p.inv[i] = S(pool[rnd(pool.length)].id, 1 + rnd(3)); p.inv[33] = it("minecraft:iron_boots"); p.inv[34] = it("minecraft:dirt", 9);
   // the bag's stacks were made by hand: merge none, just count
@@ -171,6 +200,7 @@ for (const cls of C.CLASSES.filter((c) => c.ready)) {
 console.log(`${moves} random moves counted`);
 
 // ---- the files
+const walk2 = (c, see) => { if (Array.isArray(c)) c.forEach((x) => walk2(x, see)); else if (c && typeof c === "object") { see(c); Object.values(c).forEach((v) => walk2(v, see)); } };
 const src = `${process.env.RB_ITEMS}/../..`, { GEAR_NAMES } = await import("./s/engine/gear_names.js"), lang = fs.readFileSync(`${src}/resource_pack/texts/en_US.lang`, "utf8");
 for (const [id, n] of Object.entries(GEAR_NAMES)) ok(fs.readdirSync(process.env.RB_ITEMS).some((f) => { const c = fs.readFileSync(`${process.env.RB_ITEMS}/${f}`, "utf8"); return c.includes(`"${id}"`) && (c.includes(JSON.stringify(n)) || lang.includes(`=${n}`)); }), `${id} is called ${n}`);
 const blk = JSON.parse(fs.readFileSync(`${src}/behavior_pack/blocks/arcane_table.json`, "utf8"))["minecraft:block"].components["minecraft:block_entity"].container;
@@ -180,7 +210,12 @@ if (fs.existsSync(f)) {
   const ui = JSON.parse(fs.readFileSync(f, "utf8")), hook = JSON.parse(fs.readFileSync(`${src}/resource_pack/ui/data_driven_container_screen.json`, "utf8")).screen.modifications[0].value, defs = JSON.parse(fs.readFileSync(`${src}/resource_pack/ui/_ui_defs.json`, "utf8")).ui_defs;
   ok(hook.length === 6 && hook.filter((v) => v.requires.includes("'Arcane Table'")).length === 2 && defs.includes("ui/arcane_table.json"), "the game's chest screen makes way for ours");
   for (const kind of ["tv", "phone"]) { const all = JSON.stringify(ui[kind]); ok([...Array(SLOTS).keys()].every((i) => all.includes(`"collection_index":${i}`)), `${kind}: every slot is drawn`); }
+  // a press empties the row's own slot until the script fills it again: nothing but the button may be drawn from it, or the row flashes
+  const range5 = [0, 1, 2, 3, 4], walk = (c, slot, see) => { if (Array.isArray(c)) c.forEach((x) => walk(x, slot, see)); else if (c && typeof c === "object") { const i = c.collection_index ?? slot; if (i >= SLOT.rows[0] && i < SLOT.rows[0] + 5 && JSON.stringify(c.bindings ?? "").includes("#hover_text")) see(c); for (const [k, v] of Object.entries(c)) if (k !== "bindings") walk(v, i, see); } };
+  for (const kind of ["tv", "phone"]) { let n = 0; walk(ui[kind], undefined, () => n++); ok(n === 0, `${kind}: ${n} things are drawn from a row's own slot`); }
+  // the rows' names are written in the screen: the same as the script's
+  for (const a of A.ACT) for (const mode of ["ps", "kb"]) { const label = []; walk2(ui, (c) => { if (c.type === "label" && JSON.stringify(c.bindings ?? "").includes(tok(T.act + A.ACT.indexOf(a)))) label.push(c.text); }); ok(label.includes(shown(a, mode)) && label.every((x) => x === shown(a, "ps") || x === shown(a, "kb")), `${a} is called ${shown(a, mode)} (${[...new Set(label)]})`); }
   const all = JSON.stringify(ui); for (const t of new Set([...all.matchAll(/"(textures\/(?:spell_ui|spellbook)[^"]+)"/g)].map((m) => m[1]))) ok(fs.existsSync(`${src}/resource_pack/${t}.png`), `picture ${t}`);
-  for (const [k, n] of [["open", T.open], ["hidden", T.hidden], ["none", T.none], ["locked", T.locked], ["idle", T.idle], ["more", T.more], ...A.ACT.map((a, i) => [a, T.act + i])]) ok(all.includes(tok(n)), `the screen knows the code for ${k}`);
+  for (const [k, n] of [["open", T.open], ["hidden", T.hidden], ["none", T.none], ["locked", T.locked], ["idle", T.idle], ["more", T.more], ["keys", T.keys], ...range5.flatMap((r) => [[`row ${r} open`, T.view + r], [`row ${r}`, T.on + r]]), ...[0, 1, 2].flatMap((k) => [[`size ${k}`, T.size + k], [`seals ${k}`, T.seals + k]]), ...A.ACT.map((a, i) => [a, T.act + i])]) ok(all.includes(tok(n)), `the screen knows the code for ${k}`);
 } else ok(false, "ui/arcane_table.json is missing");
 console.log(bad ? `${bad} BAD` : "all passed"); process.exit(bad ? 1 : 0);

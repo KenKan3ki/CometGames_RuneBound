@@ -31,7 +31,7 @@ function fill(to, s, changed = () => {}) {
 let box, block, placed = 0;
 function table(n = SLOTS) {
   box = Array(n).fill(undefined); const b = box;
-  const c = { size: n, getItem: (i) => b[i]?.clone(), setItem: (i, s) => { if (i >= n) throw new Error("no such slot"); b[i] = s?.clone(); } };
+  const c = { size: n, get emptySlotsCount() { return n - b.filter(Boolean).length; }, getItem: (i) => b[i]?.clone(), setItem: (i, s) => { if (i >= n) throw new Error("no such slot"); b[i] = s?.clone(); } };
   return block = { typeId: "mcrpg:arcane_table", location: { x: 5 * placed++, y: 64, z: 0 }, dimension: dim, getComponent: () => (n ? { container: c } : undefined), box: b };
 }
 /** Tell the script about each slot of the bag that changed, like playerInventoryItemChange. */

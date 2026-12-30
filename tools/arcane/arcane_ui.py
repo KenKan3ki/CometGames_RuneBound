@@ -2,8 +2,9 @@
 
 The table is a container block like the Kitchen Counter (tools/food/kitchen_ui.py explains how that works; its button and helpers are used here). The script,
 scripts/engine/arcane_table.js, keeps only pictures in the slots; what's real is saved on the gear. Slots, the same numbers as SLOT there:
-  0 the piece, in the middle of the circle   1-32 four triggers of 8   33-35 seals   36-40 the rows on the left (their names, which one is open, how many places)
-  41-44 what you wear   45-49 gear in your bag   50 the title, or a message   51 the price, with two codes for the bar
+  0 the piece, in the middle of the circle   1-32 four triggers of 8   33-35 seals   36-40 the rows on the left, only to press
+  41-44 what you wear   45-49 gear in your bag   50 the title, or a message, and in codes which row is open, their triggers and sizes   51 the price, with two codes for the bar
+A press empties the slot you pressed until the script fills it again (a round trip to the server), so no row or circle may be drawn from a row's own slot.
 Every place and size is in layout.py; arcane_show.py draws this file the way the game would."""
 import copy, json, shutil, sys
 from pathlib import Path
@@ -13,9 +14,12 @@ from kitchen_ui import ALL, HOVER, ITEMS, TL, fill, panel, pic, see
 NS, TITLE, SLOTS = "mcrpg_arcane", "Arcane Table", 52
 MEDAL, SCROLLS, SEALS, ROWS, WORN, BAG, NAME, COST = 0, 1, 33, 36, 41, 45, 50, 51
 tok = lambda n: f"§{n // 6}§{'abcdef'[n % 6]}"
-T = dict(scroll=15, open=16, hidden=17, locked=18, none=19, size=20, idle=23, act=24, badge=36, more=14)
+T = dict(scroll=15, open=16, hidden=17, locked=18, none=19, size=20, idle=23, act=24, badge=36, more=14, view=42, on=47, seals=52, keys=55)
 ACT = ["use", "use_sneak", "hit_mob", "hold", "draw", "draw_sneak", "arrow_hit", "bolt", "hurt", "land", "kill", "low_hp"]
 CAN = [("use", "draw", "bolt", "hurt"), ("use_sneak", "draw_sneak", "land"), ("hit_mob", "arrow_hit", "kill"), ("hold", "low_hp")]   # which triggers a row can be
+# each trigger's name, and what it's called with a mouse: triggerName() in engine/glyphs.js (t_table.mjs compares them)
+NAMES = {"use": ("Use", "Right-click"), "use_sneak": ("Crouch + use", "Crouch + R-click"), "hit_mob": ("Hit a mob",), "hold": ("Hold use", "Hold R-click"), "draw": ("Overdraw",), "draw_sneak": ("Crouch + draw",),
+         "arrow_hit": ("Arrow hits",), "bolt": ("Special bolt",), "hurt": ("Get hurt",), "land": ("Land",), "kill": ("Kill a mob",), "low_hp": ("Low health",)}
 BADGES = ["ps_l2", "ps_r2", "xb_lt", "xb_rt", "kb_rmb", "kb_lmb"]
 B, UI = "textures/spellbook/book/", "textures/spellbook/ui/"
 INK, PURPLE, GOLD, SOFT = [0.26, 0.19, 0.13], [0.55, 0.08, 0.59], [0.95, 0.80, 0.43], [0.47, 0.39, 0.31]
@@ -24,6 +28,11 @@ hasnt = lambda n: f"((#hover_text - '{tok(n)}') = #hover_text)"
 lit = lambda *n: [ITEMS, HOVER, see(has(n[0]) if len(n) == 1 else "(" + " and ".join(has(x) for x in n) + ")")]
 dark = lambda *n: [ITEMS, HOVER, see(hasnt(n[0]) if len(n) == 1 else "(" + " and ".join(hasnt(x) for x in n) + ")")]
 box = lambda at, size, *c, **k: panel(size, *c, **{"offset": list(at), **TL, **k})
+cond = lambda yes, no=(): [ITEMS, HOVER, see("(" + " and ".join([has(x) for x in yes] + [hasnt(x) for x in no]) + ")")]
+def names(r, at, size, color, align="left", also=()):
+    """A row's name, one label for each trigger it can be. Drawn in the title's slot."""
+    if r == 4: return [{"name": {**words("Seals", at, size, color, align), **({"bindings": cond(also)} if also else {})}}]
+    return [{f"name_{a}{k or ''}": {**words(n, at, size, color, align), "bindings": cond([*also, T["act"] + ACT.index(a)] + [T["keys"]] * k, [T["keys"]] * (len(NAMES[a]) - 1 - k))}} for a in CAN[r] for k, n in enumerate(NAMES[a])]
 def on(name, index, *c): return K.at_slot(name, index, *c)
 def item(name, index, at, size, layer, **k):
     """A picture of what's in a slot, nothing to press."""
@@ -47,27 +56,26 @@ def rows(o, p):
     A = o["act"]; nx, ny = o["name"]; bx, by, bs, bp = o["bead"]; c = []
     for r, (x, y, w, h) in enumerate(o["rows"]):
         i = ROWS + r; face = [("seals", None)] if r == 4 else [(a, T["act"] + ACT.index(a)) for a in CAN[r]]; ay = (h - A) // 2
-        inside = [{"off": fill(B + "entry", 2, bindings=dark(T["open"]))}, {"on": fill(B + "entry_hover", 2, bindings=lit(T["open"]))},
+        inside = [{"off": fill(B + "entry", 2, bindings=dark(T["view"] + r))}, {"on": fill(B + "entry_hover", 2, bindings=lit(T["view"] + r))},
                   *[{f"act_{a}": pic(f"{UI}act_{a}", (3, ay), (A, A), 4, **({"bindings": lit(n)} if n else {}))} for a, n in face],
-                  *([{f"btn_{b}": pic(f"{UI}btn_{b}", (3 + A - 9, ay + A - 8), (12, 8), 5, bindings=lit(T["badge"] + k))} for k, b in enumerate(BADGES)] if r != 4 else []),
-                  {"name": {"type": "label", "text": "#hover_text", "size": [w - nx + 6, 10], "offset": [nx, ny], **TL, "color": INK, "localize": False, "layer": 6, "bindings": [ITEMS, HOVER]}},
-                  {f"press@{NS}.press_row": {"layer": 20}}]
-        c.append(on(f"row{r}", i, {"row": box((x, y), (w, h), *inside, bindings=dark(T["hidden"]))}))
+                  *([{f"btn_{b}": pic(f"{UI}btn_{b}", (3 + A - 9, ay + A - 8), (12, 8), 5, bindings=lit(T["badge"] + k, T["act"] + ACT.index(CAN[r][0])))} for k, b in enumerate(BADGES) if k % 2 == (r == 2)] if r != 4 else []),
+                  *names(r, (nx, ny), (w - nx + 6, 10), INK), on("hit", i, {f"press@{NS}.press_row": {"layer": 20}})]
+        c.append(on(f"row{r}", NAME, {"row": box((x, y), (w, h), *inside, bindings=lit(T["on"] + r))}))
         for k, n in enumerate((1, 2, 3) if r == 4 else (4, 6, 8)):
             first = SEALS if r == 4 else SCROLLS + 8 * r; beads = []
             for j in range(n): at = (x + bx + bp * j, y + by); beads += [{f"bead{j}": pic(B + "bead", at, (bs, bs), 7)}, item(f"small{j}", first + j, at, bs, 8)]
-            c.append(on(f"beads{r}_{n}", i, {"beads": panel(ALL, *beads, bindings=lit(T["size"] + k))}))
+            c.append(on(f"beads{r}_{n}", NAME, {"beads": panel(ALL, *beads, bindings=lit(T["on"] + r, (T["seals"] if r == 4 else T["size"]) + k))}))
     return c
 def circle(o, p):
     s = o["cell"] + 2; cx, cy = o["center"]; q, m, g = o["ring"], o["medal"], o["mid_size"]; mid = lambda z: (cx - z // 2, cy - z // 2); hx, hy = o["head"]; center = o.get("centered"); hw = 140 if center else 100
     c = [{"ring": pic(B + "ring", mid(q), (q, q), 2)}, {"medallion": pic(B + "medallion_big", mid(m), (m, m), 4)}, real("piece", "piece", MEDAL, mid(g), g, p)]
     for r in range(5):
-        c.append(label(f"head{r}", ROWS + r, (hx - (hw // 2 if center else 0), hy), (hw, 10), PURPLE, "center" if center else "left", lit(T["open"])))
+        c.append(on(f"head{r}", NAME, *names(r, (hx - (hw // 2 if center else 0), hy), (hw, 10), PURPLE, "center" if center else "left", [T["view"] + r])))
         for k, n in enumerate((1, 2, 3) if r == 4 else (4, 6, 8)):
             first = SEALS if r == 4 else SCROLLS + 8 * r; places = []
             for j, at in enumerate(L.ring(n, cx, cy, o["radius"], s)):
                 places += [{f"socket{j}": pic(B + ("seal_socket" if r == 4 else "socket"), at, (s, s), 4)}, on(f"idle{j}", first + j, {"red": pic("textures/spell_ui/kitchen/lack", (at[0] + 2, at[1] + 2), (s - 4, s - 4), 15, alpha=0.45, bindings=lit(T["idle"]))}), real(f"place{j}", "place", first + j, at, s, p)]
-            c.append(on(f"circle{r}_{n}", ROWS + r, {"places": panel(ALL, *places, bindings=lit(T["open"], T["size"] + k))}))
+            c.append(on(f"circle{r}_{n}", NAME, {"places": panel(ALL, *places, bindings=lit(T["view"] + r, (T["seals"] if r == 4 else T["size"]) + k))}))
     x, y = o["cost"]; c.append(label("cost", COST, (x - (70 if center else 120), y), (140 if center else 120, 10), SOFT, "center" if center else "right"))
     x, y, w = o["bar"]
     for h in (0, 1): c.append(on(f"bar{h}", COST, *[{f"b{v}": pic(f"{B}mana/b{f}_{over}_0", (x + (w + 2) * h, y), (w, 8), 4, bindings=lit(21 * h + v))} for v in range(21) for f, over in [(v, 0) if v < 11 else (v - 11, 21 - v)]]))

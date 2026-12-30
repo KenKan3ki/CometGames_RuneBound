@@ -39,7 +39,7 @@ export function rightClick(player, itemStack, sneak = player.isSneaking) {
 function lookingUp(player) { try { return player.getRotation().x <= -LOOK_UP_RESERVED; } catch { return false; } }
 
 // ---- Right-click ----
-// Runebound: the casters' weapons (and since 0.55.0 our hammers, sabres, great axes and daggers) can also be held. A quick click casts at once, as before. When the
+// Runebound: the casters' weapons (and since 0.55.0 our hammers, sabres, great axes and daggers, 0.57.0 the relics) can also be held. A quick click casts at once, as before. When the
 // weapon has a Hold skill, the click waits to see whether it becomes a hold (see "Hold to charge" below).
 world.afterEvents.itemUse.subscribe(({ source: player, itemStack }) => {
   if (!isPlayer(player)) return;

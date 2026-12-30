@@ -51,8 +51,13 @@
       },
       "minecraft:tags": {
         "tags": [
-          "minecraft:is_axe"
+          "minecraft:is_axe",
+          "mcrpg:cast_blade"
         ]
+      },
+      "minecraft:use_modifiers": {
+        "use_duration": 72000,
+        "movement_modifier": 1.0
       }
     }
   }

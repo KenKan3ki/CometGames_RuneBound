@@ -40,8 +40,13 @@
       },
       "minecraft:tags": {
         "tags": [
-          "minecraft:is_sword"
+          "minecraft:is_sword",
+          "mcrpg:cast_blade"
         ]
+      },
+      "minecraft:use_modifiers": {
+        "use_duration": 72000,
+        "movement_modifier": 1.0
       }
     }
   }

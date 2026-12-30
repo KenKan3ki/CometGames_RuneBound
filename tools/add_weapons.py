@@ -34,7 +34,8 @@ for k, (name, group, icon, more, secs, tags, pattern) in KINDS.items():
         shutil.copy(f"{ART}/{icon}_{m}.png", f"{RP}/textures/items/mcrpg_{i}.png")
         tex["texture_data"][f"mcrpg_{i}"] = {"textures": f"textures/items/mcrpg_{i}"}
 wr(f"{RP}/textures/item_texture.json", tex)
-for i in ["dagger", "umbral_chakram"] + [f"{m}_dagger" for m in TIERS if m != "iron"]:   # Hold for the Rogue
+RELICS = ["amethyst_sword", "geode_blade", "ember_brand", "quartz_axe", "pulse_axe", "frostbite_axe", "bone_maul", "dawnhammer"]   # 0.57.0: Hold for the relics too
+for i in ["dagger", "umbral_chakram"] + [f"{m}_dagger" for m in TIERS if m != "iron"] + RELICS:   # Hold for the Rogue
     p = f"{BP}/items/{i}.json"; d = rd(p); c = d["minecraft:item"]["components"]; c["minecraft:use_modifiers"] = USE
     t = c.setdefault("minecraft:tags", {"tags": []})["tags"]; t.append("mcrpg:cast_blade") if "mcrpg:cast_blade" not in t else None
     wr(p, d)

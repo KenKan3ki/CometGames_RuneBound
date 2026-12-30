@@ -108,7 +108,7 @@ export const CLASS_TABLE = `${NAMESPACE}:class_table`;
 export const isDagger = (t) => t === "mcrpg:umbral_chakram" || /^mcrpg:(?:(?:wooden|stone|copper|golden|diamond|netherite)_)?dagger$/.test(t ?? "");
 
 /** 0.55.0: our own melee weapons, wood to netherite: the Vanguard's hammers, the Fighter's sabres and the Barbarian's great axes. Minecraft's own
- *  swords, axes and mace take the same scrolls, but only ours can be held for the Hold trigger (John: "make a special exception"). */
+ *  swords, axes and mace take the same scrolls, but only ours can be held for the Hold trigger (John: "make a special exception"). 0.57.0: the relics can too. */
 const OWN_MELEE = new RegExp(`^${NAMESPACE}:(?:wooden|stone|copper|iron|golden|diamond|netherite)_(hammer|sabre|great_axe)$`);
 export const ownMelee = (t) => ({ hammer: "mace", sabre: "sword", great_axe: "axe" })[OWN_MELEE.exec(t ?? "")?.[1]];
 export const isHammer = (t) => ownMelee(t) === "mace";
@@ -180,7 +180,7 @@ export const RELICS = {
   [`${NAMESPACE}:frostbite_axe`]:  { name: "Frostbite Axe", tool: "axe", gear: { slots: 6, seals: 2 }, hit: { effect: ["slowness", 60, 1] }, rule: "Hits slow mobs for 3 seconds." },
   [`${NAMESPACE}:bone_maul`]:      { name: "Bone Maul", tool: "mace", gear: { slots: 6, seals: 2 }, hit: { effect: ["weakness", 60, 0] }, rule: "Hits weaken mobs for 3 seconds." },
   [`${NAMESPACE}:dawnhammer`]:     { name: "Dawnhammer", tool: "mace", gear: { slots: 6, seals: 2 }, hit: { undead: 4 }, rule: "Hits deal 2 more hearts to undead." },
-  [`${NAMESPACE}:strawjack_pitchfork`]: { name: "Strawjack's Pitchfork", tool: "sword", gear: { slots: 6, seals: 2 }, crow: { chance: 0.25, damage: 3 }, rule: "One hit in four sends a crow at the mob for 1.5 hearts." },   // 0.55.0: mobs/pitchfork.js
+  [`${NAMESPACE}:strawjack_pitchfork`]: { name: "Strawjack's Pitchfork", tool: "sword", gear: { slots: 6, seals: 2 }, noHold: true, crow: { chance: 0.25, damage: 3 }, rule: "One hit in four sends a crow at the mob for 1.5 hearts." },   // 0.55.0: mobs/pitchfork.js. noHold: a use time could change the game's spear jab, not tried in Minecraft
   [`${NAMESPACE}:umbral_chakram`]: { name: "Umbral Chakram", tool: "dagger", gear: { slots: 6, seals: 2 } },
 };
 
