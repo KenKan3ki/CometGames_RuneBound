@@ -36,7 +36,7 @@ stand = {"loop": True, "bones": {
 # feathers close: apart from the rest, because they open before it jumps and close after it has landed
 fold = {"loop": True, "bones": {
     **pair("wing", [-80, -84, f"-10.0 + {TREMBLE} * 4.0 * {SHAKE} - 5.0 * {PREEN}"], [f"0.6 + 0.7 * {SHAKE}", 1.2, -1], [0.85, 1, 0.5]),
-    **pair("wing2", [0, 14, -3], None, [0.65, 1, 0.7]), **pair("wing3", [0, 22, -3], None, [0.55, 1, 0.45])}}
+    **pair("wing2", [0, 14, -5], [0, 0.3, 0], [0.65, 1, 0.7]), **pair("wing3", [0, 22, -5], [0, 0.3, 0], [0.55, 1, 0.45])}}   # flat and apart: closer than 0.1 the layers flicker in the game
 # ---- walking: added to standing. STEP goes by the distance, so the feet don't slide; the head stays behind and comes after, as with every walking bird
 STEP = "variable.step"
 def leg(s, at):
