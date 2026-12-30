@@ -1,0 +1,246 @@
+{
+ "format_version": "1.10.0",
+ "animation_controllers": {
+  "controller.animation.mcrpg.strawjack.wake": {
+   "initial_state": "still",
+   "states": {
+    "still": {
+     "animations": [
+      "still"
+     ],
+     "transitions": [
+      {
+       "waking": "query.property('mcrpg:state') == 1.0 && query.is_alive"
+      },
+      {
+       "awake": "query.property('mcrpg:state') > 1.0 || !query.is_alive"
+      }
+     ]
+    },
+    "waking": {
+     "animations": [
+      "wake"
+     ],
+     "transitions": [
+      {
+       "awake": "query.all_animations_finished || query.property('mcrpg:state') != 1.0 || !query.is_alive"
+      }
+     ],
+     "blend_transition": 0.12
+    },
+    "awake": {
+     "transitions": [
+      {
+       "still": "query.property('mcrpg:state') == 0.0 && query.is_alive"
+      }
+     ],
+     "blend_transition": 0.3
+    }
+   }
+  },
+  "controller.animation.mcrpg.strawjack.stab": {
+   "initial_state": "default",
+   "states": {
+    "default": {
+     "transitions": [
+      {
+       "playing": "query.property('mcrpg:state') == 8.0 && query.is_alive"
+      }
+     ],
+     "blend_transition": 0.05
+    },
+    "playing": {
+     "animations": [
+      "stab"
+     ],
+     "transitions": [
+      {
+       "done": "query.all_animations_finished || !query.is_alive"
+      },
+      {
+       "default": "!(query.property('mcrpg:state') == 8.0)"
+      }
+     ],
+     "blend_transition": 0.08
+    },
+    "done": {
+     "transitions": [
+      {
+       "default": "!(query.property('mcrpg:state') == 8.0)"
+      }
+     ]
+    }
+   }
+  },
+  "controller.animation.mcrpg.strawjack.throw": {
+   "initial_state": "default",
+   "states": {
+    "default": {
+     "transitions": [
+      {
+       "playing": "query.property('mcrpg:state') == 4.0 && query.is_alive"
+      }
+     ],
+     "blend_transition": 0.05
+    },
+    "playing": {
+     "animations": [
+      "throw"
+     ],
+     "transitions": [
+      {
+       "done": "query.all_animations_finished || !query.is_alive"
+      },
+      {
+       "default": "!(query.property('mcrpg:state') == 4.0)"
+      }
+     ],
+     "blend_transition": 0.08
+    },
+    "done": {
+     "transitions": [
+      {
+       "default": "!(query.property('mcrpg:state') == 4.0)"
+      }
+     ]
+    }
+   }
+  },
+  "controller.animation.mcrpg.strawjack.spin": {
+   "initial_state": "default",
+   "states": {
+    "default": {
+     "transitions": [
+      {
+       "playing": "query.property('mcrpg:state') == 5.0 && query.is_alive"
+      }
+     ],
+     "blend_transition": 0.05
+    },
+    "playing": {
+     "animations": [
+      "spin"
+     ],
+     "transitions": [
+      {
+       "done": "query.all_animations_finished || !query.is_alive"
+      },
+      {
+       "default": "!(query.property('mcrpg:state') == 5.0)"
+      }
+     ],
+     "blend_transition": 0.08
+    },
+    "done": {
+     "transitions": [
+      {
+       "default": "!(query.property('mcrpg:state') == 5.0)"
+      }
+     ]
+    }
+   }
+  },
+  "controller.animation.mcrpg.strawjack.volley": {
+   "initial_state": "default",
+   "states": {
+    "default": {
+     "transitions": [
+      {
+       "playing": "query.property('mcrpg:state') == 6.0 && query.is_alive"
+      }
+     ],
+     "blend_transition": 0.05
+    },
+    "playing": {
+     "animations": [
+      "volley"
+     ],
+     "transitions": [
+      {
+       "done": "query.all_animations_finished || !query.is_alive"
+      },
+      {
+       "default": "!(query.property('mcrpg:state') == 6.0)"
+      }
+     ],
+     "blend_transition": 0.08
+    },
+    "done": {
+     "transitions": [
+      {
+       "default": "!(query.property('mcrpg:state') == 6.0)"
+      }
+     ]
+    }
+   }
+  },
+  "controller.animation.mcrpg.strawjack.slam": {
+   "initial_state": "default",
+   "states": {
+    "default": {
+     "transitions": [
+      {
+       "playing": "query.property('mcrpg:state') == 7.0 && query.is_alive"
+      }
+     ],
+     "blend_transition": 0.05
+    },
+    "playing": {
+     "animations": [
+      "slam"
+     ],
+     "transitions": [
+      {
+       "done": "query.all_animations_finished || !query.is_alive"
+      },
+      {
+       "default": "!(query.property('mcrpg:state') == 7.0)"
+      }
+     ],
+     "blend_transition": 0.08
+    },
+    "done": {
+     "transitions": [
+      {
+       "default": "!(query.property('mcrpg:state') == 7.0)"
+      }
+     ]
+    }
+   }
+  },
+  "controller.animation.mcrpg.strawjack.land": {
+   "initial_state": "default",
+   "states": {
+    "default": {
+     "transitions": [
+      {
+       "playing": "query.property('mcrpg:state') == 3.0 && query.is_alive"
+      }
+     ],
+     "blend_transition": 0.05
+    },
+    "playing": {
+     "animations": [
+      "land"
+     ],
+     "transitions": [
+      {
+       "done": "query.all_animations_finished || !query.is_alive"
+      },
+      {
+       "default": "!(query.property('mcrpg:state') == 3.0)"
+      }
+     ],
+     "blend_transition": 0.08
+    },
+    "done": {
+     "transitions": [
+      {
+       "default": "!(query.property('mcrpg:state') == 3.0)"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

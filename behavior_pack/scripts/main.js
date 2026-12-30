@@ -17,6 +17,10 @@ import "./food/carcass.js";     // what animals leave behind
 import "./food/crops.js";       // the seven crops, and seeds in grass
 import "./food/eating.js";      // 0.31.0: what a meal gives when you eat it
 import "./food/counter.js";     // the Kitchen Counter: a furnace with four slots
+// 0.55.0: Old Strawjack (a mini boss), the wild crow and the pitchfork he drops
+import "./mobs/strawjack.js";
+import "./mobs/crow.js";
+import "./mobs/pitchfork.js";
 import "./skills/index.js";   // 0.30.0: side skills, learning scrolls and the Scribing Desk
 import { everySecond, everyTick } from "./events/loops.js";
 import { startHudLoop } from "./engine/hud.js";

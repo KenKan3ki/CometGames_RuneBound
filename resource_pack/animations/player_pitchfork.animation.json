@@ -1,0 +1,158 @@
+{
+ "format_version": "1.10.0",
+ "animations": {
+  "animation.humanoid.melee_spear_hold": {
+   "loop": true,
+   "bones": {
+    "rightarm": {
+     "rotation": [
+      "query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:pitchfork') ? (-79.698 - this) : (v.tp_melee_spear_base_arm_rotation_x + q.target_x_rotation - q.is_sneaking * 27.0 - this)",
+      "query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:pitchfork') ? (-18.241 - this) : (math.clamp(q.target_y_rotation, -60.0, 45.0) - this)",
+      "query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:pitchfork') ? (-1.157 - this) : (0.0)"
+     ]
+    },
+    "leftarm": {
+     "rotation": [
+      "query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:pitchfork') ? (-22.48 - this) : (0.0)",
+      "query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:pitchfork') ? (32.606 - this) : (0.0)",
+      "query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:pitchfork') ? (6.767 - this) : (0.0)"
+     ]
+    },
+    "rightitem": {
+     "position": [
+      "query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:pitchfork') ? (0.0) : (0.0)",
+      "query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:pitchfork') ? (-2.0) : (-1.5)",
+      "query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:pitchfork') ? (-1.0) : (-1.5)"
+     ],
+     "rotation": [
+      "query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:pitchfork') ? (37.462) : (0.0)",
+      "query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:pitchfork') ? (30.482) : (0.0)",
+      "query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:pitchfork') ? (42.157) : (0.0)"
+     ]
+    }
+   }
+  },
+  "animation.player.melee_spear_attack": {
+   "loop": true,
+   "bones": {
+    "rightarm": {
+     "rotation": [
+      "query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:pitchfork') ? (-79.698 + (math.hermite_blend(math.clamp((v.attack_time - 0.0000) * 7.0000, 0.0, 1.0)) - math.hermite_blend(math.clamp((v.attack_time - 0.5143) * 2.0588, 0.0, 1.0))) * 29.383 + (math.pow(math.clamp((v.attack_time - 0.1429) * 4.6667, 0.0, 1.0), 2.0) - math.hermite_blend(math.clamp((v.attack_time - 0.5143) * 2.0588, 0.0, 1.0))) * -15.315 - this) : (v.tp_melee_spear_base_arm_rotation_x + q.target_x_rotation - q.is_sneaking * 27.0 - this + v.tp_melee_spear_attack_arm_rotation_x)",
+      "query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:pitchfork') ? (-18.241 + (math.hermite_blend(math.clamp((v.attack_time - 0.0000) * 7.0000, 0.0, 1.0)) - math.hermite_blend(math.clamp((v.attack_time - 0.5143) * 2.0588, 0.0, 1.0))) * -14.562 + (math.pow(math.clamp((v.attack_time - 0.1429) * 4.6667, 0.0, 1.0), 2.0) - math.hermite_blend(math.clamp((v.attack_time - 0.5143) * 2.0588, 0.0, 1.0))) * 9.132 - this) : (math.clamp(q.target_y_rotation, -60.0, 45.0) - this - v.attack_body_rot_y)",
+      "query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:pitchfork') ? (-1.157 + (math.hermite_blend(math.clamp((v.attack_time - 0.0000) * 7.0000, 0.0, 1.0)) - math.hermite_blend(math.clamp((v.attack_time - 0.5143) * 2.0588, 0.0, 1.0))) * -3.417 + (math.pow(math.clamp((v.attack_time - 0.1429) * 4.6667, 0.0, 1.0), 2.0) - math.hermite_blend(math.clamp((v.attack_time - 0.5143) * 2.0588, 0.0, 1.0))) * 1.83 - this) : (0.0)"
+     ]
+    },
+    "leftarm": {
+     "rotation": [
+      "query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:pitchfork') ? (-22.48 + (math.hermite_blend(math.clamp((v.attack_time - 0.0000) * 7.0000, 0.0, 1.0)) - math.hermite_blend(math.clamp((v.attack_time - 0.5143) * 2.0588, 0.0, 1.0))) * -14.698 + (math.pow(math.clamp((v.attack_time - 0.1429) * 4.6667, 0.0, 1.0), 2.0) - math.hermite_blend(math.clamp((v.attack_time - 0.5143) * 2.0588, 0.0, 1.0))) * -21.519 - this) : (0.0)",
+      "query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:pitchfork') ? (32.606 + (math.hermite_blend(math.clamp((v.attack_time - 0.0000) * 7.0000, 0.0, 1.0)) - math.hermite_blend(math.clamp((v.attack_time - 0.5143) * 2.0588, 0.0, 1.0))) * 41.752 + (math.pow(math.clamp((v.attack_time - 0.1429) * 4.6667, 0.0, 1.0), 2.0) - math.hermite_blend(math.clamp((v.attack_time - 0.5143) * 2.0588, 0.0, 1.0))) * -4.85 - this) : (0.0)",
+      "query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:pitchfork') ? (6.767 + (math.hermite_blend(math.clamp((v.attack_time - 0.0000) * 7.0000, 0.0, 1.0)) - math.hermite_blend(math.clamp((v.attack_time - 0.5143) * 2.0588, 0.0, 1.0))) * 8.066 + (math.pow(math.clamp((v.attack_time - 0.1429) * 4.6667, 0.0, 1.0), 2.0) - math.hermite_blend(math.clamp((v.attack_time - 0.5143) * 2.0588, 0.0, 1.0))) * -7.341 - this) : (0.0)"
+     ]
+    },
+    "rightitem": {
+     "position": [
+      "query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:pitchfork') ? (0.0 + (math.hermite_blend(math.clamp((v.attack_time - 0.0000) * 7.0000, 0.0, 1.0)) - math.hermite_blend(math.clamp((v.attack_time - 0.5143) * 2.0588, 0.0, 1.0))) * -0.539 + (math.pow(math.clamp((v.attack_time - 0.1429) * 4.6667, 0.0, 1.0), 2.0) - math.hermite_blend(math.clamp((v.attack_time - 0.5143) * 2.0588, 0.0, 1.0))) * -3.011) : (0.0)",
+      "query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:pitchfork') ? (-2.0 + (math.hermite_blend(math.clamp((v.attack_time - 0.0000) * 7.0000, 0.0, 1.0)) - math.hermite_blend(math.clamp((v.attack_time - 0.5143) * 2.0588, 0.0, 1.0))) * -0.621 + (math.pow(math.clamp((v.attack_time - 0.1429) * 4.6667, 0.0, 1.0), 2.0) - math.hermite_blend(math.clamp((v.attack_time - 0.5143) * 2.0588, 0.0, 1.0))) * -6.457) : (-1.5)",
+      "query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:pitchfork') ? (-1.0 + (math.hermite_blend(math.clamp((v.attack_time - 0.0000) * 7.0000, 0.0, 1.0)) - math.hermite_blend(math.clamp((v.attack_time - 0.5143) * 2.0588, 0.0, 1.0))) * -0.569 + (math.pow(math.clamp((v.attack_time - 0.1429) * 4.6667, 0.0, 1.0), 2.0) - math.hermite_blend(math.clamp((v.attack_time - 0.5143) * 2.0588, 0.0, 1.0))) * -2.968) : (-1.5)"
+     ],
+     "rotation": [
+      "query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:pitchfork') ? (37.462 + (math.hermite_blend(math.clamp((v.attack_time - 0.0000) * 7.0000, 0.0, 1.0)) - math.hermite_blend(math.clamp((v.attack_time - 0.5143) * 2.0588, 0.0, 1.0))) * -63.952 + (math.pow(math.clamp((v.attack_time - 0.1429) * 4.6667, 0.0, 1.0), 2.0) - math.hermite_blend(math.clamp((v.attack_time - 0.5143) * 2.0588, 0.0, 1.0))) * 9.346) : (v.tp_melee_spear_attack_item_rotation_x)",
+      "query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:pitchfork') ? (30.482 + (math.hermite_blend(math.clamp((v.attack_time - 0.0000) * 7.0000, 0.0, 1.0)) - math.hermite_blend(math.clamp((v.attack_time - 0.5143) * 2.0588, 0.0, 1.0))) * 20.027 + (math.pow(math.clamp((v.attack_time - 0.1429) * 4.6667, 0.0, 1.0), 2.0) - math.hermite_blend(math.clamp((v.attack_time - 0.5143) * 2.0588, 0.0, 1.0))) * 14.223) : (0.0)",
+      "query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:pitchfork') ? (42.157 + (math.hermite_blend(math.clamp((v.attack_time - 0.0000) * 7.0000, 0.0, 1.0)) - math.hermite_blend(math.clamp((v.attack_time - 0.5143) * 2.0588, 0.0, 1.0))) * -124.068 + (math.pow(math.clamp((v.attack_time - 0.1429) * 4.6667, 0.0, 1.0), 2.0) - math.hermite_blend(math.clamp((v.attack_time - 0.5143) * 2.0588, 0.0, 1.0))) * -0.288) : (0.0)"
+     ]
+    },
+    "body": {
+     "rotation": [
+      "query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:pitchfork') ? (0.0) : (0.0)",
+      "query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:pitchfork') ? (0.0) : (v.attack_body_rot_y)",
+      "query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:pitchfork') ? (0.0) : (0.0)"
+     ]
+    }
+   }
+  },
+  "animation.player.first_person.melee_spear_hold": {
+   "loop": true,
+   "override_previous_animation": false,
+   "bones": {
+    "rightarm": {
+     "position": [
+      "query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:pitchfork') ? (16.791 - 13.5) : (0.0)",
+      "query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:pitchfork') ? (-10.746 + 10.0) : (0.0)",
+      "query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:pitchfork') ? (10.243 - 12.0) : (0.0)"
+     ],
+     "rotation": [
+      "query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:pitchfork') ? (131.912 - 95.0) : (0.0)",
+      "query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:pitchfork') ? (4.727 + 45.0) : (0.0)",
+      "query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:pitchfork') ? (-5.232 - 115.0) : (0.0)"
+     ]
+    },
+    "leftarm": {
+     "position": [
+      "query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:pitchfork') ? (-6.16) : (0.0)",
+      "query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:pitchfork') ? (-12.71) : (0.0)",
+      "query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:pitchfork') ? (10.313) : (0.0)"
+     ],
+     "rotation": [
+      "query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:pitchfork') ? (147.498) : (0.0)",
+      "query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:pitchfork') ? (-3.417) : (0.0)",
+      "query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:pitchfork') ? (60.581) : (0.0)"
+     ]
+    },
+    "rightitem": {
+     "position": [
+      "query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:pitchfork') ? (0.0) : (-1.5)",
+      "query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:pitchfork') ? (-2.0) : (2.0)",
+      "query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:pitchfork') ? (0.0 + 1.0) : (3.5)"
+     ],
+     "rotation": [
+      "query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:pitchfork') ? (113.377) : (45.0)",
+      "query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:pitchfork') ? (-52.712) : (55.0)",
+      "query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:pitchfork') ? (-68.03) : (-12.5)"
+     ]
+    }
+   }
+  },
+  "animation.player.first_person.melee_spear_attack": {
+   "loop": true,
+   "override_previous_animation": false,
+   "bones": {
+    "rightarm": {
+     "position": [
+      "query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:pitchfork') ? (16.791 + (math.hermite_blend(math.clamp((v.attack_time - 0.0000) * 7.0000, 0.0, 1.0)) - math.hermite_blend(math.clamp((v.attack_time - 0.5143) * 2.0588, 0.0, 1.0))) * -5.094 + (math.pow(math.clamp((v.attack_time - 0.1429) * 4.6667, 0.0, 1.0), 2.0) - math.hermite_blend(math.clamp((v.attack_time - 0.5143) * 2.0588, 0.0, 1.0))) * -1.883 - 13.5) : (0.0)",
+      "query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:pitchfork') ? (-10.746 + (math.hermite_blend(math.clamp((v.attack_time - 0.0000) * 7.0000, 0.0, 1.0)) - math.hermite_blend(math.clamp((v.attack_time - 0.5143) * 2.0588, 0.0, 1.0))) * -1.603 + (math.pow(math.clamp((v.attack_time - 0.1429) * 4.6667, 0.0, 1.0), 2.0) - math.hermite_blend(math.clamp((v.attack_time - 0.5143) * 2.0588, 0.0, 1.0))) * 3.09 + 10.0) : (0.0)",
+      "query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:pitchfork') ? (10.243 + (math.hermite_blend(math.clamp((v.attack_time - 0.0000) * 7.0000, 0.0, 1.0)) - math.hermite_blend(math.clamp((v.attack_time - 0.5143) * 2.0588, 0.0, 1.0))) * -0.906 + (math.pow(math.clamp((v.attack_time - 0.1429) * 4.6667, 0.0, 1.0), 2.0) - math.hermite_blend(math.clamp((v.attack_time - 0.5143) * 2.0588, 0.0, 1.0))) * 9.312 - 12.0) : (0.0)"
+     ],
+     "rotation": [
+      "query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:pitchfork') ? (131.912 + (math.hermite_blend(math.clamp((v.attack_time - 0.0000) * 7.0000, 0.0, 1.0)) - math.hermite_blend(math.clamp((v.attack_time - 0.5143) * 2.0588, 0.0, 1.0))) * 7.344 + (math.pow(math.clamp((v.attack_time - 0.1429) * 4.6667, 0.0, 1.0), 2.0) - math.hermite_blend(math.clamp((v.attack_time - 0.5143) * 2.0588, 0.0, 1.0))) * -13.363 - 95.0) : (0.0)",
+      "query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:pitchfork') ? (4.727 + (math.hermite_blend(math.clamp((v.attack_time - 0.0000) * 7.0000, 0.0, 1.0)) - math.hermite_blend(math.clamp((v.attack_time - 0.5143) * 2.0588, 0.0, 1.0))) * -0.579 + (math.pow(math.clamp((v.attack_time - 0.1429) * 4.6667, 0.0, 1.0), 2.0) - math.hermite_blend(math.clamp((v.attack_time - 0.5143) * 2.0588, 0.0, 1.0))) * 0.995 + 45.0) : (0.0)",
+      "query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:pitchfork') ? (-5.232 + (math.hermite_blend(math.clamp((v.attack_time - 0.0000) * 7.0000, 0.0, 1.0)) - math.hermite_blend(math.clamp((v.attack_time - 0.5143) * 2.0588, 0.0, 1.0))) * -38.09 + (math.pow(math.clamp((v.attack_time - 0.1429) * 4.6667, 0.0, 1.0), 2.0) - math.hermite_blend(math.clamp((v.attack_time - 0.5143) * 2.0588, 0.0, 1.0))) * 3.912 - 115.0) : (0.0)"
+     ]
+    },
+    "leftarm": {
+     "position": [
+      "query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:pitchfork') ? (-6.16 + (math.hermite_blend(math.clamp((v.attack_time - 0.0000) * 7.0000, 0.0, 1.0)) - math.hermite_blend(math.clamp((v.attack_time - 0.5143) * 2.0588, 0.0, 1.0))) * -4.507 + (math.pow(math.clamp((v.attack_time - 0.1429) * 4.6667, 0.0, 1.0), 2.0) - math.hermite_blend(math.clamp((v.attack_time - 0.5143) * 2.0588, 0.0, 1.0))) * 1.689) : (0.0)",
+      "query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:pitchfork') ? (-12.71 + (math.hermite_blend(math.clamp((v.attack_time - 0.0000) * 7.0000, 0.0, 1.0)) - math.hermite_blend(math.clamp((v.attack_time - 0.5143) * 2.0588, 0.0, 1.0))) * -1.17 + (math.pow(math.clamp((v.attack_time - 0.1429) * 4.6667, 0.0, 1.0), 2.0) - math.hermite_blend(math.clamp((v.attack_time - 0.5143) * 2.0588, 0.0, 1.0))) * 2.57) : (0.0)",
+      "query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:pitchfork') ? (10.313 + (math.hermite_blend(math.clamp((v.attack_time - 0.0000) * 7.0000, 0.0, 1.0)) - math.hermite_blend(math.clamp((v.attack_time - 0.5143) * 2.0588, 0.0, 1.0))) * -5.866 + (math.pow(math.clamp((v.attack_time - 0.1429) * 4.6667, 0.0, 1.0), 2.0) - math.hermite_blend(math.clamp((v.attack_time - 0.5143) * 2.0588, 0.0, 1.0))) * 7.319) : (0.0)"
+     ],
+     "rotation": [
+      "query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:pitchfork') ? (147.498 + (math.hermite_blend(math.clamp((v.attack_time - 0.0000) * 7.0000, 0.0, 1.0)) - math.hermite_blend(math.clamp((v.attack_time - 0.5143) * 2.0588, 0.0, 1.0))) * 16.378 + (math.pow(math.clamp((v.attack_time - 0.1429) * 4.6667, 0.0, 1.0), 2.0) - math.hermite_blend(math.clamp((v.attack_time - 0.5143) * 2.0588, 0.0, 1.0))) * -24.709) : (0.0)",
+      "query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:pitchfork') ? (-3.417 + (math.hermite_blend(math.clamp((v.attack_time - 0.0000) * 7.0000, 0.0, 1.0)) - math.hermite_blend(math.clamp((v.attack_time - 0.5143) * 2.0588, 0.0, 1.0))) * 1.65 + (math.pow(math.clamp((v.attack_time - 0.1429) * 4.6667, 0.0, 1.0), 2.0) - math.hermite_blend(math.clamp((v.attack_time - 0.5143) * 2.0588, 0.0, 1.0))) * -2.388) : (0.0)",
+      "query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:pitchfork') ? (60.581 + (math.hermite_blend(math.clamp((v.attack_time - 0.0000) * 7.0000, 0.0, 1.0)) - math.hermite_blend(math.clamp((v.attack_time - 0.5143) * 2.0588, 0.0, 1.0))) * -6.0 + (math.pow(math.clamp((v.attack_time - 0.1429) * 4.6667, 0.0, 1.0), 2.0) - math.hermite_blend(math.clamp((v.attack_time - 0.5143) * 2.0588, 0.0, 1.0))) * -5.931) : (0.0)"
+     ]
+    },
+    "rightitem": {
+     "position": [
+      "query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:pitchfork') ? (0.0 + (math.hermite_blend(math.clamp((v.attack_time - 0.0000) * 7.0000, 0.0, 1.0)) - math.hermite_blend(math.clamp((v.attack_time - 0.5143) * 2.0588, 0.0, 1.0))) * -0.153 + (math.pow(math.clamp((v.attack_time - 0.1429) * 4.6667, 0.0, 1.0), 2.0) - math.hermite_blend(math.clamp((v.attack_time - 0.5143) * 2.0588, 0.0, 1.0))) * 0.282) : (-1.5 + v.fp_melee_spear_attack_item_position_x)",
+      "query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:pitchfork') ? (-2.0 + (math.hermite_blend(math.clamp((v.attack_time - 0.0000) * 7.0000, 0.0, 1.0)) - math.hermite_blend(math.clamp((v.attack_time - 0.5143) * 2.0588, 0.0, 1.0))) * 2.338 + (math.pow(math.clamp((v.attack_time - 0.1429) * 4.6667, 0.0, 1.0), 2.0) - math.hermite_blend(math.clamp((v.attack_time - 0.5143) * 2.0588, 0.0, 1.0))) * -7.83) : (2.0 + v.fp_melee_spear_attack_item_position_y)",
+      "query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:pitchfork') ? (0.0 + (math.hermite_blend(math.clamp((v.attack_time - 0.0000) * 7.0000, 0.0, 1.0)) - math.hermite_blend(math.clamp((v.attack_time - 0.5143) * 2.0588, 0.0, 1.0))) * 1.874 + (math.pow(math.clamp((v.attack_time - 0.1429) * 4.6667, 0.0, 1.0), 2.0) - math.hermite_blend(math.clamp((v.attack_time - 0.5143) * 2.0588, 0.0, 1.0))) * -4.424 + 1.0) : (3.5 + v.fp_melee_spear_attack_item_position_z)"
+     ],
+     "rotation": [
+      "query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:pitchfork') ? (113.377 + (math.hermite_blend(math.clamp((v.attack_time - 0.0000) * 7.0000, 0.0, 1.0)) - math.hermite_blend(math.clamp((v.attack_time - 0.5143) * 2.0588, 0.0, 1.0))) * -73.842 + (math.pow(math.clamp((v.attack_time - 0.1429) * 4.6667, 0.0, 1.0), 2.0) - math.hermite_blend(math.clamp((v.attack_time - 0.5143) * 2.0588, 0.0, 1.0))) * 14.314) : (45.0)",
+      "query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:pitchfork') ? (-52.712 + (math.hermite_blend(math.clamp((v.attack_time - 0.0000) * 7.0000, 0.0, 1.0)) - math.hermite_blend(math.clamp((v.attack_time - 0.5143) * 2.0588, 0.0, 1.0))) * 16.812 + (math.pow(math.clamp((v.attack_time - 0.1429) * 4.6667, 0.0, 1.0), 2.0) - math.hermite_blend(math.clamp((v.attack_time - 0.5143) * 2.0588, 0.0, 1.0))) * -8.551) : (55.0 + v.fp_melee_spear_attack_item_rotation_y)",
+      "query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:pitchfork') ? (-68.03 + (math.hermite_blend(math.clamp((v.attack_time - 0.0000) * 7.0000, 0.0, 1.0)) - math.hermite_blend(math.clamp((v.attack_time - 0.5143) * 2.0588, 0.0, 1.0))) * 99.675 + (math.pow(math.clamp((v.attack_time - 0.1429) * 4.6667, 0.0, 1.0), 2.0) - math.hermite_blend(math.clamp((v.attack_time - 0.5143) * 2.0588, 0.0, 1.0))) * -5.893) : (-12.5 + v.fp_melee_spear_attack_item_rotation_z)"
+     ]
+    }
+   }
+  }
+ }
+}

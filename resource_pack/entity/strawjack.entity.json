@@ -1,0 +1,98 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "mcrpg:strawjack",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "default": "textures/entity/strawjack",
+    "burning": "textures/entity/strawjack_burning",
+    "empty": "textures/entity/strawjack_empty"
+   },
+   "geometry": {
+    "default": "geometry.mcrpg.strawjack"
+   },
+   "animations": {
+    "base": "animation.mcrpg.strawjack.base",
+    "still": "animation.mcrpg.strawjack.still",
+    "wake": "animation.mcrpg.strawjack.wake",
+    "idle": "animation.mcrpg.strawjack.idle",
+    "hop": "animation.mcrpg.strawjack.hop",
+    "look": "animation.mcrpg.strawjack.look",
+    "stab": "animation.mcrpg.strawjack.stab",
+    "throw": "animation.mcrpg.strawjack.throw",
+    "spin": "animation.mcrpg.strawjack.spin",
+    "volley": "animation.mcrpg.strawjack.volley",
+    "slam": "animation.mcrpg.strawjack.slam",
+    "vanish": "animation.mcrpg.strawjack.vanish",
+    "land": "animation.mcrpg.strawjack.land",
+    "hurt": "animation.mcrpg.strawjack.hurt",
+    "die": "animation.mcrpg.strawjack.die",
+    "rage": "animation.mcrpg.strawjack.rage",
+    "wake_controller": "controller.animation.mcrpg.strawjack.wake",
+    "stab_controller": "controller.animation.mcrpg.strawjack.stab",
+    "throw_controller": "controller.animation.mcrpg.strawjack.throw",
+    "spin_controller": "controller.animation.mcrpg.strawjack.spin",
+    "volley_controller": "controller.animation.mcrpg.strawjack.volley",
+    "slam_controller": "controller.animation.mcrpg.strawjack.slam",
+    "land_controller": "controller.animation.mcrpg.strawjack.land"
+   },
+   "scripts": {
+    "initialize": [
+     "variable.spread = 0.0;",
+     "variable.gone = 0.0;",
+     "variable.fetching = 0.0;",
+     "variable.up = 0.0;",
+     "variable.rage = 0.0;"
+    ],
+    "pre_animation": [
+     "variable.spread = math.clamp(variable.spread + ((query.property('mcrpg:state') == 2.0 && query.is_alive) ? 2.0 : -1.6) * query.delta_time, 0.0, 1.0);",
+     "variable.gone = query.is_alive ? 0.0 : 1.0;",
+     "variable.fetching = query.property('mcrpg:state') == 4.0 ? 1.0 : 0.0;",
+     "variable.up = math.clamp(variable.up + ((query.property('mcrpg:state') == 0.0 || query.property('mcrpg:state') >= 2.0 || !query.is_alive) ? -7.0 : 3.0) * query.delta_time, 0.0, 1.0);",
+     "variable.rage = math.clamp(variable.rage + ((query.is_on_fire && query.is_alive) ? 4.0 : -2.0) * query.delta_time, 0.0, 1.0);"
+    ],
+    "animate": [
+     "base",
+     {
+      "idle": "variable.up"
+     },
+     {
+      "hop": "variable.up * math.min(1.0, query.modified_move_speed * 3.0)"
+     },
+     {
+      "look": "variable.up"
+     },
+     {
+      "rage": "variable.rage * (query.property('mcrpg:state') == 0.0 ? 0.0 : 1.0)"
+     },
+     "wake_controller",
+     "stab_controller",
+     "throw_controller",
+     "spin_controller",
+     "volley_controller",
+     "slam_controller",
+     "land_controller",
+     {
+      "vanish": "variable.spread > 0.0 ? 1.0 : 0.0"
+     },
+     {
+      "hurt": "math.min(1.0, query.hurt_time * 0.12)"
+     },
+     {
+      "die": "query.is_alive ? 0.0 : 1.0"
+     }
+    ]
+   },
+   "render_controllers": [
+    "controller.render.mcrpg.strawjack"
+   ],
+   "spawn_egg": {
+    "base_color": "#7c3126",
+    "overlay_color": "#d3b981"
+   }
+  }
+ }
+}

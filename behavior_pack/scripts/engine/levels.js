@@ -38,6 +38,7 @@ export const masteryNeed = (m) => Math.round(needFor(MAX_LEVEL) * (1 + 0.1 * m))
 const BOSS_XP = {
   "minecraft:elder_guardian": 600, "minecraft:ender_dragon": 3000, "minecraft:wither": 2500, "minecraft:warden": 4000,
   "minecraft:breeze": 120, "minecraft:evoker": 60, "minecraft:ravager": 80, "minecraft:piglin_brute": 50,
+  "mcrpg:strawjack": 150,   // 0.55.0: a mini boss for level 5, more than half a level there
 };
 
 const GATES_KEY = "mcrpg:gates", SEEN_KEY = "mcrpg:seen", PROG_KEY = "mcrpg:prog";

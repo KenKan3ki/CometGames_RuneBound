@@ -165,12 +165,13 @@ export const RELICS = {
   [`${NAMESPACE}:frostbite_axe`]:  { name: "Frostbite Axe", tool: "axe", gear: { slots: 6, seals: 2 }, hit: { effect: ["slowness", 60, 1] }, rule: "Hits slow mobs for 3 seconds." },
   [`${NAMESPACE}:bone_maul`]:      { name: "Bone Maul", tool: "mace", gear: { slots: 6, seals: 2 }, hit: { effect: ["weakness", 60, 0] }, rule: "Hits weaken mobs for 3 seconds." },
   [`${NAMESPACE}:dawnhammer`]:     { name: "Dawnhammer", tool: "mace", gear: { slots: 6, seals: 2 }, hit: { undead: 4 }, rule: "Hits deal 2 more hearts to undead." },
+  [`${NAMESPACE}:strawjack_pitchfork`]: { name: "Strawjack's Pitchfork", tool: "sword", gear: { slots: 6, seals: 2 }, crow: { chance: 0.25, damage: 3 }, rule: "One hit in four sends a crow at the mob for 1.5 hearts." },   // 0.55.0: mobs/pitchfork.js
   [`${NAMESPACE}:umbral_chakram`]: { name: "Umbral Chakram", tool: "dagger", gear: { slots: 6, seals: 2 } },
 };
 
 /** 0.19.0: real mobs of this add-on. Everything else called mcrpg:... is a skill's model, a bolt or a helper, which
  *  gives no XP, combo points or souls. Add a new enemy here or the classes will ignore it. */
-export const MOBS = new Set([`${NAMESPACE}:dunelatch`, `${NAMESPACE}:scorchmaw`]);
+export const MOBS = new Set([`${NAMESPACE}:dunelatch`, `${NAMESPACE}:scorchmaw`, `${NAMESPACE}:strawjack`, `${NAMESPACE}:crow`]);
 export const isHelper = (typeId) => !!typeId?.startsWith(`${NAMESPACE}:`) && !MOBS.has(typeId);
 
 export const GEAR_TIERS = [

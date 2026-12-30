@@ -1,0 +1,24 @@
+{
+ "format_version": "1.10.0",
+ "animations": {
+  "animation.mcrpg.held_pitchfork.held": {
+   "loop": true,
+   "bones": {
+    "held": {
+     "position": [
+      0,
+      24,
+      0
+     ]
+    },
+    "model": {
+     "position": [
+      0,
+      0,
+      -27.577
+     ]
+    }
+   }
+  }
+ }
+}

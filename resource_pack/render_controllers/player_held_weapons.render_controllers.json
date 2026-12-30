@@ -16,16 +16,16 @@
      "*": false
     },
     {
-     "rightArm": "query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:two_handed') || query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:reverse_grip') || (query.get_equipped_item_name(0, 1) == '' || (v.mainhand_map_or_photo ?? 0.0))"
+     "rightArm": "query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:pitchfork') || query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:two_handed') || query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:reverse_grip') || (query.get_equipped_item_name(0, 1) == '' || (v.mainhand_map_or_photo ?? 0.0))"
     },
     {
-     "rightSleeve": "query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:two_handed') || query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:reverse_grip') || (query.get_equipped_item_name(0, 1) == '' || (v.mainhand_map_or_photo ?? 0.0))"
+     "rightSleeve": "query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:pitchfork') || query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:two_handed') || query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:reverse_grip') || (query.get_equipped_item_name(0, 1) == '' || (v.mainhand_map_or_photo ?? 0.0))"
     },
     {
-     "leftArm": "query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:two_handed') || (!(query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:cast_wand', 'mcrpg:cast_sceptre', 'mcrpg:cast_staff', 'mcrpg:cast_guitar', 'mcrpg:cast_flute', 'mcrpg:cast_drum', 'mcrpg:cast_harp', 'mcrpg:cast_horn', 'mcrpg:cast_book', 'mcrpg:cast_censer', 'mcrpg:cast_bell')) && ((v.two_handed_map ?? 0.0) || (!query.item_is_charged && ((v.offhand_map_or_photo ?? 0.0) || (variable.item_use_normalized > 0 && variable.item_use_normalized < 1.0)))))"
+     "leftArm": "query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:pitchfork') || query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:two_handed') || (!(query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:cast_wand', 'mcrpg:cast_sceptre', 'mcrpg:cast_staff', 'mcrpg:cast_guitar', 'mcrpg:cast_flute', 'mcrpg:cast_drum', 'mcrpg:cast_harp', 'mcrpg:cast_horn', 'mcrpg:cast_book', 'mcrpg:cast_censer', 'mcrpg:cast_bell')) && ((v.two_handed_map ?? 0.0) || (!query.item_is_charged && ((v.offhand_map_or_photo ?? 0.0) || (variable.item_use_normalized > 0 && variable.item_use_normalized < 1.0)))))"
     },
     {
-     "leftSleeve": "query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:two_handed') || (!(query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:cast_wand', 'mcrpg:cast_sceptre', 'mcrpg:cast_staff', 'mcrpg:cast_guitar', 'mcrpg:cast_flute', 'mcrpg:cast_drum', 'mcrpg:cast_harp', 'mcrpg:cast_horn', 'mcrpg:cast_book', 'mcrpg:cast_censer', 'mcrpg:cast_bell')) && ((v.two_handed_map ?? 0.0) || (!query.item_is_charged && ((v.offhand_map_or_photo ?? 0.0) || (variable.item_use_normalized > 0 && variable.item_use_normalized < 1.0)))))"
+     "leftSleeve": "query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:pitchfork') || query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:two_handed') || (!(query.equipped_item_any_tag('slot.weapon.mainhand', 'mcrpg:cast_wand', 'mcrpg:cast_sceptre', 'mcrpg:cast_staff', 'mcrpg:cast_guitar', 'mcrpg:cast_flute', 'mcrpg:cast_drum', 'mcrpg:cast_harp', 'mcrpg:cast_horn', 'mcrpg:cast_book', 'mcrpg:cast_censer', 'mcrpg:cast_bell')) && ((v.two_handed_map ?? 0.0) || (!query.item_is_charged && ((v.offhand_map_or_photo ?? 0.0) || (variable.item_use_normalized > 0 && variable.item_use_normalized < 1.0)))))"
     }
    ]
   }

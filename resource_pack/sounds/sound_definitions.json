@@ -1,0 +1,30 @@
+{
+ "format_version": "1.20.20",
+ "sound_definitions": {
+  "mcrpg.crow.caw": {
+   "category": "neutral",
+   "sounds": [
+    {
+     "name": "sounds/mob/parrot/hurt1",
+     "pitch": 0.52,
+     "volume": 0.7
+    },
+    {
+     "name": "sounds/mob/parrot/hurt1",
+     "pitch": 0.58,
+     "volume": 0.7
+    },
+    {
+     "name": "sounds/mob/parrot/hurt2",
+     "pitch": 0.52,
+     "volume": 0.7
+    },
+    {
+     "name": "sounds/mob/parrot/hurt2",
+     "pitch": 0.58,
+     "volume": 0.7
+    }
+   ]
+  }
+ }
+}

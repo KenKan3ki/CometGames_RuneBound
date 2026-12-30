@@ -1,0 +1,109 @@
+{
+ "format_version": "1.10.0",
+ "animation_controllers": {
+  "controller.animation.mcrpg.crow.caw": {
+   "initial_state": "quiet",
+   "states": {
+    "quiet": {
+     "transitions": [
+      {
+       "calling": "query.is_alive && variable.sleep < 0.1 && math.sin(query.life_time * 17.0 + variable.own) > 0.985"
+      }
+     ]
+    },
+    "calling": {
+     "animations": [
+      "caw"
+     ],
+     "transitions": [
+      {
+       "done": "query.all_animations_finished"
+      }
+     ],
+     "blend_transition": 0.1
+    },
+    "done": {
+     "transitions": [
+      {
+       "quiet": "math.sin(query.life_time * 17.0 + variable.own) < 0.0"
+      }
+     ]
+    }
+   }
+  },
+  "controller.animation.mcrpg.crow.air": {
+   "initial_state": "ground",
+   "states": {
+    "ground": {
+     "transitions": [
+      {
+       "off": "!query.is_on_ground && variable.air > 0.3 && query.is_alive"
+      }
+     ]
+    },
+    "off": {
+     "animations": [
+      "off"
+     ],
+     "transitions": [
+      {
+       "air": "query.all_animations_finished"
+      }
+     ],
+     "blend_transition": 0.12
+    },
+    "air": {
+     "transitions": [
+      {
+       "down": "query.is_on_ground && query.is_alive"
+      }
+     ]
+    },
+    "down": {
+     "animations": [
+      "down"
+     ],
+     "transitions": [
+      {
+       "ground": "query.all_animations_finished"
+      },
+      {
+       "ground": "!query.is_alive"
+      }
+     ],
+     "blend_transition": 0.15
+    }
+   }
+  },
+  "controller.animation.mcrpg.crow.shake": {
+   "initial_state": "calm",
+   "states": {
+    "calm": {
+     "transitions": [
+      {
+       "shaking": "query.is_on_ground && query.is_alive && variable.sleep < 0.1 && math.sin(query.life_time * 13.0 + variable.own * 2.0) > 0.985"
+      }
+     ]
+    },
+    "shaking": {
+     "animations": [
+      "shake"
+     ],
+     "transitions": [
+      {
+       "done": "query.all_animations_finished || !query.is_on_ground"
+      }
+     ],
+     "blend_transition": 0.1
+    },
+    "done": {
+     "transitions": [
+      {
+       "calm": "math.sin(query.life_time * 13.0 + variable.own * 2.0) < 0.0"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

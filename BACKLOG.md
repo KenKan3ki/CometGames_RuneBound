@@ -1,6 +1,6 @@
 # Runebound backlog
 
-Up to date for version 0.54.0. This is the only backlog: every session reads and changes it here.
+Up to date for version 0.55.0. This is the only backlog: every session reads and changes it here.
 
 **How to update it:** pull first, then move or edit the row in the same commit as the work. John decides the order, and nothing gets built from here until he says so. New ideas from him go under Next. Numbers in brackets are the version's note in `docs/notes/`.
 
@@ -50,7 +50,6 @@ Not in this repo: the mob, armor and item skill. John's other session has those 
 
 | Importance | Item | What goes wrong | Smallest fix |
 | --- | --- | --- | --- |
-| **Medium** | The skill's preview can load the wrong model | It accepts any model whose name starts the same: `wisp` can load `wisp_bolt` (`scripts/simulate.py`) | Compare the exact name |
 | **Low** | The skill's motion check gives false alarms | It counts flat smoke as a solid part and reports turns too big (`scripts/anim_tool.py` check). It no longer misses clipping: the skill has a check for that since v25 | Leave out flat sheets and measure the real turn |
 | **Low** | The same helper code exists two or three times | Older examples have their own copies, so a fix in one doesn't reach the others | Import them from the skill's `scripts/` folder |
 
@@ -59,7 +58,7 @@ Not in this repo: the mob, armor and item skill. John's other session has those 
 | Item | What John asked for |
 | --- | --- |
 | Dungeon generator | Goes inside the Bedrock Painter app, not this repo. On hold until John says so |
-| Mini bosses | On hold until John brings them up: "I'm having claude code make a model for a straw jack. dont worry about the mini bosses for now". That model is made in another session of his, so don't draw it here. It's likely the first mini boss, but he hasn't said so. "One of my friend Is currently making bosses that go after the last sigil. but I would also like mini bosses". So the bosses after level 50 come from his friend, and our Runebinder idea is dropped. Ours are the mini bosses. **Decided:** you find them in the world and can also call them, "both since we will also be making a custom server with a custom adventure to follow". So for that server they should also be placeable by hand or with a command. **Suggested, no objection so far:** five optional ones (levels 5, 15, 25, 35 and 45), a fight of 2 to 4 minutes you can do alone, with two or three moves to learn and dodge, and each always drops a Worn Scroll and sometimes something only it has |
+| Mini bosses, the other four | The first one is in: Old Strawjack, level 5 (0.55.0). The rest wait until John brings them up. "One of my friend Is currently making bosses that go after the last sigil. but I would also like mini bosses". So the bosses after level 50 come from his friend, and our Runebinder idea is dropped. Ours are the mini bosses. **Decided:** you find them in the world and can also call them, "both since we will also be making a custom server with a custom adventure to follow". So for that server they should also be placeable by hand or with a command. **Suggested, no objection so far:** five optional ones (level 5 is done; 15, 25, 35 and 45 are left), a fight of 2 to 4 minutes you can do alone, with two or three moves to learn and dodge, and each always drops a Worn Scroll and sometimes something only it has |
 
 ## Built, to try in game
 
@@ -73,6 +72,9 @@ The tests pass for all of these, but only John can say if they work in Minecraft
 | Scrolls | Around 30 for every class: all 300 are in, 30 per class (0.26.0 to 0.48.0) | If the new models of 0.46.0 show and move right |
 | Trinkets | Six new ones, "Yes, all on charges", and found in chests: "trinkets shouldnt be craftable" (0.49.0) | If the charge bar shows on phone and TV and the item stays still when a charge comes back, how the Vine Hook pulls, if the Echo Bell's marks show on walls, and if you see and breathe under water with the Tide Pearl |
 | The Ranger's hawk | It grows with your Ranger level like the summons, and beats a zombie at every stage: 14 hearts and 2.5 a hit at first, 42 and about 10 at level 41 (0.52.0) | If a hawk he already had gets stronger too, and if it stays that way after he closes and reopens the world |
+| Old Strawjack | "add it to runebound": the scarecrow mini boss, found at night in plains or called with a pumpkin on a hay bale (0.55.0) | The fight itself worked in his test pack. With Runebound: if it is a good fight at level 5 with scrolls and seals, and if he drops the Worn Scroll |
+| Strawjack's Pitchfork | Held in both hands like the scythe, jabs like the spear, sends crows (0.55.0) | If it still looks right with Runebound on, if scrolls on Hit a mob and combos go off with the jab, and if the scythe and the others still look the same |
+| Wild crows | Flee, warn of monsters, steal shiny things, remember who feeds them, circle over your last death (0.55.0) | Feeding (hearts or smoke), gifts, theft and the circling. Fear and flight worked in his test pack |
 | Main and sub scrolls, for the Mage | The first scroll on a button is the main one, up to three more go off where it lands, at half power and half price. On armor, all scrolls on one trigger go off together (0.54.0) | If it feels better and the bar lasts, if the subs go off soon enough and he can see them, and if armor going off all at once but less often is better |
 | Level 1 | "Yes, at level 1": new Clerics also start with Mend, new Necromancers with Raise Dead (0.54.0) | If a new Necromancer manages with Raise Dead, which needs a fresh kill |
 | How weapons look in your hand | "yes, fix them all and show me": wand, sceptre, staff and daggers are turned like Minecraft's own sword in first person (0.54.0) | How they look in your hand on the phone and on the PS5 |

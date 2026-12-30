@@ -14,9 +14,9 @@ import { gain } from "./side.js";
 
 export const WORN_SCROLL = "mcrpg:worn_scroll", PARCHMENT = "mcrpg:parchment";
 const AHEAD = 5, STUDY_XP = 250;
-/** Mob -> chance. The five gate bosses always, witches and evokers now and then, when a player (or their summon) kills them. */
+/** Mob -> chance. The five gate bosses and Old Strawjack always, witches and evokers now and then, when a player (or their summon) kills them. */
 const BOSSES = new Set(["minecraft:breeze", "minecraft:elder_guardian", "minecraft:ender_dragon", "minecraft:wither", "minecraft:warden"]);
-const CHANCE = { "minecraft:witch": 0.05, "minecraft:evocation_illager": 0.05, "minecraft:evoker": 0.05 };
+const CHANCE = { "mcrpg:strawjack": 1, "minecraft:witch": 0.05, "minecraft:evocation_illager": 0.05, "minecraft:evoker": 0.05 };
 
 export function studyWorn(player) {
   const cls = classOf(player);

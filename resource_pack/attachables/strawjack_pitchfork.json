@@ -1,0 +1,30 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:attachable": {
+  "description": {
+   "identifier": "mcrpg:strawjack_pitchfork",
+   "materials": {
+    "default": "entity_alphatest",
+    "enchanted": "entity_alphatest_glint"
+   },
+   "textures": {
+    "default": "textures/entity/held/strawjack_pitchfork",
+    "enchanted": "textures/misc/enchanted_item_glint"
+   },
+   "geometry": {
+    "default": "geometry.mcrpg.held_pitchfork"
+   },
+   "animations": {
+    "held": "animation.mcrpg.held_pitchfork.held"
+   },
+   "scripts": {
+    "animate": [
+     "held"
+    ]
+   },
+   "render_controllers": [
+    "controller.render.item_default"
+   ]
+  }
+ }
+}

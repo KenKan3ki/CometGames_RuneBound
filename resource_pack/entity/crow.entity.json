@@ -1,0 +1,98 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "mcrpg:crow",
+   "materials": {
+    "default": "entity_alphatest"
+   },
+   "textures": {
+    "default": "textures/entity/crow"
+   },
+   "geometry": {
+    "default": "geometry.mcrpg.crow"
+   },
+   "render_controllers": [
+    "controller.render.mcrpg.crow"
+   ],
+   "spawn_egg": {
+    "base_color": "#1e1c2a",
+    "overlay_color": "#4b4a54"
+   },
+   "sound_effects": {
+    "caw": "mcrpg.crow.caw"
+   },
+   "animations": {
+    "show": "animation.mcrpg.crow.show",
+    "shake": "animation.mcrpg.crow.shake",
+    "sleep": "animation.mcrpg.crow.sleep",
+    "off": "animation.mcrpg.crow.off",
+    "down": "animation.mcrpg.crow.down",
+    "steer": "animation.mcrpg.crow.steer",
+    "idle": "animation.mcrpg.crow.idle",
+    "walk": "animation.mcrpg.crow.walk",
+    "fly": "animation.mcrpg.crow.fly",
+    "caw": "animation.mcrpg.crow.caw",
+    "look": "animation.mcrpg.crow.look",
+    "hurt": "animation.mcrpg.crow.hurt",
+    "die": "animation.mcrpg.crow.die",
+    "caw_controller": "controller.animation.mcrpg.crow.caw",
+    "air_controller": "controller.animation.mcrpg.crow.air",
+    "shake_controller": "controller.animation.mcrpg.crow.shake"
+   },
+   "scripts": {
+    "initialize": [
+     "variable.air = 0.0;",
+     "variable.beat = 0.0;",
+     "variable.climb = 0.0;",
+     "variable.sink = 0.0;",
+     "variable.bank = 0.0;",
+     "variable.sleep = 0.0;",
+     "variable.flap = 1.0;",
+     "variable.own = math.random(0.0, 360.0);",
+     "variable.yaw = query.body_y_rotation;"
+    ],
+    "pre_animation": [
+     "variable.air = math.clamp(variable.air + ((!query.is_on_ground && !query.is_riding && query.is_alive) ? 9.0 : -3.6) * query.delta_time, 0.0, 1.0);",
+     "variable.climb = math.lerp(variable.climb, math.clamp(query.vertical_speed * 0.35, 0.0, 1.0), math.min(1.0, query.delta_time * 6.0));",
+     "variable.sink = math.lerp(variable.sink, math.clamp(query.vertical_speed * -0.3, 0.0, 1.0), math.min(1.0, query.delta_time * 6.0));",
+     "variable.bank = math.lerp(variable.bank, math.clamp(math.min_angle(query.body_y_rotation - variable.yaw) / math.max(query.delta_time, 0.001) * -0.22, -38.0, 38.0), math.min(1.0, query.delta_time * 5.0));",
+     "variable.yaw = query.body_y_rotation;",
+     "variable.flap = math.clamp(variable.flap + ((variable.climb < 0.2 && (variable.sink > 0.35 || math.sin(query.life_time * 70.0 + variable.own) > 0.55)) ? -4.0 : 5.0) * query.delta_time, 0.0, 1.0);",
+     "variable.beat = math.mod(variable.beat + query.delta_time * (500.0 + 700.0 * variable.flap + 300.0 * variable.climb), 360.0);",
+     "variable.sleep = math.clamp(variable.sleep + (((query.time_of_day > 0.79 || query.time_of_day < 0.21) && query.is_on_ground && query.is_alive && query.modified_move_speed < 0.05 && query.hurt_time <= 0.0 && math.abs(query.target_y_rotation) < 8.0) ? 0.5 : -4.0) * query.delta_time, 0.0, 1.0);"
+    ],
+    "animate": [
+     "show",
+     {
+      "idle": "(1.0 - variable.air) * (query.is_alive ? 1.0 : 0.0) * (1.0 - math.min(1.0, query.modified_move_speed * 3.0)) * (1.0 - variable.sleep)"
+     },
+     {
+      "walk": "(1.0 - variable.air) * math.min(1.0, query.modified_move_speed * 3.0)"
+     },
+     {
+      "sleep": "variable.sleep * variable.sleep * (3.0 - 2.0 * variable.sleep) * (query.is_alive ? 1.0 : 0.0)"
+     },
+     {
+      "fly": "variable.air"
+     },
+     {
+      "steer": "variable.air"
+     },
+     {
+      "look": "(query.is_alive ? 1.0 : 0.0) * (1.0 - variable.sleep)"
+     },
+     "air_controller",
+     "shake_controller",
+     "caw_controller",
+     {
+      "hurt": "math.min(1.0, query.hurt_time * 0.12)"
+     },
+     {
+      "die": "query.is_alive ? 0.0 : 1.0"
+     }
+    ]
+   }
+  }
+ }
+}

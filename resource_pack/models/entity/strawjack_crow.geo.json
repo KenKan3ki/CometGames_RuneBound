@@ -1,0 +1,214 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.mcrpg.strawjack_crow",
+    "texture_width": 256,
+    "texture_height": 128,
+    "visible_bounds_width": 4,
+    "visible_bounds_height": 3,
+    "visible_bounds_offset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "bones": [
+    {
+     "name": "root",
+     "pivot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "flock0",
+     "pivot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "parent": "root",
+     "cubes": [
+      {
+       "origin": [
+        -1.5,
+        -1.5,
+        -3.0
+       ],
+       "size": [
+        3,
+        3,
+        6
+       ],
+       "uv": [
+        56,
+        69
+       ]
+      },
+      {
+       "origin": [
+        -1.5,
+        -0.6,
+        -5.4
+       ],
+       "size": [
+        3,
+        3,
+        3
+       ],
+       "uv": [
+        126,
+        86
+       ],
+       "inflate": 0.05
+      },
+      {
+       "origin": [
+        -0.5,
+        -0.2,
+        -7.2
+       ],
+       "size": [
+        1,
+        1,
+        2
+       ],
+       "uv": [
+        182,
+        97
+       ],
+       "inflate": 0.1
+      },
+      {
+       "origin": [
+        -1.5,
+        0.4,
+        2.8
+       ],
+       "size": [
+        3,
+        0,
+        4
+       ],
+       "uv": {
+        "up": {
+         "uv": [
+          252,
+          34
+         ],
+         "uv_size": [
+          3,
+          4
+         ]
+        },
+        "down": {
+         "uv": [
+          252,
+          38
+         ],
+         "uv_size": [
+          3,
+          -4
+         ]
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "flock0_l",
+     "pivot": [
+      1.5,
+      1.0,
+      0.0
+     ],
+     "parent": "flock0",
+     "cubes": [
+      {
+       "origin": [
+        1.5,
+        1.0,
+        -2.4
+       ],
+       "size": [
+        8,
+        0,
+        5
+       ],
+       "uv": {
+        "up": {
+         "uv": [
+          98,
+          92
+         ],
+         "uv_size": [
+          8,
+          5
+         ]
+        },
+        "down": {
+         "uv": [
+          98,
+          97
+         ],
+         "uv_size": [
+          8,
+          -5
+         ]
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "flock0_r",
+     "pivot": [
+      -1.5,
+      1.0,
+      0.0
+     ],
+     "parent": "flock0",
+     "cubes": [
+      {
+       "origin": [
+        -9.5,
+        1.0,
+        -2.4
+       ],
+       "size": [
+        8,
+        0,
+        5
+       ],
+       "uv": {
+        "up": {
+         "uv": [
+          106,
+          92
+         ],
+         "uv_size": [
+          8,
+          5
+         ]
+        },
+        "down": {
+         "uv": [
+          106,
+          97
+         ],
+         "uv_size": [
+          8,
+          -5
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

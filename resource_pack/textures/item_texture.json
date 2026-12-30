@@ -524,6 +524,9 @@
     "mcrpg_dawnhammer": {
       "textures": "textures/items/mcrpg_dawnhammer"
     },
+    "mcrpg_strawjack_pitchfork": {
+      "textures": "textures/items/mcrpg_strawjack_pitchfork"
+    },
     "mcrpg_bone_maul": {
       "textures": "textures/items/mcrpg_bone_maul"
     },

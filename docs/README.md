@@ -2,7 +2,7 @@
 Read HANDOFF.md first (rules, state, tests, zipping). What to do next: ../BACKLOG.md. This page only says where the details are: one file per version, notes/<version>.md. A "> Newer" line at the top of a note says what a later version changed.
 
 ## Where the code is (behavior_pack/scripts/)
-main.js only starts things. events/ = what the game tells us. engine/ = classes, casting, hits, screens, HUD, summons. content/ = one file per spell, rune, seal. food/ = Butcher Table, crops, kitchen. skills/ = side skills, learning, Scribing Desk. File by file: 0.23.1.
+main.js only starts things. events/ = what the game tells us. engine/ = classes, casting, hits, screens, HUD, summons. content/ = one file per spell, rune, seal. food/ = Butcher Table, crops, kitchen. mobs/ = Old Strawjack, the crow, his pitchfork. skills/ = side skills, learning, Scribing Desk. File by file: 0.23.1.
 
 ## Being built
 - **The scroll rework** (in: the four kinds, 0.53.0, and main and sub for the Mage, 0.54.0; still to come: Hold on every weapon, hammers and other new weapons): plans/scroll-rework.md. Read it before you touch triggers, casting, scrolls or their pictures.
@@ -12,6 +12,7 @@ main.js only starts things. events/ = what the game tells us. engine/ = classes,
 - **A 3D model for a scroll:** 0.46.0. **A rune:** 0.22.0. **A seal:** 0.23.1, 0.51.0 (damage, wear, falls).
 - **A summon or risen:** 0.47.0 (health and hits), 0.38.0 (shots and reach), 0.43.0 (modes), 0.46.1 (fall damage), 0.48.0 (abilities, a ride), 0.48.1 (a new format_version).
 - **A weapon or armor piece:** 0.21.0 (tags, animations), 0.17.0 and 0.50.0 (set bonuses), 0.45.0 (gear names). **A trigger:** 0.25.0 and 0.45.0.
+- **A mini boss or a mob with a script:** 0.55.0 (mobs/, tools/mobs).
 - **An animal or cut of meat:** 0.33.0, 0.34.0. **A crop:** 0.29.0. **A meal:** 0.35.0. **A side skill:** 0.23.0, 0.30.0.
 - **A block with slots:** 0.31.0, 0.43.1, 0.45.0 and crafting-screens.md. **A book screen:** 0.23.0. **A HUD part or message:** 0.24.0, 0.25.2, 0.27.1 (no variable inside a size or offset list).
 
@@ -23,6 +24,7 @@ main.js only starts things. events/ = what the game tells us. engine/ = classes,
 - **Runes and seals:** 0.22.0 runes; 0.23.1 seals; 0.51.0 12 new seals
 - **Summons and risen:** 0.14.0 four minions, Dunelatch; 0.20.0 13 risen, sending away; 0.20.1 Wisp, Spirit Wolf; 0.38.0 hitting; 0.43.0 modes; 0.46.1 fall damage; 0.47.0 numbers and growth; 0.48.0 John's six; 0.48.1 Sky Manta fix, mana back; 0.52.0 the Ranger's hawk grows
 - **Armor and weapons:** 0.16.0 John's art, ten sets; 0.16.1 scythe size; 0.17.0 set bonuses; 0.18.0 Origami Armory; 0.19.1 John's own build, relics; 0.21.0 held models; 0.50.0 bonuses for John's five sets; 0.54.0 first-person holds and the dagger's swing
+- **Mini bosses and wild mobs:** 0.55.0 Old Strawjack, the crow, the pitchfork
 - **Trinkets:** 0.19.1 the first nine; 0.49.0 charges, six new ones, chests. The pouch and the ones still to come: plans/armor-scrolls-seals-trinkets-runes.md
 - **Book screens:** 0.14.1 old pipeline; 0.15.0 layouts; 0.15.1 spell texts; 0.20.2 the name Grimoire; 0.23.0 lore, stats screen; 0.24.1 Grimoire pages; 0.45.0 Arcane Table
 - **HUD:** 0.15.2 orbs; 0.24.0 character card; 0.25.0 spell row; 0.25.2 touch; 0.27.1 the row's place
