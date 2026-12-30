@@ -5,13 +5,13 @@ Read HANDOFF.md first (rules, state, tests, zipping). What to do next: ../BACKLO
 main.js only starts things. events/ = what the game tells us. engine/ = classes, casting, hits, screens, HUD, summons. content/ = one file per spell, rune, seal. food/ = Butcher Table, crops, kitchen. mobs/ = Old Strawjack, the crow, his pitchfork. skills/ = side skills, learning, Scribing Desk. File by file: 0.23.1.
 
 ## Being built
-- **The scroll rework** (in: the four kinds, 0.53.0, and main and sub for the Mage, 0.54.0; still to come: Hold on every weapon, hammers and other new weapons): plans/scroll-rework.md. Read it before you touch triggers, casting, scrolls or their pictures.
+- **The scroll rework** (in: the four kinds, 0.53.0, main and sub for the Mage, 0.54.0, weapons with Hold and 19 scrolls, 0.55.0; still to come: main and sub for the other nine classes): plans/scroll-rework.md. Read it before you touch triggers, casting, scrolls or their pictures.
 
 ## To add something, open
-- **A scroll:** 0.26.0 (steps, skill_kit.js), 0.22.0 (`shapes`, `does`), 0.24.1 (`stats`), 0.30.0 (how it's learned), 0.37.0 (its test), 0.42.0 (targets and party), 0.48.2 (its picture), 0.53.0 (its `kind` and `charge`). The steps are also at the top of tools/add_spells.py.
+- **A scroll:** 0.26.0 (steps, skill_kit.js), 0.22.0 (`shapes`, `does`), 0.24.1 (`stats`), 0.30.0 (how it's learned), 0.37.0 (its test), 0.42.0 (targets and party), 0.48.2 (its picture), 0.53.0 (its `kind` and `charge`), 0.55.0 (for every class, `goes`, `starts`). The steps are also at the top of tools/add_spells.py.
 - **A 3D model for a scroll:** 0.46.0. **A rune:** 0.22.0. **A seal:** 0.23.1, 0.51.0 (damage, wear, falls).
 - **A summon or risen:** 0.47.0 (health and hits), 0.38.0 (shots and reach), 0.43.0 (modes), 0.46.1 (fall damage), 0.48.0 (abilities, a ride), 0.48.1 (a new format_version).
-- **A weapon or armor piece:** 0.21.0 (tags, animations), 0.17.0 and 0.50.0 (set bonuses), 0.45.0 (gear names). **A trigger:** 0.25.0 and 0.45.0.
+- **A weapon or armor piece:** 0.21.0 (tags, animations), 0.55.0 (tools/add_weapons.py, art_scripts/held_weapons/blades/), 0.17.0 and 0.50.0 (set bonuses), 0.45.0 (gear names). **A trigger:** 0.25.0 and 0.45.0.
 - **A mini boss or a mob with a script:** 0.55.0 (mobs/, tools/mobs).
 - **An animal or cut of meat:** 0.33.0, 0.34.0. **A crop:** 0.29.0. **A meal:** 0.35.0. **A side skill:** 0.23.0, 0.30.0.
 - **A block with slots:** 0.31.0, 0.43.1, 0.45.0 and crafting-screens.md. **A book screen:** 0.23.0. **A HUD part or message:** 0.24.0, 0.25.2, 0.27.1 (no variable inside a size or offset list).
@@ -19,11 +19,11 @@ main.js only starts things. events/ = what the game tells us. engine/ = classes,
 ## By subject, oldest first (the last one is the newest)
 - **Base and first classes** (Mage, Fighter, Barbarian, Vanguard, Rogue, before 0.8.0): basics
 - **Classes:** Ranger 0.8.0, Cleric 0.10.0, Bard 0.11.0, Summoner 0.12.0, Necromancer 0.13.0 (also the first handoff, Dec 23)
-- **Casting and damage:** 0.22.1 waits, Hold, Hit a mob; 0.24.1 Hold skills on any trigger; 0.25.1 no hearts on swings; 0.37.0 every spell tested; 0.42.0 other players, Party switch; 0.53.0 Strike and Guard charge up (engine/charge.js); 0.54.0 main and sub scrolls (cast.js runChain)
-- **Scrolls:** 0.26.0 to 0.28.0 (104, 154, 204; skills on armor, low health skills); 0.30.0 learning; 0.39.0 (254); 0.44.0 (280); 0.46.0 (294, models); 0.48.0 (300); 0.48.2 (new pictures); 0.53.0 the four kinds, charges, creative groups; 0.54.0 main and sub scrolls, the Mage
+- **Casting and damage:** 0.22.1 waits, Hold, Hit a mob; 0.24.1 Hold skills on any trigger; 0.25.1 no hearts on swings; 0.37.0 every spell tested; 0.42.0 other players, Party switch; 0.53.0 Strike and Guard charge up (engine/charge.js); 0.54.0 main and sub scrolls (cast.js runChain); 0.55.0 a held cast is 50% stronger, the hammer's fall
+- **Scrolls:** 0.26.0 to 0.28.0 (104, 154, 204; skills on armor, low health skills); 0.30.0 learning; 0.39.0 (254); 0.44.0 (280); 0.46.0 (294, models); 0.48.0 (300); 0.48.2 (new pictures); 0.53.0 the four kinds, charges, creative groups; 0.54.0 main and sub scrolls, the Mage; 0.55.0 (319) 14 Strike, five Guard for every class
 - **Runes and seals:** 0.22.0 runes; 0.23.1 seals; 0.51.0 12 new seals
 - **Summons and risen:** 0.14.0 four minions, Dunelatch; 0.20.0 13 risen, sending away; 0.20.1 Wisp, Spirit Wolf; 0.38.0 hitting; 0.43.0 modes; 0.46.1 fall damage; 0.47.0 numbers and growth; 0.48.0 John's six; 0.48.1 Sky Manta fix, mana back; 0.52.0 the Ranger's hawk grows
-- **Armor and weapons:** 0.16.0 John's art, ten sets; 0.16.1 scythe size; 0.17.0 set bonuses; 0.18.0 Origami Armory; 0.19.1 John's own build, relics; 0.21.0 held models; 0.50.0 bonuses for John's five sets; 0.54.0 first-person holds and the dagger's swing
+- **Armor and weapons:** 0.16.0 John's art, ten sets; 0.16.1 scythe size; 0.17.0 set bonuses; 0.18.0 Origami Armory; 0.19.1 John's own build, relics; 0.21.0 held models; 0.50.0 bonuses for John's five sets; 0.54.0 first-person holds and the dagger's swing; 0.55.0 hammers, sabres, great axes, the scythe's hold
 - **Mini bosses and wild mobs:** 0.55.0 Old Strawjack, the crow, the pitchfork
 - **Trinkets:** 0.19.1 the first nine; 0.49.0 charges, six new ones, chests. The pouch and the ones still to come: plans/armor-scrolls-seals-trinkets-runes.md
 - **Book screens:** 0.14.1 old pipeline; 0.15.0 layouts; 0.15.1 spell texts; 0.20.2 the name Grimoire; 0.23.0 lore, stats screen; 0.24.1 Grimoire pages; 0.45.0 Arcane Table

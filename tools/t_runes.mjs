@@ -87,7 +87,10 @@ const EL = (await import("./s/engine/elements.js")).__test;
 (await import("./s/engine/helper_hits.js")).__test.rest = true;   // 0.38.0: summons fight on their own in t_helpers.mjs
 const marks = (m) => { for (const k of ["wet", "chilled", "burning", "poisoned", "rooted", "holy", "shadow"]) if (k !== marks.not) EL.setMark(m, k, 400); };
 
+// Lucky Coin always lands on heads here, so with and without a rune can be compared
+const random = Math.random; Math.random = () => (skillNow === "lucky_coin" ? 0.1 : random()); let skillNow;
 async function play(skill, runes, scene, { ticks = 170, before, chain } = {}) {
+  skillNow = skill.id;
   const sc = SCENES[scene], w = newWorld({ wall: sc.wall }), cls = skill.cls;
   await run(20 - (system.currentTick % 20));   // the same moment of the second each time: songs and refills pulse once a second
   const p = addPlayer("me"); w.players = [p]; forget("me"); forget("friend");

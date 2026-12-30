@@ -5,7 +5,7 @@
 // Runebound: a chain spends the active class's resource (mana for the Mage, actions for the Fighter...), only a
 // class's own weapon casts its skills, and looking up steeply keeps right-click free for imbue seals.
 import { EntityDamageCause, EquipmentSlot, system } from "@minecraft/server";
-import { BOW_ACTIONS, CHARGES, CROSSBOW_ACTIONS, CAST_PAUSE, HAND_ACTIONS, HOLD_ACTION, HURT_TRIGGER_COOLDOWN, KILL_TRIGGER_COOLDOWN, LOOK_UP_RESERVED, OVERCHARGE_HP_PER_10_MANA, TOOLS, heldCostMult, toolOf, weaponKind } from "./config.js";
+import { BOW_ACTIONS, CHARGES, CROSSBOW_ACTIONS, CAST_PAUSE, HAND_ACTIONS, HOLD_ACTION, HOLD_POWER, HURT_TRIGGER_COOLDOWN, KILL_TRIGGER_COOLDOWN, LOOK_UP_RESERVED, OVERCHARGE_HP_PER_10_MANA, TOOLS, heldCostMult, toolOf, weaponKind } from "./config.js";
 import { HIT_GAP, charge, groupsOf, needOf, spent } from "./charge.js";
 import { CLASS, classOf, getRes, inFrenzy, levelOf, resMax, resOf, setRes, unitName, weaponClassOf } from "./classes.js";
 import { imbuedElement } from "./imbue.js";
@@ -36,7 +36,7 @@ const PRESSED = new Set(["use", "use_sneak", "hold", "draw", "draw_sneak", "bolt
  *  A reason starting with "~" is quiet: nothing is shown (a Finisher waiting for its third hit, say). */
 function blocked(def, ctx) {
   if (def.cls && def.cls !== ctx.cls) return `${def.name} is a ${CLASS[def.cls]?.name ?? def.cls} skill`;
-  if (def.level > 1 && levelOf(ctx.player, def.cls) < def.level) return `${def.name} needs ${CLASS[def.cls]?.name ?? ""} level ${def.level}`;
+  if (def.level > 1 && levelOf(ctx.player, def.cls) < def.level) return `${def.name} needs ${CLASS[ctx.cls]?.name ?? ""} level ${def.level}`;
   if (def.only && def.only !== ctx.tool) return `${def.name} needs a ${TOOLS[def.only].name.toLowerCase()}`;
   return def.canCast?.(ctx);
 }
@@ -92,8 +92,9 @@ const REST = { kill: ["killCastAt", KILL_TRIGGER_COOLDOWN], hurt: ["lastHurtTrig
 function chargeUp(player, sources, seals, held, isHand, cls, { action, event, amount }) {
   const s = st(player), now = system.currentTick;
   if (isHand) { if (now - (s.hitCounted ?? -99) < HIT_GAP) return; s.hitCounted = now; }
-  const [field, ticks] = REST[action] ?? [], may = !field || now - s[field] >= ticks;
+  const [field, ticks] = (!event?.starts && REST[action]) || [], may = !field || now - s[field] >= ticks;
   for (const g of sources) groupsOf(g.data.binds[action].filter(Boolean)).forEach((group, k) => {
+    if (group.parts[0].def.starts !== event?.starts) return;   // 0.55.0: catching fire only sets off the scroll made for it, and nothing else does
     const key = `${g.id ?? g.part} ${action} ${k} ${group.steps}`;
     if (!charge(player, key, needOf(group, action, player), action, amount) || !may) return;
     if (!castSteps(player, group.steps, seals, held, isHand, cls, { charged: true, action, event })) return;
@@ -227,6 +228,15 @@ function subAim(ctx, def) {
 /** What being a sub changes on a scroll, in the same fields the runes use (they multiply it). A scroll's own `sub` adds to it. */
 const subMod = (def) => ({ sub: true, areaMult: 0.75, ...(def.does?.includes("damage") ? {} : { lastMult: 0.5 }), ...(def.shapes?.includes("move") ? { rangeMult: 0.5 } : {}), ...def.sub });
 
+/** 0.55.0: what holding changes: half as much damage again (castSpell) and healing. What does neither lasts longer, and a move goes farther. */
+const chargedMod = (def) => {
+  const does = def.does ?? [];
+  return { ...(does.includes("heal") ? { healMult: HOLD_POWER } : {}), ...(does.includes("damage") || does.includes("heal") ? {} : { lastMult: HOLD_POWER }), ...(def.shapes?.includes("move") ? { rangeMult: HOLD_POWER } : {}) };
+};
+
+/** Two sets of changes at once: numbers multiply. */
+const both = (a, b) => { const out = { ...a }; for (const [k, v] of Object.entries(b)) out[k] = typeof out[k] === "number" ? out[k] * v : v; return out; };
+
 /** Execute steps in order. `echo` = a free repeat (Echo seal). `first`: the place of the main scroll, the first one that can go off. */
 async function runChain(steps, startCtx, seals, echo, first) {
   const player = startCtx.player;
@@ -305,14 +315,15 @@ const repeatCue = (player) => {
 
 /** Cast one spell (with its modifier runes). Returns its hit, a promise of it, or undefined. */
 function castSpell(def, ctx, mods, seals, echo, sub = false) {
-  if (sub) ctx = ctx.with({ power: ctx.power * 0.5 });
+  const held = ctx.trigger === "hold";
+  if (sub || held) ctx = ctx.with({ power: ctx.power * (sub ? 0.5 : 1) * (held ? HOLD_POWER : 1) });
   const why = blocked(def, ctx);
   if (why) return undefined;
   const variant = variantOf(def, ctx.tool);
   // `cast` is what modifier runes change. Runes that change how the spell behaves (Pierce, Widen,
   // Ignite...) set fields on cast.mod, which the spell's ctx carries (see api.js and projectile.js).
   const runes = mods.filter((m) => runeFits(m, def));   // a rune that doesn't work on this skill does nothing (and cost nothing)
-  const cast = { ctx, spell: def, power: ctx.power, dir: ctx.dir, angles: [0], homing: ctx.homing ?? 0, mod: { runes, memo: {}, sure: true, ...(sub ? subMod(def) : {}) }, twin: 0 };   // sure: its damage counts even right after your own swing or another hit (hits.js)
+  const cast = { ctx, spell: def, power: ctx.power, dir: ctx.dir, angles: [0], homing: ctx.homing ?? 0, mod: { runes, memo: {}, sure: true, ...both(sub ? subMod(def) : {}, held ? chargedMod(def) : {}) }, twin: 0 };   // sure: its damage counts even right after your own swing or another hit (hits.js)
   for (const m of runes) { try { m.modify?.(cast); } catch (e) { console.warn(`[spellbook] rune ${m.id}: ${e}`); } }
   cast.mod.powerRatio = cast.power / (ctx.power || 1);   // what the runes alone do to the damage (arrows.js: real arrows)
   runes.forEach((r, k) => {                               // a spark in each rune's colour at your hand

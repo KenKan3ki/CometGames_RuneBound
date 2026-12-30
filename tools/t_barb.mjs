@@ -38,7 +38,7 @@ ok(C.getRes(p) === 0 && C.resMax(p) === 100, "Rage starts empty, max 100");
 ok(C.weaponClassOf("minecraft:iron_axe") === "barbarian" && !C.isClassWeapon("minecraft:iron_pickaxe") && C.isClassWeapon("minecraft:golden_axe"), "axes are the Barbarian's weapon (not pickaxes)");
 ok(G.actionsOf("hand", "minecraft:iron_axe").length === 3, "axes get 3 triggers, no hold");
 const skills = reg.all().filter((d) => d.cls === "barbarian" && d.type === "spell");
-ok(skills.length === 30 && skills.every((d) => d.only === "axe" && d.tools.axe), `30 Barbarian skills, all axe skills (${skills.map((d) => d.id).join(", ")})`);
+ok(skills.length === 31 && skills.every((d) => d.only === "axe" && d.tools.axe), `31 Barbarian skills, all axe skills (${skills.map((d) => d.id).join(", ")})`);
 
 inv[0] = new ItemStack("minecraft:iron_axe");
 const axe = G.gearAt(p, "hand");

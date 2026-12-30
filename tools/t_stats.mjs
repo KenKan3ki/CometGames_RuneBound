@@ -28,7 +28,7 @@ r.cells[U.stats.tiles[0]].on(); r = get(st);
 ok(text(r, U.stats.detail).startsWith("Mage\nLevel 3") && text(r, U.stats.small[0]) === "Mana\nmax 110" && C.classOf(p) === "vanguard", "a press on Mage shows the Mage (max 110 at level 3) and doesn't change your class");
 r.cells[U.stats.tabs2[1]].on(); r = get(st);
 const rows = U.stats.list.filter((k) => !r.cells[k].hidden).map((k) => text(r, k));
-ok(rows.length === 6 && rows[0].startsWith("Arcane Bolt\nLevel 1 · 8 mana") && rows[3].includes("Needs level 4") && !r.cells[U.stats.next].hidden, `the Mage's skills in level order: ${rows.map((t) => t.split("\n")[0])}`);
+ok(rows.length === 6 && rows[0].startsWith("Arcane Bolt\nLevel 1 · 8 mana") && rows[3].startsWith("Mana Leech") && rows[4].includes("Needs level 4") && !r.cells[U.stats.next].hidden, `the Mage's skills in level order: ${rows.map((t) => t.split("\n")[0])}`);
 r.cells[U.stats.list[1]].on(); ok(st.view === "grimoire" && st.gsel === "firebolt", "a press on Firebolt opens its Grimoire page");
 let gr = B.__test.renderGrimoire(p, st); gr.cells[U.grim.back].on(); r = get(st);
 ok(st.view === "stats" && st.stab === "skills" && r.cells[U.stats.list[1]].focus, "Back returns to the skills list, on Firebolt");

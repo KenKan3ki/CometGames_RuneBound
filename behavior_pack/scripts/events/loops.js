@@ -31,8 +31,19 @@ export function everyTick() {
     if (system.currentTick % 5 === 0) imbueGlow(player);
     tickHold(player);
     tickLanding(player);
+    tickStarts(player);
     tickChannel(player);
   }
+}
+
+/** 0.55.0: what sets off the scrolls that start by themselves (Cinderproof, Gillstone). Looked at twice a second for as long as it lasts: the scroll rests in between. */
+function tickStarts(player) {
+  if (system.currentTick % 10) return;
+  if (player.getComponent("minecraft:onfire")) castAction(player, "hurt", { event: { starts: "fire" } });
+  if (player.isInWater && underWater(player)) castAction(player, "land", { event: { starts: "dive" } });
+}
+function underWater(player) {
+  try { const b = player.dimension.getBlock(player.getHeadLocation()); return !!b && (b.isWaterlogged || /water|kelp|seagrass|bubble_column/.test(b.typeId)); } catch { return false; }
 }
 
 /** The Land trigger: remember how high a jump or fall went, and act when it ends. */

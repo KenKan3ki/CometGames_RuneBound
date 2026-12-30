@@ -2143,6 +2143,126 @@
     },
     "mcrpg_venom": {
       "textures": "textures/items/mcrpg_venom"
+    },
+    "mcrpg_wooden_hammer": {
+      "textures": "textures/items/mcrpg_wooden_hammer"
+    },
+    "mcrpg_stone_hammer": {
+      "textures": "textures/items/mcrpg_stone_hammer"
+    },
+    "mcrpg_copper_hammer": {
+      "textures": "textures/items/mcrpg_copper_hammer"
+    },
+    "mcrpg_iron_hammer": {
+      "textures": "textures/items/mcrpg_iron_hammer"
+    },
+    "mcrpg_golden_hammer": {
+      "textures": "textures/items/mcrpg_golden_hammer"
+    },
+    "mcrpg_diamond_hammer": {
+      "textures": "textures/items/mcrpg_diamond_hammer"
+    },
+    "mcrpg_netherite_hammer": {
+      "textures": "textures/items/mcrpg_netherite_hammer"
+    },
+    "mcrpg_wooden_sabre": {
+      "textures": "textures/items/mcrpg_wooden_sabre"
+    },
+    "mcrpg_stone_sabre": {
+      "textures": "textures/items/mcrpg_stone_sabre"
+    },
+    "mcrpg_copper_sabre": {
+      "textures": "textures/items/mcrpg_copper_sabre"
+    },
+    "mcrpg_iron_sabre": {
+      "textures": "textures/items/mcrpg_iron_sabre"
+    },
+    "mcrpg_golden_sabre": {
+      "textures": "textures/items/mcrpg_golden_sabre"
+    },
+    "mcrpg_diamond_sabre": {
+      "textures": "textures/items/mcrpg_diamond_sabre"
+    },
+    "mcrpg_netherite_sabre": {
+      "textures": "textures/items/mcrpg_netherite_sabre"
+    },
+    "mcrpg_wooden_great_axe": {
+      "textures": "textures/items/mcrpg_wooden_great_axe"
+    },
+    "mcrpg_stone_great_axe": {
+      "textures": "textures/items/mcrpg_stone_great_axe"
+    },
+    "mcrpg_copper_great_axe": {
+      "textures": "textures/items/mcrpg_copper_great_axe"
+    },
+    "mcrpg_iron_great_axe": {
+      "textures": "textures/items/mcrpg_iron_great_axe"
+    },
+    "mcrpg_golden_great_axe": {
+      "textures": "textures/items/mcrpg_golden_great_axe"
+    },
+    "mcrpg_diamond_great_axe": {
+      "textures": "textures/items/mcrpg_diamond_great_axe"
+    },
+    "mcrpg_netherite_great_axe": {
+      "textures": "textures/items/mcrpg_netherite_great_axe"
+    },
+    "mcrpg_bell_ringer": {
+      "textures": "textures/items/mcrpg_bell_ringer"
+    },
+    "mcrpg_boars_tusk": {
+      "textures": "textures/items/mcrpg_boars_tusk"
+    },
+    "mcrpg_cinderproof": {
+      "textures": "textures/items/mcrpg_cinderproof"
+    },
+    "mcrpg_crows_call": {
+      "textures": "textures/items/mcrpg_crows_call"
+    },
+    "mcrpg_cymbal_crash": {
+      "textures": "textures/items/mcrpg_cymbal_crash"
+    },
+    "mcrpg_drum_fill": {
+      "textures": "textures/items/mcrpg_drum_fill"
+    },
+    "mcrpg_gillstone": {
+      "textures": "textures/items/mcrpg_gillstone"
+    },
+    "mcrpg_last_light": {
+      "textures": "textures/items/mcrpg_last_light"
+    },
+    "mcrpg_lucky_coin": {
+      "textures": "textures/items/mcrpg_lucky_coin"
+    },
+    "mcrpg_mana_leech": {
+      "textures": "textures/items/mcrpg_mana_leech"
+    },
+    "mcrpg_merciful_strike": {
+      "textures": "textures/items/mcrpg_merciful_strike"
+    },
+    "mcrpg_pack_treat": {
+      "textures": "textures/items/mcrpg_pack_treat"
+    },
+    "mcrpg_rallying_blow": {
+      "textures": "textures/items/mcrpg_rallying_blow"
+    },
+    "mcrpg_rebuke": {
+      "textures": "textures/items/mcrpg_rebuke"
+    },
+    "mcrpg_rime_touch": {
+      "textures": "textures/items/mcrpg_rime_touch"
+    },
+    "mcrpg_shard_burst": {
+      "textures": "textures/items/mcrpg_shard_burst"
+    },
+    "mcrpg_slipstream": {
+      "textures": "textures/items/mcrpg_slipstream"
+    },
+    "mcrpg_spirit_swarm": {
+      "textures": "textures/items/mcrpg_spirit_swarm"
+    },
+    "mcrpg_sunbrand": {
+      "textures": "textures/items/mcrpg_sunbrand"
     }
   }
 }

@@ -1,0 +1,15 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_smithing_transform": {
+    "description": {
+      "identifier": "mcrpg:recipe_netherite_great_axe"
+    },
+    "tags": [
+      "smithing_table"
+    ],
+    "template": "minecraft:netherite_upgrade_smithing_template",
+    "base": "mcrpg:diamond_great_axe",
+    "addition": "minecraft:netherite_ingot",
+    "result": "mcrpg:netherite_great_axe"
+  }
+}

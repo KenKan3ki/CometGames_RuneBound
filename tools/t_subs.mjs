@@ -34,7 +34,7 @@ await scene(["arcane_bolt", "frost_nova"]); { await use(60); ok(lost(near) === 0
 await scene(["arcane_bolt"]); await use(60); const bolt = lost(far);
 await scene(["arcane_bolt", "frost_nova"]); await use(60); ok(Math.abs(lost(far) - bolt - 2) < 0.6, `...for half its 4 damage (${lost(far) - bolt})`);
 { const off = []; let shown = 0;
-  for (const d of mage.filter((x) => x.does?.includes("damage") && x.kind !== "guard" && x.id !== "frozen_tomb")) {   // the tomb hurts only when it's broken
+  for (const d of mage.filter((x) => x.does?.includes("damage") && x.kind !== "guard" && x.kind !== "strike" && x.id !== "frozen_tomb")) {   // the tomb hurts only when it's broken
     const hurt = async (list, o) => { await scene(list, { dist: 4, ...o }); near.location = { x: 40, y: 0, z: 0 }; await use(260); return lost(far); };
     const alone = await hurt([d.id]), b = await hurt(["arcane_bolt"]), as = await hurt(["arcane_bolt", d.id]) - b, share = as / alone;
     if (!(share > 0.3 && share < 0.75)) off.push(`${d.id} ${alone} -> ${as}`); else shown++;
@@ -70,6 +70,6 @@ await scene([]); p.inv[0] = raw("mcrpg:wand_amethyst", {}); p.inv[0] = raw("mcrp
   const no = E.kindRefusal(get("water_jet"), G.gearAt(p, "hand").data, "use"); ok(/4 scrolls at most/.test(no ?? "") && !E.kindRefusal(get("empower"), G.gearAt(p, "hand").data, "use"), `...and a new one is refused: ${no}`); }
 
 // ---- the book
-ok(mage.every((d) => T.subLine(d)) && !T.subLine(get("lunge")), `the Grimoire says what each Mage scroll is as a sub: ${T.subLine(get("fireball"))}`);
+ok(mage.every((d) => (d.kind === "strike") === !T.subLine(d)) && !T.subLine(get("lunge")), `the Grimoire says what each Mage scroll is as a sub: ${T.subLine(get("fireball"))}`);
 if (process.argv[2]) for (const d of mage) console.log(d.id.padEnd(18), T.subLine(d));
 console.log(bad ? `${bad} FAILED` : "all passed"); process.exit(bad ? 1 : 0);

@@ -1,0 +1,73 @@
+{
+ "format_version": "1.16.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.mcrpg.held_great_axe",
+    "texture_width": 24,
+    "texture_height": 24,
+    "visible_bounds_width": 5,
+    "visible_bounds_height": 5,
+    "visible_bounds_offset": [
+     0,
+     1,
+     0
+    ]
+   },
+   "bones": [
+    {
+     "name": "held",
+     "binding": "q.item_slot_to_bone_name(c.item_slot)",
+     "pivot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "pose",
+     "parent": "held",
+     "pivot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "twirl",
+     "parent": "pose",
+     "pivot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "model",
+     "parent": "twirl",
+     "pivot": [
+      0,
+      0,
+      0
+     ],
+     "texture_meshes": [
+      {
+       "local_pivot": [
+        3.5,
+        0.5,
+        20.5
+       ],
+       "rotation": [
+        0.0,
+        45.0,
+        90.0
+       ],
+       "use_pixel_depth": false,
+       "texture": "default"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

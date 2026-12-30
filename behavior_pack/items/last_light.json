@@ -1,0 +1,23 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "mcrpg:last_light",
+      "menu_category": {
+        "category": "items",
+        "group": "mcrpg:itemGroup.name.scrolls_any_guard"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "mcrpg_last_light"
+        }
+      },
+      "minecraft:display_name": {
+        "value": "Last Light Scroll"
+      },
+      "minecraft:max_stack_size": 16
+    }
+  }
+}

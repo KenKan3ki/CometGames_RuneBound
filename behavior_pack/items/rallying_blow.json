@@ -1,0 +1,23 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "mcrpg:rallying_blow",
+      "menu_category": {
+        "category": "items",
+        "group": "mcrpg:itemGroup.name.scrolls_vanguard_strike"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "mcrpg_rallying_blow"
+        }
+      },
+      "minecraft:display_name": {
+        "value": "Rallying Blow Scroll"
+      },
+      "minecraft:max_stack_size": 16
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "format_version": "1.21.130",
+  "minecraft:item": {
+    "description": {
+      "identifier": "mcrpg:netherite_great_axe",
+      "menu_category": {
+        "category": "equipment",
+        "group": "mcrpg:itemGroup.name.great_axes"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "mcrpg_netherite_great_axe"
+        }
+      },
+      "minecraft:display_name": {
+        "value": "Netherite Great Axe"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:hand_equipped": true,
+      "minecraft:damage": 9,
+      "minecraft:durability": {
+        "max_durability": 2031
+      },
+      "minecraft:repairable": {
+        "repair_items": [
+          {
+            "items": [
+              "minecraft:netherite_ingot"
+            ],
+            "repair_amount": "context.other->query.remaining_durability + 0.05 * context.other->query.max_durability"
+          }
+        ]
+      },
+      "minecraft:enchantable": {
+        "slot": "axe",
+        "value": 15
+      },
+      "minecraft:can_destroy_in_creative": false,
+      "minecraft:use_modifiers": {
+        "use_duration": 72000,
+        "movement_modifier": 1.0
+      },
+      "minecraft:tags": {
+        "tags": [
+          "minecraft:is_axe",
+          "mcrpg:cast_blade",
+          "mcrpg:swing_axe"
+        ]
+      },
+      "minecraft:swing_duration": {
+        "value": 0.65
+      },
+      "minecraft:cooldown": {
+        "category": "mcrpg_great_axe",
+        "duration": 0.65,
+        "type": "attack"
+      },
+      "minecraft:digger": {
+        "use_efficiency": true,
+        "destroy_speeds": [
+          {
+            "block": {
+              "tags": "q.any_tag('wood', 'log', 'minecraft:is_axe_item_destructible')"
+            },
+            "speed": 9
+          }
+        ]
+      },
+      "minecraft:fire_resistant": {
+        "value": true
+      }
+    }
+  }
+}

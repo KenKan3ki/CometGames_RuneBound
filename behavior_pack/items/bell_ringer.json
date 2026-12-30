@@ -1,0 +1,23 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "mcrpg:bell_ringer",
+      "menu_category": {
+        "category": "items",
+        "group": "mcrpg:itemGroup.name.scrolls_vanguard_strike"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "mcrpg_bell_ringer"
+        }
+      },
+      "minecraft:display_name": {
+        "value": "Bell Ringer Scroll"
+      },
+      "minecraft:max_stack_size": 16
+    }
+  }
+}

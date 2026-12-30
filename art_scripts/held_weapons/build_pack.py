@@ -9,7 +9,7 @@ def J(p,d):p=OUT/p;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.
 SCYTHES=['wooden_scythe','stone_scythe','copper_scythe','scythe','golden_scythe','diamond_scythe','netherite_scythe','harvest_scythe','wardens_rib']
 DAGGERS=['wooden_dagger','stone_dagger','copper_dagger','dagger','golden_dagger','diamond_dagger','netherite_dagger']
 WANDS=[k for k in MODELS if k.startswith('wand')];SCEPTRES=[k for k in MODELS if k.startswith('sceptre')];STAFFS=[k for k in MODELS if k not in WANDS+SCEPTRES]
-KINDS={'wand':WANDS,'sceptre':SCEPTRES,'staff':STAFFS,'guitar':['guitar'],'flute':['flute'],'drum':['drum'],'harp':['harp'],'horn':['horn'],'book':['evoker_grimoire'],'censer':['plague_censer'],'bell':['sanctified_bell']}
+KINDS={'wand':WANDS,'sceptre':SCEPTRES,'staff':STAFFS,'guitar':['guitar'],'flute':['flute'],'drum':['drum'],'harp':['harp'],'horn':['horn'],'book':['evoker_grimoire'],'censer':['plague_censer'],'bell':['sanctified_bell'],'blade':[]}
 TAGS={**{k:'two_handed' for k in SCYTHES},**{k:'reverse_grip' for k in DAGGERS},**{i:'cast_'+k for k,L in KINDS.items() for i in L}}
 KIND_NO={k:i+1 for i,k in enumerate(KINDS)}
 tag=lambda t:f"query.equipped_item_any_tag('slot.weapon.mainhand', '{NS}:{t}')"
@@ -56,7 +56,9 @@ CAST={
 'horn':dict(ht=(D(0,.55,-.83),D(0,-.83,-.55)),r=(-36,12),l=None,ct=(D(.1,.42,-.9),D(.1,-.9,-.42)),hf=((8.5,-7.5,14),D(-.3,.7,.6),D(0,-.6,.7)),cf=((3.4,-6.6,14),D(-.42,.5,.75),D(.75,.55,.05)),size=1.0),
 'book':dict(ht=(D(0,.9,-.3),D(.1,.3,.9)),r=(-10,-24),l=(26,-12),ct=(D(0,.9,.42),D(1,0,0)),hf=((9,-7.2,14.5),D(-.1,.95,.25),D(.95,0,.3)),cf=((3.8,-7.6,16),D(0,.75,.66),D(1,0,0)),size=.9,lift=4.5),
 'censer':dict(ht=(D(0,1,0),D(0,0,-1)),r=(6,4),l=None,ct=(D(0,1,0),D(1,0,0)),hf=((8.6,-1.8,15),D(0,1,0),D(1,0,.35)),cf=((5.6,1.2,15.5),D(0,1,0),D(1,0,.1)),size=.95),
-'bell':dict(ht=(D(0,1,0),D(0,0,-1)),r=(8,34),l=None,ct=(D(0,1,0),D(1,0,0)),hf=((8.6,-2.8,14.5),D(0,1,0),D(1,0,.35)),cf=((5.8,1.8,15),D(0,1,0),D(1,0,.1)),size=.9)}
+'bell':dict(ht=(D(0,1,0),D(0,0,-1)),r=(8,34),l=None,ct=(D(0,1,0),D(1,0,0)),hf=((8.6,-2.8,14.5),D(0,1,0),D(1,0,.35)),cf=((5.8,1.8,15),D(0,1,0),D(1,0,.1)),size=.9),
+# 0.55.0: sabre, great axe and daggers wind up for a held scroll: the arm goes up and back
+'blade':dict(ht=(D(0,.45,-.9),D(0,-.9,-.45)),r=(38,52),l=None,ct=(D(.1,.75,.65),D(0,-.65,.75)),hf=((10.5,-8.8,14),D(-.5,.8,.3),None),cf=((9,-7.4,15.5),D(-.34,.9,.24),None),size=.95)}
 T="query.life_time";sn=lambda a,f,p=0:f"math.sin({T} * {f}{f' + {p}' if p else ''}) * {a}"
 # what the item does while cast (added to the twirl bone) and what the arms do
 LOOP={'wand':dict(rot=[sn(17,760),sn(17,760,90),0],pos=[0,0,0],arm=[sn(5,760),sn(5,760,90),0],arml=None),
@@ -69,7 +71,8 @@ LOOP={'wand':dict(rot=[sn(17,760),sn(17,760,90),0],pos=[0,0,0],arm=[sn(5,760),sn
  'horn':dict(rot=[f"{sn(2.5,1100)} - 4.0",0,0],pos=[0,0,sn(.15,1300)],arm=[f"-5.0 + {sn(2,260)}",0,0],arml=None),
  'book':dict(rot=[sn(5,150),sn(9,110),0],pos=[0,0,sn(-.8,190)],arm=[sn(2,190),0,0],arml=[sn(5,190,50),sn(9,190),0]),
  'censer':dict(rot=[0,sn(30,330),0],pos=[0,0,0],arm=[sn(3,330),sn(5,330),0],arml=None),
- 'bell':dict(rot=[0,sn(34,900),0],pos=[0,0,0],arm=[0,sn(6,900),0],arml=None)}
+ 'bell':dict(rot=[0,sn(34,900),0],pos=[0,0,0],arm=[0,sn(6,900),0],arml=None),
+ 'blade':dict(rot=[0,0,0],pos=[0,0,0],arm=[sn(1.5,1100),0,0],arml=None)}
 ARMS={}
 def solve():
     out={}

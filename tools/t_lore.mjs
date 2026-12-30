@@ -28,7 +28,7 @@ ok(ids.filter((id) => !itemLore(id).length).every((id) => /^origami:.*_(hoe|pick
 // ---- the numbers come from the content files
 for (const d of all().filter((x) => x.type === "spell")) {
   const t = plain(`mcrpg:${d.id}`);
-  if (!t.includes(`Needs: ${C.CLASS[d.cls].name} level ${d.level ?? 1} `) || !(d.costText ? t.includes(d.costText) : d.cost == null ? t.includes(`Goes off: every ${d.charge} h`) && !t.includes("Cost") : t.includes(`Cost: ${d.song ? d.song.start : d.cost} `) && t.includes("On armor: every") === (d.kind === "hybrid"))) ok(false, `${d.id}: ${t}`);
+  if (!t.includes(`Needs: ${d.cls ? `${C.CLASS[d.cls].name} level ${d.level ?? 1}` : `level ${d.level}, any class`} `) || !(d.costText ? t.includes(d.costText) : d.cost == null ? t.includes(d.goes ? "Goes off: " : `Goes off: every ${d.charge} h`) && !t.includes("Cost") : t.includes(`Cost: ${d.song ? d.song.start : d.cost} `) && t.includes("On armor: every") === (d.kind === "hybrid"))) ok(false, `${d.id}: ${t}`);
 }
 ok(true, "every scroll names its class, the level it needs and its cost");
 ok(plain("mcrpg:lunge").includes("Cost: 1 action ") && plain("mcrpg:headbutt").includes("10 rage") && plain("mcrpg:grave_chill").includes("1 soul "), "costs are in the class's own bar: action, rage, soul");

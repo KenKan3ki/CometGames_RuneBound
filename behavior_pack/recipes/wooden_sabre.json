@@ -1,0 +1,27 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "mcrpg:recipe_wooden_sabre"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      " M",
+      "M ",
+      "S "
+    ],
+    "key": {
+      "M": {
+        "tag": "minecraft:planks"
+      },
+      "S": {
+        "item": "minecraft:stick"
+      }
+    },
+    "result": {
+      "item": "mcrpg:wooden_sabre"
+    }
+  }
+}

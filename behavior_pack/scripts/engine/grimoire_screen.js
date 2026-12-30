@@ -114,7 +114,7 @@ function writeUp(cells, st, key, { icon, title, sub }, text, rows = ROWS[0]) {
 function skillPage(cells, player, st, def) {
   const { tool, rows } = skillCards(cells, st, def, ULTIMATES[def.id]?.home ?? "wand"), r = rarityOf(def), level = levelLine(player, def), now = helperLine(player, def);
   const text = [...(level ? [level] : []), ...(now ? [now] : []), ...factLines(def), "", ...spellBody(def, tool), ...sourceLines(def)];
-  const sub = `${r.color}${r.name}§8 · ${ELEMENT_NAME[elementOf(def.id)] ?? CLASS[def.cls]?.name ?? "Skill"}`;
+  const sub = `${r.color}${r.name}§8 · ${ELEMENT_NAME[elementOf(def.id)] ?? CLASS[def.cls]?.name ?? "Every class"}`;
   return writeUp(cells, st, `g:${def.id}:${tool}`, { icon: pic(def.id), title: def.name, sub }, text, ROWS[rows]);
 }
 function itemPage(cells, st, def) {

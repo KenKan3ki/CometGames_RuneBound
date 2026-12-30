@@ -42,7 +42,8 @@ for d in new:
         "tags": ["crafting_table"], "ingredients": [{"item": x} for x in d["recipe"]], "result": {"item": f"mcrpg:{i}"}}})
 cp = os.path.join(BP, "item_catalog/crafting_item_catalog.json"); cat = load(cp); groups = {g["group_identifier"]["name"]: g for c in cat["minecraft:crafting_items_catalog"]["categories"] for g in c["groups"]}
 for d in sorted(new, key=lambda d: d["level"]):
-    g = next(g["items"] for n, g in groups.items() if n.startswith(f"mcrpg:itemGroup.name.scrolls_{d['cls']}_"))   # scroll_groups.py puts it with its kind
+    mine = f"mcrpg:itemGroup.name.scrolls_{d['cls']}_"; g = next((g["items"] for n, g in groups.items() if n.startswith(mine)), None)   # scroll_groups.py puts it with its kind
+    if g is None: g = next(g["items"] for n, g in groups.items() if n.startswith("mcrpg:itemGroup.name.scrolls_"))   # the first scroll every class can use
     if f"mcrpg:{d['id']}" not in g: g.append(f"mcrpg:{d['id']}")
 dump(cp, cat)
 rp = os.path.join(BP, "scripts/engine/recipes.js"); t = open(rp, encoding="utf-8").read(); head, body = t.split("export const RECIPES = ", 1); table = json.loads(body.rstrip().rstrip(";"))

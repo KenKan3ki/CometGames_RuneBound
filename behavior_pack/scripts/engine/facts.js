@@ -11,7 +11,7 @@
 import { needOf } from "./charge.js";
 import { CLASS } from "./classes.js";
 import { costLabel, defUnits } from "./codex.js";
-import { KIND_NAME, TOOLS } from "./config.js";
+import { KIND_NAME, TOOLS, actionLabel } from "./config.js";
 import { AMETHYST_MULT, IMBUE_TICKS, REFILL_TICKS } from "./imbue.js";
 import { SHAPE_NAME, runeCostText } from "./runes.js";
 import { MINIONS } from "./summons.js";
@@ -42,22 +42,23 @@ function costCards(def) {
 /** What sets a Strike or Guard scroll off (charge.js): "every 4 hits", or "after 3 hearts lost or 2 kills". */
 const one = (def, action) => needOf({ parts: [{ def, runes: [] }] }, action).n;
 const many = (n, what) => `${n} ${what}${n > 1 ? "s" : ""}`;
-const chargeLine = (def) => (def.kind === "strike" ? `every ${many(def.charge, "hit")}` : `every ${many(def.charge, "heart")} lost or ${many(one(def, "kill"), "kill")}`);
-const chargeCards = (def) => (def.kind === "strike" ? [{ icon: "time", value: many(def.charge, "hit"), caption: "to go off" }]
+const STARTS = { fire: "when you catch fire", dive: "when your head is under water" };
+const chargeLine = (def) => (def.starts ? `${STARTS[def.starts]}, then rests ${def.charge} seconds` : def.goes === "low_hp" ? "once at low health, until you heal" : def.kind === "strike" ? `every ${many(def.charge, "hit")}` : `every ${many(def.charge, "heart")} lost or ${many(one(def, "kill"), "kill")}`);
+const chargeCards = (def) => (def.starts ? [{ icon: "time", value: `${def.charge} sec`, caption: "rest" }] : def.goes ? [] : def.kind === "strike" ? [{ icon: "time", value: many(def.charge, "hit"), caption: "to go off" }]
   : [{ icon: "time", value: many(def.charge, "heart"), caption: "lost" }]);
 
 /** @returns {Fact[]} */
 function skillFacts(def) {
   const cls = CLASS[def.cls], locks = MINIONS[def.minion]?.bound;
   const out = [
-    { label: "Needs", value: `${cls?.name ?? "class"} level ${Math.max(1, def.level ?? 1)}`, color: "e", skipPage: true },
+    { label: "Needs", value: cls ? `${cls.name} level ${Math.max(1, def.level ?? 1)}` : `level ${Math.max(1, def.level ?? 1)}, any class`, color: "e", skipPage: true },
     { label: "Kind", value: KIND_NAME[def.kind], skipLore: true }];
   if (def.cost != null || def.costText || def.song) out.push({ label: "Cost", value: def.song ? `${costLabel(def).replace(" to start", "")}, then ${def.song.drain} a second` : costLabel(def), color: "b", cards: costCards(def) });
   if (def.charge) out.push({ label: def.kind === "hybrid" ? "On armor" : "Goes off", value: chargeLine(def), color: "b", ...(def.kind === "hybrid" ? {} : { cards: chargeCards(def) }) });
   if (locks) out.push({ label: "Locks", value: `${locks} mana while it lives`, color: "b", cards: [{ icon: "mana", value: `${locks} mana`, caption: "locked" }] });
   for (const s of def.stats ?? []) out.push({ label: statLabel(s), value: s.value, color: STAT_COLOR[s.icon], cards: [s] });
   const weapon = cls?.weaponName ?? TOOLS[def.only]?.name ?? "any weapon";
-  out.push({ label: "Goes on", value: { active: `${weapon}: a button`, strike: `${weapon}: ${def.only === "bow" ? "Arrow hits" : "Hit a mob"}`, guard: "armor", hybrid: `${weapon}: a button, or armor` }[def.kind] });
+  out.push({ label: "Goes on", value: { active: `${weapon}: a button`, strike: `${weapon}: ${def.only === "bow" ? "Arrow hits" : "Hit a mob"}`, guard: def.goes ? `armor: ${actionLabel(def.goes)}` : "armor", hybrid: `${weapon}: a button, or armor` }[def.kind] });
   return out;
 }
 

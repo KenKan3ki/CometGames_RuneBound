@@ -1,0 +1,23 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "mcrpg:cymbal_crash",
+      "menu_category": {
+        "category": "items",
+        "group": "mcrpg:itemGroup.name.scrolls_bard_strike"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "mcrpg_cymbal_crash"
+        }
+      },
+      "minecraft:display_name": {
+        "value": "Cymbal Crash Scroll"
+      },
+      "minecraft:max_stack_size": 16
+    }
+  }
+}

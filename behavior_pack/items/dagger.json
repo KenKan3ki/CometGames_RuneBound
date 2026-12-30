@@ -41,7 +41,8 @@
       "minecraft:tags": {
         "tags": [
           "minecraft:is_sword",
-          "mcrpg:reverse_grip"
+          "mcrpg:reverse_grip",
+          "mcrpg:cast_blade"
         ]
       },
       "minecraft:swing_duration": {
@@ -51,6 +52,10 @@
         "category": "mcrpg_dagger",
         "duration": 0.5,
         "type": "attack"
+      },
+      "minecraft:use_modifiers": {
+        "use_duration": 72000,
+        "movement_modifier": 1.0
       }
     }
   }

@@ -3,6 +3,8 @@
 import { CHARGES, kindGoes } from "./s/engine/config.js";
 import { all, get } from "./s/engine/registry.js";
 for (const d of all()) if (d.charge) d.charge = 1;
+// 0.55.0: the Guard scrolls every class can use play as a Fighter's here; what sets them off is t_any.mjs's
+for (const d of all()) if (d.type === "spell" && !d.cls) { d.cls = "fighter"; delete d.goes; delete d.starts; }
 export function anywhere(ids, action) {
   for (const id of [ids].flat()) {
     const d = id && get(id);

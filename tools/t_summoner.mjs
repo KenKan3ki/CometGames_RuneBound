@@ -53,7 +53,7 @@ ok(Object.keys(STAVES).every((id) => C.weaponClassOf(id) === "summoner" && toolO
 ok(G.actionsOf("hand", STAFF).some((a) => a.id === "hold"), "the staff has the Hold trigger");
 const skills = reg.all().filter((d) => d.cls === "summoner" && d.type === "spell");
 const crafted = skills.filter((d) => !d.found), foundOnes = skills.filter((d) => d.found);
-ok(crafted.length === 26 && skills.every((d) => d.only === "staff" && d.tools.staff), `26 crafted Summoner skills (${crafted.map((d) => d.id).join(", ")})`);
+ok(crafted.length === 28 && skills.every((d) => d.only === "staff" && d.tools.staff), `28 crafted Summoner skills (${crafted.map((d) => d.id).join(", ")})`);
 ok(foundOnes.map((d) => d.id).sort().join() === "rune_sentinel,summon_imp,summon_sprite,thorn_guardian" && foundOnes.every((d) => !d.recipe), "0.14.0: 4 found Summoner scrolls with no recipe");
 ok(C.CLASS.summoner.basic === "summon_wolf" && reg.get("summon_wolf").level === 1 && !reg.get("stone_golem").hold, "Summon Spirit Wolf is the first skill, Stone Golem isn't tied to Hold");
 C.RESOURCES.bound.perSec = 0;   // no regen, so every cost shows

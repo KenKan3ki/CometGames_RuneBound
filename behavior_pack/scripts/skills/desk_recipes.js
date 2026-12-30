@@ -34,7 +34,8 @@ export function partsOf(player, tab) {
   const byLevel = (a, b) => (a.level ?? 1) - (b.level ?? 1) || a.name.localeCompare(b.name);
   if (tab === "rune") return [{ title: "Runes", list: runesFor(player).sort((a, b) => (b.cls ? 1 : 0) - (a.cls ? 1 : 0) || a.name.localeCompare(b.name)).map(writing) }];
   const know = learned(player), mine = classOf(player), of = (cls) => all().filter((d) => d.type === "spell" && d.cls === cls && know.has(d.id)).sort(byLevel).map(writing);
-  return [{ title: mine ? CLASS[mine].name : "Scrolls", list: [...(mine ? of(mine) : []), WORN] }, ...CLASSES.filter((c) => c.id !== mine).map((c) => ({ title: c.name, list: of(c.id) })).filter((g) => g.list.length)];
+  return [{ title: mine ? CLASS[mine].name : "Scrolls", list: [...(mine ? of(mine) : []), WORN] },
+    ...[{ title: "Every class", list: of(undefined) }, ...CLASSES.filter((c) => c.id !== mine).map((c) => ({ title: c.name, list: of(c.id) }))].filter((g) => g.list.length)];
 }
 /** Cut into pages. There's always one, even when it's empty. */
 export function pagesOf(parts) {

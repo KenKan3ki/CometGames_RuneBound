@@ -39,9 +39,9 @@ const dmgOn = (id, from) => log.dmg.slice(from).filter((x) => x[0] === id && typ
 ok(C.setClass(p, "rogue") && C.classOf(p) === "rogue", "pick Rogue");
 ok(C.getRes(p) === 60 && C.resMax(p) === 60, "Energy starts full, max 60");
 ok(C.weaponClassOf("mcrpg:dagger") === "rogue" && toolOf("mcrpg:dagger") === "dagger" && C.isClassWeapon("mcrpg:dagger"), "the dagger is the Rogue's weapon");
-ok(G.actionsOf("hand", "mcrpg:dagger").length === 3, "the dagger gets 3 triggers, no hold");
+ok(G.actionsOf("hand", "mcrpg:dagger").map((a) => a.id).join() === "use,use_sneak,hit_mob,hold", "the dagger gets 4 triggers, Hold too (0.55.0)");
 const skills = reg.all().filter((d) => d.cls === "rogue" && d.type === "spell");
-ok(skills.length === 30 && skills.every((d) => d.only === "dagger" && d.tools.dagger), `30 Rogue skills, all dagger skills (${skills.map((d) => d.id).join(", ")})`);
+ok(skills.length === 31 && skills.every((d) => d.only === "dagger" && d.tools.dagger), `31 Rogue skills, all dagger skills (${skills.map((d) => d.id).join(", ")})`);
 C.setRes(p, "rogue", 0); await tick(40);
 ok(Math.abs(C.getRes(p) - 20) < 1e-6, "Energy refills 10 a second");
 ok(C.addCombo(p) === 1 && C.addCombo(p, 9) === 5 && C.comboPoints(p) === 5, "combo points add up to 5 at most");

@@ -46,7 +46,7 @@ ok(faith() === 100 && C.resMax(p) === 100, "Faith starts full, max 100");
 ok(C.weaponClassOf("mcrpg:sceptre") === "cleric" && toolOf("mcrpg:sceptre") === "sceptre" && C.isCasterWeapon("mcrpg:sceptre"), "the sceptre is the Cleric's caster weapon");
 ok(G.actionsOf("hand", "mcrpg:sceptre").some((a) => a.id === "hold"), "the sceptre has the Hold trigger");
 const skills = reg.all().filter((d) => d.cls === "cleric" && d.type === "spell");
-ok(skills.length === 30 && skills.every((d) => d.only === "sceptre" && d.tools.sceptre), `30 Cleric skills (${skills.map((d) => d.id).join(", ")})`);
+ok(skills.length === 32 && skills.every((d) => d.only === "sceptre" && d.tools.sceptre), `32 Cleric skills (${skills.map((d) => d.id).join(", ")})`);
 ok(C.CLASS.cleric.basic === "smite" && reg.get("smite").level === 1 && !reg.get("divine_light").hold, "Smite is the first skill, Divine Light isn't tied to Hold");
 C.RESOURCES.faith.perSec = 0;   // no regen, so every cast shows in the Faith left
 
@@ -95,8 +95,8 @@ bind("hold", ["divine_light"]); C.setRes(p, "cleric", 60); health.currentValue =
 p.getViewDirection = () => ({ x: 0, y: -0.64, z: 0.77 });
 k0 = log.dmg.length; await tick(25); castAction(p, "hold"); await tick(20);
 p.getViewDirection = () => ({ x: 0, y: 0, z: 1 });
-ok(health.currentValue === 14, `Divine Light heals 5 hearts (${health.currentValue})`);
-ok(dmgOn("z", k0) >= 15.9 && log.dmg.slice(k0).some((x) => x[0] === "z" && x[1] === "fire"), `burns the undead for 8 hearts (${dmgOn("z", k0)})`);
+ok(health.currentValue === 19, `Divine Light heals 5 hearts, held 7.5 (${health.currentValue})`);
+ok(dmgOn("z", k0) >= 23.9 && log.dmg.slice(k0).some((x) => x[0] === "z" && x[1] === "fire"), `burns the undead for 8 hearts, held 12 (${dmgOn("z", k0)})`);
 ok(effects.some((e) => e[0] === "removed" && e[1] === "poison"), "and clears Poison");
 
 // 0.10.0: sceptre kinds, like the wand's.

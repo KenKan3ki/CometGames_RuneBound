@@ -1,0 +1,23 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "mcrpg:mana_leech",
+      "menu_category": {
+        "category": "items",
+        "group": "mcrpg:itemGroup.name.scrolls_mage_strike"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "mcrpg_mana_leech"
+        }
+      },
+      "minecraft:display_name": {
+        "value": "Mana Leech Scroll"
+      },
+      "minecraft:max_stack_size": 16
+    }
+  }
+}

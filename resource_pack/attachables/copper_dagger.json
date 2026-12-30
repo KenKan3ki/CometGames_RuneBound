@@ -19,18 +19,27 @@
     "hold_first": "animation.mcrpg.dagger.hold_first",
     "swing_third": "animation.mcrpg.dagger.swing_third",
     "swing_first": "animation.mcrpg.dagger.swing_first",
-    "draw": "animation.mcrpg.dagger.draw"
+    "draw": "animation.mcrpg.dagger.draw",
+    "charge_first": "animation.mcrpg.dagger.charge_first"
    },
    "scripts": {
     "initialize": [
      "variable.swing = 0.0;",
      "variable.swinging = 0.0;",
-     "variable.draw = 0.0;"
+     "variable.draw = 0.0;",
+     "variable.raise = 0.0;",
+     "variable.since = -1.0;",
+     "variable.up = 0.0;",
+     "variable.ease = 0.0;"
     ],
     "pre_animation": [
      "variable.swing = c.owning_entity->v.attack_time;",
      "variable.swinging = (variable.swing > 0.0 && variable.swing < 1.0) ? 1.0 : 0.0;",
-     "variable.draw = math.min(variable.draw + query.delta_time * 2.2, 1.0);"
+     "variable.draw = math.min(variable.draw + query.delta_time * 2.2, 1.0);",
+     "variable.since = (query.main_hand_item_use_duration > 0.0) ? ((variable.since ?? -1.0) < 0.0 ? query.life_time : variable.since) : -1.0;",
+     "variable.up = (variable.since >= 0.0 && math.mod(query.life_time - variable.since, 2.1) < 1.5) ? 1.0 : 0.0;",
+     "variable.raise = math.clamp(variable.raise + (variable.up > 0.0 ? 5.0 : -5.0) * query.delta_time, 0.0, 1.0);",
+     "variable.ease = variable.raise * variable.raise * (3.0 - 2.0 * variable.raise);"
     ],
     "animate": [
      {
@@ -47,6 +56,9 @@
      },
      {
       "draw": "1.0 - variable.swinging"
+     },
+     {
+      "charge_first": "(c.is_first_person ? 1.0 : 0.0) * (1.0 - variable.swinging)"
      }
     ]
    },

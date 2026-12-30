@@ -1,6 +1,6 @@
 // Hitting a mob with your hand or weapon: combos, imbue seals, next-hit effects, relics, seals and the "Hit a mob" trigger.
 import { system, world } from "@minecraft/server";
-import { isDagger, isHelper } from "../engine/config.js";
+import { HAMMER_FALL, HAMMER_PUSH, isDagger, isHammer, isHelper } from "../engine/config.js";
 import { makeCtx } from "../engine/api.js";
 import { attempt } from "../engine/attempt.js";
 import { castAction } from "../engine/cast.js";
@@ -37,6 +37,7 @@ world.afterEvents.entityHitEntity.subscribe(({ damagingEntity: player, hitEntity
   s.same = s.same?.id === hitEntity?.id && now - s.same.at <= 60 ? { id: s.same.id, n: s.same.n + 1, at: now } : { id: hitEntity?.id, n: 1, at: now };   // hits in a row on this mob (Hamstring)
   onHitMob(player);
   if (classOf(player) === "rogue" && hitEntity?.isValid && isDagger(heldType(player))) rogueHit(player, hitEntity);
+  if (hitEntity?.isValid && isHammer(heldType(player))) attempt("hammer hit", () => hammerHit(player, hitEntity));
   attempt("relic hit", () => relicHit(player, heldType(player), hitEntity));
   const imbue = activeImbue(player);
   if (imbue && hitEntity?.isValid) runSeals([imbue.seal], "onImbueHit", onHitCtx(player), hitEntity);
@@ -47,6 +48,29 @@ world.afterEvents.entityHitEntity.subscribe(({ damagingEntity: player, hitEntity
   sealsAnswer(player, "onHit", hitEntity);
   castAction(player, "hit_mob", { event: { mob: hitEntity } });
 });
+
+// ---- 0.55.0: the hammer: a shove, and more damage the farther you fell (John: like the mace, "just add a cap to it"). A blow that lands breaks your fall.
+/** How far you fell when this hit came: still in the air, or just landed (the landing can be seen a tick or two before the hit). */
+function fallen(player) {
+  const s = st(player);
+  if (s.airborne) return (s.peakY ?? player.location.y) - player.location.y;
+  return s.fell && system.currentTick - s.fell.at <= 3 ? s.fell.n : 0;
+}
+export function hammerHit(player, mob) {
+  const ctx = onHitCtx(player), n = fallen(player), V = ctx.v;
+  ctx.push(mob, V.scale(V.flat(V.sub(mob.location, player.location)), HAMMER_PUSH), 0.12);
+  if (n < HAMMER_FALL.from) return;
+  const more = Math.min(HAMMER_FALL.most, Math.round((n - 1) * HAMMER_FALL.perBlock));
+  if (more <= 0) return;
+  st(player).fell = undefined;   // one blow a fall
+  ctx.hurt(mob, more, "entityAttack", "steel");
+  ctx.softLanding(40);
+  const at = ctx.v.up(mob.location, 0.3), big = more >= HAMMER_FALL.most;
+  ctx.sound(big ? "mace.heavy_smash_ground" : "mace.smash_ground", at, { volume: 1 });
+  ctx.wave(at, "steel", { radius: 0.4, count: 24, speed: big ? 6 : 4, size: 0.18, life: 0.35 });
+  ctx.debris(at, "earth", { count: big ? 18 : 10, speed: 3.5, size: 0.1 });
+  ctx.shake(big ? 0.2 : 0.1, 0.15);
+}
 
 // ---- Phase 5: the Rogue's dagger hits: a combo point each; from behind (a backstab) and from stealth they hurt more.
 export function rogueHit(player, mob) {

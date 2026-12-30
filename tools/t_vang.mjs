@@ -40,7 +40,7 @@ ok(C.getRes(p) === 0 && C.resMax(p) === 100, "Resolve starts empty, max 100");
 ok(C.weaponClassOf("minecraft:mace") === "vanguard" && C.isClassWeapon("minecraft:mace"), "the mace is the Vanguard's weapon");
 ok(G.actionsOf("hand", "minecraft:mace").length === 3, "the mace gets 3 triggers, no hold");
 const skills = reg.all().filter((d) => d.cls === "vanguard" && d.type === "spell");
-ok(skills.length === 30 && skills.every((d) => d.only === "mace" && d.tools.mace), `30 Vanguard skills, all mace skills (${skills.map((d) => d.id).join(", ")})`);
+ok(skills.length === 32 && skills.every((d) => d.only === "mace" && d.tools.mace), `32 Vanguard skills, all mace skills (${skills.map((d) => d.id).join(", ")})`);
 C.onHurtBy(p, 4);
 ok(Math.abs(C.getRes(p) - 20) < 1e-6, "taking 4 damage from a mob gives 20 resolve");
 C.tickPassives(p);

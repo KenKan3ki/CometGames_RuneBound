@@ -1,7 +1,7 @@
 // The words on the book's pages: what a skill, rune or seal says about itself, tooltips, and splitting long text into pages.
 import { LAND_REST, needOf, needText } from "./charge.js";
-import { BOOK_UI, MAX_STRIKES, TOOLS } from "./config.js";
-import { CLASS, levelOf } from "./classes.js";
+import { BOOK_UI, MAX_STRIKES, TOOLS, actionLabel } from "./config.js";
+import { CLASS, classOf, levelOf } from "./classes.js";
 import { costLabel, defUnits, pairsWith, toolText } from "./codex.js";
 import { aboutText, factsOf } from "./facts.js";
 import { actionOf } from "./pictures.js";
@@ -50,6 +50,7 @@ export const toolsOf = (def) => (def.only ? [def.only] : ["wand", "sword", "axe"
 export function kindLine(def) {
   const need = (action) => needText(needOf({ parts: [{ def, runes: [] }] }, action), action);
   if (def.kind === "strike") return `§5Strike:§r it costs nothing. It goes off by itself, ${need("hit_mob")}. A weapon takes ${MAX_STRIKES} Strike scrolls at most.`;
+  if (def.goes) return `§5Guard:§r it costs nothing and goes off by itself, on the ${actionLabel(def.goes)} trigger of your armor: ${def.starts === "fire" ? "when you catch fire" : def.starts ? "when your head goes under water" : "once, until you're back above half your health"}${def.starts ? `, then it rests ${def.charge} seconds` : ""}.`;
   const armor = `costs nothing and goes off by itself: ${need("hurt")}, ${need("kill")}, every landing (then it rests ${LAND_REST / 20} seconds), or once at low health until you're back above half.`;
   return def.kind === "guard" ? `§5Guard:§r on armor it ${armor}` : `§5Hybrid:§r a button costs your bar. On armor it ${armor}`;
 }
@@ -69,7 +70,8 @@ export function spellBody(def, tool) {
   if (def.bestOn) return roleLines(def);
   // 0.15.1: a class skill (one weapon) reads as what it does, then its numbers. The old "A sword adds 25% damage"
   // line is gone: the Fighter's numbers already count the sword.
-  const lines = def.only ? [aboutText(def), "", toolText(def, def.only)]
+  const own = def.only ?? (def.cls ? undefined : "other");   // 0.55.0: the Guard scrolls every class can use
+  const lines = own ? [aboutText(def), "", toolText(def, own)]
     : sameEverywhere(def) ? [toolText(def, "wand")]
     : [`§5${tool === "other" ? "Anything else" : TOOLS[tool]?.name ?? tool}:§r ${toolText(def, tool)}`];
   if (def.role) lines.push("", ...roleLines(def));
@@ -87,7 +89,7 @@ export function spellBody(def, tool) {
 
 /** 0.20.1 (John: "add in the grimoir at what level you need to be to use a certain spell"): the class level a skill needs,
  *  green when you have it, red when you don't. Only for skills of a class (cast.js refuses them below def.level). */
-export const needLevel = (def) => (def?.type === "spell" && def.cls ? Math.max(1, def.level ?? 1) : 0);
+export const needLevel = (def) => (def?.type === "spell" ? Math.max(1, def.level ?? 1) : 0);
 const hasLevel = (player, def) => !player || levelOf(player, def.cls) >= needLevel(def);
 export function levelTag(player, def) {
   const n = needLevel(def);
@@ -96,7 +98,7 @@ export function levelTag(player, def) {
 export function levelLine(player, def) {
   const n = needLevel(def);
   if (!n) return undefined;
-  const name = CLASS[def.cls]?.name ?? "class", now = levelOf(player, def.cls);
+  const name = CLASS[def.cls ?? classOf(player)]?.name ?? "class", now = levelOf(player, def.cls);
   return now >= n ? `§2Needs ${name} level ${n}: you have it.§r` : `§4Needs ${name} level ${n}. You're level ${now}.§r`;
 }
 
@@ -113,7 +115,7 @@ export function helperLine(player, def) {
 /** Tooltip button text for an item cell: name, kind and cost; the last line is the count shown in the corner. */
 export function tipText(def, count = 1, player = undefined) {
   const lv = player ? levelTag(player, def) : "";
-  const kind = def.type === "spell" ? `${CLASS[def.cls]?.name ?? "Spell"} · ${costLabel(def)}${lv ? ` §7· ${lv}` : ""}`
+  const kind = def.type === "spell" ? `${CLASS[def.cls]?.name ?? "Every class"} · ${costLabel(def)}${lv ? ` §7· ${lv}` : ""}`
     : def.type === "rune" ? `${def.cls ? `${CLASS[def.cls].name} rune` : "Rune"} · ${runeCostText(def)}` : "Seal · held or worn";
   return `${BOOK_UI.tip}§6${def.name}\n§7${kind}\n§f${count > 1 ? `x${count}` : " "}`;
 }

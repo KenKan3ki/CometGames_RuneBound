@@ -1,6 +1,6 @@
 # Runebound backlog
 
-Up to date for version 0.55.0. This is the only backlog: every session reads and changes it here.
+Up to date for version 0.56.0. This is the only backlog: every session reads and changes it here.
 
 **How to update it:** pull first, then move or edit the row in the same commit as the work. John decides the order, and nothing gets built from here until he says so. New ideas from him go under Next. Numbers in brackets are the version's note in `docs/notes/`.
 
@@ -13,6 +13,7 @@ Up to date for version 0.55.0. This is the only backlog: every session reads and
 | Trinket Pouch | One hotbar slot that holds three trinkets ("I like the pouch"). How it works and how to build it: [the content plan](docs/plans/armor-scrolls-seals-trinkets-runes.md#trinkets) | Try the pouch in the test pack and send a picture of its results page |
 | More trinkets | 15 are in the add-on, 12 more are planned | Pick which come next: [the content plan](docs/plans/armor-scrolls-seals-trinkets-runes.md#trinkets) |
 | Fishing | The seventh side skill | Try the fishing test pack in game and send a picture of its result page. Fishing stays off until then (0.30.0) |
+| Hold on the relic melee weapons | The hammers, sabres, great axes and daggers have it since 0.55.0. The Amethyst Sword, Dawnhammer, Strawjack's Pitchfork and the others don't | Yes or no |
 | Main and sub scrolls for the other nine classes | "yes it feels better". The Mage has them since 0.54.0. Rules: [scroll rework](docs/plans/scroll-rework.md) | Play a Mage, and say if a button with two to four scrolls feels better than one |
 | Toad and tree summons | "the toad and the tree summon will be replaced soon": Summon Bog Toad and Summon Ancient Treant. He didn't say with what. **Don't polish these two meanwhile** | Bring what replaces them |
 
@@ -24,9 +25,6 @@ Up to date for version 0.55.0. This is the only backlog: every session reads and
 | Hawk: a sitting pose | "Hawk doesnt have a sitting pose". It can be told to sit, but looks the same as when it stands (`perch` in `hawk.animation.json`). |
 | Hawk for every class | "Any class should have access to the hawk since if you tame it and switch, its still your pet and follows you anyways". It does follow and fight after a switch, but only a Ranger can tame one, and only a Ranger gets Focus, XP and its sure hits (`engine/hawk.js`, `helper_hits.js` watchHelpers). Since 0.52.0 it grows with its Ranger's level and keeps that strength after a switch; with this it would grow with the level of the class you play |
 | Star Compass: a needle that turns | "the compass doesnt move its needle like the normal compass". A needle that turns toward your bed is made. He tries it in the test pack first, then it goes in the add-on |
-| 14 new Strike and five new Guard scrolls | So every class has at least three Strike scrolls ("All good"). Today the Mage has none. The five Guard ones are for every class: [scroll rework](docs/plans/scroll-rework.md). Third of three zips, pictures first |
-| Hold on every class weapon | "its just good to have another possible action". Our own weapons get it. Vanilla swords, axes and the mace keep scrolls without a Hold slot. A long sabre for the Fighter and a great crescent axe for the Barbarian come with it, both one-handed, each with its own swing. He picked both shapes: [scroll rework](docs/plans/scroll-rework.md). Third of three zips |
-| Vanguard: hammers | "yes hammers", from wood to netherite, with the mace's fall bonus up to a cap. The shape is final, a beak and a spike: "for the beak hammer, wood to netherite, its good". The mace stays a Vanguard weapon. Bone Maul and Dawnhammer already count as maces (`RELICS` in `engine/config.js`). The rest: [scroll rework](docs/plans/scroll-rework.md). Comes in the third zip |
 | Vanguard: Resolve from being close | "being hit gives more and you passively regen some when being close", so nobody has to get hit on purpose. Today only hits fill it, 10 for each heart you lose, and it fades 10 seconds after a fight (`RESOURCES.resolve` in `engine/classes.js`) |
 | No "not enough mana" message | "make the mana bar glow or smt instead", for every class's bar. The messages are in `engine/cast.js` (pay, payRes) and `engine/songs.js`. The Mage's "press again to overcharge" is one of them |
 | Spells go off with no mob there | "those spells should activate regardless", with their sound and particles: "i dont want to limit the player in any way". 45 scrolls show "No mob in reach" or "Look at a mob", take their price and do nothing (Headbutt, Shadow Strike, Curse, Chain Lightning...). Five more wait for a poisoned or bleeding mob, two mobs, or a third hit. Ask him if a cast that hits nobody still costs its full price |
@@ -84,6 +82,9 @@ The tests pass for all of these, but only John can say if they work in Minecraft
 | Old Strawjack | "add it to runebound": the scarecrow mini boss, found at night in plains or called with a pumpkin on a hay bale (0.55.0) | The fight itself worked in his test pack. With Runebound: if it is a good fight at level 5 with scrolls and seals, and if he drops the Worn Scroll |
 | Strawjack's Pitchfork | Held in both hands like the scythe, jabs like the spear, sends crows (0.55.0) | If it still looks right with Runebound on, if scrolls on Hit a mob and combos go off with the jab, and if the scythe and the others still look the same |
 | Wild crows | Flee, warn of monsters, steal shiny things, remember who feeds them, circle over your last death (0.55.0) | Feeding (hearts or smoke), gifts, theft and the circling. Fear and flight worked in his test pack |
+| Hammers, sabres and great axes | "yes hammers", a "curved sabre" and a "double axe", from wood to netherite, for the Vanguard, Fighter and Barbarian, each with its own swing. Vanilla swords, axes and the mace still take scrolls, without Hold (0.55.0) | How they look and swing in your hand, if the hammer's fall bonus is fun or too strong, and if the damage feels right |
+| Hold on class weapons | "its just good to have another possible action": a held cast is 50% stronger for the same price, on caster weapons, the new weapons and daggers (0.55.0) | If it works on the phone and the PS5, and if the bar shows |
+| 14 Strike and five Guard scrolls | Every class has at least three Strike scrolls, and the five Guard ones are for every class (0.55.0) | Which Strike goes off too often or too rarely, if Cinderproof and Gillstone go off in time, and if he finds where they go |
 | Main and sub scrolls, for the Mage | The first scroll on a button is the main one, up to three more go off where it lands, at half power and half price. On armor, all scrolls on one trigger go off together (0.54.0) | If it feels better and the bar lasts, if the subs go off soon enough and he can see them, and if armor going off all at once but less often is better |
 | Level 1 | "Yes, at level 1": new Clerics also start with Mend, new Necromancers with Raise Dead (0.54.0) | If a new Necromancer manages with Raise Dead, which needs a fresh kill |
 | How weapons look in your hand | "yes, fix them all and show me": wand, sceptre, staff and daggers are turned like Minecraft's own sword in first person (0.54.0) | How they look in your hand on the phone and on the PS5 |
@@ -99,7 +100,7 @@ The tests pass for all of these, but only John can say if they work in Minecraft
 | Side skills | Farming, Mining, Woodcutting, Butchering, Cooking and Scribing, and scrolls you learn, then copy (0.30.0, 0.31.0) | XP, perks, and learning a scroll with a tap |
 | Spell hotbar | Every spell on your active weapon in a row, added on to the current slot, on touch too (0.25.0, 0.25.2, 0.27.1) | Seen on TV. Its new place beside the hotbar and the touch layout aren't confirmed |
 | HUD | A more RPG style: the character card (0.24.0, 0.25.2) | Seen on TV. The touch layout isn't confirmed |
-| Scythe | Held in both hands, and the swing is a horizontal slash, with a short wait between hits (0.21.0, 0.22.1) | How it looks and the wait |
+| Scythe | Held in both hands, and the swing is a horizontal slash, with a short wait between hits. In first person it's turned like Minecraft's sword, because "it looks a little flat on the screen" (0.21.0, 0.22.1, 0.55.0) | How it looks now, and the wait |
 | Daggers | Held backwards, with a 3D model that looks the same as the item. After the cut they come straight back, without the spin that looked "weird in 1st person" (0.21.0, 0.22.1, 0.54.0) | The new swing in first person, and the wait between hits |
 | Hold animation | Wands, staffs, scythes and the rest stop playing the eating animation. Each gets one that suits it (0.21.0, 0.22.1) | How it looks |
 | Staffs, wands and sceptres | 3D models, pixel style like the spear and the scythe (0.21.0) | How they look |

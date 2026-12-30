@@ -47,7 +47,7 @@ ok(insp() === 100 && C.resMax(p) === 100, "Inspiration starts full, max 100");
 ok(Object.keys(INSTRUMENTS).length === 6 && Object.keys(INSTRUMENTS).every((id) => C.weaponClassOf(id) === "bard" && toolOf(id) === "instrument" && C.isCasterWeapon(id)), "6 instruments, all the Bard's caster weapons");
 ok(G.actionsOf("hand", "mcrpg:guitar").some((a) => a.id === "hold"), "instruments have the Hold trigger");
 const skills = reg.all().filter((d) => d.cls === "bard" && d.type === "spell");
-ok(skills.length === 30 && skills.every((d) => d.only === "instrument" && d.tools.instrument), `30 Bard skills (${skills.map((d) => d.id).join(", ")})`);
+ok(skills.length === 32 && skills.every((d) => d.only === "instrument" && d.tools.instrument), `32 Bard skills (${skills.map((d) => d.id).join(", ")})`);
 ok(C.CLASS.bard.basic === "song_of_valor" && reg.get("song_of_valor").level === 1 && !reg.get("finale").hold, "Song of Valor is the first skill, the Finale isn't tied to Hold");
 C.RESOURCES.inspiration.perSec = 0;   // no regen, so every drain shows
 
@@ -103,9 +103,9 @@ hold("mcrpg:guitar", "hold", ["finale"]); C.setRes(p, "bard", 20);
 await tick(25); k0 = log.dmg.length; castAction(p, "hold"); await tick(3);
 ok(insp() === 20 && dmgOn("z", k0) === 0, "the Finale does nothing under 30 Inspiration");
 C.setRes(p, "bard", 80); await tick(25); k0 = log.dmg.length; castAction(p, "hold"); await tick(3);
-ok(insp() === 0 && Math.abs(dmgOn("z", k0) - 16) < 0.01, `with 80 it spends all and hits for 16 (${dmgOn("z", k0)})`);
+ok(insp() === 0 && Math.abs(dmgOn("z", k0) - 24) < 0.01, `with 80 it spends all and hits for 16, and half as much again because it was held (24: ${dmgOn("z", k0)})`);
 hold("mcrpg:horn", "hold", ["finale"]); C.setRes(p, "bard", 80); await tick(25); k0 = log.dmg.length; castAction(p, "hold"); await tick(3);
-ok(Math.abs(dmgOn("z", k0) - 20.8) < 0.01, `War Horn: the same Finale hits for 20.8 (${dmgOn("z", k0)})`);
+ok(Math.abs(dmgOn("z", k0) - 31.2) < 0.01, `War Horn: the same Finale hits for 20.8 x 1.5 (${dmgOn("z", k0)})`);
 
 // The Bard's job: songs that help allies (you included) during a fight give XP.
 const xpNow = () => (C.progressOf(p).bard?.xp ?? 0) + (st(p).jobBank ?? 0) + (C.progressOf(p).bard?.lvl ?? 1) * 1000;

@@ -51,7 +51,7 @@ ok(souls() === 0 && C.resMax(p, "necromancer") === 20, `souls start empty, max 2
 ok(Object.keys(SCYTHES).every((id) => C.weaponClassOf(id) === "necromancer" && toolOf(id) === "scythe" && C.isCasterWeapon(id)), "the scythe is the Necromancer's caster weapon");
 ok(G.actionsOf("hand", SCY).some((a) => a.id === "hold"), "the scythe has the Hold trigger");
 const skills = reg.all().filter((d) => d.cls === "necromancer" && d.type === "spell");
-ok(skills.length === 30 && skills.every((d) => d.only === "scythe" && d.tools.scythe), `30 Necromancer skills (${skills.map((d) => d.id).join(", ")})`);
+ok(skills.length === 31 && skills.every((d) => d.only === "scythe" && d.tools.scythe), `31 Necromancer skills (${skills.map((d) => d.id).join(", ")})`);
 ok(C.CLASS.necromancer.basic === "soul_siphon" && !reg.get("army_dead").hold, "Soul Siphon is the first skill, Army of the Dead isn't tied to Hold");
 C.RESOURCES.souls.perSec = 0;   // no trickle, so every cost shows
 

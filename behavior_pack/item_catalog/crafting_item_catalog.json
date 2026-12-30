@@ -38,6 +38,51 @@
           },
           {
             "group_identifier": {
+              "icon": "mcrpg:iron_hammer",
+              "name": "mcrpg:itemGroup.name.hammers"
+            },
+            "items": [
+              "mcrpg:wooden_hammer",
+              "mcrpg:stone_hammer",
+              "mcrpg:copper_hammer",
+              "mcrpg:iron_hammer",
+              "mcrpg:golden_hammer",
+              "mcrpg:diamond_hammer",
+              "mcrpg:netherite_hammer"
+            ]
+          },
+          {
+            "group_identifier": {
+              "icon": "mcrpg:iron_sabre",
+              "name": "mcrpg:itemGroup.name.sabres"
+            },
+            "items": [
+              "mcrpg:wooden_sabre",
+              "mcrpg:stone_sabre",
+              "mcrpg:copper_sabre",
+              "mcrpg:iron_sabre",
+              "mcrpg:golden_sabre",
+              "mcrpg:diamond_sabre",
+              "mcrpg:netherite_sabre"
+            ]
+          },
+          {
+            "group_identifier": {
+              "icon": "mcrpg:iron_great_axe",
+              "name": "mcrpg:itemGroup.name.great_axes"
+            },
+            "items": [
+              "mcrpg:wooden_great_axe",
+              "mcrpg:stone_great_axe",
+              "mcrpg:copper_great_axe",
+              "mcrpg:iron_great_axe",
+              "mcrpg:golden_great_axe",
+              "mcrpg:diamond_great_axe",
+              "mcrpg:netherite_great_axe"
+            ]
+          },
+          {
+            "group_identifier": {
               "icon": "mcrpg:dagger",
               "name": "mcrpg:itemGroup.name.daggers"
             },
@@ -342,10 +387,12 @@
           },
           {
             "group_identifier": {
-              "icon": "mcrpg:ground_pound",
+              "icon": "mcrpg:bell_ringer",
               "name": "mcrpg:itemGroup.name.scrolls_vanguard_strike"
             },
             "items": [
+              "mcrpg:bell_ringer",
+              "mcrpg:rallying_blow",
               "mcrpg:ground_pound"
             ]
           },
@@ -403,10 +450,11 @@
           },
           {
             "group_identifier": {
-              "icon": "mcrpg:rend",
+              "icon": "mcrpg:boars_tusk",
               "name": "mcrpg:itemGroup.name.scrolls_barbarian_strike"
             },
             "items": [
+              "mcrpg:boars_tusk",
               "mcrpg:rend",
               "mcrpg:bone_crack"
             ]
@@ -527,10 +575,11 @@
           },
           {
             "group_identifier": {
-              "icon": "mcrpg:venom_slash",
+              "icon": "mcrpg:lucky_coin",
               "name": "mcrpg:itemGroup.name.scrolls_rogue_strike"
             },
             "items": [
+              "mcrpg:lucky_coin",
               "mcrpg:venom_slash",
               "mcrpg:quick_stab"
             ]
@@ -593,6 +642,17 @@
           },
           {
             "group_identifier": {
+              "icon": "mcrpg:mana_leech",
+              "name": "mcrpg:itemGroup.name.scrolls_mage_strike"
+            },
+            "items": [
+              "mcrpg:mana_leech",
+              "mcrpg:shard_burst",
+              "mcrpg:rime_touch"
+            ]
+          },
+          {
+            "group_identifier": {
               "icon": "mcrpg:frost_armor",
               "name": "mcrpg:itemGroup.name.scrolls_mage_guard"
             },
@@ -643,10 +703,12 @@
           },
           {
             "group_identifier": {
-              "icon": "mcrpg:smite",
+              "icon": "mcrpg:sunbrand",
               "name": "mcrpg:itemGroup.name.scrolls_cleric_strike"
             },
             "items": [
+              "mcrpg:sunbrand",
+              "mcrpg:merciful_strike",
               "mcrpg:smite"
             ]
           },
@@ -707,10 +769,12 @@
           },
           {
             "group_identifier": {
-              "icon": "mcrpg:sour_note",
+              "icon": "mcrpg:drum_fill",
               "name": "mcrpg:itemGroup.name.scrolls_bard_strike"
             },
             "items": [
+              "mcrpg:drum_fill",
+              "mcrpg:cymbal_crash",
               "mcrpg:sour_note"
             ]
           },
@@ -769,10 +833,12 @@
           },
           {
             "group_identifier": {
-              "icon": "mcrpg:spirit_bolt",
+              "icon": "mcrpg:spirit_swarm",
               "name": "mcrpg:itemGroup.name.scrolls_summoner_strike"
             },
             "items": [
+              "mcrpg:spirit_swarm",
+              "mcrpg:pack_treat",
               "mcrpg:spirit_bolt"
             ]
           },
@@ -830,10 +896,11 @@
           },
           {
             "group_identifier": {
-              "icon": "mcrpg:soul_siphon",
+              "icon": "mcrpg:crows_call",
               "name": "mcrpg:itemGroup.name.scrolls_necromancer_strike"
             },
             "items": [
+              "mcrpg:crows_call",
               "mcrpg:soul_siphon",
               "mcrpg:plague_touch"
             ]
@@ -848,6 +915,19 @@
               "mcrpg:grave_hands",
               "mcrpg:feast",
               "mcrpg:deaths_door"
+            ]
+          },
+          {
+            "group_identifier": {
+              "icon": "mcrpg:rebuke",
+              "name": "mcrpg:itemGroup.name.scrolls_any_guard"
+            },
+            "items": [
+              "mcrpg:rebuke",
+              "mcrpg:slipstream",
+              "mcrpg:cinderproof",
+              "mcrpg:gillstone",
+              "mcrpg:last_light"
             ]
           },
           {

@@ -81,8 +81,9 @@ function priceOf(skill, runes, res, player, attuned) {
 /**
  * Is a scroll a sub: a smaller copy that goes off where the first one landed (0.54.0, cast.js)? `first`: the scroll that goes off before it there, if any.
  * The Mage's only until John likes it; the other classes' scrolls still go off one by one at full strength and full price.
+ * Strike scrolls each go off on their own, so they're never subs.
  */
-export const isSub = (def, first) => first?.type === "spell" && first.cls === def.cls && !!CLASS[def.cls]?.subs;
+export const isSub = (def, first) => first?.type === "spell" && first.kind !== "strike" && def.kind !== "strike" && first.cls === def.cls && !!CLASS[def.cls]?.subs;
 /**
  * What a chain costs before seals and the held tool. `skip(def)` leaves out skills that won't run.
  * Returns { cost, health, reserve, parts } with one part per skill: { i, def, runes, cost, factor, sub }. A sub costs half, with its runes, rounded up.

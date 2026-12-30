@@ -50,6 +50,8 @@ export const HOLD_THRESHOLD = 8;
 export const HOLD_FULL = 30;
 /** 0.22.1: rest after a held cast, before the next one starts from the beginning (in the animations too: 0.6 s). */
 export const HOLD_REST = 12;
+/** 0.55.0: a held cast is a charged one: half as much again for the same price (cast.js chargedMod). */
+export const HOLD_POWER = 1.5;
 /** Looking up this steeply (degrees above the horizon) keeps right-click free for imbue seals: no skill fires. */
 export const LOOK_UP_RESERVED = 60;
 /** ...and every armor piece casts on these. */
@@ -81,6 +83,9 @@ const ON_ARMOR = new Set(ARMOR_ACTIONS.map((a) => a.id));
 /** Does this kind of scroll go on this trigger? */
 export const kindGoes = (kind, action) => (CHARGES[action] === "hits" ? kind === "strike" : ON_ARMOR.has(action) ? kind === "guard" || kind === "hybrid" : kind === "active" || kind === "hybrid");
 
+/** The same for one scroll. 0.55.0: a few Guard scrolls name the one trigger they go on (`goes`), like Last Light on Low health. */
+export const scrollGoes = (def, action) => kindGoes(def.kind, action) && (!def.goes || def.goes === action);
+
 export const actionLabel = (id) => ACTIONS.find((a) => a.id === id)?.label ?? id;
 
 /** Ticks between two "Kill a mob" casts, so a spell that kills a crowd can't set off a long string of casts. */
@@ -101,6 +106,16 @@ export const CLASS_TABLE = `${NAMESPACE}:class_table`;
  */
 /** Runebound: the Rogue's dagger in vanilla tiers. The plain id is the iron one (kept so old daggers still work). */
 export const isDagger = (t) => t === "mcrpg:umbral_chakram" || /^mcrpg:(?:(?:wooden|stone|copper|golden|diamond|netherite)_)?dagger$/.test(t ?? "");
+
+/** 0.55.0: our own melee weapons, wood to netherite: the Vanguard's hammers, the Fighter's sabres and the Barbarian's great axes. Minecraft's own
+ *  swords, axes and mace take the same scrolls, but only ours can be held for the Hold trigger (John: "make a special exception"). */
+const OWN_MELEE = new RegExp(`^${NAMESPACE}:(?:wooden|stone|copper|iron|golden|diamond|netherite)_(hammer|sabre|great_axe)$`);
+export const ownMelee = (t) => ({ hammer: "mace", sabre: "sword", great_axe: "axe" })[OWN_MELEE.exec(t ?? "")?.[1]];
+export const isHammer = (t) => ownMelee(t) === "mace";
+/** A hammer hits harder the farther you fell, like the mace, but only up to a point: damage (health points) for each block after the first, and the most. */
+export const HAMMER_FALL = { from: 1.5, perBlock: 2, most: 10 };
+/** ...and shoves what it hits. */
+export const HAMMER_PUSH = 0.7;
 
 /** Runebound: the Cleric's sceptre (one item, like the plain wand). */
 export const SCEPTRE = "mcrpg:sceptre";
@@ -203,7 +218,7 @@ export const TOOLS = {
   sceptre: { name: "Sceptre", power: 1,    manaMult: 1,   range: 24, rule: "The Cleric's weapon: heals and holy attacks." },
   dagger:  { name: "Dagger",  power: 1,    manaMult: 1,   range: 4,  rule: "The Rogue's weapon (phase 5)." },
   bow:     { name: "Bow",     power: 1,    manaMult: 1,   range: 32, rule: "The Ranger's weapons: the bow, and the crossbow as a side arm." },
-  mace:    { name: "Mace",    power: 1,    manaMult: 1,   range: 6,  rule: "The Vanguard's weapon (phase 5)." },
+  mace:    { name: "Hammer",  power: 1,    manaMult: 1,   range: 6,  rule: "The Vanguard's weapon: our hammers and the mace." },
   compass: { name: "Compass", power: 1,    manaMult: 1,   range: 12, rule: "Basic versions." },
   other:   { name: "Other",   power: 1,    manaMult: 1,   range: 12, rule: "Shovels, hoes, maces, tridents (and any item for non-right-click actions): basic versions." },
 };
@@ -236,6 +251,7 @@ export function toolOf(typeId) {
   const t = typeId ?? "";
   if (WANDS[t]) return "wand";
   if (RELICS[t]) return RELICS[t].tool;
+  if (ownMelee(t)) return ownMelee(t);
   if (t.endsWith("_sword")) return "sword";
   if (t.endsWith("_pickaxe")) return "pickaxe";
   if (t.endsWith("_axe")) return "axe";

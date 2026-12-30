@@ -14,6 +14,7 @@ import balladCourage from "./spells/ballad_courage.js";
 import battleFocus from "./spells/battle_focus.js";
 import beaconOfHope from "./spells/beacon_of_hope.js";
 import bearTrap from "./spells/bear_trap.js";
+import bellRinger from "./spells/bell_ringer.js";
 import bindingLight from "./spells/binding_light.js";
 import bladeDance from "./spells/blade_dance.js";
 import bladeRush from "./spells/blade_rush.js";
@@ -24,6 +25,7 @@ import bloodBond from "./spells/blood_bond.js";
 import bloodOath from "./spells/blood_oath.js";
 import bloodTaste from "./spells/blood_taste.js";
 import bloodlust from "./spells/bloodlust.js";
+import boarsTusk from "./spells/boars_tusk.js";
 import bodyguard from "./spells/bodyguard.js";
 import bolster from "./spells/bolster.js";
 import boneCrack from "./spells/bone_crack.js";
@@ -41,6 +43,7 @@ import catLanding from "./spells/cat_landing.js";
 import chainHook from "./spells/chain_hook.js";
 import chainLightning from "./spells/chain_lightning.js";
 import challenge from "./spells/challenge.js";
+import cinderproof from "./spells/cinderproof.js";
 import cleansingWave from "./spells/cleansing_wave.js";
 import cleave from "./spells/cleave.js";
 import colossus from "./spells/colossus.js";
@@ -55,8 +58,10 @@ import crescendo from "./spells/crescendo.js";
 import crescentWave from "./spells/crescent_wave.js";
 import cripplingArrow from "./spells/crippling_arrow.js";
 import crossingBlades from "./spells/crossing_blades.js";
+import crowsCall from "./spells/crows_call.js";
 import curse from "./spells/curse.js";
 import cycloneAxe from "./spells/cyclone_axe.js";
+import cymbalCrash from "./spells/cymbal_crash.js";
 import darkCommand from "./spells/dark_command.js";
 import deathsDoor from "./spells/deaths_door.js";
 import discord from "./spells/discord.js";
@@ -67,6 +72,7 @@ import divineShield from "./spells/divine_shield.js";
 import doom from "./spells/doom.js";
 import doubleAxe from "./spells/double_axe.js";
 import dread from "./spells/dread.js";
+import drumFill from "./spells/drum_fill.js";
 import eagleEye from "./spells/eagle_eye.js";
 import earthSpike from "./spells/earth_spike.js";
 import earthbind from "./spells/earthbind.js";
@@ -96,6 +102,7 @@ import frostNova from "./spells/frost_nova.js";
 import frozenTomb from "./spells/frozen_tomb.js";
 import garrote from "./spells/garrote.js";
 import ghostStep from "./spells/ghost_step.js";
+import gillstone from "./spells/gillstone.js";
 import graceNote from "./spells/grace_note.js";
 import grappleBolt from "./spells/grapple_bolt.js";
 import graveChill from "./spells/grave_chill.js";
@@ -126,6 +133,7 @@ import ironWill from "./spells/iron_will.js";
 import judgement from "./spells/judgement.js";
 import knifeRain from "./spells/knife_rain.js";
 import lastGuardian from "./spells/last_guardian.js";
+import lastLight from "./spells/last_light.js";
 import lastRampart from "./spells/last_rampart.js";
 import lastRites from "./spells/last_rites.js";
 import lastWord from "./spells/last_word.js";
@@ -137,16 +145,19 @@ import lifelink from "./spells/lifelink.js";
 import lowBlow from "./spells/low_blow.js";
 import lowSweep from "./spells/low_sweep.js";
 import loyalShield from "./spells/loyal_shield.js";
+import luckyCoin from "./spells/lucky_coin.js";
 import lullaby from "./spells/lullaby.js";
 import lunge from "./spells/lunge.js";
 import magicMissile from "./spells/magic_missile.js";
 import magnetSlam from "./spells/magnet_slam.js";
+import manaLeech from "./spells/mana_leech.js";
 import manaTap from "./spells/mana_tap.js";
 import markedForDeath from "./spells/marked_for_death.js";
 import markedPrey from "./spells/marked_prey.js";
 import martyr from "./spells/martyr.js";
 import mend from "./spells/mend.js";
 import mendPack from "./spells/mend_pack.js";
+import mercifulStrike from "./spells/merciful_strike.js";
 import meteor from "./spells/meteor.js";
 import metronome from "./spells/metronome.js";
 import mountainfall from "./spells/mountainfall.js";
@@ -159,6 +170,7 @@ import openWounds from "./spells/open_wounds.js";
 import overbind from "./spells/overbind.js";
 import packHowl from "./spells/pack_howl.js";
 import packHunt from "./spells/pack_hunt.js";
+import packTreat from "./spells/pack_treat.js";
 import painIntoPower from "./spells/pain_into_power.js";
 import parry from "./spells/parry.js";
 import penance from "./spells/penance.js";
@@ -185,14 +197,17 @@ import rainOfArrows from "./spells/rain_of_arrows.js";
 import raiseChampion from "./spells/raise_champion.js";
 import raiseDead from "./spells/raise_dead.js";
 import rallyBanner from "./spells/rally_banner.js";
+import rallyingBlow from "./spells/rallying_blow.js";
 import razorBloom from "./spells/razor_bloom.js";
 import reapersDue from "./spells/reapers_due.js";
+import rebuke from "./spells/rebuke.js";
 import recklessSwing from "./spells/reckless_swing.js";
 import rend from "./spells/rend.js";
 import requiem from "./spells/requiem.js";
 import resurrection from "./spells/resurrection.js";
 import retaliate from "./spells/retaliate.js";
 import ricochetShot from "./spells/ricochet_shot.js";
+import rimeTouch from "./spells/rime_touch.js";
 import riposte from "./spells/riposte.js";
 import risingSlash from "./spells/rising_slash.js";
 import rockslide from "./spells/rockslide.js";
@@ -209,6 +224,7 @@ import seismicJump from "./spells/seismic_jump.js";
 import shadowBolt from "./spells/shadow_bolt.js";
 import shadowChain from "./spells/shadow_chain.js";
 import shadowStrike from "./spells/shadow_strike.js";
+import shardBurst from "./spells/shard_burst.js";
 import shatterPitch from "./spells/shatter_pitch.js";
 import shieldBash from "./spells/shield_bash.js";
 import shieldWall from "./spells/shield_wall.js";
@@ -218,6 +234,7 @@ import skewer from "./spells/skewer.js";
 import skyRush from "./spells/sky_rush.js";
 import skyVolley from "./spells/sky_volley.js";
 import skydrop from "./spells/skydrop.js";
+import slipstream from "./spells/slipstream.js";
 import smite from "./spells/smite.js";
 import smokeArrow from "./spells/smoke_arrow.js";
 import smokeScreen from "./spells/smoke_screen.js";
@@ -241,6 +258,7 @@ import soulSwap from "./spells/soul_swap.js";
 import sourNote from "./spells/sour_note.js";
 import spellMirror from "./spells/spell_mirror.js";
 import spiritBolt from "./spells/spirit_bolt.js";
+import spiritSwarm from "./spells/spirit_swarm.js";
 import spiritWalk from "./spells/spirit_walk.js";
 import splitTheEarth from "./spells/split_the_earth.js";
 import stampede from "./spells/stampede.js";
@@ -260,6 +278,7 @@ import summonToad from "./spells/summon_toad.js";
 import summonTreant from "./spells/summon_treant.js";
 import summonWisp from "./spells/summon_wisp.js";
 import summonWolf from "./spells/summon_wolf.js";
+import sunbrand from "./spells/sunbrand.js";
 import sunder from "./spells/sunder.js";
 import suppressingFire from "./spells/suppressing_fire.js";
 import swanSong from "./spells/swan_song.js";
@@ -394,6 +413,7 @@ export default [
   battleFocus,
   beaconOfHope,
   bearTrap,
+  bellRinger,
   bindingLight,
   bladeDance,
   bladeRush,
@@ -404,6 +424,7 @@ export default [
   bloodOath,
   bloodTaste,
   bloodlust,
+  boarsTusk,
   bodyguard,
   bolster,
   boneCrack,
@@ -421,6 +442,7 @@ export default [
   chainHook,
   chainLightning,
   challenge,
+  cinderproof,
   cleansingWave,
   cleave,
   colossus,
@@ -435,8 +457,10 @@ export default [
   crescentWave,
   cripplingArrow,
   crossingBlades,
+  crowsCall,
   curse,
   cycloneAxe,
+  cymbalCrash,
   darkCommand,
   deathsDoor,
   discord,
@@ -447,6 +471,7 @@ export default [
   doom,
   doubleAxe,
   dread,
+  drumFill,
   eagleEye,
   earthSpike,
   earthbind,
@@ -476,6 +501,7 @@ export default [
   frozenTomb,
   garrote,
   ghostStep,
+  gillstone,
   graceNote,
   grappleBolt,
   graveChill,
@@ -506,6 +532,7 @@ export default [
   judgement,
   knifeRain,
   lastGuardian,
+  lastLight,
   lastRampart,
   lastRites,
   lastWord,
@@ -517,16 +544,19 @@ export default [
   lowBlow,
   lowSweep,
   loyalShield,
+  luckyCoin,
   lullaby,
   lunge,
   magicMissile,
   magnetSlam,
+  manaLeech,
   manaTap,
   markedForDeath,
   markedPrey,
   martyr,
   mend,
   mendPack,
+  mercifulStrike,
   meteor,
   metronome,
   mountainfall,
@@ -539,6 +569,7 @@ export default [
   overbind,
   packHowl,
   packHunt,
+  packTreat,
   painIntoPower,
   parry,
   penance,
@@ -565,14 +596,17 @@ export default [
   raiseChampion,
   raiseDead,
   rallyBanner,
+  rallyingBlow,
   razorBloom,
   reapersDue,
+  rebuke,
   recklessSwing,
   rend,
   requiem,
   resurrection,
   retaliate,
   ricochetShot,
+  rimeTouch,
   riposte,
   risingSlash,
   rockslide,
@@ -589,6 +623,7 @@ export default [
   shadowBolt,
   shadowChain,
   shadowStrike,
+  shardBurst,
   shatterPitch,
   shieldBash,
   shieldWall,
@@ -598,6 +633,7 @@ export default [
   skyRush,
   skyVolley,
   skydrop,
+  slipstream,
   smite,
   smokeArrow,
   smokeScreen,
@@ -621,6 +657,7 @@ export default [
   sourNote,
   spellMirror,
   spiritBolt,
+  spiritSwarm,
   spiritWalk,
   splitTheEarth,
   stampede,
@@ -640,6 +677,7 @@ export default [
   summonTreant,
   summonWisp,
   summonWolf,
+  sunbrand,
   sunder,
   suppressingFire,
   swanSong,

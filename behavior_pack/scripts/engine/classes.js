@@ -10,7 +10,7 @@
 //   mcrpg:res_<id> each class's current resource (the Mage's lives in mcrpg:mana, see mana.js)
 //   mcrpg:started  true once the first-start screen has been answered
 import { system } from "@minecraft/server";
-import { RELICS, WANDS, isDagger, isInstrument, isSceptre, isScythe, isStaff } from "./config.js";
+import { RELICS, WANDS, isDagger, isInstrument, isSceptre, isScythe, isStaff, ownMelee } from "./config.js";
 import { getMana, maxMana, setMana } from "./mana.js";
 import { bonusOf, topUp } from "./armor_sets.js";
 import { st } from "./state.js";
@@ -29,9 +29,9 @@ export const CLASSES = [
   { id: "fighter", name: "Fighter", ready: true, res: "actions", weapon: "sword", weaponName: "Sword", layer: 2,
     icon: "textures/items/iron_sword", basic: "lunge", short: "Sword combos, 4 actions",
     blurb: "Sword techniques and combos. 4 actions, one back every 3 seconds. Plain sword hits are free." },
-  { id: "vanguard", name: "Vanguard", ready: true, res: "resolve", weapon: "mace", weaponName: "Mace", layer: 3, icon: "textures/items/mace",
+  { id: "vanguard", name: "Vanguard", ready: true, res: "resolve", weapon: "mace", weaponName: "Hammer", layer: 3, icon: "textures/items/mcrpg_iron_hammer",
     basic: "engage_leap", short: "Tank: Resolve from hits, +4 hearts",
-    blurb: "A fast tank. Resolve fills when mobs hit you, and you have 4 extra hearts while you're a Vanguard." },
+    blurb: "A fast tank with a hammer (the mace works too). Resolve fills when mobs hit you, and you have 4 extra hearts while you're a Vanguard." },
   { id: "barbarian", name: "Barbarian", ready: true, res: "rage", weapon: "axe", weaponName: "Axe", layer: 4, icon: "textures/items/iron_axe",
     basic: "leap_slam", short: "Rage from damage, then Frenzy",
     blurb: "Rage fills as you deal damage. Full rage: an 8 second Frenzy, stronger and faster, every skill free." },
@@ -132,6 +132,7 @@ export function weaponClassOf(typeId) {
   const t = typeId ?? "";
   if (WANDS[t]) return "mage";
   if (RELICS[t]) return CLASSES.find((c) => c.weapon === RELICS[t].tool)?.id;
+  if (ownMelee(t)) return CLASSES.find((c) => c.weapon === ownMelee(t))?.id;
   if (t.endsWith("_sword")) return "fighter";
   if (t === "minecraft:mace") return "vanguard";
   if (isDagger(t)) return "rogue";
@@ -145,8 +146,9 @@ export function weaponClassOf(typeId) {
 }
 /** Does this held item take skills in this build? (Only the ready classes' weapons do.) */
 export const isClassWeapon = (typeId) => !!CLASS[weaponClassOf(typeId)]?.ready;
-/** Does this weapon get hold to charge (the casters' fourth trigger)? */
 export const isCasterWeapon = (typeId) => !!CLASS[weaponClassOf(typeId)]?.caster && isClassWeapon(typeId);
+/** Does this weapon get the Hold trigger? The casters' weapons, and (0.55.0) our hammers, sabres, great axes and daggers. The bow has Overdraw. */
+export const canHold = (typeId) => isCasterWeapon(typeId) || !!ownMelee(typeId) || isDagger(typeId);
 
 /** "mana", "rage" and the like have no plural; "action", "soul" do. */
 const UNCOUNTED = new Set(["mana", "resolve", "rage", "focus", "energy", "faith", "inspiration"]);

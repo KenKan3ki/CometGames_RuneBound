@@ -329,7 +329,26 @@ frozen_tomb | 0 | a:slowness/80/6 a:weakness/80/255
 sword_wall | 30 | a:slowness/30/1
 rockslide | 15
 bone_prison | 0 | a:slowness/60/6 a:weakness/60/255
-bone_wall | 0`.trim().split("\n").map((l) => { const [id, dmg, fx] = l.split("|").map((x) => x.trim()); return [id, { dmg: parseFloat(dmg) || 0, more: /\+$/.test(dmg), fx: (fx ?? "").split(" ").filter(Boolean) }]; }));
+bone_wall | 0
+shard_burst | 3
+rime_touch | 0 | a:slowness/40/6 a:weakness/40/255
+mana_leech | 0
+bell_ringer | 0 | a:slowness/30/6 a:weakness/30/255
+rallying_blow | 0 | me:resistance/80/0
+merciful_strike | 0
+sunbrand | 0
+drum_fill | 0 | me:speed/80/0
+cymbal_crash | 0 | a:weakness/60/0
+spirit_swarm | 4
+pack_treat | 0
+boars_tusk | 2
+lucky_coin | 0
+crows_call | 0
+rebuke | 0
+slipstream | 0 | me:speed/60/1
+last_light | 0
+cinderproof | 0 | me:fire_resistance/200/0
+gillstone | 0 | me:water_breathing/600/0`.trim().split("\n").map((l) => { const [id, dmg, fx] = l.split("|").map((x) => x.trim()); return [id, { dmg: parseFloat(dmg) || 0, more: /\+$/.test(dmg), fx: (fx ?? "").split(" ").filter(Boolean) }]; }));
 
 let w, p, s, t0, T0, cur;
 const MOB = { max: 400, families: ["monster", "spider"] };
@@ -395,6 +414,17 @@ const heals = (id, n, ticks = 5) => async () => { const d = await set(id, { hp: 
 const pays = (id, n) => async () => { const g = await gain(id); return [near(g, n, 0.9), `gives ${n} back after a kill (${g.toFixed(1)})`]; };
 const catches = (id) => async () => { const m = await fallAfter(id); return [m <= 0.01, `heals back a fall (${m} missing)`]; };
 const OWN = {
+  // 0.55.0
+  shard_burst: async () => { const d = await set("shard_burst"), a = mobAt(d, "a", 0, 2.4); for (const [n, x, z] of [["b", 2, 3], ["c", -2, 3], ["e", 0, 5], ["f", 3, 4.5], ["g", 0, 9]]) mobAt(d, n, x, z); look(a); const L = await cast(d), n = ["b", "c", "e", "f"].filter((x) => near(lost(L, x), 3)).length; return [near(lost(L, "a"), 3) && n === 3 && !lost(L, "g"), `1.5 hearts to it and to 3 mobs within 4 blocks (${n})`]; },
+  mana_leech: async () => { const [d] = await mark("mana_leech"); p.dp["mcrpg:mana"] = 10; const r = res(); press(d); await run(1); return [near(res() - r, 6, 0.9), `gives 6 mana (${(res() - r).toFixed(1)})`]; },
+  merciful_strike: async () => { const [d] = await mark("merciful_strike"), f = addPlayer("friend", 3, 0); w.players = [p, f]; p.hp = 15; f.hp = 6; await cast(d); return [near(f.hp, 9) && p.hp === 15, `heals the most hurt of your party 1.5 hearts (${(f.hp - 6) / 2})`]; },
+  sunbrand: async () => { const [d] = await mark("sunbrand"), L = await cast(d); const u = await set("sunbrand"), z = mobAt(u, "z", 0, 2.4, { families: ["monster", "undead", "zombie"] }); look(z); const M2 = await cast(u); return [L.some((l) => l[1] === "a" && l[2] === "fire") && !lost(L, "a") && near(lost(M2, "z"), 4), `burns it, and 2 hearts to undead (${lost(M2, "z") / 2})`]; },
+  pack_treat: async () => { const [d] = await mark("pack_treat"), m = S.minionsOf(p)[0].entity; m.hp = 3; await cast(d); return [near(m.hp, 7), `your minion heals 2 hearts (${(m.hp - 3) / 2})`]; },
+  boars_tusk: async () => { const [d] = await mark("boars_tusk"), k = kb(await cast(d), "a"); return [k?.[5] > 1, `tosses it up (${k?.[5]})`]; },
+  lucky_coin: async () => { const rnd = Math.random, out = []; for (const x of [0.1, 0.9]) { const [d] = await mark("lucky_coin"); s.cp = 1; Math.random = () => x; const L = await cast(d); Math.random = rnd; out.push([lost(L, "a"), s.cp]); } return [near(out[0][0], 6) && out[0][1] === 1 && out[1][0] === 0 && out[1][1] === 3, `heads 3 hearts, tails 2 points (${JSON.stringify(out)})`]; },
+  crows_call: async () => { const [d] = await mark("crows_call"), L = await cast(d); return [L.some((l) => /risen/.test(l[1]) && l[3] === "speed") && lost(L, "a") > 0, "your risen go for the mob you hit"]; },
+  rebuke: async () => { const d = await set("rebuke"); mobAt(d, "a", 0, 2); mobAt(d, "b", -2, 0); mobAt(d, "c", 0, 5); const L = await cast(d); return [kb(L, "a")?.[4] > 1 && kb(L, "b")?.[3] < -1 && !kb(L, "c"), "throws back every mob within 3 blocks"]; },
+  last_light: heals("last_light", 8),
   blink: async () => { let d = await set("blink"); p.look = { x: 0, y: 0, z: 1 }; await cast(d); const far = p.location.z; d = await set("blink", { wall: 6 }); p.look = { x: 0, y: 0, z: 1 }; await cast(d); return [far > 9 && far <= 10.5 && p.location.z > 3 && p.location.z < 6, `${far.toFixed(1)} blocks, and stops before a wall 6 blocks away (${p.location.z.toFixed(1)})`]; },
   gust: async () => { const [d] = await mark("gust"), L = await cast(d), k = kb(L, "a"); return [k?.[4] > 1 && k[5] > 0.5, `throws the mob back and up (${k?.slice(3)})`]; },
   startle: async () => { const [d] = await mark("startle"), k = kb(await cast(d), "a"); return [k?.[4] > 1, "throws mobs back"]; },

@@ -1112,6 +1112,107 @@
     }
    }
   },
+  "animation.mcrpg.held.blade.ht": {
+   "loop": true,
+   "bones": {
+    "held": {
+     "position": [
+      0.0,
+      22.0,
+      -1.0
+     ]
+    },
+    "pose": {
+     "rotation": [
+      -8.59,
+      0.93,
+      -2.85
+     ]
+    }
+   }
+  },
+  "animation.mcrpg.held.blade.ct": {
+   "loop": true,
+   "bones": {
+    "held": {
+     "position": [
+      0.0,
+      22.0,
+      -1.0
+     ]
+    },
+    "pose": {
+     "rotation": [
+      -4.61,
+      -34.76,
+      161.18
+     ]
+    }
+   }
+  },
+  "animation.mcrpg.held.blade.hf": {
+   "loop": true,
+   "bones": {
+    "held": {
+     "position": [
+      -0.23,
+      26.91,
+      0.1
+     ]
+    },
+    "pose": {
+     "rotation": [
+      30.09,
+      -11.81,
+      36.13
+     ]
+    }
+   }
+  },
+  "animation.mcrpg.held.blade.cf": {
+   "loop": true,
+   "bones": {
+    "held": {
+     "position": [
+      0.38,
+      25.58,
+      -1.97
+     ]
+    },
+    "pose": {
+     "rotation": [
+      41.05,
+      -7.08,
+      35.73
+     ]
+    }
+   }
+  },
+  "animation.mcrpg.held.blade.loop": {
+   "loop": true,
+   "bones": {
+    "twirl": {
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "position": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  "animation.mcrpg.held.blade.size": {
+   "loop": true,
+   "bones": {
+    "twirl": {
+     "scale": 0.95
+    }
+   }
+  },
   "animation.mcrpg.held.glow": {
    "loop": true,
    "bones": {
@@ -1656,6 +1757,18 @@
       "-360.0 * math.pow(1.0 - variable.draw, 2.0)",
       0,
       0
+     ]
+    }
+   }
+  },
+  "animation.mcrpg.dagger.charge_first": {
+   "loop": true,
+   "bones": {
+    "held": {
+     "position": [
+      "1.2 * variable.ease",
+      "1.6 * variable.ease",
+      "variable.ease * (1.5 + math.sin(query.life_time * 1100.0) * 0.12)"
      ]
     }
    }

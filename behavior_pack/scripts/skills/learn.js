@@ -59,7 +59,7 @@ export const isWorn = (def) => WORN.has(def.id);
 export const isTaught = (def) => def.type === "spell" && !WORN.has(def.id) && !FOUND[def.id];
 export const WHERE_WORN = "a Worn Scroll, from chests in structures, bosses, witches and evokers";
 /** How to learn a skill, for its page in the Grimoire. */
-export const howToLearn = (def) => (FOUND[def.id] ? FOUND[def.id] : WORN.has(def.id) ? `Study ${WHERE_WORN}.` : `Reach ${CLASS[def.cls]?.name ?? "class"} level ${Math.max(1, def.level ?? 1)}.`);
+export const howToLearn = (def) => (FOUND[def.id] ? FOUND[def.id] : WORN.has(def.id) ? `Study ${WHERE_WORN}.` : `Reach ${def.cls ? `${CLASS[def.cls].name} level ${Math.max(1, def.level ?? 1)}` : `level ${def.level} in any class`}.`);
 
 const KEY = "mcrpg:learned";
 const cache = new Map();   // player id -> Set
@@ -88,7 +88,7 @@ export function learned(player) {
   const have = load(player);
   if (have) return have;
   const set = new Set(), mine = played(player);
-  for (const d of all()) if (d.type === "spell" && mine.has(d.cls) && (d.level ?? 1) <= levelOf(player, d.cls)) set.add(d.id);
+  for (const d of all()) if (d.type === "spell" && (d.cls ? [d.cls] : [...mine]).some((c) => mine.has(c) && (d.level ?? 1) <= levelOf(player, c))) set.add(d.id);
   try { for (const id of JSON.parse(String(player.getDynamicProperty("mcrpg:found") ?? "[]"))) if (isSkill(id)) set.add(id); } catch { /* none */ }
   for (const id of carriedItems(player).keys()) if (isSkill(id)) set.add(id);
   for (const g of equippedGear(player)) for (const list of Object.values(g.data.binds)) for (const id of list) if (id && isSkill(id)) set.add(id);
@@ -107,7 +107,7 @@ export function learn(player, id) {
 
 /** Teach every skill that levels teach up to this class's level: learned, with one scroll of each. Returns the new ones. */
 export function teach(player, cls, lvl = levelOf(player, cls)) {
-  const now = all().filter((d) => d.cls === cls && isTaught(d) && (d.level ?? 1) <= lvl && learn(player, d.id));
+  const now = all().filter((d) => (d.cls ?? cls) === cls && isTaught(d) && (d.level ?? 1) <= lvl && learn(player, d.id));
   for (const d of now) giveItem(player, d.id);
   return now;
 }
@@ -126,7 +126,7 @@ export function studyScroll(player, typeId) {
   if (def?.type !== "spell") return false;
   if (!learn(player, id)) { warn(player, `You know ${def.name} already. Put it on your weapon at an Arcane Table.`); return true; }
   const lvl = levelOf(player, def.cls), need = def.level ?? 1;
-  player.sendMessage(`§dYou learned ${def.name}!§r You keep the scroll, and you can write more at a §eScribing Desk§r.${lvl < need ? ` Casting it needs ${CLASS[def.cls].name} level ${need}.` : ""}`);
+  player.sendMessage(`§dYou learned ${def.name}!§r You keep the scroll, and you can write more at a §eScribing Desk§r.${lvl < need ? ` Casting it needs ${CLASS[def.cls ?? classOf(player)]?.name ?? "class"} level ${need}.` : ""}`);
   celebrate(player, def);
   return true;
 }

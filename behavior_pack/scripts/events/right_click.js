@@ -1,10 +1,10 @@
-// Right-click with a class weapon: a quick click casts, and the casters' weapons can also be held (the Hold trigger).
+// Right-click with a class weapon: a quick click casts, and the casters' weapons and our own melee weapons can also be held (the Hold trigger).
 // Also what right-clicking the add-on's other items does: the Grimoire, trinkets, sigils and Mana Crystals.
 import { system, world } from "@minecraft/server";
 import { HOLD_FULL, HOLD_REST, HOLD_THRESHOLD, LOOK_UP_RESERVED, MANA_CRYSTAL, MANA_CRYSTAL_BONUS, MANA_CRYSTAL_MAX, isBow, isCrossbow } from "../engine/config.js";
 import { openBookScreen, openStatsScreen } from "../engine/book_screen.js";
 import { castAction } from "../engine/cast.js";
-import { isCasterWeapon, isClassWeapon } from "../engine/classes.js";
+import { canHold, isCasterWeapon, isClassWeapon } from "../engine/classes.js";
 import { equippedGear, gearAt, isBound, sealsOf } from "../engine/gear.js";
 import { tryImbue } from "../engine/imbue.js";
 import { SIGILS, useSigil } from "../engine/levels.js";
@@ -39,7 +39,7 @@ export function rightClick(player, itemStack, sneak = player.isSneaking) {
 function lookingUp(player) { try { return player.getRotation().x <= -LOOK_UP_RESERVED; } catch { return false; } }
 
 // ---- Right-click ----
-// Runebound: the casters' weapons (wands) can also be held. A quick click casts at once, as before. When the
+// Runebound: the casters' weapons (and since 0.55.0 our hammers, sabres, great axes and daggers) can also be held. A quick click casts at once, as before. When the
 // weapon has a Hold skill, the click waits to see whether it becomes a hold (see "Hold to charge" below).
 world.afterEvents.itemUse.subscribe(({ source: player, itemStack }) => {
   if (!isPlayer(player)) return;
@@ -56,7 +56,7 @@ world.afterEvents.itemUse.subscribe(({ source: player, itemStack }) => {
   if (isCrossbow(itemStack.typeId)) return crossbowUse(player);
   if (justSentAway(player)) return;                                          // 0.20.0
   const s = st(player), now = system.currentTick;
-  if (isCasterWeapon(itemStack.typeId) && isBound(player, "hold") && !lookingUp(player)) {
+  if (canHold(itemStack.typeId) && isBound(player, "hold") && !lookingUp(player)) {
     if (s.hold || now - (s.lastHoldEnd ?? -99) <= 3) return;   // already holding, or the use event of a hold that just ended
     if (now - (s.holdFiredAt ?? -99) <= AFTER_HOLD) return;     // 0.1.1: still the same press as a hold that just fired
     s.tapPending = { tick: now, sneak: player.isSneaking, typeId: itemStack.typeId };
@@ -65,18 +65,18 @@ world.afterEvents.itemUse.subscribe(({ source: player, itemStack }) => {
   rightClick(player, itemStack);
 });
 
-// ---- Hold to charge (the casters) ----
-// Caster weapons have minecraft:use_modifiers with a use_duration as long as a bow's, so the game never ends the use by
+// ---- Hold to charge ----
+// These weapons have minecraft:use_modifiers with a use_duration as long as a bow's, so the game never ends the use by
 // itself (0.22.1: it used to end and start again every 1.5 s, and the raised weapon jumped). The rhythm is ours: HOLD_FULL
 // ticks of channelling, the skill fires, HOLD_REST ticks of rest, and again from the start for as long as the button is
 // down. The animations (attachables and player_held_weapons.animation.json) count the same 1.5 s + 0.6 s.
-// Holding past HOLD_THRESHOLD ticks counts as channelling: the script slows you and shows progress. Letting go early
+// Holding past HOLD_THRESHOLD ticks counts as channelling: the script slows you (not with a melee weapon) and shows progress. Letting go early
 // cancels it and spends nothing. Letting go before the threshold is a normal click and casts Right-click (or Crouch +
 // right-click) at once. Without a Hold skill, right-click casts on the press and once per round while held.
 world.afterEvents.itemStartUse.subscribe(({ source: player, itemStack }) => {
   if (isPlayer(player) && isBow(itemStack?.typeId)) return startDraw(player);
   if (isPlayer(player) && isCrossbow(itemStack?.typeId)) return startLoad(player);
-  if (!isPlayer(player) || !isCasterWeapon(itemStack?.typeId)) return;
+  if (!isPlayer(player) || !canHold(itemStack?.typeId)) return;
   const s = st(player), now = system.currentTick;
   if (!isBound(player, "hold") || lookingUp(player)) {
     // No Hold skill (or looking up: the imbue seal): a plain click. Cast now unless the itemUse event already did.
@@ -130,7 +130,7 @@ export function tickHold(player) {
   if (h.plain) { if (held >= HOLD_FULL + HOLD_REST) repeatClick(player, h); return; }
   if (held >= HOLD_FULL) { fireHold(player, h); return; }   // in case no event comes
   if (held < HOLD_THRESHOLD) return;
-  if (!h.slowed || held % 10 === 0) {
+  if (isCasterWeapon(h.typeId) && (!h.slowed || held % 10 === 0)) {
     try { player.addEffect("slowness", 20, { amplifier: 1, showParticles: false }); } catch { /* ignore */ }
     h.slowed = true;
   }

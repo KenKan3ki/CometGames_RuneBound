@@ -1,0 +1,60 @@
+{
+  "format_version": "1.21.130",
+  "minecraft:item": {
+    "description": {
+      "identifier": "mcrpg:netherite_sabre",
+      "menu_category": {
+        "category": "equipment",
+        "group": "mcrpg:itemGroup.name.sabres"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "mcrpg_netherite_sabre"
+        }
+      },
+      "minecraft:display_name": {
+        "value": "Netherite Sabre"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:hand_equipped": true,
+      "minecraft:damage": 8,
+      "minecraft:durability": {
+        "max_durability": 2031
+      },
+      "minecraft:repairable": {
+        "repair_items": [
+          {
+            "items": [
+              "minecraft:netherite_ingot"
+            ],
+            "repair_amount": "context.other->query.remaining_durability + 0.05 * context.other->query.max_durability"
+          }
+        ]
+      },
+      "minecraft:enchantable": {
+        "slot": "sword",
+        "value": 15
+      },
+      "minecraft:can_destroy_in_creative": false,
+      "minecraft:use_modifiers": {
+        "use_duration": 72000,
+        "movement_modifier": 1.0
+      },
+      "minecraft:tags": {
+        "tags": [
+          "minecraft:is_sword",
+          "mcrpg:cast_blade",
+          "mcrpg:swing_sabre"
+        ]
+      },
+      "minecraft:swing_duration": {
+        "value": 0.35
+      },
+      "minecraft:fire_resistant": {
+        "value": true
+      }
+    }
+  }
+}

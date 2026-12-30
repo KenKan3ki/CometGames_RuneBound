@@ -8,12 +8,12 @@ KINDS = ["active", "hybrid", "strike", "guard"]; NAME = "mcrpg:itemGroup.name.sc
 load = lambda p: json.load(open(p, encoding="utf-8"))
 def dump(p, d):
     with open(p, "w", encoding="utf-8") as f: json.dump(d, f, indent=2, ensure_ascii=False); f.write("\n")
-def field(s, k): return re.search(rf'^  {k}: "?(\w+)"?,', s, re.M)[1]
+def field(s, k): m = re.search(rf'^  {k}: "?(\w+)"?,', s, re.M); return m[1] if m else "any"   # no class: every class can use it
 cp = os.path.join(BP, "item_catalog/crafting_item_catalog.json"); cat = load(cp)
 groups = next(c for c in cat["minecraft:crafting_items_catalog"]["categories"] if any(g["group_identifier"]["name"].startswith(NAME) for g in c["groups"]))["groups"]
 at = next(k for k, g in enumerate(groups) if g["group_identifier"]["name"].startswith(NAME))
 old = [g for g in groups if g["group_identifier"]["name"].startswith(NAME)]
-order = [i for g in old for i in g["items"]]; classes = list(dict.fromkeys(g["group_identifier"]["name"][len(NAME):].split("_")[0] for g in old))
+order = [i for g in old for i in g["items"]]; classes = list(dict.fromkeys(g["group_identifier"]["name"][len(NAME):].split("_")[0] for g in old if "_any_" not in g["group_identifier"]["name"])) + ["any"]
 skill = {}
 for p in glob.glob(os.path.join(BP, "scripts/content/spells/*.js")):
     s = open(p, encoding="utf-8").read(); skill["mcrpg:" + field(s, "id")] = (field(s, "cls"), field(s, "kind"))
@@ -30,6 +30,6 @@ for i, (c, k) in skill.items():
 for p in glob.glob(os.path.join(RP, "texts/*.lang")):
     raw = open(p, encoding="utf-8", newline="").read(); nl = "\r\n" if "\r\n" in raw else "\n"; L = raw.split(nl); k0 = next(k for k, l in enumerate(L) if l.startswith(NAME))
     keep = [l for l in L if not l.startswith(NAME)]
-    names = [f"{g['group_identifier']['name']}={' Scrolls: '.join(w.capitalize() for w in g['group_identifier']['name'][len(NAME):].split('_'))}" for g in new]
+    names = [f"{g['group_identifier']['name']}={' Scrolls: '.join({'any': 'Every Class'}.get(w, w.capitalize()) for w in g['group_identifier']['name'][len(NAME):].split('_'))}" for g in new]
     open(p, "w", encoding="utf-8", newline="").write(nl.join(keep[:k0] + names + keep[k0:]))
 print(len(new), "groups:", ", ".join(f"{g['group_identifier']['name'][len(NAME):]} {len(g['items'])}" for g in new))

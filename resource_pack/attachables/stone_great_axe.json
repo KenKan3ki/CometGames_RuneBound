@@ -1,0 +1,70 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:attachable": {
+  "description": {
+   "identifier": "mcrpg:stone_great_axe",
+   "materials": {
+    "default": "entity_alphatest",
+    "enchanted": "entity_alphatest_glint"
+   },
+   "textures": {
+    "default": "textures/entity/held/stone_great_axe",
+    "enchanted": "textures/misc/enchanted_item_glint"
+   },
+   "geometry": {
+    "default": "geometry.mcrpg.held_great_axe"
+   },
+   "animations": {
+    "hold_third": "animation.mcrpg.great_axe.hold_third",
+    "hold_first": "animation.mcrpg.great_axe.hold_first",
+    "charge_third": "animation.mcrpg.great_axe.charge_third",
+    "charge_first": "animation.mcrpg.great_axe.charge_first",
+    "swing_third": "animation.mcrpg.great_axe.swing_third",
+    "swing_first": "animation.mcrpg.great_axe.swing_first",
+    "size": "animation.mcrpg.great_axe.size"
+   },
+   "scripts": {
+    "initialize": [
+     "variable.swing = 0.0;",
+     "variable.swinging = 0.0;",
+     "variable.raise = 0.0;",
+     "variable.since = -1.0;",
+     "variable.up = 0.0;",
+     "variable.ease = 0.0;"
+    ],
+    "pre_animation": [
+     "variable.swing = c.owning_entity->v.attack_time;",
+     "variable.swinging = (variable.swing > 0.0 && variable.swing < 1.0) ? 1.0 : 0.0;",
+     "variable.since = (query.main_hand_item_use_duration > 0.0) ? ((variable.since ?? -1.0) < 0.0 ? query.life_time : variable.since) : -1.0;",
+     "variable.up = (variable.since >= 0.0 && math.mod(query.life_time - variable.since, 2.1) < 1.5) ? 1.0 : 0.0;",
+     "variable.raise = math.clamp(variable.raise + (variable.up > 0.0 ? 5.0 : -5.0) * query.delta_time, 0.0, 1.0);",
+     "variable.ease = variable.raise * variable.raise * (3.0 - 2.0 * variable.raise);"
+    ],
+    "animate": [
+     "size",
+     {
+      "hold_third": "(c.is_first_person ? 0.0 : 1.0) * (1.0 - variable.swinging) * (1.0 - variable.ease)"
+     },
+     {
+      "hold_first": "(c.is_first_person ? 1.0 : 0.0) * (1.0 - variable.swinging) * (1.0 - variable.ease)"
+     },
+     {
+      "charge_third": "(c.is_first_person ? 0.0 : 1.0) * (1.0 - variable.swinging) * variable.ease"
+     },
+     {
+      "charge_first": "(c.is_first_person ? 1.0 : 0.0) * (1.0 - variable.swinging) * variable.ease"
+     },
+     {
+      "swing_third": "(c.is_first_person ? 0.0 : 1.0) * variable.swinging"
+     },
+     {
+      "swing_first": "(c.is_first_person ? 1.0 : 0.0) * variable.swinging"
+     }
+    ]
+   },
+   "render_controllers": [
+    "controller.render.item_default"
+   ]
+  }
+ }
+}

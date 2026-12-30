@@ -5,7 +5,7 @@ import { carriedItems, giveItem, takeItem } from "./book.js";
 import { weaponClassOf } from "./classes.js";
 import { loadGear, saveGear } from "./gear.js";
 import { get } from "./registry.js";
-import { CHARGES, KIND_NAME, MAX_SCROLLS, MAX_STRIKES, actionLabel, kindGoes } from "./config.js";
+import { CHARGES, KIND_NAME, MAX_SCROLLS, MAX_STRIKES, actionLabel, kindGoes, scrollGoes } from "./config.js";
 import { SHAPE_NAME, idleRunes, isSub, runeFits, runeForClass } from "./runes.js";
 
 const isModifier = (def) => def?.type === "rune" && def.kind === "modifier";
@@ -17,7 +17,7 @@ export const openSlots = (data, st) => (st.view === "seals" ? data.seals : data.
 export function fitsGear(def, data, action) {
   if (!def) return true;
   if (def.type === "seal") return !def.goesOn || (def.goesOn === "weapon") === (data.part === "hand");
-  if (def.type === "spell" && !(action ? kindGoes(def.kind, action) : Object.keys(data.binds).some((a) => kindGoes(def.kind, a)))) return false;
+  if (def.type === "spell" && !(action ? scrollGoes(def, action) : Object.keys(data.binds).some((a) => scrollGoes(def, a)))) return false;
   if (data.part !== "hand") return true;
   const cls = weaponClassOf(data.typeId);
   if (def.type === "spell") return def.cls === cls;
@@ -33,6 +33,7 @@ export function kindRefusal(def, data, action) {
     const hits = def.kind === "strike" && Object.keys(data.binds).find((a) => CHARGES[a] === "hits");
     return hits ? `${def.name} is a Strike scroll: pick ${actionLabel(hits)}` : `${KIND_NAME[def.kind]} scrolls go on ${GOES[def.kind]}`;
   }
+  if (!scrollGoes(def, action)) return `${def.name} goes on ${actionLabel(def.goes)}`;
   if (data.binds[action].filter((id) => id && isSub(def, get(id))).length >= MAX_SCROLLS) return `${MAX_SCROLLS} scrolls at most here, one main and ${MAX_SCROLLS - 1} subs`;
   const strikes = def.kind === "strike" ? Object.values(data.binds).flat().filter((id) => id && get(id)?.kind === "strike").length : 0;
   return strikes >= MAX_STRIKES ? `${MAX_STRIKES} Strike scrolls at most on a weapon` : undefined;

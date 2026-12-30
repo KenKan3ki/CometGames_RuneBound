@@ -22,19 +22,19 @@ const pages = Object.fromEntries(all().map((d) => [d.id, open(d.id)])), spells =
 // ---- the lore's facts are all on the page
 const shows = (pg, f) => (f.cards ? f.cards.every((c) => pg.cards.some(([v, cap]) => v === c.value && cap === c.caption)) : pg.text.includes(`${f.label}: ${f.value}`));
 none(all().flatMap((d) => F.factsOf(d).filter((f) => !f.skipPage && !shows(pages[d.id], f)).map((f) => `${d.id} ${f.label}`)), `${all().length} pages show every fact their lore has`);
-none(spells.filter((d) => !pages[d.id].text.includes(`Needs ${C.CLASS[d.cls].name} level ${d.level ?? 1}`)).map((d) => d.id), "every skill's page names its class and level");
+none(spells.filter((d) => !pages[d.id].text.includes(`Needs ${C.CLASS[d.cls ?? C.classOf(p)].name} level ${d.level ?? 1}`)).map((d) => d.id), "every skill's page names its class and level");
 none(all().filter((d) => !pages[d.id].text.includes(F.aboutText(d))).map((d) => d.id), "and has the whole description");
-none(spells.filter((d) => !pages[d.id].text.includes(d.tools[d.only].text)).map((d) => d.id), "and the whole explanation with its numbers");
+none(spells.filter((d) => !pages[d.id].text.includes(d.tools[d.only ?? "other"].text)).map((d) => d.id), "and the whole explanation with its numbers");
 none(all().filter((d) => { const lore = plain(itemLore(`mcrpg:${d.id}`).join(" ")); return !F.factsOf(d).filter((f) => !f.skipLore).every((f) => lore.includes(`${f.label}: `)); }).map((d) => d.id), "the lore is made from the same facts");
 ok(pages.clean_cut.text.includes("Cost: actions return 30% slower") && !pages.clean_cut.text.includes("of the skill's cost"), "a Fighter rune's cost is told in time, as in its lore");
 // ---- the numbers
 none(spells.filter((d) => !d.stats?.length).map((d) => d.id), "every skill has its numbers in its file");
 const said = (text, { value }) => { const n = value.replace(/^\+/, "").split(" ")[0]; return n === "0.5" ? /half a heart/.test(text) : new RegExp(`(^|[^\\d.])${n.replace(".", "\\.")}(?![\\d]|\\.\\d)`).test(text); };
 const WORDS = { volley: "Five" };
-none(spells.flatMap((d) => (d.stats ?? []).filter((s) => !said(d.tools[d.only].text, s) && !(WORDS[d.id] && d.tools[d.only].text.startsWith(WORDS[d.id])) ).map((s) => `${d.id} ${s.value} ${s.caption}`)), "each is in the explanation too");
-none(spells.filter((d) => d.minion && !d.tools[d.only].text.includes(`${MINIONS[d.minion].bound} of your mana`)).map((d) => d.id), "a minion's locked mana is the engine's");
-none(spells.filter((d) => /mana stays locked/.test(d.tools[d.only].text) && !MINIONS[d.minion]).map((d) => d.id), "and every skill that locks mana says so");
-none(spells.filter((d) => d.song && !d.tools[d.only].text.includes(`costs ${d.song.start} Inspiration, then it uses ${d.song.drain} `)).map((d) => d.id), "a song's cost is the engine's");
+none(spells.flatMap((d) => (d.stats ?? []).filter((s) => !said(d.tools[d.only ?? "other"].text, s) && !(WORDS[d.id] && d.tools[d.only ?? "other"].text.startsWith(WORDS[d.id])) ).map((s) => `${d.id} ${s.value} ${s.caption}`)), "each is in the explanation too");
+none(spells.filter((d) => d.minion && !d.tools[d.only ?? "other"].text.includes(`${MINIONS[d.minion].bound} of your mana`)).map((d) => d.id), "a minion's locked mana is the engine's");
+none(spells.filter((d) => /mana stays locked/.test(d.tools[d.only ?? "other"].text) && !MINIONS[d.minion]).map((d) => d.id), "and every skill that locks mana says so");
+none(spells.filter((d) => d.song && !d.tools[d.only ?? "other"].text.includes(`costs ${d.song.start} Inspiration, then it uses ${d.song.drain} `)).map((d) => d.id), "a song's cost is the engine's");
 // ---- it fits: 240 units high is the smallest usual screen
 const CARD_ROOM = 53, ROWS = [16, 13, 10], over = [];
 for (const [id, pg] of Object.entries(pages)) {

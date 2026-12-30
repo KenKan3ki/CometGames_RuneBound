@@ -28,7 +28,7 @@ const lost = () => 1000 - mob.hp;
 
 // ---- every file
 const count = Object.fromEntries(Object.keys(K.KIND_NAME).map((k) => [k, spells.filter((d) => d.kind === k).length]));
-ok(spells.length === 300 && count.active === 201 && count.guard === 44 && count.hybrid === 38 && count.strike === 17, `300 scrolls: ${JSON.stringify(count)}`);
+ok(spells.length === 319 && count.active === 201 && count.guard === 49 && count.hybrid === 38 && count.strike === 31, `319 scrolls: ${JSON.stringify(count)}`);
 ok(spells.every((d) => (d.kind === "active") === !d.charge && ((d.kind === "strike" || d.kind === "guard") === (d.cost == null))), "Strike and Guard have a charge and no cost, Hybrid has both, Active only a cost");
 ok(!reg.all().some((d) => "armor" in d), "the old armor mark is gone");
 const HAND = ["use", "use_sneak", "hold", "draw", "draw_sneak", "bolt"], ARMOR = ["hurt", "land", "kill", "low_hp"];
@@ -39,9 +39,9 @@ ok(["hit_mob", "arrow_hit"].every((a) => K.kindGoes("strike", a) && !["active", 
 // ---- the creative menu
 const BP = `${process.env.RB_ITEMS}/..`, groups = JSON.parse(readFileSync(`${BP}/item_catalog/crafting_item_catalog.json`, "utf8"))["minecraft:crafting_items_catalog"].categories.flatMap((c) => c.groups);
 const lang = ["en_US", "en_GB"].map((l) => readFileSync(`${BP}/../resource_pack/texts/${l}.lang`, "utf8"));
-const wrong = spells.filter((d) => { const name = `mcrpg:itemGroup.name.scrolls_${d.cls}_${d.kind}`, own = JSON.parse(readFileSync(`${process.env.RB_ITEMS}/${d.id}.json`, "utf8"))["minecraft:item"].description.menu_category.group;
+const wrong = spells.filter((d) => { const name = `mcrpg:itemGroup.name.scrolls_${d.cls ?? "any"}_${d.kind}`, own = JSON.parse(readFileSync(`${process.env.RB_ITEMS}/${d.id}.json`, "utf8"))["minecraft:item"].description.menu_category.group;
   return own !== name || groups.filter((g) => g.items.includes(`mcrpg:${d.id}`)).map((g) => g.group_identifier.name).join() !== name || !lang.every((t) => t.includes(`\n${name}=`)); });
-ok(!wrong.length && groups.filter((g) => /scrolls_/.test(g.group_identifier.name)).length === 39, `creative menu: every scroll in the group of its class and kind, 39 groups, all named ${wrong.slice(0, 3).map((d) => d.id)}`);
+ok(!wrong.length && groups.filter((g) => /scrolls_/.test(g.group_identifier.name)).length === 41, `creative menu: every scroll in the group of its class and kind, 41 groups, all named ${wrong.slice(0, 3).map((d) => d.id)}`);
 
 // ---- Strike
 for (const d of spells.filter((x) => x.kind === "strike" && x.cls !== "ranger" && x.does.includes("damage") && !["finisher", "hamstring"].includes(x.id))) {
@@ -94,7 +94,7 @@ await scene("bard", { hand: { hit_mob: ["song_of_valor"], use: ["discord"], hold
 // ---- putting them on: every scroll of every class on every trigger
 { let tries = 0; const off = [];
   for (const [cls, type] of Object.entries(WEAPON)) for (const part of ["hand", "chest"]) { const it = new ItemStack(part === "hand" ? type : CHEST), data = G.readGear(it, part);
-    for (const a of G.actionsOf(part, it.typeId)) for (const d of spells) { tries++; const may = (part === "chest" || d.cls === cls) && K.kindGoes(d.kind, a.id); if (E.fitsGear(d, data, a.id) !== may || (d.cls === cls && !E.kindRefusal(d, data, a.id) !== may)) off.push(`${d.id} on ${a.id}`); } }
+    for (const a of G.actionsOf(part, it.typeId)) for (const d of spells) { tries++; const may = (part === "chest" || d.cls === cls) && K.scrollGoes(d, a.id); if (E.fitsGear(d, data, a.id) !== may || (d.cls === cls && !E.kindRefusal(d, data, a.id) !== may)) off.push(`${d.id} on ${a.id}`); } }
   ok(!off.length, `${tries} tries: it goes on exactly where its kind says ${off.slice(0, 3)}`); }
 await scene("barbarian", { hand: { hit_mob: ["rend", "bone_crack"] } }); { const data = G.gearAt(p, "hand").data; ok(/2 Strike scrolls at most/.test(E.kindRefusal(reg.get("rend"), data, "hit_mob")) && /pick Hit a mob/.test(E.kindRefusal(reg.get("rend"), data, "use")) && /go on armor/.test(E.kindRefusal(reg.get("blood_taste"), data, "use")) && /only works on a button/.test(E.kindRefusal(reg.get("blood_price"), data, "hit_mob")), "and says why not"); }
 { const x = W.priceOf(p, G.gearAt(p, "hand").data, "hit_mob", []); ok(x.cost === 0 && x.text === "every 5 hits", `the price line: ${x.text}`); }

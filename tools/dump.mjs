@@ -3,4 +3,4 @@
 import { writeFileSync } from "fs";
 const reg = await import("./s/engine/registry.js");
 const { WANDS } = await import("./s/engine/config.js");
-writeFileSync(process.argv[2], JSON.stringify({ defs: reg.all().map((d) => ({ id: d.id, type: d.type, cls: d.cls, level: d.level, element: d.element, name: d.name, icon: d.icon, recipe: d.recipe })), wands: WANDS }, null, 1));
+writeFileSync(process.argv[2], JSON.stringify({ defs: reg.all().map((d) => ({ id: d.id, type: d.type, kind: d.kind, cls: d.cls ?? (d.type === "spell" ? "any" : undefined), level: d.level, element: d.element, name: d.name, icon: d.icon, recipe: d.recipe })), wands: WANDS }, null, 1));

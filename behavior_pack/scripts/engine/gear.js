@@ -6,8 +6,8 @@
 // Every piece also has seal sockets. Seals work while the piece is held or worn; the same seal on two
 // pieces counts once.
 import { EquipmentSlot } from "@minecraft/server";
-import { ARMOR_ACTIONS, BOW_ACTIONS, CROSSBOW_ACTIONS, HAND_ACTIONS, HOLD_ACTION, MAX_SCROLLS, MAX_STRIKES, RENAMED_ACTIONS, gearSize, isBow, isCrossbow, kindGoes } from "./config.js";
-import { isCasterWeapon, isClassWeapon } from "./classes.js";
+import { ARMOR_ACTIONS, BOW_ACTIONS, CROSSBOW_ACTIONS, HAND_ACTIONS, HOLD_ACTION, MAX_SCROLLS, MAX_STRIKES, RENAMED_ACTIONS, gearSize, isBow, isCrossbow, scrollGoes } from "./config.js";
+import { canHold, isClassWeapon } from "./classes.js";
 import { GEAR_NAMES } from "./gear_names.js";
 import { get, idOfType, isBookType } from "./registry.js";
 import { isSub } from "./runes.js";
@@ -23,7 +23,7 @@ const SLOT = { hand: EquipmentSlot.Mainhand, head: EquipmentSlot.Head, chest: Eq
 /** The triggers a spot has: hand actions for the held item (Runebound: casters' weapons also get Hold), armor
  *  actions for every armor piece. */
 export const actionsOf = (part, typeId) => (part !== "hand" ? ARMOR_ACTIONS : isBow(typeId) ? BOW_ACTIONS : isCrossbow(typeId) ? CROSSBOW_ACTIONS
-  : isCasterWeapon(typeId) ? [...HAND_ACTIONS, HOLD_ACTION] : HAND_ACTIONS);
+  : canHold(typeId) ? [...HAND_ACTIONS, HOLD_ACTION] : HAND_ACTIONS);
 
 const isSlotItem = (id) => typeof id === "string" && !!get(id) && get(id).type !== "seal";
 const isSeal = (id) => typeof id === "string" && get(id)?.type === "seal";
@@ -119,7 +119,7 @@ function misplaced(binds) {
       const d = id && get(id);
       if (!d) return;
       if (d.type === "rune") { (d.kind === "modifier" ? mods : flows).push(i); return; }
-      if (kindGoes(d.kind, action) && !full(d) && !(d.kind === "strike" && ++strikes > MAX_STRIKES)) kept.push(i);
+      if (scrollGoes(d, action) && !full(d) && !(d.kind === "strike" && ++strikes > MAX_STRIKES)) kept.push(i);
       else for (const k of [...mods, i]) gone.add(k);
       mods = [];
     });

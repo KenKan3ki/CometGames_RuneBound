@@ -1,0 +1,61 @@
+{
+  "format_version": "1.21.130",
+  "minecraft:item": {
+    "description": {
+      "identifier": "mcrpg:stone_hammer",
+      "menu_category": {
+        "category": "equipment",
+        "group": "mcrpg:itemGroup.name.hammers"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "mcrpg_stone_hammer"
+        }
+      },
+      "minecraft:display_name": {
+        "value": "Stone Hammer"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:hand_equipped": true,
+      "minecraft:damage": 8,
+      "minecraft:durability": {
+        "max_durability": 131
+      },
+      "minecraft:repairable": {
+        "repair_items": [
+          {
+            "items": [
+              "minecraft:cobblestone"
+            ],
+            "repair_amount": "context.other->query.remaining_durability + 0.05 * context.other->query.max_durability"
+          }
+        ]
+      },
+      "minecraft:enchantable": {
+        "slot": "sword",
+        "value": 5
+      },
+      "minecraft:can_destroy_in_creative": false,
+      "minecraft:use_modifiers": {
+        "use_duration": 72000,
+        "movement_modifier": 1.0
+      },
+      "minecraft:tags": {
+        "tags": [
+          "mcrpg:two_handed",
+          "mcrpg:swing_hammer"
+        ]
+      },
+      "minecraft:swing_duration": {
+        "value": 0.9
+      },
+      "minecraft:cooldown": {
+        "category": "mcrpg_hammer",
+        "duration": 0.9,
+        "type": "attack"
+      }
+    }
+  }
+}

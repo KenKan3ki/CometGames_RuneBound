@@ -1,6 +1,6 @@
 # The scroll rework: main and sub scrolls, four kinds, new weapons, new pictures
 
-Design talk with John on December 29, 2026. **It's being built, in three zips** ("Yes, go ahead", December 29). What's in each zip is at the bottom. **Two are built: the four kinds, in 0.53.0, and main and sub scrolls for the Mage, in 0.54.0.** [notes/0.53.0.md](../notes/0.53.0.md) and [notes/0.54.0.md](../notes/0.54.0.md) say how they work and are right where they differ from this page. The new weapons and the new scrolls aren't in yet.
+Design talk with John on December 29, 2026. **All three zips are built** ("Yes, go ahead", December 29). What's in each zip is at the bottom. The four kinds are in 0.53.0, main and sub scrolls for the Mage in 0.54.0, the new weapons with Hold and the new scrolls in 0.55.0. [notes/0.53.0.md](../notes/0.53.0.md), [notes/0.54.0.md](../notes/0.54.0.md) and [notes/0.55.0.md](../notes/0.55.0.md) say how they work and are right where they differ from this page. Left: main and sub scrolls for the other nine classes.
 
 How to read it:
 - **[John]** he decided it. His words are in quotes.
@@ -65,7 +65,7 @@ Example, a Mage's right-click, before the wand's 10% discount:
 - **[John]** He asked if they'd be too close to imbue seals. The answer he agreed to: a seal puts an element on every hit for 10 seconds, when you choose. A Strike scroll is a class trick with no element, always on.
 - **[John]** At most two per weapon ("All good").
 - **[idea]** Tricks: every 4th hit a Vanguard staggers the mob, a Cleric heals the most hurt party member, a Necromancer's risen all jump on that mob.
-- **[John]** Every class gets at least three, so 14 new ones have to be made ("All good"). By the kinds we suggest: the Mage needs three, the Vanguard, Cleric, Bard and Summoner two each, the Barbarian, Rogue and Necromancer one each. The Fighter has four and the Ranger three.
+- **[John]** Every class gets at least three, so 14 new ones have to be made ("All good"). By the kinds we suggest: the Mage needs three, the Vanguard, Cleric, Bard and Summoner two each, the Barbarian, Rogue and Necromancer one each. The Fighter has four and the Ranger three. Built in 0.55.0: he saw the pictures with a line on each, and picked new ones for Shard Burst and Crow's Call ("1,3"). Names, effects and numbers are ours.
 
 ### Guard scrolls
 
@@ -95,8 +95,8 @@ Before 0.53.0 a scroll on armor took its full price from your bar each time its 
 | Cinderproof | Fire Resistance for 10 seconds | You catch fire |
 | Gillstone | You breathe under water for 30 seconds | You dive |
 
-- **[John]** Every class can use these five. Cinderproof goes off when you catch fire, Gillstone when you dive ("All good"). Today every scroll belongs to one class, and armor has four triggers, so both need new code.
-- Their levels and how they charge aren't chosen yet.
+- **[John]** Every class can use these five. Cinderproof goes off when you catch fire, Gillstone when you dive ("All good"). Built in 0.55.0: Cinderproof sits on Get hurt and Gillstone on Land, because the Arcane Table has room for four armor triggers.
+- Their levels and charges are ours: [notes/0.55.0.md](../notes/0.55.0.md).
 
 ### Runes on Strike and Guard scrolls
 
@@ -108,14 +108,15 @@ Before 0.53.0 a scroll on armor took its full price from your bar each time its 
 - Every scroll's file has its `kind` since 0.53.0. The ones we're least sure of are listed in [notes/0.53.0.md](../notes/0.53.0.md).
 - **[idea]** The Mage's 30 are sorted in [kinds_mage.md](../../art_scripts/scroll_redesign/kinds_mage.md): 22 Active, 5 Hybrid, 3 Guard, 0 Strike. John saw the sheet and asked for no changes of kind. The least sure ones are marked there. The other classes have a page like it there.
 
-## Hold on every class weapon
+## Hold on every class weapon (built, 0.55.0)
 
-Today only the five caster weapons have Hold, and the Ranger's bow has Overdraw, which is close to it.
+Before 0.55.0 only the five caster weapons had Hold, and the Ranger's bow has Overdraw, which is close to it.
 
 - **[John]** Every class gets it: "we also need to refine the "hold to cast" and put it on every classes weapon. its just good to have another possible action".
 - **[John]** We make our own weapons for that: "we should just make custom weapons for each".
 - **[John]** Vanilla swords, axes and the mace still take scrolls, but have no Hold slot: "make a special exception and remove the hold to cast action on it" for the mace, then "Same exception" for swords and axes. So a diamond sword from a chest stays useful, and nobody has to test whether Minecraft reports a held button on vanilla weapons.
-- **[idea]** Holding casts a charged version of the main scroll, about 50% stronger for the same price.
+- **[idea]** Holding casts a charged version of the main scroll, about 50% stronger for the same price. Built that way, on caster weapons too.
+- Not decided: Hold on the relic melee weapons, like the Amethyst Sword. He has been asked.
 - **[idea]** Melee classes keep their full speed while they hold. Casters still slow down.
 - He was asked what bothers him about Hold today, and hasn't answered.
 
@@ -131,9 +132,9 @@ Today only the five caster weapons have Hold, and the Ranger's bow has Overdraw,
 - **Barbarian: a great crescent axe.**
   - **[John]** "also make it a one handed weapon". He picked the double axe, "more imposing", with a huge left blade and a small one behind it ("1 looks great").
 - **[John]** The sabre and the axe each get their own swing: "make them have their animations too on both the sabre and the double axe". He picked them from moving previews ("3,2"): a smaller slash for the sabre, in 0.35 seconds ("make it 0.35", because Minecraft's sword takes about 0.3), and a heavy chop for the axe, "slighty quicker" (about 0.65 seconds in place of 0.85).
-- **[John]** In first person they're turned like Minecraft's own sword, not flat to the screen. The wand, sceptre, staff and daggers got the same in 0.54.0. The guitar keeps its old hold.
+- **[John]** In first person they're turned like Minecraft's own sword, not flat to the screen. The wand, sceptre, staff and daggers got the same in 0.54.0. The guitar keeps its old hold. The scythe followed in 0.55.0 ("it looks a little flat on the screen"), at Minecraft's exact angle ("2").
 - **[John]** They have to look at home next to Minecraft's own: "compare them to a iron sword and a iron axe".
-- **Rogue:** the daggers are already ours and only need Hold switched on.
+- **Rogue:** the daggers are already ours and only needed Hold switched on (0.55.0).
 
 ## Pictures
 
@@ -149,7 +150,7 @@ To draw a class: write `pictures/<class>.txt` (id, kind, 9 rows of 10 letters pe
 
 - Every scroll and its Grimoire page say the kind, where it goes and what sets it off (0.53.0, `engine/facts.js`).
 - **[idea]** One Grimoire page that shows the four kinds with their pictures.
-- **[John]** Creative menu: one group per class and kind. "all the active scroll for summoner are in one category, all the Guard scrolls for summoner are in another category". 39 groups since 0.53.0, because the Mage has no Strike scroll yet.
+- **[John]** Creative menu: one group per class and kind. "all the active scroll for summoner are in one category, all the Guard scrolls for summoner are in another category". 39 groups in 0.53.0. Since 0.55.0 the Mage has Strike scrolls too, and there's a group for the Guard scrolls of every class.
 
 ## Still open: ask John
 
@@ -157,7 +158,7 @@ To draw a class: write `pictures/<class>.txt` (id, kind, 9 rows of 10 letters pe
 2. What bothers him about Hold today.
 3. What a rune costs on Land and Low health, where nothing counts up. Built with our idea: a longer wait.
 4. The crossbow's Special bolt: we'd count it as a button, so Active and Hybrid. Nobody asked him.
-5. The kinds we're least sure of (listed in notes/0.53.0.md). All 300 together: 201 Active, 44 Guard, 38 Hybrid, 17 Strike.
+5. The kinds we're least sure of (listed in notes/0.53.0.md). The first 300 together: 201 Active, 44 Guard, 38 Hybrid, 17 Strike. 0.55.0 added 14 Strike and five Guard.
 
 ## The build order
 
@@ -165,7 +166,7 @@ To draw a class: write `pictures/<class>.txt` (id, kind, 9 rows of 10 letters pe
 
 1. **The four kinds: built, 0.53.0.** Parts A and B below. Each scroll only goes where its picture says, Strike pays in hits, Guard charges by itself, and the creative menu gets its groups.
 2. **Main and sub scrolls: built for the Mage, 0.54.0.** Part C.
-3. **New weapons and scrolls:** part D, hammers, sabres and crescent axes with Hold, then the 14 Strike and five Guard scrolls.
+3. **New weapons and scrolls: built, 0.55.0.** Part D, hammers, sabres and crescent axes with Hold, and the 14 Strike and five Guard scrolls.
 
 What to change in the code. Paths start at behavior_pack/scripts/.
 
@@ -175,14 +176,12 @@ What to change in the code. Paths start at behavior_pack/scripts/.
 - engine/gear_edit.js `fitsGear` only knows weapon or armor. It has to know the trigger. Its callers: engine/arcane_table.js (`refusal`) and engine/weapon_screen.js.
 - engine/gear.js: when a saved loadout is read, a scroll that no longer fits goes to `orphans`. `returnGearOrphans` already gives those back.
 - engine/facts.js for the "Goes on" line, which the lore and the Grimoire share. behavior_pack/item_catalog/crafting_item_catalog.json and the .lang files for the groups.
-- Until the 14 new Strike scrolls are in, the Mage has nothing for "Hit a mob", and most classes have one or two.
 - Tests: t_kinds.mjs, and tools/anywhere.mjs for tests that put a skill on any trigger. Also t_hitmob, t_armor, t_table, t_lore, t_rb, t_scrolls026 to 028.
 
-**B. Strike and Guard scrolls charge. Built,** except what's marked for the third zip.
+**B. Strike and Guard scrolls charge. Built.**
 - events/melee.js (`hit_mob`) and events/bow.js (`arrow_hit`) count the hits. The armor triggers: events/damage.js (`hurt`, `low_hp`), events/life.js (`kill`), events/loops.js (`land`, and `rearmLowHealth`: today that's at 4 hearts).
 - engine/cast.js `castSteps` still takes a price for armor and for swings (`sure`). These scrolls skip it. A chain with a Hybrid in it pays on a button and not on armor.
-- In the third zip: new armor triggers for Cinderproof (you catch fire) and Gillstone (you dive), and scrolls that every class can use.
-- In the third zip: the 14 new Strike scrolls and the five new Guard ones. How to add one is in [docs/README.md](../README.md).
+- How to add a scroll is in [docs/README.md](../README.md).
 - Tests: t_hitmob, t_hits, t_ranger, t_armor, and a line for each new scroll in t_spells.
 
 **C. Main and sub scrolls. Built** for the Mage.
@@ -191,7 +190,7 @@ What to change in the code. Paths start at behavior_pack/scripts/.
 - Every skill needs an answer to "what am I as a sub?". The Mage's have one. Summons aren't thought through yet: for the Summoner, the Necromancer and the Ranger.
 - Tests: t_subs, t_runes, t_runes2, t_spells, t_rb.
 
-**D. The weapon lines and Hold.**
+**D. The weapon lines and Hold. Built.** This was the plan; what was made is in notes/0.55.0.md.
 - engine/classes.js: `isCasterWeapon` is only used for Hold, so turn it into "has Hold". Leave the `caster` flag in CLASS alone: runes use it. `weaponClassOf` finds the class from the end of the item's id (`_sword`, `_axe`), so the new ids need a line there.
 - engine/gear.js `actionsOf` adds the Hold slot. events/right_click.js holds the start, the slowdown and the release.
 - Items need `minecraft:use_modifiers`, like the wands. The daggers don't have it yet.
