@@ -74,6 +74,9 @@ const WEAPON = { mage: Object.keys(CFG.WANDS), fighter: ["minecraft:iron_sword",
 const SETS = { fighter: "duelist", vanguard: "bulwark", barbarian: "berserker", rogue: "nightblade", ranger: "falconer", mage: "runecaster", cleric: "lightbearer", bard: "minstrel", summoner: "binder", necromancer: "gravecaller" };
 const PIECES = [["Head", "helmet"], ["Chest", "chestplate"], ["Legs", "leggings"], ["Feet", "boots"]];
 const TRINKETS = ["blood_chalice", "ember_lantern", "evoker_signet", "frostheart", "raven_feather", "star_compass", "storm_jar", "jack_bomb", "plague_vial", "tide_pearl", "magpie_hook", "echo_bell", "vine_hook", "ender_anchor", "saints_knucklebone"].map((x) => `mcrpg:${x}`);
+/** A block, always at the same place. The Arcane Table is a chest with 52 slots. */
+const box = Array(52).fill(undefined), container = { size: 52, getItem: (i) => box[i]?.clone(), setItem: (i, s) => { box[i] = s?.clone(); } };
+const blockOf = (typeId) => ({ typeId, isValid: true, dimension: W.dim, location: { x: 2, y: 64, z: 2 }, isAir: false, isLiquid: false, permutation: { type: { id: typeId }, getState() {} }, getComponent: (n) => (typeId === "mcrpg:arcane_table" && n === "minecraft:inventory" ? { container } : undefined), center: () => ({ x: 2.5, y: 64.5, z: 2.5 }) });
 const fires = (type, extra) => fire(`after.${type}`, extra);
 
 function arm(p, cls, round) {
@@ -101,9 +104,9 @@ const ACT = {
   start: (p) => { p.selectedSlotIndex = 0; p.isSneaking = rnd() < 0.3; fires("itemStartUse", { source: p, itemStack: p.inv[0]?.clone() }); },
   release: (p) => { fires("itemReleaseUse", { source: p }); p.isSneaking = false; }, stop: (p) => fires("itemStopUse", { source: p }), complete: (p) => fires("itemCompleteUse", { source: p }),
   item: (p) => { use(p, 1 + Math.floor(rnd() * 8)); }, book: (p) => { p.inv[8] = new ItemStack("mcrpg:book_apprentice"); presses = 4; p.isSneaking = rnd() < 0.4; use(p, 8); p.isSneaking = false; },
-  arcane: (p) => { presses = 8; p.selectedSlotIndex = 0; fires("playerInteractWithBlock", { player: p, block: { typeId: "mcrpg:arcane_table" }, isFirstEvent: true, itemStack: p.inv[0]?.clone() }); },
-  classes: (p) => { presses = 2; fires("playerInteractWithBlock", { player: p, block: { typeId: "mcrpg:class_table" }, isFirstEvent: true, itemStack: p.inv[0]?.clone() }); },
-  block: (p) => { p.selectedSlotIndex = 0; const ev = { player: p, block: { typeId: pick(["minecraft:chest", "minecraft:stone", "minecraft:grass_block"]) }, isFirstEvent: rnd() < 0.8, itemStack: p.inv[0]?.clone() }; fire("before.playerInteractWithBlock", ev); fires("playerInteractWithBlock", ev); },
+  arcane: (p) => { p.selectedSlotIndex = 0; const ev = { player: p, block: blockOf("mcrpg:arcane_table"), isFirstEvent: true, itemStack: p.inv[0]?.clone() }; fire("before.playerInteractWithBlock", ev); if (!ev.cancel) fires("playerInteractWithBlock", ev); },
+  classes: (p) => { presses = 2; fires("playerInteractWithBlock", { player: p, block: blockOf("mcrpg:class_table"), isFirstEvent: true, itemStack: p.inv[0]?.clone() }); },
+  block: (p) => { p.selectedSlotIndex = 0; const ev = { player: p, block: blockOf(pick(["minecraft:chest", "minecraft:stone", "minecraft:grass_block"])), isFirstEvent: rnd() < 0.8, itemStack: p.inv[0]?.clone() }; fire("before.playerInteractWithBlock", ev); fires("playerInteractWithBlock", ev); },
   hit: (p) => { const m = mobNear(); if (m) { p.selectedSlotIndex = 0; world.__hit({ damagingEntity: p, hitEntity: m }); m.applyDamage(5, { cause: "entityAttack", damagingEntity: p }); } },
   arrow: (p) => { const m = mobNear(); if (m) { world.afterEvents; fires("projectileHitEntity", { projectile: { id: `v${system.currentTick}`, typeId: "minecraft:arrow", hasTag: () => false, isValid: true }, source: p, location: m.location, getEntityHit: () => ({ entity: m }) }); } },
   hurt: (p) => { const m = mobNear(); p.applyDamage(1 + Math.floor(rnd() * 6), { cause: "entityAttack", damagingEntity: m }); }, burn: (p) => p.applyDamage(1, { cause: "fire" }),

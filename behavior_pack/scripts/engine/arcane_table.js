@@ -11,7 +11,7 @@
 import { EquipmentSlot, ItemStack, system, world } from "@minecraft/server";
 import { clearGhost } from "../skills/scribing_desk.js";
 import { handOver } from "../food/eating.js";
-import { isGhost } from "../food/counter.js";
+import { hopperAt, isGhost } from "../food/counter.js";
 import { attempt } from "./attempt.js";
 import { inventoryOf } from "./book.js";
 import { CLASS, weaponClassOf } from "./classes.js";
@@ -315,12 +315,6 @@ function away(s, player) {
   return s.left !== undefined;
 }
 const far = (s, p) => p.dimension.id !== s.block.dimension.id || Math.hypot(p.location.x - s.block.location.x - 0.5, p.location.y - s.block.location.y - 0.5, p.location.z - s.block.location.z - 0.5) > NEAR;
-/** A hopper would carry pictures off. They're worth nothing in a bag, but a furnace or a dispenser wouldn't know. */
-function hopperAt(block) {
-  const { dimension: d, location: l } = block;
-  try { if (d.getBlock({ x: l.x, y: l.y - 1, z: l.z })?.typeId === "minecraft:hopper") return true; } catch { /* unloaded */ }
-  try { return d.getEntities({ type: "minecraft:hopper_minecart", location: { x: l.x + 0.5, y: l.y - 0.5, z: l.z + 0.5 }, maxDistance: 1.5 }).length > 0; } catch { return false; }
-}
 export function tickTables() {
   if (!sessions.size) return;
   const players = new Map(world.getAllPlayers().map((p) => [p.id, p]));

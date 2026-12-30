@@ -36,12 +36,6 @@ const BADGE = {
 };
 const BUTTON = { ps_l2: "L2", ps_r2: "R2", ps_l3: "L3", ps_x: "X", xb_lt: "LT", xb_rt: "RT", xb_ls: "LS", xb_a: "A", kb_rmb: "", kb_lmb: "", kb_space: "Space" };
 
-/** The badge texture for a trigger, or undefined (armor triggers have no button). */
-export function badgeOf(action, mode) {
-  const b = BADGE[action]?.[mode];
-  return b ? `textures/spellbook/ui/btn_${b}` : undefined;
-}
-
 /** A trigger's name in the words of the input you use: "Use" on a controller, "Right-click" with a mouse. */
 export function triggerName(a, mode, long = false) {
   const pad = mode === "kb" ? null : true;

@@ -56,7 +56,7 @@ class Ent {
   clearVelocity() {} applyImpulse() {} triggerEvent() {} extinguish() {}
   teleport(l, o) { W.log.push([system.currentTick, this.name, "tp", +l.x.toFixed(1), +l.y.toFixed(1), +l.z.toFixed(1)]); this.location = { ...l }; const f = o?.facingLocation; if (f) { const h = this.isPlayer ? 1.6 : 1, d = [f.x - l.x, f.y - l.y - h, f.z - l.z], n = Math.hypot(...d) || 1; this.look = { x: d[0] / n, y: d[1] / n, z: d[2] / n }; } }
   matches({ families }) { return families.every((f) => this.families.includes(f)); }
-  getViewDirection() { return this.look; }
+  getViewDirection() { return this.look; } getHeadLocation() { return add(this.location, { x: 0, y: 1.5, z: 0 }); }
   getDynamicProperty(k) { return this.dp[k]; } setDynamicProperty(k, v) { if (v === undefined) delete this.dp[k]; else this.dp[k] = v; }
   addTag(t) { this.tags.add(t); } hasTag(t) { return this.tags.has(t); } remove() { W.log.push([system.currentTick, this.name, "removed"]); this.isValid = false; }
   playSound() {} getRotation() { return { x: 0, y: 0 }; } runCommand() {}
