@@ -6,7 +6,8 @@
 import { equippedGear } from "../engine/gear.js";
 import { carriedItems, giveItem } from "../engine/book.js";
 import { CLASS, classOf, levelOf, progressOf } from "../engine/classes.js";
-import { notify, warn } from "../engine/notify.js";
+import { notify } from "../engine/notify.js";
+import { refuse } from "../engine/refuse.js";
 import { all, get, idOfType } from "../engine/registry.js";
 import { FOUND } from "../engine/summon_loot.js";
 
@@ -124,7 +125,7 @@ export function catchUp(player) {
 export function studyScroll(player, typeId) {
   const id = idOfType(typeId), def = id && get(id);
   if (def?.type !== "spell") return false;
-  if (!learn(player, id)) { warn(player, `You know ${def.name} already. Put it on your weapon at an Arcane Table.`); return true; }
+  if (!learn(player, id)) { refuse(player); return true; }
   const lvl = levelOf(player, def.cls), need = def.level ?? 1;
   player.sendMessage(`§dYou learned ${def.name}!§r You keep the scroll, and you can write more at a §eScribing Desk§r.${lvl < need ? ` Casting it needs ${CLASS[def.cls ?? classOf(player)]?.name ?? "class"} level ${need}.` : ""}`);
   celebrate(player, def);

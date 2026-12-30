@@ -1,13 +1,14 @@
 // Runebound 0.19.0: relics. relicHit: what a named melee weapon adds to a hit (config.js RELICS). useTrinket: the
 // things you right-click. Any class can use a trinket; it costs no class resource, but its own cooldown or (0.49.0) its own charges.
 import { system, world } from "@minecraft/server";
-import { chargesOf, mobDied, secondsLeft, SOURCES, spend, tickCharges } from "./charges.js";
+import { chargesOf, mobDied, spend, tickCharges } from "./charges.js";
 import { isHelper, LOW_HEALTH, RELICS } from "./config.js";
 import { classOf, gainRes, getRes, resMax, unitName, resOf } from "./classes.js";
 import { makeCtx } from "./api.js";
 import * as FX from "./fx.js";
 import { hostile } from "./levels.js";
-import { notify, warn } from "./notify.js";
+import { notify } from "./notify.js";
+import { fizz, glow, refuse } from "./refuse.js";
 import { isPlayer, takeHeld } from "./player.js";
 import { st } from "./state.js";
 import * as V from "./vec.js";
@@ -38,12 +39,12 @@ export const TRINKETS = {
   "mcrpg:blood_chalice": { name: "Blood Chalice", mana: "life", charges: 3, refill: 40, hurt: 4, share: 0.4,
     about: (t) => `trade ${hearts(t.hurt)} for ${pct(t.share)}% of your class bar (mana, rage and so on).`, use(ctx, player) {
     const cls = classOf(player), h = player.getComponent("minecraft:health");
-    if (!cls) { warn(player, "§cPick a class first"); return false; }
-    if (!h || h.currentValue <= this.hurt + 1) { warn(player, "§cNot enough health"); return false; }
+    if (!cls) { refuse(player, "who"); return false; }
+    if (!h || h.currentValue <= this.hurt + 1) { refuse(player, "heart"); return false; }
     const max = resMax(player, cls);
     // a Barbarian stops one short: Frenzy starts from damage dealt, not from a drink
     const n = Math.max(0, Math.min(Math.round(max * this.share), Math.floor((cls === "barbarian" ? max - 1 : max) - getRes(player, cls))));
-    if (!n) { warn(player, "§7You're already full"); return false; }
+    if (!n) { refuse(player); glow(player, "bar"); return false; }   // it's full already
     st(player).selfHurtUntil = system.currentTick + 1;
     h.setCurrentValue(h.currentValue - this.hurt);
     gainRes(player, n, cls);
@@ -71,11 +72,11 @@ export const TRINKETS = {
     ctx.swirl(player.location, "shadow", { count: 16 }); ctx.sound("mob.parrot.fly", player.location);
     notify(player, `§7Light as a feather for ${this.secs} seconds`);
   } },
-  "mcrpg:star_compass": { cd: 2, about: () => "shows how far your bed is, and which way.", use(ctx, player) {
+  "mcrpg:star_compass": { cd: 2, about: () => "shows how far your bed is, and which way. Sleep in one first.", use(ctx, player) {
     const p = player.getSpawnPoint();
-    if (!p) { warn(player, "§7The needle spins. Sleep in a bed first."); return; }
+    if (!p) { refuse(player); return; }   // sleep in a bed first
     const dim = p.dimension?.id ?? "minecraft:overworld";
-    if (dim !== player.dimension.id) { warn(player, "§7Your bed is in another dimension"); return; }
+    if (dim !== player.dimension.id) { refuse(player); return; }
     const dx = p.x - player.location.x, dz = p.z - player.location.z, d = Math.round(Math.hypot(dx, dz));
     // 0 = south (+z), a quarter turn on = west (-x), as the game counts it
     const k = Math.round((Math.atan2(-dx, dz) / (Math.PI / 4)) + 8) % 8;
@@ -84,7 +85,7 @@ export const TRINKETS = {
   "mcrpg:storm_jar": { name: "Storm Jar", mana: "storm", charges: 6, refill: 20, damage: 8, jump: 5, more: 2,
     about: (t) => `lightning hits the mob you aim at for ${hearts(t.damage)}, then jumps to ${t.more} more for ${hearts(t.jump)} each.`, use(ctx, player) {
     const aim = ctx.ray(20), e = aim.entity && ctx.isFoe(aim.entity) ? aim.entity : foes(ctx, aim.point, 3)[0];
-    if (!e) { warn(player, "§7Aim at a mob"); return false; }
+    if (!e) { refuse(player); return false; }
     ctx.streak(ctx.origin, V.up(e.location, 1), "storm", { step: 0.3, size: 0.14 }); ctx.sound("ambient.weather.lightning.impact", e.location, { volume: 0.6, pitch: 1.4 });
     // it jumps by hand: chainFrom() would also pick other players
     const near = foes(ctx, e.location, 6).filter((o) => o.id !== e.id).sort((a, b) => V.dist(a.location, e.location) - V.dist(b.location, e.location)).slice(0, this.more);
@@ -109,13 +110,13 @@ export const TRINKETS = {
   // ---------------------------------------------------------------- 0.49.0
   "mcrpg:tide_pearl": { name: "Tide Pearl", mana: "water", charges: 2, refill: 40, secs: 60, about: (t) => `breathe and see under water for ${t.secs} seconds.`, use(ctx, player) {
     let left = 0; try { left = player.getEffect("conduit_power")?.duration ?? 0; } catch { /* none */ }
-    if (left > 200) { warn(player, `§7It still works for ${Math.round(left / 20)} s`); return false; }
+    if (left > 200) { refuse(player); return false; }   // it still works
     ctx.effect(player, "conduit_power", this.secs * 20);
     ctx.swirl(player.location, "water", { count: 24 }); ctx.sound("random.splash", player.location, { volume: 0.6 });
   } },
   "mcrpg:magpie_hook": { name: "Magpie Hook", mana: "metal", charges: 2, refill: 20, radius: 10, about: (t) => `items on the ground within ${t.radius} blocks fly to you.`, use(ctx, player) {
     let items = []; try { items = ctx.dim.getEntities({ type: "minecraft:item", location: player.location, maxDistance: this.radius }); } catch { /* unloaded */ }
-    if (!items.length) { warn(player, `§7No items on the ground within ${this.radius} blocks`); return false; }
+    if (!items.length) { refuse(player); return false; }
     ctx.sound("mob.parrot.fly", player.location); ctx.wave(V.up(player.location, 0.2), "gold", { radius: 0.5, count: 24, speed: 8, size: 0.12, life: 0.5 });
     const each = (fn) => { if (player.dimension.id === ctx.dim.id) for (const e of items) if (e.isValid) { const to = V.sub(V.up(player.location, 0.6), e.location), d = V.len(to); if (d > 1) try { fn(e, to, d); } catch { /* picked up */ } } };
     for (let k = 0; k < 10; k++) ctx.later(k * 2 + 1, () => each((e, to, d) => { e.clearVelocity(); e.applyImpulse(V.scale(to, Math.min(0.9, 0.25 + d * 0.08) / d)); if (k % 3 === 0) ctx.glow(V.up(e.location, 0.2), "gold", { size: 0.1 }); }));
@@ -131,8 +132,8 @@ export const TRINKETS = {
   } },
   "mcrpg:vine_hook": { name: "Vine Hook", mana: "growth", charges: 2, refill: 20, range: 20, about: (t) => `pulls you to the block you look at, up to ${t.range} blocks away. Crouch to let go.`, use(ctx, player) {
     const hit = ctx.wall(this.range);
-    if (!hit) { warn(player, `§7Aim at a block within ${this.range} blocks`); return false; }
-    if (hit.dist < 3) { warn(player, "§7Too close"); return false; }
+    if (!hit) { refuse(player); return false; }
+    if (hit.dist < 3) { refuse(player, "no", hit.point); return false; }
     vinePull(ctx, player, hit);
   } },
   "mcrpg:ender_anchor": { name: "Ender Anchor", mana: "void", charges: 4, refill: 40, mins: 5, about: (t) => `marks the spot you stand on. Right-click again within ${t.mins} minutes to go back to it. The trip takes one charge.`, use(ctx, player) {
@@ -204,8 +205,7 @@ export function useTrinket(player, typeId) {
   if (t.charges) { useCharge(player, typeId, t); return true; }
   s.trinkets ??= {};
   if (s.trinkets[typeId] > now) {
-    const left = Math.ceil((s.trinkets[typeId] - now) / 20);
-    if (t.cd > 2) warn(player, `§7Ready in ${left} s`, 30);
+    if (t.cd > 2) fizz(player);
     return true;
   }
   let done;
@@ -217,20 +217,13 @@ export function useTrinket(player, typeId) {
   return true;
 }
 
-const time = (s) => (s < 60 ? `${s} s` : `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`);
-/** "2 of 3 charges", and when the next one comes. */
-function chargeText(player, typeId, t) {
-  const c = chargesOf(player, TRINKETS, typeId), n = Math.floor(c), left = secondsLeft(t, c);
-  if (n >= t.charges) return `${n} of ${t.charges} charges`;
-  return `${n} of ${t.charges} charges. Next in ${time(left.away)}, ${SOURCES[t.mana].kills ? "sooner when mobs die near you" : `or ${time(left.near)} ${SOURCES[t.mana].text}`}`;
-}
 /** A trinket with charges: use() first, and a charge goes only if it did something. */
 function useCharge(player, typeId, t) {
   const s = st(player), now = system.currentTick, again = now - (s.trinketPress ?? -99) < 8;
   s.trinketPress = now;
   if (again) return;   // the button held down: one use a press
-  if (t.passive) return warn(player, `§7${t.name} works by itself while you carry it. ${chargeText(player, typeId, t)}`, 80);
-  if (chargesOf(player, TRINKETS, typeId) < 1) return warn(player, `§7${t.name}: ${chargeText(player, typeId, t)}`, 80);
+  const has = Math.floor(chargesOf(player, TRINKETS, typeId));
+  if (t.passive || has < 1) return fizz(player, has);   // one that works by itself: a mote for each charge
   let done;
   try { done = t.use(ctxOf(player), player); } catch (e) { console.warn(`[runebound] ${typeId}: ${e}`); return; }
   if (done === false || creative(player)) return;

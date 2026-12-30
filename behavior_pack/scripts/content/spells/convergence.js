@@ -19,15 +19,14 @@ export default {
     staff: {
       text: "The mob you look at, up to 24 blocks away, takes 3 hearts for each of your minions. Your minions can't be hurt for 2 seconds.",
       cast(ctx) {
-        const { v } = ctx, e = ctx.foe(ctx.reach(24), 0.88), pack = ctx.minions(), l = ctx.landLater(), sure = ctx.sure();
-        if (!e) { ctx.warn("§7Look at a mob to strike it"); return undefined; }
+        const { v } = ctx, e = ctx.target(ctx.reach(24), 0.88), pack = ctx.minions(), l = ctx.landLater(), sure = ctx.sure();
         ctx.signalPets(e, 60);
         const home = { ...e.location };
         pack.forEach((m, k) => {
           const a = (k / pack.length) * Math.PI * 2, from = { ...m.entity.location };
           try { m.entity.addEffect("resistance", 40, { amplifier: 4, showParticles: false }); } catch { /* gone */ }
           ctx.streak(v.up(from, 0.8), v.add(home, { x: Math.cos(a) * 1.6, y: 0.8, z: Math.sin(a) * 1.6 }), "nature", { step: 0.4, size: 0.18 });
-          if (!m.type.endsWith("rune_sentinel")) { try { m.entity.teleport(ctx.groundAt(v.add(home, { x: Math.cos(a) * 1.6, y: 0.1, z: Math.sin(a) * 1.6 })), { facingLocation: v.up(home, 1) }); } catch { /* blocked */ } }
+          if (!m.type.endsWith("rune_sentinel") && !e.nobody) { try { m.entity.teleport(ctx.groundAt(v.add(home, { x: Math.cos(a) * 1.6, y: 0.1, z: Math.sin(a) * 1.6 })), { facingLocation: v.up(home, 1) }); } catch { /* blocked */ } }
           ctx.later(4 + k * 3, () => {
             if (!e.isValid) return;
             const at = v.up(e.location, 1), d = { x: -Math.cos(a), y: 0, z: -Math.sin(a) };

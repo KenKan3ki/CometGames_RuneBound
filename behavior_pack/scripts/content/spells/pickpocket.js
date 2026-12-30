@@ -19,10 +19,10 @@ export default {
     dagger: {
       text: "Works on a mob up to 3 blocks away that doesn't see you, once for each mob. You get one kind of small loot: bones from a skeleton, gunpowder from a creeper, an emerald or bread from a villager.",
       cast(ctx) {
-        const { v } = ctx, e = ctx.foe(ctx.reach(3), 0.5);
-        if (!e) { ctx.warn("§7No mob in reach"); return undefined; }
+        const { v } = ctx, e = ctx.target(ctx.reach(3), 0.5);
+        if (e.nobody) { ctx.smoke(v.up(e.location, 0.9), "steel", { count: 4, speed: 0.8, size: 0.14 }); ctx.sound("armor.equip_leather", e.location, { volume: 0.7, pitch: 1.6 }); return ctx.hitEntity(e); }
         const found = ctx.pocketOf(e);
-        if (!found) { ctx.warn("§7It has no pockets"); return undefined; }
+        if (!found) { ctx.refund(); return undefined; }   // a cow has no pockets
         try { e.addTag("mcrpg_picked"); } catch { /* old entity */ }
         ctx.give(found.item, found.count);
         const from = v.up(e.location, 0.9);

@@ -11,5 +11,5 @@ export default {
   spark: [0.87, 0.65, 0.36],
   icon: { glyph: [".cb..bc.", ".cc..cc.", "cb.bb.bc", "cc.cc.cc", "..cccc..", ".cccccc.", ".cccccc.", "..cb.cb."], colors: ["#5a3414", "#a5682c", "#dfa75c", "#ffeac4"] },
   recipe: ["minecraft:amethyst_shard", "minecraft:cobblestone", "minecraft:lead"],
-  onHit(ctx, mob) { if (ctx.once("signal") && !ctx.signalPets(mob, 100)) ctx.notify("§7No pet near you to signal", 30); },
+  onHit(ctx, mob) { if (ctx.once("signal") && !ctx.signalPets(mob, 100)) ctx.refuse(); },   // no pet near you
 };

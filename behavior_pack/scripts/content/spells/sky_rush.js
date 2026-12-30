@@ -20,8 +20,8 @@ export default {
     sword: {
       text: "The mob you look at, up to 5 blocks away, is thrown about 6 blocks up and you go with it. Four cuts take 1 heart each, then you slam it down for 3 hearts, about 7 in all. The fall doesn't hurt you.",
       cast(ctx) {
-        const { v } = ctx, p = ctx.player, e = ctx.foe(ctx.reach(5), 0.5), hit = ctx.ticking(), last = ctx.sure(), l = ctx.landLater(), dir = ctx.flatDir;
-        if (!e) { ctx.warn("§7No mob in reach"); return undefined; }
+        const { v } = ctx, p = ctx.player, e = ctx.target(ctx.reach(5), 0.5), hit = ctx.ticking(), last = ctx.sure(), l = ctx.landLater(), dir = ctx.flatDir;
+        if (e.nobody) Object.defineProperty(e, "location", { get: () => v.add(p.location, v.scale(dir, 1.5)) });   // you cut the air in front of you all the way up
         ctx.softLanding(120);
         const close = (up) => { const d = v.sub(e.location, p.location), far = Math.hypot(d.x, d.z); ctx.push(p, far > 1.6 ? v.scale(v.flat(d), Math.min(1.2, (far - 1.4) * 0.35)) : { x: 0, y: 0, z: 0 }, up); };
         ctx.slash("steel", "rising", 4);

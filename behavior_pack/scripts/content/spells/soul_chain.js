@@ -11,7 +11,7 @@ export default {
   description: "Tie the souls of mobs together. Hurt one of them, and the others hurt too.",
   level: 29,
   cost: 4,
-  canCast: (ctx) => { const e = ctx.foe(20, 0.8) ?? ctx.mobsNear(ctx.here, 8)[0]; return !e || ctx.mobsNear(e.location, 8).length < 2 ? (ctx.pressed ? "You need two mobs near each other" : "~only one mob") : undefined; },
+  canCast: (ctx) => { const e = ctx.foe(20, 0.8) ?? ctx.mobsNear(ctx.here, 8)[0]; return ctx.regardless || (e && ctx.mobsNear(e.location, 8).length > 1) ? undefined : "~only one mob"; },
   icon: { art16: true, glyph: [], colors: ["#2aaab4", "#2b1d3f"] },   // drawn with the bedrock-mob skill (scroll_icons_batch4)
   recipe: ["minecraft:paper", "minecraft:bone", "minecraft:chain"],
   stats: [{ icon: "damage", value: "30%", caption: "shared" }, { icon: "damage", value: "4", caption: "mobs" }, { icon: "time", value: "8 sec", caption: "lasts" }, { icon: "reach", value: "12 blocks", caption: "reach" }],
@@ -19,9 +19,8 @@ export default {
     scythe: {
       text: "The mob you look at, up to 12 blocks away, and the 3 mobs nearest to it are chained for 8 seconds, 4 mobs in all. 30% of all damage one of them takes hits the others too.",
       cast(ctx) {
-        const { v } = ctx, e = ctx.foe(ctx.reach(12), 0.8) ?? ctx.mobsNear(ctx.here, 8)[0], end = ctx.lasts(160), teal = [0.3, 0.9, 0.85];
-        if (!e) { ctx.warn("§7Look at a mob to chain it"); return undefined; }
-        const mobs = ctx.mobsNear(e.location, 8).filter((m) => m.id !== e.id).sort((a, b) => v.dist(a.location, e.location) - v.dist(b.location, e.location)).slice(0, 3);
+        const { v } = ctx, e = ctx.foe(ctx.reach(12), 0.8) ?? ctx.mobsNear(ctx.here, 8)[0] ?? ctx.nobody(ctx.reach(12)), end = ctx.lasts(160), teal = [0.3, 0.9, 0.85];
+        const mobs = (e.nobody ? [] : ctx.mobsNear(e.location, 8)).filter((m) => m.id !== e.id).sort((a, b) => v.dist(a.location, e.location) - v.dist(b.location, e.location)).slice(0, 3);
         mobs.unshift(e);
         for (const m of mobs) { ctx.apply(m, {}, v.sub(m.location, ctx.here), "shadow"); ctx.smoke(v.up(m.location, 1), "shadow", { count: 6, speed: 0.8, size: 0.24, radius: 0.4, color: [0.2, 0.14, 0.28] }); }
         ctx.chainSouls(mobs, end, 0.3);

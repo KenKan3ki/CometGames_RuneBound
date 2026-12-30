@@ -16,10 +16,10 @@ export default {
   stats: [{ icon: "damage", value: "2 hearts", caption: "damage" }, { icon: "reach", value: "8 blocks", caption: "reach" }],
   tools: {
     dagger: {
-      text: "Teleports you behind the mob you look at (up to 8 blocks away) and stabs it for 2 hearts. Gives 1 combo point.",
+      text: "Teleports you behind the mob you look at (up to 8 blocks away) and stabs it for 2 hearts. Gives 1 combo point. With no mob there, you step 4 blocks ahead.",
       cast(ctx) {
         const { v } = ctx, target = ctx.foe(ctx.reach(8), 0.8);
-        if (!target) { ctx.warn("§7No mob in front of you"); return undefined; }
+        if (!target) return ctx.shadowStep(ctx.reach(4));
         const from = ctx.player.location;
         const back = v.norm(v.flat(v.sub(target.location, from)));
         const to = v.add(target.location, v.scale(back, 1.2));

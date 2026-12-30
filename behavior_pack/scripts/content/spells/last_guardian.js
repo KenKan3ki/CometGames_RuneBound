@@ -21,7 +21,7 @@ export default {
       cast(ctx) {
         const { v } = ctx, me = ctx.player.location, foe = ctx.threat(12), end = ctx.lasts(200), dir = foe ? v.flat(v.sub(foe.location, me)) : ctx.flatDir;
         const at = ctx.groundAt(v.add(me, v.scale(dir, 1.6))), e = ctx.guest("mcrpg:stone_golem", end, at);
-        if (!e) { ctx.warn("§7No room for the golem"); return undefined; }
+        if (!e) { ctx.refund(); return undefined; }
         ctx.during("last_guardian", end, 16, () => { if (e.isValid) ctx.rise(e.location, "nature", { count: 5, radius: 0.8, size: 0.15, life: 0.7 }); });
         for (const m of ctx.mobsNear(at, 4)) if (m.id !== e.id) ctx.push(m, v.scale(v.flat(v.sub(m.location, me)), 0.9), 0.3);
         ctx.debris(v.up(at, 0.1), "earth", { count: 26, speed: 6, size: 0.12 });

@@ -17,10 +17,9 @@ export default {
     dagger: {
       text: "The mob you hit takes 1 more heart and you get 1 combo point.",
       cast(ctx) {
-        const { v } = ctx, e = ctx.foe(ctx.reach(3), 0.5);
-        if (!e) { ctx.warn("§7No mob in reach"); return undefined; }
+        const { v } = ctx, e = ctx.target(ctx.reach(3), 0.5);
         ctx.apply(e, { damage: 2 }, ctx.flatDir, "steel");
-        ctx.addCombo(1);
+        if (!e.nobody) ctx.addCombo(1);
         const at = v.up(e.location, 1.1), side = v.rotY(ctx.flatDir, 70);
         for (let k = -2; k <= 2; k++) ctx.glow(v.add(at, v.scale(side, k * 0.22)), "steel", { size: 0.2 - Math.abs(k) * 0.04, life: 0.22 });
         ctx.sound("item.spear.attack_miss", at, { volume: 0.6, pitch: 1.9 });

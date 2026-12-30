@@ -12,7 +12,7 @@ export default {
   description: "A finisher: spend all your combo points on one small cut. What's on the blade does the rest, down to the last bit of health.",
   level: 47,
   cost: 40,
-  canCast: (ctx) => (ctx.combo() ? undefined : ctx.pressed ? "You have no combo points" : "~no points"),
+  canCast: (ctx) => (ctx.regardless || ctx.combo() ? undefined : "~no points"),
   icon: { art16: true, glyph: [], colors: ["#55a036", "#a7e07b"] },   // drawn with the bedrock-mob skill (scroll_icons_batch5)
   recipe: ["minecraft:paper", "minecraft:spider_eye", "minecraft:fermented_spider_eye", "minecraft:glass_bottle"],
   stats: [{ icon: "damage", value: "2 hearts", caption: "a second" }, { icon: "time", value: "6 sec", caption: "at 5 points" }, { icon: "reach", value: "4 blocks", caption: "reach" }],
@@ -20,9 +20,8 @@ export default {
     dagger: {
       text: "The mob you look at, up to 4 blocks away, takes 2 hearts a second for 1 second, plus 1 second for each combo point: 6 seconds and 12 hearts with 5 points. Unlike Poison, it can kill.",
       cast(ctx) {
-        const { v } = ctx, e = ctx.foe(ctx.reach(4), 0.5), tick = ctx.ticking(), l = ctx.landLater(), green = [0.5, 1, 0.25];
-        if (!e) { ctx.warn("§7No mob in reach"); return undefined; }
-        const n = ctx.spendCombo(), times = 1 + n;
+        const { v } = ctx, e = ctx.target(ctx.reach(4), 0.5), tick = ctx.ticking(), l = ctx.landLater(), green = [0.5, 1, 0.25];
+        const n = e.nobody ? 0 : ctx.spendCombo(), times = 1 + n;
         ctx.slash("poison", "thrust", 3);
         ctx.sound("game.player.attack.strong", e.location, { volume: 0.7, pitch: 1.6 }); ctx.sound("random.potion.brewed", e.location, { volume: 1, pitch: 1.3 });
         ctx.apply(e, {}, ctx.flatDir, "poison");
@@ -36,7 +35,7 @@ export default {
         });
         ctx.jobXp(n);
         if (n) ctx.notify(`§aPerfect Poison x${n}`, 30);
-        l.land(ctx.hitEntity(e)); return l.promise;
+        l.land(ctx.hitEntity(e)); l.done(); return l.promise;
       },
     },
   },

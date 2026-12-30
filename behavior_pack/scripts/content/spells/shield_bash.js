@@ -17,8 +17,7 @@ export default {
     mace: {
       text: "The mob in front of you, up to 3 blocks away, takes 1.5 hearts, is knocked far back and is stunned for 1 second.",
       cast(ctx) {
-        const { v } = ctx, e = ctx.foe(ctx.reach(3), 0.5);
-        if (!e) { ctx.warn("§7No mob in reach"); return undefined; }
+        const { v } = ctx, e = ctx.target(ctx.reach(3), 0.5);
         const f = ctx.flatDir, mid = v.add(v.up(ctx.player.location, 1), v.scale(f, 1.2)), side = v.rotY(f, 90);
         for (let y = -2; y <= 2; y++) for (let x = -1; x <= 1; x++) ctx.glow(v.add(mid, v.add(v.scale(side, x * 0.35), { x: 0, y: y * 0.3, z: 0 })), Math.abs(y) + Math.abs(x) < 2 ? "gold" : "steel", { size: 0.2, life: 0.25 });   // a shield of light
         ctx.sound("item.shield.block", mid, { volume: 1, pitch: 0.7 });

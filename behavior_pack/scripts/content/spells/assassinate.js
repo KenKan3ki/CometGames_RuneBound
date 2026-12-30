@@ -19,16 +19,15 @@ export default {
     dagger: {
       text: "Only on a mob up to 4 blocks away that doesn't see you: from behind, out of Vanish, or Marked for Death. It takes 3 hearts, plus 2 hearts for each combo point (13 hearts with 5 points).",
       cast(ctx) {
-        const { v } = ctx, e = ctx.foe(ctx.reach(4), 0.5);
-        if (!e) { ctx.warn("§7No mob in reach"); return undefined; }
-        const n = ctx.spendCombo(), at = v.up(e.location, 1.2), red = [0.75, 0.03, 0.05];
+        const { v } = ctx, e = ctx.target(ctx.reach(4), 0.5);
+        const n = e.nobody ? 0 : ctx.spendCombo(), at = v.up(e.location, 1.2), red = [0.75, 0.03, 0.05];
         ctx.smoke(v.up(e.location, 1), "shadow", { count: 14, speed: 0.8, size: 0.34, radius: 0.7, color: [0.14, 0.1, 0.2] });
         ctx.streak(v.add(at, { x: 0, y: 1.6, z: 0 }), at, "steel", { step: 0.12, size: 0.26, life: 0.35 });
         ctx.later(2, () => ctx.burst(at, "fire", { count: 10 + n * 4, speed: 4, size: 0.14, gravity: -8, color: red }));
         ctx.sound("item.trident.hit", at, { volume: 1, pitch: 0.7 }); ctx.sound("mob.warden.heartbeat", at, { volume: 0.8, pitch: 0.6 });
         ctx.apply(e, { damage: 6 + 4 * n }, ctx.flatDir, "steel");
         if (n) ctx.notify(`§4Assassinate x${n}`, 30);
-        ctx.jobXp(n + 1);
+        if (!e.nobody) ctx.jobXp(n + 1);
         if (n >= 4) ctx.shake(0.15, 0.2);
         return ctx.hitEntity(e);
       },

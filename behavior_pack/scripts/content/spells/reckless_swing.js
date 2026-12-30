@@ -17,9 +17,8 @@ export default {
     axe: {
       text: "The mob in front of you, up to 4 blocks away, takes 5 hearts. You lose 1 heart, but never your last one.",
       cast(ctx) {
-        const { v } = ctx, me = ctx.player.location, e = ctx.foe(ctx.reach(4), 0.5);
-        if (!e) { ctx.warn("§7No mob in reach"); return undefined; }
-        ctx.payHealth(2);
+        const { v } = ctx, me = ctx.player.location, e = ctx.target(ctx.reach(4), 0.5);
+        if (!e.nobody) ctx.payHealth(2);
         ctx.slash("steel", "cleave", 5);
         ctx.slash("fire", "diagonal", 4);
         ctx.sound("game.player.attack.strong", me, { volume: 1, pitch: 0.5 });

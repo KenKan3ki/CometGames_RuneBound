@@ -15,7 +15,8 @@ import { checkExplore, payJobXp } from "../engine/levels.js";
 import { sealProduct } from "../engine/mana.js";
 import { risenOf, tickNecro } from "../engine/necro.js";
 import { tickOrders } from "../engine/orders.js";
-import { notify, warn } from "../engine/notify.js";
+import { notify } from "../engine/notify.js";
+import { fizz } from "../engine/refuse.js";
 import { tickTrinkets } from "../engine/relics.js";
 import { FALL_FROM } from "../engine/seal_hooks.js";
 import { sealsAnswer } from "../engine/seals.js";
@@ -74,7 +75,7 @@ function tickChannel(player) {
   const moved = Math.hypot(player.location.x - ch.loc.x, player.location.z - ch.loc.z) > 0.5;
   if (moved || s.lastHurt > ch.start || player.dimension.id !== ch.ctx.dim.id) {
     s.channel = null;
-    warn(player, `§c${ch.label ?? "Spell"} cancelled`);
+    fizz(player);
     attempt("channel", () => ch.onCancel?.(ch.ctx));
   } else if (now >= ch.end) {
     s.channel = null;
@@ -92,7 +93,7 @@ export function everySecond() {
       // 0.45.0: and then this piece is left alone until the next second. g is how it was before, and saving that again gave the same items back twice
       const back = returnGearOrphans(player, g, giveItem);
       if (back > 0) { notify(player, `§e${back} scroll${back > 1 ? "s and runes that don't" : " or rune that doesn't"} go there any more: back in your bag`, 100); continue; }
-      if (back && system.currentTick % 600 < 20) notify(player, "§eFree a slot in your bag: scrolls on your gear want to come back", 80);
+      if (back && !s.bagFull) { s.bagFull = true; notify(player, "§eFree a slot in your bag: scrolls on your gear want to come back", 80); }   // once a visit
       rememberHolder(player, g);
       attempt("wear", () => slowWear(player, g));   // Everlast
     }

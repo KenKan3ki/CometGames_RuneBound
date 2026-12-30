@@ -19,8 +19,7 @@ export default {
     sceptre: {
       text: "The mob that hit you takes 1.5 hearts, undead 3 hearts. On another trigger, it strikes the mob you look at, up to 8 blocks away.",
       cast(ctx) {
-        const { v } = ctx, e = ctx.attacker(ctx.reach(8));
-        if (!e) { ctx.warn("§7No mob in front of you"); return undefined; }
+        const { v } = ctx, e = ctx.attacker(ctx.reach(8)) ?? ctx.nobody(ctx.reach(8));
         const at = v.up(e.location, 0.9);
         ctx.streak(v.up(at, 6), at, "gold", { step: 0.25, size: 0.2, life: 0.3, which: "core" });
         ctx.wave(v.up(e.location, 0.15), "holy", { radius: 0.4, count: 20, speed: 2.5, size: 0.15, life: 0.4 });

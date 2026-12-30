@@ -17,8 +17,7 @@ export default {
     mace: {
       text: "The mob you hit is stunned for 1.5 seconds: it can't move, hit or shoot.",
       cast(ctx) {
-        const { v } = ctx, e = ctx.foe(ctx.reach(3), 0.5);
-        if (!e) { ctx.warn("§7No mob in reach"); return undefined; }
+        const { v } = ctx, e = ctx.target(ctx.reach(3), 0.5);
         const at = v.up(e.location, 1.4);
         ctx.apply(e, { knock: 0.1 }, ctx.flatDir, "steel");
         ctx.stun(e, 30);

@@ -57,7 +57,7 @@ await run(40);
 castAction(p, "use_sneak");
 ok(Math.abs(C.getRes(p, "fighter") - 0) < 1e-6, "Cleave alone costs 2");
 msgs = []; await run(10); castAction(p, "use");
-ok(msgs.some((m) => m.includes("Not enough actions")) && C.getRes(p, "fighter") === 0, "no actions left: refused with a message, no health spent");
+ok(!msgs.length && st(p).glow?.bar > system.currentTick && C.getRes(p, "fighter") === 0, "no actions left: refused, the bar glows, no health spent");
 C.setRes(p, "fighter", 4);
 for (let k = 0; k < 3; k++) { st(p).combo = k + 1; castAction(p, "hit_mob"); await run(10); }
 ok(C.getRes(p, "fighter") >= 4 - 1e-6 && st(p).combo === 0, "Finisher fires on the third hit only, then the combo restarts");
@@ -79,7 +79,7 @@ inv[1] = new ItemStack("mcrpg:wand"); p.selectedSlotIndex = 1;
 const wand = G.gearAt(p, "hand"); wand.data.binds.use[0] = "arcane_bolt"; wand.data.binds.hold[0] = "meteor";
 G.saveGear(p, { part: "hand", typeId: "mcrpg:wand" }, wand.data);
 msgs = []; await run(10); castAction(p, "use");
-ok(msgs.some((m) => m.includes("holds Mage skills")), "a Fighter right-clicking a Mage wand is told to swap class");
+ok(!msgs.length && st(p).glow?.who > system.currentTick, "a Fighter right-clicking a Mage wand: the class picture glows");
 
 // ---- Mage
 C.setClass(p, "mage");

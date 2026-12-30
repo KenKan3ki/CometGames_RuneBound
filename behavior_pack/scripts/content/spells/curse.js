@@ -19,15 +19,14 @@ export default {
     scythe: {
       text: "The mob you look at (up to 24 blocks away) is cursed for 8 seconds. It takes 50% more damage from you and your risen, and gets Weakness. If it dies while cursed, you get 3 more souls.",
       cast(ctx) {
-        const e = ctx.fromImpact ? ctx.nearest(3) : ctx.ray(ctx.reach(24)).entity;
-        if (!e || !ctx.isFoe(e)) { ctx.warn("§7Look at a mob to curse it", 30); return; }
+        const seen = ctx.fromImpact ? ctx.nearest(3) : ctx.ray(ctx.reach(24)).entity, e = ctx.isFoe(seen) ? seen : ctx.nobody(ctx.reach(24));
         ctx.curse(e, ctx.lasts(160));
         ctx.effect(e, "weakness", 160, 0);
         const at = ctx.v.up(e.location, 1);
         ctx.wave(at, "void", { radius: 0.6, count: 24, speed: 1.5, size: 0.14, life: 0.8 });
         for (let k = 1; k <= 7; k++) ctx.later(k * 20, () => { if (e.isValid) ctx.rise(e.location, "void", { count: 4, radius: 0.5, size: 0.1, life: 0.6 }); });
         ctx.sound("mob.evocation_illager.prepare_wololo", at, { volume: 0.8, pitch: 0.6 });
-        return { entity: e, point: at };
+        return ctx.hitEntity(e);
       },
     },
   },

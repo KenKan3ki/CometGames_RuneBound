@@ -14,7 +14,8 @@
 import { ItemStack, system } from "@minecraft/server";
 import { CLASS, classOf, progressOf } from "./classes.js";
 import { stageAt } from "./helper_growth.js";
-import { notify, warn } from "./notify.js";
+import { notify } from "./notify.js";
+import { refuse } from "./refuse.js";
 import { st } from "./state.js";
 import { learned, teach } from "../skills/learn.js";
 
@@ -134,9 +135,9 @@ export function useSigil(player, typeId) {
   const gate = SIGILS[typeId];
   if (!gate) return false;
   const open = openGates(player);
-  if (open.has(gate.lvl)) { warn(player, `§7The ${gate.name} is already open for you.`, 60); return false; }
+  if (open.has(gate.lvl)) { refuse(player); return false; }
   const earlier = GATES.filter((g) => g.lvl < gate.lvl && !open.has(g.lvl));
-  if (earlier.length) { warn(player, `§eOpen the ${earlier[0].name} first (level ${earlier[0].lvl}).`, 80); return false; }
+  if (earlier.length) { refuse(player, "who"); return false; }   // an earlier gate first: the Class Table names it
   open.add(gate.lvl);
   player.setDynamicProperty(GATES_KEY, JSON.stringify([...open]));
   player.sendMessage(`§6${gate.name} open!§r Every class can now level past ${gate.lvl}.`);

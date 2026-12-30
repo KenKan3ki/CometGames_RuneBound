@@ -18,8 +18,7 @@ export default {
     sceptre: {
       text: "Sets the mob you hit on fire for 4 seconds. Undead like zombies and skeletons take 2 more hearts at once.",
       cast(ctx) {
-        const { v } = ctx, e = ctx.foe(ctx.reach(4), 0.5);
-        if (!e) { ctx.warn("§7No mob in reach"); return undefined; }
+        const { v } = ctx, e = ctx.target(ctx.reach(4), 0.5);
         const at = v.up(e.location, 1.1);
         ctx.apply(e, { burn: 4, ...(ctx.isUndead(e) ? { damage: 2 } : {}) }, ctx.flatDir, "holy");   // holy damage is doubled on undead
         ctx.wave(at, "fire", { radius: 0.5, count: 18, speed: 0.6, size: 0.17, life: 0.6 });

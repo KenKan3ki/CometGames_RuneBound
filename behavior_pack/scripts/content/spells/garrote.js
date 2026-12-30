@@ -18,8 +18,7 @@ export default {
     dagger: {
       text: "Only on a mob up to 3 blocks away that doesn't see you: from behind, or out of Vanish. It takes 1 heart a second for 6 seconds and has Weakness for as long.",
       cast(ctx) {
-        const { v } = ctx, e = ctx.foe(3, 0.5);
-        if (!e) { ctx.warn("§7No mob in reach"); return undefined; }
+        const { v } = ctx, e = ctx.target(3, 0.5);
         const hit = ctx.ticking(), neck = () => v.up(e.location, Math.max(0.5, ctx.headOf(e) - 0.75));
         ctx.sure().apply(e, { effects: [["weakness", 120, 0]] }, ctx.flatDir, "steel");
         const n = Math.max(1, Math.round(ctx.lasts(120) / 20));
@@ -31,7 +30,7 @@ export default {
           ctx.burst(neck(), "fire", { count: 5, speed: 1.4, size: 0.09, color: [0.75, 0.05, 0.05] });
           ctx.sound("armor.equip_chain", e.location, { volume: 0.4, pitch: 1.7 });
         });
-        ctx.addCombo(1);
+        if (!e.nobody) ctx.addCombo(1);
         ctx.sound("leashknot.place", e.location, { volume: 1, pitch: 0.7 });
         return ctx.hitEntity(e);
       },

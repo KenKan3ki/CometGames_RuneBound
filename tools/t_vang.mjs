@@ -56,7 +56,7 @@ const mace = G.gearAt(p, "hand");
 mace.data.binds.use[0] = "engage_leap";
 G.saveGear(p, { part: "hand", typeId: "minecraft:mace" }, mace.data);
 C.setRes(p, "vanguard", 0); msgs = []; await tick(30); castAction(p, "use");
-ok(msgs.some((m) => m.includes("Not enough resolve (0 of 10)")), "no resolve: Engage Leap refused (no plural)");
+ok(!msgs.length && st(p).glow?.bar > system.currentTick, "no resolve: Engage Leap refused, the bar glows and there is no text");
 C.setRes(p, "vanguard", 10); z.location = { x: 0, y: 64, z: 2.5 };
 const h0 = log.dmg.length; await tick(30); castAction(p, "use"); await tick(30);
 ok(C.getRes(p) < 1e-6 && log.dmg.slice(h0).some((x) => x[0] === "z" && typeof x[1] === "number") && C.isTaunted(z), "Engage Leap spends 10 resolve, hits and taunts the mob");

@@ -12,7 +12,7 @@
 import { ItemStack, system, world } from "@minecraft/server";
 import { attempt } from "../engine/attempt.js";
 import { newItem } from "../engine/lore.js";
-import { warn } from "../engine/notify.js";
+import { renewed } from "../engine/refuse.js";
 import { typeIdOf } from "../engine/registry.js";
 import { handOver } from "../food/eating.js";
 import { isGhost } from "../food/counter.js";
@@ -213,7 +213,7 @@ export function renew(block, player) {
   const { location, dimension } = block;
   dimension.setBlockType(location, "minecraft:air");
   dimension.setBlockType(location, SCRIBING_DESK);
-  warn(player, boxOf(dimension.getBlock(location)) ? "The desk has slots now. Open it again." : "Break this desk and place it again, it has slots now");
+  renewed(player, block, () => boxOf(dimension.getBlock(location)));
 }
 world.beforeEvents.playerInteractWithBlock.subscribe(({ block, player, isFirstEvent }) => {
   if (block.typeId !== SCRIBING_DESK) { using.delete(player.id); return; }   // a picture from another block's screen isn't for this desk

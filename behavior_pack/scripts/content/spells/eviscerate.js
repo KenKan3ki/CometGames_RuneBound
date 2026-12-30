@@ -18,9 +18,8 @@ export default {
     dagger: {
       text: "The mob in front of you (up to 4 blocks away) takes 1 heart, plus 1.5 hearts for each combo point (8.5 hearts with 5 points). With 5 points it also bleeds: half a heart every second for 5 seconds.",
       cast(ctx) {
-        const { v } = ctx, target = ctx.foe(ctx.reach(4), 0.6);
-        if (!target) { ctx.warn("§7No mob in reach"); return undefined; }
-        const n = ctx.spendCombo();
+        const { v } = ctx, target = ctx.target(ctx.reach(4), 0.6);
+        const n = target.nobody ? 0 : ctx.spendCombo();
         ctx.apply(target, { damage: 2 + 3 * n, knock: 0.3 }, ctx.flatDir, "steel");
         ctx.slash("steel", "thrust", 3);
         ctx.later(2, () => ctx.slash("steel", "sweep", 2.5));

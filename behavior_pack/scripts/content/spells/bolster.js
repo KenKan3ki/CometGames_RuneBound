@@ -31,8 +31,8 @@ export default {
           ctx.wave(v.up(e.location, 0.1), "nature", { radius: 0.4, count: 20, speed: 1.5, size: 0.14, life: 0.5 });
           ctx.rise(e.location, "fire", { count: 12, radius: 0.5, size: 0.12, life: 1 });
         }
+        if (!n) { ctx.refund(); return undefined; }   // none of them is near
         ctx.sound("mob.blaze.shoot", player.location, { volume: 0.7, pitch: 1.4 });
-        if (!n) ctx.warn("§eNo minions within 24 blocks", 40);
         return { point: v.up(player.location, 1) };
       },
     },

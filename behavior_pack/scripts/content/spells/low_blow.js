@@ -18,9 +18,8 @@ export default {
     dagger: {
       text: "The mob in front of you, up to 3 blocks away, is stunned for 1 second, plus half a second for each combo point (3.5 seconds with 5 points). It can't move, hit or shoot.",
       cast(ctx) {
-        const { v } = ctx, e = ctx.foe(ctx.reach(3), 0.5);
-        if (!e) { ctx.warn("§7No mob in reach"); return undefined; }
-        const n = ctx.spendCombo(), at = v.up(e.location, 0.7);
+        const { v } = ctx, e = ctx.target(ctx.reach(3), 0.5);
+        const n = e.nobody ? 0 : ctx.spendCombo(), at = v.up(e.location, 0.7);
         ctx.apply(e, { up: 0.15 }, ctx.flatDir, "steel");
         ctx.stun(e, 20 + 10 * n);
         ctx.wave(at, "gold", { radius: 0.2, count: 14 + n * 4, speed: 3, size: 0.14, life: 0.35 });

@@ -28,14 +28,14 @@ export default {
           return { point: v.up(player.location, 1) };
         }
         const seen = ctx.ray(24), aim = ctx.fromImpact ? { block: true, point: ctx.center, face: "Up" } : seen.entity && ctx.isMyPet(seen.entity) ? ctx.wall(24) ?? {} : seen;   // look past your own minions
-        const hit = aim.entity ? aim.entity.location : aim.block ? aim.point : undefined;
-        if (!hit) { ctx.warn("§eLook at a spot closer to you", 40); return undefined; }
+        const hit = aim.entity ? aim.entity.location : aim.block ? aim.point : ctx.wall(60, aim.point, { x: 0, y: -1, z: 0 })?.point;   // too far or in the sky: the ground under it
+        if (!hit) { ctx.refund(); return undefined; }
         // a step back from a wall, then on the ground
         const spot = ctx.groundAt(aim.entity || aim.face === "Up" ? hit : v.sub(hit, v.scale(ctx.flatDir, 0.8)));
         const list = ctx.minions();
         let sent = 0;
         list.forEach((m, k) => { const a = (k / list.length) * Math.PI * 2, r = list.length > 1 ? 1.3 : 0; if (ctx.sendToPost(m, ctx.groundAt({ x: spot.x + Math.cos(a) * r, y: spot.y + 0.1, z: spot.z + Math.sin(a) * r }))) sent++; });
-        if (!sent) { ctx.warn("§eThe Rune Sentinel can't leave its place", 40); return undefined; }
+        if (!sent) { ctx.refund(); return undefined; }   // a Rune Sentinel can't leave its place
         for (let k = 0; k < 3; k++) ctx.later(k * 5 + 1, () => ctx.wave(v.up(spot, 0.15), "nature", { radius: 2 - k * 0.5, count: 30, speed: 0.1, size: 0.17, life: 0.9 }));
         ctx.rise(spot, "void", { count: 18, radius: 1.2, size: 0.13, life: 1 });
         ctx.sound("beacon.activate", spot, { volume: 0.7, pitch: 1.6 });

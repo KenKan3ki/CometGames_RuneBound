@@ -18,8 +18,7 @@ export default {
     wand: {
       text: "The mob you look at, up to 16 blocks away, takes 3 hearts. Then the lightning jumps to 3 more mobs, each within 6 blocks of the last one, for 60% of that.",
       cast(ctx) {
-        const { v } = ctx, e = ctx.foe(ctx.reach(16), 0.85);
-        if (!e) { ctx.warn("§7Look at a mob to strike it"); return undefined; }
+        const { v } = ctx, e = ctx.target(ctx.reach(16), 0.85);
         const from = ctx.fromImpact ? v.up(ctx.center, 4) : v.add(v.up(ctx.player.location, 1.2), v.scale(ctx.flatDir, 0.5));
         ctx.sound("item.trident.thunder", from, { volume: 0.5, pitch: 1.5 });
         ctx.sound("ambient.weather.lightning.impact", e.location, { volume: 0.4, pitch: 1.6 });
@@ -28,7 +27,7 @@ export default {
         const at = { ...e.location }, seen = new Set([e.id]), jump = ctx.with({ chained: true });
         ctx.apply(e, { damage: 6 }, ctx.dir, "storm");
         let last = at;
-        for (let k = 1; k <= 3; k++) {
+        for (let k = 1; k <= 3 && !e.nobody; k++) {
           const next = ctx.mobsNear(last, 6).filter((o) => !seen.has(o.id)).sort((a, b) => v.dist(a.location, last) - v.dist(b.location, last))[0];
           if (!next) break;
           seen.add(next.id);

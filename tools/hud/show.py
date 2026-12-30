@@ -25,9 +25,11 @@ full = draw("hold"); full.save(OUT + "/screen.png")
 im = Image.new("RGBA", (1920, 1080 + 60 + 3 * (hh + 84) + 10), (26, 22, 34, 255)); im.paste(full, (0, 0)); T.text(im, "The character card, for all ten classes", 10, 366, (249, 223, 136)); grid(list(zip(cards, CAP, RES)), 1140, 4, im, 480); im.convert("RGB").save(OUT + "/classes.png")
 odd = [("low", "Almost dead", "The skill costs too much"), ("poison", "Poison", "Focus full"), ("wither", "Wither", "Nothing left"), ("golden", "Golden apple", "Gold rim"), ("layers", "Mage level 50", "330 mana"), ("locked", "Summoner", "80 mana held by minions"), ("souls", "Necromancer", "20 of 20 souls"), ("seven", "Fighter level 10", "6 of 6 actions"), ("noclass", "No class yet", "Health still shows"), ("hurt", "19.9 health", "Not drawn as full"), ("long", "Vanguard", "Poison, 22 of 28")]
 im = Image.new("RGBA", (1920, 20 + 3 * (hh + 84) + 10), (26, 22, 34, 255)); grid([(crop(draw(n)), a, b) for n, a, b in odd], 20, 4, im, 480); im.convert("RGB").save(OUT + "/odd_states.png")
+glows = [("glow_bar_mage", "Not enough mana", "The bar glows"), ("glow_bar_fighter", "No actions left", "The same"), ("glow_heart_barbarian", "Not enough health", "The health bar"), ("glow_who_vanguard", "Not your class or level", "The class picture")]
+im = Image.new("RGBA", (1920, 20 + hh + 84 + 10), (26, 22, 34, 255)); grid([(crop(draw(n)), a, b) for n, a, b in glows], 20, 4, im, 480); im.convert("RGB").save(OUT + "/glows.png")
 B = (180, 150, 460, 250); L = (0, 170, 280, 270)
 im = Image.new("RGBA", (1770, 870), (26, 22, 34, 255)); W2, H2 = 840, 300
-for i, (a, b, p) in enumerate([("Holding a skill", "Its icon, its name and a bar", crop(full, B)), ("Warnings", "Same place, only when something didn't work", crop(draw("warn"), B)), ("Good to know", "Small lines on the left edge, the last three", crop(draw("news"), L)), ("A long warning", "Goes on to a second row", crop(draw("long"), B))]):
+for i, (a, b, p) in enumerate([("Holding a skill", "Its icon, its name and a bar", crop(full, B)), ("Good to know", "Small lines on the left edge, the last three", crop(draw("news"), L)), ("A long line", "Goes on to a second row", crop(draw("long"), L))]):
     x, y = 30 + (i % 2) * 870, 30 + (i // 2) * 420; im.paste(p, (x, y)); T.text(im, a, x / 3, (y + H2 + 12) / 3, (249, 223, 136)); T.text(im, b, x / 3, (y + H2 + 45) / 3, (190, 184, 206))
 im.convert("RGB").save(OUT + "/messages.png")
 chat = ["John joined the game", "John: hello there"]

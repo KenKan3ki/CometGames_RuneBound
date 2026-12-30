@@ -18,8 +18,7 @@ export default {
     sceptre: {
       text: "The mob you look at, up to 14 blocks away, takes 3 hearts, and 1 heart more for each bad effect on it, 5 at most. Undead take double.",
       cast(ctx) {
-        const { v } = ctx, e = ctx.foe(ctx.reach(14), 0.85);
-        if (!e) { ctx.warn("§7Look at a mob to judge it"); return undefined; }
+        const { v } = ctx, e = ctx.target(ctx.reach(14), 0.85);
         const n = Math.min(5, ctx.badOn(e)), l = ctx.landLater(), side = v.rotY(ctx.flatDir, 90), over = v.up(e.location, ctx.headOf(e) + 1.1);
         for (let t = 0; t < 8; t += 2) ctx.later(t, () => { const tip = (t / 8 - 0.5) * 0.5 * (n ? 1 : 0.3); for (let k = -3; k <= 3; k++) ctx.glow(v.add(v.add(over, v.scale(side, k * 0.28)), { x: 0, y: k * tip * 0.28, z: 0 }), "gold", { size: 0.16, life: 0.18 }); for (const s of [-1, 1]) ctx.glow(v.add(v.add(over, v.scale(side, s * 0.84)), { x: 0, y: s * tip * 0.84 - 0.35, z: 0 }), "gold", { size: 0.28, life: 0.18 }); });   // the scales
         ctx.sound("note.bell", e.location, { volume: 1, pitch: 0.6 });

@@ -7,7 +7,8 @@ import { classOf, gainRes } from "./classes.js";
 import { isHelper } from "./config.js";
 import { startHealth } from "./helper_growth.js";
 import { hostile, jobXp } from "./levels.js";
-import { notify, warn } from "./notify.js";
+import { notify } from "./notify.js";
+import { refuse } from "./refuse.js";
 import { isPlayer } from "./player.js";
 import { st } from "./state.js";
 
@@ -21,7 +22,7 @@ export function onFeedHawk(ev) {
   if (target?.typeId !== HAWK || !HAWK_FOOD.has(itemStack?.typeId) || isTamed(target)) return;
   if (classOf(player) !== "ranger") {
     ev.cancel = true;
-    system.run(() => { if (player.isValid) warn(player, "§eOnly a Ranger can tame a hawk.", 60); });
+    system.run(() => { if (player.isValid) refuse(player, "who"); });
     return;
   }
   const id = target.id;

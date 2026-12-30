@@ -18,8 +18,7 @@ export default {
     dagger: {
       text: "The mob gets Blindness, Weakness II and Slowness III for 3 seconds. On another trigger, it's the mob in front of you, up to 4 blocks away.",
       cast(ctx) {
-        const { v } = ctx, e = ctx.attacker(ctx.reach(4));
-        if (!e) { ctx.warn("§7No mob in reach"); return undefined; }
+        const { v } = ctx, e = ctx.attacker(ctx.reach(4)) ?? ctx.nobody();
         const from = v.up(ctx.player.location, 1.2), to = v.up(e.location, ctx.headOf(e) - 0.4), sand = [0.9, 0.8, 0.52];
         for (let k = 1; k <= 5; k++) ctx.later(k, () => ctx.burst(v.add(from, v.scale(v.sub(to, from), k / 5)), "earth", { count: 8, speed: 1 + k * 0.3, size: 0.09, life: 0.5, color: sand, gravity: -5 }));
         ctx.sound("dig.sand", from, { volume: 1, pitch: 1.3 });

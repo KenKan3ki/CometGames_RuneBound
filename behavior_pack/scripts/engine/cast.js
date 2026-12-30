@@ -7,16 +7,18 @@
 import { EntityDamageCause, EquipmentSlot, system } from "@minecraft/server";
 import { BOW_ACTIONS, CHARGES, CROSSBOW_ACTIONS, CAST_PAUSE, HAND_ACTIONS, HOLD_ACTION, HOLD_POWER, HURT_TRIGGER_COOLDOWN, KILL_TRIGGER_COOLDOWN, LOOK_UP_RESERVED, OVERCHARGE_HP_PER_10_MANA, TOOLS, heldCostMult, toolOf, weaponKind } from "./config.js";
 import { HIT_GAP, charge, groupsOf, needOf, spent } from "./charge.js";
-import { CLASS, classOf, getRes, inFrenzy, levelOf, resMax, resOf, setRes, unitName, weaponClassOf } from "./classes.js";
+import { CLASS, classOf, getRes, inFrenzy, levelOf, resMax, setRes, weaponClassOf } from "./classes.js";
 import { imbuedElement } from "./imbue.js";
 import { get, variantOf } from "./registry.js";
+import { openClassTable } from "./class_screen.js";
 import { equippedGear, sealsOf } from "./gear.js";
 import { getMana, maxMana, sealProduct, setMana } from "./mana.js";
 import { chainPrice, isSub, joins, runHook, runeFits } from "./runes.js";
 import { groundAt } from "./models.js";
 import * as FX from "./fx.js";
 import { makeCtx } from "./api.js";
-import { notify, warn } from "./notify.js";
+import { notify } from "./notify.js";
+import { glow, refuse } from "./refuse.js";
 import { isHeld } from "./sleep.js";
 import { st } from "./state.js";
 import { runSeals } from "./seal_hooks.js";
@@ -33,13 +35,21 @@ const HANDS = [...HAND_ACTIONS, HOLD_ACTION, ...BOW_ACTIONS, ...CROSSBOW_ACTIONS
 const PRESSED = new Set(["use", "use_sneak", "hold", "draw", "draw_sneak", "bolt"]);
 
 /** Why a spell can't run right now (or undefined if it can). Spells have no cooldowns: the resource is the limit.
- *  A reason starting with "~" is quiet: nothing is shown (a Finisher waiting for its third hit, say).
+ *  The words are for us, the player hears a sound (refuse.js). "!" in front: it's about your class or level. "~": quiet (a Finisher waiting for its third hit, say).
  *  later: a sub that has yet to go off: its own condition (a fresh kill, a bleeding mob) counts when it does, since the main scroll can bring it about. */
 function blocked(def, ctx, later = false) {
-  if (def.cls && def.cls !== ctx.cls) return `${def.name} is a ${CLASS[def.cls]?.name ?? def.cls} skill`;
-  if (def.level > 1 && levelOf(ctx.player, def.cls) < def.level) return `${def.name} needs ${CLASS[ctx.cls]?.name ?? ""} level ${def.level}`;
+  if (def.cls && def.cls !== ctx.cls) return `!${def.name} is a ${CLASS[def.cls]?.name ?? def.cls} skill`;
+  if (def.level > 1 && levelOf(ctx.player, def.cls) < def.level) return `!${def.name} needs ${CLASS[ctx.cls]?.name ?? ""} level ${def.level}`;
   if (def.only && def.only !== ctx.tool) return `${def.name} needs a ${TOOLS[def.only].name.toLowerCase()}`;
   return later ? undefined : def.canCast?.(ctx);
+}
+
+/** No class yet: the screen to pick one, right here. */
+function pickClass(player) {
+  const s = st(player);
+  if (s.picking) return;
+  s.picking = true;
+  openClassTable(player).finally(() => { s.picking = false; });
 }
 
 /** Is the player looking up steeply (reserved for imbue seals)? */
@@ -66,18 +76,18 @@ export function castAction(player, action, { again = false, event, amount = 1 } 
   if (!sources.length) return false;
   const held = mainhand(player);
   const cls = classOf(player);
-  if (!cls) { if (pressed) warn(player, "§ePick a class first: use a Class Table."); return true; }
+  if (!cls) { if (pressed) pickClass(player); return true; }
   if (isHand) {
     const wcls = weaponClassOf(held?.typeId);
     if (wcls !== cls) {
-      if (pressed) warn(player, `§eThis ${CLASS[wcls]?.weaponName ?? "item"} holds ${CLASS[wcls]?.name ?? "other"} skills. You're a ${CLASS[cls].name}: swap at a Class Table.`, 60);
+      if (pressed) refuse(player, "who");
       return true;
     }
   }
   const seals = sealsOf(gear);
   const now = system.currentTick, s = st(player);
   // A short pause between hand casts (shorter with Haste), so mashing can't outrun the spells' effects.
-  if (isHand && isHeld(player)) { if (pressed) warn(player, "§7You're stunned"); return true; }   // 0.42.0: by another player's skill
+  if (isHand && isHeld(player)) { if (pressed) refuse(player); return true; }   // 0.42.0: by another player's skill
   if (CHARGES[action]) { chargeUp(player, sources, seals, held, isHand, cls, { action, event, amount }); return true; }
   if (isHand) {
     const pause = Math.round(CAST_PAUSE * sealProduct(seals, "castPauseMult"));
@@ -121,7 +131,7 @@ function castSteps(player, steps, seals, held, isHand, cls, { again = false, cha
     return false;
   };
   const price = chainPrice(steps, { skip, res: CLASS[cls].res, player, preview: charged }), base = price.cost;
-  if (!runnable) { if (!charged && !firstProblem?.startsWith("~")) warn(player, `§c${firstProblem ?? "Nothing to cast"}`); return false; }
+  if (!runnable) { if (!charged && !firstProblem?.startsWith("~")) refuse(player, firstProblem?.startsWith("!") ? "who" : "no"); return false; }
   const s = st(player), now = system.currentTick;
   if (charged) { ctx.paid = 0; ctx.prices = price.parts.map((p) => ({ ...p, cost: 0, slow: 0 })); return run(); }
 
@@ -140,7 +150,7 @@ function castSteps(player, steps, seals, held, isHand, cls, { again = false, cha
   // Blood Price (Barbarian rune): hearts instead of Rage (nothing at all in Frenzy)
   if (price.health && !(cls === "barbarian" && inFrenzy(player))) {
     const h = player.getComponent("minecraft:health");
-    if (!h || h.currentValue <= price.health + 0.01) { warn(player, "§cNot enough health for Blood Price", 30); return false; }
+    if (!h || h.currentValue <= price.health + 0.01) { refuse(player, "heart"); return false; }
     if (!payRes(player, cls, cost, seals)) return false;
     s.selfHurtUntil = now + 1;
     h.setCurrentValue(h.currentValue - price.health);
@@ -175,8 +185,7 @@ function payRes(player, cls, cost, seals, reserve = 0) {
   if (cost <= 0 || (cls === "barbarian" && inFrenzy(player))) return true;   // Frenzy: every skill is free
   const have = getRes(player, cls);
   if (have + 1e-6 >= cost + reserve) { setRes(player, cls, have - cost, resMax(player, cls, seals)); return true; }
-  const r = resOf(cls);
-  warn(player, `§cNot enough ${unitName(r.unit)} (${Math.floor(have)} of ${cost + reserve})`, 30);
+  refuse(player, "bar");
   return false;
 }
 
@@ -186,10 +195,10 @@ function payRes(player, cls, cost, seals, reserve = 0) {
 function pay(player, cost, seals, again) {
   const max = maxMana(seals, player), mana = Math.min(getMana(player), max);
   if (mana >= cost) { setMana(player, mana - cost, max); return true; }
-  if (again) { warn(player, "§7Out of mana: press again to overcharge", 40); return false; }   // 0.22.1: only a new press spends hearts
+  if (again) { refuse(player, "bar"); return false; }   // 0.22.1: only a new press spends hearts
   const hp = ((cost - mana) / 10) * OVERCHARGE_HP_PER_10_MANA * sealProduct(seals, "overchargeMult");
   const health = player.getComponent("minecraft:health");
-  if (!health || health.currentValue <= hp + 1) { warn(player, `§cNot enough mana (${Math.floor(mana)} of ${cost})`); return false; }
+  if (!health || health.currentValue <= hp + 1) { glow(player, "heart"); refuse(player, "bar"); return false; }
   setMana(player, 0, max);
   st(player).selfHurtUntil = system.currentTick + 1;
   player.applyDamage(hp, { cause: EntityDamageCause.magic });

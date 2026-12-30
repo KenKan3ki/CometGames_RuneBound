@@ -21,9 +21,10 @@ import { actionsOf, allGear, equippedGear, gearName, putGear, sealsOf } from "./
 import { fitsGear, idleSlots, kindRefusal, priceOf, subHere } from "./gear_edit.js";
 import { glyphMode } from "./glyphs.js";
 import { newItem } from "./lore.js";
-import { warn } from "./notify.js";
+import { refuse, renewed } from "./refuse.js";
 import { get, idOfType, typeIdOf } from "./registry.js";
 import { SHAPE_NAME, runeFits, runeForClass } from "./runes.js";
+import * as V from "./vec.js";
 
 const range = (from, n) => Array.from({ length: n }, (_, i) => from + i);
 export const ROW = 8, SEALS = 4;   // slots in a trigger's row; the fifth row is the seals
@@ -335,7 +336,7 @@ export function renew(block, player) {
   const { location, dimension } = block;
   dimension.setBlockType(location, "minecraft:air");
   dimension.setBlockType(location, ARCANE_TABLE);
-  warn(player, "The Arcane Table is a chest now. Open it again.");
+  renewed(player, block);
 }
 /** Before the game opens the table: may it? */
 export function onUse(ev) {
@@ -343,8 +344,8 @@ export function onUse(ev) {
   if (block.typeId !== ARCANE_TABLE || !boxOf(block)) return;
   if (player.isSneaking && ev.itemStack) return;   // the item is used, the table doesn't open
   const s = sessions.get(placeOf(block)), other = s && s.who !== player.id && s.left === undefined && world.getAllPlayers().find((p) => p.id === s.who && p.isValid && !far(s, p));
-  const no = other ? `${other.name} is using this table` : hopperAt(block) ? "The hopper under this table has to go first" : undefined, first = ev.isFirstEvent !== false;
-  if (no) { ev.cancel = true; if (first) system.run(() => warn(player, no)); return; }
+  const hopper = !other && hopperAt(block), first = ev.isFirstEvent !== false;
+  if (other || hopper) { ev.cancel = true; if (first) system.run(() => refuse(player, "no", V.add(block.location, { x: 0.5, y: hopper ? -0.5 : 1.2, z: 0.5 }))); return; }   // someone else is at it, or the hopper under it has to go
   if (!first) return;
   system.run(() => attempt("arcane table", () => { const now = sessions.get(placeOf(block)); if (now && now.who !== player.id) end(now); open(block, player); }));
 }

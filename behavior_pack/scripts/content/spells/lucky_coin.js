@@ -17,13 +17,12 @@ export default {
     dagger: {
       text: "Heads: the mob you hit takes 3 more hearts. Tails: you get 2 combo points. It's an even chance.",
       cast(ctx) {
-        const { v } = ctx, e = ctx.foe(ctx.reach(3), 0.5);
-        if (!e) { ctx.warn("§7No mob in reach"); return undefined; }
+        const { v } = ctx, e = ctx.target(ctx.reach(3), 0.5);
         const at = v.up(e.location, 1.1), heads = Math.random() < 0.5;
         for (let k = 0; k < 6; k++) ctx.later(k, () => ctx.glow(v.up(at, 0.5 + Math.sin(k / 5 * Math.PI) * 0.8), "gold", { size: 0.22, life: 0.2 }));
         ctx.sound("random.orb", at, { volume: 0.6, pitch: 1.9 });
         if (heads) { ctx.apply(e, { damage: 6 }, ctx.flatDir, "steel"); ctx.burst(at, "gold", { count: 14, speed: 3.5, size: 0.14, life: 0.4 }); ctx.sound("random.anvil_land", at, { volume: 0.2, pitch: 1.8 }); }
-        else ctx.addCombo(2);
+        else if (!e.nobody) ctx.addCombo(2);
         return ctx.hitEntity(e);
       },
     },

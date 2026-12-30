@@ -1,5 +1,5 @@
 // Small building blocks the skills share since 0.26.0. They're part of ctx (api.js adds them), so a skill calls them as ctx.foe(4).
-import { ItemStack } from "@minecraft/server";
+import { ItemStack, system } from "@minecraft/server";
 import { getRes, inFrenzy, moreFrenzy, onHurtBy, resMax, startFrenzy } from "./classes.js";
 import { equippedGear } from "./gear.js";
 import { get } from "./registry.js";
@@ -38,6 +38,23 @@ export const kit = {
     const seen = this.ray(range).entity;
     return fine(seen) ? seen : this.nearestInFront(range, minDot);
   },
+  /** The mob this skill is for, or nobody(): John, Dec 30: "those spells should activate regardless". */
+  target(range = 4, minDot = 0.6) { return this.foe(range, minDot) ?? this.nobody(range); },
+  /**
+   * What stands in for a mob where there is none, so a skill's sounds and particles play there: right in front of you, or where you look for one that
+   * reaches farther. It's gone after two seconds and nothing can be done to it. A skill gives no points, XP or bar for it (e.nobody).
+   */
+  nobody(range = 4) {
+    const until = this.now + 40, dir = this.dir, hit = range > 5 ? this.ray(range) : this.ray(2.5);
+    let at = this.center;
+    if (!this.fromImpact) {
+      at = hit.face === "Up" ? hit.point : V.up(V.sub(hit.point, V.scale(dir, hit.block ? 0.5 : 0)), -1);
+      if (range > 5) { const g = groundAt(this.dim, at); if (at.y - g.y <= 3) at = g; }
+    }
+    return { nobody: true, id: "nobody", typeId: "mcrpg:nobody", dimension: this.dim, location: { ...at }, get isValid() { return system.currentTick < until; },
+      getComponent() {}, getEffect() {}, addEffect() {}, addTag() {}, hasTag: () => false, matches: () => false, teleport() {},
+      getViewDirection: () => dir, getHeadLocation: () => V.up(at, 1.6) };
+  },
   /** Who hurt you, for skills made for Get hurt: that mob wherever it stands, or on another trigger the one you'd aim at. */
   attacker(range = 4) { const by = this.event?.by; return by?.isValid && this.isFoe(by) ? by : this.foe(range, 0.5); },
   /** How many blocks you fell just before this: on Land its own fall, elsewhere one that ended in the last 3 seconds, or 0. */
@@ -72,7 +89,7 @@ export const kit = {
   // ---- Doing things to a mob
   /** It can't move, hit or shoot for `ticks`, with stars going round over its head. */
   stun(e, ticks) {
-    if (!e?.isValid) return;
+    if (!e?.isValid || e.nobody) return;
     this.effect(e, "slowness", ticks, 6); this.effect(e, "weakness", ticks, 255);
     const end = this.lasts(ticks);
     still(e, end);
@@ -151,6 +168,9 @@ export const kit = {
   /** Did you press for this skill, or did it go off by itself (Hit a mob, Arrow hits, armor)? */
   get pressed() { return ["use", "use_sneak", "hold", "draw", "draw_sneak", "bolt"].includes(this.trigger); },
 
+  /** You pressed for it, so it goes off whatever is there. Not behind a main scroll: a sub with nothing to do gives its price back (cast.js). */
+  get regardless() { return this.pressed && !this.fromImpact; },
+
   // ---- 0.28.0
   /** Skills that save you (Low health): pressed or at low health they always work; set off by anything else they wait until you're under half health. */
   get inTrouble() { return this.pressed || this.trigger === "low_hp" || this.healthShare() < 0.5; },
@@ -183,6 +203,7 @@ export const kit = {
   thorns(who, ticks, fn) { thorns(who, ticks, fn, this); },
   /** It bleeds: `hp` health a second, `n` times. */
   bleed(e, n, hp = 1) {
+    if (e.nobody) return;
     const tick = this.ticking(), times = Math.max(1, Math.round(this.lasts(n * 20) / 20)), b = startBleed(e, times * hp, times * 20);
     for (let k = 1; k <= times; k++) this.later(k * 20, () => {
       if (!e.isValid || b.left <= 0) return;   // Open Wounds took the rest
@@ -309,10 +330,10 @@ export const kit = {
   turnOn(key, ticks) { st(this.player)[key] = this.now + ticks; },
   isOn(key) { return (st(this.player)[key] ?? 0) > this.now; },
   /** For `ticks`, this mob can't see you coming: every hit of yours counts as from behind. */
-  markBack(e, ticks) { st(this.player).deathMark = { id: e.id, until: this.now + ticks }; },
+  markBack(e, ticks) { if (!e.nobody) st(this.player).deathMark = { id: e.id, until: this.now + ticks }; },
   /** Class bars fill `mult` times as fast for a moment (Song of Focus). */
   fillFaster(p, mult, ticks) { st(p).songFocus = { mult, until: this.now + ticks }; },
-  chainSouls(mobs, ticks, share) { chainSouls(mobs, ticks, share, this); },
+  chainSouls(mobs, ticks, share) { if (mobs.length > 1) chainSouls(mobs, ticks, share, this); },
   /** The player who died near `at` last, in the last 30 seconds. */
   fallenNear(at, r) { return fallenNear(this.dim, at, r, (id) => this.isAllyId(id)); },
   /**
@@ -534,13 +555,22 @@ export const kit = {
   /** Trade places with one of these (minions or risen): the one closest to where you look. Returns it, or undefined if you look at none. */
   tradePlaces(list, range = 24) {
     const { player } = this, me = { ...player.location }, eye = player.getHeadLocation(), look = player.getViewDirection();
-    const seen = list.map((m) => { const d = V.sub(V.up(m.entity.location, 0.7), eye), n = V.len(d); return { m, n, dot: V.dot(V.scale(d, 1 / (n || 1)), look) }; })
-      .filter((x) => x.n <= this.reach(range) && x.dot > 0.8).sort((a, b) => b.dot - a.dot)[0];
+    const near = list.map((m) => { const d = V.sub(V.up(m.entity.location, 0.7), eye), n = V.len(d); return { m, n, dot: V.dot(V.scale(d, 1 / (n || 1)), look) }; })
+      .filter((x) => x.n <= this.reach(range));
+    const seen = near.filter((x) => x.dot > 0.8).sort((a, b) => b.dot - a.dot)[0] ?? near.sort((a, b) => a.n - b.n)[0];   // the one you look at, or the nearest
     if (!seen) return undefined;
     const e = seen.m.entity, there = { ...e.location };
     this.teleport(there);
     try { e.teleport(V.up(me, 0.1)); } catch { /* blocked */ }
     return { entity: e, from: me, to: there };
+  },
+  /** Shadow Strike and Shadow Chain with no mob to step behind: out of the shadows up to `far` blocks ahead, with the same stab. */
+  shadowStep(far) {
+    const dark = [0.18, 0.12, 0.25], from = { ...this.here }, to = this.fromImpact ? undefined : this.walk(far, this.flatDir);
+    this.smoke(V.up(from, 0.8), "shadow", { count: 10, speed: 1.2, size: 0.22, radius: 0.5, color: dark });
+    this.sound("mob.endermen.portal", from, { volume: 0.5, pitch: 1.6 });
+    this.later(1, () => { this.smoke(V.up(to ?? from, 0.8), "shadow", { count: 8, speed: 1, size: 0.2, radius: 0.4, color: dark }); this.slash("steel", "thrust", 2); });
+    return { point: V.up(to ?? from, 1) };
   },
   /** Items lying on the ground within `r` blocks of you. */
   itemsNear(r) { try { return this.dim.getEntities({ type: "minecraft:item", location: this.player.location, maxDistance: r }); } catch { return []; } },

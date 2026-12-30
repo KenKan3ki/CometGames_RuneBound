@@ -19,8 +19,7 @@ export default {
     scythe: {
       text: "The mob you look at, up to 16 blocks away. After 6 seconds it takes 5 hearts, plus 40% of the health it lost in that time.",
       cast(ctx) {
-        const { v } = ctx, e = ctx.foe(ctx.reach(16), 0.85), l = ctx.landLater(), sure = ctx.sure(), end = 120, red = [0.9, 0.1, 0.2];
-        if (!e) { ctx.warn("§7Look at a mob to doom it"); return undefined; }
+        const { v } = ctx, e = ctx.target(ctx.reach(16), 0.85), l = ctx.landLater(), sure = ctx.sure(), end = 120, red = [0.9, 0.1, 0.2];
         const start = ctx.healthOf(e).have, side = v.rotY(ctx.flatDir, 90);
         ctx.remember("doom", e);
         ctx.apply(e, {}, ctx.flatDir, "shadow");

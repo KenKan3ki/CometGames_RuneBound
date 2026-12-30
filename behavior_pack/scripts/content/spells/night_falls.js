@@ -10,7 +10,7 @@ export default {
   description: "Put out the light. When it comes back, every mob around you has a dagger wound in its back, and nobody saw you move.",
   level: 50,
   cost: 40,
-  canCast: (ctx) => (ctx.mobsNear(ctx.here, ctx.area(8)).length ? undefined : ctx.pressed ? "No mob near you" : "~nobody near"),
+  canCast: (ctx) => (ctx.regardless || ctx.mobsNear(ctx.here, ctx.area(8)).length ? undefined : "~nobody near"),
   icon: { art16: true, glyph: [], colors: ["#0f0a1a", "#eef1f3"] },   // drawn with the bedrock-mob skill (scroll_icons_batch5)
   recipe: ["minecraft:paper", "minecraft:ink_sac", "minecraft:ender_pearl", "minecraft:black_dye"],
   stats: [{ icon: "damage", value: "5 hearts", caption: "each mob" }, { icon: "area", value: "8 blocks", caption: "area" }, { icon: "damage", value: "5 points", caption: "after it" }],
@@ -31,7 +31,7 @@ export default {
           ctx.sound("game.player.attack.strong", at, { volume: 0.8, pitch: 1.3 + (k % 4) * 0.12 });
           sure.apply(e, { damage: 10 }, look, "steel"); l.land(ctx.hitEntity(e));
         }));
-        ctx.later(7 + mobs.length * 2, () => { ctx.addCombo(ctx.half(5)); ctx.jobXp(3); ctx.notify("§5Night Falls", 30); l.done(); });
+        ctx.later(7 + mobs.length * 2, () => { if (mobs.length) { ctx.addCombo(ctx.half(5)); ctx.jobXp(3); ctx.notify("§5Night Falls", 30); } l.done(); });
         return l.promise;
       },
     },

@@ -18,8 +18,7 @@ export default {
     sword: {
       text: "The mob you hit takes about 1 more heart and is stunned for 1 second. The same mob can't be stunned like this again for 8 seconds.",
       cast(ctx) {
-        const { v } = ctx, e = ctx.foe(ctx.reach(3), 0.5);
-        if (!e) { ctx.warn("§7No mob in reach"); return undefined; }
+        const { v } = ctx, e = ctx.target(ctx.reach(3), 0.5);
         ctx.remember("pommel", e);
         const at = v.up(e.location, 1.3);
         ctx.apply(e, { damage: 1.6, knock: 0.15 }, ctx.flatDir, "steel");

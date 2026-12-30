@@ -22,6 +22,7 @@ import { get } from "./registry.js";
 import { gearAt } from "./gear.js";
 import { MAX_LEVEL, hostile } from "./levels.js";
 import { notify } from "./notify.js";
+import { fizz } from "./refuse.js";
 import { isPlayer } from "./player.js";
 import { st } from "./state.js";
 import * as FX from "./fx.js";
@@ -82,7 +83,7 @@ export function tryImbue(player, quiet = false) {
   const h = heldSeal(player), now = system.currentTick;
   if (activeImbue(player)) return true;
   const c = h ? chargeOf(player, h.gid) : 0;
-  if (c < 100) { if (!quiet) fizz(player, h?.def, c); return true; }
+  if (c < 100) { if (!quiet) fizz(player, h ? Math.floor(c / 20) : 0, h?.def.imbue, 0.8 + c / 100); return true; }
   const { def, gid } = h;
   setCharge(player, gid, 0, IMBUE_TICKS);
   st(player).imbue = { el: def.imbue, seal: def.id, gid, from: now, until: now + IMBUE_TICKS, n: 0, struck: new Set() };
@@ -96,13 +97,6 @@ export function tryImbue(player, quiet = false) {
     FX.sound(player.dimension, el.cast, at, { volume: 0.8 });
   } catch { /* unloaded */ }
   return true;
-}
-function fizz(player, def, c) {
-  try {
-    player.playSound("random.fizz", { volume: 0.4, pitch: 0.8 + c / 100 });
-    const d = V.flat(player.getViewDirection()), at = V.add(V.up(player.getHeadLocation(), 0.5), V.scale(d, 1));
-    for (let k = 0; def && k < Math.floor(c / 20); k++) FX.glow(player.dimension, V.add(at, V.scale(V.rotY(d, 90), (k - 2) * 0.2)), FX.elementOf(def.imbue), { size: 0.1, life: 0.8 });
-  } catch { /* unloaded */ }
 }
 
 /** Every second (events/loops.js): near amethyst the held seal refills faster; say once when it's full again. */

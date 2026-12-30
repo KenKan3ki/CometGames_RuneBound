@@ -31,7 +31,6 @@ export default {
           ctx.burst(v.up(e.location, 1), "holy", { count: 10, speed: 3, size: 0.15 });
           first ??= e;
         }
-        if (!first && ctx.pressed) ctx.warn("§7No undead near you");
         return ctx.hitEntity(first) ?? { point: v.up(me, 1) };
       },
     },

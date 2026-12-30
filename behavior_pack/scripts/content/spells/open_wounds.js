@@ -11,7 +11,7 @@ export default {
   description: "Every wound you made opens at once. Use it on mobs that bleed from Rend or Chain Hook.",
   level: 35,
   cost: 30,
-  canCast: (ctx) => (ctx.mobsNear(ctx.here, ctx.area(10)).some((e) => ctx.bleedLeft(e) > 0) ? undefined : ctx.pressed ? "No mob near you is bleeding" : "~nothing bleeds"),
+  canCast: (ctx) => (ctx.regardless || ctx.mobsNear(ctx.here, ctx.area(10)).some((e) => ctx.bleedLeft(e) > 0) ? undefined : "~nothing bleeds"),
   icon: { art16: true, glyph: [], colors: ["#8e1a1a", "#d4372f"] },   // drawn with the bedrock-mob skill (scroll_icons_batch4)
   recipe: ["minecraft:paper", "minecraft:redstone", "minecraft:redstone", "minecraft:flint"],
   stats: [{ icon: "damage", value: "double", caption: "bleeding" }, { icon: "area", value: "10 blocks", caption: "area" }],

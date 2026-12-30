@@ -16,7 +16,7 @@ export function st(player) {
       groundUseTick: -99999, // last time a shovel/hoe was used on a ground block
       airborne: false, peakY: 0,
       lastCast: -99999,
-      news: [], newsDue: false, newsAt: -99999, warnUntil: -1, onBar: "",   // messages (notify.js)
+      news: [], newsDue: false, newsAt: -99999, aimUntil: -1, onBar: "",   // messages (notify.js)
       ult: 0,              // 0.13.0: ultimate meter, 0 to 100 (see ultimate.js; ultimates are off since 0.17.1)
       lastKill: -99999, killCastAt: -99999, lowArmed: true,   // 0.22.0 armor triggers: Kill a mob cooldown, Low health ready to fire
       seals: [],           // seals in effect (refreshed every second)

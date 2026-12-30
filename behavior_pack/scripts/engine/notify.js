@@ -1,15 +1,15 @@
-// Short messages on the screen. Three kinds, each with its own place (resource_pack/ui/hud_screen.json: rb_news, rb_warn, rb_aim):
+// Short messages on the screen. Two kinds, each with its own place (resource_pack/ui/hud_screen.json: rb_news, rb_aim). When something doesn't work there
+// is no text: that's refuse.js.
 //   notify()  news: small lines at the left edge, the last three
-//   warn()    why something didn't work: a red box under the crosshair
 //   aim()     a word right under the crosshair, for when you're watching a mob ("Skill shot ready")
 // All of them go through the action bar, which holds one text at a time: the first three letters say where it belongs.
-// So news waits while a warning shows, and each new line is sent together with the ones before it.
+// So news waits while a word shows, and each new line is sent together with the ones before it.
 import { system } from "@minecraft/server";
 import { st } from "./state.js";
 
-const NEWS = "!:l", WARN = "!:w", AIM = "!:h", NOTHING = "!:";
+const NEWS = "!:l", AIM = "!:h", NOTHING = "!:";
 const LINES = 3, LINE_TICKS = 60;   // how many lines, and how long one stays when others follow it
-const NEWS_WIDTH = 46, WARN_WIDTH = 44;   // letters before a message goes on to a second row
+const NEWS_WIDTH = 46;   // letters before a message goes on to a second row
 
 /** @param {import("@minecraft/server").Player} player */
 function send(player, text) {
@@ -36,25 +36,20 @@ export function notify(player, text) {
   s.newsDue = true;
   tickMessages(player);
 }
-/** Under the crosshair: why nothing happened. News waits `ticks` for it. */
-export function warn(player, text, ticks = 50) {
-  st(player).warnUntil = system.currentTick + ticks;
-  send(player, WARN + rows(text.replace(/§./g, ""), WARN_WIDTH));
-}
-/** A word under the crosshair for `ticks`. */
+/** A word under the crosshair for `ticks`. News waits for it. */
 export function aim(player, text, ticks = 30) {
-  st(player).warnUntil = system.currentTick + ticks;
+  st(player).aimUntil = system.currentTick + ticks;
   send(player, AIM + text);
 }
-/** The name over the bar of a held skill. A warning, or news from the last second and a half, is worth more. */
+/** The name over the bar of a held skill. A word that shows already, or news from the last second and a half, is worth more. */
 export function nameHold(player, name) {
   const s = st(player), now = system.currentTick;
-  if (now >= s.warnUntil && now - s.newsAt >= 30) send(player, AIM + name);
+  if (now >= s.aimUntil && now - s.newsAt >= 30) send(player, AIM + name);
 }
 /** From the HUD loop: show the news that waited, and take a word under the crosshair away once it's over. */
 export function tickMessages(player, holding = false) {
   const s = st(player), now = system.currentTick;
-  if (now < s.warnUntil) return;
+  if (now < s.aimUntil) return;
   if (s.newsDue) {
     s.newsDue = false; s.newsAt = now;
     for (const n of s.news) n.shown ??= now;

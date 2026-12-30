@@ -32,20 +32,16 @@ export default {
           return { point: v.up(player.location, 1) };
         }
         const aim = ctx.fromImpact ? { entity: ctx.nearest(3) } : ctx.ray(ctx.reach(24));
-        const target = aim.entity;
-        if (!target || !ctx.isFoe(target) || mine.some((m) => m.id === target.id)) {
-          ctx.warn("§eLook at a mob to send your minions at it", 40);
-          return;
-        }
+        const target = ctx.isFoe(aim.entity) && !mine.some((m) => m.id === aim.entity.id) ? aim.entity : ctx.nobody(ctx.reach(24));
         ctx.sendAt(target);
         for (const m of mine) {
           ctx.effect(m.entity, "speed", 60, 1);
           const from = v.up(m.entity.location, 0.6), to = v.up(target.location, 0.8), d = v.sub(to, from), len = Math.hypot(d.x, d.y, d.z);
           for (let t = 0; t < len; t += 0.8) ctx.fx("minecraft:villager_happy", v.add(from, v.scale(d, t / len)));
         }
-        for (const r of ctx.mod.runes ?? []) r.onHit?.(ctx, target, 0, ctx.dir);   // Pack Tactics
+        if (!target.nobody) for (const r of ctx.mod.runes ?? []) r.onHit?.(ctx, target, 0, ctx.dir);   // Pack Tactics
         ctx.sound("mob.wolf.bark", target.location, { volume: 0.8, pitch: 1.1 });
-        return { point: v.up(target.location, 1), entity: target };
+        return ctx.hitEntity(target);
       },
     },
   },

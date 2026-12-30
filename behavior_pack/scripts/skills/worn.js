@@ -8,7 +8,7 @@ import { isHelper } from "../engine/config.js";
 import { playerOf } from "../engine/helper_aim.js";
 import { blame } from "../engine/hits.js";
 import { newItem } from "../engine/lore.js";
-import { warn } from "../engine/notify.js";
+import { refuse } from "../engine/refuse.js";
 import { isPlayer, takeHeld } from "../engine/player.js";
 import { all } from "../engine/registry.js";
 import { celebrate, isWorn, knows, learn } from "./learn.js";
@@ -22,10 +22,10 @@ const CHANCE = { "minecraft:witch": 0.05, "minecraft:evocation_illager": 0.05, "
 
 export function studyWorn(player) {
   const cls = classOf(player);
-  if (!cls) return warn(player, "Pick a class at a Class Table first");
+  if (!cls) return refuse(player, "who");
   const lvl = levelOf(player, cls), left = all().filter((d) => d.cls === cls && d.type === "spell" && isWorn(d) && !knows(player, d.id));
   const near = left.filter((d) => (d.level ?? 1) <= lvl + AHEAD);
-  if (left.length && !near.length) return warn(player, `You can't read it yet. Come back at ${CLASS[cls].name} level ${Math.min(...left.map((d) => d.level)) - AHEAD}.`, 80);
+  if (left.length && !near.length) return refuse(player, "who");   // later, at a higher level: its lore says so
   if (!takeHeld(player, WORN_SCROLL)) return undefined;
   if (!left.length) {
     player.sendMessage(`§dYou know every hidden ${CLASS[cls].name} skill.§r You saved its ink: 3 glow ink sacs.`);

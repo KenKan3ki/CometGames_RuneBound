@@ -17,8 +17,7 @@ export default {
     sword: {
       text: "The mob in front of you, up to 4 blocks away, takes about 2.5 hearts. For 6 seconds it takes 25% more damage from everyone.",
       cast(ctx) {
-        const { v } = ctx, e = ctx.foe(ctx.reach(4), 0.5);
-        if (!e) { ctx.warn("§7No mob in reach"); return undefined; }
+        const { v } = ctx, e = ctx.target(ctx.reach(4), 0.5);
         const at = () => v.up(e.location, 1.1);
         ctx.slash("steel", "chop", 4.2);
         ctx.sound("item.spear.attack_miss", ctx.player.location, { volume: 0.9, pitch: 0.8 });

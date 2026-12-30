@@ -18,8 +18,7 @@ export default {
     sword: {
       text: "For 5 seconds, all the damage you deal to the mob you hit is counted. Then it takes 30% of that once more, all together.",
       cast(ctx) {
-        const { v } = ctx, e = ctx.foe(ctx.reach(4), 0.5), l = ctx.landLater(), sure = ctx.sure(), end = ctx.lasts(100);
-        if (!e) { ctx.warn("§7No mob in reach"); return undefined; }
+        const { v } = ctx, e = ctx.target(ctx.reach(4), 0.5), l = ctx.landLater(), sure = ctx.sure(), end = ctx.lasts(100);
         let sum = 0, cuts = 0;
         ctx.remember("thousand", e);
         ctx.apply(e, {}, ctx.flatDir, "steel");

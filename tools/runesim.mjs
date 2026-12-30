@@ -82,7 +82,7 @@ const faceOf = (a, b) => (b.y < 64 && a.y >= 64 ? "Up" : "North");
 export function newWorld({ wall = 14 } = {}) {
   seed = 7; queue = [];
   W = { log: [], entities: [], players: [], arrows: [], wall };
-  const dim = W.dim = { id: "overworld", spawnParticle(id, loc) { if (!loc || !Number.isFinite(loc.x + loc.y + loc.z)) throw new Error("bad loc"); }, playSound() {}, runCommand() {},
+  const dim = W.dim = { id: "overworld", spawnParticle(id, loc) { W.seen = (W.seen ?? 0) + 1; if (!loc || !Number.isFinite(loc.x + loc.y + loc.z)) throw new Error("bad loc"); }, playSound() { W.heard = (W.heard ?? 0) + 1; }, runCommand() {},
     getEntities(o = {}) { return W.entities.filter((e) => e.isValid && !e.dead && (!o.type || e.typeId === o.type) && (!o.location || len(sub(e.location, o.location)) <= (o.maxDistance ?? 1e9))
       && !(o.excludeTypes ?? []).includes(e.typeId) && (o.families ?? []).every((f) => e.families.includes(f)) && !(o.excludeFamilies ?? []).some((f) => e.families.includes(f))); },
     getPlayers(o = {}) { return W.players.filter((p) => !o.location || len(sub(p.location, o.location)) <= (o.maxDistance ?? 1e9)); },

@@ -18,10 +18,9 @@ export default {
     staff: {
       text: "The mob you look at, up to 16 blocks away, can't move for 4 seconds. Your minions deal 25% more damage to it in that time. It can still hit what stands next to it.",
       cast(ctx) {
-        const { v } = ctx, e = ctx.foe(ctx.reach(16), 0.85);
-        if (!e) { ctx.warn("§7Look at a mob to tie it down"); return undefined; }
+        const { v } = ctx, e = ctx.target(ctx.reach(16), 0.85);
         const at = { ...e.location }, end = ctx.lasts(80);
-        ctx.model("vines", at, { life: end / 20 });
+        if (!e.nobody || ctx.wallAt(v.up(at, -0.5))) ctx.model("vines", at, { life: end / 20 });   // never in the air
         ctx.apply(e, { effects: [["slowness", 80, 6]] }, ctx.dir, "nature");
         ctx.signalPets(e, end);
         ctx.debris(v.up(at, 0.1), "earth", { count: 10, speed: 3, size: 0.07 });

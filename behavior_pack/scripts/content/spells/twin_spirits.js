@@ -23,7 +23,7 @@ export default {
         if (!last) return undefined;
         const at = ctx.groundAt(v.add(last.entity.location, v.scale(v.rotY(ctx.flatDir, 90), 1.4)));
         const e = ctx.guest(last.type, end, at);
-        if (!e) { ctx.warn("§7No room for a twin"); return undefined; }
+        if (!e) { ctx.refund(); return undefined; }
         ctx.during("twin_spirits", end, 12, () => { if (e.isValid) ctx.swirl(e.location, "nature", { radius: 0.6, count: 6, speed: 1.6, size: 0.13, life: 0.6 }); });   // so you can tell which one is the twin
         ctx.streak(v.up(last.entity.location, 0.8), v.up(at, 0.8), "nature", { step: 0.2, size: 0.18 });
         for (const p of [last.entity.location, at]) ctx.wave(v.up(p, 0.2), "nature", { radius: 0.3, count: 22, speed: 3, size: 0.16, life: 0.5 });

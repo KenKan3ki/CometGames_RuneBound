@@ -19,7 +19,6 @@ def draw(n, **k):
 if __name__ == "__main__":
     for n in ("j_now", "j_many", "j_hold", "j_full"): draw(n).save(f"{OUT}/{n}.png")
     draw("j_many", bar="!:l§a+14 XP §7Mage level 1\n§6Attuned: §7this one cost 40% less\n§6Lucky Charm: free cast!").save(OUT + "/j_news.png")
-    draw("j_now", bar="!:wNot enough mana (4 of 12)").save(OUT + "/j_warn.png")
     Z = R.Hud(RP, VAN); Z.Z = 3; im = Image.new("RGBA", (1920, 886 + 20 + 470 + 110), (26, 22, 34, 255)); im.paste(Image.open(OUT + "/j_now.png").resize((1920, 886), Image.LANCZOS), (0, 0))
     for x, n, box, t1, t2 in ((0, "j_news", (0, 0, 1310, 648), "News under the card", "It stays above the joystick"), (970, "j_many", (1246, 531, 2556, 1179), "Several spells on one trigger", "They stack up, clear of the sneak button")):
         im.paste(Image.open(f"{OUT}/{n}.png").crop(box).resize((950, 470), Image.LANCZOS), (x, 906)); Z.text(im, t1, x / 3 + 6, 1392 / 3, (249, 223, 136)); Z.text(im, t2, x / 3 + 6, 1430 / 3, (205, 198, 220), False)

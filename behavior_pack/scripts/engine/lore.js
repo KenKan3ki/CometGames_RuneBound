@@ -22,7 +22,7 @@ import { TRINKETS } from "./relics.js";
 import { get, idOfType, isBookType } from "./registry.js";
 import { CHEESE_ITEM, KINDS, MEAL, clock, inBowl, secondsOf } from "../food/meals.js";
 /** 0.30.0: the items of the Scribing Desk. */
-const SCRIBE = { "mcrpg:worn_scroll": ["d", "Faded, but still readable", "Right-click: learn a hidden skill of your class and keep its scroll."], "mcrpg:parchment": ["6", "For writing scrolls", "Used at the Scribing Desk, with ink."], "mcrpg:scribing_desk": ["6", "For scrolls", "Write copies of the skills you know."] };
+const NOTES = { "mcrpg:butcher_table": ["6", "For meat", "Put a carcass, chicken, rabbit or fish on it, then chop it with a Cleaver."], "mcrpg:cleaver": ["6", "For the Butcher Table", "Right-click the table to chop what lies on it."], "mcrpg:worn_scroll": ["d", "Faded, but still readable", "Right-click: learn a hidden skill of your class and keep its scroll. If nothing happens, come back at a higher level."], "mcrpg:parchment": ["6", "For writing scrolls", "Used at the Scribing Desk, with ink."], "mcrpg:scribing_desk": ["6", "For scrolls", "Write copies of the skills you know."] };
 
 export const MAX_LINES = 20, MAX_CHARS = 50;
 /** A line's length as the game may count it (UTF-8 bytes). */
@@ -106,7 +106,7 @@ function otherLore(typeId) {
   if (MEAL[typeId]) return mealLore(MEAL[typeId]);
   if (typeId === CHEESE_ITEM.id) return [...say("6", "Food"), GAP, ...say("7", "Three from a milk bucket, at a Kitchen Counter.")];
   if (typeId === "mcrpg:kitchen_counter") return [...say("6", "For cooking"), GAP, ...say("7", "A crafting table for food, with four slots. 49 meals.")];
-  if (SCRIBE[typeId]) return [...say(SCRIBE[typeId][0], SCRIBE[typeId][1]), GAP, ...say("7", SCRIBE[typeId][2])];
+  if (NOTES[typeId]) return [...say(NOTES[typeId][0], NOTES[typeId][1]), GAP, ...say("7", NOTES[typeId][2])];
   const gate = SIGILS[typeId];
   if (gate) return [...say("6", "Boss sigil · every class"), GAP,
     ...say("7", `Right-click: opens the ${gate.name}, so ${gate.lvl < MAX_LEVEL ? `your classes can pass level ${gate.lvl}` : "your classes can earn mastery"}.`)];

@@ -17,8 +17,7 @@ export default {
     sword: {
       text: "The mob you look at, up to 4 blocks away, takes 3.5 hearts, or 10.5 hearts if it has less than a quarter of its health left.",
       cast(ctx) {
-        const { v } = ctx, e = ctx.foe(ctx.reach(4), 0.5);
-        if (!e) { ctx.warn("§7No mob in reach"); return undefined; }
+        const { v } = ctx, e = ctx.target(ctx.reach(4), 0.5);
         const low = ctx.healthShare(e) < 0.25, at = v.up(e.location, 1);
         ctx.slash("steel", "chop", 4);
         ctx.streak(v.add(at, { x: 0, y: 2.2, z: 0 }), v.up(e.location, 0.2), low ? "fire" : "steel", { step: 0.16, size: low ? 0.36 : 0.26, life: 0.35, ...(low ? { color: [0.85, 0.06, 0.08] } : {}) });

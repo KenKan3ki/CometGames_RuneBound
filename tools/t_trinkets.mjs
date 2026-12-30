@@ -58,7 +58,7 @@ for (const [id, t] of charged.filter(([, x]) => !x.passive)) {
   p.inv[0].dp["mcrpg:charge"] = JSON.stringify({ c: 0, t: Date.now() }); st(p).charging = {}; await run(25);
   ok(Math.abs(bar() - 0.02) < 1e-9, `${t.name}: empty shows a sliver, and the item can't break`);
   p.fx = {}; p.hp = 20; p.location = { x: 0, y: 64, z: 0 }; p.msgs.length = 0; const n = w.log.length; use(); await run(12);
-  ok(says(/0 of \d charges\. Next in/) && !w.log.slice(n).some((l) => ["fx", "tp", "kb", "dmg", "sethp"].includes(l[2])), `${t.name}: at zero it only says when the next one comes`);
+  ok(!p.msgs.length && !w.log.slice(n).some((l) => ["fx", "tp", "kb", "dmg", "sethp"].includes(l[2])), `${t.name}: at zero it only fizzes, with no text`);
 }
 // ---- charges come back: alone, faster at the source, and the time is right
 const SOURCE = {
@@ -91,8 +91,8 @@ scene(); give("mcrpg:ember_lantern", 0); give("mcrpg:ember_lantern", 1); await r
 scene(); give("mcrpg:ember_lantern"); await run(25); for (let k = 0; k < 12; k++) { use(); await run(4); } ok(left("mcrpg:ember_lantern") === 1, "holding the button down is one use");
 scene(); give("mcrpg:ember_lantern"); p.getGameMode = () => "Creative"; await run(25); use(); await run(20); ok(left("mcrpg:ember_lantern") === 2 && p.fx.night_vision, "creative: free");
 // ---- nothing to do = nothing taken
-for (const [id, re] of [["mcrpg:magpie_hook", /No items/], ["mcrpg:echo_bell", /No hostile mobs/], ["mcrpg:vine_hook", /Aim at a block/], ["mcrpg:storm_jar", /Aim at a mob/]]) { scene(); give(id); p.look = { x: 0, y: 1, z: 0 }; await run(25); use(); await run(20); ok(left(id) === TRINKETS[id].charges && says(re), `${TRINKETS[id].name}: nothing there, so no charge is taken`); }
-scene(); give("mcrpg:tide_pearl"); await run(25); use(); await run(40); use(); await run(20); ok(left("mcrpg:tide_pearl") === 1 && says(/still works/), "Tide Pearl: a second press while it works takes nothing");
+for (const [id, re] of [["mcrpg:magpie_hook"], ["mcrpg:echo_bell", /No hostile mobs/], ["mcrpg:vine_hook"], ["mcrpg:storm_jar"]]) { scene(); give(id); p.look = { x: 0, y: 1, z: 0 }; await run(25); use(); await run(20); ok(left(id) === TRINKETS[id].charges && (re ? says(re) : !p.msgs.length && st(p).refused?.no > 0), `${TRINKETS[id].name}: nothing there, so no charge is taken`); }
+scene(); give("mcrpg:tide_pearl"); await run(25); use(); await run(40); use(); await run(20); ok(left("mcrpg:tide_pearl") === 1 && st(p).refused?.no > 0, "Tide Pearl: a second press while it works takes nothing");
 // ---- the Echo Bell's marks: only hostile mobs, not your party's, 8 seconds, in front of a wall
 scene(); addMob("cow", 3, 3, { type: "minecraft:cow", families: ["cow"] }); { const q = addPlayer("a", 5, 0); w.players = [p, q]; } give("mcrpg:echo_bell"); await run(25); use(); await run(20); ok(!marks.length && says(/No hostile/), "Echo Bell: cows and players get no mark");
 scene(); addMob("z", 0, 12); addMob("far", 0, -26); give("mcrpg:echo_bell"); await run(25); use(); await run(20); const m0 = marks.find((m) => m.z > 11 && m.y > 65); await run(200); const last = marks[marks.length - 1].at - marks[0].at;
@@ -113,7 +113,7 @@ scene(); give("mcrpg:saints_knucklebone", 7); p.selectedSlotIndex = 0; await run
 await run(15); hit(2); await run(5); ok(p.fx.absorption?.amplifier === 1 && p.fx.absorption.duration === 200 && left("mcrpg:saints_knucklebone") === 2, "below 3 hearts: 4 extra hearts for 10 s, from anywhere in your bag, one charge");
 await run(15); hit(1); await run(5); ok(left("mcrpg:saints_knucklebone") === 2, "another hit while you're still low takes no second charge");
 p.hp = 20; await run(30); hit(16); await run(5); ok(left("mcrpg:saints_knucklebone") === 1, "healed up and low again: it guards you again");
-p.selectedSlotIndex = 7; use(); await run(10); ok(says(/works by itself/) && left("mcrpg:saints_knucklebone") === 1, "right-click says it works by itself");
+p.selectedSlotIndex = 7; p.msgs.length = 0; use(); await run(10); ok(!p.msgs.length && left("mcrpg:saints_knucklebone") === 1, "right-click only shows its charges as motes, with no text");
 scene(); give("mcrpg:saints_knucklebone"); await run(25); hit(25); await run(5); ok(left("mcrpg:saints_knucklebone") === 3, "a hit that kills you takes no charge");
 // ---- your party
 for (const id of ["mcrpg:frostheart", "mcrpg:storm_jar"]) for (const party of [true, false]) { scene(); if (party) p.dp["mcrpg:party"] = true; const q = addPlayer("a", 0, 3); w.players = [p, q]; give(id); await run(25); use(); await run(40); ok(party ? q.hp === 20 : q.hp < 20, `${TRINKETS[id].name}: ${party ? "your party isn't hurt" : "a rival is"}`); }

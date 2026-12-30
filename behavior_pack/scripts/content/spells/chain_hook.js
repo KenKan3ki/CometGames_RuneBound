@@ -17,8 +17,7 @@ export default {
     axe: {
       text: "The mob you look at, up to 14 blocks away, takes 1 heart, is pulled to your feet and bleeds for half a heart a second, 6 times.",
       cast(ctx) {
-        const { v } = ctx, e = ctx.foe(ctx.reach(14), 0.85);
-        if (!e) { ctx.warn("§7Look at a mob to hook it"); return undefined; }
+        const { v } = ctx, e = ctx.target(ctx.reach(14), 0.85);
         const red = [0.8, 0.05, 0.05], links = (far) => { const a = v.up(ctx.player.location, 1), d = v.sub(v.up(e.location, 0.9), a), n = Math.max(2, Math.round(v.len(d) / 0.45)); for (let k = 0; k <= n * far; k++) ctx.glow(v.add(a, v.scale(d, k / n)), "steel", { size: k % 2 ? 0.2 : 0.11, life: 0.14, color: k > n - 3 ? red : undefined }); };
         ctx.sound("item.trident.throw", ctx.player.location, { volume: 1, pitch: 0.5 });
         for (let t = 1; t <= 3; t++) ctx.later(t, () => { if (e.isValid) links(t / 3); });

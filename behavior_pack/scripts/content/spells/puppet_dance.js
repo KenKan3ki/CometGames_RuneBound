@@ -19,8 +19,8 @@ export default {
     instrument: {
       text: "The mob you look at, up to 12 blocks away, spins for 6 seconds and can't walk, hit or shoot. You can hit it while it dances. Bosses don't dance.",
       cast(ctx) {
-        const { v } = ctx, e = ctx.foe(ctx.reach(12), 0.85);
-        if (!e || ctx.isBoss(e)) { ctx.warn("§7Look at a mob to make it dance"); return undefined; }
+        const { v } = ctx, e = ctx.target(ctx.reach(12), 0.85);
+        if (ctx.isBoss(e)) { ctx.refund(); return undefined; }
         const end = ctx.lasts(120), side = v.rotY(ctx.flatDir, 90);
         ctx.remember("puppet", e);
         ctx.apply(e, {}, ctx.flatDir, "arcane");

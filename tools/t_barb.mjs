@@ -45,7 +45,7 @@ const axe = G.gearAt(p, "hand");
 axe.data.binds.use[0] = "leap_slam"; axe.data.binds.use_sneak[0] = "earthshaker"; axe.data.binds.hit_mob[0] = "rend";
 G.saveGear(p, { part: "hand", typeId: "minecraft:iron_axe" }, axe.data);
 msgs = []; castAction(p, "use");
-ok(msgs.some((m) => m.includes("Not enough rage (0 of 10)")), "no rage: Leap Slam refused, message says rage (no plural)");
+ok(!msgs.length && st(p).glow?.bar > system.currentTick, "no rage: Leap Slam refused, the bar glows and there is no text");
 ok(Math.abs(C.onDealDamage(p, 6) - 9) < 1e-6 && Math.abs(C.getRes(p) - 9) < 1e-6, "dealing 6 damage gives 9 rage");
 C.setRes(p, "barbarian", 10);
 const before = hits("z"); await tick(30); castAction(p, "use"); await tick(25);

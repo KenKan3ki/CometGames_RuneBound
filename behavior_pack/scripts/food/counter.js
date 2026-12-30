@@ -12,7 +12,7 @@
 import { ItemStack, system, world } from "@minecraft/server";
 import { attempt } from "../engine/attempt.js";
 import { newItem } from "../engine/lore.js";
-import { warn } from "../engine/notify.js";
+import { renewed } from "../engine/refuse.js";
 import { gain, has } from "../skills/side.js";
 import { handOver } from "./eating.js";
 import { asFood, bagOf, DISHES, dishOf, knows, matching, missing, nameOf, timesOf } from "./kitchen.js";
@@ -204,8 +204,7 @@ export function renew(block, player) {
   dimension.setBlockType(location, "minecraft:air");
   dimension.getBlock(location)?.setPermutation(permutation);
   counters.delete(keyOf(block));
-  const now = dimension.getBlock(location)?.getComponent("minecraft:inventory")?.container?.size ?? 0;
-  warn(player, now >= SLOTS ? "The counter has a bigger book now. Open it again." : "Break this counter and place it again, its book is bigger now");
+  renewed(player, block, () => (dimension.getBlock(location)?.getComponent("minecraft:inventory")?.container?.size ?? 0) >= SLOTS);
 }
 world.beforeEvents.playerInteractWithBlock.subscribe(({ block, player, isFirstEvent }) => {
   if (block.typeId !== KITCHEN_COUNTER) { using.delete(player.id); return; }   // a picture from another block's screen isn't for this counter

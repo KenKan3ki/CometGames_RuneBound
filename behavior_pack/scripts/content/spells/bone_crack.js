@@ -17,8 +17,7 @@ export default {
     axe: {
       text: "The mob you hit takes 1.5 more hearts and gets Slowness II and Weakness for 4 seconds.",
       cast(ctx) {
-        const { v } = ctx, e = ctx.foe(ctx.reach(3), 0.5);
-        if (!e) { ctx.warn("§7No mob in reach"); return undefined; }
+        const { v } = ctx, e = ctx.target(ctx.reach(3), 0.5);
         const at = v.up(e.location, 1);
         ctx.apply(e, { damage: 3, knock: 0.15, effects: [["slowness", 80, 1], ["weakness", 80, 0]] }, ctx.flatDir, "steel");
         ctx.debris(at, "earth", { count: 12, speed: 3.5, size: 0.08, color: [0.93, 0.9, 0.78] });

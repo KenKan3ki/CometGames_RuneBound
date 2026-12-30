@@ -4,7 +4,7 @@ import { ItemStack, system } from "@minecraft/server";
 import fs from "fs";
 import { player as mockPlayer, world } from "./sim.mjs";
 await import("./s/main.js");
-const A = await import("./s/engine/arcane_table.js"), G = await import("./s/engine/gear.js"), C = await import("./s/engine/classes.js"), { get, typeIdOf, idOfType } = await import("./s/engine/registry.js"),
+const { st } = await import("./s/engine/state.js"), A = await import("./s/engine/arcane_table.js"), G = await import("./s/engine/gear.js"), C = await import("./s/engine/classes.js"), { get, typeIdOf, idOfType } = await import("./s/engine/registry.js"),
   { isGhost } = await import("./s/food/counter.js"), R = await import("./s/engine/runes.js"), { __test: CO } = await import("./s/food/counter.js"), { newItem } = await import("./s/engine/lore.js");
 let bad = 0; const ok = (v, what) => { if (!v) { bad++; console.log("BAD ", what); } else if (process.env.V) console.log("ok  ", what); };
 const { SLOT, SLOTS, T, SEALS } = A, tok = A.__test.tok, S = (id, n = 1) => { const s = newItem(typeIdOf(id), n); return s; };
@@ -162,10 +162,10 @@ const busy = () => { const p = fresh("mage", { 0: it(STAFF), 9: S("firebolt", 5)
 
 // ---- two players, a hopper, sneaking
 { const p = busy(), q = person("q", "fighter"); q.inv[0] = it("minecraft:iron_sword"); q.location = { ...block.location, z: 1 }; p.location = { ...block.location, z: 1 }; globalThis.__players = [p, q]; const all = count(p, q);
-  ok(!use(q) && /p is using/.test(q.bar), `the second player can't open it: ${q.bar}`); ok(!use(q, block, { isFirstEvent: false }), "not by holding the button either"); ok(row(0).startsWith("firebolt"), "the first one's screen is untouched");
+  ok(!use(q) && q.bar === undefined && st(q).refused.at > 0, "the second player can't open it, and hears it"); ok(!use(q, block, { isFirstEvent: false }), "not by holding the button either"); ok(row(0).startsWith("firebolt"), "the first one's screen is untouched");
   close(p); ok(use(q) && name(0) === "Iron Sword", "once the first is done, they can"); p.changed = []; { const s = new ItemStack(typeIdOf("firebolt")); s.nameTag = "§r§g§h§r" + tok(T.scroll) + "§r§0§r§0§r§fFirebolt"; q.inv[8] = s; q.changed = [8]; events(q); } ok(!q.inv[8] && count(p, q) === all, "a picture of someone else's scroll gives nothing");
   q.location = { x: 500, y: 64, z: 0 }; tick(q); ok(!A.__test.sessions.size && !box.some(Boolean), "walked off: free, and empty"); }
-{ const p = busy(); under = "minecraft:hopper"; tick(p); ok(!box.some(Boolean), "a hopper put under it: the pictures are gone at once"); ok(!use(p) && /hopper/.test(p.bar), p.bar); under = "minecraft:stone"; carts = [1]; ok(!use(p), "a hopper minecart too"); carts = []; ok(use(p), "gone: it opens"); }
+{ const p = busy(); under = "minecraft:hopper"; tick(p); ok(!box.some(Boolean), "a hopper put under it: the pictures are gone at once"); ok(!use(p) && p.bar === undefined && st(p).refused.at > 0, "with a hopper under it, it doesn't open"); under = "minecraft:stone"; carts = [1]; ok(!use(p), "a hopper minecart too"); carts = []; ok(use(p), "gone: it opens"); }
 { const p = fresh("mage", { 0: it(WAND) }); p.isSneaking = true; ok(use(p) && !A.__test.sessions.size, "sneaking with an item: the item is used, no table"); }
 // ---- where a rune lands, and what's refused with a reason (moved here from the old table's tests in 0.60.0)
 { const p = fresh("mage", { 0: it("mcrpg:wand") }); ["firebolt", "homing", "blink", "far_reach"].forEach((id, k) => { p.inv[10 + k] = S(id); }); const all = count(p); use(p); for (const k of [10, 11, 12, 13]) quickIn(p, k);
@@ -180,7 +180,7 @@ const busy = () => { const p = fresh("mage", { 0: it(STAFF), 9: S("firebolt", 5)
 { const p = fresh("mage", { 0: it("mcrpg:wand") }); p.inv[0].setDynamicProperty("mcrpg:gear", JSON.stringify({ v: 1, binds: { use: ["firebolt", 0, 0, 0, "gust"], hurt: ["blink"] }, seals: [] })); const all = count(p); use(p); ok(p.inv.some((s) => real(s) && s.typeId === typeIdOf("gust")) && p.inv.some((s) => real(s) && s.typeId === typeIdOf("blink")) && count(p) === all, `scrolls in places it no longer has come back to you, once: ${all} ${count(p)}`); }
 
 // ---- an old table
-{ const p = fresh("mage", { 0: it(WAND) }); const old = table(0); let now; const d2 = { ...dim, setBlockType: (l, t) => { if (t !== "minecraft:air") now = table(SLOTS); }, getBlock: () => now }; old.dimension = d2; A.renew(old, p); ok(now && /chest now/.test(p.bar), p.bar); now = undefined; A.renew(block, p); ok(!now, "a table that has its slots is left alone"); }
+{ const p = fresh("mage", { 0: it(WAND) }); const old = table(0); let now; const d2 = { ...dim, setBlockType: (l, t) => { if (t !== "minecraft:air") now = table(SLOTS); }, getBlock: () => now }; old.dimension = d2; A.renew(old, p); ok(now && p.bar === undefined, "an old table gets its slots, with no text"); now = undefined; A.renew(block, p); ok(!now, "a table that has its slots is left alone"); }
 
 // ---- thousands of random moves, every class: nothing lost, nothing doubled
 let seed = +(process.env.SEED ?? 7); const rnd = (n) => { seed = (seed * 1103515245 + 12345) % 2147483648; return Math.floor((seed / 2147483648) * n); };

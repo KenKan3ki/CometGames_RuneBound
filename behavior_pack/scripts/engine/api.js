@@ -15,7 +15,8 @@ import { onBeat } from "./moments.js";
 import { st } from "./state.js";
 import { get } from "./registry.js";
 import { runSeals, sealDamage } from "./seal_hooks.js";
-import { notify, warn } from "./notify.js";
+import { notify } from "./notify.js";
+import { refuse } from "./refuse.js";
 import { homeOf, teleportHome } from "./home.js";
 import { orderOf, sendAt, setOrder } from "./orders.js";
 import { inParty, inPartyId, mayHit, partyOn, partyPet } from "./party.js";
@@ -121,7 +122,7 @@ const Ctx = {
   },
   /** 0.42.0: may your spells hit this? Not you, your party (party.js), your pets and theirs. Players outside your party: yes. */
   /** @this {SpellCtx & Record<string, any>} */
-  isFoe(e) { return !!e && e.id !== this.player.id && !this.isMyPet(e) && (isPlayer(e) ? mayHit(this.player, e) : !partyPet(this.player, e)); },
+  isFoe(e) { return !!e && !e.nobody && e.id !== this.player.id && !this.isMyPet(e) && (isPlayer(e) ? mayHit(this.player, e) : !partyPet(this.player, e)); },
   /** Is this a player you help: you or someone in your party? */
   /** @this {SpellCtx & Record<string, any>} */
   isAlly(e) { return inParty(this.player, e); },
@@ -149,7 +150,7 @@ const Ctx = {
   // A spell's cast() returns what it hit: the result of ray() works as is (a miss has no entity/block),
   // or use these. Returning nothing means "didn't hit anything". Only a mob or block counts as a hit.
   /** @this {SpellCtx & Record<string, any>} */
-  hitEntity(e) { return e ? { point: V.up(e.location, 1), entity: e } : undefined; },
+  hitEntity(e) { return e ? { point: V.up(e.location, 1), ...(e.nobody ? {} : { entity: e }) } : undefined; },
   /** @this {SpellCtx & Record<string, any>} */
   hitBlock(b) { return b ? { point: V.add(b.location, { x: 0.5, y: 0.5, z: 0.5 }), block: b } : undefined; },
   /**
@@ -258,8 +259,8 @@ const Ctx = {
   /** 0.48.1: the summon couldn't be placed, so what this skill cost comes back. Once per use: a rune that casts it again was paid for only once. */
   refund() {
     if (!this.once("refund")) return;
-    const back = this.giveBack();
-    this.warn(`§cYour summon can't appear here${back ? ": your mana is back" : ""}`);
+    this.giveBack();
+    this.refuse();
   },
   /** What this skill's share of the price was, back on your bar. Returns how much. */
   giveBack() {
@@ -287,6 +288,7 @@ const Ctx = {
   helpers() { return [...minionsOf(this.player), ...risenOf(this.player)].map((m) => m.entity); },
   /** @this {SpellCtx & Record<string, any>} */
   sendAt(mob) {
+    if (mob.nobody) return;
     sendAt(this.player, mob, this.helpers());
     try { mob.applyDamage(1, { cause: "entityAttack", damagingEntity: this.player }); } catch { /* immune */ }
   },
@@ -300,7 +302,7 @@ const Ctx = {
   deathsNear(range = 16, ticks = undefined) { return deathsNear(this.player, range, ticks); },
   useDeath(d) { useDeath(d); },
   /** Curse a mob for `ticks`: it takes 50% more damage from you and your risen, and gives 3 souls if it dies cursed (half of that from a sub). */
-  curse(e, ticks) { curseMob(e, this.player, ticks, this.mod?.sub ? CURSE_SOULS / 2 : CURSE_SOULS); },
+  curse(e, ticks) { if (!e.nobody) curseMob(e, this.player, ticks, this.mod?.sub ? CURSE_SOULS / 2 : CURSE_SOULS); },
   /** 0.11.0 Bard: the Finale takes all your Inspiration (0 if you have less than `min`) and ends your songs. As a sub it counts it all, does half as much with it and takes half. */
   spendAllInspiration(min = 0) { return spendAllInspiration(this.player, min, this.mod?.sub ? 0.5 : 1); },
   /** 0.10.0: your own tamed pets (the Ranger's hawk, wolves, cats...) are never hit by your skills. */
@@ -737,9 +739,9 @@ const Ctx = {
   shake(intensity, seconds) { FX.shake(this.player, intensity, seconds); },
   /** @this {SpellCtx & Record<string, any>} */
   notify(text) { notify(this.player, text); },
-  /** Say why it did nothing, under the crosshair. */
+  /** It can't: a sound and a puff, no words (refuse.js). A sub that can't says nothing. */
   /** @this {SpellCtx & Record<string, any>} */
-  warn(text, ticks) { if (!this.mod?.sub) warn(this.player, text, ticks); },   // a sub that finds nothing says nothing
+  refuse(why, at) { if (!this.mod?.sub) refuse(this.player, why, at); },
 
   // ---- Timing ----
   /** @this {SpellCtx & Record<string, any>} */
@@ -752,6 +754,7 @@ const Ctx = {
   jobXp(n) { jobXp(this.player, n); },
   /** Phase 5 (Vanguard): mark a mob as taunted for `ticks` (Rogues will hit taunted mobs harder). */
   taunt(e, ticks = 200) {
+    if (e.nobody) return;
     if (this.mod?.sub) ticks /= 2;
     tauntMob(e, ticks);
     if (isPlayer(e) || !bonusOf(this.player, "vanguard", "weaken", false)) return;

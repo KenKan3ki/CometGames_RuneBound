@@ -1,4 +1,4 @@
-"""Writes resource_pack/ui/hud_screen.json: the character card (John's pick, Dec 24), the spells beside the hotbar, the bar and warnings under the crosshair and the
+"""Writes resource_pack/ui/hud_screen.json: the character card (John's pick, Dec 24), the spells beside the hotbar, the bar under the crosshair and the
 news lines at the left edge. Run it on the add-on's own file; it can be run again (what it doesn't know, it keeps).
 Usage: python3 hud_card.py SRC/resource_pack
 
@@ -41,6 +41,11 @@ def digits(letters, right, y, style="small"):
     n = len(letters)
     return [when(f"{a}{d}", f"{a}{d}", f"{style}_{d}", (5, 7), (right - 5 * (n - i), y), layer=7) for i, a in enumerate(letters) for d in range(10)]
 
+# what glows when something doesn't work (scripts/engine/refuse.js): the bar, the health bar or the class picture. Three quick pulses in a glow's time
+def glow(part, t, size, at, **k): return when("glow", "{" + part + "}", t, size, at, alpha="@hud.rb_glow_a", **k)
+PULSE = {"rb_glow_a": {"anim_type": "alpha", "easing": "in_out_sine", "duration": 0.2, "from": 1.0, "to": 0.3, "next": "@hud.rb_glow_b"},
+         "rb_glow_b": {"anim_type": "alpha", "easing": "in_out_sine", "duration": 0.2, "from": 0.3, "to": 1.0, "next": "@hud.rb_glow_a"}}
+
 # ---------- the bars ----------
 BAR = (84, 11)
 step = lambda j: (2 + j * 4, 2)
@@ -48,7 +53,7 @@ def fill(letters, digit, colour): return [when(f"f{digit}{a}", f"{a}{digit}", "b
 def health():
     k = [pic("trough", "trough", BAR)]
     for d, c in ((1, "health"), (2, "poison"), (3, "wither")): k += fill(LET.lower(), d, c)
-    return k + [when("absorb", "{gold}", "rim_gold", (88, 15), (-2, -2), layer=6)] + digits("uvw", 81, 2)
+    return k + [when("absorb", "{gold}", "rim_gold", (88, 15), (-2, -2), layer=6), glow("heart", "glow_heart", (94, 21), (-5, -5), layer=8)] + digits("uvw", 81, 2)
 def resource(c):
     i = f"W{CLASSES.index(c)}"
     if c == "fighter":        # one gem per action
@@ -71,11 +76,11 @@ def card():
             [when(f"{a}{d}", f"{a}{d}", f"gold_{d}", (5, 7), (7 + 5 * i, 3), layer=2) for i, a in enumerate("UV") for d in range(10)]
     return {"type": "panel", "size": [137, 52], "anchor_from": "top_left", "anchor_to": "top_left", "offset": [6, 6], "bindings": [{"binding_name": "#show_survival_ui", "binding_name_override": "#visible"}], "controls": [
         DATA, pic("back", "card", (137, 52), layer=0),
-        group("portrait", [pic("medal", "medal_42", (42, 42))] + [when(f"i_{c}", f"W{i}", ICON[c], (32, 32), (5, 5), layer=3) for i, c in enumerate(CLASSES)], (42, 42), (3, 2), layer=2),
+        group("portrait", [pic("medal", "medal_42", (42, 42))] + [when(f"i_{c}", f"W{i}", ICON[c], (32, 32), (5, 5), layer=3) for i, c in enumerate(CLASSES)] + [glow("who", "glow_medal", (52, 52), (-5, -5), layer=4)], (42, 42), (3, 2), layer=2),
         group("level", level, (24, 13), (12, 38), tok="{none}", no=True, layer=6),
         group("name", names, (84, 9), (x + 1, 4), layer=2),
         group("health", health(), BAR, (x, 14), layer=2),
-        group("resource", [resource(c) for c in CLASSES], BAR, (x, 26), layer=2),
+        group("resource", [resource(c) for c in CLASSES] + [glow("bar", "glow_bar", (94, 21), (-5, -5), layer=8)], BAR, (x, 26), layer=2),
         # the meal that's on (0.31.0), just outside the card beside the class bar; the second one with Second Helping
         *[w for i in (0, 1) for k in ("bowl", "plate", "sweet") for tok in ["{" + k + "_" * i + "}"] for w in (when(f"back_{k}{i}", tok, "meal_back", (17, 17), (138 + 18 * i, 23), layer=2), when(f"meal_{k}{i}", tok, f"meal_{k}", (11, 11), (141 + 18 * i, 26), layer=3))],
         group("xp", [pic("trough", "trough_thin", (84, 7))] + [when(f"x{i}", "<" * (i + 1), "xp_step", (8, 3), (2 + i * 8, 2)) for i in range(10)], (84, 7), (x, 39), tok="{none}", no=True, layer=2)]}
@@ -92,13 +97,9 @@ def message(mark, body, text):
     v = {"$atext": "$actionbar_text", "visible": f"(not (($atext - '{mark}') = $atext))"}
     label = {"type": "label", "$atext": "$actionbar_text", "text": f"($atext - '{mark}')", "shadow": True, "localize": False, "layer": 31, "alpha": "@hud.anim_actionbar_text_alpha_out", **text}
     if body is None: return {**label, **v}
-    icon = body.pop("icon", None)
-    return {"type": "image", "layer": 30, "alpha": "@hud.anim_actionbar_text_alpha_out", **body, **v, "controls": ([{"icon": icon}] if icon else []) + [{"text": label}]}
+    return {"type": "image", "layer": 30, "alpha": "@hud.anim_actionbar_text_alpha_out", **body, **v, "controls": [{"text": label}]}
 FACTORY = lambda n: {"type": "panel", "factory": {"name": "hud_actionbar_text_factory", "control_ids": {"hud_actionbar_text": f"{n}@hud.{n}"}}}
 MESSAGES = {
-    "rb_warn": message("!:w", {"texture": T + "warn", "size": ["100%c + 26px", "100%c + 6px"], "anchor_from": "center", "anchor_to": "center", "offset": [0, 34],
-                               "icon": {"type": "image", "texture": T + "warn_icon", "size": [11, 11], "layer": 1, "anchor_from": "left_middle", "anchor_to": "left_middle", "offset": [4, -1], "alpha": "@hud.anim_actionbar_text_alpha_out"}},
-                       {"color": [1.0, 0.86, 0.8], "offset": [6, 0]}),
     "rb_news": message("!:l", {"texture": T + "log", "size": ["100%c + 12px", "100%c + 6px"], "anchor_from": "left_middle", "anchor_to": "left_middle", "offset": [6, 40]}, {"color": [1.0, 1.0, 1.0], "offset": [1, 1]}),
     "rb_news_touch": message("!:l", {"texture": T + "log", "size": ["100%c + 12px", "100%c + 6px"], "anchor_from": "top_left", "anchor_to": "top_left", "offset": [26, 60]}, {"color": [1.0, 1.0, 1.0], "offset": [1, 1]}),
     "rb_aim": message("!:h", None, {"color": GOLD, "anchor_from": "center", "anchor_to": "center", "offset": [12, 19]}),
@@ -127,9 +128,9 @@ def held_icon():
 
 KEEP = ["namespace", "spellui_data_title", "spellui_data_subtitle", "spellui_anim_cost_a", "spellui_anim_cost_b", 
         "hud_title_text"]
-GONE = ["rb_card_place", "rb_card_room", "spellui_mana_bar_touch", "spellui_mana_bar_pocket", *[f"spellui_orb_{i}" for i in range(10)], "spellui_spell_slot", "spellui_spell_slot_holder", "spellui_mana_bar_desktop", "spellbook_mana_toast"]       # the rows of orbs, and the old "Not enough mana" box
+GONE = ["rb_warn", "rb_card_place", "rb_card_room", "spellui_mana_bar_touch", "spellui_mana_bar_pocket", *[f"spellui_orb_{i}" for i in range(10)], "spellui_spell_slot", "spellui_spell_slot_holder", "spellui_mana_bar_desktop", "spellbook_mana_toast"]       # the rows of orbs, and the old "Not enough mana" box
 def build(cur):
-    ours = {**TEMPLATES, "rb_card": card(), "rb_hold": hold_bar(), "rb_spells": spell_row(), "spellui_spell_icon": held_icon(), **MESSAGES}
+    ours = {**TEMPLATES, **PULSE, "rb_card": card(), "rb_hold": hold_bar(), "rb_spells": spell_row(), "spellui_spell_icon": held_icon(), **MESSAGES}
     add = lambda where, v: {"modifications": [{"array_name": "controls", "operation": where, "value": v}]}
     def only(name): return [{"binding_name": name, "binding_name_override": "#visible", "binding_type": "global"}]
     TV, TOUCH, POCKET = "#hud_visible_centered", "#hud_visible_centered_touch", "#hud_visible_not_centered"       # the game's three layouts
@@ -153,7 +154,7 @@ def build(cur):
         **{f"{panel}/{x}": {"ignored": True} for panel in ("centered_gui_elements_at_bottom_middle", "centered_gui_elements_at_bottom_middle_touch", "not_centered_gui_elements") for x in ("heart_rend", "armor_rend")},      # ours stand in for them
         "not_centered_gui_elements/hud_player_rend_pocket": {"offset": [35, 77]},
         "root_panel/chat_stack": add("insert_front", [{"rb_room_tv@hud.rb_room_tv": {}}, {"rb_room_touch@hud.rb_room_touch": {}}]),
-        "root_panel": add("insert_back", [{f"{n}@hud.{n}": {}} for n in ("rb_card_tv", "rb_card_touch", "rb_card_pocket", "rb_hold")] + [{f"{n}_area": FACTORY(n)} for n in ("rb_warn", "rb_aim")]),
+        "root_panel": add("insert_back", [{f"{n}@hud.{n}": {}} for n in ("rb_card_tv", "rb_card_touch", "rb_card_pocket", "rb_hold")] + [{f"{n}_area": FACTORY(n)} for n in ("rb_aim",)]),
         "hud_actionbar_text": {"$atext": "$actionbar_text", "visible": "(($atext - '!:') = $atext)"},
     }
     left = [k for k in cur if k not in KEEP and k not in GONE and k not in ours]

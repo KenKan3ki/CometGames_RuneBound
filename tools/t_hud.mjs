@@ -3,7 +3,7 @@
 import fs from "node:fs";
 import { ItemStack, system } from "@minecraft/server";
 import { newWorld, addPlayer, run } from "./runesim.mjs";
-const C = await import("./s/engine/classes.js"), G = await import("./s/engine/gear.js"), H = await import("./s/engine/hud.js"), N = await import("./s/engine/notify.js");
+const C = await import("./s/engine/classes.js"), G = await import("./s/engine/gear.js"), H = await import("./s/engine/hud.js"), N = await import("./s/engine/notify.js"), F = await import("./s/engine/refuse.js");
 const { st } = await import("./s/engine/state.js"), { needFor } = await import("./s/engine/levels.js"), { get } = await import("./s/engine/registry.js");
 const { ICON_CODE } = await import("./s/engine/hud_icons.js");
 (await import("./s/engine/hud_source.js")).useSpellBookHud(); H.startHudLoop();
@@ -16,7 +16,7 @@ const states = [];
 /** Put the player in a state and read what the HUD gets. */
 async function be(name, cls, { lvl = 12, xp = 0.6, hp = 15, res, boost = false, fx = [], locked = 0, combo = 0, hold, seals = [], say } = {}) {
   p.dp["mcrpg:prog"] = JSON.stringify(cls ? { [cls]: { lvl, xp: xp * needFor(lvl) } } : {}); p.dp["mcrpg:class"] = cls;
-  const s = st(p); s.seals = seals; s.boundLocked = locked; s.cp = combo; s.lastCombat = system.currentTick; s.hold = null; s.warnUntil = -1; s.news = [];
+  const s = st(p); s.seals = seals; s.boundLocked = locked; s.cp = combo; s.lastCombat = system.currentTick; s.hold = null; s.aimUntil = -1; s.glow = {}; s.news = [];
   p.fx = Object.fromEntries(fx.map((id) => [id, { typeId: id, amplifier: 0, until: 1e9 }])); if (boost) p.fx.health_boost = { amplifier: 1, until: 1e9 };
   p.hp = hp; if (cls && res !== undefined) C.setRes(p, cls, res, 1000);
   p.inv[0] = undefined;
@@ -57,10 +57,15 @@ await be("noclass", undefined, { hp: 13 }); ok(has("{none}", "v1w3", "m1") && !/
 p.getGameMode = () => "creative"; await be("creative", "mage", { res: 72 }); ok(!/W\d|w\d/.test(title) && has("#"), "Creative: no card, the slot stays"); p.getGameMode = () => "survival";
 // the bar and messages
 await be("hold", "mage", { res: 72, hold: 21 }); ok(has("{hold}||||||") && !has("|||||||") && sub.startsWith(`spellicon:${ICON_CODE.meteor}`) && bar.at(-1) === "!:hMeteor", "holding: the held skill's icon, name and 6 of 10");
-await be("warn", "mage", { res: 12, say: () => N.warn(p, "§cNot enough mana (12 of 20)") }); ok(bar.at(-1) === "!:wNot enough mana (12 of 20)", "a warning, without its colour code");
+// 0.63.0: no text when something doesn't work: a part of the card glows for a moment
+for (const [part, cls] of [["bar", "mage"], ["bar", "fighter"], ["heart", "barbarian"], ["who", "vanguard"]]) {
+  await be(`glow_${part}_${cls}`, cls, { res: 3 }); const plain = title; F.refuse(p, part); title = H.buildHud(p).title; states.at(-1).title = title;
+  ok(!/{(bar|heart|who)}/.test(plain) && title === plain + `{${part}}` && !bar.length, `${cls}: ${part} glows, with no text`);
+  await run(26); ok(H.buildHud(p).title.search(/{(bar|heart|who)}/) < 0, "and stops after a second");
+}
 await be("news", "summoner", { res: 70, locked: 20, say: () => { N.notify(p, "§7Wisp sent away. §a25 mana §7is free again."); N.notify(p, "§a+14 XP §7Summoner level 12"); N.notify(p, "§dSecond Life: §7your Spirit Wolf gets back up"); } });
 ok(bar.at(-1).startsWith("!:l") && bar.at(-1).split("\n").length === 3, "news: three lines together");
-await be("long", "vanguard", { hp: 22, boost: true, res: 100, lvl: 50, fx: ["poison"], say: () => N.warn(p, "§eThis Sceptre holds Cleric skills. You're a Vanguard: swap at a Class Table.", 60) }); ok(bar.at(-1).split("\n").length === 2, "a long warning takes two rows");
+await be("long", "vanguard", { hp: 22, boost: true, res: 100, lvl: 50, fx: ["poison"], say: () => N.notify(p, "§eFree a slot in your bag: scrolls on your gear want to come back") }); ok(bar.at(-1).split("\n").length === 2, "a long line takes two rows");
 // 0.25.2: all three of the game's layouts have a card, news, a spell row, room for the chat, and the game's own hearts exactly while there is no card
 {
   const ui = JSON.parse(fs.readFileSync(process.env.RB_ITEMS + "/../../resource_pack/ui/hud_screen.json", "utf8")), txt = (o) => JSON.stringify(o ?? {});
@@ -94,17 +99,17 @@ let clash = 0; const R = (n) => Math.floor(Math.random() * n), pick = (a) => a[R
 for (let i = 0; i < 6000 && clash < 4; i++) {
   const c = pick(Object.keys(HELD)), cap = { fighter: 7, necromancer: 20, rogue: 60, ranger: 80, mage: 480 }[c] ?? 100, locked = c === "summoner" ? R(81) : 0;
   H.setHudSource(() => ({ mana: Math.min(R(cap + 1), 100 - locked + (c === "mage" ? 400 : 0)), maxMana: c === "mage" || c === "summoner" ? 100 : c === "fighter" ? 10 : cap, capacity: cap, locked, layer: c === "mage" ? 0 : C.CLASS[c].layer, showSlot: R(2) > 0, cost: R(50), icon: "firebolt",
-    hold: R(3) ? undefined : { steps: R(11), name: "", round: 0 }, card: { health: R(290) / 10, maxHealth: pick([20, 28]), golden: !R(4), meals: pick([[], ["bowl"], ["plate", "sweet"], ["sweet", "bowl"]]), sick: pick(["poison", "wither", undefined]), index: R(20) ? C.CLASSES.indexOf(C.CLASS[c]) : undefined, level: 1 + R(50), xp: Math.random(), amount: R(cap + 1), actions: c === "fighter" ? 4 + R(4) : 0, combo: c === "rogue" ? R(6) : 0 } }));
+    hold: R(3) ? undefined : { steps: R(11), name: "", round: 0 }, card: { health: R(290) / 10, maxHealth: pick([20, 28]), golden: !R(4), meals: pick([[], ["bowl"], ["plate", "sweet"], ["sweet", "bowl"]]), sick: pick(["poison", "wither", undefined]), index: R(20) ? C.CLASSES.indexOf(C.CLASS[c]) : undefined, level: 1 + R(50), xp: Math.random(), amount: R(cap + 1), actions: c === "fighter" ? 4 + R(4) : 0, combo: c === "rogue" ? R(6) : 0 } })); st(p).glow = Object.fromEntries(["bar", "heart", "who"].map((x) => [x, R(3) ? 0 : 1e9]));
   const t = H.buildHud(p).title.slice("spellhud=".length), want = new Set();
   for (const m of t.matchAll(/\{\w+\}|([<|])\1*|[a-zA-Z@][\d*$]|./g)) for (let n = m[1] ? 1 : m[0].length; n <= m[0].length; n++) want.add(m[0].slice(0, n));
   for (const code of asked) if (("spellhud=" + t).includes(code) !== want.has(code)) { clash++; console.log("     ", code, "in", t); break; }
 }
 ok(!clash, "no code can be mistaken for another");
-(await import("./s/engine/hud_source.js")).useSpellBookHud();
+(await import("./s/engine/hud_source.js")).useSpellBookHud(); st(p).glow = {};
 // messages in time, with the HUD loop running
 const s = st(p), at = () => bar.at(-1);
 await be("-", "mage", { res: 72 }); await run(70); bar = [];
-N.warn(p, "No mob in reach", 40); N.notify(p, "§a+5 XP"); await run(20); ok(at() === "!:wNo mob in reach", "news doesn't push a warning away"); await run(24); ok(at() === "!:l§a+5 XP", "and shows once it's over");
+N.aim(p, "§aSkill shot ready", 40); N.notify(p, "§a+5 XP"); await run(20); ok(at() === "!:h§aSkill shot ready", "news doesn't push a word under the crosshair away"); await run(24); ok(at() === "!:l§a+5 XP", "and shows once it's over");
 N.notify(p, "§a+9 XP"); ok(at() === "!:l§a+9 XP", "the same news with a new number takes the old line's place");
 await run(70); N.notify(p, "§bYou are home"); ok(at() === "!:l§bYou are home", "old lines are gone after 3 seconds");
 bar = []; N.aim(p, "§aSkill shot ready", 30); await run(20); ok(at() === "!:h§aSkill shot ready", "a word under the crosshair"); await run(16); ok(at() === "!:", "and it's taken away when its time is up");

@@ -4,7 +4,7 @@ import { EquipmentSlot, system, world } from "@minecraft/server";
 import { attempt } from "../engine/attempt.js";
 import { debris, sound, elementOf } from "../engine/fx.js";
 import { newItem } from "../engine/lore.js";
-import { warn } from "../engine/notify.js";
+import { refuse } from "../engine/refuse.js";
 import { isPlayer, takeHeld } from "../engine/player.js";
 import { BY_ITEM, leftOn, onTable, withAnimal } from "./animals.js";
 import { tell } from "./signals.js";
@@ -48,13 +48,13 @@ export function useButcherTable(player, block) {
   const { animal, chops } = onTable(block.permutation), at = topOf(block), dim = block.dimension;
   if (!animal) {
     const put = BY_ITEM.get(held?.typeId);
-    if (!put) return warn(player, held?.typeId === CLEAVER ? "Put a carcass on the table first" : "Put a carcass, chicken, rabbit or fish on it");
+    if (!put) return refuse(player, "no", at);
     if (!creative(player) && !takeHeld(player, held.typeId)) return;
     block.setPermutation(withAnimal(block.permutation, put));
     sound(dim, "dig.wood", at, { pitch: 0.7, volume: 0.8 });
     return;
   }
-  if (held?.typeId !== CLEAVER) return warn(player, "Chop it with a Cleaver");
+  if (held?.typeId !== CLEAVER) return refuse(player, "no", at);
   const next = Math.min(animal.chops.length, chops + 1 + tell("press", player, { animal })), last = next >= animal.chops.length;
   const looting = last ? held.getComponent("minecraft:enchantable")?.getEnchantment("looting")?.level ?? 0 : 0;
   block.setPermutation(last ? withAnimal(block.permutation) : withAnimal(block.permutation, animal, next));

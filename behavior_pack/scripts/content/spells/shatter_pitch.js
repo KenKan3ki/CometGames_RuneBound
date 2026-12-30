@@ -18,8 +18,7 @@ export default {
     instrument: {
       text: "The mob you look at, up to 14 blocks away, takes 4 hearts. Frozen mobs, golems, shulkers and mobs made of stone or ice take double, 8 hearts.",
       cast(ctx) {
-        const { v } = ctx, e = ctx.foe(ctx.reach(14), 0.85);
-        if (!e) { ctx.warn("§7Look at a mob to break it"); return undefined; }
+        const { v } = ctx, e = ctx.target(ctx.reach(14), 0.85);
         const brittle = /golem|shulker|guardian|silverfish|creaking|breeze|stray|dunelatch/.test(e.typeId) || ctx.isFrozen(e), from = v.up(ctx.player.location, 1.4), to = v.up(e.location, 1), d = v.sub(to, from), n = Math.max(3, Math.round(v.len(d) / 0.35));
         for (let k = 1; k <= n; k++) ctx.glow(v.add(v.add(from, v.scale(d, k / n)), { x: 0, y: Math.sin(k * 2.6) * 0.16, z: 0 }), k % 2 ? "arcane" : "holy", { size: 0.13, life: 0.3 });   // a line that trembles
         ctx.sound("note.pling", from, { volume: 1, pitch: 2 }); ctx.sound("note.chime", from, { volume: 1, pitch: 2 });

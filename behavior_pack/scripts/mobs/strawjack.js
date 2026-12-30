@@ -1,7 +1,7 @@
 // Old Strawjack's fight. mcrpg:state: 0 stands still, 1 hunts, 2 is a flock, 3 comes back together, 4 throws, 5 spins, 6 sends crows, 7 slams, 8 hits up close.
 // Runs only while a Strawjack is loaded: one look every 5 ticks per Strawjack. Everything he does is a list of steps on a timer that stops when he dies.
 import { EntityDamageCause, GameMode, system, world } from "@minecraft/server";
-import { warn } from "../engine/notify.js";
+import { refuse } from "../engine/refuse.js";
 /** @typedef {import("@minecraft/server").Entity} Entity */
 /** @typedef {import("@minecraft/server").Player} Player */
 /** @typedef {import("@minecraft/server").Vector3} Vector3 */
@@ -194,13 +194,15 @@ world.afterEvents.entityDie.subscribe(({ deadEntity: e }) => { if (e?.typeId !==
 
 // ---- calling him: a pumpkin on a hay bale, at night, with room above it
 const PUMPKINS = new Set(["minecraft:pumpkin", "minecraft:carved_pumpkin", "minecraft:lit_pumpkin"]);
+/** Nothing comes: the hay only rustles. @param {Player} player @param {import("@minecraft/server").Block} block */
+function sleepy(player, block) { const at = block.center(); try { block.dimension.playSound("dig.grass", at, { pitch: .6 }); block.dimension.spawnParticle(STRAW, at); } catch { /* chunk not loaded */ } refuse(player, "no", at); }
 export const isNight = (/** @type {number} */ time) => time >= 13000 && time <= 23000;
 world.afterEvents.playerPlaceBlock.subscribe(({ block, dimension, player }) => {
   if (!PUMPKINS.has(block.typeId) || block.below()?.typeId !== "minecraft:hay_block" || dimension.id !== "minecraft:overworld") return;
-  if (!isNight(world.getTimeOfDay())) return warn(player, "Nothing happens. Try it at night.");
-  if (dimension.getEntities({ type: ID, location: block.location, maxDistance: 64 }).length) return warn(player, "Old Strawjack is already here.");
+  if (!isNight(world.getTimeOfDay())) return sleepy(player, block);
+  const [there] = dimension.getEntities({ type: ID, location: block.location, maxDistance: 64 }); if (there) { sleepy(player, block); return sound(there, "mob.parrot.idle", .4, 1.5); }   // he caws where he is
   const under = block.below(), at = under?.bottomCenter(); if (!under || !at) return;
-  if (![1, 2, 3, 4].every((k) => k < 2 || under.above(k)?.isAir)) return warn(player, "He needs more room above him.");
+  const over = [2, 3, 4].find((k) => !under.above(k)?.isAir); if (over) return refuse(player, "no", under.above(over)?.center());   // a puff at what is in his way
   block.setType("minecraft:air"); under.setType("minecraft:air");
   const e = dimension.spawnEntity(ID, at); face(e, player.location); puff(e, STRAW); puff(e, DIRT, .3); sound(e, "mob.parrot.idle", .4, 1.5);
   system.runTimeout(() => { if (alive(e)) wake(e, player); }, 30);

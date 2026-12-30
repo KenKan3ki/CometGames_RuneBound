@@ -17,10 +17,9 @@ export default {
     axe: {
       text: "The mob in front of you, up to 3 blocks away, takes 1.5 hearts and is stunned for 1.5 seconds: it can't move, hit or shoot. It costs you half a heart, but never your last one.",
       cast(ctx) {
-        const { v } = ctx, e = ctx.foe(ctx.reach(3), 0.5);
-        if (!e) { ctx.warn("§7No mob in reach"); return undefined; }
+        const { v } = ctx, e = ctx.target(ctx.reach(3), 0.5);
         const at = v.up(e.location, 1.4);
-        ctx.payHealth(1);
+        if (!e.nobody) ctx.payHealth(1);
         ctx.push(ctx.player, v.scale(ctx.flatDir, 0.35), 0.05);
         ctx.sound("random.anvil_land", at, { volume: 0.35, pitch: 0.6 });
         ctx.sound("game.player.attack.strong", at, { volume: 1, pitch: 0.6 });

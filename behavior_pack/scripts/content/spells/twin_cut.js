@@ -17,8 +17,7 @@ export default {
     sword: {
       text: "2 cuts of about 1.5 hearts each to the mob in front of you, up to 4 blocks away. Each one counts as a hit for Finisher.",
       cast(ctx) {
-        const { v } = ctx, e = ctx.foe(ctx.reach(4), 0.5);
-        if (!e) { ctx.warn("§7No mob in reach"); return undefined; }
+        const { v } = ctx, e = ctx.target(ctx.reach(4), 0.5);
         const s = ctx.state(), sure = ctx.sure();
         const cut = (c, side, pitch) => {
           if (!e.isValid) return;
@@ -27,7 +26,7 @@ export default {
           c.sound("item.spear.attack_miss", c.player.location, { volume: 0.8, pitch });
           c.apply(e, { damage: 2.4, knock: 0.1 }, c.flatDir, "steel");
           c.burst(v.up(e.location, 1.1), "steel", { count: 8, speed: 3, size: 0.13 });
-          s.combo = (c.now - s.comboAt <= 40 ? s.combo : 0) + 1; s.comboAt = c.now;   // events/melee.js counts hits in a row the same way
+          if (!e.nobody) s.combo = (c.now - s.comboAt <= 40 ? s.combo : 0) + 1; s.comboAt = c.now;   // events/melee.js counts hits in a row the same way
         };
         cut(sure, 0.4, 1.3);   // sure: it counts even right after your own swing (engine/hits.js)
         ctx.later(11, () => cut(sure, -0.4, 1.5));   // 11 ticks: the game's protection is over, so the mob flashes red a second time

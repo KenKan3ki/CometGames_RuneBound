@@ -19,12 +19,11 @@ export default {
     scythe: {
       text: "All your risen go for the mob you hit. For 5 seconds they deal 25% more damage to it. It works in every mode.",
       cast(ctx) {
-        const { v } = ctx, e = ctx.foe(ctx.reach(4), 0.5);
-        if (!e) { ctx.warn("§7No mob in reach"); return undefined; }
+        const { v } = ctx, e = ctx.target(ctx.reach(4), 0.5);
         ctx.sendAt(e);
         ctx.signalPets(e, 100);
         for (let k = 0; k < 4; k++) ctx.later(k * 2, () => { if (e.isValid) ctx.smoke(v.up(e.location, 3 - k * 0.4), "shadow", { count: 4, speed: 0.6, size: 0.2, radius: 0.3 }); });
-        for (const r of ctx.mod.runes ?? []) r.onHit?.(ctx, e, 0, ctx.dir);
+        if (!e.nobody) for (const r of ctx.mod.runes ?? []) r.onHit?.(ctx, e, 0, ctx.dir);
         ctx.sound("mob.parrot.idle", e.location, { volume: 0.9, pitch: 0.4 });
         ctx.sound("mob.phantom.flap", e.location, { volume: 0.7, pitch: 1.2 });
         return ctx.hitEntity(e);

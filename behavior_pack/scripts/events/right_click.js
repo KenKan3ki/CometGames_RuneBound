@@ -9,7 +9,8 @@ import { equippedGear, gearAt, isBound, sealsOf } from "../engine/gear.js";
 import { tryImbue } from "../engine/imbue.js";
 import { SIGILS, useSigil } from "../engine/levels.js";
 import { bonusMana, getMana, maxMana, setBonusMana, setMana } from "../engine/mana.js";
-import { notify, warn } from "../engine/notify.js";
+import { notify } from "../engine/notify.js";
+import { fizz, refuse } from "../engine/refuse.js";
 import { heldType, isPlayer, takeHeld } from "../engine/player.js";
 import { get, isBookType } from "../engine/registry.js";
 import { useTrinket } from "../engine/relics.js";
@@ -116,7 +117,7 @@ function endHold(player, complete) {
   if (held >= HOLD_FULL || (complete && !h.shots)) { fireHold(player, h); return; }
   if (h.shots && held < HOLD_THRESHOLD) return;   // let go after a cast: the end of the same press, not a click
   if (held < HOLD_THRESHOLD) { s.lastUse = -99999; rightClick(player, { typeId: h.typeId }, h.sneak); return; }
-  notify(player, "§7Channel cancelled", 30);
+  fizz(player);
 }
 /** Every tick: a click on a caster weapon that never turned into a hold (the item has no use duration) is cast. */
 export function tickClick(player) {
@@ -161,7 +162,7 @@ function useHeldSigil(player, typeId) {
 /** Mana Crystal: +10 max mana for good, up to +100. Used up when it works. */
 function useManaCrystal(player) {
   const had = bonusMana(player);
-  if (had >= MANA_CRYSTAL_MAX) return warn(player, `§dYour mana can't grow any further (+${MANA_CRYSTAL_MAX} max).`, 60);
+  if (had >= MANA_CRYSTAL_MAX) return refuse(player);   // your mana can't grow any further
   if (!takeHeld(player, MANA_CRYSTAL)) return;
   const now = Math.min(MANA_CRYSTAL_MAX, had + MANA_CRYSTAL_BONUS);
   setBonusMana(player, now);

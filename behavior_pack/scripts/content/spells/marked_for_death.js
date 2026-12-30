@@ -17,8 +17,7 @@ export default {
     dagger: {
       text: "For 10 seconds, all your hits on the mob you look at count as backstabs, from any side, and skills that need its back work on it from the front. Up to 16 blocks away.",
       cast(ctx) {
-        const { v } = ctx, e = ctx.foe(ctx.reach(16), 0.85), end = ctx.lasts(200);
-        if (!e) { ctx.warn("§7Look at a mob to mark it"); return undefined; }
+        const { v } = ctx, e = ctx.target(ctx.reach(16), 0.85), end = ctx.lasts(200);
         ctx.markBack(e, end);
         ctx.apply(e, {}, ctx.flatDir, "steel");
         for (let t = 0; t < end; t += 10) ctx.later(t + 1, () => {
@@ -28,7 +27,7 @@ export default {
           ctx.streak(v.up(c, 0.55), v.up(c, -0.1), "steel", { step: 0.12, size: 0.13, life: 0.5 });   // a ring with a dagger over it
         });
         ctx.sound("mob.warden.heartbeat", e.location, { volume: 1, pitch: 0.8 }); ctx.sound("armor.equip_leather", ctx.player.location, { volume: 0.8, pitch: 0.7 });
-        ctx.notify("§cMarked for death", 35);
+        if (!e.nobody) ctx.notify("§cMarked for death", 35);
         return ctx.hitEntity(e);
       },
     },

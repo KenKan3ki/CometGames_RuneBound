@@ -18,8 +18,7 @@ export default {
     sword: {
       text: "The mob that hit you takes about 2.5 hearts if it's within 4 blocks. On another trigger, it strikes the mob in front of you.",
       cast(ctx) {
-        const { v } = ctx, e = ctx.foe(ctx.reach(4), 0.4);
-        if (!e) { ctx.warn("§7No mob in reach"); return undefined; }
+        const { v } = ctx, e = ctx.target(ctx.reach(4), 0.4);
         const dir = v.sub(e.location, ctx.player.location);
         ctx.with({ dir: v.norm(dir) }).slash("steel", "diagonal", 3.5);
         ctx.sound("item.shield.block", ctx.player.location, { volume: 0.5, pitch: 1.6 });

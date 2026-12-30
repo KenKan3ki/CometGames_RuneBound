@@ -23,7 +23,7 @@ export default {
         const { v } = ctx, me = () => v.up(ctx.player.location, 1), l = ctx.landLater(), far = ctx.reach(24);
         const rope = (to) => { const d = v.sub(to, me()), n = Math.max(2, Math.round(v.len(d) / 0.7)); for (let k = 1; k <= n; k++) ctx.glow(v.add(me(), v.scale(d, k / n)), "earth", { size: 0.11, life: 0.16, color: [0.6, 0.45, 0.28] }); };
         const pull = (to) => {
-          if (v.dist(to, me()) > far + 1) { ctx.warn("§7Too far for the rope"); return; }
+          if (v.dist(to, me()) > far + 1) { ctx.refuse("no", to); return; }
           ctx.flyTo(to);
           ctx.sound("leashknot.place", to, { volume: 1, pitch: 0.8 });
           ctx.burst(to, "steel", { count: 10, speed: 3, size: 0.12 });

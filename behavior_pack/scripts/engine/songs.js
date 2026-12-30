@@ -10,7 +10,8 @@ import { barGain } from "../food/meal_effect.js";
 import { INSTRUMENTS } from "./config.js";
 import { get } from "./registry.js";
 import { st } from "./state.js";
-import { notify, warn } from "./notify.js";
+import { notify } from "./notify.js";
+import { refuse } from "./refuse.js";
 import { hostile, jobXp } from "./levels.js";
 import { makeCtx } from "./api.js";
 
@@ -25,7 +26,7 @@ export function toggleSong(player, id, instrumentId, { factor = 1, mod = {} } = 
   const i = list.findIndex((s) => s.id === id);
   if (i >= 0) { list.splice(i, 1); notify(player, `§7♪ ${def.name} stops`, 40); return "stopped"; }
   const start = Math.ceil((def.song?.start ?? SONG_START) * factor - 1e-6), have = getRes(player, "bard");
-  if (have + 1e-6 < start) { warn(player, `§cNot enough inspiration to start ${def.name}`, 40); return "short"; }
+  if (have + 1e-6 < start) { refuse(player, "bar"); return "short"; }
   setRes(player, "bard", have - start);
   const places = (x) => get(x)?.song?.places ?? 1;   // the Anthem of Heroes takes both
   while (list.length && list.reduce((n, x) => n + places(x.id), places(id)) > MAX_SONGS) { const old = list.shift(); notify(player, `§7♪ ${get(old.id)?.name} gives way`, 30); }
@@ -51,7 +52,7 @@ export function tickSongs(player) {
     if (!def?.song) { list.splice(list.indexOf(song), 1); continue; }
     const drain = (st(player).songsFree ?? 0) > system.currentTick ? 0 : (def.song.drain ?? 2) * (song.factor ?? 1) * (INSTRUMENTS[song.inst]?.drainMult ?? 1) * bonusOf(player, "bard", "drain", 1),   // Minstrel set
           have = getRes(player, "bard");
-    if (have + 1e-6 < drain) { stopSongs(player); notify(player, "§7♪ Out of inspiration: your songs stop", 50); return; }
+    if (have + 1e-6 < drain) { stopSongs(player); refuse(player, "bar"); return; }
     setRes(player, "bard", have - drain);
     pulse(player, song);
   }
@@ -108,7 +109,7 @@ export function onNearbyDamage(damager, damage) {
 /** The Finale: take `share` of your Inspiration (all of it, or half as a sub) and stop the songs. Returns how much you had (0 if under `min`). */
 export function spendAllInspiration(player, min = 0, share = 1) {
   const have = getRes(player, "bard");
-  if (have < min) { warn(player, `§cThe Finale needs ${min} inspiration (${Math.floor(have)})`, 40); return 0; }
+  if (have < min) { refuse(player, "bar"); return 0; }
   setRes(player, "bard", have * (1 - share));
   stopSongs(player);
   return have;

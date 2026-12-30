@@ -13,7 +13,7 @@
 //     card    {card}, then a1..t1 = health in twentieths (1 red, 2 poison, 3 wither), {gold} = golden apple hearts, {bowl} {plate} {sweet} = the meal that's on ({bowl_} = the second one), u v w + digit = health as a
 //             number, then {none} = no class yet, or: W0-W9 the class, x y z + digit = its bar as a number, @1-@9 or U V + digit =
 //             class level, "<" x 0-10 = class XP, X4-X7 and Y1-Y7 = the Fighter's actions (how many places, which are ready),
-//             Z1-Z5 = the Rogue's combo points
+//             Z1-Z5 = the Rogue's combo points, {bar} {heart} {who} = that part glows: why something didn't work (refuse.js)
 //   subtitle  "spellicon:" + the icon of the spell in use (two letters, hud_icons.js), for the bar under the crosshair, then the spell row right of the
 //             hotbar (0.25.0): 4 triggers of 9 places from the bottom up, three letters each: the cell (Q none, R quiet, S in use, T costs too much,
 //             A-P a trigger's sign) and the icon. The screen file cuts it at fixed spots, so the length never changes.
@@ -22,6 +22,7 @@
 import { GameMode, system, world } from "@minecraft/server";
 import { ICON_CODE } from "./hud_icons.js";
 import { nameHold, tickMessages } from "./notify.js";
+import { glowing } from "./refuse.js";
 import { st } from "./state.js";
 const HUD_ROW_HALVES = 20;
 const HUD_LAYERS = 4;
@@ -78,7 +79,7 @@ function buildHud(p) {
   const beat = Math.floor(system.currentTick / 40) % 2 ? "." : "";
   const hold = r0.hold ? "{hold}" + "|".repeat(r0.hold.steps) : "";
   return {
-    title: "spellhud=" + bar + flags + beat + hold + (survival && r0.card ? cardCodes(r0.card) : ""),
+    title: "spellhud=" + bar + flags + beat + hold + (survival && r0.card ? cardCodes(r0.card) + ["bar", "heart", "who"].filter((part) => glowing(p, part)).map((part) => `{${part}}`).join("") : ""),
     subtitle: "spellicon:" + (ICON_CODE[r0.icon] ?? "aa") + spellRow(r0, flags.includes("!")),
     hold: r0.hold
   };

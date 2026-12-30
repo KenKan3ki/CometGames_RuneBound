@@ -21,7 +21,6 @@ export default {
       text: "Takes you up to 8 blocks away from the mob that hurt you, or from the nearest one, and makes you invisible for 2 seconds. Set off by a hit or a kill, it waits until you're under half health.",
       cast(ctx) {
         const { v } = ctx, gone = ctx.slipAway(Math.round(ctx.reach(8)), ctx.threat(16));
-        if (!gone && ctx.pressed) ctx.warn("§7No room to step away");
         const from = gone?.from ?? ctx.player.location;
         ctx.effect(ctx.player, "invisibility", 40, 0);
         for (let k = 0; k < 3; k++) ctx.glow(v.up(from, 0.3 + k * 0.6), "arcane", { size: 0.4, life: 0.8 - k * 0.15 });   // what's left of you

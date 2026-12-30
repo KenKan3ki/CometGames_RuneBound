@@ -63,6 +63,8 @@
   "anchor_to": "top_left",
   "bindings": [{"binding_type": "view", "source_control_name": "data", "source_property_name": "(not ((#preserved_text - $tok) = #preserved_text))", "target_property_name": "#visible", "resolve_sibling_scope": true}]
  },
+ "rb_glow_a": {"anim_type": "alpha", "easing": "in_out_sine", "duration": 0.2, "from": 1.0, "to": 0.3, "next": "@hud.rb_glow_b"},
+ "rb_glow_b": {"anim_type": "alpha", "easing": "in_out_sine", "duration": 0.2, "from": 0.3, "to": 1.0, "next": "@hud.rb_glow_a"},
  "rb_card": {
   "type": "panel",
   "size": [137, 52],
@@ -93,7 +95,8 @@
       {"i_cleric@hud.rb_if": {"$tok": "W6", "texture": "textures/items/mcrpg_sceptre", "size": [32, 32], "offset": [5, 5], "layer": 3}},
       {"i_bard@hud.rb_if": {"$tok": "W7", "texture": "textures/items/mcrpg_guitar", "size": [32, 32], "offset": [5, 5], "layer": 3}},
       {"i_summoner@hud.rb_if": {"$tok": "W8", "texture": "textures/items/mcrpg_summoning_staff", "size": [32, 32], "offset": [5, 5], "layer": 3}},
-      {"i_necromancer@hud.rb_if": {"$tok": "W9", "texture": "textures/items/mcrpg_scythe", "size": [32, 32], "offset": [5, 5], "layer": 3}}
+      {"i_necromancer@hud.rb_if": {"$tok": "W9", "texture": "textures/items/mcrpg_scythe", "size": [32, 32], "offset": [5, 5], "layer": 3}},
+      {"glow@hud.rb_if": {"$tok": "{who}", "texture": "textures/spell_ui/hud2/glow_medal", "size": [52, 52], "offset": [-5, -5], "alpha": "@hud.rb_glow_a", "layer": 4}}
      ]
     }
    },
@@ -234,6 +237,7 @@
       {"f3s@hud.rb_if": {"$tok": "s3", "texture": "textures/spell_ui/hud2/bar_wither", "size": [4, 7], "offset": [74, 2]}},
       {"f3t@hud.rb_if": {"$tok": "t3", "texture": "textures/spell_ui/hud2/bar_wither", "size": [4, 7], "offset": [78, 2]}},
       {"absorb@hud.rb_if": {"$tok": "{gold}", "texture": "textures/spell_ui/hud2/rim_gold", "size": [88, 15], "offset": [-2, -2], "layer": 6}},
+      {"glow@hud.rb_if": {"$tok": "{heart}", "texture": "textures/spell_ui/hud2/glow_heart", "size": [94, 21], "offset": [-5, -5], "alpha": "@hud.rb_glow_a", "layer": 8}},
       {"u0@hud.rb_if": {"$tok": "u0", "texture": "textures/spell_ui/hud2/small_0", "size": [5, 7], "offset": [66, 2], "layer": 7}},
       {"u1@hud.rb_if": {"$tok": "u1", "texture": "textures/spell_ui/hud2/small_1", "size": [5, 7], "offset": [66, 2], "layer": 7}},
       {"u2@hud.rb_if": {"$tok": "u2", "texture": "textures/spell_ui/hud2/small_2", "size": [5, 7], "offset": [66, 2], "layer": 7}},
@@ -1269,7 +1273,8 @@
          {"z9@hud.rb_if": {"$tok": "z9", "texture": "textures/spell_ui/hud2/small_9", "size": [5, 7], "offset": [76, 2], "layer": 7}}
         ]
        }
-      }
+      },
+      {"glow@hud.rb_if": {"$tok": "{bar}", "texture": "textures/spell_ui/hud2/glow_bar", "size": [94, 21], "offset": [-5, -5], "alpha": "@hud.rb_glow_a", "layer": 8}}
      ]
     }
    },
@@ -3528,22 +3533,6 @@
   "bindings": [{"binding_type": "view", "source_control_name": "data_icon", "source_property_name": "('textures/spell_ui/row/i_' + (('%.12s' * #preserved_text) - ('%.10s' * #preserved_text)))", "target_property_name": "#texture"}],
   "controls": [{"data_icon@hud.spellui_data_subtitle": {}}]
  },
- "rb_warn": {
-  "type": "image",
-  "layer": 30,
-  "alpha": "@hud.anim_actionbar_text_alpha_out",
-  "texture": "textures/spell_ui/hud2/warn",
-  "size": ["100%c + 26px", "100%c + 6px"],
-  "anchor_from": "center",
-  "anchor_to": "center",
-  "offset": [0, 34],
-  "$atext": "$actionbar_text",
-  "visible": "(not (($atext - '!:w') = $atext))",
-  "controls": [
-   {"icon": {"type": "image", "texture": "textures/spell_ui/hud2/warn_icon", "size": [11, 11], "layer": 1, "anchor_from": "left_middle", "anchor_to": "left_middle", "offset": [4, -1], "alpha": "@hud.anim_actionbar_text_alpha_out"}},
-   {"text": {"type": "label", "$atext": "$actionbar_text", "text": "($atext - '!:w')", "shadow": true, "localize": false, "layer": 31, "alpha": "@hud.anim_actionbar_text_alpha_out", "color": [1.0, 0.86, 0.8], "offset": [6, 0]}}
-  ]
- },
  "rb_news": {
   "type": "image",
   "layer": 30,
@@ -3742,7 +3731,6 @@
      {"rb_card_touch@hud.rb_card_touch": {}},
      {"rb_card_pocket@hud.rb_card_pocket": {}},
      {"rb_hold@hud.rb_hold": {}},
-     {"rb_warn_area": {"type": "panel", "factory": {"name": "hud_actionbar_text_factory", "control_ids": {"hud_actionbar_text": "rb_warn@hud.rb_warn"}}}},
      {"rb_aim_area": {"type": "panel", "factory": {"name": "hud_actionbar_text_factory", "control_ids": {"hud_actionbar_text": "rb_aim@hud.rb_aim"}}}}
     ]
    }

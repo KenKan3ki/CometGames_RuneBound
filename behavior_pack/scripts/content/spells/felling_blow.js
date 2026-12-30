@@ -18,8 +18,7 @@ export default {
     axe: {
       text: "The mob you look at, up to 4 blocks away, takes 4.5 hearts. If it has less than 30% of its health left, it dies at once. Bosses and players only take the hit.",
       cast(ctx) {
-        const { v } = ctx, e = ctx.foe(ctx.reach(4), 0.5);
-        if (!e) { ctx.warn("§7No mob in reach"); return undefined; }
+        const { v } = ctx, e = ctx.target(ctx.reach(4), 0.5);
         const fell = !ctx.isBoss(e) && e.typeId !== "minecraft:player" && ctx.healthShare(e) < (ctx.mod.sub ? 0.15 : 0.3), at = v.up(e.location, 0.8);
         ctx.slash("steel", "cleave", 4);
         ctx.debris(at, "earth", { count: 16, speed: 5, size: 0.1, color: [0.62, 0.42, 0.22] });   // chips fly

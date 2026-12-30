@@ -22,7 +22,7 @@ export default {
       cast(ctx) {
         const { v } = ctx, sure = ctx.sure(), l = ctx.landLater(), dark = [0.18, 0.12, 0.25], seen = new Set();
         let next = ctx.foe(ctx.reach(10), 0.8);
-        if (!next) { ctx.warn("§7Look at a mob to step behind it"); return undefined; }
+        if (!next) return ctx.shadowStep(ctx.reach(5));
         const step = (left) => {
           const e = next, from = { ...ctx.player.location };
           if (!e?.isValid) { l.done(); return; }

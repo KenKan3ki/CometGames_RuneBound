@@ -17,8 +17,7 @@ export default {
     sword: {
       text: "The mob you look at, up to 4 blocks away, takes 1 heart six times in a second, and the last cut pushes it away. If it gets more than 6 blocks away, the rest miss.",
       cast(ctx) {
-        const { v } = ctx, e = ctx.foe(ctx.reach(4), 0.5), sure = ctx.sure(), l = ctx.landLater();
-        if (!e) { ctx.warn("§7No mob in reach"); return undefined; }
+        const { v } = ctx, e = ctx.target(ctx.reach(4), 0.5), sure = ctx.sure(), l = ctx.landLater();
         const first = ctx.with({ mod: { ...ctx.mod, sure: true } });
         for (let k = 0; k < 6; k++) ctx.later(k * 4, () => {
           if (!e.isValid || !(ctx.fromImpact || ctx.near(e, 6 + ctx.reach(4) - 4))) { if (k === 5) l.done(); return; }

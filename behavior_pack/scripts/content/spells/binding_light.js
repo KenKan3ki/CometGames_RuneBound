@@ -18,8 +18,7 @@ export default {
     sceptre: {
       text: "The mob you look at, up to 14 blocks away, can't move for 2.5 seconds, or 5 seconds if it's undead. It can still hit what stands next to it.",
       cast(ctx) {
-        const { v } = ctx, e = ctx.foe(ctx.reach(14), 0.85);
-        if (!e) { ctx.warn("§7Look at a mob to hold it"); return undefined; }
+        const { v } = ctx, e = ctx.target(ctx.reach(14), 0.85);
         const long = ctx.isUndead(e) ? 100 : 50, end = ctx.lasts(long);
         ctx.streak(ctx.origin, v.up(e.location, 1), "gold", { step: 0.35, size: 0.12 });
         ctx.apply(e, { effects: [["slowness", long, 6]] }, ctx.dir, "holy");

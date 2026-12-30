@@ -19,8 +19,7 @@ export default {
     wand: {
       text: "The mob you look at, up to 8 blocks away, is thrown back and high up. The wind does no damage, but the fall can.",
       cast(ctx) {
-        const { v } = ctx, e = ctx.foe(ctx.reach(8), 0.6);
-        if (!e) { ctx.warn("§7No mob in front of you"); return undefined; }
+        const { v } = ctx, e = ctx.target(ctx.reach(8), 0.6);
         const from = ctx.fromImpact ? ctx.origin : v.up(ctx.player.location, 1), to = v.up(e.location, 0.8), dir = v.sub(to, from), far = v.len(dir);
         for (let k = 0; k <= 4; k++) ctx.later(k, () => ctx.wave(v.add(from, v.scale(dir, k / 4)), "wind", { radius: 0.3 + k * 0.12, count: 14, speed: 1.6, size: 0.14, life: 0.35 }));
         ctx.smoke(from, "wind", { count: 6, speed: 1.5, size: 0.2, color: [0.92, 0.95, 1] });

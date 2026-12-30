@@ -18,8 +18,7 @@ export default {
     staff: {
       text: "Four small spirits sting the mob you hit, one after the other, for half a heart each: 2 hearts in all.",
       cast(ctx) {
-        const { v } = ctx, e = ctx.foe(ctx.reach(4), 0.5);
-        if (!e) { ctx.warn("§7No mob in reach"); return undefined; }
+        const { v } = ctx, e = ctx.target(ctx.reach(4), 0.5);
         const buzz = () => v.up(e.location, 1);
         ctx.sound("mob.bee.loop", buzz(), { volume: 0.7, pitch: 1.4 });
         for (let k = 0; k < 4; k++) ctx.later(4 + k * 11, () => {

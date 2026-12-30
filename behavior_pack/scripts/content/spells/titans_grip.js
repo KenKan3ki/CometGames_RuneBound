@@ -19,17 +19,17 @@ export default {
     mace: {
       text: "The mob you look at, up to 5 blocks away, is held in front of you for 3 seconds and can't do anything. Then it flies where you look: it takes 6 hearts when it lands, and mobs within 2.5 blocks of it take 3 hearts.",
       cast(ctx) {
-        const { v } = ctx, p = ctx.player, e = ctx.foe(ctx.reach(5), 0.5), l = ctx.landLater(), sure = ctx.sure(), hold = 60;
-        if (!e) { ctx.warn("§7No mob in reach"); return undefined; }
-        if (ctx.isBoss(e)) { ctx.warn("§7It's too big to hold"); return undefined; }
+        const { v } = ctx, p = ctx.player, e = ctx.target(ctx.reach(5), 0.5), l = ctx.landLater(), sure = ctx.sure(), hold = 60;
+        if (ctx.isBoss(e)) { ctx.refund(); return undefined; }   // too big to hold
         let gone = false;
         ctx.stun(e, hold / (ctx.mod.lastMult ?? 1));
         ctx.sound("mob.irongolem.throw", p.location, { volume: 1, pitch: 0.6 }); ctx.sound("armor.equip_netherite", p.location, { volume: 1, pitch: 0.6 });
+        const hands = (side) => { const c = v.up(e.location, 0.8); for (const s of [-1, 1]) for (let j = -1; j <= 1; j++) ctx.glow(v.add(v.up(c, j * 0.32), v.scale(side, s * 0.6)), "steel", { size: 0.3, life: 0.25, color: [0.55, 0.57, 0.62] }); };   // two hands of stone round it
+        if (e.nobody) { hands(v.rotY(ctx.flatDir, 90)); return ctx.hitEntity(e); }
         ctx.during("titans_grip", hold, 1, (k) => {
           if (gone || !ctx.carry(e)) return;
           if (k % 4) return;
-          const c = v.up(e.location, 0.8), side = v.rotY(v.flat(p.getViewDirection()), 90);
-          for (const s of [-1, 1]) for (let j = -1; j <= 1; j++) ctx.glow(v.add(v.up(c, j * 0.32), v.scale(side, s * 0.6)), "steel", { size: 0.3, life: 0.25, color: [0.55, 0.57, 0.62] });   // two hands of stone round it
+          hands(v.rotY(v.flat(p.getViewDirection()), 90));
         });
         ctx.later(hold + 2, () => {
           gone = true;

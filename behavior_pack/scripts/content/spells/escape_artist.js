@@ -23,7 +23,6 @@ export default {
         ctx.cure(ctx.player);
         for (const e of blind) ctx.effect(e, "blindness", 60, 0);
         const gone = ctx.slipAway(Math.round(ctx.reach(10)), ctx.threat(16));
-        if (!gone && ctx.pressed) ctx.warn("§7No room to get away");
         const from = gone?.from ?? ctx.player.location;
         ctx.smoke(v.up(from, 0.8), "steel", { count: 26, speed: 2.2, size: 0.42, radius: 0.9, life: 1.2, color: [0.92, 0.92, 0.95] });
         for (const s of [-0.3, 0.3]) ctx.debris(v.add(v.up(from, 1), { x: s, y: 0, z: 0 }), "steel", { count: 5, speed: 3, size: 0.11 });   // the broken cuffs

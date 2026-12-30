@@ -112,9 +112,6 @@ export function spend(player, trinkets, typeId) {
   save(player, k, c - 1);
   return true;
 }
-/** Seconds until the next charge, away from the source and near it. */
-export const secondsLeft = (t, c) => { const part = 1 - (c % 1); return { away: Math.ceil(part * t.refill * FASTER), near: Math.ceil(part * t.refill) }; };
-
 /** Every second (events/loops.js): the head start near a source, and a charge that came back goes on the item. */
 export function tickCharges(player, trinkets) {
   const s = st(player), now = system.currentTick, kinds = Object.entries(carried(player, trinkets));

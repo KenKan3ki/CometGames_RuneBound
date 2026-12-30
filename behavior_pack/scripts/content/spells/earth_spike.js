@@ -18,8 +18,7 @@ export default {
     wand: {
       text: "The mob you look at, up to 14 blocks away, takes 3.5 hearts and is thrown up. The spike sinks back after 2 seconds and changes no blocks.",
       cast(ctx) {
-        const { v } = ctx, e = ctx.foe(ctx.reach(14), 0.85);
-        if (!e) { ctx.warn("§7Look at a mob to strike it"); return undefined; }
+        const { v } = ctx, e = ctx.target(ctx.reach(14), 0.85);
         const at = { ...e.location };
         ctx.spike(at, "stone");
         ctx.debris(v.up(at, 0.2), "earth", { count: 18, speed: 5.5, size: 0.1 });

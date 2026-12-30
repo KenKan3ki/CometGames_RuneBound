@@ -18,8 +18,7 @@ export default {
     scythe: {
       text: "The mob you hit gets Poison II for 6 seconds. If it dies in that time, mobs within 3 blocks of it get the same, and so on. Poison can't take a mob's last bit of health.",
       cast(ctx) {
-        const { v } = ctx, e = ctx.foe(ctx.reach(4), 0.5);
-        if (!e) { ctx.warn("§7No mob in reach"); return undefined; }
+        const { v } = ctx, e = ctx.target(ctx.reach(4), 0.5);
         const green = [0.45, 0.7, 0.15], long = ctx.lasts(120);
         const infect = (mob, c, dir) => {
           c.apply(mob, { effects: [["poison", 120, 1]] }, dir, "poison");

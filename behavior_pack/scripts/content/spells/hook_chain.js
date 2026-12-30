@@ -18,8 +18,7 @@ export default {
     mace: {
       text: "Reaches up to 12 blocks. The mob is dragged to you and taunted for 10 seconds.",
       cast(ctx) {
-        const { v } = ctx, e = ctx.foe(ctx.reach(12), 0.85);
-        if (!e) { ctx.warn("§7Look at a mob to hook it"); return undefined; }
+        const { v } = ctx, e = ctx.target(ctx.reach(12), 0.85);
         const link = (far) => { const a = v.up(ctx.player.location, 1), b = v.up(e.location, 0.9), d = v.sub(b, a), n = Math.max(2, Math.round(v.len(d) / 0.35)); for (let k = 0; k <= n * far; k++) ctx.glow(v.add(a, v.scale(d, k / n)), "steel", { size: k % 2 ? 0.16 : 0.1, life: 0.12 }); };
         ctx.sound("item.trident.throw", ctx.player.location, { volume: 0.9, pitch: 0.8 });
         for (let t = 1; t <= 3; t++) ctx.later(t, () => { if (e.isValid) link(t / 3); });

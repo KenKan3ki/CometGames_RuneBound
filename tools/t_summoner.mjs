@@ -111,7 +111,7 @@ ok(["strength", "speed", "resistance"].every((n) => golem.effects.some((e) => e[
 golem.isValid = false; await tick(21);
 hold(STAFF, "use", ["command"]); C.setRes(p, "summoner", 40); msgs.length = 0;
 castAction(p, "use", true); await tick(2);
-ok(mana() === 40 && msgs.some((m) => /no minions/i.test(m)), "Command with no minions does nothing");
+ok(mana() === 40 && !msgs.length && st(p).refused?.no !== undefined, "Command with no minions does nothing");
 
 // The Summoner's job: their minions' hits on hostile mobs give XP and count as a fight.
 const xpNow = () => (C.progressOf(p).summoner?.xp ?? 0) + (st(p).jobBank ?? 0) + (C.progressOf(p).summoner?.lvl ?? 1) * 1000;
@@ -170,7 +170,7 @@ const spawn = dim.spawnEntity, stay = alive().join(), before = mana(), said = ms
 castAction(p, "use"); await tick(60); dim.spawnEntity = spawn;
 ok(before === 80 && Math.abs(mana() - before) < 0.01, `a summon that can't be placed gives its mana back, once (${before} -> ${mana()})`);
 ok(stay === "spirit_wolf" && alive().join() === stay, `and the summon you had stays (${alive()})`);
-ok(msgs.slice(said).some((m) => /can't appear here: your mana is back/.test(m.replace(/\n/g, " "))), "and you're told");
+ok(!msgs.slice(said).some((m) => /^!:[^lh]/.test(m)) && st(p).refused?.no > 0, "and you hear it, with no text");
 S.dismissAll(p); await tick(2); hold(STAFF, "use", ["summon_manta"]); C.setRes(p, "summoner", 100); await tick(25); castAction(p, "use"); await tick(2);
 ok(last().typeId === "mcrpg:sky_manta" && alive().join() === "sky_manta" && mana() <= 40, `the Sky Manta comes, and is paid for (${mana()})`);
 S.dismissAll(p); hold(STAFF, "use", ["summon_wolf"]); C.setRes(p, "summoner", 100); await tick(25); castAction(p, "use"); await tick(2);
