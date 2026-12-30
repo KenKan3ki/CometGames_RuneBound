@@ -40,7 +40,7 @@ function read(sub) {
 }
 newWorld(); const p = addPlayer("J"); p.onScreenDisplay = { setTitle() {}, setActionBar() {} }; await run(1); let hud;
 function be(cls, typeId, binds, { res = 1000, sneak = false, hold = 0, lvl = 50, owner } = {}) {
-  p.dp["mcrpg:prog"] = JSON.stringify({ [cls]: { lvl, xp: 0.5 * needFor(lvl) } }); p.dp["mcrpg:class"] = cls; p.isSneaking = sneak; st(p).hold = hold ? { start: system.currentTick - hold, typeId, shots: 0 } : null;
+  p.dp["mcrpg:prog"] = JSON.stringify({ [cls]: { lvl, xp: 0.5 * needFor(lvl) } }); p.dp["mcrpg:class"] = cls; p.isSneaking = sneak; st(p).hold = hold ? { start: system.currentTick - hold, typeId, shots: 0, full: 30 } : null;
   p.inv[0] = new ItemStack(typeId); const g = G.gearAt(p, "hand"); for (const a in binds) g.data.binds[a] = binds[a]; if (owner) { g.data.owner = owner; g.data.ownerName = "Alex"; }
   G.saveGear(p, { part: "hand", typeId }, g.data); C.setRes(p, cls, res, 1000); hud = H.buildHud(p); return read(hud.subtitle);
 }

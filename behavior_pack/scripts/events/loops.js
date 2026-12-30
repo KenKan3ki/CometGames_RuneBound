@@ -23,6 +23,7 @@ import { sealsAnswer } from "../engine/seals.js";
 import { tickSongs } from "../engine/songs.js";
 import { st } from "../engine/state.js";
 import { minionsOf, tickSummons } from "../engine/summons.js";
+import { keepTrophy } from "../engine/trophy.js";
 import { slowWear } from "../engine/wear.js";
 import { tickClick, tickHold } from "./right_click.js";
 
@@ -97,6 +98,7 @@ export function everySecond() {
       if (back && !s.bagFull) { s.bagFull = true; notify(player, "§eFree a slot in your bag: scrolls on your gear want to come back", 80); }   // once a visit
       rememberHolder(player, g);
       attempt("wear", () => slowWear(player, g));   // Everlast
+      attempt("trophy", () => keepTrophy(player, g));
     }
     if (!s.lowArmed) rearmLowHealth(player);
     if (healthShare(player) > 0.5) s.lowSafe = system.currentTick;   // Low health scrolls are ready again (charge.js)

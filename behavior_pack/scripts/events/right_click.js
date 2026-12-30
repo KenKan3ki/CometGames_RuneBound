@@ -8,7 +8,7 @@ import { canHold, isCasterWeapon, isClassWeapon } from "../engine/classes.js";
 import { equippedGear, gearAt, isBound, sealsOf } from "../engine/gear.js";
 import { tryImbue } from "../engine/imbue.js";
 import { SIGILS, useSigil } from "../engine/levels.js";
-import { bonusMana, getMana, maxMana, setBonusMana, setMana } from "../engine/mana.js";
+import { bonusMana, getMana, maxMana, sealProduct, setBonusMana, setMana } from "../engine/mana.js";
 import { notify } from "../engine/notify.js";
 import { fizz, refuse } from "../engine/refuse.js";
 import { heldType, isPlayer, takeHeld } from "../engine/player.js";
@@ -94,7 +94,8 @@ world.afterEvents.itemStartUse.subscribe(({ source: player, itemStack }) => {
   const sneak = s.tapPending?.sneak ?? player.isSneaking;
   s.tapPending = null;
   // done: nothing (more) happens until the button comes up. 0.20.0: the press that just sent a summon away is one.
-  s.hold = { start: now, sneak, typeId: itemStack.typeId, slowed: false, shots: 0, done: justSentAway(player) };
+  // full: Deep Breath fills it sooner. The arm's animation can't know that and keeps its 1.5 s
+  s.hold = { start: now, sneak, typeId: itemStack.typeId, slowed: false, shots: 0, full: Math.round(HOLD_FULL / sealProduct(s.seals, "holdMult")), done: justSentAway(player) };
 });
 const unslow = (player, h) => { if (h.slowed) { h.slowed = false; try { player.removeEffect("slowness"); } catch { /* none */ } } };
 /** A channel is full: fire the Hold chain, then rest and start over. If it couldn't be cast, wait for a new press. */
@@ -114,7 +115,7 @@ function endHold(player, complete) {
   const held = system.currentTick - h.start;
   unslow(player, h);
   if (h.plain || h.done) return;
-  if (held >= HOLD_FULL || (complete && !h.shots)) { fireHold(player, h); return; }
+  if (held >= h.full || (complete && !h.shots)) { fireHold(player, h); return; }
   if (h.shots && held < HOLD_THRESHOLD) return;   // let go after a cast: the end of the same press, not a click
   if (held < HOLD_THRESHOLD) { s.lastUse = -99999; rightClick(player, { typeId: h.typeId }, h.sneak); return; }
   fizz(player);
@@ -134,7 +135,7 @@ export function tickHold(player) {
   if (h.done) return;   // wait for the button to come up
   const held = now - h.start;
   if (h.plain) { if (held >= HOLD_FULL + HOLD_REST) repeatClick(player, h); return; }
-  if (held >= HOLD_FULL) { fireHold(player, h); return; }   // in case no event comes
+  if (held >= h.full) { fireHold(player, h); return; }   // in case no event comes
   if (held < HOLD_THRESHOLD) return;
   if (isCasterWeapon(h.typeId) && (!h.slowed || held % 10 === 0)) {
     try { player.addEffect("slowness", 20, { amplifier: 1, showParticles: false }); } catch { /* ignore */ }

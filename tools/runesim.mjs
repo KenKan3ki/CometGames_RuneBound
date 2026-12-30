@@ -43,7 +43,9 @@ class Ent {
     return true;
   }
   die(o = {}) { if (this.dead) return; this.dead = true; W.log.push([system.currentTick, this.name, "dies"]); emit("entityDie", { deadEntity: this, damageSource: { ...o } }); system.runTimeout(() => { this.isValid = false; }, W.corpse ?? 1); }
-  addEffect(n, t, o = {}) { W.log.push([system.currentTick, this.name, "fx", n, t, o.amplifier ?? 0]); this.fx[n] = { typeId: n, amplifier: o.amplifier ?? 0, duration: t, until: system.currentTick + t }; }
+  addEffect(n, t, o = {}) {
+    const ev = { entity: this, effectType: n, duration: t, cancel: false }; for (const [fn] of handlers.before_effectAdd ?? []) fn(ev); if (ev.cancel) return; t = ev.duration;   // at once, before it starts
+    W.log.push([system.currentTick, this.name, "fx", n, t, o.amplifier ?? 0]); this.fx[n] = { typeId: n, amplifier: o.amplifier ?? 0, duration: t, until: system.currentTick + t }; }
   getEffect(n) { const f = this.fx[n]; return f && f.until > system.currentTick ? f : undefined; }
   removeEffect(n) { delete this.fx[n]; }
   setOnFire(s) { W.log.push([system.currentTick, this.name, "fire", s]); }

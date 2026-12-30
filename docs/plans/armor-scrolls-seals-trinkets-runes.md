@@ -10,7 +10,7 @@ Runes fit a kind of skill, with three extra for each class, and trinkets should 
 | --- | --- | --- | --- |
 | Runes | 3 | 57, and 16 for later | Each rune fits a kind of skill (Shot, Area, Summon, Song...). 30 are general, and each class gets 3 of its own |
 | Trinkets | 15 | 12 | They hold 2 to 6 charges, fill slowly anywhere and fast in one kind of place. No cooldowns |
-| Seals | 18 | 23 | 5 to switch on, 9 for weapons, 5 for armor, 4 for any gear |
+| Seals | 41 | 0 | All in: the first 12 in 0.51.0, the other 23 in 0.65.0 |
 | Armor | 15 sets | 85 sets | 10 per class, each with a look, a recipe and a full set bonus |
 | Scrolls | 54 | 246 | 30 per class, with level, cost, trigger and kind |
 
@@ -29,7 +29,7 @@ I read “around 30 scrolls minimum” as 30 per class in all, counting the ones
 1. **The runes are built (0.22.0). The seal system is next.** Seals would take functions like runes do now. It’s code only, needs no art, and the 35 new seals plug into it.
 2. **Done:** the trinkets are on charges (0.49.0), and your five sets have a bonus (0.50.0).
 3. **The first five new scrolls of each class.** 50 scrolls, up to level 11, and only one needs a model (Caltrops). This is also when the armor triggers get their first scrolls.
-4. **Done: the first 12 seals** (0.51.0). Momentum, First Blood, Pin, Toll, Huntsman, Venom, Bramble, Soft Landing, Barbed, Evergreen, Everlast and Gleaner.
+4. **Done: all the seals.** The other 23 are in 0.65.0. The first 12 (0.51.0): Momentum, First Blood, Pin, Toll, Huntsman, Venom, Bramble, Soft Landing, Barbed, Evergreen, Everlast and Gleaner.
 5. **Two armor sets per class at a time.** They need the most art: 340 icons in all.
 
 The summoned creatures and everything marked Hard come last.
@@ -395,6 +395,8 @@ To keep “everything earned by exploring or smithing”, each trinket could tur
 **[John]** on December 29: a scroll does something, and a seal is always on or adds a power to your hits ("Yes, good split"). So the five armor seals that charged up and went off by themselves are Guard scrolls now: Rebuke, Last Light, Slipstream, Cinderproof and Gillstone. What they do is in [scroll-rework.md](scroll-rework.md).
 
 Here are 35 new seals, on top of the six you have (Fire, Frost, Storm, Water, Wind and Soulbound). None of them repeats a seal from SpellBook, so those 21 can still come back later.
+
+**All 35 are in: the last 23 since 0.65.0** ("For the seals, go with your pick", December 30). [notes/0.65.0.md](../notes/0.65.0.md) is right where it differs from the tables below.
 
 **[John]** These 12 come first, "Those 12 are good": Momentum, First Blood, Pin, Toll, Huntsman, Venom, Bramble, Soft Landing, Barbed, Evergreen, Everlast and Gleaner. In since 0.51.0, with a recipe like the first six: [notes/0.51.0.md](../notes/0.51.0.md) is right where it differs from the tables below. 23 are left.
 

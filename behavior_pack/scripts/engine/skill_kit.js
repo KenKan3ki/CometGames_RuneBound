@@ -1,10 +1,12 @@
 // Small building blocks the skills share since 0.26.0. They're part of ctx (api.js adds them), so a skill calls them as ctx.foe(4).
 import { ItemStack, system } from "@minecraft/server";
-import { getRes, inFrenzy, moreFrenzy, onHurtBy, resMax, startFrenzy } from "./classes.js";
+import { fillShare, getRes, inFrenzy, moreFrenzy, onHurtBy, resMax, startFrenzy } from "./classes.js";
 import { equippedGear } from "./gear.js";
 import { get } from "./registry.js";
 import { pocketOf } from "./pockets.js";
 import * as V from "./vec.js";
+import { topUp } from "./armor_sets.js";
+import { countTrophy, trophyKills } from "./trophy.js";
 import { st } from "./state.js";
 import { groundAt, open } from "./models.js";
 import { marksOf } from "./elements.js";
@@ -314,6 +316,17 @@ export const kit = {
     this.streak(V.up(e.location, 1), V.up(l.to.location, 1), "gold", { step: 0.35, size: 0.12 });
     this.rise(l.to.location, "holy", { count: 8, radius: 0.5, size: 0.12, life: 0.8 });
   },
+
+  // ---- 0.65.0, for seals
+  /** A share of your whole bar back, whatever your class. */
+  fillBar(share) { fillShare(this.player, share); },
+  /** An effect on yourself for a moment at a time: it never replaces a stronger or longer one. */
+  topUp(effect, ticks) { topUp(this.player, effect, ticks); },
+  /** On your way down, or just landed (the landing can be seen a tick or two before the hit). */
+  get falling() { const s = st(this.player); return s.airborne ? s.peakY - this.player.location.y > 0.3 : !!s.fell && this.now - s.fell.at <= 3; },
+  /** Trophy: the kills this weapon has counted, and one more (trophy.js). */
+  trophyKills() { return trophyKills(this.player); },
+  countTrophy() { return countTrophy(this.player); },
 
   // ---- 0.39.0
   /** The Barbarian's bar is full at once, and Frenzy starts. */

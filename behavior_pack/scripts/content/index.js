@@ -380,21 +380,44 @@ import widen from "./runes/widen.js";
 import zeal from "./runes/zeal.js";
 import barbed from "./seals/barbed.js";
 import bramble from "./seals/bramble.js";
+import breadth from "./seals/breadth.js";
+import conductor from "./seals/conductor.js";
+import dawn from "./seals/dawn.js";
+import deepBreath from "./seals/deep_breath.js";
+import dusk from "./seals/dusk.js";
 import evergreen from "./seals/evergreen.js";
 import everlast from "./seals/everlast.js";
 import fireSeal from "./seals/fire_seal.js";
 import firstBlood from "./seals/first_blood.js";
 import frostSeal from "./seals/frost_seal.js";
+import giantslayer from "./seals/giantslayer.js";
 import gleaner from "./seals/gleaner.js";
+import grudge from "./seals/grudge.js";
 import huntsman from "./seals/huntsman.js";
+import kinship from "./seals/kinship.js";
+import ledger from "./seals/ledger.js";
 import momentum from "./seals/momentum.js";
 import pin from "./seals/pin.js";
+import prism from "./seals/prism.js";
+import purity from "./seals/purity.js";
+import rampart from "./seals/rampart.js";
+import reaching from "./seals/reaching.js";
+import rhythm from "./seals/rhythm.js";
+import rift from "./seals/rift.js";
+import rupture from "./seals/rupture.js";
+import secondEdge from "./seals/second_edge.js";
+import shellback from "./seals/shellback.js";
+import slowBurn from "./seals/slow_burn.js";
 import softLanding from "./seals/soft_landing.js";
 import soulbound from "./seals/soulbound.js";
+import spillover from "./seals/spillover.js";
+import stone from "./seals/stone.js";
 import stormSeal from "./seals/storm_seal.js";
 import toll from "./seals/toll.js";
+import trophy from "./seals/trophy.js";
 import venom from "./seals/venom.js";
 import waterSeal from "./seals/water_seal.js";
+import wellspring from "./seals/wellspring.js";
 import windSeal from "./seals/wind_seal.js";
 
 export default [
@@ -779,20 +802,43 @@ export default [
   zeal,
   barbed,
   bramble,
+  breadth,
+  conductor,
+  dawn,
+  deepBreath,
+  dusk,
   evergreen,
   everlast,
   fireSeal,
   firstBlood,
   frostSeal,
+  giantslayer,
   gleaner,
+  grudge,
   huntsman,
+  kinship,
+  ledger,
   momentum,
   pin,
+  prism,
+  purity,
+  rampart,
+  reaching,
+  rhythm,
+  rift,
+  rupture,
+  secondEdge,
+  shellback,
+  slowBurn,
   softLanding,
   soulbound,
+  spillover,
+  stone,
   stormSeal,
   toll,
+  trophy,
   venom,
   waterSeal,
+  wellspring,
   windSeal,
 ];

@@ -21,6 +21,7 @@ import { notify } from "../engine/notify.js";
 import { mayHit } from "../engine/party.js";
 import { isPlayer } from "../engine/player.js";
 import { lowTrinkets } from "../engine/relics.js";
+import { answerNow } from "../engine/seal_hooks.js";
 import { onLowHealth, sealsAnswer, weaponHurt } from "../engine/seals.js";
 import { onNearbyDamage } from "../engine/songs.js";
 import { st } from "../engine/state.js";
@@ -97,6 +98,9 @@ world.afterEvents.projectileHitEntity.subscribe((ev) => { let hit; try { hit = e
 // ---- 0.20.0: the Necromancer's Risen Creeper: its fuse, and its bang (which breaks no blocks) ----
 world.afterEvents.dataDrivenEntityTrigger.subscribe(({ entity }) => creeperLit(entity), { entityTypes: [CREEPER], eventTypes: ["mcrpg:lit"] });
 world.beforeEvents.explosion.subscribe(creeperBang);
+
+// ---- 0.65.0: an effect is about to start on a player (Purity makes the bad ones shorter)
+world.beforeEvents.effectAdd.subscribe((ev) => { if (isPlayer(ev.entity)) attempt("effect seals", () => answerNow(ev.entity, "onEffect", ev)); });
 
 const alive = (p) => { try { return p.getComponent("minecraft:health").currentValue > 0; } catch { return false; } };
 // ---- Get hurt, and Low health ----

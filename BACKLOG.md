@@ -1,6 +1,6 @@
 # Runebound backlog
 
-Up to date for version 0.64.0. This is the only backlog: every session reads and changes it here.
+Up to date for version 0.65.0. This is the only backlog: every session reads and changes it here.
 
 **How to update it:** pull first, then move or edit the row in the same commit as the work. John decides the order, and nothing gets built from here until he says so. New ideas from him go under Next. Numbers in brackets are the version's note in `docs/notes/`.
 
@@ -9,7 +9,6 @@ Up to date for version 0.64.0. This is the only backlog: every session reads and
 | Item | What John asked for | What he needs to decide or do |
 | --- | --- | --- |
 | Armor sets | At least 10 sets for every class | Pick from the 85 new ones listed in [the content plan](docs/plans/armor-scrolls-seals-trinkets-runes.md#armor-sets). Two per class at a time, because each one needs a lot of drawing |
-| More seals | At least 30 new seals. 12 are in (0.51.0) | Pick from the other 23 listed in [the content plan](docs/plans/armor-scrolls-seals-trinkets-runes.md#seals). A seal is always on or adds a power to your hits. Five that went off by themselves are Guard scrolls now |
 | Trinket Pouch | One hotbar slot that holds three trinkets ("I like the pouch"). How it works and how to build it: [the content plan](docs/plans/armor-scrolls-seals-trinkets-runes.md#trinkets) | Try the pouch in the test pack and send a picture of its results page |
 | More trinkets | 15 are in the add-on, 12 more are planned | Pick which come next: [the content plan](docs/plans/armor-scrolls-seals-trinkets-runes.md#trinkets) |
 | Fishing | The seventh side skill | Try the fishing test pack in game and send a picture of its result page. Fishing stays off until then (0.30.0) |
@@ -19,12 +18,12 @@ Up to date for version 0.64.0. This is the only backlog: every session reads and
 
 | Item | What John asked for |
 | --- | --- |
-| Main and sub scrolls: show which is which | "Add it to the backlog" (Dec 30), after he asked if anything marks them. Not started. Today it's only words: "sub" behind the name in the Arcane Table, a line when you add one, and "As a sub" in the Grimoire. **Our idea:** in the table's circle, the main scroll's slot is bigger with a gold ring and the subs are smaller. Draw a picture for him before building it |
 | Star Compass: a needle that turns | "the compass doesnt move its needle like the normal compass". A needle that turns toward your bed is made. He tries it in the test pack first, then it goes in the add-on |
+| Texts from outside Runebound that start with a digit | **Found by us on December 30, John didn't ask for it. Not built.** They can break our screens. A `/title` countdown like "3" may hide the number and blank the character card, and another add-on's form called "1. Something" or an action bar like "10 coins" may do the same kind of thing. It matters for his own server. **Seen in game** only for form titles (his PS5, test pack 1.0.7), the rest is worked out. **Likely cause:** in `text - flag` the game reads a text that starts with a digit as a number. **Where:** `server_form.json` and `hud_screen.json` in `resource_pack/ui`. **A possible fix, not tried in Minecraft:** compare the start of the text with the flag, `('%.15s' * #title_text) = flag`, and keep our screens hidden until it matches. To try the countdown: `/title @s title 3` |
 
 ## Found in the audit (December 30, 2026)
 
-Nothing open. Every row about the add-on is fixed in 0.61.0 (three of them in 0.60.0): [docs/notes/0.61.0.md](docs/notes/0.61.0.md). The two about the mob, armor and item skill, which isn't in this repo, are in version 32 of that skill, from John's other session.
+Nothing open from the audit itself; a later find, texts that start with a digit, is under Next. Every row about the add-on is fixed in 0.61.0 (three of them in 0.60.0): [docs/notes/0.61.0.md](docs/notes/0.61.0.md). The two about the mob, armor and item skill, which isn't in this repo, are in version 32 of that skill, from John's other session.
 
 ## On hold
 
@@ -39,6 +38,8 @@ The tests pass for all of these, but only John can say if they work in Minecraft
 
 | Item | What John asked for | What to check |
 | --- | --- | --- |
+| Main and sub name tags | "For the arcane table, go with name tags": MAIN on a gold tag and SUB on a grey one, in the Arcane Table's circle (0.65.0). A scroll on its own, a Strike scroll and a song have no tag, our choice | If the tags read well on the phone and on the TV |
+| The other 23 seals | "For the seals, go with your pick": five imbue seals, twelve for weapons, five for armor and one for any gear, 41 in all, all craftable (0.65.0). The numbers and the items they cost are ours | If Deep Breath looks off (the skill goes off at 1.2 seconds, the arm still charges for 1.5), if Purity makes poison end sooner, if the weapon moves in your hand when Trophy writes its count, and if Rift pulls mobs in without them flying past you |
 | Enchantments on class weapons | "the weapons need to be enchantable like the vanguards hammer can have the same enchants as a mace" (0.64.0). Minecraft has no mace setting for custom items, so a hammer takes a sword's at the table, and Density, Breach and Wind Burst from a book: hold it and tap an anvil. The pitchfork takes a spear's, and casters' weapons a sword's, our choice | **First:** if the book goes on the hammer at the anvil, on the phone and the PS5. How high Wind Burst throws him, if Density V is too strong, if Breach does anything on a mob in armor, and if the table offers something for a wand |
 | Vanguard: Resolve from being close | "being hit gives more and you passively regen some when being close": 3 a second with a hostile mob within 5 blocks, and 15 for each heart lost, up from 10 (0.64.0). The numbers are ours | If the bar fills at the right speed, and if 5 blocks is right |
 | Summon count on the card | "there should be how many summons x/x you have active": the Necromancer has 3/4, the Summoner a paw and a number (0.64.0) | If he can read it on the TV and the phone |

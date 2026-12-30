@@ -18,7 +18,7 @@ import { CLASS, weaponClassOf } from "./classes.js";
 import { ARCANE_TABLE, CHARGES } from "./config.js";
 import { markSeen, noteFound } from "./found.js";
 import { actionsOf, allGear, equippedGear, gearName, putGear, sealsOf } from "./gear.js";
-import { fitsGear, idleSlots, kindRefusal, priceOf, subHere } from "./gear_edit.js";
+import { fitsGear, idleSlots, kindRefusal, mainSlot, priceOf, subHere } from "./gear_edit.js";
 import { glyphMode } from "./glyphs.js";
 import { newItem } from "./lore.js";
 import { refuse, renewed } from "./refuse.js";
@@ -35,7 +35,7 @@ const LAST_SCROLL = 35;
 
 // What a picture says, hidden in its name as colour codes (arcane_ui.py: tok). A digit and then a letter, so two codes side by side never make a third.
 const tok = (n) => `§${Math.floor(n / 6)}§${"abcdef"[n % 6]}`;
-export const T = { row: 0, worn: 5, bag: 9, more: 14, scroll: 15, open: 16, hidden: 17, locked: 18, none: 19, size: 20, idle: 23, act: 24, badge: 36, view: 42, on: 47, seals: 52, keys: 55 };
+export const T = { row: 0, worn: 5, bag: 9, more: 14, scroll: 15, open: 16, hidden: 17, locked: 18, none: 19, size: 20, idle: 23, act: 24, badge: 36, view: 42, on: 47, seals: 52, keys: 55, main: 56, sub: 57 };
 export const ACT = ["use", "use_sneak", "hit_mob", "hold", "draw", "draw_sneak", "arrow_hit", "bolt", "hurt", "land", "kill", "low_hp"];
 const BADGE = { ps: 0, xbox: 2, kb: 4 };   // then the use button, and one more for the hit button
 // The title's name also says all the screen has to know about the rows and the circle: which row is open (view), which ones there are (on), their triggers
@@ -210,7 +210,10 @@ function draw(box, s, player) {
   SLOT.rows.forEach((i, r) => put(box, s, i, BLANK, g && listOf(g, r) ? tok(T.row + r) : HIDE));   // only something to press
   for (let i = SLOT.scrolls; i <= LAST_SCROLL; i++) {
     const [r, p] = where(i), list = g && listOf(g, r), id = list?.[p];
-    if (id && !s.lifted.has(i)) put(box, s, i, typeIdOf(id), `${tok(T.scroll)}§r§${r}§r§${p}${r !== SEALS && idleSlots(list).has(p) ? tok(T.idle) : ""}§r§f${get(id).name}${r !== SEALS && subHere(list.slice(0, p), get(id)) ? "§7 · sub" : ""}`, () => newItem(typeIdOf(id)));
+    if (id && !s.lifted.has(i)) {
+      const sub = r !== SEALS && subHere(list.slice(0, p), get(id)), tag = r === SEALS ? "" : sub ? tok(T.sub) : mainSlot(list) === p ? tok(T.main) : "";   // the name tags
+      put(box, s, i, typeIdOf(id), `${tok(T.scroll)}§r§${r}§r§${p}${r !== SEALS && idleSlots(list).has(p) ? tok(T.idle) : ""}${tag}§r§f${get(id).name}${sub ? "§7 · sub" : ""}`, () => newItem(typeIdOf(id)));
+    }
     else clear(box, s, i);   // empty for real. A quick move may land in another trigger's row: arrive() puts it on the open one
   }
   // the title: a message, or the piece's name. Then the price

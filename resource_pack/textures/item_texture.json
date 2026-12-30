@@ -2263,6 +2263,75 @@
     },
     "mcrpg_sunbrand": {
       "textures": "textures/items/mcrpg_sunbrand"
+    },
+    "mcrpg_breadth": {
+      "textures": "textures/items/mcrpg_breadth"
+    },
+    "mcrpg_conductor": {
+      "textures": "textures/items/mcrpg_conductor"
+    },
+    "mcrpg_dawn": {
+      "textures": "textures/items/mcrpg_dawn"
+    },
+    "mcrpg_deep_breath": {
+      "textures": "textures/items/mcrpg_deep_breath"
+    },
+    "mcrpg_dusk": {
+      "textures": "textures/items/mcrpg_dusk"
+    },
+    "mcrpg_giantslayer": {
+      "textures": "textures/items/mcrpg_giantslayer"
+    },
+    "mcrpg_grudge": {
+      "textures": "textures/items/mcrpg_grudge"
+    },
+    "mcrpg_kinship": {
+      "textures": "textures/items/mcrpg_kinship"
+    },
+    "mcrpg_ledger": {
+      "textures": "textures/items/mcrpg_ledger"
+    },
+    "mcrpg_prism": {
+      "textures": "textures/items/mcrpg_prism"
+    },
+    "mcrpg_purity": {
+      "textures": "textures/items/mcrpg_purity"
+    },
+    "mcrpg_rampart": {
+      "textures": "textures/items/mcrpg_rampart"
+    },
+    "mcrpg_reaching": {
+      "textures": "textures/items/mcrpg_reaching"
+    },
+    "mcrpg_rhythm": {
+      "textures": "textures/items/mcrpg_rhythm"
+    },
+    "mcrpg_rift": {
+      "textures": "textures/items/mcrpg_rift"
+    },
+    "mcrpg_rupture": {
+      "textures": "textures/items/mcrpg_rupture"
+    },
+    "mcrpg_second_edge": {
+      "textures": "textures/items/mcrpg_second_edge"
+    },
+    "mcrpg_shellback": {
+      "textures": "textures/items/mcrpg_shellback"
+    },
+    "mcrpg_slow_burn": {
+      "textures": "textures/items/mcrpg_slow_burn"
+    },
+    "mcrpg_spillover": {
+      "textures": "textures/items/mcrpg_spillover"
+    },
+    "mcrpg_stone": {
+      "textures": "textures/items/mcrpg_stone"
+    },
+    "mcrpg_trophy": {
+      "textures": "textures/items/mcrpg_trophy"
+    },
+    "mcrpg_wellspring": {
+      "textures": "textures/items/mcrpg_wellspring"
     }
   }
 }

@@ -170,6 +170,7 @@ function castSteps(player, steps, seals, held, isHand, cls, { again = false, cha
   return run();
 
   function run() {
+    ctx.skill = get(steps[price.main ?? steps.findIndex((id) => get(id)?.type === "spell")]);
     runSeals(seals, "onCast", ctx);
     runChain(steps, ctx, seals, false, price.main).catch((e) => console.warn(`[spellbook] chain: ${e}`));
     runSeals(seals, "afterChain", {
@@ -338,6 +339,11 @@ function castSpell(def, ctx, mods, seals, echo, sub = false) {
   const runes = mods.filter((m) => runeFits(m, def));   // a rune that doesn't work on this skill does nothing (and cost nothing)
   const cast = { ctx, spell: def, power: ctx.power, dir: ctx.dir, angles: [0], homing: ctx.homing ?? 0, mod: { runes, memo: {}, sure: true, ...both(sub ? subMod(def) : {}, held ? chargedMod(def) : {}) }, twin: 0 };   // sure: its damage counts even right after your own swing or another hit (hits.js)
   for (const m of runes) { try { m.modify?.(cast); } catch (e) { console.warn(`[spellbook] rune ${m.id}: ${e}`); } }
+  // the Reaching and Breadth seals do what a small Far Reach and Widen would, on the skills those work on
+  for (const [seal, rune, key] of [["reachMult", "far_reach", "rangeMult"], ["areaMult", "widen", "areaMult"]]) {
+    const more = sealProduct(seals, seal);
+    if (more !== 1 && runeFits(get(rune), def)) cast.mod[key] = (cast.mod[key] ?? 1) * more;
+  }
   cast.mod.powerRatio = cast.power / (whole || 1);   // what the runes and being a sub do to the damage (arrows.js: real arrows)
   runes.forEach((r, k) => {                               // a spark in each rune's colour at your hand
     try { FX.burst(ctx.dim, V.add(ctx.origin, V.add(V.scale(ctx.dir, 0.9), { x: 0, y: -0.25 + k * 0.12, z: 0 })), FX.elementOf("gold"), { count: 5, speed: 1.2, size: 0.09, life: 0.4, color: r.spark ?? [1, 0.85, 0.4] }); } catch { /* unloaded */ }

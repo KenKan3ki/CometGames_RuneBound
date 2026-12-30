@@ -50,7 +50,8 @@ for d in new:
         r = load(os.path.join(BP, "recipes/fire_seal.json")); s = r["minecraft:recipe_shapeless"]
         s["description"]["identifier"] = f"mcrpg:recipe_{i}"; s["ingredients"] = [{"item": x} for x in d["recipe"]]; s["result"]["item"] = f"mcrpg:{i}"
         dump(os.path.join(BP, "recipes", f"{i}.json"), r)
-        words = lambda x, n: x.split(":")[1].replace("_", " ") if n == 1 else f"{n} {x.split(':')[1].replace('_', ' ')}s"
+        named = lambda x: {"noteblock": "note block", "frame": "item frame", "writable_book": "book and quill", "iron_block": "block of iron", "coal_block": "block of coal"}.get(x, x.replace("_", " "))
+        words = lambda x, n: named(x.split(":")[1]) if n == 1 else f"{n} {x.split(':')[1].replace('_', ' ')}s"
         texts[i] = " + ".join(words(x, n) for x, n in Counter(d["recipe"]).items())
 dump(tex_path, textures); dump(cat_path, catalog)
 open(rec_path, "w", encoding="utf-8").write(head + "export const RECIPES = " + json.dumps(texts, indent=1, ensure_ascii=False) + ";\n")

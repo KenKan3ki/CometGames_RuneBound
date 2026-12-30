@@ -14,7 +14,7 @@ from kitchen_ui import ALL, HOVER, ITEMS, TL, fill, panel, pic, see
 NS, TITLE, SLOTS = "mcrpg_arcane", "Arcane Table", 52
 MEDAL, SCROLLS, SEALS, ROWS, WORN, BAG, NAME, COST = 0, 1, 33, 36, 41, 45, 50, 51
 tok = lambda n: f"§{n // 6}§{'abcdef'[n % 6]}"
-T = dict(scroll=15, open=16, hidden=17, locked=18, none=19, size=20, idle=23, act=24, badge=36, more=14, view=42, on=47, seals=52, keys=55)
+T = dict(scroll=15, open=16, hidden=17, locked=18, none=19, size=20, idle=23, act=24, badge=36, more=14, view=42, on=47, seals=52, keys=55, main=56, sub=57)
 ACT = ["use", "use_sneak", "hit_mob", "hold", "draw", "draw_sneak", "arrow_hit", "bolt", "hurt", "land", "kill", "low_hp"]
 CAN = [("use", "draw", "bolt", "hurt"), ("use_sneak", "draw_sneak", "land"), ("hit_mob", "arrow_hit", "kill"), ("hold", "low_hp")]   # which triggers a row can be
 # each trigger's name, and what it's called with a mouse: triggerName() in engine/glyphs.js (t_table.mjs compares them)
@@ -36,7 +36,8 @@ def names(r, at, size, color, align="left", also=()):
 def on(name, index, *c): return K.at_slot(name, index, *c)
 def item(name, index, at, size, layer, **k):
     """A picture of what's in a slot, nothing to press."""
-    return on(name, index, {"item": box(at, (size, size), {"item_renderer@common.item_renderer": {"size": [size, size], "layer": layer}}, **{"$item_collection_name": "container_items", **k})})
+    return on(name, index, small(at, size, layer, **k))
+def small(at, size, layer=8, **k): return {"item": box(at, (size, size), {"item_renderer@common.item_renderer": {"size": [size, size], "layer": layer}}, **{"$item_collection_name": "container_items", **k})}
 def label(name, index, at, size, color, align="left", bindings=None, layer=6, **k):
     return on(name, index, {"text": {"type": "label", "text": "#hover_text", "size": list(size), "offset": list(at), **TL, "text_alignment": align, "color": color, "localize": False, "layer": layer, "bindings": bindings or [ITEMS, HOVER], **k}})
 def words(text, at, size, color, align="left"): return {"type": "label", "text": text, "size": list(size), "offset": list(at), **TL, "text_alignment": align, "color": color, "localize": False, "layer": 6}
@@ -63,9 +64,13 @@ def rows(o, p):
         c.append(on(f"row{r}", NAME, {"row": box((x, y), (w, h), *inside, bindings=lit(T["on"] + r))}))
         for k, n in enumerate((1, 2, 3) if r == 4 else (4, 6, 8)):
             first = SEALS if r == 4 else SCROLLS + 8 * r; beads = []
-            for j in range(n): at = (x + bx + bp * j, y + by); beads += [{f"bead{j}": pic(B + "bead", at, (bs, bs), 7)}, item(f"small{j}", first + j, at, bs, 8)]
+            for j in range(n): at = (x + bx + bp * j, y + by); beads += [{f"bead{j}": pic(B + "bead", at, (bs, bs), 7)}, on(f"small{j}", first + j, small(at, bs), *([{f"rim@{NS}.bead_main{p}": {"offset": [at[0] - 2, at[1] - 2]}}] if r != 4 else []))]
             c.append(on(f"beads{r}_{n}", NAME, {"beads": panel(ALL, *beads, bindings=lit(T["on"] + r, (T["seals"] if r == 4 else T["size"]) + k))}))
     return c
+def tags(at, s, p):
+    """MAIN with a gold rim on the first scroll, SUB on the ones behind it (codes main and sub, only while the row has both). On the slot's upper edge."""
+    y = at[1] - (5 if p else 4); mid = lambda w: at[0] + (s - w) // 2
+    return [{f"rim@{NS}.rim{p}": {"offset": list(at)}}, {f"main@{NS}.tag_main": {"offset": [mid(21), y]}}, {f"sub@{NS}.tag_sub": {"offset": [mid(18), y]}}]
 def circle(o, p):
     s = o["cell"] + 2; cx, cy = o["center"]; q, m, g = o["ring"], o["medal"], o["mid_size"]; mid = lambda z: (cx - z // 2, cy - z // 2); hx, hy = o["head"]; center = o.get("centered"); hw = 140 if center else 100
     c = [{"ring": pic(B + "ring", mid(q), (q, q), 2)}, {"medallion": pic(B + "medallion_big", mid(m), (m, m), 4)}, real("piece", "piece", MEDAL, mid(g), g, p)]
@@ -74,7 +79,7 @@ def circle(o, p):
         for k, n in enumerate((1, 2, 3) if r == 4 else (4, 6, 8)):
             first = SEALS if r == 4 else SCROLLS + 8 * r; places = []
             for j, at in enumerate(L.ring(n, cx, cy, o["radius"], s)):
-                places += [{f"socket{j}": pic(B + ("seal_socket" if r == 4 else "socket"), at, (s, s), 4)}, on(f"idle{j}", first + j, {"red": pic("textures/spell_ui/kitchen/lack", (at[0] + 2, at[1] + 2), (s - 4, s - 4), 15, alpha=0.45, bindings=lit(T["idle"]))}), real(f"place{j}", "place", first + j, at, s, p)]
+                places += [{f"socket{j}": pic(B + ("seal_socket" if r == 4 else "socket"), at, (s, s), 4)}, on(f"idle{j}", first + j, {"red": pic("textures/spell_ui/kitchen/lack", (at[0] + 2, at[1] + 2), (s - 4, s - 4), 15, alpha=0.45, bindings=lit(T["idle"]))}, *(tags(at, s, p) if r != 4 else [])), real(f"place{j}", "place", first + j, at, s, p)]
             c.append(on(f"circle{r}_{n}", NAME, {"places": panel(ALL, *places, bindings=lit(T["view"] + r, (T["seals"] if r == 4 else T["size"]) + k))}))
     x, y = o["cost"]; c.append(label("cost", COST, (x - (70 if center else 120), y), (140 if center else 120, 10), SOFT, "center" if center else "right"))
     x, y, w = o["bar"]
@@ -103,10 +108,11 @@ def build():
         {"dim": {"type": "image", "texture": "textures/ui/Black", "alpha": 0.4, "size": [s - 4, s - 4], "layer": 14, "bindings": lit(T["locked"])}}, {"lock": {"type": "image", "texture": "textures/ui/lock", "size": [8, 8], "offset": [-1, -1], "anchor_from": "bottom_right", "anchor_to": "bottom_right", "layer": 15, "bindings": lit(T["locked"])}},
         {f"press@{NS}.press_well": {"layer": 20}}, **{"$item_collection_name": "container_items", "bindings": dark(T["none"], T["hidden"])})
     def cell(base, s, it, coll, back): return {"size": [s, s], "$cell_image_size": [s, s], "$item_renderer_panel_size": [s, s], "$item_renderer_size": [it, it], "$item_collection_name": coll, "$background_images": back}
-    t, h = L.TV, L.PHONE; out = {"namespace": NS, "press_well": press(B + "sel_frame", True), "press_row": press(B + "entry_hover", False), "well": panel(ALL, {"pocket": fill(B + "pocket", 1)})}
+    t, h = L.TV, L.PHONE; out = {"namespace": NS, **{f"tag_{k}": pic(f"{B}tag_{k}", (0, 0), (w, 9), 25, bindings=lit(T[k])) for k, w in (("main", 21), ("sub", 18))}, "press_well": press(B + "sel_frame", True), "press_row": press(B + "entry_hover", False), "well": panel(ALL, {"pocket": fill(B + "pocket", 1)})}
     for o, p, base in ((t, "", "common.container_item"), (h, "_phone", "common.pocket_ui_container_item")):
         s, it = o["cell"], o["item"]; g = o["mid_size"]
-        out[f"pick{p}"] = pick(s, it)
+        out[f"pick{p}"] = pick(s, it); b = o["bead"][2] + 4
+        out[f"rim{p}"] = pic(f"{B}socket_main{p}", (0, 0), (s + 2, s + 2), 5, bindings=lit(T["main"])); out[f"bead_main{p}"] = pic(f"{B}bead_main{p}", (0, 0), (b, b), 9, bindings=lit(T["main"]))
         out[f"place{p}@{base}"] = {**cell(base, s + 2, it, "container_items", f"{K.NS}.picked"), "layer": 10}
         out[f"piece{p}@{base}"] = {**cell(base, g, g - 2 if not p else 28, "container_items", f"{K.NS}.picked"), "layer": 10}
         for n, coll in (("bag", "inventory_items"), ("bar", "hotbar_items")): out[f"{n}_item{p}@{base}"] = cell(base, s, it, coll, f"{NS}.well")

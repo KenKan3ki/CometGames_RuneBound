@@ -14,6 +14,7 @@
 import { system } from "@minecraft/server";
 import * as FX from "./fx.js";
 import { notify } from "./notify.js";
+import { answerNow } from "./seal_hooks.js";
 import { st } from "./state.js";
 import * as V from "./vec.js";
 
@@ -46,6 +47,7 @@ function show(ctx, e, label, el, sound) {
   if (sound) ctx.sound(sound, at, { volume: 0.7, pitch: 1.2 });
   notify(ctx.player, `§e${label}!`, 25);
   ctx.jobXp?.(2);   // a reaction is a Mage's job done well (and a Fighter with an imbue seal's)
+  answerNow(ctx.player, "onReaction", ctx, e, label);   // Conductor
 }
 const stun = (ctx, e, ticks) => { ctx.effect(e, "slowness", ticks, 255); ctx.effect(e, "weakness", ticks, 255); };
 

@@ -4,7 +4,7 @@ import { CLASS, RESOURCES, classOf, getRes, levelOf, resMax, resOf, weaponClassO
 import { SET_CLASS, bonusOf, piecesOf, setBonusText, setName } from "./armor_sets.js";
 import { units } from "./codex.js";
 import { equippedGear, sealsOf } from "./gear.js";
-import { chargeOf, imbueSealOf } from "./imbue.js";
+import { chargeOf, imbueSealOf, refillOf } from "./imbue.js";
 import { GATES, levelCap, masteryOf, openGates } from "./levels.js";
 import { sealProduct } from "./mana.js";
 import { SOULS_PER_DEATH } from "./necro.js";
@@ -79,7 +79,7 @@ export function longStats(player, cls) {
   for (const { set, worn } of sets.slice(0, seal ? 1 : 2)) out.push({ icon: `textures/items/${set}_chestplate`, name: `${setName(set)} set: ${worn === 4 ? "complete" : `${worn} of 4`}`,
     value: setBonusText(set).replace(/^./, (c) => c.toUpperCase()) });
   if (seal) {
-    const full = Math.floor(chargeOf(player, hand.id ?? hand.stack.typeId));
+    const full = Math.floor(chargeOf(player, hand.id ?? hand.stack.typeId, refillOf(hand.data)));
     out.push({ icon: iconPath(seal), name: get(seal).name, value: full >= 100 ? "Ready: look up + right-click" : `${full}% full` });
   }
   return out;

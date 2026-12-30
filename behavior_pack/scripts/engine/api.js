@@ -570,7 +570,7 @@ const Ctx = {
   model(name, at, o = {}) { return spawnModel(this.dim, name, at, o); },
   /**
    * Apply a spell's effects to one mob: { damage, cause?, burn, slow: [ticks, level], knock, up,
-   * effects: [[name, ticks, level]...], pull, vs(mob) }. damage is scaled like hurt(); vs gives a multiplier for one mob. knock pushes it along `dir`,
+   * effects: [[name, ticks, level]...], pull, vs(mob, ctx) }. damage is scaled like hurt(); vs gives a multiplier for one mob. knock pushes it along `dir`,
    * pull drags it toward the caster. `el` ("fire", "frost"...) sets the damage type.
    * Hit runes (Ignite, Venom, Chain...) and seals with onSpellHit add their effects here.
    * @this {SpellCtx & Record<string, any>}
@@ -583,7 +583,7 @@ const Ctx = {
     let dealt = 0;
     // the Frost Warden set: a Mage's frost skills hit harder and slow for longer (trigger: a skill, not a seal or a trinket)
     const cold = name === "frost" && this.cls === "mage" && !!this.trigger, longer = cold ? bonusOf(this.player, "mage", "slow", 0) : 0;
-    if (hits.damage) dealt = this.hurt(e, hits.damage * (hits.vs?.(e) ?? 1) * (cold ? bonusOf(this.player, "mage", "frost", 1) : 1), hits.cause && !m.element ? hits.cause : el.cause ?? "magic", name);
+    if (hits.damage) dealt = this.hurt(e, hits.damage * (hits.vs?.(e, this) ?? 1) * (cold ? bonusOf(this.player, "mage", "frost", 1) : 1), hits.cause && !m.element ? hits.cause : el.cause ?? "magic", name);
     if (!e.isValid) return dealt;
     if (hits.burn || m.ignite) this.burn(e, Math.max(hits.burn ?? 0, m.ignite ?? 0));
     if (hits.slow) this.effect(e, "slowness", hits.slow[0] + longer, hits.slow[1] ?? 0);

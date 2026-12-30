@@ -103,6 +103,7 @@ function parseGear(saved, typeId, part) {
     part, size, orphans, typeId, binds,
     owner: raw.owner, ownerName: raw.ownerName,
     seals: fix(raw.seals, size.seals, isSeal),
+    kills: raw.kills,   // 0.65.0: what a Trophy seal has counted (trophy.js); it stays when the seal comes off
     mace: takesMace(typeId) ? raw.mace : undefined,   // 0.64.0: { density: 3 } (mace.js)
   };
 }
@@ -142,7 +143,8 @@ export function writeGear(stack, data) {
   if (data.owner) { save.owner = data.owner; save.ownerName = data.ownerName; }
   if (data.orphans?.length) save.orphans = data.orphans;
   if (data.mace) save.mace = data.mace;
-  const empty = !hasMagic(data) && !save.orphans && !save.owner && !save.mace;
+  if (data.kills) save.kills = data.kills;
+  const empty = !hasMagic(data) && !save.orphans && !save.owner && !save.mace && !save.kills;
   stack.setDynamicProperty(GEAR, empty ? undefined : JSON.stringify(save, (k, v) => (v === null ? 0 : v)));
   if (!stack.getDynamicProperty(GEAR_ID)) stack.setDynamicProperty(GEAR_ID, `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`);
   stack.setLore(loreOf(data));
@@ -159,6 +161,7 @@ function loreOf(data) {
   const seals = data.seals.filter(Boolean).map((id) => get(id).name);
   if (seals.length) lines.push(cut(`§6Seals: §f${seals.join(", ")}`));
   if (data.mace) lines.push(cut(`§7${Object.entries(data.mace).map(([id, n]) => maceText(id, n)).join(", ")}`));
+  if (data.kills) lines.push(cut(`§7Trophy: ${data.kills} kill${data.kills > 1 ? "s" : ""}`));
   if (data.ownerName) lines.push(cut(`§8Bound to ${data.ownerName}`));
   return [...about, ...(about.length && lines.length ? ["§r "] : []), ...lines.slice(0, 10)].slice(0, MAX_LINES);
 }

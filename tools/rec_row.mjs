@@ -9,7 +9,7 @@ newWorld(); const p = addPlayer("J"); let bar; p.onScreenDisplay = { setTitle() 
 const out = []; await run(1);
 function be(name, cls, held, binds, { lvl = 12, res = 72, hp = 15, sneak = false, hold } = {}) {
   p.dp["mcrpg:prog"] = JSON.stringify({ [cls]: { lvl, xp: 0.6 * needFor(lvl) } }); p.dp["mcrpg:class"] = cls; p.hp = hp; p.isSneaking = sneak; bar = undefined;
-  const s = st(p); s.hold = hold ? { start: system.currentTick - hold, typeId: held, shots: 0 } : null;
+  const s = st(p); s.hold = hold ? { start: system.currentTick - hold, typeId: held, shots: 0, full: 30 } : null;
   p.inv[0] = new ItemStack(held); const g = G.gearAt(p, "hand");
   for (const [a, ids] of Object.entries(binds)) { if (!g.data.binds[a]) throw a; for (const i of ids) if (!get(i)) throw i; g.data.binds[a] = ids; }
   G.saveGear(p, { part: "hand", typeId: held }, g.data); C.setRes(p, cls, res, 1000);

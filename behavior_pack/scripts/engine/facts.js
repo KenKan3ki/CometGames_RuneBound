@@ -13,6 +13,7 @@ import { CLASS } from "./classes.js";
 import { costLabel, defUnits } from "./codex.js";
 import { KIND_NAME, TOOLS, actionLabel } from "./config.js";
 import { AMETHYST_MULT, BURST_GROWTH, HIT_GROWTH, HIT_REFILL, IMBUE_MOST, IMBUE_TICKS, KILL_TICKS, LAST, REFILL_TICKS } from "./imbue.js";
+import { get } from "./registry.js";
 import { SHAPE_NAME, runeCostText } from "./runes.js";
 import { MINIONS } from "./summons.js";
 
@@ -87,8 +88,13 @@ function sealFacts(def) {
   const time = (label, ticks, caption = undefined) => out.push({ label, value: `${ticks / 20} seconds`, ...(caption ? { cards: [{ icon: "time", value: `${ticks / 20} sec`, caption }] } : {}) });
   const strong = (label, n, caption, name = "") => out.push({ label, value: `${name}${hearts(n)}`, color: "c", cards: [{ icon: "damage", value: hearts(n), caption }] });
   if (def.imbue) {
-    strong("Each hit", def.hit.damage, "each hit");
-    strong("Every 4th hit", def.burst.damage, "4th hit", `${def.burst.name}, `);
+    if (def.mix) {
+      const span = (part) => { const n = def.mix.map((id) => get(id)[part].damage); return `${Math.min(...n) / 2} to ${hearts(Math.max(...n))}`; };
+      out.push({ label: "Each hit", value: `${span("hit")}, by element`, color: "c" }, { label: "Every 4th hit", value: `that element's burst, ${span("burst")}`, color: "c" });
+    } else {
+      strong("Each hit", def.hit.damage, "each hit");
+      strong("Every 4th hit", def.burst.damage, "4th hit", `${def.burst.name}, `);
+    }
     time("Lasts", IMBUE_TICKS, "lasts");
     time("Refills in", REFILL_TICKS);
     time("Near amethyst", REFILL_TICKS / AMETHYST_MULT);

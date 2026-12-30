@@ -300,10 +300,19 @@ export function onDealDamage(player, damage) {
   const r = resOf(id), s = st(player);
   s.lastCombat = system.currentTick;
   if (!r.perDamageDealt || inFrenzy(player)) return 0;
-  const max = resMax(player, id), before = getRes(player, id);
-  setRes(player, id, before + r.perDamageDealt * damage * barGain(player), max);
-  if (r.onFull === "frenzy" && before < max && getRes(player, id) >= max - 1e-6) startFrenzy(player);
+  fill(player, id, r.perDamageDealt * damage * barGain(player));
   return r.perDamageDealt * damage * barGain(player);
+}
+/** Add to the bar, and start what a full one starts. */
+function fill(player, id, n) {
+  const max = resMax(player, id), before = getRes(player, id);
+  setRes(player, id, before + n, max);
+  if (resOf(id).onFull === "frenzy" && before < max && getRes(player, id) >= max - 1e-6) startFrenzy(player);
+}
+/** A share of a whole bar, for any class (Conductor and Rhythm). Not in Frenzy: the bar only drains then. */
+export function fillShare(player, share) {
+  const id = classOf(player);
+  if (id && !inFrenzy(player)) fill(player, id, share * resMax(player, id));
 }
 /** Melee hit on a mob: classes that fill on hits gain here. */
 export function onHitMob(player) {

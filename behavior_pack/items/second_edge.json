@@ -1,0 +1,23 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "mcrpg:second_edge",
+      "menu_category": {
+        "category": "items",
+        "group": "mcrpg:itemGroup.name.runes_seals"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "mcrpg_second_edge"
+        }
+      },
+      "minecraft:display_name": {
+        "value": "Second Edge Seal"
+      },
+      "minecraft:max_stack_size": 16
+    }
+  }
+}

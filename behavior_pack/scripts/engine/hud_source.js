@@ -4,7 +4,7 @@
 // While holding a weapon with spells bound, all of them show beside the hotbar, one column for each trigger (0.25.0). The trigger you'd set
 // off now (right-click or overdraw, their crouched twins, or a skill being held) is framed in gold and its cost is drawn pale on the bar.
 import { system } from "@minecraft/server";
-import { HOLD_FULL, HOLD_THRESHOLD, MAX_MANA, heldCostMult, isBow, isCrossbow, toolOf } from "./config.js";
+import { HOLD_THRESHOLD, MAX_MANA, heldCostMult, isBow, isCrossbow, toolOf } from "./config.js";
 import { get } from "./registry.js";
 import { gearAt } from "./gear.js";
 import { sealProduct } from "./mana.js";
@@ -40,7 +40,7 @@ function holding(player) {
   const { hold: h, channel: ch } = st(player), now = system.currentTick;
   if (ch) return { round: ch.start, steps: tenths(now - ch.start, ch.end - ch.start), name: ch.label ?? "Charging" };
   if (!h || h.plain || h.done || now - h.start < HOLD_THRESHOLD) return undefined;
-  return { round: h.start, steps: tenths(now - h.start - HOLD_THRESHOLD, HOLD_FULL - HOLD_THRESHOLD), weapon: true };
+  return { round: h.start, steps: tenths(now - h.start - HOLD_THRESHOLD, h.full - HOLD_THRESHOLD), weapon: true };
 }
 /** Health for the card. Scripts can't read golden apple hearts, only that the effect is on. */
 function healthCard(player) {

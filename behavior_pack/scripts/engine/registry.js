@@ -3,7 +3,7 @@ import content from "../content/index.js";
 import { KIND_NAME, NAMESPACE, TOOLS } from "./config.js";
 
 /** The functions a seal can have (what each is for: seal_hooks.js). */
-const SEAL_HOOKS = ["onHit", "onImbueHit", "onSpellHit", "onKill", "extraDamage", "onHurt", "onFalling", "onLowHealth", "onTick", "onCast", "afterChain"];
+const SEAL_HOOKS = ["onHit", "onImbueHit", "onSpellHit", "onKill", "extraDamage", "onHurt", "onReaction", "onEffect", "onFalling", "onLowHealth", "onTick", "onCast", "afterChain"];
 const byId = new Map();
 
 for (const def of content) {
@@ -40,7 +40,7 @@ export function validate(def) {
   }
   if (def.type === "seal") {
     if (def.goesOn && !["weapon", "armor"].includes(def.goesOn)) p.push('goesOn must be "weapon" or "armor"');
-    if (def.imbue && !(def.hit?.damage > 0 && def.burst?.damage > 0 && def.burst.look)) p.push("imbue seals need a hit and a burst");
+    if (def.imbue && !def.mix && !(def.hit?.damage > 0 && def.burst?.damage > 0 && def.burst.look)) p.push("imbue seals need a hit and a burst");
     for (const k of Object.keys(def)) if (typeof def[k] === "function" && !SEAL_HOOKS.includes(k)) p.push(`seals have no ${k}()`);   // a typo would never run
   }
   return p;

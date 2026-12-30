@@ -207,6 +207,15 @@ for (const cls of C.CLASSES.filter((c) => c.ready)) {
 }
 console.log(`${moves} random moves counted`);
 
+// ---- 0.65.0: the MAIN and SUB name tags, on a button and on armor; a scroll alone, a Strike scroll, a song or another class's gets none
+{ const p = fresh("mage", { 0: it(STAFF), 9: S("fireball"), 10: S("frost_nova"), 11: S("blizzard"), 12: S("homing"), 13: S("arcane_shield"), 14: S("frost_armor"), 15: S("storm_seal") }, { Chest: it("mcrpg:runecaster_chestplate") }); use(p);
+  const add = (id) => quickIn(p, p.inv.findIndex((s) => s?.typeId === typeIdOf(id))), tags = (r = 0) => [...Array(8).keys()].map((k) => (says(at(r, k), T.main) ? "M" : says(at(r, k), T.sub) ? "s" : "-")).join("");
+  add("homing"); add("fireball"); ok(tags() === "--------", `one scroll on its own: no tag (${tags()})`); add("frost_nova"); ok(tags() === "-Ms-----", `a second one: main and sub (${tags()})`); add("blizzard"); ok(tags() === "-Mss----", `and a third (${tags()})`);
+  quick(p, at(0, 1)); ok(tags() === "--Ms----", `the main one taken out: the next is the main one (${tags()})`); add("storm_seal"); press(p, T.row + 4); ok(tags(SEALS).startsWith("---"), "seals have none");
+  press(p, T.worn + 1); add("arcane_shield"); add("frost_armor"); ok(tags() === "Ms------", `armor too (${tags()})`); ok(box.every((s) => !s?.nameTag || s.nameTag.startsWith("§")), "no name starts with a digit: the game's screens would read it as a number (seen on John's PS5, Dec 30)");
+  const q = fresh("barbarian", { 0: it("minecraft:iron_axe"), 9: S("rend"), 10: S("bone_crack") }); use(q); press(q, T.row + 2); quickIn(q, 9); quickIn(q, 10); ok([0, 1].every((k) => box[at(2, k)] && !says(at(2, k), T.main) && !says(at(2, k), T.sub)), "Strike scrolls have none");
+  const b = fresh("bard", { 0: it("mcrpg:guitar"), 9: S("song_of_valor"), 10: S("song_of_haste") }); use(b); quickIn(b, 9); quickIn(b, 10); ok([0, 1].every((k) => box[at(0, k)] && !says(at(0, k), T.main) && !says(at(0, k), T.sub)), "nor songs"); }
+
 // ---- the files
 const walk2 = (c, see) => { if (Array.isArray(c)) c.forEach((x) => walk2(x, see)); else if (c && typeof c === "object") { see(c); Object.values(c).forEach((v) => walk2(v, see)); } };
 const src = `${process.env.RB_ITEMS}/../..`, { GEAR_NAMES } = await import("./s/engine/gear_names.js"), lang = fs.readFileSync(`${src}/resource_pack/texts/en_US.lang`, "utf8");
@@ -224,6 +233,6 @@ if (fs.existsSync(f)) {
   // the rows' names are written in the screen: the same as the script's
   for (const a of A.ACT) for (const mode of ["ps", "kb"]) { const label = []; walk2(ui, (c) => { if (c.type === "label" && JSON.stringify(c.bindings ?? "").includes(tok(T.act + A.ACT.indexOf(a)))) label.push(c.text); }); ok(label.includes(shown(a, mode)) && label.every((x) => x === shown(a, "ps") || x === shown(a, "kb")), `${a} is called ${shown(a, mode)} (${[...new Set(label)]})`); }
   const all = JSON.stringify(ui); for (const t of new Set([...all.matchAll(/"(textures\/(?:spell_ui|spellbook)[^"]+)"/g)].map((m) => m[1]))) ok(fs.existsSync(`${src}/resource_pack/${t}.png`), `picture ${t}`);
-  for (const [k, n] of [["open", T.open], ["hidden", T.hidden], ["none", T.none], ["locked", T.locked], ["idle", T.idle], ["more", T.more], ["keys", T.keys], ...range5.flatMap((r) => [[`row ${r} open`, T.view + r], [`row ${r}`, T.on + r]]), ...[0, 1, 2].flatMap((k) => [[`size ${k}`, T.size + k], [`seals ${k}`, T.seals + k]]), ...A.ACT.map((a, i) => [a, T.act + i])]) ok(all.includes(tok(n)), `the screen knows the code for ${k}`);
+  for (const [k, n] of [["open", T.open], ["hidden", T.hidden], ["none", T.none], ["locked", T.locked], ["idle", T.idle], ["more", T.more], ["keys", T.keys], ["main", T.main], ["sub", T.sub], ...range5.flatMap((r) => [[`row ${r} open`, T.view + r], [`row ${r}`, T.on + r]]), ...[0, 1, 2].flatMap((k) => [[`size ${k}`, T.size + k], [`seals ${k}`, T.seals + k]]), ...A.ACT.map((a, i) => [a, T.act + i])]) ok(all.includes(tok(n)), `the screen knows the code for ${k}`);
 } else ok(false, "ui/arcane_table.json is missing");
 console.log(bad ? `${bad} BAD` : "all passed"); process.exit(bad ? 1 : 0);

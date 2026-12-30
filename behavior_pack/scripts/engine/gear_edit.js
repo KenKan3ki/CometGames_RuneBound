@@ -36,6 +36,8 @@ export function kindRefusal(def, data, action) {
 
 /** Is this scroll a sub behind these slots? */
 export const subHere = (before, def) => def?.type === "spell" && before.some((id) => id && isSub(def, get(id)));
+/** Which slot holds a row's main scroll, if it has a sub (a scroll on its own is neither): the first with a sub behind it. -1: none. */
+export const mainSlot = (slots) => slots.findIndex((id, i) => id && slots.some((x, k) => k > i && x && isSub(get(x), get(id))));
 /** Which slots hold a rune that changes nothing there (it costs nothing either): the wrong kind of skill after it, or none. */
 export function idleSlots(slots) {
   const out = new Set(); let mods = [];

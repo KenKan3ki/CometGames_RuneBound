@@ -7,7 +7,7 @@ const { castAction } = await import("./s/engine/cast.js"), { st } = await import
 let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log("FAIL", m); } else console.log("ok  ", m); };
 const near = (a, b, e = 0.05) => Math.abs(a - b) <= e, r1 = (n) => +n.toFixed(1);
 const WEAPON = { mage: "mcrpg:wand", fighter: "minecraft:iron_sword", vanguard: "minecraft:mace", barbarian: "minecraft:iron_axe", rogue: "mcrpg:dagger", cleric: "mcrpg:sceptre", bard: "mcrpg:guitar", summoner: "mcrpg:summoning_staff", necromancer: "mcrpg:scythe", ranger: "minecraft:bow" };
-const SEALS = all().filter((d) => d.imbue).map((d) => d.id);
+const SEALS = all().filter((d) => d.imbue).map((d) => d.id), FIXED = SEALS.filter((id) => !get(id).mix);   // Prism borrows the hits and bursts of five others: t_seals23.mjs
 let nth = 0, p, W;
 async function start(cls, seal, { level = 1, binds = {}, on = true, owner } = {}) {
   W = newWorld({ wall: 400 }); p = addPlayer(`i${++nth}`); p.dp["mcrpg:class"] = cls; p.dp["mcrpg:prog"] = JSON.stringify({ [cls]: { lvl: level, xp: 0 } }); p.dp["mcrpg:started"] = true;
@@ -27,14 +27,14 @@ if (process.env.BALANCE) { // damage in 60 seconds, two swings a second (or one:
   for (const [level, dmg, hp] of [[1, 6, 20], [20, 7, 28], [50, 8, 52]]) for (const mobs of [1, 3]) { const plain = await minute(null, level, dmg, mobs), out = []; for (const id of SEALS) out.push(`${id} +${Math.round(await minute(id, level, dmg, mobs) - plain)}`); console.log(`level ${level}, ${mobs} mob(s) of ${hp}: plain ${plain}; ${out.join(", ")}`); }
   process.exit(0);
 }
-ok(SEALS.length === 7, `seven imbue seals: ${SEALS.join(", ")}`);
+ok(SEALS.length === 12, `twelve imbue seals: ${SEALS.join(", ")}`);
 // ---- each seal: three hits, then the burst, at level 1 and 50
-for (const id of SEALS) {
+for (const id of FIXED) {
   const { hit, burst } = get(id), got = [];
   for (const level of [1, 50]) {
     await start("fighter", id, { level }); const a = mob(), b = mob(1.5, 3), far = mob(0, 14), cow = mob(-1, 2, { type: "minecraft:cow", families: ["cow", "mob"] });
     for (let k = 0; k < 3; k++) await swing(a);
-    const three = lost(a) - 18; ok(near(three, 3 * hit.damage * (level === 1 ? 1 : 1.5)) && lost(b) === 0, `${id} level ${level}: a hit adds ${r1(three / 3)}, nothing next to it yet`);
+    const three = lost(a) - 18, holy = id === "dawn" ? 2 : 1; ok(near(three, 3 * hit.damage * holy * (level === 1 ? 1 : 1.5)) && lost(b) === 0, `${id} level ${level}: a hit adds ${r1(three / 3)}, nothing next to it yet`);
     p.hp = 10; await swing(a); await run(50);
     got.push(lost(b)); ok(lost(b) >= burst.damage * (level === 1 ? 1 : 2.5) - 0.05 && lost(a) - 18 > three + burst.damage, `${id} level ${level}: the 4th hit's ${burst.name} does ${r1(lost(b))} to the mob beside it`);
     ok(lost(far) === 0 && lost(cow) === 0, `${id}: nothing to a mob far off, or a cow you never hit`);

@@ -25,7 +25,7 @@ async function be(name, cls, { lvl = 12, xp = 0.6, hp = 15, res, boost = false, 
     g.data.binds[cls === "ranger" ? "draw" : "use"] = [use]; if (held) g.data.binds.hold = [held];
     G.saveGear(p, { part: "hand", typeId: HELD[cls] }, g.data);
   }
-  if (hold) s.hold = { start: system.currentTick - hold, typeId: HELD[cls], shots: 0 };
+  if (hold) s.hold = { start: system.currentTick - hold, typeId: HELD[cls], shots: 0, full: 30 };
   bar = []; const h = H.buildHud(p); title = h.title; sub = h.subtitle;
   if (h.hold) N.nameHold(p, h.hold.name);
   say?.();
@@ -123,7 +123,7 @@ N.aim(p, "§aSkill shot ready", 40); N.notify(p, "§a+5 XP"); await run(20); ok(
 N.notify(p, "§a+9 XP"); ok(at() === "!:l§a+9 XP", "the same news with a new number takes the old line's place");
 await run(70); N.notify(p, "§bYou are home"); ok(at() === "!:l§bYou are home", "old lines are gone after 3 seconds");
 bar = []; N.aim(p, "§aSkill shot ready", 30); await run(20); ok(at() === "!:h§aSkill shot ready", "a word under the crosshair"); await run(16); ok(at() === "!:", "and it's taken away when its time is up");
-await run(60); bar = []; s.hold = { start: system.currentTick, typeId: HELD.mage, shots: 0 }; await run(14); ok(at() === "!:hMeteor" && title.includes("{hold}|"), "holding shows the name and the bar"); s.hold = null; await run(6); ok(at() === "!:" && !title.includes("{hold}"), "letting go takes both away");
+await run(60); bar = []; s.hold = { start: system.currentTick, typeId: HELD.mage, shots: 0, full: 30 }; await run(14); ok(at() === "!:hMeteor" && title.includes("{hold}|"), "holding shows the name and the bar"); s.hold = null; await run(6); ok(at() === "!:" && !title.includes("{hold}"), "letting go takes both away");
 let sent = 0; p.onScreenDisplay.setTitle = () => { sent++; }; p.hp = 11; await run(2); ok(sent >= 1, "a hit shows within a tenth of a second"); C.RESOURCES.mana.perSec = 0; sent = 0; await run(80); ok(sent <= 3, `standing still sends little (${sent} in 4 seconds)`);
 if (process.argv[2]) fs.writeFileSync(process.argv[2], JSON.stringify(states.filter((x) => x.name !== "-"), null, 1));
 console.log(bad ? `${bad} FAILED` : "all passed"); process.exit(bad ? 1 : 0);

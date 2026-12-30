@@ -14,6 +14,7 @@
 import { ItemStack, system } from "@minecraft/server";
 import { CLASS, classOf, progressOf } from "./classes.js";
 import { stageAt } from "./helper_growth.js";
+import { sealProduct } from "./mana.js";
 import { notify } from "./notify.js";
 import { refuse } from "./refuse.js";
 import { st } from "./state.js";
@@ -87,6 +88,7 @@ export function xpShare(player, id = classOf(player)) {
  */
 export function addXp(player, amount, why = "", id = classOf(player)) {
   if (!id || !(amount > 0) || !player?.isValid) return 0;
+  amount *= sealProduct(st(player).seals, "xpMult");   // Ledger
   const pr = classProgress(player, id), cap = levelCap(player);
   const before = pr.xp;
   learned(player);   // what they know before this level, so a world from before 0.30 starts right
