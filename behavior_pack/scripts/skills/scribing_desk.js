@@ -17,7 +17,7 @@ import { newItem } from "../engine/lore.js";
 import { renewed } from "../engine/refuse.js";
 import { typeIdOf } from "../engine/registry.js";
 import { handOver } from "../food/eating.js";
-import { isGhost } from "../food/counter.js";
+import { hopperStops, isGhost, noPictures } from "../food/counter.js";
 import { INK, PARCHMENT, bagOf, nameOf as itemName, plain } from "./desk.js";
 import { MOST, WORN, defOf, isScroll, matching, missing, nameOf, partsOf, perkOf, scrollsIn, started, timesOf, typeOf } from "./desk_recipes.js";
 import { learned } from "./learn.js";
@@ -63,7 +63,9 @@ function inside(box) {
 export function tickDesk(block) {
   const box = boxOf(block);
   if (!box) return;
-  const s = stateOf(block), who = watcher(block, s);
+  const s = stateOf(block);
+  if (noPictures(block, box, s, PICTURES)) return;
+  const who = watcher(block, s);
   if (!who) return;
   tidy(box, who);
   draw(box, s, who);
@@ -229,9 +231,11 @@ export function renew(block, player) {
   dimension.setBlockType(location, SCRIBING_DESK);
   renewed(player, block, () => boxOf(dimension.getBlock(location)));
 }
-world.beforeEvents.playerInteractWithBlock.subscribe(({ block, player, isFirstEvent }) => {
+world.beforeEvents.playerInteractWithBlock.subscribe((ev) => {
+  const { block, player, isFirstEvent } = ev;
   if (block.typeId !== SCRIBING_DESK) { using.delete(player.id); return; }   // a picture from another block's screen isn't for this desk
   if (!boxOf(block)) { if (isFirstEvent !== false) system.run(() => attempt("scribing desk", () => renew(block, player))); return; }
+  if (hopperStops(ev)) return;
   const s = stateOf(block);
   if (s.who !== player.id) s.pin = undefined;
   Object.assign(s, { who: player.id, open: undefined, list: undefined });

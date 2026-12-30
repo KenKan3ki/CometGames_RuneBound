@@ -2,7 +2,7 @@
 import { EquipmentSlot, system, world } from "@minecraft/server";
 import { attempt } from "../engine/attempt.js";
 import { newItem } from "../engine/lore.js";
-import { isPlayer, takeHeld } from "../engine/player.js";
+import { isPlayer, mayBuild, takeHeld } from "../engine/player.js";
 import { tell } from "./signals.js";
 
 /** seeds: what you plant. biomes: where breaking grass can drop it. wet: only grows on wet farmland. A new crop is one line here and one in tools/food/install.py. */
@@ -33,7 +33,7 @@ export const Crop = {
     if (Math.random() < (wet ? WET : DRY)) grow(block, 1);
   },
   onPlayerInteract({ block, dimension, player }) {
-    if (!isPlayer(player) || block.permutation.getState(GROWTH) >= RIPE) return;
+    if (!isPlayer(player) || !mayBuild(player) || block.permutation.getState(GROWTH) >= RIPE) return;
     if (player.getComponent("minecraft:equippable")?.getEquipment(EquipmentSlot.Mainhand)?.typeId !== "minecraft:bone_meal") return;
     if (!creative(player) && !takeHeld(player, "minecraft:bone_meal")) return;
     grow(block, Math.random() < 0.5 ? 1 : 2);

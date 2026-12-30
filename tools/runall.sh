@@ -2,6 +2,7 @@
 # Every t_*.mjs at once (the two longest first), each in its own scratch folder. Prints only what failed, and ends with exit code 1 if anything did: pack.py goes by that.
 cd "$(dirname "$0")" || exit 1; mkdir -p /tmp/bt; r=0
 printf '%s\n' t_runes.mjs t_spells.mjs t_*.mjs | awk '!s[$0]++' | xargs -P 8 -I{} sh -c 'RB_TMP=/tmp/bt/{}.d timeout 110 sh run_node.sh {} > /tmp/bt/{}.log 2>&1 && ! grep -qE "^FAIL|^[1-9][0-9]* FAILED" /tmp/bt/{}.log || { echo "FAILED {} (/tmp/bt/{}.log)"; exit 1; }' || r=1
+sh replay.sh ../behavior_pack/scripts /tmp/bt/replay.txt 3 > /tmp/bt/replay.log 2>&1 && ! grep -q THROWN /tmp/bt/replay.txt || { echo "FAILED replay.sh (/tmp/bt/replay.log, THROWN in /tmp/bt/replay.txt)"; r=1; }   # one random game, so the tool keeps working
 sh mobs/run.sh > /tmp/bt/mobs.log 2>&1 || { echo "FAILED mobs/run.sh (/tmp/bt/mobs.log)"; r=1; }
 python3 check_vars.py ../resource_pack > /tmp/bt/check_vars.log 2>&1 || { echo "FAILED check_vars.py (/tmp/bt/check_vars.log)"; r=1; }
 python3 -I check_smooth_keys.py ../resource_pack > /tmp/bt/check_smooth.log 2>&1 || { echo "FAILED check_smooth_keys.py (/tmp/bt/check_smooth.log)"; r=1; }

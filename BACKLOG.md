@@ -112,7 +112,6 @@ From the design plan in [docs/plans/classes-design-and-research.md](docs/plans/c
 
 - Offered, no answer from John yet: a wolf for the Ranger, recipes for the Washi and Atlas tools (the armor has them since 0.50.0), and HUD extras like minion health or a level-up banner (0.24.0)
 - Xbox players have no button to switch the button pictures since the Arcane Table became a chest (0.45.0)
-- A hopper under the Kitchen Counter or Scribing Desk could pull out the pictures in their slots. Only the Arcane Table checks for one (0.45.0)
 - The Golden Sceptre's icon has three loose pixels that may float in the hand (0.16.0)
 - John's other session had its own 0.19.2. This add-on only got the scythe files from it, so any origami or relic fixes there still need comparing
 

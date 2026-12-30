@@ -14,7 +14,7 @@ import { ItemStack, system, world } from "@minecraft/server";
 import { attempt } from "../engine/attempt.js";
 import { GHOST } from "../engine/config.js";
 import { newItem } from "../engine/lore.js";
-import { renewed } from "../engine/refuse.js";
+import { refuse, renewed } from "../engine/refuse.js";
 import { gain, has } from "../skills/side.js";
 import { handOver } from "./eating.js";
 import { asFood, bagOf, DISHES, dishOf, knows, matching, missing, nameOf, timesOf } from "./kitchen.js";
@@ -40,6 +40,27 @@ const LEFT = { "minecraft:milk_bucket": "minecraft:bucket" };
 const NEAR = 7, BOWL = "minecraft:bowl";
 const BATCH = 4, SAVED = 0.25;   // Big Batch: up to 4 at once. Nothing Wasted: 1 time in 4, one ingredient isn't used
 export const isGhost = (stack) => stack?.typeId === BLANK || !!stack?.nameTag?.startsWith(GHOST);
+
+/** A hopper would carry pictures off. They're worth nothing in a bag, but a furnace or a dispenser wouldn't know. */
+export function hopperAt(block) {
+  const { dimension: d, location: l } = block;
+  try { if (d.getBlock({ x: l.x, y: l.y - 1, z: l.z })?.typeId === "minecraft:hopper") return true; } catch { /* unloaded */ }
+  try { return d.getEntities({ type: "minecraft:hopper_minecart", location: { x: l.x + 0.5, y: l.y - 0.5, z: l.z + 0.5 }, maxDistance: 1.5 }).length > 0; } catch { return false; }
+}
+/** The Kitchen Counter and the Scribing Desk, looked at every other tick: with a hopper under it there are no pictures. True: it has one. */
+export function noPictures(block, box, s, slots) {
+  if (s.odd = !s.odd) s.hopper = hopperAt(block);
+  if (s.hopper) { for (const i of slots) if (isGhost(box.getItem(i))) box.setItem(i, undefined); s.drawn = []; }
+  return s.hopper;
+}
+/** Before the game opens one of the two: not while a hopper is under it. A puff shows where. */
+export function hopperStops(ev) {
+  const { block, player } = ev, l = block.location;
+  if ((player.isSneaking && ev.itemStack) || !hopperAt(block)) return false;
+  ev.cancel = true;
+  if (ev.isFirstEvent !== false) system.run(() => refuse(player, "no", { x: l.x + 0.5, y: l.y - 0.5, z: l.z + 0.5 }));
+  return true;
+}
 
 const counters = new Map();   // "dimension x y z" -> { cook: player id, drawn: [text of each picture slot],
 //                             order: the dishes as they were sorted when you opened it, rest: the ones the button hides, pin: the dish you picked }
@@ -67,7 +88,9 @@ const batchOf = (player, dish, have) => (dish && player && knows(player, dish) ?
 export function tickCounter(block) {
   const box = boxOf(block);
   if (!box || box.size < SLOTS) return;   // a counter from before 0.66.0: renew() changes it when you use it
-  const s = stateOf(block), player = watcher(block, s);
+  const s = stateOf(block);
+  if (noPictures(block, box, s, SLOT.book)) return;
+  const player = watcher(block, s);
   if (!player) return;
   tidy(box, s, player);
   draw(box, s, player);
@@ -185,9 +208,11 @@ export function renew(block, player) {
   counters.delete(keyOf(block));
   renewed(player, block, () => (dimension.getBlock(location)?.getComponent("minecraft:inventory")?.container?.size ?? 0) >= SLOTS);
 }
-world.beforeEvents.playerInteractWithBlock.subscribe(({ block, player, isFirstEvent }) => {
+world.beforeEvents.playerInteractWithBlock.subscribe((ev) => {
+  const { block, player, isFirstEvent } = ev;
   if (block.typeId !== KITCHEN_COUNTER) { using.delete(player.id); return; }   // a picture from another block's screen isn't for this counter
   if ((block.getComponent("minecraft:inventory")?.container?.size ?? 0) < SLOTS) { if (isFirstEvent !== false) system.run(() => attempt("kitchen", () => renew(block, player))); return; }
+  if (hopperStops(ev)) return;
   const s = stateOf(block);
   if (s.cook !== player.id) s.pin = undefined;
   s.cook = player.id; s.order = undefined; using.set(player.id, block);

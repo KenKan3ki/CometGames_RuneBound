@@ -5,6 +5,9 @@ import { inventoryOf } from "./book.js";
 /** @returns {e is import("@minecraft/server").Player} */
 export const isPlayer = (e) => e?.typeId === "minecraft:player";
 
+/** May they change the world by hand? Not in adventure or spectator mode. */
+export const mayBuild = (player) => { try { return !/adventure|spectator/i.test(String(player.getGameMode())); } catch { return false; } };
+
 /** The id of the item in their hand, or undefined. */
 export function heldType(player) {
   try { return player.getComponent("minecraft:equippable")?.getEquipment(EquipmentSlot.Mainhand)?.typeId; } catch { return undefined; }

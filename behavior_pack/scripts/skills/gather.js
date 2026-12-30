@@ -2,6 +2,7 @@
 // A block a perk breaks gives the same drops, XP and tool wear as one you break yourself.
 import { BlockPermutation, EquipmentSlot, ItemStack, system, world } from "@minecraft/server";
 import { attempt } from "../engine/attempt.js";
+import { mayBuild } from "../engine/player.js";
 import { st } from "../engine/state.js";
 import { onFood } from "../food/signals.js";
 import { creative, gain, has, lucky, ready } from "./side.js";
@@ -235,7 +236,7 @@ function replant(player, block, crop, tool) {
 /** Right-click on a ripe plant. Returns true when it was picked, so nothing else happens with that click. */
 export function onUseCrop(player, block) {
   const crop = cropOf(block.typeId);
-  if (!crop || !ripe(crop, block.permutation) || !has(player, "replant")) return false;
+  if (!crop || !ripe(crop, block.permutation) || !has(player, "replant") || !mayBuild(player)) return false;
   const reach = has(player, "wide_harvest") ? 1 : 0, from = { ...block.location }, dimension = block.dimension;
   st(player).groundUseTick = system.currentTick;   // a wand in hand doesn't cast with this click
   system.run(() => attempt("replant", () => {
