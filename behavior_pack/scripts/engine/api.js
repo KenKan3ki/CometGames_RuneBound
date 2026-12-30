@@ -317,6 +317,7 @@ const Ctx = {
   /** Who a helping skill reaches: the one it's for, and with Shared Light the player nearest to them (or your nearest pet or minion). */
   /** @this {SpellCtx & Record<string, any>} */
   targets(who) {
+    if (this.mod?.sub && this.fromImpact) return [who, ...this.playersNear(this.center, 5).filter((p) => p.id !== who?.id)];   // a sub helps your party where it goes off too
     if (!this.mod?.shared || !who) return [who];
     const near = (list) => list.filter((p) => p?.isValid !== false && p.id !== who.id && V.dist(p.location, who.location) <= 12)
       .sort((a, b) => V.dist(a.location, who.location) - V.dist(b.location, who.location))[0];
@@ -557,8 +558,8 @@ const Ctx = {
     if (m.mark) this.mark(e);
     // Pull (rune): toward the middle of the skill (dir points away from it), in place of the skill's own knock
     if (m.pull) this.push(e, V.scale(V.norm(V.flat(dir)), -Math.min(1.4, 0.35 + Math.hypot(dir.x, dir.z) * 0.22)), 0.2);
-    const knock = m.pull ? 0 : (hits.knock ?? 0) + (m.force ?? 0);
-    if (knock || (hits.up && !m.pull)) { const f = V.flat(dir); this.push(e, V.scale(f, knock), Math.max(hits.up ?? 0, m.force ? 0.25 : 0)); }
+    const soft = m.sub ? 0.5 : 1, knock = m.pull ? 0 : (hits.knock ?? 0) * soft + (m.force ?? 0);   // a sub throws half as far
+    if (knock || (hits.up && !m.pull)) { const f = V.flat(dir); this.push(e, V.scale(f, knock), Math.max((hits.up ?? 0) * soft, m.force ? 0.25 : 0)); }
     const pull = hits.pull ?? 0;
     if (pull) this.push(e, V.scale(V.flat(V.sub(this.player.location, e.location)), Math.min(1.6, pull * 0.12)), 0.2);
     // Runebound phase 4: element marks and reactions (elements.js). A Fighter's hit is heavy (it shatters Frozen).
@@ -704,7 +705,7 @@ const Ctx = {
   notify(text) { notify(this.player, text); },
   /** Say why it did nothing, under the crosshair. */
   /** @this {SpellCtx & Record<string, any>} */
-  warn(text, ticks) { warn(this.player, text, ticks); },
+  warn(text, ticks) { if (!this.mod?.sub) warn(this.player, text, ticks); },   // a sub that finds nothing says nothing
 
   // ---- Timing ----
   /** @this {SpellCtx & Record<string, any>} */

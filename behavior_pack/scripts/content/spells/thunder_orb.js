@@ -18,7 +18,7 @@ export default {
     wand: {
       text: "The orb floats 16 blocks, about 5 blocks a second. It zaps every mob within 4 blocks of it twice a second, for 1 heart each time. It floats level, and up if you look up. At a wall it stops and hangs there.",
       cast(ctx) {
-        const { v } = ctx, look = ctx.aimed(ctx.reach(16)), dir = look.y > 0.3 ? v.norm(look) : v.flat(look), from = v.add(ctx.fromImpact ? v.up(ctx.center, 1) : v.up(ctx.origin, -0.3), v.scale(dir, 0.6)), far = Math.min(ctx.reach(16), ctx.wall(ctx.reach(16), from, dir)?.dist ?? 99), r = ctx.area(4), hit = ctx.sure().with({ chained: false }), l = ctx.landLater();
+        const { v } = ctx, look = ctx.aimed(ctx.reach(16)), dir = look.y > 0.3 ? v.norm(look) : v.flat(look), from = v.add(ctx.fromImpact ? v.add(v.up(ctx.center, 1), v.scale(dir, -3)) : v.up(ctx.origin, -0.3), v.scale(dir, 0.6)), far = Math.min(ctx.reach(16), ctx.wall(ctx.reach(16), from, dir)?.dist ?? 99), r = ctx.area(4), hit = ctx.sure().with({ chained: false }), l = ctx.landLater();
         const orb = ctx.model("crystal", from, { dir, scale: 1.5 }), steps = Math.round(ctx.reach(16) / 0.25);
         ctx.sound("item.trident.thunder", from, { volume: 0.5, pitch: 1.2 });
         for (let t = 0; t <= steps; t++) ctx.later(t, () => {

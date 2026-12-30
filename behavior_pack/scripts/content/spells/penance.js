@@ -9,7 +9,7 @@ export default {
   element: "holy",
   name: "Penance",
   description: "Light strikes the mob that hit you, wherever it stands. Undead take double. Best on Get hurt.",
-  level: 8,
+  level: 2,
   charge: 3,
   canCast: (ctx) => (ctx.trigger !== "hurt" || ctx.event?.by?.isValid ? undefined : "~nothing hit you: a fall, fire..."),
   icon: { art16: true, glyph: [], colors: ["#e6a817", "#d4372f"] },   // drawn in tools/scrolls_026.py

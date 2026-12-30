@@ -20,7 +20,7 @@ export default {
       cast(ctx) {
         const { v } = ctx, e = ctx.foe(ctx.reach(16), 0.85);
         if (!e) { ctx.warn("§7Look at a mob to strike it"); return undefined; }
-        const from = v.add(v.up(ctx.player.location, 1.2), v.scale(ctx.flatDir, 0.5));
+        const from = ctx.fromImpact ? v.up(ctx.center, 4) : v.add(v.up(ctx.player.location, 1.2), v.scale(ctx.flatDir, 0.5));
         ctx.sound("item.trident.thunder", from, { volume: 0.5, pitch: 1.5 });
         ctx.sound("ambient.weather.lightning.impact", e.location, { volume: 0.4, pitch: 1.6 });
         const strike = (a, b) => { ctx.zap(a, b); ctx.later(2, () => ctx.zap(a, b)); ctx.burst(b, "storm", { count: 14, speed: 4, size: 0.16, life: 0.35 }); };

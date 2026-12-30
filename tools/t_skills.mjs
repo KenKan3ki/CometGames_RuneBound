@@ -95,6 +95,12 @@ const spells = all().filter((d) => d.type === "spell");
   const lv = make({ "mcrpg:class": "mage", "mcrpg:started": true, "mcrpg:prog": JSON.stringify({ mage: { lvl: 9, xp: 0 } }) }); L.learned(lv); for (const g of LV.GATES) lv.props["mcrpg:gates"] = JSON.stringify(LV.GATES.map((x) => x.lvl)); LV.addXp(lv, LV.needFor(9) + LV.needFor(10) + 5, "", "mage"); ok(lv.has("mcrpg:water_jet") === 1 && lv.has("mcrpg:fireball") === 0 && !L.knows(lv, "fireball"), "Mage 9 to 11: Water Jet taught, Fireball not (it's hidden)");
   // a new player
   const nu = make(); L.learned(nu); C.setClass(nu, "rogue"); ok(L.teach(nu, "rogue").length === 1 && nu.has("mcrpg:shadow_strike") === 1, "a new Rogue starts with Shadow Strike, learned"); C.setClass(nu, "bard"); ok(L.teach(nu, "bard").length === 1 && nu.has("mcrpg:song_of_valor") === 1, "and a second class with its own first skill"); ok(L.teach(nu, "bard").length === 0, "once");
+  // a Cleric and a Necromancer start with a Strike and a skill for a button (0.54.0); one who chose before gets the second when they join
+  for (const [cls, one, two] of [["cleric", "smite", "mend"], ["necromancer", "soul_siphon", "raise_dead"]]) {
+    const n = make(), { __test: CS } = await import("./s/engine/class_screen.js"); CS.choose(n, cls); ok(n.has(`mcrpg:${one}`) === 1 && n.has(`mcrpg:${two}`) === 1 && get(one).kind === "strike" && ["active", "hybrid"].includes(get(two).kind) && n.said.at(-1).includes(get(two).name), `a new ${cls} starts with ${one} and ${two}`);
+    ok(spells.some((d) => d.cls === cls && d.level === 2), `and level 2 still teaches a ${cls} something`);
+    const o = make({ "mcrpg:class": cls, "mcrpg:started": true, "mcrpg:prog": JSON.stringify({ [cls]: { lvl: 1, xp: 0 } }), "mcrpg:learned": JSON.stringify([one]) }); L.catchUp(o); ok(o.has(`mcrpg:${two}`) === 1 && !o.has(`mcrpg:${one}`), "one from before gets it too");
+  }
   // a friend's scroll
   nu.give("mcrpg:meteor"); ok(!noteFound(nu).has("meteor"), "holding a scroll doesn't teach it"); ok(L.studyScroll(nu, "mcrpg:meteor") && L.knows(nu, "meteor") && nu.has("mcrpg:meteor") === 1 && nu.said.at(-1).includes("Mage level 9"), "right-click does, you keep it, and it says the level you need"); L.studyScroll(nu, "mcrpg:meteor"); ok(nu.has("mcrpg:meteor") === 1 && !L.studyScroll(nu, "mcrpg:empower") && !L.studyScroll(nu, "minecraft:stick"), "again: nothing changes; runes and other items aren't scrolls"); ok(noteFound(nu).has("meteor"), "it's in the Grimoire"); }
 // ---- Worn Scrolls

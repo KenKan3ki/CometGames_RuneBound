@@ -5,8 +5,8 @@ import { carriedItems, giveItem, takeItem } from "./book.js";
 import { weaponClassOf } from "./classes.js";
 import { loadGear, saveGear } from "./gear.js";
 import { get } from "./registry.js";
-import { CHARGES, KIND_NAME, MAX_STRIKES, actionLabel, kindGoes } from "./config.js";
-import { SHAPE_NAME, idleRunes, runeFits, runeForClass } from "./runes.js";
+import { CHARGES, KIND_NAME, MAX_SCROLLS, MAX_STRIKES, actionLabel, kindGoes } from "./config.js";
+import { SHAPE_NAME, idleRunes, isSub, runeFits, runeForClass } from "./runes.js";
 
 const isModifier = (def) => def?.type === "rune" && def.kind === "modifier";
 const isSkill = (id) => !!id && get(id)?.type === "spell";
@@ -25,7 +25,7 @@ export function fitsGear(def, data, action) {
 }
 
 const GOES = { active: "a button of your weapon", strike: "your weapon's hits", guard: "armor", hybrid: "a button of your weapon, or armor" };
-/** Why a scroll or rune can't go on this trigger, or undefined: its kind, a third Strike, or a rune you pay for in hearts where nothing is paid. */
+/** Why a scroll or rune can't go on this trigger, or undefined: its kind, a fifth scroll of a class with subs, a third Strike, or a rune you pay for in hearts where nothing is paid. */
 export function kindRefusal(def, data, action) {
   if (def.type === "rune") return def.costHealth && CHARGES[action] ? `${def.name} only works on a button` : undefined;
   if (def.type !== "spell") return undefined;
@@ -33,6 +33,7 @@ export function kindRefusal(def, data, action) {
     const hits = def.kind === "strike" && Object.keys(data.binds).find((a) => CHARGES[a] === "hits");
     return hits ? `${def.name} is a Strike scroll: pick ${actionLabel(hits)}` : `${KIND_NAME[def.kind]} scrolls go on ${GOES[def.kind]}`;
   }
+  if (data.binds[action].filter((id) => id && isSub(def, get(id))).length >= MAX_SCROLLS) return `${MAX_SCROLLS} scrolls at most here, one main and ${MAX_SCROLLS - 1} subs`;
   const strikes = def.kind === "strike" ? Object.values(data.binds).flat().filter((id) => id && get(id)?.kind === "strike").length : 0;
   return strikes >= MAX_STRIKES ? `${MAX_STRIKES} Strike scrolls at most on a weapon` : undefined;
 }
@@ -73,6 +74,7 @@ export function addItem(player, st, id) {
   const at = openSlots(b.data, st).findIndex((x) => !x), data = place(player, st, b, def, (d) => { openSlots(d, st)[at] = id; });
   if (!data) return;
   st.msg = `§5Placed ${def.name}.`;
+  if (def.type === "spell" && openSlots(data, st).slice(0, at).some((x) => x && isSub(def, get(x)))) st.msg = `§5Placed ${def.name} as a sub:§r half power, half price.`;
   const slots = openSlots(data, st);
   if (isModifier(def) && !slots.slice(at + 1).some(isSkill)) st.msg += " §8Add a skill after it.";
   const idle = def.type === "spell" ? idleRunes(slots.slice(0, at + 1)).filter((x) => x.skill === def) : [];

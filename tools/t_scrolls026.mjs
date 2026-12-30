@@ -14,7 +14,7 @@ const NEW = "ice_lance magic_missile gust frost_armor fireball headbutt blood_ta
 const ARMOR = "frost_armor blood_taste rough_landing sand_in_eyes brace crater blood_bond quick_tempo startle penance riposte bone_shield grave_hands".split(" ");
 ok(NEW.length === 50 && NEW.every((id) => reg.get(id)?.type === "spell"), "50 new skills load");
 for (const c of Object.keys(WEAPON)) { const l = NEW.map(reg.get).filter((d) => d.cls === c); if (l.length !== 5) ok(false, `${c}: ${l.length} new skills`); }
-ok(NEW.every((id) => LV[id] >= 3 && LV[id] <= 12), "all for levels 3 to 12");
+ok(NEW.every((id) => LV[id] >= 2 && LV[id] <= 12), "all for levels 2 to 12");
 ok(NEW.filter((id) => reg.get(id).kind === "guard").sort().join() === [...ARMOR].sort().join(), `${ARMOR.length} go on armor too`);
 const twin = {}; for (const d of reg.all()) if (d.recipe) { const k = [...d.recipe].sort().join(); (twin[k] ??= []).push(d.id); }
 ok(Object.values(twin).every((l) => l.length === 1), `no two scrolls, runes or seals share a recipe ${Object.values(twin).filter((l) => l.length > 1).join(" / ")}`);

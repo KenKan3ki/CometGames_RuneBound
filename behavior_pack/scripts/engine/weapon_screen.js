@@ -5,7 +5,7 @@
 import { carriedItems } from "./book.js";
 import { CLASS, classOf, resMax, weaponClassOf } from "./classes.js";
 import { units } from "./codex.js";
-import { BOOK_UI, CHARGES, KIND_NAME, kindGoes } from "./config.js";
+import { BOOK_UI, CHARGES, KIND_NAME, MAX_SCROLLS, kindGoes } from "./config.js";
 import { chargeText, needOf } from "./charge.js";
 import { listOf } from "./facts.js";
 import { BLANK, blank, buildForm, placeFocus } from "./forms.js";
@@ -18,7 +18,7 @@ import { tipText } from "./page_text.js";
 import { actionOf, dark, itemIcon, pic, ui } from "./pictures.js";
 import { RECIPES } from "./recipes.js";
 import { all, get } from "./registry.js";
-import { backIn, chainPrice, runeCostText, runeFits } from "./runes.js";
+import { backIn, chainPrice, isSub, runeCostText, runeFits } from "./runes.js";
 
 const U = BOOK_UI, W = BOOK_UI.wp;
 
@@ -76,12 +76,15 @@ function circle(cells, player, data, st, mode) {
   st.slotCount = Math.min(slots.length, ring.length);
   slots.slice(0, st.slotCount).forEach((id, i) => {
     const def = id && get(id);
-    const cost = !def || isSeals ? "" : def.type === "rune" ? (idle.has(i) ? "§4off" : runeBadge(def)) : CHARGES[st.view] ? String(needOf({ parts: [{ def, runes: [] }] }, st.view, player).n ?? "") : def.cost ? String(def.cost) : "";
+    const sub = subHere(slots.slice(0, i), def), own = (def?.cost ?? 0) / (sub ? 2 : 1);   // a sub's own half price
+    const cost = !def || isSeals ? "" : def.type === "rune" ? (idle.has(i) ? "§4off" : runeBadge(def)) : CHARGES[st.view] ? String(needOf({ parts: [{ def, runes: [], sub }] }, st.view, player).n ?? "") : own ? String(Math.ceil(own)) : "";
     cells[ring[i]] = { icon: id ? pic(id) : BLANK, text: cost, key: `s:${i}`, on: () => {
       if (openSlots(loadGear(player, st.ref)?.data ?? data, st)[i]) retrieve(player, st, i); else st.msg = "§8Empty. Press a scroll below to fill it.";
     } };
   });
 }
+/** Is this scroll a sub behind these slots? */
+export const subHere = (before, def) => def?.type === "spell" && before.some((id) => id && isSub(def, get(id)));
 /** Which slots hold a rune that changes nothing there (it costs nothing either): the wrong kind of skill after it, or none. */
 export function idleSlots(slots) {
   const out = new Set(); let mods = [];
@@ -136,7 +139,9 @@ function bag(cells, player, data, st) {
   const paged = carried.length > size, per = paged ? size - 1 : size;
   if (st.invOffset >= carried.length) st.invOffset = 0;
   cells[W.bagHead] = { text: `§5${st.view === "seals" ? "Your seals" : "Your bag"}${carried.length ? `§8 · ${carried.length}` : ""}` };
-  cells[W.msg] = { text: st.msg || (carried.length ? "§8Press one to add it." : "") };
+  const here = st.view === "seals" ? [] : openSlots(data, st).map((id) => id && get(id)).filter((d) => d?.type === "spell" && CLASS[d.cls]?.subs);
+  const hint = here.length && here.length < MAX_SCROLLS && !CHARGES[st.view] ? "§8Scrolls you add now are subs: half power, half price." : "§8Press one to add it.";
+  cells[W.msg] = { text: st.msg || (carried.length ? hint : "") };
   if (!carried.length) { cells[W.empty] = emptyCard(player, st, data); return; }
   for (const k of W.bag) cells[k] = { state: "dim", icon: BLANK };
   carried.slice(st.invOffset, st.invOffset + per).forEach(([id, count], k) => {

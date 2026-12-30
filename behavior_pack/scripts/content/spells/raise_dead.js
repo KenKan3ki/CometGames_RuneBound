@@ -9,7 +9,6 @@ export default {
   element: "shadow",
   name: "Raise Dead",
   description: "The last mob you or your risen killed gets back up and fights for you as what it was: a zombie, husk, skeleton, stray, spider, creeper and so on. Touch a risen with an empty hand to send it back.",
-  level: 2,
   cost: 3,
   icon: { art16: true, glyph: [], colors: ["#4a7f3c", "#58d2cc"] },
   recipe: ["minecraft:paper", "minecraft:bone", "minecraft:rotten_flesh"],

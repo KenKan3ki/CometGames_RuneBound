@@ -73,6 +73,8 @@ export const ACTIONS = [...HAND_ACTIONS, HOLD_ACTION, ...BOW_ACTIONS, ...CROSSBO
  */
 export const KIND_NAME = { active: "Active", strike: "Strike", guard: "Guard", hybrid: "Hybrid" };
 export const MAX_STRIKES = 2;
+/** Scrolls on one button or armor trigger, for a class whose later scrolls are subs (classes.js `subs`): one main and three subs. */
+export const MAX_SCROLLS = 4;
 /** The triggers that charge up in place of spending your bar, and what they count (engine/charge.js). */
 export const CHARGES = { hit_mob: "hits", arrow_hit: "hits", hurt: "hearts", kill: "kills", land: "rest", low_hp: "once" };
 const ON_ARMOR = new Set(ARMOR_ACTIONS.map((a) => a.id));

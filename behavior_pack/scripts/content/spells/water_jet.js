@@ -18,7 +18,7 @@ export default {
     wand: {
       text: "The mob you look at, up to 10 blocks away, takes 1.5 hearts, is pushed back and is Wet for 6 seconds. Fire on the mob, on you and on the ground in the way goes out.",
       cast(ctx) {
-        const { v } = ctx, far = ctx.reach(10), e = ctx.foe(far, 0.8), from = v.up(ctx.player.location, 1.3);
+        const { v } = ctx, far = ctx.reach(10), e = ctx.foe(far, 0.8), from = ctx.fromImpact ? ctx.origin : v.up(ctx.player.location, 1.3);
         const wall = ctx.wall(far), to = e ? v.up(e.location, 0.9) : ctx.forward(Math.min(far, wall?.dist ?? far)), d = v.sub(to, from), n = Math.max(2, Math.ceil(v.len(d) / 0.45));
         for (let t = 0; t < 3; t++) ctx.later(t * 2, () => { for (let k = 1; k <= n; k++) ctx.glow(v.add(from, v.scale(d, k / n)), "water", { size: 0.26 - t * 0.05, life: 0.25, shape: "drop" }); });
         ctx.later(2, () => { ctx.burst(to, "water", { count: 20, speed: 4, size: 0.16, gravity: -8 }); ctx.wave(to, "water", { radius: 0.2, count: 16, speed: 3, size: 0.14, life: 0.35 }); });

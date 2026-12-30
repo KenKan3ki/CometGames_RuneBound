@@ -60,4 +60,4 @@ const R = `${process.env.RB_ITEMS}/../recipes`;
 const sets = Object.keys(A.SET_CLASS).slice(0, 10), pieces = Object.keys(SL);
 const recs = sets.flatMap((s) => pieces.map((pc) => JSON.parse(fs.readFileSync(`${R}/${s}_${pc}.json`, "utf8"))["minecraft:recipe_shapeless"]));
 ok(recs.length === 40 && recs.every((r, i) => r.result.item === `mcrpg:${sets[i >> 2]}_${pieces[i & 3]}` && r.ingredients[0].item === `minecraft:iron_${pieces[i & 3]}` && r.ingredients.length === 3), "40 recipes: the matching iron piece plus 2 of the set's material");
-console.log(bad ? `${bad} FAILED` : "all passed");
+console.log(bad ? `${bad} FAILED` : "all passed"); process.exit(bad ? 1 : 0);

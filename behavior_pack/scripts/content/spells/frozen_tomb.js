@@ -11,6 +11,7 @@ export default {
   description: "Freeze one mob in a block of ice. It can't do anything in there. Then break the ice, and what's inside with it.",
   level: 31,
   cost: 35,
+  sub: { lastMult: 0.5 }, subText: "locks for half as long, does half the damage",   // the one attack whose time is halved too
   icon: { art16: true, glyph: [], colors: ["#a4d2f8", "#3a78d4"] },   // drawn with the bedrock-mob skill (scroll_icons_batch6)
   recipe: ["minecraft:paper", "minecraft:blue_ice", "minecraft:blue_ice"],
   stats: [{ icon: "time", value: "4 sec", caption: "locked in" }, { icon: "damage", value: "5 hearts", caption: "breaking" }, { icon: "reach", value: "16 blocks", caption: "reach" }],

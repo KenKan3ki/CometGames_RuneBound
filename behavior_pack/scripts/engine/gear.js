@@ -6,10 +6,11 @@
 // Every piece also has seal sockets. Seals work while the piece is held or worn; the same seal on two
 // pieces counts once.
 import { EquipmentSlot } from "@minecraft/server";
-import { ARMOR_ACTIONS, BOW_ACTIONS, CROSSBOW_ACTIONS, HAND_ACTIONS, HOLD_ACTION, MAX_STRIKES, RENAMED_ACTIONS, gearSize, isBow, isCrossbow, kindGoes } from "./config.js";
+import { ARMOR_ACTIONS, BOW_ACTIONS, CROSSBOW_ACTIONS, HAND_ACTIONS, HOLD_ACTION, MAX_SCROLLS, MAX_STRIKES, RENAMED_ACTIONS, gearSize, isBow, isCrossbow, kindGoes } from "./config.js";
 import { isCasterWeapon, isClassWeapon } from "./classes.js";
 import { GEAR_NAMES } from "./gear_names.js";
 import { get, idOfType, isBookType } from "./registry.js";
+import { isSub } from "./runes.js";
 import { MAX_CHARS, MAX_LINES, itemLore, sizeOf } from "./lore.js";
 
 const GEAR = "mcrpg:gear";
@@ -105,18 +106,20 @@ function parseGear(saved, typeId, part) {
   };
 }
 
-/** 0.53.0: takes out the scrolls whose kind doesn't go on their trigger, and any Strike past the second, with the runes that belong to them.
+/** 0.53.0: takes out the scrolls whose kind doesn't go on their trigger, any Strike past the second, and (0.54.0) any scroll past the fourth on a
+ *  trigger for a class with subs, with the runes that belong to them.
  *  Returns what it took out. A trigger whose scrolls all fit is left as it is. */
 function misplaced(binds) {
   const out = [];
   let strikes = 0;
   for (const [action, list] of Object.entries(binds)) {
     const gone = new Set(), kept = [], flows = []; let mods = [];
+    const full = (d) => kept.filter((i) => isSub(d, get(list[i]))).length >= MAX_SCROLLS;
     list.forEach((id, i) => {
       const d = id && get(id);
       if (!d) return;
       if (d.type === "rune") { (d.kind === "modifier" ? mods : flows).push(i); return; }
-      if (kindGoes(d.kind, action) && !(d.kind === "strike" && ++strikes > MAX_STRIKES)) kept.push(i);
+      if (kindGoes(d.kind, action) && !full(d) && !(d.kind === "strike" && ++strikes > MAX_STRIKES)) kept.push(i);
       else for (const k of [...mods, i]) gone.add(k);
       mods = [];
     });

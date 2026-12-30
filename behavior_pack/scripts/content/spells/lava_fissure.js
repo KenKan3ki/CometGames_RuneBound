@@ -18,7 +18,7 @@ export default {
     wand: {
       text: "The crack is 14 blocks long and 2 wide, and stays open for 5 seconds. Mobs on it take 2 hearts a second and burn.",
       cast(ctx) {
-        const { v } = ctx, me = ctx.here, dir = v.flat(ctx.aimed(ctx.reach(14))), side = v.rotY(dir, 90), far = Math.min(ctx.reach(14), (ctx.wall(ctx.reach(14), v.up(me, 1.7), dir)?.dist ?? 99) + 0.3), hit = ctx.ticking(), l = ctx.landLater(), open = ctx.lasts(100), met = new Set(), n = Math.max(2, Math.round(far));
+        const { v } = ctx, dir = v.flat(ctx.aimed(ctx.reach(14))), me = ctx.fromImpact ? v.add(ctx.center, v.scale(dir, -1)) : ctx.here, side = v.rotY(dir, 90), far = Math.min(ctx.reach(14), (ctx.wall(ctx.reach(14), v.up(me, 1.7), dir)?.dist ?? 99) + 0.3), hit = ctx.ticking(), l = ctx.landLater(), open = ctx.lasts(100), met = new Set(), n = Math.max(2, Math.round(far));
         const spots = []; for (let k = 1; k <= n; k++) spots.push(ctx.groundAt(v.up(v.add(v.add(me, v.scale(dir, k)), v.scale(side, k % 2 ? 0.22 : -0.22)), 1.2)));
         ctx.sound("random.explode", me, { volume: 0.6, pitch: 0.6 }); ctx.sound("liquid.lava", me, { volume: 1, pitch: 0.7 });
         ctx.shake(0.18, 0.4);

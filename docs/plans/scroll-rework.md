@@ -1,6 +1,6 @@
 # The scroll rework: main and sub scrolls, four kinds, new weapons, new pictures
 
-Design talk with John on December 29, 2026. **It's being built, in three zips** ("Yes, go ahead", December 29). What's in each zip is at the bottom. **The first one is built: the four kinds, in 0.53.0.** [notes/0.53.0.md](../notes/0.53.0.md) says how it works and is right where it differs from this page. Main and sub scrolls, the new weapons and the new scrolls aren't in yet.
+Design talk with John on December 29, 2026. **It's being built, in three zips** ("Yes, go ahead", December 29). What's in each zip is at the bottom. **Two are built: the four kinds, in 0.53.0, and main and sub scrolls for the Mage, in 0.54.0.** [notes/0.53.0.md](../notes/0.53.0.md) and [notes/0.54.0.md](../notes/0.54.0.md) say how they work and are right where they differ from this page. The new weapons and the new scrolls aren't in yet.
 
 How to read it:
 - **[John]** he decided it. His words are in quotes.
@@ -10,7 +10,7 @@ Keep this page up to date after each decision. [BACKLOG.md](../../BACKLOG.md) on
 
 ## Why
 
-Before 0.53.0 a weapon had a few triggers (right-click, crouch + right-click, hit a mob, and Hold on some) with 8 slots each. Every scroll on a trigger went off in order, at full strength and full price. For the buttons that's still so until the second zip. John, after playing:
+Before 0.53.0 a weapon had a few triggers (right-click, crouch + right-click, hit a mob, and Hold on some) with 8 slots each. Every scroll on a trigger went off in order, at full strength and full price. For the buttons that's still so, except for the Mage since 0.54.0. John, after playing:
 
 > using more than 1 scroll made it feel clanky and would just drain your bar too quickly. It soon became a "One scroll per action"
 
@@ -49,8 +49,8 @@ Example, a Mage's right-click, before the wand's 10% discount:
 
 - **[John]** At most four scrolls on a button, one main and three subs ("All good", to six points on December 29).
 - **[John]** Classes with a small bar, like the Fighter's 4 actions, pay for a sub with a slightly slower refill, not a whole action, the way their runes already do ("All good").
-- **[idea]** The On Hit rune makes the next sub full strength when the main one hits.
-- **[John]** The Mage gets it first, so he can feel it before the other nine ("Yes, go ahead").
+- **[idea]** The On Hit rune makes the next sub full strength when the main one hits. Built that way.
+- **[John]** The Mage gets it first, so he can feel it before the other nine ("Yes, go ahead"). Built in 0.54.0. **The other nine wait until he has played a Mage and likes it.** For them it's `subs: true` in engine/classes.js, and a look at every scroll as a sub.
 
 ## The four kinds (built, 0.53.0)
 
@@ -130,7 +130,8 @@ Today only the five caster weapons have Hold, and the Ranger's bow has Overdraw,
   - **[John]** "make it a one handed weapon". He picked the curved sabre in polished steel, then the long blade ("1 looks good"), because the shorter one "looks like another dagger".
 - **Barbarian: a great crescent axe.**
   - **[John]** "also make it a one handed weapon". He picked the double axe, "more imposing", with a huge left blade and a small one behind it ("1 looks great").
-- **[John]** The sabre and the axe each get their own swing: "make them have their animations too on both the sabre and the double axe". Our plan: a quick slash and a heavy chop. He sees moving previews before they go in.
+- **[John]** The sabre and the axe each get their own swing: "make them have their animations too on both the sabre and the double axe". He picked them from moving previews ("3,2"): a smaller slash for the sabre, in 0.35 seconds ("make it 0.35", because Minecraft's sword takes about 0.3), and a heavy chop for the axe, "slighty quicker" (about 0.65 seconds in place of 0.85).
+- **[John]** In first person they're turned like Minecraft's own sword, not flat to the screen. The wand, sceptre, staff and daggers got the same in 0.54.0. The guitar keeps its old hold.
 - **[John]** They have to look at home next to Minecraft's own: "compare them to a iron sword and a iron axe".
 - **Rogue:** the daggers are already ours and only need Hold switched on.
 
@@ -163,7 +164,7 @@ To draw a class: write `pictures/<class>.txt` (id, kind, 9 rows of 10 letters pe
 **[John]** "Yes, go ahead": three zips, so he can try each part. They start after the zips for armor (0.50.0) and seals. He sees the pictures of the new weapons and scrolls before they go in.
 
 1. **The four kinds: built, 0.53.0.** Parts A and B below. Each scroll only goes where its picture says, Strike pays in hits, Guard charges by itself, and the creative menu gets its groups.
-2. **Main and sub scrolls:** part C, for the Mage first.
+2. **Main and sub scrolls: built for the Mage, 0.54.0.** Part C.
 3. **New weapons and scrolls:** part D, hammers, sabres and crescent axes with Hold, then the 14 Strike and five Guard scrolls.
 
 What to change in the code. Paths start at behavior_pack/scripts/.
@@ -184,11 +185,11 @@ What to change in the code. Paths start at behavior_pack/scripts/.
 - In the third zip: the 14 new Strike scrolls and the five new Guard ones. How to add one is in [docs/README.md](../README.md).
 - Tests: t_hitmob, t_hits, t_ranger, t_armor, and a line for each new scroll in t_spells.
 
-**C. Main and sub scrolls,** the Mage first.
+**C. Main and sub scrolls. Built** for the Mage.
 - engine/cast.js: `runChain` casts the steps in order, `castSpell` casts one. A flow rune can already move the rest of the chain to where a skill hit (`continueFrom`).
 - engine/runes.js `chainPrice` works out the price, and engine/weapon_screen.js `priceOf` shows it at the table.
-- Every skill needs an answer to "what am I as a sub?": an attack, a buff, a summon, a move. Summons and moves like Blink weren't talked about.
-- Tests: t_runes, t_runes2, t_spells, t_rb.
+- Every skill needs an answer to "what am I as a sub?". The Mage's have one. Summons aren't thought through yet: for the Summoner, the Necromancer and the Ranger.
+- Tests: t_subs, t_runes, t_runes2, t_spells, t_rb.
 
 **D. The weapon lines and Hold.**
 - engine/classes.js: `isCasterWeapon` is only used for Hold, so turn it into "has Hold". Leave the `caster` flag in CLASS alone: runes use it. `weaponClassOf` finds the class from the end of the item's id (`_sword`, `_axe`), so the new ids need a line there.

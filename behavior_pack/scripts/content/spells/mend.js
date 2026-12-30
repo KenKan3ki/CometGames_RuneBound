@@ -9,7 +9,6 @@ export default {
   element: "holy",
   name: "Mend",
   description: "Heal the party member you look at, or yourself if you aren't looking at one.",
-  level: 2,
   cost: 15,
   charge: 3,
   icon: { art16: true, glyph: [], colors: ["#c8302a", "#fff0a0"] },

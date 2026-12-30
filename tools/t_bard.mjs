@@ -115,4 +115,4 @@ ok(xpNow() - x0 >= 0.7, `songs in a fight give Bard XP (${(xpNow() - x0).toFixed
 C.setClass(p, "mage"); await tick(21);
 ok(SG.songsOf(p).length === 0, "swapping class stops your songs");
 
-console.log(bad ? `${bad} FAILED` : "all passed");
+console.log(bad ? `${bad} FAILED` : "all passed"); process.exit(bad ? 1 : 0);

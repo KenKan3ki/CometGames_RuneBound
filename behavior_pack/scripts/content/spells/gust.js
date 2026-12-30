@@ -11,6 +11,7 @@ export default {
   description: "A blast of wind throws the mob in front of you far back and up. On a burning mob it sets off a Firestorm that burns the mobs around it.",
   level: 7,
   cost: 8,
+  subText: "throws half as far",
   icon: { art16: true, glyph: [], colors: ["#8b9199", "#eef1f3"] },   // drawn in tools/scrolls_026.py
   recipe: ["minecraft:paper", "minecraft:feather", "minecraft:feather"],
   stats: [{ icon: "reach", value: "8 blocks", caption: "reach" }],
@@ -20,7 +21,7 @@ export default {
       cast(ctx) {
         const { v } = ctx, e = ctx.foe(ctx.reach(8), 0.6);
         if (!e) { ctx.warn("§7No mob in front of you"); return undefined; }
-        const from = v.up(ctx.player.location, 1), to = v.up(e.location, 0.8), dir = v.sub(to, from), far = v.len(dir);
+        const from = ctx.fromImpact ? ctx.origin : v.up(ctx.player.location, 1), to = v.up(e.location, 0.8), dir = v.sub(to, from), far = v.len(dir);
         for (let k = 0; k <= 4; k++) ctx.later(k, () => ctx.wave(v.add(from, v.scale(dir, k / 4)), "wind", { radius: 0.3 + k * 0.12, count: 14, speed: 1.6, size: 0.14, life: 0.35 }));
         ctx.smoke(from, "wind", { count: 6, speed: 1.5, size: 0.2, color: [0.92, 0.95, 1] });
         ctx.sound("item.trident.riptide_2", from, { volume: 0.7, pitch: 1.3 });

@@ -62,15 +62,16 @@ ok(dmgOn("z", k0) >= 4, "the Power Shot arrow adds its extra damage on hit");
 M.startDraw(p); await tick(42); M.endDraw(p, false); await tick(2);
 ok(arrows.length === n0 + 1, "putting the bow away at full overdraw casts nothing");
 
-// Arrow hits: Focus, more for long shots, and the Arrow hits trigger (with a cooldown).
-bind("minecraft:bow", "arrow_hit", ["volley"]);
+// Arrow hits: Focus, more for long shots, and the Arrow hits trigger: a Strike scroll since 0.53.0 (set to every 2 arrows here).
+reg.get("crippling_arrow").charge = 2;
+const slowed = () => log.dmg.filter((x) => x[0] === "z" && x[1] === "slowness").length, was = slowed();
+bind("minecraft:bow", "arrow_hit", ["crippling_arrow"]);
 C.setRes(p, "ranger", 30); n0 = arrows.length;
 const vanilla = { id: "v1", typeId: "minecraft:arrow" };
 M.arrowHit(p, z, vanilla); await tick(2);
-ok(arrows.length === n0 + 5, "a normal arrow hitting a mob casts Arrow hits: Volley fires 5 arrows");
-ok(Math.abs(C.getRes(p) - (30 + 4 + 2.5 / 4 - 20)) < 0.01, `Focus +4 (+1 per 4 blocks) per arrow hit, then Volley's 20 (${C.getRes(p).toFixed(2)})`);
-M.arrowHit(p, z, vanilla); await tick(2);
-ok(arrows.length === n0 + 5, "a second hit within a second doesn't cast again");
+ok(slowed() === was && Math.abs(C.getRes(p) - (30 + 4 + 2.5 / 4)) < 0.01, `a normal arrow hitting a mob: Focus +4 (+1 per 4 blocks), Crippling Arrow not full yet (${C.getRes(p).toFixed(2)})`);
+await tick(21); M.arrowHit(p, z, vanilla); await tick(2);
+ok(slowed() > was && C.getRes(p) > 38, `the second one sets it off, for no Focus (${C.getRes(p).toFixed(2)})`);
 const far = mob("far", 0, 64, 40); C.setRes(p, "ranger", 0); await tick(25);
 const before = C.getRes(p); M.arrowHit(p, far, vanilla);
 ok(C.getRes(p) - before >= 9.9, "a 40-block shot gives 10 Focus (4 + 6 at most for distance)");
@@ -135,4 +136,4 @@ r.cells.find((c) => c.text?.startsWith("Necromancer")).on(); r = CS.__test.rende
 ok(r.cells.find((c) => c.focus)?.text.startsWith("Necromancer") && r.cells.some((c) => /Become a Necromancer/.test(c.text ?? "") && c.on), "pressing a class keeps the cursor on it and offers Become");
 ok(r.form.t.startsWith(BOOK_UI_CLS), "the Class Table uses its own layout");
 
-console.log(bad ? `${bad} FAILED` : "all passed");
+console.log(bad ? `${bad} FAILED` : "all passed"); process.exit(bad ? 1 : 0);

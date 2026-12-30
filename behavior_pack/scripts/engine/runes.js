@@ -79,8 +79,13 @@ function priceOf(skill, runes, res, player, attuned) {
 }
 
 /**
+ * Is a scroll a sub: a smaller copy that goes off where the first one landed (0.54.0, cast.js)? `first`: the scroll that goes off before it there, if any.
+ * The Mage's only until John likes it; the other classes' scrolls still go off one by one at full strength and full price.
+ */
+export const isSub = (def, first) => first?.type === "spell" && first.cls === def.cls && !!CLASS[def.cls]?.subs;
+/**
  * What a chain costs before seals and the held tool. `skip(def)` leaves out skills that won't run.
- * Returns { cost, health, reserve, parts } with one part per skill: { i, def, runes, cost, factor }.
+ * Returns { cost, health, reserve, parts } with one part per skill: { i, def, runes, cost, factor, sub }. A sub costs half, with its runes, rounded up.
  */
 export function chainPrice(steps, { skip = () => false, res = undefined, player = undefined, preview = false } = {}) {
   const out = { cost: 0, health: 0, reserve: 0, usedAttune: false, parts: [] };
@@ -97,9 +102,11 @@ export function chainPrice(steps, { skip = () => false, res = undefined, player 
     const attuned = !!a && !out.usedAttune && a.until > system.currentTick && !!def.element && def.element !== a.el;
     const p = priceOf(def, runes, res, player, attuned);
     if (attuned) out.usedAttune = true;
+    const sub = isSub(def, out.parts[0]?.def);
+    if (sub) p.cost = Math.ceil(p.cost / 2);
     out.cost += p.cost; out.health += p.health;
     if (def.spendsAll) out.reserve = Math.max(out.reserve, def.spendsAll);
-    out.parts.push({ i, def, runes, cost: p.cost, factor: p.factor });
+    out.parts.push({ i, def, runes, cost: p.cost, factor: p.factor, sub });
   });
   return out;
 }

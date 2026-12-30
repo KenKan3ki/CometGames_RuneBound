@@ -19,10 +19,11 @@ import { barGain, mealHealth, moreToBind, songGain, trickle } from "../food/meal
 /**
  * The ten classes from the design doc. ready = playable in this build; the rest show as "coming later".
  * weapon: the item kind that holds this class's skills (only that weapon takes them).
+ * subs: 0.54.0: the scrolls after the first one on a button or armor trigger are subs, smaller copies that go off where it landed (runes.js isSub, cast.js).
  * layer: colour of the bar on touch screens (1 blue, 2 gold, 3 green, 4 rose; see hud.js).
  */
 export const CLASSES = [
-  { id: "mage", name: "Mage", ready: true, res: "mana", weapon: "wand", weaponName: "Wand", layer: 1, caster: true,
+  { id: "mage", name: "Mage", ready: true, res: "mana", weapon: "wand", weaponName: "Wand", layer: 1, caster: true, subs: true,
     icon: "textures/items/mcrpg_wand", basic: "arcane_bolt", short: "Spells and elements, big mana pool",
     blurb: "Spells and elements. The biggest pool, steady regen. Max mana grows with Mage level." },
   { id: "fighter", name: "Fighter", ready: true, res: "actions", weapon: "sword", weaponName: "Sword", layer: 2,

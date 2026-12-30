@@ -8,7 +8,8 @@ import { system } from "@minecraft/server";
 import { ActionFormData, FormCancelationReason } from "@minecraft/server-ui";
 import { BOOK_UI } from "./config.js";
 import { CLASS, CLASSES, classOf, hasStarted, levelOf, markStarted, resMax, resOf, setClass } from "./classes.js";
-import { get, iconPath, itemName } from "./registry.js";
+import { all, get, iconPath, itemName } from "./registry.js";
+import { listOf } from "./facts.js";
 import { RECIPES } from "./recipes.js";
 import { giveItem } from "./book.js";
 import { learned, teach } from "../skills/learn.js";
@@ -43,6 +44,9 @@ const allClasses = () => [...CLASSES.filter((c) => c.ready), ...CLASSES.filter((
 /** 0.15.0: all ten classes fit on one page (2 x 5), like CubeCraft's menus; no second page to find. */
 export const pageCount = () => Math.ceil(allClasses().length / S.tiles.length);
 
+/** The skills a class starts with, its basic one first. A Cleric and a Necromancer have two: a Strike and one for a button (John, Dec 30: "Yes, at level 1"). */
+const firstSkills = (c) => all().filter((d) => d.type === "spell" && d.cls === c.id && (d.level ?? 1) === 1).sort((a, b) => (b.id === c.basic) - (a.id === c.basic));
+
 /** One screen. first = the first-start screen (gives the basic scroll). */
 function render(player, st, first) {
   const cells = Array.from({ length: S.count }, () => ({ hidden: true }));
@@ -65,14 +69,14 @@ function render(player, st, first) {
   const rows = [
     { icon: "textures/spellbook/ui/act_use", text: `${r.name}\n§8${ready ? `max ${Math.floor(resMax(player, c.id))}` : "not built yet"}` },
     { icon: c.icon, text: `Weapon: ${c.weaponName}\n§8only it holds ${c.name} skills` },
-    { icon: basic ? iconPath(basic.id) : BLANK, text: basic ? `First skill: ${basic.name}\n§8you start with its scroll` : "First skill\n§8not built yet" },
+    { icon: basic ? iconPath(basic.id) : BLANK, text: basic ? `${firstSkills(c).map((d) => d.name).join(", ")}\n§8${firstSkills(c).length > 1 ? "your first skills, scrolls included" : "your first skill, scroll included"}` : "First skill\n§8not built yet" },
   ];
   // Phase 3: the next gate, which holds every class at its level until you open it with its boss's sigil.
   const cap = levelCap(player), gate = GATES.find((g) => g.lvl === cap && !openGates(player).has(g.lvl));
   rows.push(gate ? { icon: "textures/items/mcrpg_" + gate.sigil, text: `Next gate: level ${gate.lvl}\n§8${gate.how}` }
     : { icon: "textures/items/mcrpg_warden_sigil", text: "Every gate is open\n§8Level 50, then mastery" });
   rows.forEach((row, k) => { cells[S.rows[k]] = row; });
-  cells[S.desc] = { text: st.msg || (first ? "§8Pick one. You get its first skill scroll." : current && c.id !== current
+  cells[S.desc] = { text: st.msg || (first ? "§8Pick one. You get its first scrolls." : current && c.id !== current
     ? "§8Swapping keeps every class's progress." : `§8${c.short ?? ""}`) };
   if (ready && (first || c.id !== current)) {
     cells[S.open] = { text: first ? `Start as a ${c.name}` : `Become a ${c.name}`, on: () => choose(player, c.id) };
@@ -92,7 +96,8 @@ function choose(player, id) {
     const basic = get(c.basic);
     if (basic) {
       if (!got.includes(basic)) giveItem(player, basic.id);
-      player.sendMessage(`§dYou're a ${c.name}.§r Here is your first skill: §e${itemName(basic)}§r. Bind it to a ${c.weaponName.toLowerCase()} at an §eArcane Table§r${basic.kind === "strike" ? `, on Hit a mob: it goes off by itself every ${basic.charge} hits` : ""}.`);
+      const own = firstSkills(c), names = listOf(own.map((d) => `§e${itemName(d)}§r`)), strike = own.find((d) => d.kind === "strike");
+      player.sendMessage(`§dYou're a ${c.name}.§r Here ${own.length > 1 ? "are your first skills" : "is your first skill"}: ${names}. Put ${own.length > 1 ? "them" : "it"} on a ${c.weaponName.toLowerCase()} at an §eArcane Table§r.${strike ? ` ${strike.name} goes on Hit a mob and sets itself off every ${strike.charge} hits.` : ""}`);
     }
   } else if (before !== id) {
     notify(player, `§dYou're a ${c.name} now (level ${levelOf(player, id)}).`, 80);

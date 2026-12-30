@@ -9,7 +9,7 @@ export default {
   element: "shadow",
   name: "Grave Hands",
   description: "Bone hands reach out of the ground and hold on to every mob around you. Best on Land.",
-  level: 8,
+  level: 2,
   charge: 3,
   icon: { art16: true, glyph: [], colors: ["#d8d0b0", "#4a2a14"] },   // drawn in tools/scrolls_026.py
   recipe: ["minecraft:paper", "minecraft:bone", "minecraft:rotten_flesh", "minecraft:rotten_flesh"],

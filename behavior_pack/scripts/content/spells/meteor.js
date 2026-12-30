@@ -19,7 +19,7 @@ export default {
       text: "Aim at a spot up to 32 blocks away. Every mob within 4 blocks of where the meteor lands takes 6 hearts and burns for 5 seconds.",
       cast(ctx) {
         const { v } = ctx, r = 4 * (ctx.mod.areaMult ?? 1);
-        const aim = ctx.ray(32 * (ctx.mod.rangeMult ?? 1));
+        const aim = ctx.fromImpact ? { point: ctx.center } : ctx.ray(32 * (ctx.mod.rangeMult ?? 1));   // as a sub or after On Hit: right there
         const at = aim.entity ? aim.entity.location : aim.point;
         ctx.wave(v.up(at, 0.1), "fire", { radius: r, count: 32, speed: 0.2, size: 0.14, life: 1.2 });
         const boom = (point) => {

@@ -4,11 +4,12 @@
 //   Low health              once, until you're back above half your health
 // A scroll's own file says how much it takes: `charge`, in hits for a Strike, in hearts for a Guard or a Hybrid on armor. The rest comes from that one number.
 // Runes cost their share of it (4 hits with Widen, +50%, are 6). Every scroll charges on its own; scrolls joined by On Hit or On Kill charge as one.
+// 0.54.0: so do a main scroll and its subs on armor (the Mage's), and a sub adds half of what it takes alone.
 // How far along each is lives in the player's state, so it starts from nothing when you join.
 import { system } from "@minecraft/server";
 import { CHARGES } from "./config.js";
 import { get } from "./registry.js";
-import { runeFits, shareOf } from "./runes.js";
+import { isSub, runeFits, shareOf } from "./runes.js";
 import { st } from "./state.js";
 
 /** Ticks a scroll rests after a landing, and how much longer than your healing a rune makes Low health wait (for +100%). */
@@ -16,32 +17,33 @@ export const LAND_REST = 200, LOW_REST = 400;
 /** Hits closer together than this count once: a mob can't be hurt again any sooner, however fast you press. */
 export const HIT_GAP = 10;
 
-/** The scrolls on one trigger, split into the groups that charge together: [{ steps, parts: [{ def, runes }] }]. */
+/** The scrolls on one trigger, split into the groups that charge together: [{ steps, parts: [{ def, runes, sub }] }]. */
 export function groupsOf(steps) {
-  const out = []; let g = { steps: [], parts: [] }, mods = [], joined = false;
+  const out = []; let last, wait = [], mods = [], joined = false;   // wait: the runes since the last scroll
   for (const id of steps) {
     const def = get(id);
     if (!def) continue;
-    if (def.type === "spell") {
-      if (g.parts.length && !joined) { const runes = g.steps.splice(g.steps.length - mods.length); out.push(g); g = { steps: runes, parts: [] }; }
-      g.parts.push({ def, runes: mods.filter((r) => runeFits(r, def)) });
-      mods = []; joined = false;
-    } else if (def.kind === "modifier") mods.push(def); else joined = true;
-    g.steps.push(id);
+    wait.push(id);
+    if (def.type !== "spell") { if (def.kind === "modifier") mods.push(def); else joined = true; continue; }
+    const g = (joined && last) || (def.kind !== "strike" && out.find((x) => isSub(def, x.parts[0].def))) || out[out.push({ steps: [], parts: [] }) - 1];
+    g.steps.push(...wait);
+    g.parts.push({ def, runes: mods.filter((r) => runeFits(r, def)), sub: isSub(def, g.parts[0]?.def) });
+    last = g; wait = []; mods = []; joined = false;
   }
-  return g.parts.length ? [...out, g] : out;
+  last?.steps.push(...wait);
+  return out;
 }
 
 /** What a group needs on a trigger: { n } hits, hearts or kills, or { rest } in ticks. */
 export function needOf({ parts }, action, player) {
-  let n = 0, factor = 0;
-  for (const { def, runes } of parts) {
-    const { share, mult, flat } = shareOf(runes, def, player), own = Math.max(1, Math.ceil(def.charge * share * mult + flat - 1e-6));
-    n += own; factor += own / def.charge;
+  let n = 0, factor = 0, plain = 0;
+  for (const { def, runes, sub } of parts) {
+    const { share, mult, flat } = shareOf(runes, def, player), own = Math.max(1, Math.ceil(def.charge * share * mult + flat - 1e-6)), part = sub ? 0.5 : 1;
+    n += Math.ceil(own * part); factor += part * own / def.charge; plain += part;
   }
   const what = CHARGES[action];
   if (what === "rest") return { rest: Math.round(LAND_REST * factor) };
-  if (what === "once") return { rest: Math.max(0, Math.round(LOW_REST * (factor - parts.length))) };
+  if (what === "once") return { rest: Math.max(0, Math.round(LOW_REST * (factor - plain))) };
   return { n: what === "kills" ? Math.max(1, Math.round(n / 2)) : n };
 }
 

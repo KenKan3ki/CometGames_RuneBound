@@ -50,13 +50,14 @@ ok(skills.length === 30 && skills.every((d) => d.only === "sceptre" && d.tools.s
 ok(C.CLASS.cleric.basic === "smite" && reg.get("smite").level === 1 && !reg.get("divine_light").hold, "Smite is the first skill, Divine Light isn't tied to Hold");
 C.RESOURCES.faith.perSec = 0;   // no regen, so every cast shows in the Faith left
 
-// Smite: 10 Faith, double on undead, holy hits fill Faith.
-bind("use", ["smite"]); C.setRes(p, "cleric", 50);
-let k0 = log.dmg.length; castAction(p, "use"); await tick(20);
+// Smite: a Strike scroll since 0.53.0 (set to go off on every hit here), double on undead, holy hits fill Faith.
+reg.get("smite").charge = 1; const swing = (m) => castAction(p, "hit_mob", { event: { mob: m } });
+bind("hit_mob", ["smite"]); C.setRes(p, "cleric", 50);
+let k0 = log.dmg.length; swing(z); await tick(20);
 const onZombie = dmgOn("z", k0);
 ok(onZombie >= 9.9, `Smite hits the zombie (undead) for double: ${onZombie}`);
-ok(Math.abs(faith() - (50 - 10 + onZombie * 0.8)) < 0.01, `costs 10 Faith and gives 0.8 per point dealt (${faith().toFixed(2)})`);
-z.isValid = false; cow.isValid = true; await tick(25); k0 = log.dmg.length; C.setRes(p, "cleric", 50); castAction(p, "use"); await tick(20);
+ok(Math.abs(faith() - (50 + onZombie * 0.8)) < 0.01, `costs no Faith and gives 0.8 per point dealt (${faith().toFixed(2)})`);
+z.isValid = false; cow.isValid = true; await tick(25); k0 = log.dmg.length; C.setRes(p, "cleric", 50); swing(cow); await tick(20);
 const onCow = dmgOn("cow", k0);
 ok(onCow > 4.9 && onCow < 5.1, `a mob that isn't undead takes the normal 5 (${onCow})`);
 z.isValid = true; cow.isValid = false;
@@ -108,8 +109,8 @@ ok(faith() === 38, `Amethyst Sceptre: Mend costs 12 Faith, not 15 (${faith()})`)
 setHeld("mcrpg:sceptre_golden", "use", ["mend"]); health.currentValue = 4;
 await tick(25); castAction(p, "use"); await tick(2);
 ok(Math.abs(health.currentValue - 14.4) < 0.01, `Golden Sceptre: Mend heals 30% more (${health.currentValue})`);
-setHeld("mcrpg:sceptre_bone", "use", ["smite"]); C.setRes(p, "cleric", 50);
-await tick(25); k0 = log.dmg.length; castAction(p, "use"); await tick(20);
+setHeld("mcrpg:sceptre_bone", "hit_mob", ["smite"]); C.setRes(p, "cleric", 50);
+await tick(25); k0 = log.dmg.length; swing(z); await tick(20);
 ok(dmgOn("z", k0) > 14.9, `Bone Sceptre: Smite hurts undead 3 times as much (${dmgOn("z", k0)})`);
 const pr = (await import("./s/engine/api.js")).makeCtx(p, "sceptre", { cls: "cleric", wand: SCEPTRES["mcrpg:sceptre_prismarine"] });
 ok(Math.abs(pr.area(4) - 5.2) < 0.01, "Prismarine Sceptre: areas reach 30% farther");
@@ -120,4 +121,4 @@ const area = await import("./s/engine/api.js");
 const ctx = area.makeCtx(p, "sceptre", { cls: "cleric" });
 ok(!ctx.mobsNear(p.location, 10).includes(pet) && ctx.mobsNear(p.location, 10).includes(z), "a tamed pet of yours is left out of your area skills");
 
-console.log(bad ? `${bad} FAILED` : "all passed");
+console.log(bad ? `${bad} FAILED` : "all passed"); process.exit(bad ? 1 : 0);

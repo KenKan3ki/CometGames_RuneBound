@@ -24,7 +24,7 @@ import { newItem } from "./lore.js";
 import { warn } from "./notify.js";
 import { get, idOfType, typeIdOf } from "./registry.js";
 import { SHAPE_NAME, runeFits, runeForClass } from "./runes.js";
-import { idleSlots, priceOf } from "./weapon_screen.js";
+import { idleSlots, priceOf, subHere } from "./weapon_screen.js";
 
 const range = (from, n) => Array.from({ length: n }, (_, i) => from + i);
 export const ROW = 8, SEALS = 4;   // slots in a trigger's row; the fifth row is the seals
@@ -141,6 +141,7 @@ function arrive(player, s, stack, i) {
   const idle = [...idleSlots(list)].map((k) => get(list[k]).name);
   if (isModifier(def) && !list.some((x) => x && get(x)?.type === "spell")) say(s, "Now add a skill after it");
   else if (idle.length) say(s, `${names(idle)} ${idle.length > 1 ? "do" : "does"} nothing there`);
+  else if (subHere(list.slice(0, at), def)) say(s, `${def.name} is a sub: half power${CHARGES[actionsOf(g.part, g.stack.typeId)[r].id] ? "" : ", half price"}`);
   return undefined;
 }
 /** Gear dropped on the table, or pressed in your bag: it goes back to its slot and is the one on the table now. */
@@ -208,7 +209,7 @@ function draw(box, s, player) {
   for (let i = SLOT.scrolls; i <= LAST_SCROLL; i++) {
     const [r, p] = where(i), list = g && listOf(g, r), id = list?.[p];
     if (!list || p >= list.length) put(box, s, i, BLANK, HIDE);
-    else if (id && !s.lifted.has(i)) put(box, s, i, typeIdOf(id), `${tok(T.scroll)}§r§${r}§r§${p}${r !== SEALS && idleSlots(list).has(p) ? tok(T.idle) : ""}§r§f${get(id).name}`, () => newItem(typeIdOf(id)));
+    else if (id && !s.lifted.has(i)) put(box, s, i, typeIdOf(id), `${tok(T.scroll)}§r§${r}§r§${p}${r !== SEALS && idleSlots(list).has(p) ? tok(T.idle) : ""}§r§f${get(id).name}${r !== SEALS && subHere(list.slice(0, p), get(id)) ? "§7 · sub" : ""}`, () => newItem(typeIdOf(id)));
     else if (r === s.view) clearReal(box, s, i);   // empty for real: this is where a scroll can go
     else put(box, s, i, BLANK, tok(T.none));        // an empty place of another trigger: filled, so a quick move never lands there
   }

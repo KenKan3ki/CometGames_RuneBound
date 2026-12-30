@@ -61,7 +61,7 @@ r = be("mage", HELD.mage, { use_sneak: ["frost_nova"] }); ok(on(r) === "1000" &&
 r = be("fighter", HELD.fighter, { use: ["empower", "lunge", "twin", "cleave"] }); ok(r.length === 3 && r[0].spells.join() === "lunge,cleave", "two spells and two runes on one trigger: the spells, first one at the bottom");
 r = be("ranger", "minecraft:bow", { draw: ["power_shot"], draw_sneak: ["volley"] }, { sneak: true }); ok(on(r) === "010" && r.map((c) => c.sign).join("") === "MFO", "bow, crouching");
 r = be("ranger", "minecraft:crossbow", { bolt: ["volley"] }); ok(on(r) === "1" && r[0].sign === "H", "crossbow: one slot");
-r = be("mage", "mcrpg:staff_archmage", Object.fromEntries(["use", "use_sneak", "hold"].map((a) => [a, Array(8).fill("firebolt")]))); ok(r.length === 4 && r.every((c, k) => c.spells.length === (k === 2 ? 0 : 8)), "24 spells: all there");
+r = be("mage", "mcrpg:staff_archmage", Object.fromEntries(["use", "use_sneak", "hold"].map((a) => [a, Array(8).fill("firebolt")]))); ok(r.length === 4 && r.every((c, k) => c.spells.length === (k === 2 ? 0 : 4)), "eight on each of three triggers: a Mage keeps four on each (0.54.0)");
 const size = hud.subtitle.length;
 be("mage", HELD.mage, {}); ok(!hud.title.includes("#") && hud.subtitle.length === size, "a weapon without spells: no row, and the text keeps its length");
 be("mage", HELD.mage, mage, { owner: "someone" }); ok(!hud.title.includes("#"), "someone else's locked weapon: no row");

@@ -179,4 +179,4 @@ S.dismissAll(p); hold(STAFF, "use", ["summon_wolf"]); C.setRes(p, "summoner", 10
 C.setClass(p, "mage"); await tick(21);
 ok(!w9.isValid && S.boundLocked(p) === 0, "swapping class sends your minions away");
 
-console.log(bad ? `${bad} FAILED` : "all passed");
+console.log(bad ? `${bad} FAILED` : "all passed"); process.exit(bad ? 1 : 0);

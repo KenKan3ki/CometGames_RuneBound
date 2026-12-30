@@ -52,7 +52,7 @@ ok(Object.values(pages).every((x) => x.parts.length <= 3), `no page has more tha
 const st = B.newState("book"); Object.assign(st, { gsel: "meteor", gfilter: "all" }); let r = B.renderGrimoire(p, st);
 const key = r.cells[G.turn].key; st.focus = { key }; r.cells[G.turn].on(); r = B.renderGrimoire(p, st);
 ok(r.cells[G.turn].focus && plain(r.cells[G.turn].text).startsWith("Page 2 of"), "the page button keeps the cursor");
-r.cells[G.turn].on(); r = B.renderGrimoire(p, st); ok(plain(r.cells[G.turn].text).startsWith("Page 1 of"), "and goes round");
+for (let k = pages.meteor.parts.length; k > 1; k--) { r.cells[G.turn].on(); r = B.renderGrimoire(p, st); } ok(plain(r.cells[G.turn].text).startsWith("Page 1 of"), "and goes round");
 st.dpage = 1; st.gsel = "firebolt"; r = B.renderGrimoire(p, st); ok(r.cells[G.turn].hidden || plain(r.cells[G.turn].text).startsWith("Page 1"), "another entry starts at its first part");
 props["mcrpg:found"] = "[]"; props["mcrpg:learned"] = "[]"; (await import("./s/skills/learn.js")).forgetLearned(p.id); r = B.renderGrimoire(p, Object.assign(B.newState("book"), { gsel: "meteor", gfilter: "all" }));
 ok([...G.stats, ...G.stats2, G.turn].every((k) => r.cells[k].hidden) && !r.form.bd.includes("meteor"), "a page you haven't found gives nothing away");

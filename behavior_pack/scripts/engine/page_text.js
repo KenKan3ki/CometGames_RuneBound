@@ -54,6 +54,15 @@ export function kindLine(def) {
   return def.kind === "guard" ? `§5Guard:§r on armor it ${armor}` : `§5Hybrid:§r a button costs your bar. On armor it ${armor}`;
 }
 
+/** 0.54.0: what this scroll is like behind another one (cast.js subMod), for the classes whose later scrolls are subs. */
+export function subLine(def) {
+  if (!CLASS[def.cls]?.subs || def.kind === "strike") return undefined;
+  const has = (k) => def.does?.includes(k), what = def.subText ?? (has("damage") ? `does half the damage${has("radius") ? " in an area a quarter smaller" : ""}`
+    : def.shapes?.includes("move") ? "takes you half as far" : "lasts half as long");
+  const where = has("hits") && !has("one") ? "goes off where the main scroll lands" : "goes off right after the main scroll";
+  return `§5As a sub:§r it ${where}, ${what} and ${def.kind === "guard" ? "takes half as much to set off" : "costs half"}.`;
+}
+
 /** A spell page's text for one tool: that tool's line, the ultimate if it's this tool's, and runes that suit it. */
 export function spellBody(def, tool) {
   // 0.17.1: passives lead with where they go and when they fire; spells that are the same on every tool get one line
@@ -68,6 +77,8 @@ export function spellBody(def, tool) {
   if (u && u.home === tool) lines.push("", `§5★ Ultimate:§r ${ultimateText(u)} Free, at double damage.`);
   else if (u) lines.push("", `§8★ Its ultimate needs ${u.home === "axe" ? "an" : "a"} ${TOOLS[u.home].name.toLowerCase()}.`);
   if (def.charge) lines.push("", kindLine(def));
+  const sub = subLine(def);
+  if (sub) lines.push("", sub);
   const pairs = pairsWith(def);
   if (pairs.length) lines.push("", `§8Works well with:§r ${pairs.slice(0, 3).join(", ")}`);
   if (def.noSplit) lines.push("§8Split doesn't change it.");

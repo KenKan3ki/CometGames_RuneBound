@@ -19,7 +19,7 @@ export default {
       text: "You get Resistance I for 4 seconds. Whatever hit you gets Slowness II for 3 seconds and is chilled, so fire melts it for extra damage. On another trigger, it chills the mob in front of you.",
       cast(ctx) {
         const { v } = ctx, me = ctx.player.location, e = ctx.attacker(4);
-        ctx.effect(ctx.player, "resistance", 80, 0);
+        for (const t of ctx.targets(ctx.player)) ctx.effect(t, "resistance", 80, 0);
         for (let k = 0; k < 4; k++) ctx.later(k * 2, () => ctx.wave(v.up(ctx.player.location, 0.2 + k * 0.5), "frost", { radius: 0.7, count: 16, speed: 0.3, size: 0.15, life: 0.6 }));
         ctx.shard(v.up(me, 1), "frost", { count: 12, speed: 3, size: 0.1 });
         ctx.sound("random.glass", me, { volume: 0.6, pitch: 1.5 });
