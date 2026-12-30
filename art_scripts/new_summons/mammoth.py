@@ -32,9 +32,11 @@ for k in SPEC:
     c(f"thigh_{k}", f"leg_{k}", (hx - 4, hy - 10, hz - 4), (8, 12, 8), "fur", 0 if f else .1); c(f"shin_{k}", f"shin_{k}", (hx - 3.5, hy - 20.4, hz - 3.5), (7, 11, 7), "fur"); c(f"feather_{k}", f"shin_{k}", (hx - 4, hy - 18.6, hz - 4), (8, 5, 8), "fringe_box", .15); c(f"foot_{k}", f"foot_{k}", (hx - 4, hy - 23.2, hz - 4.6), (8, 3, 9), "foot", .05)
 # the block of ice he comes out of (six slabs), and the ice his stamp raises
 SLABS = [("f", (10, 0, -33), (5, 40, 2)), ("g", (-15, 0, -33), (5, 40, 2)), ("b", (-15, 0, 19), (30, 40, 2)), ("l", (15, 0, -31), (2, 38, 50)), ("r", (-17, 0, -31), (2, 38, 50)), ("t", (-14, 38, -30), (28, 2, 48))]
+DEEP = 16                                                                    # the spikes rest under the ground: a clip that blends in or out can never show them
 for n, o, size in SLABS: b(f"slab_{n}", "berg", (o[0] + size[0] / 2, 0 if n != "t" else 39, o[2] + size[2] / 2)); c(f"slab_{n}", f"slab_{n}", o, size, "slab", like={"g": "slab_f", "r": "slab_l"}.get(n))
 for i, (x, z, h, rx, rz) in enumerate(((-16, -13, 9, 10, 26), (16, -12, 10, 8, -26), (-13.6, -24, 7, 24, 16), (13.4, -23, 6, 24, -16), (-17, -2, 7, -10, 32), (17.6, -1, 8, -12, -32), (0, -31, 5, 40, 0))):
-    n = b(f"spike{i}", "spikes", (x, 0, z), (rx, 0, rz)); c(f"spike{i}", n, (x - 2, -1, z - 2), (4, h, 4), "ice"); c(f"spiket{i}", n, (x - 1, h - 1, z - 1), (2, 4, 2), "icetip")
+    n = b(f"spike{i}", "spikes", (x, -DEEP, z), (rx, 0, rz)); c(f"spike{i}", n, (x - 2, -1 - DEEP, z - 2), (4, h, 4), "ice"); c(f"spiket{i}", n, (x - 1, h - 1 - DEEP, z - 1), (2, 4, 2), "icetip")
+assert all(c["o"][1] + c["s"][1] < 0 for k, c in M.cubes.items() if k.startswith("spike")), "a spike shows at rest"
 M.pack()
 def shader(lit):
     def f(mat, k, face, x, y, w, h):
