@@ -164,7 +164,8 @@ function tick() {
       }
       if (!f.foe || f.kind.risen) continue;
       if (f.kind.bolt) fire(f, now); else if (f.kind.hit) strike(f, now);
-    } catch {   // the edge of the loaded world, or it's gone: back to you, and nothing to fight for two seconds
+    } catch (x) {   // the edge of the loaded world, or it's gone: back to you, and nothing to fight for two seconds
+      if (!f.told && f.e.isValid && !/unloaded|LocationIn|LocationOut/i.test(`${x?.name} ${x}`)) { f.told = true; console.warn(`[runebound] ${f.e.typeId} fight: ${x}`); }   // a real mistake: once for each helper
       f.blind = now + 40; f.v = undefined; try { cease(f); } catch { /* gone */ } if (!f.e.isValid) fights.delete(id);
     }
   }
