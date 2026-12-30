@@ -4,8 +4,8 @@ items and the hotbar are drawn by hand here.   python3 arcane_show.py RP VANILLA
 import json, re, sys
 from pathlib import Path
 from PIL import Image
-HERE = Path(__file__).resolve().parent; sys.path[:0] = [str(HERE), str(HERE / "../food"), str(HERE / "../hud")]
-import kitchen_show as S, layout as L
+HERE = Path(__file__).resolve().parent; sys.path[:0] = [str(HERE), str(HERE / "../food"), str(HERE / "../hud"), str(HERE / "..")]
+import check_conditions as Q, kitchen_show as S, layout as L
 S.R.F.setdefault("·", [0x08])
 VU, VI, RP, OUT = S.VU, S.VI, Path(S.RP), Path(S.OUT); UI = json.loads((RP / "ui/arcane_table.json").read_text()); Z = 4
 WORNP = re.compile(r"_(helmet|chestplate|leggings|boots)$")
@@ -32,7 +32,8 @@ def split(im, m, w, h, z):
     return o
 BLINK = sys.argv[7:] == ["hidden"]
 def test(expr, text):
-    """The visibility lines arcane_ui.py writes: is a code in the name now (#hover_text) or in the last one (#kept), joined two by two."""
+    """The visibility lines arcane_ui.py writes: is a code in the name now (#hover_text) or in the last one (#kept), joined two by two. A shape the game gives nothing for hides the control."""
+    if not Q.seen_working(expr): return False
     e = re.sub(r"\(\((#hover_text|#kept) - '([^']*)'\) = \1\)", lambda m: str(m[2] not in ("" if BLINK and m[1] == "#hover_text" else text)), expr); assert "#" not in e, expr; return eval(e)
 class Draw:
     def __init__(s, im, z, st): s.im, s.z, s.st, s.todo = im, z, st, []

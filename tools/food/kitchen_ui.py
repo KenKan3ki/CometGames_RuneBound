@@ -61,13 +61,15 @@ def has(tok, of="#hover_text"): return f"(not (({of} - '{tok}') = {of}))"
 def hasnt(tok, of="#hover_text"): return f"(({of} - '{tok}') = {of})"
 HIDDEN_NOW = hasnt(MARK)
 def says(yes, no=()):
-    """All of these codes and none of those: in the name now, or in the last one while the names are hidden."""
+    """All of these codes and none of those: in the name now, or in the last one while the names are hidden. Never one code alone: the game gives nothing for
+    "((not a) or (b and c))" (John's PS5, 0.66.0: no gear and no triggers on the Arcane Table), so MARK, which every picture's name has, goes with it."""
+    if len(yes) + len(no) < 2 or not yes: yes = (MARK, *yes)
     now, last = (allof([*(has(t, of) for t in yes), *(hasnt(t, of) for t in no)]) for of in ("#hover_text", "#kept"))
     return f"({now} or ({HIDDEN_NOW} and {last}))"
 def look(i, test): return [{**see(test), "source_control_name": at(i) if isinstance(i, int) else i}]
 def cond(i, yes, no=()): return look(i, says(yes, no))
 def lit(i, *codes): return cond(i, codes)
-def dark(i, *codes): return look(i, allof([f"(not {says([t])})" for t in codes]))
+def dark(i, *codes): return cond(i, (), codes)
 def seen(test, **parts):
     """Shows when `test` is true, which is about #names: each its own line, {name: (control, condition)}."""
     return {"property_bag": {f"#{n}": False for n in parts}, "bindings": [*({"binding_type": "view", "source_control_name": at(c) if isinstance(c, int) else c, "source_property_name": t, "target_property_name": f"#{n}"} for n, (c, t) in parts.items()), see(test)]}
@@ -118,12 +120,12 @@ KINDS = [(n, title, BOOK + sum(t[3] for t in TABS[1:i + 1]), count) for i, (n, t
 def rows(o):
     """The whole list: a heading for each kind and its dishes under it, 7 in a row. The dishes you have something for stand first (counter.js), so when the button
     hides the rest there are no holes."""
-    s, hh = o["cell"], o["row"]; phone = "_phone" if s == 28 else ""; out = []; only, rest = ("mcrpg_only", "#toggle_state"), lambda i: (i, says([REST])); shows = "(not (#only and #rest))"
+    s, hh = o["cell"], o["row"]; phone = "_phone" if s == 28 else ""; out = []; off, keep = ("mcrpg_only", "(not #toggle_state)"), lambda i: (i, says((), [REST])); shows = "(#off or #keep)"   # like the game's own conditions
     for n, title, first, count in KINDS:
-        part = [{"head": panel((s * COLS, hh + 2), {"text": {"type": "label", "text": title, "color": "$title_text_color", "localize": False, "layer": 2, "offset": [2, (hh - 8) // 2 + 1], **TL}}, **seen(f"(#all and {shows})", all=("mcrpg_kind_all", "#toggle_state"), only=only, rest=rest(first)))}]
+        part = [{"head": panel((s * COLS, hh + 2), {"text": {"type": "label", "text": title, "color": "$title_text_color", "localize": False, "layer": 2, "offset": [2, (hh - 8) // 2 + 1], **TL}}, **seen(f"(#all and {shows})", all=("mcrpg_kind_all", "#toggle_state"), off=off, keep=keep(first)))}]
         for r in range(0, count, COLS):
-            cells = [{f"d{i}": panel((s, s), slot("cell", "dish" + phone, first + i, (0, 0), s), offset=[s * (i - r), 0], **TL, **seen(shows, only=only, rest=rest(first + i)))} for i in range(r, min(r + COLS, count))]
-            part.append({f"row{r // COLS}": panel((s * COLS, s), *cells, **seen(shows, only=only, rest=rest(first + r)))})
+            cells = [{f"d{i}": panel((s, s), slot("cell", "dish" + phone, first + i, (0, 0), s), offset=[s * (i - r), 0], **TL, **seen(shows, off=off, keep=keep(first + i)))} for i in range(r, min(r + COLS, count))]
+            part.append({f"row{r // COLS}": panel((s * COLS, s), *cells, **seen(shows, off=off, keep=keep(first + r)))})
         out.append({n: stack((s * COLS, "100%c"), *part, **seen("(#all or #mine)", all=("mcrpg_kind_all", "#toggle_state"), mine=(f"mcrpg_kind_{n}", "#toggle_state")))})
     return stack((s * COLS, "100%c"), *out)
 def page(o, width):

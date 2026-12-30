@@ -75,4 +75,5 @@ for (const [mode, kind] of [["Gamepad", "tv"], ["Touch", "phone"]]) { const p = 
   press(p, T.worn + 1); add(p, "arcane_shield", "frost_armor"); tick(p, 60); shot(p, "Two scrolls on armor", kind); }
 { const p = fresh("ranger", { 0: it("minecraft:bow"), 5: it("minecraft:crossbow") }); p.inputInfo = { lastInputModeUsed: "Touch" }; use(p); shot(p, "A bow", "phone"); }
 { const p = fresh("mage", {}); use(p); shot(p, "No gear", "tv"); const q = fresh("fighter", Object.fromEntries([...Array(9).keys()].map((i) => [i, it("minecraft:iron_sword")]))); q.inputInfo = { lastInputModeUsed: "KeyboardAndMouse" }; use(q); shot(q, "Mouse and keyboard, nine swords", "tv"); }
+{ const p = fresh("fighter", { 0: it("minecraft:iron_helmet"), 1: it("minecraft:iron_sword"), 2: S("shield_bash"), 3: S("cleave"), 30: it("minecraft:diamond_helmet") }); p.selectedSlotIndex = 1; p.inputInfo = { lastInputModeUsed: "Gamepad" }; use(p); shot(p, "John's table, Dec 30: a sword in hand, two helmets in the bag", "tv"); }
 fs.writeFileSync(process.argv[2], JSON.stringify(out)); process.exit(0);

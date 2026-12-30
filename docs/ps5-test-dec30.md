@@ -1,6 +1,6 @@
 # What John saw in game on Dec 30, 2026 (PS5, test pack 1.0.8 = Runebound 0.64.0)
 John's words are in quotes; "likely" is our reading of the code or of still frames, not proven in game.
-His photos and videos, and the test pack with what each number means, are not in this repo. What was done about it: notes/0.66.0.md.
+What each number means: test_pack/README.md. His photos and videos are not in this repo. What was done about it: notes/0.66.0.md.
 
 ## Results page
 1 Fishing works: 20/20 wrong 0, 20/5/6/5 far 1.1 late 0:0 dip 20/20 nobag 0 by 0/38/38/38 16/3/1

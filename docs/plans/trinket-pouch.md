@@ -1,5 +1,5 @@
 # Trinket Pouch: why no charm goes in, and the test that settles it
-John, 13:07 Dec 30 (PS5, test pack 1.0.8): "For the trinket bag, i couldnt put any trinkets inside of it." Nothing about the pouch is in 0.66.0. test_pack/ is not in this repo.
+John, 13:07 Dec 30 (PS5, test pack 1.0.8): "For the trinket bag, i couldnt put any trinkets inside of it." Nothing about the pouch is in 0.66.0. The bags are in the test pack since 1.1.0 (test_pack/).
 
 ## What the video shows (stills only)
 - **He is trying.** The Red Charm (a goblet) is drawn over the pouch in slot 1, on the green highlight: it's in the cursor, held above the pouch. The other two charms lie in slots 2 and 3. The stills don't show the button press.

@@ -13,7 +13,7 @@
      "bindings": [
       {
        "binding_type": "view",
-       "source_property_name": "((not ((#hover_text - '\u00a72\u00a71') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a72\u00a71') = #kept))))",
+       "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a72\u00a71') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a72\u00a71') = #kept)))))",
        "target_property_name": "#visible",
        "source_control_name": "$from"
       }
@@ -29,7 +29,7 @@
      "bindings": [
       {
        "binding_type": "view",
-       "source_property_name": "((not ((#hover_text - '\u00a71\u00a72') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a71\u00a72') = #kept))))",
+       "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a71\u00a72') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a71\u00a72') = #kept)))))",
        "target_property_name": "#visible",
        "source_control_name": "$from"
       }
@@ -131,7 +131,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a71\u00a73') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a71\u00a73') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a71\u00a73') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a71\u00a73') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at17"
          }
@@ -153,7 +153,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a73\u00a71') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a73\u00a71') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a73\u00a71') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a73\u00a71') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at17"
          }
@@ -172,7 +172,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "(not ((not ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a7a\u00a7b') = #kept)))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and ((#kept - '\u00a7a\u00a7b') = #kept))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at17"
          }
@@ -191,7 +191,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a7a\u00a7b') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a7a\u00a7b') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a7a\u00a7b') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at17"
          }
@@ -263,7 +263,7 @@
      "bindings": [
       {
        "binding_type": "view",
-       "source_property_name": "((not ((#hover_text - '\u00a73\u00a74') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a73\u00a74') = #kept))))",
+       "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a73\u00a74') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a73\u00a74') = #kept)))))",
        "target_property_name": "#visible",
        "source_control_name": "mcrpg_at17"
       }
@@ -329,7 +329,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a71\u00a73') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a71\u00a73') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a71\u00a73') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a71\u00a73') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at18"
          }
@@ -351,7 +351,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a73\u00a71') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a73\u00a71') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a73\u00a71') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a73\u00a71') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at18"
          }
@@ -370,7 +370,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "(not ((not ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a7a\u00a7b') = #kept)))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and ((#kept - '\u00a7a\u00a7b') = #kept))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at18"
          }
@@ -389,7 +389,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a7a\u00a7b') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a7a\u00a7b') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a7a\u00a7b') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at18"
          }
@@ -461,7 +461,7 @@
      "bindings": [
       {
        "binding_type": "view",
-       "source_property_name": "((not ((#hover_text - '\u00a73\u00a74') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a73\u00a74') = #kept))))",
+       "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a73\u00a74') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a73\u00a74') = #kept)))))",
        "target_property_name": "#visible",
        "source_control_name": "mcrpg_at18"
       }
@@ -527,7 +527,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a71\u00a73') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a71\u00a73') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a71\u00a73') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a71\u00a73') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at19"
          }
@@ -549,7 +549,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a73\u00a71') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a73\u00a71') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a73\u00a71') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a73\u00a71') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at19"
          }
@@ -568,7 +568,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "(not ((not ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a7a\u00a7b') = #kept)))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and ((#kept - '\u00a7a\u00a7b') = #kept))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at19"
          }
@@ -587,7 +587,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a7a\u00a7b') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a7a\u00a7b') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a7a\u00a7b') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at19"
          }
@@ -659,7 +659,7 @@
      "bindings": [
       {
        "binding_type": "view",
-       "source_property_name": "((not ((#hover_text - '\u00a73\u00a74') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a73\u00a74') = #kept))))",
+       "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a73\u00a74') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a73\u00a74') = #kept)))))",
        "target_property_name": "#visible",
        "source_control_name": "mcrpg_at19"
       }
@@ -725,7 +725,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a71\u00a73') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a71\u00a73') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a71\u00a73') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a71\u00a73') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at20"
          }
@@ -747,7 +747,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a73\u00a71') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a73\u00a71') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a73\u00a71') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a73\u00a71') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at20"
          }
@@ -766,7 +766,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "(not ((not ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a7a\u00a7b') = #kept)))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and ((#kept - '\u00a7a\u00a7b') = #kept))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at20"
          }
@@ -785,7 +785,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a7a\u00a7b') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a7a\u00a7b') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a7a\u00a7b') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at20"
          }
@@ -857,7 +857,7 @@
      "bindings": [
       {
        "binding_type": "view",
-       "source_property_name": "((not ((#hover_text - '\u00a73\u00a74') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a73\u00a74') = #kept))))",
+       "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a73\u00a74') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a73\u00a74') = #kept)))))",
        "target_property_name": "#visible",
        "source_control_name": "mcrpg_at20"
       }
@@ -923,7 +923,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a71\u00a73') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a71\u00a73') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a71\u00a73') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a71\u00a73') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at16"
          }
@@ -945,7 +945,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a73\u00a71') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a73\u00a71') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a73\u00a71') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a73\u00a71') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at16"
          }
@@ -964,7 +964,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "(not ((not ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a7a\u00a7b') = #kept)))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and ((#kept - '\u00a7a\u00a7b') = #kept))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at16"
          }
@@ -983,7 +983,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a7a\u00a7b') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a7a\u00a7b') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a7a\u00a7b') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at16"
          }
@@ -1055,7 +1055,7 @@
      "bindings": [
       {
        "binding_type": "view",
-       "source_property_name": "((not ((#hover_text - '\u00a75\u00a76') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a75\u00a76') = #kept))))",
+       "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a75\u00a76') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a75\u00a76') = #kept)))))",
        "target_property_name": "#visible",
        "source_control_name": "mcrpg_at16"
       }
@@ -1121,7 +1121,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a71\u00a73') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a71\u00a73') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a71\u00a73') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a71\u00a73') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at21"
          }
@@ -1143,7 +1143,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a73\u00a71') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a73\u00a71') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a73\u00a71') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a73\u00a71') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at21"
          }
@@ -1162,7 +1162,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "(not ((not ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a7a\u00a7b') = #kept)))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and ((#kept - '\u00a7a\u00a7b') = #kept))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at21"
          }
@@ -1181,7 +1181,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a7a\u00a7b') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a7a\u00a7b') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a7a\u00a7b') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at21"
          }
@@ -1253,7 +1253,7 @@
      "bindings": [
       {
        "binding_type": "view",
-       "source_property_name": "((not ((#hover_text - '\u00a76\u00a75') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a76\u00a75') = #kept))))",
+       "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a76\u00a75') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a76\u00a75') = #kept)))))",
        "target_property_name": "#visible",
        "source_control_name": "mcrpg_at21"
       }
@@ -1319,7 +1319,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a71\u00a73') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a71\u00a73') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a71\u00a73') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a71\u00a73') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at22"
          }
@@ -1341,7 +1341,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a73\u00a71') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a73\u00a71') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a73\u00a71') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a73\u00a71') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at22"
          }
@@ -1360,7 +1360,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "(not ((not ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a7a\u00a7b') = #kept)))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and ((#kept - '\u00a7a\u00a7b') = #kept))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at22"
          }
@@ -1379,7 +1379,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a7a\u00a7b') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a7a\u00a7b') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a7a\u00a7b') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at22"
          }
@@ -1451,7 +1451,7 @@
      "bindings": [
       {
        "binding_type": "view",
-       "source_property_name": "((not ((#hover_text - '\u00a76\u00a75') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a76\u00a75') = #kept))))",
+       "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a76\u00a75') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a76\u00a75') = #kept)))))",
        "target_property_name": "#visible",
        "source_control_name": "mcrpg_at22"
       }
@@ -1517,7 +1517,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a71\u00a73') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a71\u00a73') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a71\u00a73') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a71\u00a73') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at23"
          }
@@ -1539,7 +1539,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a73\u00a71') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a73\u00a71') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a73\u00a71') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a73\u00a71') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at23"
          }
@@ -1558,7 +1558,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "(not ((not ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a7a\u00a7b') = #kept)))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and ((#kept - '\u00a7a\u00a7b') = #kept))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at23"
          }
@@ -1577,7 +1577,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a7a\u00a7b') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a7a\u00a7b') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a7a\u00a7b') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at23"
          }
@@ -1649,7 +1649,7 @@
      "bindings": [
       {
        "binding_type": "view",
-       "source_property_name": "((not ((#hover_text - '\u00a76\u00a75') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a76\u00a75') = #kept))))",
+       "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a76\u00a75') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a76\u00a75') = #kept)))))",
        "target_property_name": "#visible",
        "source_control_name": "mcrpg_at23"
       }
@@ -1715,7 +1715,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a71\u00a73') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a71\u00a73') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a71\u00a73') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a71\u00a73') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at24"
          }
@@ -1737,7 +1737,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a73\u00a71') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a73\u00a71') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a73\u00a71') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a73\u00a71') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at24"
          }
@@ -1756,7 +1756,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "(not ((not ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a7a\u00a7b') = #kept)))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and ((#kept - '\u00a7a\u00a7b') = #kept))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at24"
          }
@@ -1775,7 +1775,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a7a\u00a7b') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a7a\u00a7b') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a7a\u00a7b') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at24"
          }
@@ -1847,7 +1847,7 @@
      "bindings": [
       {
        "binding_type": "view",
-       "source_property_name": "((not ((#hover_text - '\u00a76\u00a75') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a76\u00a75') = #kept))))",
+       "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a76\u00a75') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a76\u00a75') = #kept)))))",
        "target_property_name": "#visible",
        "source_control_name": "mcrpg_at24"
       }
@@ -1913,7 +1913,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a71\u00a73') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a71\u00a73') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a71\u00a73') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a71\u00a73') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at25"
          }
@@ -1935,7 +1935,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a73\u00a71') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a73\u00a71') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a73\u00a71') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a73\u00a71') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at25"
          }
@@ -1954,7 +1954,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "(not ((not ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a7a\u00a7b') = #kept)))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and ((#kept - '\u00a7a\u00a7b') = #kept))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at25"
          }
@@ -1973,7 +1973,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a7a\u00a7b') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a7a\u00a7b') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a7a\u00a7b') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at25"
          }
@@ -2045,7 +2045,7 @@
      "bindings": [
       {
        "binding_type": "view",
-       "source_property_name": "((not ((#hover_text - '\u00a76\u00a75') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a76\u00a75') = #kept))))",
+       "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a76\u00a75') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a76\u00a75') = #kept)))))",
        "target_property_name": "#visible",
        "source_control_name": "mcrpg_at25"
       }
@@ -2111,7 +2111,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a71\u00a73') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a71\u00a73') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a71\u00a73') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a71\u00a73') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at26"
          }
@@ -2133,7 +2133,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a73\u00a71') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a73\u00a71') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a73\u00a71') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a73\u00a71') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at26"
          }
@@ -2152,7 +2152,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "(not ((not ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a7a\u00a7b') = #kept)))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and ((#kept - '\u00a7a\u00a7b') = #kept))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at26"
          }
@@ -2171,7 +2171,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a7a\u00a7b') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a7a\u00a7b') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a7a\u00a7b') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at26"
          }
@@ -2243,7 +2243,7 @@
      "bindings": [
       {
        "binding_type": "view",
-       "source_property_name": "((not ((#hover_text - '\u00a76\u00a75') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a76\u00a75') = #kept))))",
+       "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a76\u00a75') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a76\u00a75') = #kept)))))",
        "target_property_name": "#visible",
        "source_control_name": "mcrpg_at26"
       }
@@ -2309,7 +2309,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a71\u00a73') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a71\u00a73') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a71\u00a73') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a71\u00a73') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at27"
          }
@@ -2331,7 +2331,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a73\u00a71') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a73\u00a71') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a73\u00a71') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a73\u00a71') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at27"
          }
@@ -2350,7 +2350,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "(not ((not ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a7a\u00a7b') = #kept)))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and ((#kept - '\u00a7a\u00a7b') = #kept))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at27"
          }
@@ -2369,7 +2369,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a7a\u00a7b') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a7a\u00a7b') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a7a\u00a7b') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at27"
          }
@@ -2441,7 +2441,7 @@
      "bindings": [
       {
        "binding_type": "view",
-       "source_property_name": "((not ((#hover_text - '\u00a76\u00a75') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a76\u00a75') = #kept))))",
+       "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a76\u00a75') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a76\u00a75') = #kept)))))",
        "target_property_name": "#visible",
        "source_control_name": "mcrpg_at27"
       }
@@ -2507,7 +2507,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a71\u00a73') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a71\u00a73') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a71\u00a73') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a71\u00a73') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at28"
          }
@@ -2529,7 +2529,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a73\u00a71') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a73\u00a71') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a73\u00a71') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a73\u00a71') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at28"
          }
@@ -2548,7 +2548,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "(not ((not ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a7a\u00a7b') = #kept)))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and ((#kept - '\u00a7a\u00a7b') = #kept))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at28"
          }
@@ -2567,7 +2567,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a7a\u00a7b') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a7a\u00a7b') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a7a\u00a7b') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at28"
          }
@@ -2639,7 +2639,7 @@
      "bindings": [
       {
        "binding_type": "view",
-       "source_property_name": "((not ((#hover_text - '\u00a76\u00a75') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a76\u00a75') = #kept))))",
+       "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a76\u00a75') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a76\u00a75') = #kept)))))",
        "target_property_name": "#visible",
        "source_control_name": "mcrpg_at28"
       }
@@ -2705,7 +2705,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a71\u00a73') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a71\u00a73') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a71\u00a73') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a71\u00a73') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at29"
          }
@@ -2727,7 +2727,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a73\u00a71') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a73\u00a71') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a73\u00a71') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a73\u00a71') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at29"
          }
@@ -2746,7 +2746,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "(not ((not ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a7a\u00a7b') = #kept)))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and ((#kept - '\u00a7a\u00a7b') = #kept))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at29"
          }
@@ -2765,7 +2765,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a7a\u00a7b') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a7a\u00a7b') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a7a\u00a7b') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at29"
          }
@@ -2837,7 +2837,7 @@
      "bindings": [
       {
        "binding_type": "view",
-       "source_property_name": "((not ((#hover_text - '\u00a76\u00a75') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a76\u00a75') = #kept))))",
+       "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a76\u00a75') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a76\u00a75') = #kept)))))",
        "target_property_name": "#visible",
        "source_control_name": "mcrpg_at29"
       }
@@ -2930,7 +2930,7 @@
      "bindings": [
       {
        "binding_type": "view",
-       "source_property_name": "((not ((not ((#hover_text - '\u00a70\u00a70') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a70\u00a70') = #kept))))) and (not ((not ((#hover_text - '\u00a76\u00a75') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a76\u00a75') = #kept))))))",
+       "source_property_name": "((((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and ((#hover_text - '\u00a70\u00a70') = #hover_text)) and ((#hover_text - '\u00a76\u00a75') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (((not ((#kept - '\u00a7g\u00a7h') = #kept)) and ((#kept - '\u00a70\u00a70') = #kept)) and ((#kept - '\u00a76\u00a75') = #kept))))",
        "target_property_name": "#visible",
        "source_control_name": "mcrpg_at21"
       }
@@ -3023,7 +3023,7 @@
      "bindings": [
       {
        "binding_type": "view",
-       "source_property_name": "((not ((not ((#hover_text - '\u00a70\u00a70') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a70\u00a70') = #kept))))) and (not ((not ((#hover_text - '\u00a76\u00a75') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a76\u00a75') = #kept))))))",
+       "source_property_name": "((((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and ((#hover_text - '\u00a70\u00a70') = #hover_text)) and ((#hover_text - '\u00a76\u00a75') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (((not ((#kept - '\u00a7g\u00a7h') = #kept)) and ((#kept - '\u00a70\u00a70') = #kept)) and ((#kept - '\u00a76\u00a75') = #kept))))",
        "target_property_name": "#visible",
        "source_control_name": "mcrpg_at28"
       }
@@ -3116,7 +3116,7 @@
      "bindings": [
       {
        "binding_type": "view",
-       "source_property_name": "((not ((not ((#hover_text - '\u00a70\u00a70') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a70\u00a70') = #kept))))) and (not ((not ((#hover_text - '\u00a76\u00a75') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a76\u00a75') = #kept))))))",
+       "source_property_name": "((((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and ((#hover_text - '\u00a70\u00a70') = #hover_text)) and ((#hover_text - '\u00a76\u00a75') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (((not ((#kept - '\u00a7g\u00a7h') = #kept)) and ((#kept - '\u00a70\u00a70') = #kept)) and ((#kept - '\u00a76\u00a75') = #kept))))",
        "target_property_name": "#visible",
        "source_control_name": "mcrpg_at35"
       }
@@ -3209,7 +3209,7 @@
      "bindings": [
       {
        "binding_type": "view",
-       "source_property_name": "((not ((not ((#hover_text - '\u00a70\u00a70') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a70\u00a70') = #kept))))) and (not ((not ((#hover_text - '\u00a76\u00a75') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a76\u00a75') = #kept))))))",
+       "source_property_name": "((((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and ((#hover_text - '\u00a70\u00a70') = #hover_text)) and ((#hover_text - '\u00a76\u00a75') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (((not ((#kept - '\u00a7g\u00a7h') = #kept)) and ((#kept - '\u00a70\u00a70') = #kept)) and ((#kept - '\u00a76\u00a75') = #kept))))",
        "target_property_name": "#visible",
        "source_control_name": "mcrpg_at42"
       }
@@ -3280,7 +3280,7 @@
      "bindings": [
       {
        "binding_type": "view",
-       "source_property_name": "((not ((not ((#hover_text - '\u00a70\u00a70') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a70\u00a70') = #kept))))) and (not ((not ((#hover_text - '\u00a76\u00a75') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a76\u00a75') = #kept))))))",
+       "source_property_name": "((((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and ((#hover_text - '\u00a70\u00a70') = #hover_text)) and ((#hover_text - '\u00a76\u00a75') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (((not ((#kept - '\u00a7g\u00a7h') = #kept)) and ((#kept - '\u00a70\u00a70') = #kept)) and ((#kept - '\u00a76\u00a75') = #kept))))",
        "target_property_name": "#visible",
        "source_control_name": "mcrpg_at49"
       }
@@ -3346,7 +3346,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a71\u00a73') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a71\u00a73') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a71\u00a73') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a71\u00a73') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at18"
          }
@@ -3368,7 +3368,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a73\u00a71') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a73\u00a71') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a73\u00a71') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a73\u00a71') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at18"
          }
@@ -3387,7 +3387,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "(not ((not ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a7a\u00a7b') = #kept)))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and ((#kept - '\u00a7a\u00a7b') = #kept))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at18"
          }
@@ -3406,7 +3406,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a7a\u00a7b') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a7a\u00a7b') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a7a\u00a7b') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at18"
          }
@@ -3478,7 +3478,7 @@
      "bindings": [
       {
        "binding_type": "view",
-       "source_property_name": "((not ((#hover_text - '\u00a74\u00a73') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a74\u00a73') = #kept))))",
+       "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a74\u00a73') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a74\u00a73') = #kept)))))",
        "target_property_name": "#visible",
        "source_control_name": "mcrpg_at18"
       }
@@ -3544,7 +3544,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a71\u00a73') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a71\u00a73') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a71\u00a73') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a71\u00a73') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at19"
          }
@@ -3566,7 +3566,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a73\u00a71') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a73\u00a71') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a73\u00a71') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a73\u00a71') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at19"
          }
@@ -3585,7 +3585,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "(not ((not ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a7a\u00a7b') = #kept)))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and ((#kept - '\u00a7a\u00a7b') = #kept))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at19"
          }
@@ -3604,7 +3604,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a7a\u00a7b') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a7a\u00a7b') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a7a\u00a7b') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at19"
          }
@@ -3676,7 +3676,7 @@
      "bindings": [
       {
        "binding_type": "view",
-       "source_property_name": "((not ((#hover_text - '\u00a74\u00a73') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a74\u00a73') = #kept))))",
+       "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a74\u00a73') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a74\u00a73') = #kept)))))",
        "target_property_name": "#visible",
        "source_control_name": "mcrpg_at19"
       }
@@ -3742,7 +3742,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a71\u00a73') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a71\u00a73') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a71\u00a73') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a71\u00a73') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at20"
          }
@@ -3764,7 +3764,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a73\u00a71') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a73\u00a71') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a73\u00a71') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a73\u00a71') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at20"
          }
@@ -3783,7 +3783,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "(not ((not ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a7a\u00a7b') = #kept)))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and ((#kept - '\u00a7a\u00a7b') = #kept))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at20"
          }
@@ -3802,7 +3802,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a7a\u00a7b') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a7a\u00a7b') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a7a\u00a7b') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at20"
          }
@@ -3874,7 +3874,7 @@
      "bindings": [
       {
        "binding_type": "view",
-       "source_property_name": "((not ((#hover_text - '\u00a74\u00a73') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a74\u00a73') = #kept))))",
+       "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a74\u00a73') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a74\u00a73') = #kept)))))",
        "target_property_name": "#visible",
        "source_control_name": "mcrpg_at20"
       }
@@ -3947,7 +3947,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a71\u00a73') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a71\u00a73') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a71\u00a73') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a71\u00a73') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at17"
          }
@@ -3969,7 +3969,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a73\u00a71') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a73\u00a71') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a73\u00a71') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a73\u00a71') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at17"
          }
@@ -3988,7 +3988,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "(not ((not ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a7a\u00a7b') = #kept)))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and ((#kept - '\u00a7a\u00a7b') = #kept))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at17"
          }
@@ -4007,7 +4007,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a7a\u00a7b') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a7a\u00a7b') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a7a\u00a7b') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at17"
          }
@@ -4079,7 +4079,7 @@
      "bindings": [
       {
        "binding_type": "view",
-       "source_property_name": "((not ((#hover_text - '\u00a73\u00a74') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a73\u00a74') = #kept))))",
+       "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a73\u00a74') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a73\u00a74') = #kept)))))",
        "target_property_name": "#visible",
        "source_control_name": "mcrpg_at17"
       }
@@ -4145,7 +4145,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a71\u00a73') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a71\u00a73') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a71\u00a73') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a71\u00a73') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at18"
          }
@@ -4167,7 +4167,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a73\u00a71') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a73\u00a71') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a73\u00a71') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a73\u00a71') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at18"
          }
@@ -4186,7 +4186,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "(not ((not ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a7a\u00a7b') = #kept)))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and ((#kept - '\u00a7a\u00a7b') = #kept))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at18"
          }
@@ -4205,7 +4205,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a7a\u00a7b') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a7a\u00a7b') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a7a\u00a7b') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at18"
          }
@@ -4277,7 +4277,7 @@
      "bindings": [
       {
        "binding_type": "view",
-       "source_property_name": "((not ((#hover_text - '\u00a73\u00a74') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a73\u00a74') = #kept))))",
+       "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a73\u00a74') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a73\u00a74') = #kept)))))",
        "target_property_name": "#visible",
        "source_control_name": "mcrpg_at18"
       }
@@ -4343,7 +4343,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a71\u00a73') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a71\u00a73') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a71\u00a73') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a71\u00a73') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at19"
          }
@@ -4365,7 +4365,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a73\u00a71') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a73\u00a71') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a73\u00a71') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a73\u00a71') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at19"
          }
@@ -4384,7 +4384,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "(not ((not ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a7a\u00a7b') = #kept)))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and ((#kept - '\u00a7a\u00a7b') = #kept))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at19"
          }
@@ -4403,7 +4403,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a7a\u00a7b') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a7a\u00a7b') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a7a\u00a7b') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at19"
          }
@@ -4475,7 +4475,7 @@
      "bindings": [
       {
        "binding_type": "view",
-       "source_property_name": "((not ((#hover_text - '\u00a73\u00a74') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a73\u00a74') = #kept))))",
+       "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a73\u00a74') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a73\u00a74') = #kept)))))",
        "target_property_name": "#visible",
        "source_control_name": "mcrpg_at19"
       }
@@ -4541,7 +4541,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a71\u00a73') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a71\u00a73') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a71\u00a73') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a71\u00a73') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at20"
          }
@@ -4563,7 +4563,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a73\u00a71') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a73\u00a71') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a73\u00a71') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a73\u00a71') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at20"
          }
@@ -4582,7 +4582,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "(not ((not ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a7a\u00a7b') = #kept)))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and ((#kept - '\u00a7a\u00a7b') = #kept))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at20"
          }
@@ -4601,7 +4601,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a7a\u00a7b') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a7a\u00a7b') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a7a\u00a7b') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at20"
          }
@@ -4673,7 +4673,7 @@
      "bindings": [
       {
        "binding_type": "view",
-       "source_property_name": "((not ((#hover_text - '\u00a73\u00a74') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a73\u00a74') = #kept))))",
+       "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a73\u00a74') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a73\u00a74') = #kept)))))",
        "target_property_name": "#visible",
        "source_control_name": "mcrpg_at20"
       }
@@ -4739,7 +4739,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a71\u00a73') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a71\u00a73') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a71\u00a73') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a71\u00a73') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at16"
          }
@@ -4761,7 +4761,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a73\u00a71') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a73\u00a71') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a73\u00a71') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a73\u00a71') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at16"
          }
@@ -4780,7 +4780,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "(not ((not ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a7a\u00a7b') = #kept)))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and ((#kept - '\u00a7a\u00a7b') = #kept))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at16"
          }
@@ -4799,7 +4799,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a7a\u00a7b') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a7a\u00a7b') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a7a\u00a7b') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at16"
          }
@@ -4871,7 +4871,7 @@
      "bindings": [
       {
        "binding_type": "view",
-       "source_property_name": "((not ((#hover_text - '\u00a75\u00a76') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a75\u00a76') = #kept))))",
+       "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a75\u00a76') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a75\u00a76') = #kept)))))",
        "target_property_name": "#visible",
        "source_control_name": "mcrpg_at16"
       }
@@ -4937,7 +4937,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a71\u00a73') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a71\u00a73') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a71\u00a73') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a71\u00a73') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at21"
          }
@@ -4959,7 +4959,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a73\u00a71') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a73\u00a71') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a73\u00a71') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a73\u00a71') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at21"
          }
@@ -4978,7 +4978,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "(not ((not ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a7a\u00a7b') = #kept)))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and ((#kept - '\u00a7a\u00a7b') = #kept))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at21"
          }
@@ -4997,7 +4997,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a7a\u00a7b') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a7a\u00a7b') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a7a\u00a7b') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at21"
          }
@@ -5069,7 +5069,7 @@
      "bindings": [
       {
        "binding_type": "view",
-       "source_property_name": "((not ((#hover_text - '\u00a76\u00a75') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a76\u00a75') = #kept))))",
+       "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a76\u00a75') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a76\u00a75') = #kept)))))",
        "target_property_name": "#visible",
        "source_control_name": "mcrpg_at21"
       }
@@ -5135,7 +5135,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a71\u00a73') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a71\u00a73') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a71\u00a73') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a71\u00a73') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at22"
          }
@@ -5157,7 +5157,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a73\u00a71') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a73\u00a71') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a73\u00a71') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a73\u00a71') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at22"
          }
@@ -5176,7 +5176,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "(not ((not ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a7a\u00a7b') = #kept)))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and ((#kept - '\u00a7a\u00a7b') = #kept))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at22"
          }
@@ -5195,7 +5195,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a7a\u00a7b') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a7a\u00a7b') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a7a\u00a7b') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at22"
          }
@@ -5267,7 +5267,7 @@
      "bindings": [
       {
        "binding_type": "view",
-       "source_property_name": "((not ((#hover_text - '\u00a76\u00a75') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a76\u00a75') = #kept))))",
+       "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a76\u00a75') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a76\u00a75') = #kept)))))",
        "target_property_name": "#visible",
        "source_control_name": "mcrpg_at22"
       }
@@ -5333,7 +5333,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a71\u00a73') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a71\u00a73') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a71\u00a73') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a71\u00a73') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at23"
          }
@@ -5355,7 +5355,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a73\u00a71') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a73\u00a71') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a73\u00a71') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a73\u00a71') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at23"
          }
@@ -5374,7 +5374,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "(not ((not ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a7a\u00a7b') = #kept)))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and ((#kept - '\u00a7a\u00a7b') = #kept))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at23"
          }
@@ -5393,7 +5393,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a7a\u00a7b') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a7a\u00a7b') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a7a\u00a7b') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at23"
          }
@@ -5465,7 +5465,7 @@
      "bindings": [
       {
        "binding_type": "view",
-       "source_property_name": "((not ((#hover_text - '\u00a76\u00a75') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a76\u00a75') = #kept))))",
+       "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a76\u00a75') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a76\u00a75') = #kept)))))",
        "target_property_name": "#visible",
        "source_control_name": "mcrpg_at23"
       }
@@ -5531,7 +5531,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a71\u00a73') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a71\u00a73') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a71\u00a73') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a71\u00a73') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at24"
          }
@@ -5553,7 +5553,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a73\u00a71') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a73\u00a71') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a73\u00a71') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a73\u00a71') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at24"
          }
@@ -5572,7 +5572,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "(not ((not ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a7a\u00a7b') = #kept)))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and ((#kept - '\u00a7a\u00a7b') = #kept))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at24"
          }
@@ -5591,7 +5591,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a7a\u00a7b') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a7a\u00a7b') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a7a\u00a7b') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at24"
          }
@@ -5663,7 +5663,7 @@
      "bindings": [
       {
        "binding_type": "view",
-       "source_property_name": "((not ((#hover_text - '\u00a76\u00a75') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a76\u00a75') = #kept))))",
+       "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a76\u00a75') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a76\u00a75') = #kept)))))",
        "target_property_name": "#visible",
        "source_control_name": "mcrpg_at24"
       }
@@ -5729,7 +5729,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a71\u00a73') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a71\u00a73') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a71\u00a73') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a71\u00a73') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at25"
          }
@@ -5751,7 +5751,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a73\u00a71') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a73\u00a71') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a73\u00a71') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a73\u00a71') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at25"
          }
@@ -5770,7 +5770,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "(not ((not ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a7a\u00a7b') = #kept)))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and ((#kept - '\u00a7a\u00a7b') = #kept))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at25"
          }
@@ -5789,7 +5789,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a7a\u00a7b') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a7a\u00a7b') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a7a\u00a7b') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at25"
          }
@@ -5861,7 +5861,7 @@
      "bindings": [
       {
        "binding_type": "view",
-       "source_property_name": "((not ((#hover_text - '\u00a76\u00a75') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a76\u00a75') = #kept))))",
+       "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a76\u00a75') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a76\u00a75') = #kept)))))",
        "target_property_name": "#visible",
        "source_control_name": "mcrpg_at25"
       }
@@ -5927,7 +5927,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a71\u00a73') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a71\u00a73') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a71\u00a73') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a71\u00a73') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at26"
          }
@@ -5949,7 +5949,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a73\u00a71') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a73\u00a71') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a73\u00a71') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a73\u00a71') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at26"
          }
@@ -5968,7 +5968,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "(not ((not ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a7a\u00a7b') = #kept)))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and ((#kept - '\u00a7a\u00a7b') = #kept))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at26"
          }
@@ -5987,7 +5987,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a7a\u00a7b') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a7a\u00a7b') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a7a\u00a7b') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at26"
          }
@@ -6059,7 +6059,7 @@
      "bindings": [
       {
        "binding_type": "view",
-       "source_property_name": "((not ((#hover_text - '\u00a76\u00a75') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a76\u00a75') = #kept))))",
+       "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a76\u00a75') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a76\u00a75') = #kept)))))",
        "target_property_name": "#visible",
        "source_control_name": "mcrpg_at26"
       }
@@ -6125,7 +6125,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a71\u00a73') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a71\u00a73') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a71\u00a73') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a71\u00a73') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at27"
          }
@@ -6147,7 +6147,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a73\u00a71') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a73\u00a71') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a73\u00a71') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a73\u00a71') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at27"
          }
@@ -6166,7 +6166,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "(not ((not ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a7a\u00a7b') = #kept)))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and ((#kept - '\u00a7a\u00a7b') = #kept))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at27"
          }
@@ -6185,7 +6185,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a7a\u00a7b') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a7a\u00a7b') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a7a\u00a7b') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at27"
          }
@@ -6257,7 +6257,7 @@
      "bindings": [
       {
        "binding_type": "view",
-       "source_property_name": "((not ((#hover_text - '\u00a76\u00a75') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a76\u00a75') = #kept))))",
+       "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a76\u00a75') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a76\u00a75') = #kept)))))",
        "target_property_name": "#visible",
        "source_control_name": "mcrpg_at27"
       }
@@ -6323,7 +6323,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a71\u00a73') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a71\u00a73') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a71\u00a73') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a71\u00a73') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at28"
          }
@@ -6345,7 +6345,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a73\u00a71') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a73\u00a71') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a73\u00a71') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a73\u00a71') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at28"
          }
@@ -6364,7 +6364,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "(not ((not ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a7a\u00a7b') = #kept)))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and ((#kept - '\u00a7a\u00a7b') = #kept))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at28"
          }
@@ -6383,7 +6383,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a7a\u00a7b') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a7a\u00a7b') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a7a\u00a7b') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at28"
          }
@@ -6455,7 +6455,7 @@
      "bindings": [
       {
        "binding_type": "view",
-       "source_property_name": "((not ((#hover_text - '\u00a76\u00a75') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a76\u00a75') = #kept))))",
+       "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a76\u00a75') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a76\u00a75') = #kept)))))",
        "target_property_name": "#visible",
        "source_control_name": "mcrpg_at28"
       }
@@ -6521,7 +6521,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a71\u00a73') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a71\u00a73') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a71\u00a73') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a71\u00a73') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at29"
          }
@@ -6543,7 +6543,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a73\u00a71') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a73\u00a71') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a73\u00a71') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a73\u00a71') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at29"
          }
@@ -6562,7 +6562,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "(not ((not ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a7a\u00a7b') = #kept)))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and ((#kept - '\u00a7a\u00a7b') = #kept))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at29"
          }
@@ -6581,7 +6581,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a7a\u00a7b') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a7a\u00a7b') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a7a\u00a7b') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at29"
          }
@@ -6653,7 +6653,7 @@
      "bindings": [
       {
        "binding_type": "view",
-       "source_property_name": "((not ((#hover_text - '\u00a76\u00a75') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a76\u00a75') = #kept))))",
+       "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a76\u00a75') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a76\u00a75') = #kept)))))",
        "target_property_name": "#visible",
        "source_control_name": "mcrpg_at29"
       }
@@ -6746,7 +6746,7 @@
      "bindings": [
       {
        "binding_type": "view",
-       "source_property_name": "((not ((not ((#hover_text - '\u00a70\u00a70') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a70\u00a70') = #kept))))) and (not ((not ((#hover_text - '\u00a76\u00a75') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a76\u00a75') = #kept))))))",
+       "source_property_name": "((((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and ((#hover_text - '\u00a70\u00a70') = #hover_text)) and ((#hover_text - '\u00a76\u00a75') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (((not ((#kept - '\u00a7g\u00a7h') = #kept)) and ((#kept - '\u00a70\u00a70') = #kept)) and ((#kept - '\u00a76\u00a75') = #kept))))",
        "target_property_name": "#visible",
        "source_control_name": "mcrpg_at21"
       }
@@ -6839,7 +6839,7 @@
      "bindings": [
       {
        "binding_type": "view",
-       "source_property_name": "((not ((not ((#hover_text - '\u00a70\u00a70') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a70\u00a70') = #kept))))) and (not ((not ((#hover_text - '\u00a76\u00a75') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a76\u00a75') = #kept))))))",
+       "source_property_name": "((((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and ((#hover_text - '\u00a70\u00a70') = #hover_text)) and ((#hover_text - '\u00a76\u00a75') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (((not ((#kept - '\u00a7g\u00a7h') = #kept)) and ((#kept - '\u00a70\u00a70') = #kept)) and ((#kept - '\u00a76\u00a75') = #kept))))",
        "target_property_name": "#visible",
        "source_control_name": "mcrpg_at28"
       }
@@ -6932,7 +6932,7 @@
      "bindings": [
       {
        "binding_type": "view",
-       "source_property_name": "((not ((not ((#hover_text - '\u00a70\u00a70') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a70\u00a70') = #kept))))) and (not ((not ((#hover_text - '\u00a76\u00a75') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a76\u00a75') = #kept))))))",
+       "source_property_name": "((((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and ((#hover_text - '\u00a70\u00a70') = #hover_text)) and ((#hover_text - '\u00a76\u00a75') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (((not ((#kept - '\u00a7g\u00a7h') = #kept)) and ((#kept - '\u00a70\u00a70') = #kept)) and ((#kept - '\u00a76\u00a75') = #kept))))",
        "target_property_name": "#visible",
        "source_control_name": "mcrpg_at35"
       }
@@ -7025,7 +7025,7 @@
      "bindings": [
       {
        "binding_type": "view",
-       "source_property_name": "((not ((not ((#hover_text - '\u00a70\u00a70') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a70\u00a70') = #kept))))) and (not ((not ((#hover_text - '\u00a76\u00a75') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a76\u00a75') = #kept))))))",
+       "source_property_name": "((((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and ((#hover_text - '\u00a70\u00a70') = #hover_text)) and ((#hover_text - '\u00a76\u00a75') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (((not ((#kept - '\u00a7g\u00a7h') = #kept)) and ((#kept - '\u00a70\u00a70') = #kept)) and ((#kept - '\u00a76\u00a75') = #kept))))",
        "target_property_name": "#visible",
        "source_control_name": "mcrpg_at42"
       }
@@ -7096,7 +7096,7 @@
      "bindings": [
       {
        "binding_type": "view",
-       "source_property_name": "((not ((not ((#hover_text - '\u00a70\u00a70') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a70\u00a70') = #kept))))) and (not ((not ((#hover_text - '\u00a76\u00a75') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a76\u00a75') = #kept))))))",
+       "source_property_name": "((((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and ((#hover_text - '\u00a70\u00a70') = #hover_text)) and ((#hover_text - '\u00a76\u00a75') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (((not ((#kept - '\u00a7g\u00a7h') = #kept)) and ((#kept - '\u00a70\u00a70') = #kept)) and ((#kept - '\u00a76\u00a75') = #kept))))",
        "target_property_name": "#visible",
        "source_control_name": "mcrpg_at49"
       }
@@ -7162,7 +7162,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a71\u00a73') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a71\u00a73') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a71\u00a73') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a71\u00a73') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at18"
          }
@@ -7184,7 +7184,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a73\u00a71') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a73\u00a71') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a73\u00a71') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a73\u00a71') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at18"
          }
@@ -7203,7 +7203,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "(not ((not ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a7a\u00a7b') = #kept)))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and ((#kept - '\u00a7a\u00a7b') = #kept))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at18"
          }
@@ -7222,7 +7222,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a7a\u00a7b') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a7a\u00a7b') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a7a\u00a7b') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at18"
          }
@@ -7294,7 +7294,7 @@
      "bindings": [
       {
        "binding_type": "view",
-       "source_property_name": "((not ((#hover_text - '\u00a74\u00a73') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a74\u00a73') = #kept))))",
+       "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a74\u00a73') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a74\u00a73') = #kept)))))",
        "target_property_name": "#visible",
        "source_control_name": "mcrpg_at18"
       }
@@ -7360,7 +7360,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a71\u00a73') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a71\u00a73') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a71\u00a73') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a71\u00a73') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at19"
          }
@@ -7382,7 +7382,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a73\u00a71') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a73\u00a71') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a73\u00a71') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a73\u00a71') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at19"
          }
@@ -7401,7 +7401,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "(not ((not ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a7a\u00a7b') = #kept)))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and ((#kept - '\u00a7a\u00a7b') = #kept))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at19"
          }
@@ -7420,7 +7420,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a7a\u00a7b') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a7a\u00a7b') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a7a\u00a7b') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at19"
          }
@@ -7492,7 +7492,7 @@
      "bindings": [
       {
        "binding_type": "view",
-       "source_property_name": "((not ((#hover_text - '\u00a74\u00a73') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a74\u00a73') = #kept))))",
+       "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a74\u00a73') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a74\u00a73') = #kept)))))",
        "target_property_name": "#visible",
        "source_control_name": "mcrpg_at19"
       }
@@ -7558,7 +7558,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a71\u00a73') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a71\u00a73') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a71\u00a73') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a71\u00a73') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at20"
          }
@@ -7580,7 +7580,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a73\u00a71') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a73\u00a71') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a73\u00a71') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a73\u00a71') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at20"
          }
@@ -7599,7 +7599,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "(not ((not ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a7a\u00a7b') = #kept)))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and ((#kept - '\u00a7a\u00a7b') = #kept))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at20"
          }
@@ -7618,7 +7618,7 @@
         "bindings": [
          {
           "binding_type": "view",
-          "source_property_name": "((not ((#hover_text - '\u00a7a\u00a7b') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a7a\u00a7b') = #kept))))",
+          "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a7a\u00a7b') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a7a\u00a7b') = #kept)))))",
           "target_property_name": "#visible",
           "source_control_name": "mcrpg_at20"
          }
@@ -7690,7 +7690,7 @@
      "bindings": [
       {
        "binding_type": "view",
-       "source_property_name": "((not ((#hover_text - '\u00a74\u00a73') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a74\u00a73') = #kept))))",
+       "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a74\u00a73') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a74\u00a73') = #kept)))))",
        "target_property_name": "#visible",
        "source_control_name": "mcrpg_at20"
       }
@@ -7713,7 +7713,7 @@
      "bindings": [
       {
        "binding_type": "view",
-       "source_property_name": "(not ((not ((#hover_text - '\u00a77\u00a76') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a77\u00a76') = #kept)))))",
+       "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and ((#hover_text - '\u00a77\u00a76') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and ((#kept - '\u00a77\u00a76') = #kept))))",
        "target_property_name": "#visible",
        "source_control_name": "$from"
       }
@@ -7728,7 +7728,7 @@
      "bindings": [
       {
        "binding_type": "view",
-       "source_property_name": "((not ((#hover_text - '\u00a77\u00a76') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a77\u00a76') = #kept))))",
+       "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a77\u00a76') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a77\u00a76') = #kept)))))",
        "target_property_name": "#visible",
        "source_control_name": "$from"
       }
@@ -7742,7 +7742,7 @@
   "bindings": [
    {
     "binding_type": "view",
-    "source_property_name": "(not ((not ((#hover_text - '\u00a70\u00a70') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a70\u00a70') = #kept)))))",
+    "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and ((#hover_text - '\u00a70\u00a70') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and ((#kept - '\u00a70\u00a70') = #kept))))",
     "target_property_name": "#visible",
     "source_control_name": "$from"
    }
@@ -7762,7 +7762,7 @@
      "bindings": [
       {
        "binding_type": "view",
-       "source_property_name": "(not ((not ((#hover_text - '\u00a77\u00a76') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a77\u00a76') = #kept)))))",
+       "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and ((#hover_text - '\u00a77\u00a76') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and ((#kept - '\u00a77\u00a76') = #kept))))",
        "target_property_name": "#visible",
        "source_control_name": "$from"
       }
@@ -7777,7 +7777,7 @@
      "bindings": [
       {
        "binding_type": "view",
-       "source_property_name": "((not ((#hover_text - '\u00a77\u00a76') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a77\u00a76') = #kept))))",
+       "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and (not ((#hover_text - '\u00a77\u00a76') = #hover_text))) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and (not ((#kept - '\u00a77\u00a76') = #kept)))))",
        "target_property_name": "#visible",
        "source_control_name": "$from"
       }
@@ -7791,7 +7791,7 @@
   "bindings": [
    {
     "binding_type": "view",
-    "source_property_name": "(not ((not ((#hover_text - '\u00a70\u00a70') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and (not ((#kept - '\u00a70\u00a70') = #kept)))))",
+    "source_property_name": "(((not ((#hover_text - '\u00a7g\u00a7h') = #hover_text)) and ((#hover_text - '\u00a70\u00a70') = #hover_text)) or (((#hover_text - '\u00a7g\u00a7h') = #hover_text) and ((not ((#kept - '\u00a7g\u00a7h') = #kept)) and ((#kept - '\u00a70\u00a70') = #kept))))",
     "target_property_name": "#visible",
     "source_control_name": "$from"
    }

@@ -5,8 +5,8 @@ A scene can say {"toggles": [names that are on], "scroll": how far down, "phone"
 import json, re, sys
 from pathlib import Path
 from PIL import Image
-HERE = Path(__file__).resolve().parent; sys.path[:0] = [str(HERE), str(HERE / "../hud")]
-import kitchen_show as S
+HERE = Path(__file__).resolve().parent; sys.path[:0] = [str(HERE), str(HERE / "../hud"), str(HERE / "..")]
+import check_conditions as Q, kitchen_show as S
 VU, VI, RP = Path(S.VU), Path(S.VI), Path(S.RP); BLINK = "hidden" in sys.argv[8:]
 FILES = {json.loads(p.read_text())["namespace"]: json.loads(p.read_text()) for p in (RP / "ui/kitchen.json", RP / "ui/scribing_desk.json")}
 SKIP = {"container_gamepad_helpers", "container_gamepad_helpers_pocket", "selected_item_details_factory", "item_lock_notification_factory", "flying_item_renderer", "gamepad_cursor_button", "inventory_take_progress_icon_button", "inventory_selected_icon_button", "keep", "hover_text"}
@@ -49,7 +49,8 @@ class Draw:
         return name, body, ns
     def name(s, i, now=True): e = s.st["slots"][i]; return "" if not e or (now and BLINK) else e["name"]
     def test(s, expr, props):
-        """The lines kitchen_ui.py writes: codes in a slot's name, and toggles."""
+        """The lines kitchen_ui.py writes: codes in a slot's name, and toggles. A shape the game gives nothing for hides the control."""
+        if not Q.seen_working(expr): return False
         e = re.sub(r"\(\((#\w+) - '([^']*)'\) = \1\)", lambda m: str(m[2] not in props[m[1]]), expr); e = re.sub(r"\((#\w+) = (#\w+)\)", lambda m: str(props[m[1]] == props[m[2]]), e); e = re.sub(r"#\w+", lambda m: str(bool(props[m[0]])), e); return eval(e)
     def of(s, control, src):
         control = src if control == "$from" else control
