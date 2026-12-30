@@ -117,6 +117,18 @@ export const HAMMER_FALL = { from: 1.5, perBlock: 2, most: 10 };
 /** ...and shoves what it hits. */
 export const HAMMER_PUSH = 0.7;
 
+/** 0.64.0: the mace's enchantments, on our hammers and the two relic hammers (engine/mace.js). Numbers as on Minecraft's mace.
+ *  density: damage for each block and level, for as many blocks as the hammer's own bonus counts. breach: the share of armor a level gets past.
+ *  wind_burst: how hard each level throws you up (about 7, 14 and 21 blocks). */
+export const MACE_ENCHANTS = {
+  density: { name: "Density", most: 5, perBlock: 0.5 },
+  breach: { name: "Breach", most: 4, armor: 0.15 },
+  wind_burst: { name: "Wind Burst", most: 3, up: [0, 1.1, 1.63, 2.06] },
+};
+/** "Wind Burst II" */
+export const maceText = (id, level) => `${MACE_ENCHANTS[id].name} ${["I", "II", "III", "IV", "V"][level - 1]}`;
+export const takesMace = (t) => isHammer(t) || RELICS[t]?.tool === "mace";
+
 /** Runebound: the Cleric's sceptre (one item, like the plain wand). */
 export const SCEPTRE = "mcrpg:sceptre";
 /** 0.10.0: sceptre kinds, like the wand's. Each casts as a sceptre and adds its own bonus.

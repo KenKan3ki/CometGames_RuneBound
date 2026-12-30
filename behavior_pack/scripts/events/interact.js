@@ -5,6 +5,7 @@ import { ARCANE_TABLE, CLASS_TABLE, MANA_CRYSTAL } from "../engine/config.js";
 import { renew } from "../engine/arcane_table.js";
 import { openClassTable } from "../engine/class_screen.js";
 import { onFeedHawk } from "../engine/hawk.js";
+import { onAnvil } from "../engine/mace.js";
 import { isPlayer } from "../engine/player.js";
 import { isBookType } from "../engine/registry.js";
 import { onInteract as sendAway } from "../engine/send_away.js";
@@ -20,6 +21,7 @@ const isGroundTool = (typeId) => !!typeId && (typeId.endsWith("_shovel") || type
 
 // Runs before the use events, so we know about the ground use before deciding to cast.
 world.beforeEvents.playerInteractWithBlock.subscribe((ev) => {
+  onAnvil(ev);
   if (isGroundTool(ev.itemStack?.typeId) && GROUND.test(ev.block.typeId)) st(ev.player).groundUseTick = system.currentTick;
 });
 

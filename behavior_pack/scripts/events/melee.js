@@ -1,6 +1,6 @@
 // Hitting a mob with your hand or weapon: combos, imbue seals, next-hit effects, relics, seals and the "Hit a mob" trigger.
 import { system, world } from "@minecraft/server";
-import { HAMMER_FALL, HAMMER_PUSH, isDagger, isHammer, isHelper } from "../engine/config.js";
+import { HAMMER_FALL, HAMMER_PUSH, MACE_ENCHANTS, isDagger, isHammer, isHelper, takesMace } from "../engine/config.js";
 import { makeCtx } from "../engine/api.js";
 import { attempt } from "../engine/attempt.js";
 import { castAction } from "../engine/cast.js";
@@ -10,6 +10,7 @@ import { noteHit } from "../engine/hits.js";
 import { hitNow } from "../engine/moments.js";
 import { imbueHit, imbueTrail } from "../engine/imbue.js";
 import { hostile, jobXp } from "../engine/levels.js";
+import { maceOn } from "../engine/mace.js";
 import { notify } from "../engine/notify.js";
 import { mayHit } from "../engine/party.js";
 import { heldType, isPlayer } from "../engine/player.js";
@@ -36,7 +37,7 @@ world.afterEvents.entityHitEntity.subscribe(({ damagingEntity: player, hitEntity
   s.same = s.same?.id === hitEntity?.id && now - s.same.at <= 60 ? { id: s.same.id, n: s.same.n + 1, at: now } : { id: hitEntity?.id, n: 1, at: now };   // hits in a row on this mob (Hamstring)
   onHitMob(player);
   if (classOf(player) === "rogue" && hitEntity?.isValid && isDagger(heldType(player))) rogueHit(player, hitEntity);
-  if (hitEntity?.isValid && isHammer(heldType(player))) attempt("hammer hit", () => hammerHit(player, hitEntity));
+  if (hitEntity?.isValid && takesMace(heldType(player))) attempt("hammer hit", () => hammerHit(player, hitEntity));
   attempt("relic hit", () => relicHit(player, heldType(player), hitEntity));
   attempt("imbue seal", () => imbueHit(player, hitEntity, () => onHitCtx(player)));
   const due = s.nextHit.filter((h) => h.until >= now);
@@ -54,26 +55,32 @@ world.afterEvents.playerSwingStart.subscribe(({ player, swingSource }) => {
 });
 
 // ---- 0.55.0: the hammer: a shove, and more damage the farther you fell (John: like the mace, "just add a cap to it"). A blow that lands breaks your fall.
+// 0.64.0: Density adds to it and Wind Burst throws you back up, also on the Bone Maul and the Dawnhammer, which have no shove or fall bonus of their own.
 /** How far you fell when this hit came: still in the air, or just landed (the landing can be seen a tick or two before the hit). */
 function fallen(player) {
   const s = st(player);
-  if (s.airborne) return (s.peakY ?? player.location.y) - player.location.y;
+  if (s.airborne) return s.peakY === s.blowFrom ? 0 : (s.peakY ?? player.location.y) - player.location.y;
   return s.fell && system.currentTick - s.fell.at <= 3 ? s.fell.n : 0;
 }
 export function hammerHit(player, mob) {
-  const ctx = onHitCtx(player), n = fallen(player), V = ctx.v;
-  ctx.push(mob, V.scale(V.flat(V.sub(mob.location, player.location)), HAMMER_PUSH), 0.12);
+  const ctx = onHitCtx(player), n = fallen(player), V = ctx.v, own = isHammer(heldType(player)), { density = 0, wind_burst: burst = 0 } = maceOn(player), s = st(player);
+  if (own) ctx.push(mob, V.scale(V.flat(V.sub(mob.location, player.location)), HAMMER_PUSH), 0.12);
   if (n < HAMMER_FALL.from) return;
-  const more = Math.min(HAMMER_FALL.most, Math.round((n - 1) * HAMMER_FALL.perBlock));
-  if (more <= 0) return;
-  st(player).fell = undefined;   // one blow a fall
+  const most = HAMMER_FALL.most / HAMMER_FALL.perBlock, more = (own ? Math.min(HAMMER_FALL.most, Math.round((n - 1) * HAMMER_FALL.perBlock)) : 0) + density * MACE_ENCHANTS.density.perBlock * Math.min(most, n - 1);
+  if (more <= 0 && !burst) return;
+  s.fell = undefined; s.blowFrom = s.peakY;   // one blow a fall
   ctx.hurt(mob, more, "entityAttack", "steel");
   ctx.softLanding(40);
-  const at = ctx.v.up(mob.location, 0.3), big = more >= HAMMER_FALL.most;
+  const at = V.up(mob.location, 0.3), big = n - 1 >= most;
   ctx.sound(big ? "mace.heavy_smash_ground" : "mace.smash_ground", at, { volume: 1 });
   ctx.wave(at, "steel", { radius: 0.4, count: 24, speed: big ? 6 : 4, size: 0.18, life: 0.35 });
   ctx.debris(at, "earth", { count: big ? 18 : 10, speed: 3.5, size: 0.1 });
   ctx.shake(big ? 0.2 : 0.1, 0.15);
+  if (!burst) return;
+  ctx.push(player, V.scale(ctx.moving({ x: 0, y: 0, z: 0 }), 0.3), MACE_ENCHANTS.wind_burst.up[burst]);
+  s.peakY = player.location.y; s.blowFrom = undefined;   // up again: the next fall counts from here
+  ctx.sound("wind_charge.burst", at, { volume: 1 });
+  ctx.wave(at, "wind", { radius: 0.6, count: 24, speed: 7, size: 0.2, life: 0.4 });
 }
 
 // ---- Phase 5: the Rogue's dagger hits: a combo point each; from behind (a backstab) and from stealth they hurt more.

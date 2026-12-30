@@ -6,12 +6,12 @@ import { tickArrows } from "../engine/arrows.js";
 import { attempt } from "../engine/attempt.js";
 import { giveItem } from "../engine/book.js";
 import { castAction } from "../engine/cast.js";
-import { classOf, tickCalm, tickPassives, tickResource } from "../engine/classes.js";
+import { classOf, gainResolve, resOf, tickCalm, tickPassives, tickResource } from "../engine/classes.js";
 import { equippedGear, returnGearOrphans, rememberHolder, sealsOf } from "../engine/gear.js";
 import { tickBeasts } from "../engine/beasts.js";
 import { watchHelpers } from "../engine/helper_hits.js";
 import { imbueGlow, tickEnd, tickImbue } from "../engine/imbue.js";
-import { checkExplore, payJobXp } from "../engine/levels.js";
+import { checkExplore, hostile, payJobXp } from "../engine/levels.js";
 import { sealProduct } from "../engine/mana.js";
 import { risenOf, tickNecro } from "../engine/necro.js";
 import { tickOrders } from "../engine/orders.js";
@@ -54,7 +54,8 @@ function tickLanding(player) {
   const s = st(player), now = system.currentTick, y = player.location.y;
   if (player.isInWater || player.isFlying || player.isGliding) { s.airborne = false; s.peakY = y; return; }
   if (!player.isOnGround) {
-    s.peakY = s.airborne ? Math.max(s.peakY, y) : y; s.airborne = true;
+    if (!s.airborne) { s.peakY = y; s.blowFrom = undefined; }
+    s.peakY = Math.max(s.peakY, y); s.airborne = true;
     if (s.peakY - y > FALL_FROM) sealsAnswer(player, "onFalling", s.peakY - y);
     return;
   }
@@ -104,6 +105,7 @@ export function everySecond() {
     tickImbue(player);
     attempt("trinkets", () => tickTrinkets(player));   // 0.49.0: charges come back
     if (system.currentTick % 100 < 20) { try { checkExplore(player); } catch { /* ignore */ } }   // every 5 seconds: a new biome or structure
+    tickNear(player);
     tickResource(player, s.seals, classOf(player) === "mage" ? sealProduct(s.seals, "regenMult") : 1);
     sealsAnswer(player, "onTick");
     tickPassives(player);     // the Vanguard's extra hearts
@@ -116,6 +118,14 @@ export function everySecond() {
     watchHelpers(player);     // 0.38.0: their hits land when an enemy is within reach
   }
   tickArrows();               // forget skill arrows that never hit anything
+}
+
+/** 0.64.0: the Vanguard's Resolve fills while a hostile mob is close (John: "passively regen some when being close"). That counts as a fight, so it doesn't fade either. */
+function tickNear(player) {
+  const near = resOf(classOf(player)).near;
+  if (!near || !player.dimension.getEntities({ location: player.location, maxDistance: near.blocks }).some((e) => e.id !== player.id && hostile(e))) return;
+  st(player).lastCombat = system.currentTick;
+  gainResolve(player, near.perSec);
 }
 
 const healthShare = (player) => { try { const h = player.getComponent("minecraft:health"); return h.currentValue / h.effectiveMax; } catch { return 0; } };

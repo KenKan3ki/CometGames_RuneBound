@@ -26,6 +26,10 @@
         "tags": [
           "mcrpg:cast_bell"
         ]
+      },
+      "minecraft:enchantable": {
+        "slot": "sword",
+        "value": 15
       }
     }
   }

@@ -2,7 +2,7 @@
 // and with an argument writes those texts to a file, so tools/hud/show.py draws the real thing: sh run_node.sh t_hud.mjs /tmp/hud_states.json
 import fs from "node:fs";
 import { ItemStack, system } from "@minecraft/server";
-import { newWorld, addPlayer, run } from "./runesim.mjs";
+import { addMob, newWorld, addPlayer, run } from "./runesim.mjs";
 const C = await import("./s/engine/classes.js"), G = await import("./s/engine/gear.js"), H = await import("./s/engine/hud.js"), N = await import("./s/engine/notify.js"), F = await import("./s/engine/refuse.js");
 const { st } = await import("./s/engine/state.js"), { needFor } = await import("./s/engine/levels.js"), { get } = await import("./s/engine/registry.js");
 const { ICON_CODE } = await import("./s/engine/hud_icons.js");
@@ -43,6 +43,16 @@ await be("cleric", "cleric", { res: 64 }); ok(has("W6") && count(/[A-T]2/g) === 
 await be("bard", "bard", { res: 45 }); ok(has("W7") && count(/[A-T]4/g) === 9, "Bard: 45 inspiration");
 await be("summoner", "summoner", { res: 48, locked: 45 }); ok(has("W8", "y4z8") && count(/\$/g) === 9, "Summoner: 48 mana, 45 held by minions");
 await be("necromancer", "necromancer", { res: 14 }); ok(has("W9", "y1z4") && count(/[A-T]3/g) === 14, "Necromancer: 14 of 20 souls");
+// 0.64.0: how many summons are out. Real entities, so the count follows what the scripts count
+{
+  const dp = { "mcrpg:owner": "J" }, out = (kind, n, more = {}) => { p.dp[kind === "minion" ? "mcrpg:minions" : "mcrpg:risen"] = JSON.stringify(Array.from({ length: n }, (_, i) => { const e = addMob(`${kind}${i}`, 1, 0, { type: kind === "minion" ? "mcrpg:spirit_wolf" : "mcrpg:risen_zombie" }); Object.assign(e.dp, dp, i ? {} : more); return kind === "minion" ? [e.id, "mcrpg:spirit_wolf", 20] : [e.id, "mcrpg:risen_zombie"]; })); };
+  ok(title.includes("{0}{_4}"), "Necromancer level 12, nobody raised: 0/4");
+  out("risen", 3); await be("three risen", "necromancer", { res: 9 }); ok(has("{3}{_4}"), "three risen: 3/4");
+  out("risen", 2, { "mcrpg:champion": true }); await be("champion", "necromancer", { lvl: 9, res: 9 }); ok(has("{3}{_3}") , "a champion takes two places; below level 10 the most is 3");
+  await be("no minions", "summoner", { res: 90 }); ok(has("{0}") && !has("{_"), "Summoner: 0, with no limit shown");
+  out("minion", 2); await be("two minions", "summoner", { res: 48, locked: 45 }); ok(has("{2}") && !has("{_"), "two minions: 2");
+  out("minion", 12); await be("twelve minions", "summoner", { res: 48, locked: 45 }); ok(has("{1_}{2}"), "twelve: 12");
+}
 // odd states
 await be("low", "mage", { hp: 0.6, res: 5 }); ok(has("a1", "w1") && !has("b1") && has("!"), "almost dead: one piece of the bar, 1 health; Firebolt costs more than the mana left");
 await be("hurt", "cleric", { hp: 19.9, res: 100 }); ok(has("s1", "v2w0") && !has("t1"), "19.9 of 20 health isn't drawn as full");
@@ -99,7 +109,7 @@ let clash = 0; const R = (n) => Math.floor(Math.random() * n), pick = (a) => a[R
 for (let i = 0; i < 6000 && clash < 4; i++) {
   const c = pick(Object.keys(HELD)), cap = { fighter: 7, necromancer: 20, rogue: 60, ranger: 80, mage: 480 }[c] ?? 100, locked = c === "summoner" ? R(81) : 0;
   H.setHudSource(() => ({ mana: Math.min(R(cap + 1), 100 - locked + (c === "mage" ? 400 : 0)), maxMana: c === "mage" || c === "summoner" ? 100 : c === "fighter" ? 10 : cap, capacity: cap, locked, layer: c === "mage" ? 0 : C.CLASS[c].layer, showSlot: R(2) > 0, cost: R(50), icon: "firebolt",
-    hold: R(3) ? undefined : { steps: R(11), name: "", round: 0 }, card: { health: R(290) / 10, maxHealth: pick([20, 28]), golden: !R(4), meals: pick([[], ["bowl"], ["plate", "sweet"], ["sweet", "bowl"]]), sick: pick(["poison", "wither", undefined]), index: R(20) ? C.CLASSES.indexOf(C.CLASS[c]) : undefined, level: 1 + R(50), xp: Math.random(), amount: R(cap + 1), actions: c === "fighter" ? 4 + R(4) : 0, combo: c === "rogue" ? R(6) : 0 } })); st(p).glow = Object.fromEntries(["bar", "heart", "who"].map((x) => [x, R(3) ? 0 : 1e9]));
+    hold: R(3) ? undefined : { steps: R(11), name: "", round: 0 }, card: { health: R(290) / 10, maxHealth: pick([20, 28]), golden: !R(4), meals: pick([[], ["bowl"], ["plate", "sweet"], ["sweet", "bowl"]]), sick: pick(["poison", "wither", undefined]), index: R(20) ? C.CLASSES.indexOf(C.CLASS[c]) : undefined, level: 1 + R(50), xp: Math.random(), amount: R(cap + 1), actions: c === "fighter" ? 4 + R(4) : 0, combo: c === "rogue" ? R(6) : 0, summons: c === "summoner" ? R(15) : c === "necromancer" ? R(5) : undefined, summonsMax: c === "necromancer" ? pick([3, 4]) : undefined } })); st(p).glow = Object.fromEntries(["bar", "heart", "who"].map((x) => [x, R(3) ? 0 : 1e9]));
   const t = H.buildHud(p).title.slice("spellhud=".length), want = new Set();
   for (const m of t.matchAll(/\{\w+\}|([<|])\1*|[a-zA-Z@][\d*$]|./g)) for (let n = m[1] ? 1 : m[0].length; n <= m[0].length; n++) want.add(m[0].slice(0, n));
   for (const code of asked) if (("spellhud=" + t).includes(code) !== want.has(code)) { clash++; console.log("     ", code, "in", t); break; }

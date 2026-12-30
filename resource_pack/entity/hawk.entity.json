@@ -15,6 +15,7 @@
    "animations": {
     "fly": "animation.mcrpg.hawk.fly",
     "perch": "animation.mcrpg.hawk.perch",
+    "sit": "animation.mcrpg.hawk.sit",
     "dive": "animation.mcrpg.hawk.dive",
     "look": "animation.mcrpg.hawk.look",
     "notice": "animation.mcrpg.hawk.notice",
@@ -34,11 +35,15 @@
      "variable.dive_e = 0.0;",
      "variable.stroke = 0.0;",
      "variable.beat = 0.0;",
-     "variable.gait_hop = 0.0;"
+     "variable.gait_hop = 0.0;",
+     "variable.sit = 0.0;",
+     "variable.sit_e = 0.0;"
     ],
     "pre_animation": [
      "variable.fold = math.clamp(variable.fold + (((query.is_on_ground || query.is_sitting || query.is_riding) && query.is_alive) ? 2.6 : -3.4) * query.delta_time, 0.0, 1.0);",
      "variable.fold_e = variable.fold * variable.fold * (3.0 - 2.0 * variable.fold);",
+     "variable.sit = math.clamp(variable.sit + ((query.is_sitting && query.is_alive) ? 1.6 : -2.6) * query.delta_time, 0.0, 1.0);",
+     "variable.sit_e = variable.sit * variable.sit * (3.0 - 2.0 * variable.sit);",
      "variable.strike = ((variable.attack_time > 0.0 || query.is_delayed_attacking) && variable.strike <= 0.0) ? 0.9 : math.max(0.0, variable.strike - query.delta_time);",
      "variable.busy = math.clamp(variable.busy + ((variable.strike > 0.15) ? 9.0 : -4.0) * query.delta_time, 0.0, 1.0);",
      "variable.dive = math.clamp(variable.dive + ((query.has_target && variable.strike <= 0.0 && variable.fold < 0.2 && query.vertical_speed < 0.5) ? 2.2 : -5.0) * query.delta_time, 0.0, 1.0);",
@@ -52,7 +57,10 @@
       "fly": "1.0 - variable.fold_e"
      },
      {
-      "perch": "variable.fold_e"
+      "perch": "variable.fold_e * (1.0 - variable.sit_e)"
+     },
+     {
+      "sit": "variable.fold_e * variable.sit_e"
      },
      {
       "dive": "variable.dive_e * (1.0 - variable.fold_e)"

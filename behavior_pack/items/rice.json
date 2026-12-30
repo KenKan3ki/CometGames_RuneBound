@@ -4,8 +4,8 @@
     "description": {
       "identifier": "mcrpg:rice",
       "menu_category": {
-        "category": "nature",
-        "group": "minecraft:itemGroup.name.crop"
+        "category": "equipment",
+        "group": "mcrpg:itemGroup.name.food_crops"
       }
     },
     "components": {

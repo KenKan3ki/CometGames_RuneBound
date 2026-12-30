@@ -4,8 +4,8 @@
     "description": {
       "identifier": "mcrpg:corn_seeds",
       "menu_category": {
-        "category": "nature",
-        "group": "minecraft:itemGroup.name.seed"
+        "category": "equipment",
+        "group": "mcrpg:itemGroup.name.food_crops"
       }
     },
     "components": {

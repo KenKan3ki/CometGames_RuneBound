@@ -48,7 +48,8 @@ ok(!mixed.length, `creative menu: every scroll group goes from the lowest level 
 
 // ---- Strike
 for (const d of spells.filter((x) => x.kind === "strike" && x.cls !== "ranger" && x.does.includes("damage") && !["finisher", "hamstring"].includes(x.id))) {
-  await scene(d.cls, { hand: { hit_mob: [d.id] } }); const first = await until(swing, () => lost() > 0); await run(200); const at = lost(), again = await until(swing, () => lost() > at);
+  C.RESOURCES.resolve.near = undefined;   // 0.64.0: a mob this close fills the bar by itself, and here the price is what counts (t_vang.mjs has that)
+await scene(d.cls, { hand: { hit_mob: [d.id] } }); const first = await until(swing, () => lost() > 0); await run(200); const at = lost(), again = await until(swing, () => lost() > at);
   ok(first === d.charge && (again === d.charge || d.id === "pommel_strike"), `${d.name}: every ${d.charge} hits (${first}, then ${again}), with an empty bar`);
 }
 await scene("fighter", { hand: { hit_mob: ["finisher"] } }); { const real = async () => { world.__hit({ damagingEntity: p, hitEntity: mob }); }; const f = await until(real, () => lost() > 0), at = lost(); ok(f === 3 && await until(real, () => lost() > at) === 3, `Finisher: every third hit (${f})`); }

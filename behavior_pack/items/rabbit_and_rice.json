@@ -5,7 +5,7 @@
       "identifier": "mcrpg:rabbit_and_rice",
       "menu_category": {
         "category": "equipment",
-        "group": "minecraft:itemGroup.name.cookedFood"
+        "group": "mcrpg:itemGroup.name.food_meals"
       }
     },
     "components": {

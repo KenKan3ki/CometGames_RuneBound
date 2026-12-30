@@ -53,7 +53,7 @@
         "max_durability": 350
       },
       "minecraft:enchantable": {
-        "slot": "sword",
+        "slot": "melee_spear",
         "value": 12
       },
       "minecraft:can_destroy_in_creative": false,

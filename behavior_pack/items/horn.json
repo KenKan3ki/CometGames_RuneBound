@@ -27,6 +27,10 @@
         "tags": [
           "mcrpg:cast_horn"
         ]
+      },
+      "minecraft:enchantable": {
+        "slot": "sword",
+        "value": 15
       }
     }
   }

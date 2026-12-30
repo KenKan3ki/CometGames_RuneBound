@@ -5,7 +5,7 @@
       "identifier": "mcrpg:smoked_camel_brisket",
       "menu_category": {
         "category": "equipment",
-        "group": "minecraft:itemGroup.name.cookedFood"
+        "group": "mcrpg:itemGroup.name.food_cooked"
       }
     },
     "components": {

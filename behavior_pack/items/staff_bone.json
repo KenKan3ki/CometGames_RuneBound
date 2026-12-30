@@ -27,6 +27,10 @@
         "tags": [
           "mcrpg:cast_staff"
         ]
+      },
+      "minecraft:enchantable": {
+        "slot": "sword",
+        "value": 15
       }
     }
   }

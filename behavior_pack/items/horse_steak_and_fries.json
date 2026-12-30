@@ -5,7 +5,7 @@
       "identifier": "mcrpg:horse_steak_and_fries",
       "menu_category": {
         "category": "equipment",
-        "group": "minecraft:itemGroup.name.cookedFood"
+        "group": "mcrpg:itemGroup.name.food_meals"
       }
     },
     "components": {

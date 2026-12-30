@@ -11,7 +11,7 @@
 //
 // The game allows 20 lines of 50 characters, colour codes included. In case it counts bytes, § and · count as two here.
 import { ItemStack } from "@minecraft/server";
-import { ARCANE_TABLE, CLASS_TABLE, HAMMER_FALL, KIND_NAME, MANA_CRYSTAL, MANA_CRYSTAL_BONUS, MANA_CRYSTAL_MAX, RELICS, TOOLS, WANDS, gearSize, isHammer, weaponKind } from "./config.js";
+import { ARCANE_TABLE, CLASS_TABLE, HAMMER_FALL, KIND_NAME, MANA_CRYSTAL, MANA_CRYSTAL_BONUS, MANA_CRYSTAL_MAX, RELICS, TOOLS, WANDS, gearSize, isHammer, takesMace, weaponKind } from "./config.js";
 import { CLASS, canHold, weaponClassOf } from "./classes.js";
 import { SET_BONUS, armorSetOf, setBonusText, setName } from "./armor_sets.js";
 import { FASTER, SOURCES } from "./charges.js";
@@ -79,6 +79,7 @@ function weaponLore(typeId, cls) {
   if (kind?.rule && Object.keys(kind).some((k) => !PLAIN.has(k))) out.push(...say("e", kind.rule));
   if (WANDS[typeId]) out.push(...say("7", `Every wand: spells cost ${Math.round((1 - TOOLS.wand.manaMult) * 100)}% less mana.`));
   if (isHammer(typeId)) out.push(...say("e", `Falls add damage: a heart for each block, ${HAMMER_FALL.most / 2} at most.`));
+  if (takesMace(typeId)) out.push(...say("7", "Takes the mace's books too: hold one and tap an anvil. Density or Breach goes on if it has no Sharpness, Smite or Bane."));
   if (canHold(typeId)) out.push(...fact("Hold right-click", "a charged cast, 50% stronger"));
   return [...out, ...holds(typeId)];
 }

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Puts the Kitchen Counter, 49 meals and Cheese into Runebound (0.31.0; 20 more meals and the paged recipe book in 0.35.0).   python3 -I install_kitchen.py ROOT TOOLS ART
+"""0.64.0: it writes the foods into Minecraft's own creative groups. Run creative_groups.py after it.
+Puts the Kitchen Counter, 49 meals and Cheese into Runebound (0.31.0; 20 more meals and the paged recipe book in 0.35.0).   python3 -I install_kitchen.py ROOT TOOLS ART
 ROOT = folder with behavior_pack/ and resource_pack/ (a local copy), TOOLS = its tools/ folder, ART = food/kitchen (icons/ and blocks/).
 The side skills (0.30.0) must be in. Safe to run again: it only adds or changes its own rows, and stops if a line it changes in an older file isn't there any more.
 Then run tools/hud/hud_card.py ROOT/resource_pack and tools/build_ui.sh."""

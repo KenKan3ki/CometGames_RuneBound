@@ -27,6 +27,10 @@
         "tags": [
           "mcrpg:cast_drum"
         ]
+      },
+      "minecraft:enchantable": {
+        "slot": "sword",
+        "value": 15
       }
     }
   }

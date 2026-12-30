@@ -6,7 +6,7 @@
 // Every piece also has seal sockets. Seals work while the piece is held or worn; the same seal on two
 // pieces counts once.
 import { EquipmentSlot } from "@minecraft/server";
-import { ARMOR_ACTIONS, BOW_ACTIONS, CROSSBOW_ACTIONS, HAND_ACTIONS, HOLD_ACTION, MAX_SCROLLS, MAX_STRIKES, RENAMED_ACTIONS, gearSize, isBow, isCrossbow, scrollGoes } from "./config.js";
+import { ARMOR_ACTIONS, BOW_ACTIONS, CROSSBOW_ACTIONS, HAND_ACTIONS, HOLD_ACTION, MAX_SCROLLS, MAX_STRIKES, RENAMED_ACTIONS, gearSize, isBow, isCrossbow, maceText, scrollGoes, takesMace } from "./config.js";
 import { canHold, isClassWeapon } from "./classes.js";
 import { GEAR_NAMES } from "./gear_names.js";
 import { get, idOfType, isBookType } from "./registry.js";
@@ -103,6 +103,7 @@ function parseGear(saved, typeId, part) {
     part, size, orphans, typeId, binds,
     owner: raw.owner, ownerName: raw.ownerName,
     seals: fix(raw.seals, size.seals, isSeal),
+    mace: takesMace(typeId) ? raw.mace : undefined,   // 0.64.0: { density: 3 } (mace.js)
   };
 }
 
@@ -140,7 +141,8 @@ export function writeGear(stack, data) {
   const save = { v: 1, binds: data.binds, seals: data.seals };
   if (data.owner) { save.owner = data.owner; save.ownerName = data.ownerName; }
   if (data.orphans?.length) save.orphans = data.orphans;
-  const empty = !hasMagic(data) && !save.orphans && !save.owner;
+  if (data.mace) save.mace = data.mace;
+  const empty = !hasMagic(data) && !save.orphans && !save.owner && !save.mace;
   stack.setDynamicProperty(GEAR, empty ? undefined : JSON.stringify(save, (k, v) => (v === null ? 0 : v)));
   if (!stack.getDynamicProperty(GEAR_ID)) stack.setDynamicProperty(GEAR_ID, `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`);
   stack.setLore(loreOf(data));
@@ -156,6 +158,7 @@ function loreOf(data) {
   }
   const seals = data.seals.filter(Boolean).map((id) => get(id).name);
   if (seals.length) lines.push(cut(`§6Seals: §f${seals.join(", ")}`));
+  if (data.mace) lines.push(cut(`§7${Object.entries(data.mace).map(([id, n]) => maceText(id, n)).join(", ")}`));
   if (data.ownerName) lines.push(cut(`§8Bound to ${data.ownerName}`));
   return [...about, ...(about.length && lines.length ? ["§r "] : []), ...lines.slice(0, 10)].slice(0, MAX_LINES);
 }

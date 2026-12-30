@@ -5,7 +5,7 @@
       "identifier": "mcrpg:goat_carcass",
       "menu_category": {
         "category": "equipment",
-        "group": "minecraft:itemGroup.name.rawFood"
+        "group": "mcrpg:itemGroup.name.food_carcasses"
       }
     },
     "components": {

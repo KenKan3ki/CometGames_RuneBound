@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Puts the food (butcher table, crops) into Runebound. python3 install.py ROOT ART VANILLA [crops|nocrops]
+"""0.64.0: it writes the foods into Minecraft's own creative groups. Run creative_groups.py after it.
+Puts the food (butcher table, crops) into Runebound. python3 install.py ROOT ART VANILLA [crops|nocrops]
 ROOT = folder with behavior_pack/ and resource_pack/ (a local copy). ART = folder with icons/, blocks/, crops/. VANILLA = Mojang's drop files and item pictures (only read: for the raw animals' shape and the drop files).
 Safe to run again: every file it writes is its own, and it only adds its own rows to the shared ones."""
 import json, re, shutil, sys; from pathlib import Path; from PIL import Image; import relief

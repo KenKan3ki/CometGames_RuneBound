@@ -11,7 +11,9 @@ import { sealProduct } from "./mana.js";
 import { chainPrice } from "./runes.js";
 import { healthOf, setHudSource } from "./hud.js";
 import { xpShare } from "./levels.js";
+import { maxRisen, placesTaken, risenOf } from "./necro.js";
 import { st } from "./state.js";
+import { minionsOf } from "./summons.js";
 import { mealsOn } from "../food/meal_effect.js";
 import { CLASS, CLASSES, classOf, comboPoints, getRes, levelOf, resMax, weaponClassOf } from "./classes.js";
 
@@ -46,6 +48,9 @@ function healthCard(player) {
   return { health: h?.currentValue ?? 0, maxHealth: h?.effectiveMax || 20, golden: has("absorption"), meals: mealsOn(player).map(([kind]) => kind), sick: has("wither") ? "wither" : has("poison") || has("fatal_poison") ? "poison" : undefined };
 }
 
+/** Summons that are out. The Necromancer has a limit, in places (a champion takes two, Night of the Dead's risen none); the Summoner's is their mana. */
+const summonCount = (player, cls) => (cls === "summoner" ? { summons: minionsOf(player).length } : cls === "necromancer" ? { summons: placesTaken(risenOf(player)), summonsMax: maxRisen(player) } : {});
+
 /** Plug the active class's resource, the seals and the right-click chain into the HUD (hud.js). Called once from main.js.
  *  Runebound: the bar shows while you have a class. Mana is blue up to 100 (more layers in new colours above that);
  *  other resources pin their own colour, and small ones like the Fighter's actions get one mark per point. */
@@ -74,7 +79,7 @@ export function useSpellBookHud() {
       active: p?.active,
       hold: hold && { ...hold, name: hold.name ?? p?.name ?? "" },
       card: { ...healthCard(player), index: CLASSES.indexOf(c), level: levelOf(player, cls), xp: xpShare(player, cls), amount: Math.floor(have + 1e-6),
-        actions: c.res === "actions" ? cap : 0, combo: cls === "rogue" ? comboPoints(player) : 0 },
+        actions: c.res === "actions" ? cap : 0, combo: cls === "rogue" ? comboPoints(player) : 0, ...summonCount(player, cls) },
     };
   });
 }

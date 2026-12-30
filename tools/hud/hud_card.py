@@ -61,13 +61,18 @@ def resource(c):
     k = [pic("trough", "trough", BAR)]
     if c == "necromancer":    # one flame per soul
         k += [w for j, a in enumerate(LET) for w in (pic(f"off{a}", "soul_off", (5, 6), step(j), 2), when(f"on{a}", f"{a}{LAYER[c]}", "soul", (5, 6), step(j), layer=3))]
+        k += count(65) + [pic("of", "gold_of", (4, 7), (75, -21), 6)] + [when(f"m{d}", "{_%d}" % d, f"gold_{d}", (5, 7), (79, -21), layer=6) for d in range(10)]     # "3/4"
         return group(c, k + digits("xyz", 81, 2), BAR, tok=i)
     for d, col in ((1, "mage"), (2, "mage2"), (3, "mage3"), (4, "mage4")) if c == "mage" else ((LAYER[c], c),): k += fill(LET, d, col)
     # what the skill in hand would spend: pale and pulsing. Not when it costs more than you have ("!").
     k.append(group("cost", [when(f"c{a}", f"{a}*", "bar_spend", (4, 7), step(j), layer=3, alpha="@hud.spellui_anim_cost_a") for j, a in enumerate(LET)], BAR, tok="!", no=True))
     if c == "summoner": k += [when(f"l{a}", f"{a}$", f"bar_lock_{j % 2}", (4, 7), step(j), layer=4) for j, a in enumerate(LET)]      # held by living minions
     if c == "rogue": k += [w for n in range(5) for w in (pic(f"co{n}", "combo_off", (7, 7), (53 + n * 6, -21), 5), when(f"cn{n}", f"Z{n + 1}", "combo_on", (7, 7), (53 + n * 6, -21), layer=6))]
+    if c == "summoner": k += [pic("paw", "paw", (7, 7), (65, -21), 5)] + count(74)
     return group(c, k + digits("xyz", 81, 2), BAR, tok=i)
+def count(x):
+    """0.64.0: how many summons are out, on the name's row: "{1_}{2}" = 12."""
+    return [when(f"n{d}{n}", t, f"gold_{d}", (5, 7), (x + dx, -21), layer=6) for d in range(10) for n, t, dx in ((0, "{%d_}" % d, 0), (1, "{%d}" % d, 5))]
 
 def card():
     x = 47

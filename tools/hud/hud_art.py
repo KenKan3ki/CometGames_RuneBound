@@ -37,4 +37,13 @@ for y in range(52):
         a = halo(math.hypot(x - 25.5, y - 25.5) - 20)
         if a: im.putpixel((x, y), (255, 150, 40, a))
 save(im, "glow_medal")
+GOLD = ["fceaa8", "fceaa8", "f8e198", "f5d988", "f2d178", "efc968", "efc968"]                                    # the level digits' gold, row by row
+def gold(n, rows):                                                          # 0.64.0: the summon count beside the class name (o: the dark rim)
+    im = Image.new("RGBA", (len(rows[0]), len(rows)))
+    for y, r in enumerate(rows):
+        for x, c in enumerate(r):
+            if c != " ": im.putpixel((x, y), h(GOLD[y] if c == "#" else "1c1014"))
+    save(im, n)
+gold("gold_of", ["  oo", "  o#", " oo#", " o#o", "oo#o", "o#oo", "o#o "])
+gold("paw", ["  # #  ", "  # #  ", "#     #", "#  #  #", "  ###  ", " ##### ", " ## ## "])
 print(len(os.listdir(OUT)), "files")

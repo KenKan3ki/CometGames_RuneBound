@@ -16,6 +16,7 @@ import { imbueHit } from "../engine/imbue.js";
 import { hostile, jobXp } from "../engine/levels.js";
 import { CREEPER, creeperBang, creeperLit, onHit as necroHit, risenOf } from "../engine/necro.js";
 import { chainedHurt, dealtNow, exposedHurt, guardsAnswer, hurtNow, parried, swungNow } from "../engine/moments.js";
+import { breachHurt } from "../engine/mace.js";
 import { notify } from "../engine/notify.js";
 import { mayHit } from "../engine/party.js";
 import { isPlayer } from "../engine/player.js";
@@ -38,6 +39,7 @@ world.afterEvents.entityHurt.subscribe(({ hurtEntity, damage, damageSource }) =>
   dealtNow(player, hurtEntity, damage);   // Bloodlust
   const swung = swungNow(player, hurtEntity, damage, damageSource.cause);   // Blood Oath, Twin Shadow
   if (swung) attempt("seal damage", () => weaponHurt(player, hurtEntity, damage));   // Momentum, First Blood, Pin, Huntsman
+  if (swung) attempt("breach", () => breachHurt(player, hurtEntity, damage));
   if (swung || oddJab(damageSource.cause)) attempt("pitchfork", () => jab(player, hurtEntity));
   if (classOf(player) !== "barbarian") return;
   // the Barbarian's class job: damage dealt in Frenzy (or with Rage half full or more), on hostile mobs

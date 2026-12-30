@@ -29,8 +29,8 @@ export const CLASSES = [
     icon: "textures/items/iron_sword", basic: "lunge", short: "Sword combos, 4 actions",
     blurb: "Sword techniques and combos. 4 actions, one back every 3 seconds. Plain sword hits are free." },
   { id: "vanguard", name: "Vanguard", ready: true, res: "resolve", weapon: "mace", weaponName: "Hammer", layer: 3, icon: "textures/items/mcrpg_iron_hammer",
-    basic: "engage_leap", short: "Tank: Resolve from hits, +4 hearts",
-    blurb: "A fast tank with a hammer (the mace works too). Resolve fills when mobs hit you, and you have 4 extra hearts while you're a Vanguard." },
+    basic: "engage_leap", short: "Tank: Resolve near mobs, +4 hearts",
+    blurb: "A fast tank with a hammer (the mace works too). Resolve fills while mobs are close and faster when they hit you, and you have 4 extra hearts while you're a Vanguard." },
   { id: "barbarian", name: "Barbarian", ready: true, res: "rage", weapon: "axe", weaponName: "Axe", layer: 4, icon: "textures/items/iron_axe",
     basic: "leap_slam", short: "Rage from damage, then Frenzy",
     blurb: "Rage fills as you deal damage. Full rage: an 8 second Frenzy, stronger and faster, every skill free." },
@@ -65,6 +65,7 @@ export const READY = CLASSES.filter((c) => c.ready);
  *   perDamageTaken    gained per health point lost       fadePerSec   lost per second out of combat
  *   fadeAfter         ticks after the last fight before it fades
  *   overcharge        true: health pays what's missing (the Mage), else the skill just doesn't fire
+ *   near              { perSec, blocks }: gained per second while a hostile mob is that close
  *   perDamageDealt    gained per health point of damage you deal to a mob   onFull  what happens when it fills
  * Mana, actions and rage are used in this build; the rest are first guesses for the classes still to come.
  */
@@ -72,8 +73,9 @@ export const RESOURCES = {
   mana: { name: "Mana", unit: "mana", start: "full", perSec: 5, overcharge: true },
   actions: { name: "Actions", unit: "action", start: "full", perSec: 1 / 3,
     max: (p, lvl) => 4 + (lvl >= 5 ? 1 : 0) + (lvl >= 10 ? 1 : 0) + bonusOf(p, "fighter", "actions", 0) },   // +1 from the Duelist set (max 7)
-  // Vanguard (phase 5): 5 resolve per health point a mob or player takes from you, fades after 10 s out of a fight.
-  resolve: { name: "Resolve", unit: "resolve", start: "empty", max: () => 100, perDamageTaken: 5, fadePerSec: 4, fadeAfter: 200 },
+  // Vanguard: 7.5 resolve per health point a mob or player takes from you (15 a heart), and 3 a second while a hostile mob is within 5 blocks (loops.js
+  // tickNear). Fades after 10 s out of a fight. 0.64.0, John: "being hit gives more and you passively regen some when being close". Easy to change: these three.
+  resolve: { name: "Resolve", unit: "resolve", start: "empty", max: () => 100, perDamageTaken: 7.5, near: { perSec: 3, blocks: 5 }, fadePerSec: 4, fadeAfter: 200 },
   // Barbarian (phase 5): 1.5 rage per health point of damage you deal, fades after 6 s out of a fight. Full: Frenzy.
   rage: { name: "Rage", unit: "rage", start: "empty", max: () => 100, perDamageDealt: 1.5, fadePerSec: 5, fadeAfter: 120,
     onFull: "frenzy" },
@@ -309,6 +311,8 @@ export function onHitMob(player) {
   st(player).lastCombat = system.currentTick;
   if (id && resOf(id).perHit) gainRes(player, resOf(id).perHit, id);
 }
+/** Resolve you gain, with what adds to it: a bowl meal, the Bulwark set, Oath. (Only the Vanguard's bar fills this way.) */
+export function gainResolve(player, n) { gainRes(player, n * barGain(player) * bonusOf(player, "vanguard", "gain", 1) * ((st(player).oath ?? 0) > system.currentTick ? 2 : 1), "vanguard"); }
 /** Took damage from a mob or player. */
 export function onHurtBy(player, damage) {
   const id = classOf(player);
@@ -316,5 +320,5 @@ export function onHurtBy(player, damage) {
   s.lastCombat = now;
   s.taken = (s.taken ?? []).filter((t) => now - t.at <= 100);   // the last 5 seconds of damage (Payback rune)
   s.taken.push({ at: now, n: damage });
-  if (id && resOf(id).perDamageTaken) gainRes(player, resOf(id).perDamageTaken * damage * barGain(player) * (id === "vanguard" ? bonusOf(player, "vanguard", "gain", 1) * ((s.oath ?? 0) > now ? 2 : 1) : 1), id);   // Bulwark set; Oath
+  if (id && resOf(id).perDamageTaken) gainResolve(player, resOf(id).perDamageTaken * damage);
 }

@@ -104,10 +104,11 @@ const CHAMPION = "mcrpg:champion";
 /** 0.44.0 Night of the Dead: a risen that takes no place. */
 const EXTRA = "mcrpg:extra";
 const places = (e) => { try { return e.getDynamicProperty(EXTRA) ? 0 : e.getDynamicProperty(CHAMPION) ? 2 : 1; } catch { return 1; } };
+export const placesTaken = (list) => list.reduce((n, m) => n + places(m.entity), 0);
 /** Raise one risen at `at`. Crumbles the oldest first if the player already has as many as they may. */
 export function raise(player, type, at, dim = player.dimension, runes = {}) {
   const list = risenOf(player), need = runes.extra ? 0 : runes.champion ? 2 : 1;
-  while (need && list.reduce((n, m) => n + places(m.entity), need) > maxRisen(player)) {
+  while (need && placesTaken(list) + need > maxRisen(player)) {
     const i = list.findIndex((m) => places(m.entity));
     if (i < 0) break;
     crumble(list.splice(i, 1)[0]);

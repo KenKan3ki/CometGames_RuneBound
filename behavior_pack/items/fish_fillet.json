@@ -5,7 +5,7 @@
       "identifier": "mcrpg:fish_fillet",
       "menu_category": {
         "category": "equipment",
-        "group": "minecraft:itemGroup.name.rawFood"
+        "group": "mcrpg:itemGroup.name.food_raw"
       }
     },
     "components": {

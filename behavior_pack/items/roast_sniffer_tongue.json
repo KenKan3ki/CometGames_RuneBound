@@ -5,7 +5,7 @@
       "identifier": "mcrpg:roast_sniffer_tongue",
       "menu_category": {
         "category": "equipment",
-        "group": "minecraft:itemGroup.name.cookedFood"
+        "group": "mcrpg:itemGroup.name.food_cooked"
       }
     },
     "components": {

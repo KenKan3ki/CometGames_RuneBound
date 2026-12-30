@@ -1,4 +1,4 @@
-// 0.38.0 The summons' hits: the Spirit Wolf, Stone Golem, Thorn Guardian, the Ranger's hawk and the Risen that fight up close, and the shots.
+// 0.38.0 The summons' hits: the Spirit Wolf, Stone Golem, Thorn Guardian, the hawk and the Risen that fight up close, and the shots.
 // John, Dec 25: "the[y] often miss in close range too as if they dont have much range". Two reasons, besides their short reach (entity files):
 //  1. Minecraft protects a mob for half a second after a hit. When you had just hit it, a bite or a bolt that is not
 //     stronger than your own hit did nothing at all. Here it takes the health anyway (hits.js takeHealth), once.
@@ -72,7 +72,10 @@ export function watchHelpers(player) {
   const c = classOf(player), list = [];
   if (c === "summoner") for (const m of minionsOf(player)) list.push(m.entity);
   else if (c === "necromancer") for (const m of risenOf(player)) list.push(m.entity);
-  else if (c === "ranger") { try { for (const h of player.dimension.getEntities({ type: HAWK, location: player.location, maxDistance: 32 })) if (isTamed(h) && ownerId(h) === player.id) list.push(h); } catch { /* unloaded */ } growHelpers(player, list); }
+  if (c) {   // 0.64.0: a hawk follows and grows with whoever tamed it, whatever class they play
+    const hawks = []; try { for (const h of player.dimension.getEntities({ type: HAWK, location: player.location, maxDistance: 32 })) if (isTamed(h) && ownerId(h) === player.id) hawks.push(h); } catch { /* unloaded */ }
+    growHelpers(player, hawks); list.push(...hawks);
+  }
   for (const e of list) if (FIGHTERS[e.typeId] && !fighters.has(e.id)) fighters.set(e.id, { e, kind: FIGHTERS[e.typeId], since: system.currentTick, near: undefined, landed: -99 });
   if (fighters.size && loop === undefined) loop = system.runInterval(look, EVERY);
 }

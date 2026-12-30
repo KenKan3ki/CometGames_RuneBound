@@ -42,7 +42,7 @@ ok(G.actionsOf("hand", "minecraft:mace").length === 3, "the mace gets 3 triggers
 const skills = reg.all().filter((d) => d.cls === "vanguard" && d.type === "spell");
 ok(skills.length === 32 && skills.every((d) => d.only === "mace" && d.tools.mace), `32 Vanguard skills, all mace skills (${skills.map((d) => d.id).join(", ")})`);
 C.onHurtBy(p, 4);
-ok(Math.abs(C.getRes(p) - 20) < 1e-6, "taking 4 damage from a mob gives 20 resolve");
+ok(Math.abs(C.getRes(p) - 30) < 1e-6, "taking 4 damage from a mob gives 30 resolve, 15 a heart");
 C.tickPassives(p);
 ok(effects.some((e) => e[0] === "health_boost" && e[2] === 1), "a Vanguard gets Health Boost II (4 extra hearts)");
 boost = { amplifier: 1, duration: 500 }; effects.length = 0; C.tickPassives(p);
