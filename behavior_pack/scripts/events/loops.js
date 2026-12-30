@@ -9,6 +9,7 @@ import { castAction } from "../engine/cast.js";
 import { classOf, gainResolve, resOf, tickCalm, tickPassives, tickResource } from "../engine/classes.js";
 import { equippedGear, returnGearOrphans, rememberHolder, sealsOf } from "../engine/gear.js";
 import { tickBeasts } from "../engine/beasts.js";
+import { watchFights } from "../engine/helper_fight.js";
 import { watchHelpers } from "../engine/helper_hits.js";
 import { imbueGlow, tickEnd, tickImbue } from "../engine/imbue.js";
 import { checkExplore, hostile, payJobXp } from "../engine/levels.js";
@@ -117,7 +118,7 @@ export function everySecond() {
     tickNecro(player);        // the Necromancer's risen crumble on a class swap
     { const c = classOf(player); if (c === "summoner" || c === "necromancer") tickOrders(player, (c === "summoner" ? minionsOf : risenOf)(player).map((m) => m.entity)); }   // 0.43.0: their mode
     if (classOf(player) === "summoner") tickBeasts(player, minionsOf(player).map((m) => m.entity));   // 0.48.0: the tongue, the flare, the breath, the ride
-    watchHelpers(player);     // 0.38.0: their hits land when an enemy is within reach
+    watchFights(watchHelpers(player));   // 0.66.0: who they fight, how they fly, swing and shoot
   }
   tickArrows();               // forget skill arrows that never hit anything
 }

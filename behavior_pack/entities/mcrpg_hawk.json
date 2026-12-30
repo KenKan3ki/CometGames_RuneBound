@@ -4,7 +4,24 @@
     "description": {
       "identifier": "mcrpg:hawk",
       "is_spawnable": true,
-      "is_summonable": true
+      "is_summonable": true,
+      "properties": {
+        "mcrpg:hunt": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        },
+        "mcrpg:strike": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        },
+        "mcrpg:sits": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        }
+      }
     },
     "component_groups": {
       "mcrpg:hawk_wild": {
@@ -44,6 +61,35 @@
             "hawk_wild",
             "mob"
           ]
+        },
+        "minecraft:behavior.delayed_attack": {
+          "priority": 3,
+          "speed_multiplier": 1.6,
+          "track_target": true,
+          "attack_once": false,
+          "require_complete_path": false,
+          "random_stop_interval": 0,
+          "reach_multiplier": 2.7,
+          "attack_duration": 0.9,
+          "hit_delay_pct": 0.42
+        },
+        "minecraft:movement": {
+          "value": 0.4
+        },
+        "minecraft:flying_speed": {
+          "value": 0.45
+        },
+        "minecraft:movement.fly": {},
+        "minecraft:navigation.fly": {
+          "can_path_from_air": true,
+          "can_path_over_water": true
+        },
+        "minecraft:behavior.look_at_player": {
+          "priority": 8,
+          "look_distance": 8
+        },
+        "minecraft:behavior.random_look_around": {
+          "priority": 9
         }
       },
       "mcrpg:hawk_tame": {
@@ -55,7 +101,16 @@
         "minecraft:attack": {
           "damage": 5
         },
-        "minecraft:sittable": {},
+        "minecraft:sittable": {
+          "sit_event": {
+            "event": "mcrpg:sat",
+            "target": "self"
+          },
+          "stand_event": {
+            "event": "mcrpg:stood",
+            "target": "self"
+          }
+        },
         "minecraft:healable": {
           "items": [
             {
@@ -77,30 +132,27 @@
         "minecraft:behavior.owner_hurt_target": {
           "priority": 2
         },
-        "minecraft:behavior.teleport_to_owner": {
-          "priority": 1,
-          "filters": {
-            "any_of": [
-              {
-                "test": "owner_distance",
-                "operator": ">",
-                "value": 24
-              }
-            ]
-          }
-        },
-        "minecraft:behavior.follow_owner": {
-          "priority": 5,
-          "speed_multiplier": 1.2,
-          "start_distance": 8,
-          "stop_distance": 3
-        },
         "minecraft:type_family": {
           "family": [
             "hawk",
             "hawk_tame",
             "mob"
           ]
+        }
+      },
+      "mcrpg:hawk_down": {
+        "minecraft:physics": {},
+        "minecraft:behavior.look_at_player": {
+          "priority": 8,
+          "look_distance": 8
+        },
+        "minecraft:behavior.random_look_around": {
+          "priority": 9
+        }
+      },
+      "mcrpg:hawk_up": {
+        "minecraft:physics": {
+          "has_gravity": false
         }
       }
     },
@@ -113,18 +165,7 @@
         "value": 10,
         "max": 10
       },
-      "minecraft:movement": {
-        "value": 0.4
-      },
-      "minecraft:flying_speed": {
-        "value": 0.45
-      },
-      "minecraft:movement.fly": {},
       "minecraft:can_fly": {},
-      "minecraft:navigation.fly": {
-        "can_path_from_air": true,
-        "can_path_over_water": true
-      },
       "minecraft:jump.static": {},
       "minecraft:physics": {},
       "minecraft:pushable": {
@@ -174,23 +215,8 @@
       "minecraft:behavior.hurt_by_target": {
         "priority": 1
       },
-      "minecraft:behavior.delayed_attack": {
-        "priority": 3,
-        "speed_multiplier": 1.6,
-        "track_target": true,
-        "attack_once": false,
-        "require_complete_path": false,
-        "random_stop_interval": 0,
-        "reach_multiplier": 2.7,
-        "attack_duration": 0.9,
-        "hit_delay_pct": 0.42
-      },
-      "minecraft:behavior.look_at_player": {
-        "priority": 8,
-        "look_distance": 8
-      },
-      "minecraft:behavior.random_look_around": {
-        "priority": 9
+      "minecraft:movement": {
+        "value": 0
       }
     },
     "events": {
@@ -212,6 +238,52 @@
             "mcrpg:hawk_tame"
           ]
         }
+      },
+      "mcrpg:sat": {
+        "set_property": {
+          "mcrpg:sits": true
+        }
+      },
+      "mcrpg:stood": {
+        "set_property": {
+          "mcrpg:sits": false
+        }
+      },
+      "mcrpg:take_off": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "mcrpg:hawk_down"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "mcrpg:hawk_up"
+              ]
+            }
+          }
+        ]
+      },
+      "mcrpg:land": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "mcrpg:hawk_up"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "mcrpg:hawk_down"
+              ]
+            }
+          }
+        ]
       }
     }
   }

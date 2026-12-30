@@ -36,9 +36,9 @@
      "variable.spark = 0.0;"
     ],
     "pre_animation": [
-     "variable.hunt = math.clamp(variable.hunt + ((query.has_target) ? 2.5 : -1.5) * query.delta_time, 0.0, 1.0);",
+     "variable.hunt = math.clamp(variable.hunt + ((query.property('mcrpg:hunt')) ? 2.5 : -1.5) * query.delta_time, 0.0, 1.0);",
      "variable.hunt_e = variable.hunt * variable.hunt * (3.0 - 2.0 * variable.hunt);",
-     "variable.strike = (query.is_delayed_attacking && variable.strike <= 0.0) ? 1.35 : math.max(0.0, variable.strike - query.delta_time);",
+     "variable.strike = (query.property('mcrpg:strike') && variable.strike <= 0.0) ? 1.35 : math.max(0.0, variable.strike - query.delta_time);",
      "variable.busy = math.clamp(variable.busy + ((variable.strike > 0.25) ? 9.0 : -4.0) * query.delta_time, 0.0, 1.0);",
      "variable.beat = math.clamp(0.62 + math.sin(query.life_time * 48.0 + 40.0) * 1.0 - math.min(1.0, query.modified_move_speed) * 0.1 + query.vertical_speed * 0.6, 0.12, 1.0) * (1.0 - variable.busy) * math.clamp((query.life_time - 1.0) * 3.0, 0.0, 1.0);",
      "variable.flap = math.mod(variable.flap + query.delta_time * (420.0 + 260.0 * variable.beat), 360.0);",

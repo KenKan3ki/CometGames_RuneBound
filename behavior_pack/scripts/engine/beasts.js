@@ -12,8 +12,8 @@ import { makeCtx } from "./api.js";
 import { taunt } from "./classes.js";
 import { hitWithElement } from "./elements.js";
 import * as FX from "./fx.js";
-import { bodyOf, isFriend } from "./helper_aim.js";
-import { __test as fights, foeOf, land, wants } from "./helper_hits.js";
+import { alive, bodyOf, isFriend } from "./helper_aim.js";
+import { __test as fights, foesNear as foes, land, wants } from "./helper_hits.js";
 import { HELPERS } from "./helper_stats.js";
 import { hostile } from "./levels.js";
 import { notify } from "./notify.js";
@@ -29,25 +29,9 @@ const THORNS = /** @type {import("@minecraft/server").EntityDamageCause} */ ("th
 const SETTLE = 60;        // a summon that just came is still busy with its entrance
 const state = new Map();  // summon id -> { since, next, rider }
 const stateOf = (e) => { let s = state.get(e.id); if (!s) { s = { since: system.currentTick, next: 0 }; state.set(e.id, s); if (state.size > 100) state.delete(state.keys().next().value); } return s; };
-const alive = (e) => { try { return e.isValid && (e.getComponent("minecraft:health")?.currentValue ?? 0) > 0; } catch { return false; } };
 const boss = (e) => /wither$|ender_dragon|warden|elder_guardian/.test(e?.typeId ?? "");
 const tell = (e, event) => { try { e.triggerEvent(event); } catch { /* gone */ } };
 const mid = (e) => bodyOf(e).center;
-
-/** The enemies this summon may go for within `range` blocks of it that it can see, nearest first; the one its player fights comes before all. */
-function foes(e, range, from = 0) {
-  const me = mid(e), first = foeOf(e), out = [];
-  let near = []; try { near = e.dimension.getEntities({ location: e.location, maxDistance: range + 3, excludeFamilies: ["inanimate", "mcrpg_minion", "mcrpg_risen"], excludeTypes: ["minecraft:item", "minecraft:xp_orb"] }); } catch { return out; }
-  for (const m of near) {
-    if (m.id === e.id || isFriend(m, e) || !alive(m) || !wants(e, m)) continue;
-    const c = mid(m), d = V.dist(c, me), far = d - bodyOf(m).extent.x;
-    if (far > range || d < from) continue;
-    const way = V.scale(V.sub(c, me), 1 / Math.max(d, 0.01));
-    if (d > 0.5 && e.dimension.getBlockFromRay(me, way, { maxDistance: d, includePassableBlocks: false })) continue;
-    out.push({ m, d: m.id === first ? -1 : d });
-  }
-  return out.sort((a, b) => a.d - b.d).map((x) => x.m);
-}
 
 // ---- Bog Toad ----
 function tongue(e, s) {
@@ -161,7 +145,7 @@ function soft(p) {
     floating.delete(id); system.clearRun(run);
   }, 20);
 }
-const riderOf = (e) => { try { return e.getComponent("minecraft:rideable")?.getRiders()?.find(isPlayer); } catch { return undefined; } };
+export const riderOf = (e) => { try { return e.getComponent("minecraft:rideable")?.getRiders()?.find(isPlayer); } catch { return undefined; } };
 function carry(e, s, owner) {
   let left = RIDE; try { left = Number(e.getDynamicProperty(LEFT) ?? RIDE) - 1; e.setDynamicProperty(LEFT, left); } catch { return; }
   let rider = riderOf(e);

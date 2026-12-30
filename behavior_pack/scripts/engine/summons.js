@@ -254,7 +254,7 @@ export function minionHit(minion, mob, damage) {
 // mcrpg:follow puts them back). It still fights what comes near; past POST_LEASH blocks from its post it's put back.
 const POST_KEY = "mcrpg:post";
 export const POST_LEASH = 14, POST_FAR = 40;
-const postOf = (e) => { try { const v = e.getDynamicProperty(POST_KEY); return typeof v === "string" ? JSON.parse(v) : undefined; } catch { return undefined; } };
+export const postOf = (e) => { try { const v = e.getDynamicProperty(POST_KEY); return typeof v === "string" ? JSON.parse(v) : undefined; } catch { return undefined; } };
 const tell = (e) => { const p = ownerOf(e); if (p) obey(p, e); };
 /** The player's minions that guard a spot. */
 export const posted = (player) => minionsOf(player).filter((m) => postOf(m.entity));

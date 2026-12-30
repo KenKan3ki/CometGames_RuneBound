@@ -4,44 +4,25 @@
     "description": {
       "identifier": "mcrpg:frost_sprite",
       "is_spawnable": false,
-      "is_summonable": true
+      "is_summonable": true,
+      "properties": {
+        "mcrpg:hunt": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        },
+        "mcrpg:strike": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        }
+      }
     },
     "component_groups": {
       "mcrpg:bound": {
-        "minecraft:is_tamed": {},
-        "minecraft:behavior.teleport_to_owner": {
-          "priority": 1,
-          "filters": {
-            "any_of": [
-              {
-                "test": "owner_distance",
-                "operator": ">",
-                "value": 20
-              }
-            ]
-          }
-        },
-        "minecraft:behavior.follow_owner": {
-          "priority": 6,
-          "speed_multiplier": 1.2,
-          "start_distance": 6,
-          "stop_distance": 2
-        }
+        "minecraft:is_tamed": {}
       },
-      "mcrpg:fighting": {
-        "minecraft:behavior.ranged_attack": {
-          "priority": 4,
-          "attack_interval_min": 2.0,
-          "attack_interval_max": 2.6,
-          "attack_radius": 12,
-          "speed_multiplier": 1.0,
-          "charge_charged_trigger": 0.5,
-          "charge_shoot_trigger": 1.2
-        },
-        "minecraft:shooter": {
-          "def": "mcrpg:frost_shard"
-        }
-      },
+      "mcrpg:fighting": {},
       "mcrpg:arriving": {
         "minecraft:movement": {
           "value": 0
@@ -53,17 +34,11 @@
             "event": "mcrpg:arrived",
             "target": "self"
           }
-        },
-        "minecraft:flying_speed": {
-          "value": 0
         }
       },
       "mcrpg:moving": {
         "minecraft:movement": {
-          "value": 0.3
-        },
-        "minecraft:flying_speed": {
-          "value": 0.25
+          "value": 0
         }
       },
       "mcrpg:crumbling": {
@@ -142,6 +117,33 @@
           "reselect_targets": true,
           "within_radius": 12,
           "entity_types": [
+            {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "has_tag",
+                    "subject": "other",
+                    "value": "mcrpg_prey"
+                  },
+                  {
+                    "none_of": [
+                      {
+                        "test": "is_family",
+                        "subject": "other",
+                        "value": "mcrpg_minion"
+                      },
+                      {
+                        "test": "is_family",
+                        "subject": "other",
+                        "value": "mcrpg_risen"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "max_dist": 24,
+              "must_see": false
+            },
             {
               "filters": {
                 "all_of": [
@@ -246,6 +248,38 @@
               "filters": {
                 "all_of": [
                   {
+                    "test": "has_tag",
+                    "subject": "other",
+                    "value": "mcrpg_prey"
+                  },
+                  {
+                    "none_of": [
+                      {
+                        "test": "is_family",
+                        "subject": "other",
+                        "value": "mcrpg_minion"
+                      },
+                      {
+                        "test": "is_family",
+                        "subject": "other",
+                        "value": "mcrpg_risen"
+                      },
+                      {
+                        "test": "is_family",
+                        "subject": "other",
+                        "value": "player"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "max_dist": 24,
+              "must_see": false
+            },
+            {
+              "filters": {
+                "all_of": [
+                  {
                     "test": "is_family",
                     "subject": "other",
                     "value": "monster"
@@ -278,6 +312,40 @@
               }
             }
           ]
+        },
+        "minecraft:behavior.nearest_attackable_target": {
+          "priority": 0,
+          "must_see": false,
+          "reselect_targets": true,
+          "entity_types": [
+            {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "has_tag",
+                    "subject": "other",
+                    "value": "mcrpg_prey"
+                  },
+                  {
+                    "none_of": [
+                      {
+                        "test": "is_family",
+                        "subject": "other",
+                        "value": "mcrpg_minion"
+                      },
+                      {
+                        "test": "is_family",
+                        "subject": "other",
+                        "value": "mcrpg_risen"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "max_dist": 24,
+              "must_see": false
+            }
+          ]
         }
       },
       "mcrpg:o_hit_peace": {
@@ -304,6 +372,45 @@
                   }
                 ]
               }
+            }
+          ]
+        },
+        "minecraft:behavior.nearest_attackable_target": {
+          "priority": 0,
+          "must_see": false,
+          "reselect_targets": true,
+          "entity_types": [
+            {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "has_tag",
+                    "subject": "other",
+                    "value": "mcrpg_prey"
+                  },
+                  {
+                    "none_of": [
+                      {
+                        "test": "is_family",
+                        "subject": "other",
+                        "value": "mcrpg_minion"
+                      },
+                      {
+                        "test": "is_family",
+                        "subject": "other",
+                        "value": "mcrpg_risen"
+                      },
+                      {
+                        "test": "is_family",
+                        "subject": "other",
+                        "value": "player"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "max_dist": 24,
+              "must_see": false
             }
           ]
         }
@@ -348,6 +455,40 @@
                   }
                 ]
               }
+            }
+          ]
+        },
+        "minecraft:behavior.nearest_attackable_target": {
+          "priority": 0,
+          "must_see": false,
+          "reselect_targets": true,
+          "entity_types": [
+            {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "has_tag",
+                    "subject": "other",
+                    "value": "mcrpg_prey"
+                  },
+                  {
+                    "none_of": [
+                      {
+                        "test": "is_family",
+                        "subject": "other",
+                        "value": "mcrpg_minion"
+                      },
+                      {
+                        "test": "is_family",
+                        "subject": "other",
+                        "value": "mcrpg_risen"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "max_dist": 24,
+              "must_see": false
             }
           ]
         }
@@ -404,14 +545,50 @@
               }
             }
           ]
+        },
+        "minecraft:behavior.nearest_attackable_target": {
+          "priority": 0,
+          "must_see": false,
+          "reselect_targets": true,
+          "entity_types": [
+            {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "has_tag",
+                    "subject": "other",
+                    "value": "mcrpg_prey"
+                  },
+                  {
+                    "none_of": [
+                      {
+                        "test": "is_family",
+                        "subject": "other",
+                        "value": "mcrpg_minion"
+                      },
+                      {
+                        "test": "is_family",
+                        "subject": "other",
+                        "value": "mcrpg_risen"
+                      },
+                      {
+                        "test": "is_family",
+                        "subject": "other",
+                        "value": "player"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "max_dist": 24,
+              "must_see": false
+            }
+          ]
         }
       },
       "mcrpg:waiting": {
         "minecraft:is_tamed": {},
         "minecraft:movement": {
-          "value": 0
-        },
-        "minecraft:flying_speed": {
           "value": 0
         }
       }
@@ -433,7 +610,7 @@
         "height": 1.1
       },
       "minecraft:movement": {
-        "value": 0.3
+        "value": 0
       },
       "minecraft:jump.static": {},
       "minecraft:physics": {
@@ -486,33 +663,7 @@
       "minecraft:behavior.float": {
         "priority": 0
       },
-      "minecraft:behavior.look_at_player": {
-        "priority": 9,
-        "look_distance": 8
-      },
-      "minecraft:behavior.random_look_around": {
-        "priority": 10
-      },
-      "minecraft:movement.fly": {},
       "minecraft:can_fly": {},
-      "minecraft:flying_speed": {
-        "value": 0.25
-      },
-      "minecraft:navigation.fly": {
-        "can_path_from_air": true,
-        "can_path_over_water": true
-      },
-      "minecraft:behavior.random_hover": {
-        "priority": 8,
-        "xz_dist": 4,
-        "y_dist": 2,
-        "y_offset": -1,
-        "interval": 1,
-        "hover_height": [
-          1,
-          3
-        ]
-      },
       "minecraft:interact": {
         "interactions": [
           {
@@ -587,7 +738,6 @@
         },
         "add": {
           "component_groups": [
-            "mcrpg:fighting",
             "mcrpg:moving"
           ]
         }
@@ -801,7 +951,6 @@
           {
             "add": {
               "component_groups": [
-                "mcrpg:fighting",
                 "mcrpg:moving"
               ]
             }
@@ -812,6 +961,28 @@
         "add": {
           "component_groups": []
         }
+      },
+      "mcrpg:engage": {
+        "sequence": [
+          {
+            "add": {
+              "component_groups": [
+                "mcrpg:fighting"
+              ]
+            }
+          }
+        ]
+      },
+      "mcrpg:cease": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "mcrpg:fighting"
+              ]
+            }
+          }
+        ]
       }
     }
   }

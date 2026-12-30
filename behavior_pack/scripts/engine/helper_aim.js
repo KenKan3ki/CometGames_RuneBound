@@ -1,9 +1,7 @@
-// 0.38.0 The summons' shots (Wisp, Ember Imp, Frost Sprite, Rune Sentinel, and the Risen that shoot arrows).
-// John, Dec 25: "the projectiles almost always miss". The game aims a mob's shot once, at where its target stands, and leaves
-// it alone: anything that walks is gone when the shot arrives, and the game can lift a shot for a drop that ours don't have.
-// So as soon as a summon's shot is in the air it is aimed again, at the middle of its target and at where the target will be,
-// and while it flies it keeps turning toward it a little. It flies past you, your pets and the other summons.
-// Its speed stays the one in the entity's own file. The timer runs only while such a shot is in the air.
+// 0.38.0 The arrows of the Risen that shoot (the summons' own shots: helper_bolts.js, since 0.66.0), and what the scripts of all helpers need to know
+// about a body: where its middle is, who is a friend, which way to shoot to meet it.
+// The game aims a mob's shot once, at where its target stands, and leaves it alone. So as soon as an arrow is in the air it is aimed again, at the
+// middle of its target and at where the target will be, and for a second it keeps turning toward it. It flies past you, your pets and the others.
 import { system, world } from "@minecraft/server";
 import * as V from "./vec.js";
 import { isHelper } from "./config.js";
@@ -13,16 +11,12 @@ import { mayHit } from "./party.js";
 import { isPlayer } from "./player.js";
 
 /** speed and drop: blocks per tick and per tick² (projectile component); range: how far it may look for its target;
- *  damage, fire (seconds), slow (ticks): what a hit does, for a hit the game's half second of protection swallowed (helper_hits.js). */
+ *  damage: what a hit does, for a hit the game's half second of protection swallowed (helper_hits.js). */
 export const SHOTS = {
-  "mcrpg:wisp_bolt": { by: "mcrpg:wisp", speed: 2.2, drop: 0, range: 12, damage: HELPERS["mcrpg:wisp"].hit },
-  "mcrpg:ember_bolt": { by: "mcrpg:ember_imp", speed: 1.1, drop: 0.02, range: 10, damage: HELPERS["mcrpg:ember_imp"].hit, fire: 5 },
-  "mcrpg:frost_shard": { by: "mcrpg:frost_sprite", speed: 1.4, drop: 0, range: 12, damage: HELPERS["mcrpg:frost_sprite"].hit, slow: 60 },
-  "mcrpg:rune_bolt": { by: "mcrpg:rune_sentinel", speed: 1.7, drop: 0, range: 16, damage: HELPERS["mcrpg:rune_sentinel"].hit },
-  "minecraft:arrow": { risen: true, speed: 1.6, drop: 0.05, range: 15, damage: HELPERS["mcrpg:risen_skeleton"].file },
+  "minecraft:arrow": { speed: 1.6, drop: 0.05, range: 15, damage: HELPERS["mcrpg:risen_skeleton"].file },
 };
 const TURN = 14;        // degrees a shot may turn each tick after it's aimed
-const MAX_AGE = 50;     // ticks: a bolt that has hit nothing by then is removed (they have no gravity: they would fly on for good)
+const MAX_AGE = 20;     // ticks: from then on an arrow is on its own
 const NOT_MOBS = ["minecraft:item", "minecraft:xp_orb", "minecraft:armor_stand", "minecraft:arrow", "minecraft:painting", "minecraft:leash_knot"];
 /** @type {Map<string, any>} shot id -> { e, kind, owner, mob, age, was } */
 const flying = new Map();
@@ -39,7 +33,7 @@ export function playerOf(helper) { let id; try { id = helper.getDynamicProperty(
 /** You, your party (party.js), pets, minions and risen: what `helper` does never goes for them. */
 export const isFriend = (e, helper) => (isPlayer(e) ? !isRival(e, helper) : isHelper(e?.typeId) || tamed(e));
 const isRival = (e, helper) => { const p = helper && (isPlayer(helper) ? helper : playerOf(helper)); return !!p && mayHit(p, e); };
-const alive = (e) => { try { return e.isValid && (e.getComponent("minecraft:health")?.currentValue ?? 0) > 0; } catch { return false; } };
+export const alive = (e) => { try { return e.isValid && (e.getComponent("minecraft:health")?.currentValue ?? 0) > 0; } catch { return false; } };
 const angle = (a, b) => Math.acos(Math.max(-1, Math.min(1, V.dot(a, b)))) * 180 / Math.PI;
 
 /** Which mob did the summon shoot at? Scripts can't ask the game, but it faces its target and shoots along the ground at it. */
@@ -53,7 +47,7 @@ export function targetOf(owner, kind, dir, foe, wants) {
     const b = bodyOf(e), to = V.sub(b.center, from), d = Math.hypot(to.x, to.z);
     const wide = Math.atan2(b.extent.x + 0.3, Math.max(d, 0.1)) * 180 / Math.PI;
     const off = flat && d > 0.5 ? Math.max(0, angle(V.flat(to), flat) - wide) : 0;
-    if (off > (kind.risen ? 22 : 12)) continue;
+    if (off > 22) continue;
     const s = off + V.len(to) * 0.6 + ((wants ? wants(e) : hostile(e)) || e.id === foe ? 0 : 20) - (e.id === foe ? 6 : 0);
     if (s < score) { score = s; best = e; }
   }
@@ -80,7 +74,7 @@ export function through(p, u, b, grow = 0) {
   }
   return a <= z ? [a, z] : undefined;
 }
-function turned(dir, to, deg) {
+export function turned(dir, to, deg) {
   const a = angle(dir, to);
   if (a <= deg) return to;
   return V.norm(V.add(V.scale(dir, 1 - deg / a), V.scale(to, deg / a)));
@@ -112,9 +106,8 @@ function tick() {
     try {
       s.age++;
       if (!s.e.isValid) { flying.delete(id); continue; }
-      if (s.age > MAX_AGE) { flying.delete(id); if (!s.kind.risen) s.e.remove(); continue; }
+      if (s.age > MAX_AGE) { flying.delete(id); continue; }
       if (!s.mob || !alive(s.mob)) continue;   // its target died: it flies on
-      if (s.kind.risen && s.age > 20) continue;
       steer(s);
     } catch { flying.delete(id); }   // it hit something this tick
   }
@@ -130,7 +123,7 @@ export function onShot(e, foeOf, wants, first = true) {
     const p = e.getComponent("minecraft:projectile"), owner = p?.owner, dir = e.getVelocity();
     if ((!owner || V.len(dir) < 0.01) && first) { system.runTimeout(() => { if (e.isValid) onShot(e, foeOf, wants, false); }, 1); return; }
     if (!owner) return;
-    if (kind.risen ? !isRisenId(owner.typeId) : owner.typeId !== kind.by) return;
+    if (!isRisenId(owner.typeId)) return;
     const s = { e, kind, owner, age: 0, mob: targetOf(owner, kind, dir, foeOf?.(owner), wants && ((m) => wants(owner, m))), was: undefined, dir: undefined };
     flying.set(e.id, s);
     if (loop === undefined) loop = system.runInterval(tick, 1);

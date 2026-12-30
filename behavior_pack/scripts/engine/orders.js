@@ -4,7 +4,7 @@
 //
 // Who they fight is in their entity files (tools/summon_modes.py): one component group per mode, and one more of each that never picks a
 // player, for when the other players are your party (party.js). This file only says which group each of them should have, and tells
-// helper_hits.js and helper_aim.js, whose hits and shots are made by script, what the mode allows.
+// helper_hits.js, which every hit and shot made by script goes by, what the mode allows.
 import { system } from "@minecraft/server";
 import { notify } from "./notify.js";
 import { partyOn } from "./party.js";
@@ -25,11 +25,14 @@ export function orderOf(player) {
   if (!s.orders) { let v; try { v = player.getDynamicProperty(KEY); } catch { /* left */ } s.orders = ORDERS[v] ? v : "sight"; }
   return s.orders;
 }
+/** Called with (player, their helpers) when the player picks a mode (helper_hits.js, helper_fight.js). */
+export const onOrder = [];
 /** @param {any[]} helpers their summons and risen (entities) */
 export function setOrder(player, order, helpers) {
   const s = st(player);
   s.orders = order; s.goFor = undefined;
   try { player.setDynamicProperty(KEY, order === "sight" ? undefined : order); } catch { /* left */ }
+  for (const f of onOrder) f(player, helpers);
   for (const e of helpers) { try { e.setDynamicProperty(EAGER, undefined); } catch { /* gone */ } obey(player, e); }   // you're telling them now: standby holds everyone
 }
 /** The next mode, for all of them. */
