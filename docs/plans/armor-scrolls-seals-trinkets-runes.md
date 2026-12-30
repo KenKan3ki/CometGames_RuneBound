@@ -20,7 +20,7 @@ I read “around 30 scrolls minimum” as 30 per class in all, counting the ones
 
 **Settled on December 24:** runes fit a kind of skill, with about 30 general ones and 3 per class to start. Still open:
 
-1. **A class for your five sets?** I suggest Knight for the Fighter, Castle for the Vanguard, Frost Warden for the Mage, Atlas for the Ranger and Washi for the Rogue.
+1. **A class for your five sets?** Settled on December 29 ("Yes, those classes"): Knight for the Fighter, Castle for the Vanguard, Frost Warden for the Mage, Atlas for the Ranger and Washi for the Rogue.
 2. **Three trinkets at a time?** Settled on December 29: three, in a Trinket Pouch (see Trinkets).
 3. **Scrolls above level 30 as loot?** I suggest finding them in dungeons and from bosses, not getting them for free at a level.
 
@@ -29,7 +29,7 @@ I read “around 30 scrolls minimum” as 30 per class in all, counting the ones
 1. **The runes are built (0.22.0). The seal system is next.** Seals would take functions like runes do now. It’s code only, needs no art, and the 35 new seals plug into it.
 2. **A bonus for your five sets.** The trinkets are on charges since 0.49.0. No new art here either, so you’d have something to test quickly.
 3. **The first five new scrolls of each class.** 50 scrolls, up to level 11, and only one needs a model (Caltrops). This is also when the armor triggers get their first scrolls.
-4. **10 seals.** For example Momentum, First Blood, Toll, Huntsman, Pin, Soft Landing, Barbed, Everlast, Venom and Bramble.
+4. **The first 12 seals.** Picked on December 29 and being built: Momentum, First Blood, Pin, Toll, Huntsman, Venom, Bramble, Soft Landing, Barbed, Evergreen, Everlast and Gleaner.
 5. **Two armor sets per class at a time.** They need the most art: 340 icons in all.
 
 The summoned creatures and everything marked Hard come last.
@@ -396,6 +396,8 @@ To keep “everything earned by exploring or smithing”, each trinket could tur
 
 Here are 35 new seals, on top of the six you have (Fire, Frost, Storm, Water, Wind and Soulbound). None of them repeats a seal from SpellBook, so those 21 can still come back later.
 
+**[John]** These 12 come first, "Those 12 are good": Momentum, First Blood, Pin, Toll, Huntsman, Venom, Bramble, Soft Landing, Barbed, Evergreen, Everlast and Gleaner. They keep a recipe like the six you have.
+
 - **Recipe:** an amethyst shard and a gold ingot, as now, plus the item in the “Third item” column.
 - **Stacking:** the same seal on two pieces counts once.
 
@@ -474,7 +476,7 @@ With `onHit`, `onKill`, `onHurt`, `onCast`, `onTick` and `onImbueHit`, all 35 fi
 
 # Armor sets
 
-Every class gets 10 sets: the ten class sets you have, your five sets that have no class yet, and 85 new ones. Your five would each get a class and a bonus, which needs no new art.
+Every class gets 10 sets: the ten class sets you have, your own five sets, and 85 new ones. **[John]** picked the classes for his five on December 29: "Yes, those classes". Their bonuses are in the tables below and aren't built yet. They need no new art.
 
 - **Bonus:** you need all four pieces and the right class, as now. Anyone can still wear a set for its armor.
 - **Recipe:** the base piece plus 2 of the material, as now. “Iron + string” means an iron helmet and 2 string for the helmet. No two sets share a recipe.
@@ -487,7 +489,7 @@ Every class gets 10 sets: the ten class sets you have, your five sets that have 
 | Set | Look | Made from | Full set bonus |
 | --- | --- | --- | --- |
 | Duelist (have) | Steel helm with a red plume, red chain | Iron, as now | 1 more action |
-| Knight (yours, no class yet) | White and red tabard over steel | Iron + white wool, as now | Finisher deals 25% more |
+| Knight (yours) | White and red tabard over steel | Iron + white wool, as now | Finisher deals 25% more |
 | Militia | Kettle hat, brown tabard over chain | Chainmail + leather | After 5 seconds without a technique, the next deals 20% more |
 | Fencer | Slim white jacket, half cape, mesh mask | Iron + string | Dashes go 2 blocks farther |
 | Gladiator | Bronze half chest, tall crest, one bare arm | Copper + red wool | 4% more damage for each mob within 5 blocks, up to 20% |
@@ -502,7 +504,7 @@ Every class gets 10 sets: the ten class sets you have, your five sets that have 
 | Set | Look | Made from | Full set bonus |
 | --- | --- | --- | --- |
 | Bulwark (have) | Steel great helm, blue and gold | Iron, as now | Resolve fills 25% faster and fades half as fast |
-| Castle (yours, no class yet) | Stone walls, towers on the shoulders | Iron + stone bricks, as now | Mobs you taunt get Weakness I |
+| Castle (yours) | Stone walls, towers on the shoulders | Iron + stone bricks, as now | Mobs you taunt get Weakness I |
 | Tortoise | Green shell on the back, round helm | Leather + turtle scute | Crouching gives Resistance I |
 | Ramhorn | Curled horns, woolly collar | Iron + light gray wool | Your leaps push mobs 50% harder |
 | Sentry | Overlapping armadillo plates | Iron + armadillo scute | Extra hearts from your skills last 50% longer |
@@ -532,7 +534,7 @@ Every class gets 10 sets: the ten class sets you have, your five sets that have 
 | Set | Look | Made from | Full set bonus |
 | --- | --- | --- | --- |
 | Falconer (have) | Green hood, leather, a falcon’s perch | Iron, as now | Arrow hits give 25% more Focus |
-| Atlas (yours, no class yet) | Folded paper world: volcano, hills, sea | Iron + empty map (no recipe today) | Speed I when you haven’t fought for 10 seconds |
+| Atlas (yours) | Folded paper world: volcano, hills, sea | Iron + empty map (no recipe today) | Speed I when you haven’t fought for 10 seconds |
 | Trapper | Fur-lined coat, loops of rope | Leather + tripwire hook | Two more traps at once |
 | Deerstalker | Antler hood, tan hide | Leather + rabbit hide | After 3 seconds crouched, your next arrow deals 25% more |
 | Marshwalker | Reed hat, moss cloak | Iron + moss block | Focus refills 30% faster on grass, on moss or in water |
@@ -547,7 +549,7 @@ Every class gets 10 sets: the ten class sets you have, your five sets that have 
 | Set | Look | Made from | Full set bonus |
 | --- | --- | --- | --- |
 | Nightblade (have) | Dark hood and mask, red sash | Iron, as now | Energy refills 20% faster |
-| Washi (yours, no class yet) | White and red folded paper, swept wings | Iron + paper (no recipe today) | Your first hit out of Vanish gives 2 more combo points |
+| Washi (yours) | White and red folded paper, swept wings | Iron + paper (no recipe today) | Your first hit out of Vanish gives 2 more combo points |
 | Cutpurse | Patched vest, belt of coins | Leather + gold nugget | A finisher that kills has a 20% chance to drop an emerald |
 | Venomweaver | Eight-eyed hood, web cape | Leather + spider eye | Your poison lasts 3 seconds longer |
 | Smuggler | Wide hat, oilskin coat | Copper + ink sac | Combo points last 20 seconds out of a fight, not 10 |
@@ -562,7 +564,7 @@ Every class gets 10 sets: the ten class sets you have, your five sets that have 
 | Set | Look | Made from | Full set bonus |
 | --- | --- | --- | --- |
 | Runecaster (have) | Purple hood, glowing runes | Iron, as now | 20 more max mana |
-| Frost Warden (yours, no class yet) | Blue hood, white fur | Iron + snowball, as now | Frost skills deal 20% more and slow 2 seconds longer |
+| Frost Warden (yours) | Blue hood, white fur | Iron + snowball, as now | Frost skills deal 20% more and slow 2 seconds longer |
 | Apprentice | Hat too big, patched blue robe | Leather + lapis lazuli | Skills that cost 15 mana or less cost 3 less |
 | Stormseer | Grey and yellow robe, rods on the shoulders | Copper + lightning rod | Storm skills jump to one more mob |
 | Cinder Mage | Charred red robe with an ember hem | Iron + blaze powder | Mobs you set on fire burn 3 seconds longer |
