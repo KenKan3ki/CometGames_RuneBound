@@ -17,7 +17,7 @@ import { postOf } from "./summons.js";
 /** Blocks, blocks a tick, degrees a tick, ticks. */
 export const FLY = {
   ease: [0.07, 0.06],      // how much its speed may change in a tick: sideways, up and down
-  turn: 24,                // how fast it turns
+  turn: 24, curve: 10,     // how fast it turns: in a fight, and on its way with you (slower, so that you see it lean)
   circle: 0.1,             // the speed of one that circles its enemy
   near: 2.6, up: 1.9,      // where it hovers: this far from you, this high above your feet
   view: 55,                // degrees to each side of where you look that it keeps out of
@@ -110,16 +110,24 @@ export function escort(f, now) {
   const a = f.slot * Math.PI / 180, spot = (r, h) => ({ x: home.x - Math.sin(a) * r, y: home.y + h + me.extent.y, z: home.z + Math.cos(a) * r });
   if (f.fit === undefined || now % 10 === 0) f.fit = room(e, V.up(home, 1.5), me, spot, post ? 0 : FLY.near + me.extent.x) ?? f.fit ?? [0, 1.9];
   if (p && !(e.typeId === HAWK && held(e))) {
-    if (now % 10 === 0) f.hid = clear(e.dimension, me.center, V.up(home, 1.5)) ? 0 : (f.hid ?? 0) + 10;
+    const trail = (f.trail ??= []), here = V.up(home, 1.2);   // where you walked: when it can't see you, it flies to the newest place of that it can see
+    if (!trail.length || V.dist(trail.at(-1), here) > 1) { trail.push(here); if (trail.length > 40) trail.shift(); }
+    if (now % 5 === 0) {
+      const seen = clear(e.dimension, me.center, V.up(home, 1.5)); f.via = seen ? undefined : trail.findLast((x) => fits(e, me, x)) ?? trail.findLast((x) => clear(e.dimension, me.center, x));
+      f.hid = seen ? 0 : (f.hid ?? 0) + (f.via && V.dist(f.via, me.center) > 0.8 ? 1.5 : 5);   // on its way it gets 10 seconds, else 3
+    }
     if (V.dist(me.center, home) > FLY.lost || f.hid > FLY.hidden) return come(f, room(e, V.up(home, 1.5), me, spot, FLY.near + me.extent.x) ? spot(...f.fit) : V.up(home, 1));   // 1 and not 2: a mine is 2 high
   }
+  if (p && f.via && f.up !== false) { glide(f, f.via, k.speed * FLY.hurry, now, 0.2); if (Math.hypot(f.v.x, f.v.z) > 0.08) turnTo(f, deg(f.v), FLY.curve); return; }
   if (k.lands && perch(f, home, now)) return;
   const goal = V.up(spot(...f.fit), Math.sin((now + f.slot) * 0.06) * 0.15), far = V.dist(me.center, goal), n = glide(f, goal, k.speed * (far > 6 ? FLY.hurry : 1), now, 0.09);
-  if (n > 1 && Math.hypot(f.v.x, f.v.z) > 0.08) { f.turning = false; turnTo(f, deg(f.v)); return; }
+  if (n > 1 && Math.hypot(f.v.x, f.v.z) > 0.08) { f.turning = false; turnTo(f, deg(f.v), FLY.curve); return; }
   // beside you it looks where you look, but not at every move of your eyes
   const off = p && f.yaw !== undefined ? Math.abs(wrap(look - f.yaw)) : 0; f.turning = off > 60 || (f.turning && off > 8);
   turnTo(f, f.turning ? look : f.yaw ?? look, 7);
 }
+/** Can it fly straight there, wings and all? */
+function fits(e, me, to) { const s = V.scale(V.rotY(V.flat(V.sub(to, me.center)), 90), me.extent.x); return clear(e.dimension, V.add(me.center, s), V.add(to, s)) && clear(e.dimension, V.sub(me.center, s), V.sub(to, s)); }
 /** How far from you and how high there's room for it: closer and lower in a cave or a house. */
 function room(e, head, me, spot, r) {
   for (const [far, h] of [[r, FLY.up], [r, 0.8], [1.2, FLY.up], [1.2, 0.8]]) { const at = spot(far, h); try { if (clear(e.dimension, head, at) && clear(e.dimension, at, V.up(at, me.extent.y + 0.3))) return [far, h]; } catch { return undefined; } }
@@ -128,7 +136,7 @@ function room(e, head, me, spot, r) {
 /** To you at once. */
 function come(f, at) {
   if (f.kind.fly.lands) wing(f, true);
-  f.e.teleport(V.up(at, -bodyOf(f.e).extent.y)); f.v = f.wall = f.land = undefined; f.hid = 0;
+  f.e.teleport(V.up(at, -bodyOf(f.e).extent.y)); f.v = f.wall = f.land = f.via = undefined; f.hid = 0; f.trail = [];
 }
 
 // ---- coming down, on the ground, and up again ----
@@ -164,7 +172,7 @@ export function perch(f, home, now, stay = false) {
   if (!f.land) { pose(f, POSE.air); return false; }
   const n = glide(f, V.up(f.land, bodyOf(e).extent.y), 0.28, now, 0.09);
   pose(f, n < 1.6 ? POSE.landing : POSE.air);
-  if (Math.hypot(f.v.x, f.v.z) > 0.04) turnTo(f, deg(f.v));
+  if (Math.hypot(f.v.x, f.v.z) > 0.04) turnTo(f, deg(f.v), FLY.curve);
   if (n < 0.45) wing(f, false);
   return true;
 }

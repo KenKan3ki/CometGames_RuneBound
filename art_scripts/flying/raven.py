@@ -86,9 +86,11 @@ d["animations"]["leap_controller"] = f"controller.animation.mcrpg.{N}.leap"
 P = "query.property('mcrpg:pose')"; ease = lambda v: f"variable.{v}_e = variable.{v} * variable.{v} * (3.0 - 2.0 * variable.{v});"
 ramp = lambda v, on, up, down: f"variable.{v} = math.clamp(variable.{v} + (({on}) ? {up} : -{down}) * query.delta_time, 0.0, 1.0);"
 new = [ramp("ground", f"{P} >= 2 && query.is_alive", 7.0, 6.0), ease("ground"), ramp("shut", f"{P} == 2 && query.is_alive", 2.4, 5.0), ease("shut"), ramp("flare", f"{P} == 1 && query.is_alive", 3.5, 5.0), ease("flare"),
-       "variable.pace = variable.ground_e * math.clamp(query.modified_move_speed * 6.0 - 0.2, 0.0, 1.0);", "variable.step = math.mod(query.modified_distance_moved * 260.0, 360.0);"]
+       "variable.pace = variable.ground_e * math.clamp(query.modified_move_speed * 6.0 - 0.2, 0.0, 1.0);", "variable.step = math.mod(query.modified_distance_moved * 260.0, 360.0);",
+       "variable.bank = math.lerp(variable.bank, math.clamp(math.min_angle(query.body_y_rotation - variable.yaw) / math.max(query.delta_time, 0.001) * -0.22, -34.0, 34.0), math.min(1.0, query.delta_time * 5.0));",   # the crow's lean, which John saw and approved
+       "variable.yaw = query.body_y_rotation;"]
 mine = [x.split(" = ")[0] for x in new]
-s["initialize"] = [x for x in s["initialize"] if x.split(" = ")[0] not in mine] + [f"{x} = 0.0;" for x in mine]
+s["initialize"] = [x for x in s["initialize"] if x.split(" = ")[0] not in mine] + [f"{x} = {'query.body_y_rotation' if x == 'variable.yaw' else 0.0};" for x in mine]
 pre = [x for x in pre if x.split(" = ")[0] not in mine]
 def put(var, what, add):   # one more factor at the end of a line, once
     i = next(i for i, x in enumerate(pre) if x.startswith(f"variable.{var} = "))
