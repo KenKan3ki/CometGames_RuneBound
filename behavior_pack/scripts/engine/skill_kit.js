@@ -8,7 +8,8 @@ import * as V from "./vec.js";
 import { st } from "./state.js";
 import { groundAt } from "./models.js";
 import { marksOf } from "./elements.js";
-import { noteHit, takeHealth } from "./hits.js";
+import { bagDrops } from "./drops.js";
+import { giveBack, noteHit, takeHealth } from "./hits.js";
 import { isAsleep, sleepMob, still } from "./sleep.js";
 import { eagleEye, huntMark, tipArrows, tipsLeft } from "./hunter.js";
 import { quickTempo, startSymphony } from "./songs.js";
@@ -81,6 +82,10 @@ export const kit = {
   headOf(e) { try { return Math.max(0.8, e.getHeadLocation().y - e.location.y + 0.5); } catch { return 2; } },
   /** Asleep for `ticks`, or until something hurts it (sleep.js). Bosses don't. */
   sleep(e, ticks) { return sleepMob(e, this.lasts(ticks)); },
+  /** Give the player back `hp` of their own health. It isn't healing: no Faith, no healing bonuses, no class XP. */
+  mend(hp) { giveBack(this.player, hp); },
+  /** What a mob's drops (and what it drops within `ticks`) go in the player's bag for (drops.js). */
+  bagDrops(mob) { bagDrops(this.player, mob); },
   /** Has it Slowness? */
   slowed(e) { try { return !!e.getEffect("slowness"); } catch { return false; } },
   /** Drag it to your feet: a tug, and another one if it's still far. */

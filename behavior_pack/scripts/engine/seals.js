@@ -4,9 +4,10 @@ import { makeCtx } from "./api.js";
 import { inventoryOf } from "./book.js";
 import { classOf, isClassWeapon } from "./classes.js";
 import { HOLDER, equippedGear, gearName, readGear, saveGear, sealsOf, writeGear } from "./gear.js";
+import { takeHealth, takenNow } from "./hits.js";
 import { notify } from "./notify.js";
 import { get, itemName } from "./registry.js";
-import { anySeal, runSeals } from "./seal_hooks.js";
+import { anySeal, runSeals, sealDamage } from "./seal_hooks.js";
 import { st } from "./state.js";
 
 /** Something happened to the player: let the seals they hold and wear answer it. `hook` is one of the functions in seal_hooks.js. */
@@ -14,6 +15,16 @@ export function sealsAnswer(player, hook, ...args) {
   if (!anySeal(hook)) return;
   const ids = sealsOf(equippedGear(player)).filter((id) => get(id)[hook]);
   if (ids.length) runSeals(ids, hook, makeCtx(player, "other", { cls: classOf(player) }).sure(), ...args);
+}
+
+/** This player's weapon or arrow hurt a mob: what their seals add to it (a skill's own damage has it already, api.js hurt). */
+export function weaponHurt(player, mob, damage, cause = "entityAttack") {
+  if (!mob?.isValid || !(damage > 0)) return;
+  let h; try { h = mob.getComponent("minecraft:health"); } catch { return; }
+  if (!h || !(h.currentValue > 0)) return;
+  const max = h.effectiveMax || 20, hp = Math.min(max, h.currentValue + damage + takenNow(mob));
+  const more = sealDamage(player, () => makeCtx(player, "other", { cls: classOf(player) }).sure(), mob, { damage, hp, max });
+  takeHealth(mob, more, { quiet: true, cause, damagingEntity: player });
 }
 
 const removeSeal = (data, id) => { const i = data.seals.indexOf(id); if (i >= 0) data.seals[i] = null; };

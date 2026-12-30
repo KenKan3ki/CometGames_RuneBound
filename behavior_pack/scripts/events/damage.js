@@ -18,7 +18,7 @@ import { notify } from "../engine/notify.js";
 import { mayHit } from "../engine/party.js";
 import { isPlayer } from "../engine/player.js";
 import { lowTrinkets } from "../engine/relics.js";
-import { onLowHealth, sealsAnswer } from "../engine/seals.js";
+import { onLowHealth, sealsAnswer, weaponHurt } from "../engine/seals.js";
 import { onNearbyDamage } from "../engine/songs.js";
 import { st } from "../engine/state.js";
 import { isMinion, minionHit, minionsOf, shareHurt } from "../engine/summons.js";
@@ -33,7 +33,8 @@ world.afterEvents.entityHurt.subscribe(({ hurtEntity, damage, damageSource }) =>
   onDealDamage(player, damage);
   onNearbyDamage(player, damage);   // phase 5: Bards near the fight gain Inspiration
   dealtNow(player, hurtEntity, damage);   // Bloodlust
-  swungNow(player, hurtEntity, damage, damageSource.cause);   // Blood Oath, Twin Shadow
+  if (swungNow(player, hurtEntity, damage, damageSource.cause))   // Blood Oath, Twin Shadow
+    attempt("seal damage", () => weaponHurt(player, hurtEntity, damage));   // Momentum, First Blood, Pin, Huntsman
   if (classOf(player) !== "barbarian") return;
   // the Barbarian's class job: damage dealt in Frenzy (or with Rage half full or more), on hostile mobs
   if (hostile(hurtEntity) && (frenzy || getRes(player, "barbarian") >= 50)) jobXp(player, damage * 0.5);
@@ -60,6 +61,8 @@ world.afterEvents.entityHurt.subscribe(({ hurtEntity, damage, damageSource }) =>
     if (isSkillArrow(damageSource?.damagingProjectile)) skillArrowHurt(damageSource.damagingProjectile, hurtEntity, damage);
     else if (d && !isPlayer(d) && (isPlayer(hurtEntity) ? isRivalOf(d, hurtEntity) : !isFriend(hurtEntity, d))) helperHit(d, hurtEntity, damage, helperOwner(d));
   });
+  if (isPlayer(d) && damageSource.cause === "projectile" && damageSource.damagingProjectile && !isHelper(hurtEntity?.typeId) && (!isPlayer(hurtEntity) || mayHit(d, hurtEntity)))
+    attempt("seal damage", () => weaponHurt(d, hurtEntity, damage, "projectile"));   // arrows, a skill's too
   attempt("necro hit", () => necroHit(hurtEntity, damage, damageSource));   // the Curse's bonus, and hits by risen
 });
 
@@ -100,7 +103,7 @@ world.afterEvents.entityHurt.subscribe(({ hurtEntity: player, damage, damageSour
     // the Vanguard's class job: damage taken from hostile mobs in a fight
     if (classOf(player) === "vanguard" && hostile(damageSource.damagingEntity)) jobXp(player, (damage ?? 0) * 0.5);
   }
-  sealsAnswer(player, "onHurt", damage ?? 0, damageSource?.damagingEntity);
+  sealsAnswer(player, "onHurt", damage ?? 0, damageSource?.damagingEntity, damageSource?.cause);
   onLowHealth(player);
   // 0.22.0 Low health: fires once when a hit leaves you alive but below 3 hearts. It's ready again only after
   // you heal back to 4 hearts (checked every second, loops.js), so a fight at low health doesn't fire it every hit.

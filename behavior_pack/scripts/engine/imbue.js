@@ -1,4 +1,4 @@
-// Runebound phase 4: imbue seals. One element per seal (Fire, Frost, Storm, Water, Wind), set into a class weapon at
+// Runebound phase 4: imbue seals. One element per seal (Fire, Frost, Storm, Water, Wind, Venom, Bramble), set into a class weapon at
 // the Arcane Table like other seals, one per item. Look up (60 degrees or more) and right-click (crouching or not):
 // for 10 seconds every hit you land carries that element and its mark (elements.js), skills without an element of
 // their own included (a Whirlwind becomes a fire tornado). What a hit does is in each seal's file (onImbueHit, seal_hooks.js). In the lore the seal pulls mana from the air: it empties
@@ -59,7 +59,7 @@ export function tryImbue(player) {
   setCharge(player, gid, 0);
   st(player).imbue = { el: def.imbue, until: system.currentTick + IMBUE_TICKS, seal: id };
   st(player).imbueReadySaid = false;
-  notify(player, `§6${def.name}:§r your hits carry ${def.imbue} for 10 seconds.`, 60);
+  notify(player, `§6${def.name}:§r your hits carry ${def.carries ?? def.imbue} for 10 seconds.`, 60);
   try {
     const el = FX.elementOf(def.imbue), at = { ...player.location, y: player.location.y + 1 };
     FX.ring(player.dimension, at, el, { radius: 0.4, count: 30, speed: 4, size: 0.18, life: 0.6 });

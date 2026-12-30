@@ -16,10 +16,12 @@ import { risenOf, tickNecro } from "../engine/necro.js";
 import { tickOrders } from "../engine/orders.js";
 import { notify, warn } from "../engine/notify.js";
 import { tickTrinkets } from "../engine/relics.js";
+import { FALL_FROM } from "../engine/seal_hooks.js";
 import { sealsAnswer } from "../engine/seals.js";
 import { tickSongs } from "../engine/songs.js";
 import { st } from "../engine/state.js";
 import { minionsOf, tickSummons } from "../engine/summons.js";
+import { slowWear } from "../engine/wear.js";
 import { tickClick, tickHold } from "./right_click.js";
 
 // ---- Every tick ----
@@ -37,7 +39,11 @@ export function everyTick() {
 function tickLanding(player) {
   const s = st(player), now = system.currentTick, y = player.location.y;
   if (player.isInWater || player.isFlying || player.isGliding) { s.airborne = false; s.peakY = y; return; }
-  if (!player.isOnGround) { s.peakY = s.airborne ? Math.max(s.peakY, y) : y; s.airborne = true; return; }
+  if (!player.isOnGround) {
+    s.peakY = s.airborne ? Math.max(s.peakY, y) : y; s.airborne = true;
+    if (s.peakY - y > FALL_FROM) sealsAnswer(player, "onFalling", s.peakY - y);
+    return;
+  }
   if (!s.airborne) return;
   s.airborne = false;
   const fall = s.peakY - y, due = s.nextLanding.filter((l) => l.until >= now);
@@ -73,6 +79,7 @@ export function everySecond() {
       // 0.45.0: and then this piece is left alone until the next second. g is how it was before, and saving that again gave the same items back twice
       if (returnGearOrphans(player, g, giveItem)) { notify(player, "§eItems from slots your gear no longer has were returned to you.", 80); continue; }
       rememberHolder(player, g);
+      attempt("wear", () => slowWear(player, g));   // Everlast
     }
     if (!s.lowArmed) rearmLowHealth(player);
     s.seals = sealsOf(gear);

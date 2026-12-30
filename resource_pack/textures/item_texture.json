@@ -2104,6 +2104,42 @@
     },
     "mcrpg_saints_knucklebone": {
       "textures": "textures/items/mcrpg_saints_knucklebone"
+    },
+    "mcrpg_barbed": {
+      "textures": "textures/items/mcrpg_barbed"
+    },
+    "mcrpg_bramble": {
+      "textures": "textures/items/mcrpg_bramble"
+    },
+    "mcrpg_evergreen": {
+      "textures": "textures/items/mcrpg_evergreen"
+    },
+    "mcrpg_everlast": {
+      "textures": "textures/items/mcrpg_everlast"
+    },
+    "mcrpg_first_blood": {
+      "textures": "textures/items/mcrpg_first_blood"
+    },
+    "mcrpg_gleaner": {
+      "textures": "textures/items/mcrpg_gleaner"
+    },
+    "mcrpg_huntsman": {
+      "textures": "textures/items/mcrpg_huntsman"
+    },
+    "mcrpg_momentum": {
+      "textures": "textures/items/mcrpg_momentum"
+    },
+    "mcrpg_pin": {
+      "textures": "textures/items/mcrpg_pin"
+    },
+    "mcrpg_soft_landing": {
+      "textures": "textures/items/mcrpg_soft_landing"
+    },
+    "mcrpg_toll": {
+      "textures": "textures/items/mcrpg_toll"
+    },
+    "mcrpg_venom": {
+      "textures": "textures/items/mcrpg_venom"
     }
   }
 }

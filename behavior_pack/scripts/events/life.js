@@ -3,6 +3,7 @@ import { ItemStack, system, world } from "@minecraft/server";
 import { KILL_TRIGGER_COOLDOWN, MANA_CRYSTAL, isHelper } from "../engine/config.js";
 import { attempt } from "../engine/attempt.js";
 import { castAction } from "../engine/cast.js";
+import { noteDrop } from "../engine/drops.js";
 import { weatherNow } from "../engine/charges.js";
 import { openFirstStart } from "../engine/class_screen.js";
 import { classOf, hasStarted } from "../engine/classes.js";
@@ -59,8 +60,8 @@ world.afterEvents.entityDie.subscribe(({ deadEntity, damageSource }) => {
     killedNow(killer, loc);   // Endless Fury
     // 0.26.0: its own clock. A skill's kill already sets lastKill, so kills made with skills never set this trigger off
     if (now - s.killCastAt >= KILL_TRIGGER_COOLDOWN) { s.killCastAt = now; castAction(killer, "kill", { event: { loc, typeId: deadEntity.typeId } }); }
-    sealsAnswer(killer, "onKill", deadEntity);
   }
+  if (mob && credit?.isValid) sealsAnswer(credit, "onKill", deadEntity);   // yours, and your minions' and risen's
   attempt("summon scroll", () => dropSummonScroll(deadEntity));
   if (killer) dropCrystal(deadEntity);
 });
@@ -77,7 +78,7 @@ world.afterEvents.playerSpawn.subscribe(({ player, initialSpawn }) => {
 });
 // Runebound: hostile mobs that spawn near a player grow with that player's class level (levels.js growMob).
 world.afterEvents.entitySpawn.subscribe(({ entity }) => {
-  try { if (!isPlayer(entity) && entity?.typeId !== "minecraft:item") growMob(entity, world.getAllPlayers()); } catch { /* gone */ }
+  try { if (entity?.typeId === "minecraft:item") noteDrop(entity); else if (!isPlayer(entity)) growMob(entity, world.getAllPlayers()); } catch { /* gone */ }
 });
 world.afterEvents.playerLeave.subscribe(({ playerId }) => { forget(playerId); forgetHud(playerId); });
 world.afterEvents.weatherChange.subscribe(({ newWeather }) => weatherNow(newWeather));   // 0.49.0: the Storm Jar fills in the rain

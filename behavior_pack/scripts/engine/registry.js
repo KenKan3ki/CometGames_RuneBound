@@ -3,7 +3,7 @@ import content from "../content/index.js";
 import { NAMESPACE, TOOLS } from "./config.js";
 
 /** The functions a seal can have (what each is for: seal_hooks.js). */
-const SEAL_HOOKS = ["onHit", "onImbueHit", "onSpellHit", "onKill", "onHurt", "onLowHealth", "onTick", "onCast", "afterChain"];
+const SEAL_HOOKS = ["onHit", "onImbueHit", "onSpellHit", "onKill", "extraDamage", "onHurt", "onFalling", "onLowHealth", "onTick", "onCast", "afterChain"];
 const byId = new Map();
 
 for (const def of content) {

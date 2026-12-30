@@ -9,7 +9,7 @@ main.js only starts things. events/ = what the game tells us. engine/ = classes,
 
 ## To add something, open
 - **A scroll:** 0.26.0 (steps, skill_kit.js), 0.22.0 (`shapes`, `does`), 0.24.1 (`stats`), 0.30.0 (how it's learned), 0.37.0 (its test), 0.42.0 (targets and party), 0.48.2 (its picture). The steps are also at the top of tools/add_spells.py.
-- **A 3D model for a scroll:** 0.46.0. **A rune:** 0.22.0. **A seal:** 0.23.1.
+- **A 3D model for a scroll:** 0.46.0. **A rune:** 0.22.0. **A seal:** 0.23.1, 0.51.0 (damage, wear, falls).
 - **A summon or risen:** 0.47.0 (health and hits), 0.38.0 (shots and reach), 0.43.0 (modes), 0.46.1 (fall damage), 0.48.0 (abilities, a ride), 0.48.1 (a new format_version).
 - **A weapon or armor piece:** 0.21.0 (tags, animations), 0.17.0 and 0.50.0 (set bonuses), 0.45.0 (gear names). **A trigger:** 0.25.0 and 0.45.0.
 - **An animal or cut of meat:** 0.33.0, 0.34.0. **A crop:** 0.29.0. **A meal:** 0.35.0. **A side skill:** 0.23.0, 0.30.0.
@@ -20,7 +20,7 @@ main.js only starts things. events/ = what the game tells us. engine/ = classes,
 - **Classes:** Ranger 0.8.0, Cleric 0.10.0, Bard 0.11.0, Summoner 0.12.0, Necromancer 0.13.0 (also the first handoff, Dec 23)
 - **Casting and damage:** 0.22.1 waits, Hold, Hit a mob; 0.24.1 Hold skills on any trigger; 0.25.1 no hearts on swings; 0.37.0 every spell tested; 0.42.0 other players, Party switch
 - **Scrolls:** 0.26.0 to 0.28.0 (104, 154, 204; skills on armor, low health skills); 0.30.0 learning; 0.39.0 (254); 0.44.0 (280); 0.46.0 (294, models); 0.48.0 (300); 0.48.2 (new pictures)
-- **Runes and seals:** 0.22.0 runes; 0.23.1 seals
+- **Runes and seals:** 0.22.0 runes; 0.23.1 seals; 0.51.0 12 new seals
 - **Summons and risen:** 0.14.0 four minions, Dunelatch; 0.20.0 13 risen, sending away; 0.20.1 Wisp, Spirit Wolf; 0.38.0 hitting; 0.43.0 modes; 0.46.1 fall damage; 0.47.0 numbers and growth; 0.48.0 John's six; 0.48.1 Sky Manta fix, mana back
 - **Armor and weapons:** 0.16.0 John's art, ten sets; 0.16.1 scythe size; 0.17.0 set bonuses; 0.18.0 Origami Armory; 0.19.1 John's own build, relics; 0.21.0 held models; 0.50.0 bonuses for John's five sets
 - **Trinkets:** 0.19.1 the first nine; 0.49.0 charges, six new ones, chests. The pouch and the ones still to come: plans/armor-scrolls-seals-trinkets-runes.md

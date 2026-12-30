@@ -232,8 +232,10 @@ export function returnGearOrphans(player, g, giveItem) {
 export function rememberHolder(player, g) {
   if (g.stack.getDynamicProperty(HOLDER) === player.id || !hasMagic(g.data)) return;
   g.stack.setDynamicProperty(HOLDER, player.id);
-  try { equip(player).setEquipment(SLOT[g.part], g.stack); } catch { /* moved */ }
+  putBack(player, g);
 }
+/** Put a piece from equippedGear() back in its spot, in the same tick it was read. */
+export function putBack(player, g) { try { equip(player).setEquipment(SLOT[g.part], g.stack); } catch { /* moved */ } }
 
 /** The seals in effect: from every piece held or worn, each kind once. */
 export function sealsOf(gear) {

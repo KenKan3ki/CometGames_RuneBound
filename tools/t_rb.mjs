@@ -15,7 +15,7 @@ const HUD = await import("./s/engine/hud.js");
 await import("./s/engine/hud_source.js").then((m) => m.useSpellBookHud());
 let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log("FAIL", m); } else console.log("ok  ", m); };
 
-ok(reg.all().length === 366, `366 defs load (60 runes since 0.22.0, 50 more skills each in 0.26.0, 0.27.0, 0.28.0 and 0.39.0, 26 in 0.44.0, 14 in 0.46.0, 6 in 0.48.0), with the 4 found Summoner scrolls of 0.14.0 (${reg.all().length})`);
+ok(reg.all().length === 378, `378 defs load (12 more seals in 0.51.0, 60 runes since 0.22.0, 50 more skills each in 0.26.0, 0.27.0, 0.28.0 and 0.39.0, 26 in 0.44.0, 14 in 0.46.0, 6 in 0.48.0), with the 4 found Summoner scrolls of 0.14.0 (${reg.all().length})`);
 for (const d of reg.all()) d.level = 1;   // phase 1-2 checks: every skill unlocked (t_lvl.mjs checks the levels)
 
 const z = mob("z", 0, 64, 2.5); const dim = world([z]); const p = player(dim);

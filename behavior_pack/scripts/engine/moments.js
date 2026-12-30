@@ -174,15 +174,16 @@ export const forgetFallen = (id) => fallen.delete(id);
 // ---- 0.44.0
 /** Each swing of this player's weapon that does damage, for `ticks`: fn(mob, damage, ctx). Skills don't count (Blood Oath, Twin Shadow). */
 export function onSwing(player, key, ticks, fn, ctx) { (st(player).onSwing ??= {})[key] = { until: system.currentTick + ticks, fn, ctx }; }
-/** This player hurt a mob (events/damage.js). */
+/** This player hurt a mob (events/damage.js). True if it was a swing of their weapon. */
 export function swungNow(player, mob, damage, cause) {
-  if (cause !== "entityAttack" || wasSkill(mob) || isQuiet(mob)) return;
+  if (cause !== "entityAttack" || wasSkill(mob) || isQuiet(mob)) return false;
   const all = st(player).onSwing;
-  if (!all) return;
+  if (!all) return true;
   for (const [key, w] of Object.entries(all)) {
     if (w.until < system.currentTick) { delete all[key]; continue; }
     attempt("swing", () => { if (mob?.isValid) w.fn(mob, damage, w.ctx.sure()); });
   }
+  return true;
 }
 /** Each mob this player kills in the next `ticks`: fn(where, ctx) (Endless Fury). */
 export function onEachKill(player, key, ticks, fn, ctx) { (st(player).eachKill ??= {})[key] = { until: system.currentTick + ticks, fn, ctx }; }

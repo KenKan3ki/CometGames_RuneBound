@@ -4,7 +4,9 @@
 //   goesOn: "weapon" | "armor"   leave it out for any gear
 //   singleUse: true              it shatters once it has done its job
 //   imbue: "fire"                an imbue seal (engine/imbue.js): look up + right-click, then hits carry this element for 10 s
+//   carries: "thorns"            imbue seals: the word for it in the message ("your hits carry thorns"), if the element's own name isn't one
 //   savesItem: true              after a death, the item it's on comes back when you respawn
+//   wearMult: 0.5                this item wears out half as fast (engine/wear.js). Only the item it's on, so each piece needs its own
 // Numbers the engine multiplies or adds up over every seal you hold and wear:
 //   manaCostMult, castPauseMult, overchargeMult, regenMult, damageMult, elemMult: { fire: 1.2 }, lowHpMult   (1 = no change)
 //   maxManaBonus, leech, killMana, freeCastChance                                                             (0 = no change)
@@ -13,13 +15,22 @@
 //   onImbueHit(ctx, mob)               the same, while this imbue seal is active
 //   onSpellHit(ctx, mob, element, hits)   a skill of yours touches a mob
 //   onKill(ctx, mob)                   you kill a mob
-//   onHurt(ctx, damage, attacker)      you take damage (attacker is undefined for a fall, fire...)
+//   extraDamage(ctx, mob, hit)         any hit of yours, with the weapon, an arrow or a skill: return the health points it adds. hit: { damage, hp, max },
+//                                      hp = the mob's health before it. Shares are of the hit itself, so two seals add up and don't multiply.
+//                                      What a hit sets off (reactions, chained copies, Barbed) isn't a hit
+//   onHurt(ctx, damage, attacker, cause)   you take damage (attacker is undefined for a fall, fire...; cause: "entityAttack", "fall"...)
+//   onFalling(ctx, blocks)             every tick of a fall of more than FALL_FROM blocks, with how far it is so far
 //   onLowHealth(ctx)                   a hit leaves you at lowHealthAt health points or less (4 = 2 hearts if not set). Return true if it did
 //                                      something: a singleUse seal then shatters
 //   onTick(ctx)                        every second
 //   onCast(ctx)                        you cast a chain          afterChain({ player, seals, repeat })   once the chain has started
 // The same seal on two pieces counts once. A function nobody uses costs nothing: the game events ask anySeal() first.
+import { system } from "@minecraft/server";
+import { equippedGear, sealsOf } from "./gear.js";
 import { all, get } from "./registry.js";
+import { st } from "./state.js";
+
+export const FALL_FROM = 6;
 
 const used = new Map();
 /** Does any seal in the add-on have this field? If not, there's no need to look at the player's gear at all. */
@@ -35,4 +46,22 @@ export function runSeals(ids, hook, ...args) {
     if (typeof def?.[hook] !== "function") continue;
     try { def[hook](...args); } catch (e) { console.warn(`[runebound] seal ${id} ${hook}: ${e}`); }
   }
+}
+
+/** The seals this player holds and wears that have `hook`. Looked up once a tick: one skill can hit twenty mobs. */
+function wornWith(player, hook) {
+  if (!anySeal(hook)) return [];
+  const s = st(player), now = system.currentTick;
+  if (s.worn?.at !== now) s.worn = { at: now, ids: sealsOf(equippedGear(player)) };
+  return s.worn.ids.filter((id) => get(id)?.[hook]);
+}
+
+/** What a player's seals add to one hit (extraDamage), in health points. `ctx`: a ctx, or a function that makes one. */
+export function sealDamage(player, ctx, mob, hit) {
+  let more = 0;
+  const ids = wornWith(player, "extraDamage");
+  if (!ids.length) return 0;
+  const c = typeof ctx === "function" ? ctx() : ctx;
+  for (const id of ids) { try { more += get(id).extraDamage(c, mob, hit) || 0; } catch (e) { console.warn(`[runebound] seal ${id} extraDamage: ${e}`); } }
+  return more;
 }

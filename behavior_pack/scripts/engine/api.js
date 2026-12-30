@@ -14,7 +14,7 @@ import { TOOLS } from "./config.js";
 import { onBeat } from "./moments.js";
 import { st } from "./state.js";
 import { get } from "./registry.js";
-import { runSeals } from "./seal_hooks.js";
+import { runSeals, sealDamage } from "./seal_hooks.js";
 import { notify, warn } from "./notify.js";
 import { homeOf, teleportHome } from "./home.js";
 import { orderOf, sendAt, setOrder } from "./orders.js";
@@ -30,7 +30,7 @@ import { addUlt, ULT_PER_DAMAGE, ULT_PER_HIT, ULT_PER_KILL } from "./ultimate.js
 import { hostile, jobXp, masteryOf } from "./levels.js";
 import { hitWithElement } from "./elements.js";
 import { runHook, runeBoost } from "./runes.js";
-import { noteHit, signal, skillHurt, takeHealth, wasJustHit } from "./hits.js";
+import { noteHit, signal, skillHurt, takeHealth, took, wasJustHit } from "./hits.js";
 import { kit } from "./skill_kit.js";
 
 /** What the runes on a summoning skill give the minion or risen it calls (Empower, Pack, Lasting, Lifebond, Second Life). */
@@ -195,13 +195,15 @@ const Ctx = {
     if (cursedBy(e) === this.player.id) mult *= CURSE_MULT;   // 0.13.0: the Necromancer's Curse   // phase 5: Rogues hit mobs a Vanguard taunted harder
     const holy = this.cls === "cleric" && elName === "holy";
     if (holy && !m.holyBane && isUndead(e)) mult *= this.undeadMult ?? 2;   // the Bone Sceptre makes it 3   // phase 5: the Cleric's holy attacks hurt undead twice as much
-    const raw = amount * mult, guarded = wasJustHit(e);
+    let raw = amount * mult;
+    if (!this.chained) raw += sealDamage(this.player, this, e, { damage: raw, hp: before, max: health?.effectiveMax || 20 });   // Momentum, First Blood, Pin, Huntsman
+    const guarded = wasJustHit(e);
     // a player protected by an earlier hit: this one waits for the protection to end, so armor and extra hearts count (hits.js)
     const waits = !!m.sure && guarded && isPlayer(e);
     try { if (waits) takeHealth(e, raw, { cause, damagingEntity: this.player }, () => this.onKill(e)); else e.applyDamage(raw, { cause, damagingEntity: this.player }); } catch { return 0; }
     let after = e.isValid ? (health?.currentValue ?? before) : 0;
     let dealt = health ? Math.max(0, before - after) || raw : raw;
-    if (!waits && before - after > 0) skillHurt(e, cause);
+    if (!waits && before - after > 0) { skillHurt(e, cause); took(e, before - after); }
     const full = guarded && !waits && !!health && before - after >= raw - 0.01;   // 0.39.0: the protection had just run out, and this hit starts it again
     // a copy made by a rune (Twin, Split, Fork...) lands in full, even on a mob that was just hit (engine/hits.js)
     if (m.sure && guarded && !waits && health && e.isValid && after > 0 && before - after < raw - 0.01) {

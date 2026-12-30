@@ -79,4 +79,4 @@ function sealFacts(def) {
 export const factsOf = (def) => (def.type === "spell" ? skillFacts(def) : def.type === "rune" ? runeFacts(def) : sealFacts(def));
 export const cardsOf = (def) => factsOf(def).flatMap((f) => f.cards ?? []);
 /** Its description, without the part the facts already say. */
-export const aboutText = (def) => (def.description ?? "").replace(/^Put it on your class weapon\. /, "");
+export const aboutText = (def) => (def.description ?? "").replace(/^Put it on (your class weapon|a piece of armor|a class weapon or a piece of armor)\. /, "");

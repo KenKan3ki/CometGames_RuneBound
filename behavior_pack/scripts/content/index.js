@@ -359,10 +359,22 @@ import tempo from "./runes/tempo.js";
 import twin from "./runes/twin.js";
 import widen from "./runes/widen.js";
 import zeal from "./runes/zeal.js";
+import barbed from "./seals/barbed.js";
+import bramble from "./seals/bramble.js";
+import evergreen from "./seals/evergreen.js";
+import everlast from "./seals/everlast.js";
 import fireSeal from "./seals/fire_seal.js";
+import firstBlood from "./seals/first_blood.js";
 import frostSeal from "./seals/frost_seal.js";
+import gleaner from "./seals/gleaner.js";
+import huntsman from "./seals/huntsman.js";
+import momentum from "./seals/momentum.js";
+import pin from "./seals/pin.js";
+import softLanding from "./seals/soft_landing.js";
 import soulbound from "./seals/soulbound.js";
 import stormSeal from "./seals/storm_seal.js";
+import toll from "./seals/toll.js";
+import venom from "./seals/venom.js";
 import waterSeal from "./seals/water_seal.js";
 import windSeal from "./seals/wind_seal.js";
 
@@ -727,10 +739,22 @@ export default [
   twin,
   widen,
   zeal,
+  barbed,
+  bramble,
+  evergreen,
+  everlast,
   fireSeal,
+  firstBlood,
   frostSeal,
+  gleaner,
+  huntsman,
+  momentum,
+  pin,
+  softLanding,
   soulbound,
   stormSeal,
+  toll,
+  venom,
   waterSeal,
   windSeal,
 ];

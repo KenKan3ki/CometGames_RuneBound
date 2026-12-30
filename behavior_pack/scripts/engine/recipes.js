@@ -385,5 +385,17 @@ export const RECIPES = {
  "withering_field": "paper + bone + 2 soul sands",
  "wooden_dagger": "any planks + stick",
  "wooden_scythe": "2 sticks + 2 any planks + bone",
- "zeal": "amethyst shard + cobblestone + golden carrot"
+ "zeal": "amethyst shard + cobblestone + golden carrot",
+ "barbed": "amethyst shard + gold ingot + cactus",
+ "bramble": "amethyst shard + gold ingot + vine",
+ "evergreen": "amethyst shard + gold ingot + moss block",
+ "everlast": "amethyst shard + gold ingot + obsidian",
+ "first_blood": "amethyst shard + gold ingot + redstone",
+ "gleaner": "amethyst shard + gold ingot + hopper",
+ "huntsman": "amethyst shard + gold ingot + rabbit foot",
+ "momentum": "amethyst shard + gold ingot + sugar",
+ "pin": "amethyst shard + gold ingot + tripwire hook",
+ "soft_landing": "amethyst shard + gold ingot + white wool",
+ "toll": "amethyst shard + gold ingot + bell",
+ "venom": "amethyst shard + gold ingot + spider eye"
 };

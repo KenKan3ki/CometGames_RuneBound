@@ -10,7 +10,7 @@ Runes fit a kind of skill, with three extra for each class, and trinkets should 
 | --- | --- | --- | --- |
 | Runes | 3 | 57, and 16 for later | Each rune fits a kind of skill (Shot, Area, Summon, Song...). 30 are general, and each class gets 3 of its own |
 | Trinkets | 15 | 12 | They hold 2 to 6 charges, fill slowly anywhere and fast in one kind of place. No cooldowns |
-| Seals | 6 | 35 | 7 to switch on, 14 for weapons, 8 for armor, 6 for any gear |
+| Seals | 18 | 23 | 5 to switch on, 9 for weapons, 5 for armor, 4 for any gear |
 | Armor | 15 sets | 85 sets | 10 per class, each with a look, a recipe and a full set bonus |
 | Scrolls | 54 | 246 | 30 per class, with level, cost, trigger and kind |
 
@@ -29,7 +29,7 @@ I read “around 30 scrolls minimum” as 30 per class in all, counting the ones
 1. **The runes are built (0.22.0). The seal system is next.** Seals would take functions like runes do now. It’s code only, needs no art, and the 35 new seals plug into it.
 2. **Done:** the trinkets are on charges (0.49.0), and your five sets have a bonus (0.50.0).
 3. **The first five new scrolls of each class.** 50 scrolls, up to level 11, and only one needs a model (Caltrops). This is also when the armor triggers get their first scrolls.
-4. **The first 12 seals.** Picked on December 29 and being built: Momentum, First Blood, Pin, Toll, Huntsman, Venom, Bramble, Soft Landing, Barbed, Evergreen, Everlast and Gleaner.
+4. **Done: the first 12 seals** (0.51.0). Momentum, First Blood, Pin, Toll, Huntsman, Venom, Bramble, Soft Landing, Barbed, Evergreen, Everlast and Gleaner.
 5. **Two armor sets per class at a time.** They need the most art: 340 icons in all.
 
 The summoned creatures and everything marked Hard come last.
@@ -396,7 +396,7 @@ To keep “everything earned by exploring or smithing”, each trinket could tur
 
 Here are 35 new seals, on top of the six you have (Fire, Frost, Storm, Water, Wind and Soulbound). None of them repeats a seal from SpellBook, so those 21 can still come back later.
 
-**[John]** These 12 come first, "Those 12 are good": Momentum, First Blood, Pin, Toll, Huntsman, Venom, Bramble, Soft Landing, Barbed, Evergreen, Everlast and Gleaner. They keep a recipe like the six you have.
+**[John]** These 12 come first, "Those 12 are good": Momentum, First Blood, Pin, Toll, Huntsman, Venom, Bramble, Soft Landing, Barbed, Evergreen, Everlast and Gleaner. In since 0.51.0, with a recipe like the first six: [notes/0.51.0.md](../notes/0.51.0.md) is right where it differs from the tables below. 23 are left.
 
 - **Recipe:** an amethyst shard and a gold ingot, as now, plus the item in the “Third item” column.
 - **Stacking:** the same seal on two pieces counts once.

@@ -37,6 +37,16 @@ export function wasSkill(e) {
   return true;
 }
 
+/** Health a mob lost to skills and seals on this tick. A swing's hurt event comes after them, so the health it had before the swing is what's left + the swing + this. */
+const taken = new Map();   // mob id -> { tick, n }
+export function took(e, n) {
+  if (!(n > 0)) return;
+  const now = system.currentTick, w = taken.get(e.id);
+  if (w?.tick === now) w.n += n; else taken.set(e.id, { tick: now, n });
+  if (taken.size > 200) for (const [id, x] of taken) if (x.tick < now) taken.delete(id);
+}
+export const takenNow = (e) => { const w = taken.get(e?.id); return w?.tick === system.currentTick ? w.n : 0; };
+
 const healthOf = (e) => { try { return e.getComponent("minecraft:health"); } catch { return undefined; } };
 const fireProof = (e, cause) => { try { return (cause === "fire" || cause === "lava") && !!e.getComponent("minecraft:fire_immune"); } catch { return false; } };
 
@@ -46,7 +56,7 @@ export function takeHealth(e, amount, opts, onDead) {
   if (e.typeId === "minecraft:player") return waitHit(e, amount, opts, onDead);
   const h = healthOf(e);
   if (!h) return 0;
-  if (h.currentValue - amount > 0.01) { h.setCurrentValue(h.currentValue - amount); return amount; }
+  if (h.currentValue - amount > 0.01) { h.setCurrentValue(h.currentValue - amount); took(e, amount); return amount; }
   const wait = Math.max(1, SAFE_TICKS + 1 - (system.currentTick - (last.get(e.id) ?? -99)));
   system.runTimeout(() => {
     if (!e.isValid) return;

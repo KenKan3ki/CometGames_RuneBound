@@ -727,7 +727,19 @@
               "mcrpg:storm_seal",
               "mcrpg:water_seal",
               "mcrpg:wind_seal",
-              "mcrpg:soulbound"
+              "mcrpg:soulbound",
+              "mcrpg:barbed",
+              "mcrpg:bramble",
+              "mcrpg:evergreen",
+              "mcrpg:everlast",
+              "mcrpg:first_blood",
+              "mcrpg:gleaner",
+              "mcrpg:huntsman",
+              "mcrpg:momentum",
+              "mcrpg:pin",
+              "mcrpg:soft_landing",
+              "mcrpg:toll",
+              "mcrpg:venom"
             ]
           },
           {
