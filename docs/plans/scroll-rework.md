@@ -82,6 +82,11 @@ Today a scroll on armor takes its full price from your bar each time its trigger
 
 - **[John]** A Hybrid scroll costs mana on a button, and charges like this on armor.
 
+### Runes on Strike and Guard scrolls
+
+- **[John]** A rune costs its usual share, but in charge instead of mana ("Good"). Widen (+50%) turns every 4 hits into every 6, and 5 hearts into 7 and a half.
+- **[idea]** Land and Low health don't count anything up, so a rune there makes the wait longer instead.
+
 ### Which scroll is which kind
 
 - 46 scrolls can go on armor today (`armor: true`). They're the start for Guard and Hybrid.
@@ -127,7 +132,7 @@ To draw a class: write `pictures/<class>.txt` (id, kind, 9 rows of 10 letters pe
 
 1. The ideas above, before the step that needs each one.
 2. What bothers him about Hold today.
-3. Which runes work on Strike and Guard scrolls, and what does a rune cost on a scroll that has a charge and no price? Asked on December 29, no answer yet.
+3. What a rune costs on Land and Low health, where nothing counts up (our idea is above). And do all runes work on Strike and Guard scrolls?
 4. The crossbow's Special bolt: we'd count it as a button, so Active and Hybrid. Nobody asked him.
 5. Do main and sub also count for several scrolls on one armor trigger? So far the talk was only about buttons.
 6. The kinds of the other 270 scrolls, class by class.
