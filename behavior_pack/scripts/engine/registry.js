@@ -40,7 +40,7 @@ export function validate(def) {
   }
   if (def.type === "seal") {
     if (def.goesOn && !["weapon", "armor"].includes(def.goesOn)) p.push('goesOn must be "weapon" or "armor"');
-    if (def.imbue && !def.onImbueHit) p.push("imbue seals need onImbueHit()");
+    if (def.imbue && !(def.hit?.damage > 0 && def.burst?.damage > 0 && def.burst.look)) p.push("imbue seals need a hit and a burst");
     for (const k of Object.keys(def)) if (typeof def[k] === "function" && !SEAL_HOOKS.includes(k)) p.push(`seals have no ${k}()`);   // a typo would never run
   }
   return p;

@@ -111,6 +111,7 @@ export function hitWithElement(ctx, e, el, dealt = 0, heavy = false) {
       show(ctx, e, reaction, "arcane", "random.orb");
       return reaction;   // a cancel leaves no new mark either
     }
+    if (cooldown.size > 300) for (const [id, t] of cooldown) if (now - t >= 10) cooldown.delete(id);
     if (reaction) { cooldown.set(e.id, now); if (surge) { ctx.restoreMana(5); ctx.rise(V.up(ctx.player.location, 0.4), "arcane", { count: 8, radius: 0.6, size: 0.13, life: 0.6 }); } if (twice > 1) notify(ctx.player, `§6Catalyst: §e${reaction} x2!`, 30); }
   }
   const mk = MARK_OF[el];
@@ -118,4 +119,4 @@ export function hitWithElement(ctx, e, el, dealt = 0, heavy = false) {
   return reaction;
 }
 
-export const __test = { marks, setMark };
+export const __test = { marks, cooldown, setMark };

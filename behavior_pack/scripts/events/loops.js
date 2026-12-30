@@ -1,6 +1,7 @@
 // What runs all the time: a little every tick, the rest once a second.
 import { system, world } from "@minecraft/server";
 import { LAND_MIN_FALL, LOW_HEALTH_REARM } from "../engine/config.js";
+import { makeCtx } from "../engine/api.js";
 import { tickArrows } from "../engine/arrows.js";
 import { attempt } from "../engine/attempt.js";
 import { giveItem } from "../engine/book.js";
@@ -9,7 +10,7 @@ import { classOf, tickCalm, tickPassives, tickResource } from "../engine/classes
 import { equippedGear, returnGearOrphans, rememberHolder, sealsOf } from "../engine/gear.js";
 import { tickBeasts } from "../engine/beasts.js";
 import { watchHelpers } from "../engine/helper_hits.js";
-import { imbueGlow, tickImbue } from "../engine/imbue.js";
+import { imbueGlow, tickEnd, tickImbue } from "../engine/imbue.js";
 import { checkExplore, payJobXp } from "../engine/levels.js";
 import { sealProduct } from "../engine/mana.js";
 import { risenOf, tickNecro } from "../engine/necro.js";
@@ -28,7 +29,8 @@ import { tickClick, tickHold } from "./right_click.js";
 export function everyTick() {
   for (const player of world.getAllPlayers()) {
     tickClick(player);
-    if (system.currentTick % 5 === 0) imbueGlow(player);
+    if (system.currentTick % 3 === 0) imbueGlow(player);
+    tickEnd(player, () => makeCtx(player, "other", { cls: classOf(player) }).sure());
     tickHold(player);
     tickLanding(player);
     tickStarts(player);

@@ -3,6 +3,7 @@
 import { system, world } from "@minecraft/server";
 import { LOW_HEALTH, isHelper } from "../engine/config.js";
 import { isSkillArrow, skillArrowHurt } from "../engine/arrows.js";
+import { makeCtx } from "../engine/api.js";
 import { attempt } from "../engine/attempt.js";
 import { castAction } from "../engine/cast.js";
 import { classOf, getRes, inFrenzy, onDealDamage, onHurtBy, setFrenzyNotice } from "../engine/classes.js";
@@ -11,6 +12,7 @@ import { isFriend } from "../engine/helper_aim.js";
 import { plainArrowHurt, tippedHurt } from "../engine/hunter.js";
 import { wake } from "../engine/sleep.js";
 import { helperHit, noteHit, sawHit } from "../engine/hits.js";
+import { imbueHit } from "../engine/imbue.js";
 import { hostile, jobXp } from "../engine/levels.js";
 import { CREEPER, creeperBang, creeperLit, onHit as necroHit, risenOf } from "../engine/necro.js";
 import { chainedHurt, dealtNow, exposedHurt, guardsAnswer, hurtNow, parried, swungNow } from "../engine/moments.js";
@@ -59,13 +61,22 @@ world.afterEvents.entityHurt.subscribe(({ hurtEntity, damage, damageSource }) =>
     if (isPlayer(d) && damageSource.cause === "projectile") tippedHurt(d, hurtEntity);   // Venom Tips
     if (isPlayer(d) && damageSource.cause === "projectile" && damageSource.damagingProjectile && !isSkillArrow(damageSource.damagingProjectile)) plainArrowHurt(d, damageSource.damagingProjectile, hurtEntity, damage);
     if (isSkillArrow(damageSource?.damagingProjectile)) skillArrowHurt(damageSource.damagingProjectile, hurtEntity, damage);
-    else if (d && !isPlayer(d) && (isPlayer(hurtEntity) ? isRivalOf(d, hurtEntity) : !isFriend(hurtEntity, d))) helperHit(d, hurtEntity, damage, helperOwner(d));
+    else if (d && !isPlayer(d) && (isPlayer(hurtEntity) ? isRivalOf(d, hurtEntity) : !isFriend(hurtEntity, d))) {
+      const id = helperOwner(d), owner = damage > 0 && world.getAllPlayers().find((p) => p.id === id);
+      helperHit(d, hurtEntity, damage, id);
+      if (owner) imbued(owner, hurtEntity);   // 0.60.0: a summoner's imbue seal works through the summons
+    }
   });
   if (isPlayer(d) && damageSource.cause === "projectile" && damageSource.damagingProjectile && !isHelper(hurtEntity?.typeId) && (!isPlayer(hurtEntity) || mayHit(d, hurtEntity)))
+  {
     attempt("seal damage", () => weaponHurt(d, hurtEntity, damage, "projectile"));   // arrows, a skill's too
+    attempt("imbue seal", () => imbued(d, hurtEntity));
+  }
   attempt("necro hit", () => necroHit(hurtEntity, damage, damageSource));   // the Curse's bonus, and hits by risen
 });
 
+/** A hit that isn't a swing (events/melee.js) or a skill's (engine/api.js hurt): an arrow's or a summon's. */
+const imbued = (player, mob) => imbueHit(player, mob, () => makeCtx(player, "other", { cls: classOf(player) }).sure());
 /** Is this player outside the party of whoever this pet, minion or risen belongs to? */
 function isRivalOf(e, player) { const id = helperOwner(e), p = id && world.getAllPlayers().find((x) => x.id === id); return !!p && mayHit(p, player); }
 /** The player a pet, minion or risen belongs to (their id). */

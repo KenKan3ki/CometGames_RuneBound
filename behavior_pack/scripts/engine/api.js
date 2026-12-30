@@ -29,6 +29,7 @@ import { getMana, maxMana, setMana } from "./mana.js";
 import { addUlt, ULT_PER_DAMAGE, ULT_PER_HIT, ULT_PER_KILL } from "./ultimate.js";
 import { hostile, jobXp, masteryOf } from "./levels.js";
 import { hitWithElement } from "./elements.js";
+import { imbueHit } from "./imbue.js";
 import { runHook, runeBoost } from "./runes.js";
 import { noteHit, signal, skillHurt, takeHealth, took, wasJustHit } from "./hits.js";
 import { kit } from "./skill_kit.js";
@@ -223,6 +224,7 @@ const Ctx = {
     if (holy && dealt > 0) gainRes(this.player, dealt * (resOf("cleric").perHolyDamage ?? 0) * barGain(this.player), "cleric");
     if (holy && dealt > 0 && (st(this.player).avenge ?? 0) > system.currentTick) this.avenge(e, dealt);   // Avenging Light
     if (!this.ult) addUlt(this.player, ULT_PER_HIT + dealt * ULT_PER_DAMAGE);   // ultimates don't charge the meter
+    if (this.trigger && dealt > 0) imbueHit(this.player, e, () => makeCtx(this.player, "other", { cls: this.cls }).sure());   // 0.60.0: a skill's hit (a seal or a trinket has no trigger)
     return dealt;
   },
   /** A spell of this player's killed a mob (On Kill rune, Spellthief seal). */

@@ -258,6 +258,7 @@ export function slash(ctx, el, kind, reach) {
     }
     case "crescent": sw({ tilt: 0, from: -75, to: 75, ticks: 4, r: 1.2, push: reach - 1, size: 0.34, life: 0.3 }); return 4;
     case "cleave": sw({ tilt: 8, from: -100, to: 100, ticks: 3, step: 9, r: r * 0.85, size: 0.34, life: 0.3 }); return 3;
+    case "trail": sw({ tilt: 35, from: 58, to: -50, ticks: 3, step: 12, height: 0.95, size: 0.15, life: 0.35 }); return 3;   // 0.60.0: an imbued weapon (imbue.js)
     case "spin": sw({ tilt: 0, from: 0, to: 360, ticks: 4, step: 9, r: r * 0.9 }); return 4;
     case "flurry":
       [30, -40, 10, -15, 55].forEach((tilt, k) => sw({ tilt, from: k % 2 ? -50 : 50, to: k % 2 ? 50 : -50, ticks: 1, delay: k * 2, r: r * (0.75 + 0.1 * (k % 3)), size: 0.22 }));

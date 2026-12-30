@@ -3,7 +3,10 @@
 // A seal is one small file in content/seals/. It says where it goes and what it does:
 //   goesOn: "weapon" | "armor"   leave it out for any gear
 //   singleUse: true              it shatters once it has done its job
-//   imbue: "fire"                an imbue seal (engine/imbue.js): look up + right-click, then hits carry this element for 10 s
+//   imbue: "fire"                an imbue seal (engine/imbue.js): look up + right-click, then hits carry this element for 20 s. It also needs:
+//     hit: { damage, burn... }   what each hit adds (the same words as ctx.apply, engine/api.js), and what every 4th sets off:
+//     burst: { name, damage, radius, hits, most, look(ctx, o), then(ctx, o) }   damage and hits for every enemy within radius, `most` at most; look draws it,
+//                                then does the rest. o: { at, mid, r, mobs, foes(): who is there now, strike(mobs): the damage again }
 //   carries: "thorns"            imbue seals: the word for it in the message ("your hits carry thorns"), if the element's own name isn't one
 //   savesItem: true              after a death, the item it's on comes back when you respawn
 //   wearMult: 0.5                this item wears out half as fast (engine/wear.js). Only the item it's on, so each piece needs its own
@@ -12,7 +15,7 @@
 //   maxManaBonus, leech, killMana, freeCastChance                                                             (0 = no change)
 // Functions, each called when that thing happens to the player holding or wearing it (ctx is the same as in a skill, engine/api.js):
 //   onHit(ctx, mob)                    you hit a mob with your weapon (not with a skill)
-//   onImbueHit(ctx, mob)               the same, while this imbue seal is active
+//   onImbueHit(ctx, mob)               this imbue seal is active and a hit of any kind landed: what `hit` can't say
 //   onSpellHit(ctx, mob, element, hits)   a skill of yours touches a mob
 //   onKill(ctx, mob)                   you kill a mob
 //   extraDamage(ctx, mob, hit)         any hit of yours, with the weapon, an arrow or a skill: return the health points it adds. hit: { damage, hp, max },

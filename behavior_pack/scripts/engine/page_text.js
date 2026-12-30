@@ -3,7 +3,7 @@ import { LAND_REST, needOf, needText } from "./charge.js";
 import { BOOK_UI, MAX_STRIKES, TOOLS, actionLabel } from "./config.js";
 import { CLASS, classOf, levelOf } from "./classes.js";
 import { costLabel, defUnits, pairsWith, toolText } from "./codex.js";
-import { aboutText, factsOf } from "./facts.js";
+import { IMBUE_NOTES, aboutText, factsOf } from "./facts.js";
 import { actionOf } from "./pictures.js";
 import { healthAt, stageAt, stronger, MAX_STAGE } from "./helper_growth.js";
 import { HELPERS } from "./helper_stats.js";
@@ -173,7 +173,7 @@ export function describe(def) {
   // a general rune's cost is told as a share of the skill's; for a Fighter it's time (a Fighter rune's own Cost line says so already)
   if (def.costShare && (def.cls === "fighter" || (!def.cls && !def.casters))) lines.push("", "§8A Fighter pays no action for it. The ones the skill used come back slower.");
   if (def.type === "rune" && (def.costShare || def.costFlat || def.priceMult != null) && !def.paysBack) lines.push("", "§8On hits and on armor nothing costs anything: there it changes how much sets the scroll off.");
-  for (const x of def.details ?? []) lines.push("", x);
+  for (const x of [...(def.details ?? []), ...(def.imbue ? IMBUE_NOTES : [])]) lines.push("", x);
   if (def.drawback && !def.details) lines.push("", `§4${def.drawback}`);
   return lines;
 }

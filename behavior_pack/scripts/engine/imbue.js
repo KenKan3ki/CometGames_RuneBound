@@ -1,21 +1,43 @@
-// Runebound phase 4: imbue seals. One element per seal (Fire, Frost, Storm, Water, Wind, Venom, Bramble), set into a class weapon at
-// the Arcane Table like other seals, one per item. Look up (60 degrees or more) and right-click (crouching or not):
-// for 10 seconds every hit you land carries that element and its mark (elements.js), skills without an element of
-// their own included (a Whirlwind becomes a fire tornado). What a hit does is in each seal's file (onImbueHit, seal_hooks.js). In the lore the seal pulls mana from the air: it empties
-// when used and refills on its own in 60 seconds, three times faster near amethyst. No cooldown rule is needed.
+// Imbue seals. One element per seal (Fire, Frost, Storm, Water, Wind, Venom, Bramble), set into a class weapon at the Arcane Table
+// like other seals, one per item. Look up (60 degrees or more) and right-click (crouching or not), and for 20 seconds your hits carry
+// that element and its mark (elements.js), skills without an element of their own included (a Whirlwind becomes a fire tornado).
 //
-// Charge is saved on the player per piece of gear (mcrpg:imbue = { gearId: { c, t } }, t in world ticks), so a
-// sword in a chest keeps refilling.
+// 0.60.0 (John, Dec 30: "The imbued seals feel underwhelming"), numbers in each seal's file (`hit` and `burst`):
+//   every hit       more damage and what the element does (imbueHit)
+//   every 4th hit   a burst (setOff): an explosion, a freeze, lightning that jumps...
+//   a kill          2 seconds more, up to 30 in all (imbueKill)
+//   the end         one last burst around you, twice as strong (tickEnd)
+//   a swing         leaves a trail of the element (imbueTrail)
+// Swings, arrows, skills and the hits of your summons, risen and pets all come here, and count once every half second like the hits of
+// a Strike scroll (HIT_GAP). So a wand gets as much out of a seal as a sword, and pressing faster gives nothing more.
+//
+// It empties when you use it. Once it's over it refills on its own in 60 seconds, three times faster near amethyst, and every hit on an
+// enemy takes a second off that. Charge is saved on the player per piece of gear (mcrpg:imbue = { gearId: { c, t } }, t in world
+// ticks: when the refill starts), so a sword in a chest keeps refilling.
 import { system, world } from "@minecraft/server";
+import { attempt } from "./attempt.js";
+import { HIT_GAP } from "./charge.js";
+import { levelOf } from "./classes.js";
 import { get } from "./registry.js";
 import { gearAt } from "./gear.js";
-import { notify, warn } from "./notify.js";
+import { MAX_LEVEL, hostile } from "./levels.js";
+import { notify } from "./notify.js";
+import { isPlayer } from "./player.js";
 import { st } from "./state.js";
 import * as FX from "./fx.js";
+import * as V from "./vec.js";
 
-export const IMBUE_TICKS = 200;                 // 10 seconds of imbued hits
+export const IMBUE_TICKS = 400;                 // 20 seconds of imbued hits...
+export const KILL_TICKS = 40;                   // ...2 more for each kill...
+export const IMBUE_MOST = 600;                  // ...and 30 at most
+export const BURST_EVERY = 4;
+/** How much harder a hit and a burst are at level 50 than at level 1. Enemies have 2.6 times the health there (levels.js growMob). */
+export const HIT_GROWTH = 1.5, BURST_GROWTH = 2.5;
+/** The last burst: how many times a normal one's damage, and its radius. */
+export const LAST = { damage: 2, radius: 1.5 };
 export const REFILL_TICKS = 1200;               // empty to full in 60 seconds...
 export const AMETHYST_MULT = 3;                 // ...or 20 seconds near amethyst
+export const HIT_REFILL = 20;                   // a hit while it's off: a second less to wait
 const KEY = "mcrpg:imbue";
 const AMETHYST = /^minecraft:(amethyst_block|budding_amethyst|amethyst_cluster|large_amethyst_bud|medium_amethyst_bud|small_amethyst_bud)$/;
 
@@ -29,17 +51,24 @@ export const imbueSealOf = (data) => data?.seals?.find((id) => id && get(id)?.im
 /** A piece's charge, 0 to 100, with the steady refill since it was last saved. */
 export function chargeOf(player, gearId) {
   const d = load(player)[gearId];
-  if (!d) return 100;   // a seal that was never used starts full
+  if (!d || d.t > nowAbs() + IMBUE_MOST) return 100;   // never used, or the world's clock was set back (it would stay empty until the clock caught up)
   return Math.min(100, d.c + (100 * Math.max(0, nowAbs() - d.t)) / REFILL_TICKS);
 }
-function setCharge(player, gearId, c) {
+/** `ahead`: the refill only starts that many ticks from now. */
+function setCharge(player, gearId, c, ahead = 0) {
   const d = load(player);
-  d[gearId] = { c: Math.max(0, Math.min(100, c)), t: nowAbs() };
+  d[gearId] = { c: Math.max(0, Math.min(100, c)), t: nowAbs() + ahead };
   const keys = Object.keys(d); if (keys.length > 40) delete d[keys[0]];
   save(player, d);
 }
 
-/** The imbue seal working right now: { el: its element, seal: its id, until }, or undefined. */
+/** The imbue seal on the item in hand, unless the item is bound to someone else: { def, gid: the item's id }. */
+function heldSeal(player) {
+  const g = gearAt(player, "hand"), id = g && (!g.data.owner || g.data.owner === player.id) && imbueSealOf(g.data);
+  return id ? { def: get(id), gid: g.id ?? g.stack.typeId } : undefined;
+}
+
+/** The imbue seal working right now: { el: its element, seal: its id, gid, from, until, n: hits so far, struck: the mobs you hit }, or undefined. */
 export function activeImbue(player) {
   const a = st(player).imbue;
   return a && a.until > system.currentTick ? a : undefined;
@@ -47,37 +76,124 @@ export function activeImbue(player) {
 /** The element the player's hand carries right now, or undefined. */
 export const imbuedElement = (player) => activeImbue(player)?.el;
 
-/** Look up + right-click with a class weapon: use its imbue seal if it's full. */
-export function tryImbue(player) {
-  const g = gearAt(player, "hand");
-  if (!g) return false;
-  const id = imbueSealOf(g.data);
-  if (!id) { warn(player, "§7Looking up + right-click uses an imbue seal. This item has none.", 40); return true; }
-  const def = get(id), gid = g.id ?? g.stack.typeId, c = chargeOf(player, gid);
-  if (imbuedElement(player)) { warn(player, `§7${def.name} is already active.`, 30); return true; }
-  if (c < 100) { warn(player, `§7${def.name}: ${Math.floor(c)}% full. It refills from the air, faster near amethyst.`, 50); return true; }
-  setCharge(player, gid, 0);
-  st(player).imbue = { el: def.imbue, until: system.currentTick + IMBUE_TICKS, seal: id };
+/** Look up + right-click with a class weapon: use its imbue seal if it's full. If it isn't, a fizz and one mote for each fifth that's filled.
+ *  quiet: a bow or crossbow, which people also draw to shoot straight up: nothing happens unless the seal is full. */
+export function tryImbue(player, quiet = false) {
+  const h = heldSeal(player), now = system.currentTick;
+  if (activeImbue(player)) return true;
+  const c = h ? chargeOf(player, h.gid) : 0;
+  if (c < 100) { if (!quiet) fizz(player, h?.def, c); return true; }
+  const { def, gid } = h;
+  setCharge(player, gid, 0, IMBUE_TICKS);
+  st(player).imbue = { el: def.imbue, seal: def.id, gid, from: now, until: now + IMBUE_TICKS, n: 0, struck: new Set() };
   st(player).imbueReadySaid = false;
-  notify(player, `§6${def.name}:§r your hits carry ${def.carries ?? def.imbue} for 10 seconds.`, 60);
+  notify(player, `§6${def.name}:§r your hits carry ${def.carries ?? def.imbue} for ${IMBUE_TICKS / 20} seconds.`, 60);
   try {
     const el = FX.elementOf(def.imbue), at = { ...player.location, y: player.location.y + 1 };
     FX.ring(player.dimension, at, el, { radius: 0.4, count: 30, speed: 4, size: 0.18, life: 0.6 });
     FX.burst(player.dimension, at, el, { count: 20, speed: 3, size: 0.16, life: 0.6 });
     player.playSound("random.orb", { pitch: 0.7 });
+    FX.sound(player.dimension, el.cast, at, { volume: 0.8 });
   } catch { /* unloaded */ }
   return true;
+}
+function fizz(player, def, c) {
+  try {
+    player.playSound("random.fizz", { volume: 0.4, pitch: 0.8 + c / 100 });
+    const d = V.flat(player.getViewDirection()), at = V.add(V.up(player.getHeadLocation(), 0.5), V.scale(d, 1));
+    for (let k = 0; def && k < Math.floor(c / 20); k++) FX.glow(player.dimension, V.add(at, V.scale(V.rotY(d, 90), (k - 2) * 0.2)), FX.elementOf(def.imbue), { size: 0.1, life: 0.8 });
+  } catch { /* unloaded */ }
 }
 
 /** Every second (events/loops.js): near amethyst the held seal refills faster; say once when it's full again. */
 export function tickImbue(player) {
-  const g = gearAt(player, "hand"), id = g && imbueSealOf(g.data);
-  if (!id) return;
-  const s = st(player), gid = g.id ?? g.stack.typeId;
-  let c = chargeOf(player, gid);
-  if (c < 100 && nearAmethyst(player, s)) { c += (100 * 20 * (AMETHYST_MULT - 1)) / REFILL_TICKS; setCharge(player, gid, c); }
-  if (c >= 100 && !s.imbueReadySaid && load(player)[gid]) { s.imbueReadySaid = true; notify(player, `§6${get(id).name} is full.§7 Look up + right-click to use it.`, 50); }
+  const h = heldSeal(player), s = st(player);
+  if (!h || activeImbue(player)?.gid === h.gid) return;
+  let c = chargeOf(player, h.gid);
+  if (c < 100 && nearAmethyst(player, s)) { c += (100 * 20 * (AMETHYST_MULT - 1)) / REFILL_TICKS; setCharge(player, h.gid, c); }
+  if (c >= 100 && !s.imbueReadySaid && load(player)[h.gid]) { s.imbueReadySaid = true; notify(player, `§6${h.def.name} is full.§7 Look up + right-click to use it.`, 50); }
   if (c < 100) s.imbueReadySaid = false;
+}
+
+// ---------------------------------------------------------------- hits, bursts, kills and the end
+const enemy = (e) => isPlayer(e) || hostile(e);
+/** 1 at level 1, `most` at level 50. */
+export const grown = (level, most) => 1 + ((most - 1) * (Math.min(MAX_LEVEL, level) - 1)) / (MAX_LEVEL - 1);
+
+/** This player, or a summon, risen or pet of theirs, hit `mob`: with a weapon, an arrow or a skill. `make` makes a ctx with no trigger, so what goes
+ *  off here isn't counted as a hit again. While the seal is off, it refills. */
+export function imbueHit(player, mob, make) {
+  const s = st(player), now = system.currentTick, a = activeImbue(player);
+  if (!mob?.isValid || now - (s.imbueHitAt ?? -99) < HIT_GAP) return;
+  if (!a) {
+    if (!s.seals.some((id) => get(id)?.imbue) || !enemy(mob)) return;
+    s.imbueHitAt = now;
+    const h = heldSeal(player), c = h ? chargeOf(player, h.gid) : 100;
+    if (c < 100) setCharge(player, h.gid, c + (100 * HIT_REFILL) / REFILL_TICKS);
+    return;
+  }
+  const ctx = make(), { hit, onImbueHit } = get(a.seal);
+  if (!ctx.isFoe(mob)) return;
+  s.imbueHitAt = now;
+  (a.struck ??= new Set()).add(mob.id);
+  a.n = (a.n ?? 0) + 1;
+  const at = { ...mob.location };
+  ctx.apply(mob, { ...hit, damage: hit.damage * grown(levelOf(player), HIT_GROWTH) }, ctx.dir, a.el);
+  if (mob.isValid) attempt("imbue hit", () => onImbueHit?.(ctx, mob));
+  if (a.n % BURST_EVERY) ctx.burst(V.up(at, 1), a.el, { count: 3 + 3 * (a.n % BURST_EVERY), speed: 3, size: 0.13, life: 0.35 });   // more sparks the closer the burst is
+  else setOff(ctx, a, at, mob.id);
+}
+
+/** A burst at `at`. It reaches the mob you hit, hostile mobs, players outside your party, and anything else you hit since you used the seal: never a villager who
+ *  only stood there. `last`: the end of the seal, around you. Other players don't grow like mobs do, so they take what a burst does at level 1. */
+function setOff(ctx, a, at, hitId, last = false) {
+  const { burst } = get(a.seal), sub = ctx.ticking(), more = grown(levelOf(ctx.player), BURST_GROWTH) * (last ? LAST.damage : 1), r = burst.radius * (last ? LAST.radius : 1);
+  const foes = () => sub.mobsNear(at, r).filter((e) => e.id === hitId || enemy(e) || a.struck?.has(e.id))
+    .sort((x, y) => V.dist(x.location, at) - V.dist(y.location, at)).slice(0, burst.most ?? 24);
+  const hits = { ...burst.hits, damage: burst.damage * more, vs: (e) => (isPlayer(e) ? 1 / more : 1) };
+  const strike = (mobs) => { for (const e of mobs) if (e.isValid) sub.apply(e, hits, V.sub(e.location, ctx.player.location), a.el); };
+  // mid: where the sparks fly from. Around yourself that's at your feet, so it never fills the screen in first person
+  const mobs = foes(), o = { at, mid: V.up(at, last ? 0.2 : 0.9), r, mobs, foes, strike };
+  attempt("imbue burst look", () => burst.look(sub, o));
+  if (last) {
+    sub.wave(o.mid, a.el, { radius: 0.6, count: 48, speed: r / 0.5, size: 0.24, life: 0.5, which: "core" });
+    sub.later(4, () => sub.wave(o.mid, a.el, { radius: 0.6, count: 48, speed: r / 0.5, size: 0.2, life: 0.5 }));
+    sub.sound("random.explode", at, { volume: 0.7, pitch: 0.7 });
+  }
+  sub.shake(last ? 0.2 : 0.08, 0.15);
+  strike(mobs);
+  attempt("imbue burst", () => burst.then?.(sub, o));
+}
+
+/** A kill by this player, or a summon, risen or pet of theirs (events/life.js): the seal lasts longer. */
+export function imbueKill(player, dead) {
+  const a = activeImbue(player), now = system.currentTick;
+  if (!a || !hostile(dead)) return;
+  const until = Math.min(a.until + KILL_TICKS, (a.from ?? now) + IMBUE_MOST);
+  if (until <= a.until) return;
+  a.until = until;
+  setCharge(player, a.gid, 0, until - now);
+  try {
+    player.playSound("random.orb", { volume: 0.5, pitch: 1.5 });
+    FX.rise(player.dimension, V.up(player.location, 0.3), FX.elementOf(a.el), { count: 10, radius: 0.6, size: 0.13, life: 0.6 });
+  } catch { /* unloaded */ }
+}
+
+/** Every tick (events/loops.js): when the time runs out, one last burst goes off around the player. */
+export function tickEnd(player, make) {
+  const s = st(player), a = s.imbue;
+  if (!a || a.until > system.currentTick) return;
+  s.imbue = undefined;
+  if (!(player.getComponent("minecraft:health")?.currentValue > 0)) return;
+  attempt("last burst", () => setOff(make(), a, { ...player.location }, undefined, true));
+}
+
+/** The player swings: an arc of the element in front of them, low enough to leave the crosshair free. Only particles: the swing itself isn't touched. */
+export function imbueTrail(player, make) {
+  const a = activeImbue(player), s = st(player), now = system.currentTick;
+  if (!a || now - (s.trailAt ?? -99) < 4) return;
+  s.trailAt = now;
+  make().slash(a.el, "trail", 2.8);
 }
 
 /** Amethyst nearby? Looks at 294 blocks, so only every 5 seconds, and only while a seal is filling up. */
@@ -96,7 +212,7 @@ function scanAmethyst(player) {
   return false;
 }
 
-/** While imbued: a few motes of the element around the player (events/loops.js, every 5 ticks). */
+/** While imbued: a few motes of the element around the player (events/loops.js, every 3 ticks). */
 export function imbueGlow(player) {
   const el = imbuedElement(player);
   if (!el) return;

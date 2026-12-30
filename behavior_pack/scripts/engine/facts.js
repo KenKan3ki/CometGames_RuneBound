@@ -12,7 +12,7 @@ import { needOf } from "./charge.js";
 import { CLASS } from "./classes.js";
 import { costLabel, defUnits } from "./codex.js";
 import { KIND_NAME, TOOLS, actionLabel } from "./config.js";
-import { AMETHYST_MULT, IMBUE_TICKS, REFILL_TICKS } from "./imbue.js";
+import { AMETHYST_MULT, BURST_GROWTH, HIT_GROWTH, HIT_REFILL, IMBUE_MOST, IMBUE_TICKS, KILL_TICKS, LAST, REFILL_TICKS } from "./imbue.js";
 import { SHAPE_NAME, runeCostText } from "./runes.js";
 import { MINIONS } from "./summons.js";
 
@@ -73,15 +73,25 @@ function runeFacts(def) {
   return out;
 }
 
+const hearts = (n) => `${n / 2} ${n === 2 ? "heart" : "hearts"}`;
+/** What every imbue seal does, for its page in the Grimoire. */
+export const IMBUE_NOTES = [
+  `Swings, arrows, skills and summons' hits count, twice a second at most. At level 50 hits are ${HIT_GROWTH} times as strong, bursts ${BURST_GROWTH}.`,
+  `A kill adds ${KILL_TICKS / 20} seconds, up to ${IMBUE_MOST / 20}. It ends with a burst around you, ${LAST.damage} times as strong.`,
+  `Then it refills by itself. Each hit on an enemy saves ${HIT_REFILL / 20} second.`,
+  "While it's active, skills with no element carry its element."];
 /** @returns {Fact[]} */
 function sealFacts(def) {
   const out = [{ label: "Class", value: "any class", skipLore: true },
     { label: "Goes on", value: def.imbue ? "a class weapon, one each" : def.goesOn === "weapon" ? "a class weapon" : def.goesOn === "armor" ? "armor" : "a class weapon or armor" }];
-  const time = (label, ticks, caption) => out.push({ label, value: `${ticks / 20} seconds`, cards: [{ icon: "time", value: `${ticks / 20} sec`, caption }] });
+  const time = (label, ticks, caption = undefined) => out.push({ label, value: `${ticks / 20} seconds`, ...(caption ? { cards: [{ icon: "time", value: `${ticks / 20} sec`, caption }] } : {}) });
+  const strong = (label, n, caption, name = "") => out.push({ label, value: `${name}${hearts(n)}`, color: "c", cards: [{ icon: "damage", value: hearts(n), caption }] });
   if (def.imbue) {
+    strong("Each hit", def.hit.damage, "each hit");
+    strong("Every 4th hit", def.burst.damage, "4th hit", `${def.burst.name}, `);
     time("Lasts", IMBUE_TICKS, "lasts");
-    time("Refills in", REFILL_TICKS, "refill");
-    time("Near amethyst", REFILL_TICKS / AMETHYST_MULT, "amethyst");
+    time("Refills in", REFILL_TICKS);
+    time("Near amethyst", REFILL_TICKS / AMETHYST_MULT);
   }
   if (def.singleUse) out.push({ label: "Uses", value: "1" });
   return out;

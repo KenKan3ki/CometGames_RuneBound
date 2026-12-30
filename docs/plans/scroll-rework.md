@@ -1,6 +1,6 @@
 # The scroll rework: main and sub scrolls, four kinds, new weapons, new pictures
 
-Design talk with John on December 29, 2026. **All three zips are built** ("Yes, go ahead", December 29). What's in each zip is at the bottom. The four kinds are in 0.53.0, main and sub scrolls for the Mage in 0.54.0, the new weapons with Hold and the new scrolls in 0.55.0. [notes/0.53.0.md](../notes/0.53.0.md), [notes/0.54.0.md](../notes/0.54.0.md) and [notes/0.55.0.md](../notes/0.55.0.md) say how they work and are right where they differ from this page. Left: main and sub scrolls for the other nine classes.
+Design talk with John on December 29, 2026. **All three zips are built** ("Yes, go ahead", December 29). What's in each zip is at the bottom. The four kinds are in 0.53.0, main and sub scrolls for the Mage in 0.54.0, the new weapons with Hold and the new scrolls in 0.55.0. [notes/0.53.0.md](../notes/0.53.0.md), [notes/0.54.0.md](../notes/0.54.0.md) and [notes/0.55.0.md](../notes/0.55.0.md) say how they work and are right where they differ from this page. Left: main and sub scrolls for the other nine classes, being built since December 30.
 
 How to read it:
 - **[John]** he decided it. His words are in quotes.
@@ -50,7 +50,7 @@ Example, a Mage's right-click, before the wand's 10% discount:
 - **[John]** At most four scrolls on a button, one main and three subs ("All good", to six points on December 29).
 - **[John]** Classes with a small bar, like the Fighter's 4 actions, pay for a sub with a slightly slower refill, not a whole action, the way their runes already do ("All good").
 - **[idea]** The On Hit rune makes the next sub full strength when the main one hits. Built that way.
-- **[John]** The Mage gets it first, so he can feel it before the other nine ("Yes, go ahead"). Built in 0.54.0. **The other nine wait until he has played a Mage and likes it.** For them it's `subs: true` in engine/classes.js, and a look at every scroll as a sub.
+- **[John]** The Mage gets it first, so he can feel it before the other nine ("Yes, go ahead"). Built in 0.54.0. He played one on December 30: "The mage spells feel alot better yes". **So the other nine get it too:** "You can start on all the other classes too". For them it's `subs: true` in engine/classes.js, and a look at every scroll as a sub.
 
 ## The four kinds (built, 0.53.0)
 

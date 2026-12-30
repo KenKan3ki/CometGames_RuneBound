@@ -54,12 +54,19 @@ const g = G.gearAt(p, "hand"); g.data.seals[0] = "fire_seal"; G.saveGear(p, { pa
 C.setClass(p, "fighter");
 ok(I.tryImbue(p) && I.imbuedElement(p) === "fire", "a full Fire Seal: look up + right-click imbues fire");
 ok(I.chargeOf(p, G.gearAt(p, "hand").id) < 1, "the seal is empty after use");
-await run(200);
-ok(!I.imbuedElement(p), "the imbue ends after 10 seconds");
+await run(390);
+ok(I.imbuedElement(p) === "fire" && I.chargeOf(p, G.gearAt(p, "hand").id) < 1, "it lasts, and doesn't refill yet");
+await run(12);
+ok(!I.imbuedElement(p), "the imbue ends after 20 seconds");
 bar = []; I.tryImbue(p);
-ok(bar.some((t) => t.includes("% full")) && !I.imbuedElement(p), "an empty seal says how full it is and does nothing");
-await run(1100);
-ok(I.chargeOf(p, G.gearAt(p, "hand").id) >= 100, "it refills in 60 seconds");
+ok(!bar.length && !I.imbuedElement(p), "an empty seal does nothing, and shows no text");
+await run(1180);
+ok(I.chargeOf(p, G.gearAt(p, "hand").id) < 100, "not full yet after 59 seconds");
+await run(20);
+ok(I.chargeOf(p, G.gearAt(p, "hand").id) >= 100, "it refills in 60 seconds once it's over");
+// 0.60.0, two small bugs of the audit: a clock set back, and the list of reactions
+{ const id = G.gearAt(p, "hand").id, was = props["mcrpg:imbue"]; props["mcrpg:imbue"] = JSON.stringify({ [id]: { c: 0, t: system.currentTick + 90000 } }); ok(I.chargeOf(p, id) === 100, "a world clock set back: the seal is full, not stuck"); props["mcrpg:imbue"] = was; }
+{ const { cooldown } = E.__test; for (let k = 0; k < 400; k++) cooldown.set(`old${k}`, system.currentTick - 50); ctx().apply(a, { damage: 1 }, undefined, "water"); await run(12); ctx().apply(a, { damage: 1 }, undefined, "storm"); ok(cooldown.size < 5, `mobs that reacted long ago are forgotten (${cooldown.size} left)`); }
 // One imbue seal per item, only on the hand item
 const s0 = B.newState("table"); s0.ref = { part: "hand", typeId: "minecraft:diamond_sword" };
 inv[0] = new ItemStack("minecraft:diamond_sword");

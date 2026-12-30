@@ -104,8 +104,9 @@ for (const [id, el] of [["venom", "poison"], ["bramble", "nature"]]) {
   tryImbue(p); await run(1); ok(st(p).imbue.el === el && p.msgs.some((t) => /poison|thorns/.test(t)), `${id}: look up + right-click starts it`);
   await swing(m); const f = m.fx.poison ?? m.fx.slowness; ok(id === "venom" ? f?.typeId === "poison" && f.amplifier === 0 && f.duration === 60 : f?.typeId === "slowness" && f.duration === 20 && f.amplifier >= 6, `${id}: ${f?.typeId} ${f?.duration} ticks`);
   ok(marksOf(m).has(id === "venom" ? "poisoned" : "rooted"), `${id}: and its mark is on the mob, for the ${id === "venom" ? "Blast" : "Wildfire"}`);
-  await run(220); delete m.fx.poison; delete m.fx.slowness; await swing(m); ok(!m.fx.poison && !m.fx.slowness, `${id}: over after 10 seconds`);
+  await run(480); delete m.fx.poison; delete m.fx.slowness; await swing(m); ok(!m.fx.poison && !m.fx.slowness, `${id}: over after 20 seconds`);
 }
+await run(60);   // the last toxic cloud is over before the next world
 { await start("fighter", { weapon: ["venom"] }); const m = mob(); tryImbue(p); let bites = 0; m.getEffect = function (n) { const f = this.fx[n]; if (!f || f.until <= system.currentTick) return undefined; return { ...f, duration: f.until - system.currentTick }; };
   const tick = () => { const f = m.getEffect("poison"); if (f && f.duration % 25 === 0) bites++; }; for (let k = 0; k < 8; k++) { world.__hit({ damagingEntity: p, hitEntity: m }); m.applyDamage(3, { cause: "entityAttack", damagingEntity: p }); await run(10, tick); } ok(bites >= 3, `Venom: quick hits don't keep the poison from biting (${bites} bites in 4 seconds)`); }
 { await start("fighter", { weapon: ["bramble"], chest: undefined }); const g = G.gearAt(p, "hand"); const E = await import("./s/engine/gear_edit.js"); ok(fitsGear(get("bramble"), { part: "hand", typeId: "minecraft:iron_sword" }) && !fitsGear(get("bramble"), { part: "chest", typeId: "x" }), "imbue seals only go on weapons"); }
@@ -113,6 +114,7 @@ for (const id of ["momentum", "first_blood", "pin", "toll", "huntsman"]) ok(!fit
 for (const id of ["soft_landing", "barbed", "evergreen"]) ok(fitsGear(get(id), { part: "feet" }) && !fitsGear(get(id), { part: "hand" }), `${id} goes on armor only`);
 for (const id of ["everlast", "gleaner"]) ok(fitsGear(get(id), { part: "feet" }) && fitsGear(get(id), { part: "hand" }), `${id} goes on both`);
 // ---- armor
+await run(60);
 await start("fighter", { chest: ["soft_landing"], feet: ["soft_landing"] }); p.applyDamage(8, { cause: "fall" }); await run(6); ok(p.hp === 16, `Soft Landing on two pieces: a fall for 8 takes 4 (${20 - p.hp})`);
 p.hp = 20; await run(12); p.applyDamage(8, { cause: "entityAttack", damagingEntity: mob() }); await run(2); ok(p.hp === 12, "a mob's hit still takes 8");
 { p.hp = 20; await run(12); st(p).soft = { until: system.currentTick + 50, ctx: (await import("./s/engine/api.js")).makeCtx(p, "other", {}) }; p.applyDamage(8, { cause: "fall" }); await run(6); ok(p.hp === 20, `with a skill that gives a fall back, never more than it took (${p.hp})`);

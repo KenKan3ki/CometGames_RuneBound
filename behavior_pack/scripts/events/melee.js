@@ -8,13 +8,12 @@ import { bonusOf } from "../engine/armor_sets.js";
 import { addCombo, classOf, comboText, isTaunted, onHitMob } from "../engine/classes.js";
 import { noteHit } from "../engine/hits.js";
 import { hitNow } from "../engine/moments.js";
-import { activeImbue } from "../engine/imbue.js";
+import { imbueHit, imbueTrail } from "../engine/imbue.js";
 import { hostile, jobXp } from "../engine/levels.js";
 import { notify } from "../engine/notify.js";
 import { mayHit } from "../engine/party.js";
 import { heldType, isPlayer } from "../engine/player.js";
 import { relicHit } from "../engine/relics.js";
-import { runSeals } from "../engine/seal_hooks.js";
 import { sealsAnswer } from "../engine/seals.js";
 import { st } from "../engine/state.js";
 
@@ -39,14 +38,19 @@ world.afterEvents.entityHitEntity.subscribe(({ damagingEntity: player, hitEntity
   if (classOf(player) === "rogue" && hitEntity?.isValid && isDagger(heldType(player))) rogueHit(player, hitEntity);
   if (hitEntity?.isValid && isHammer(heldType(player))) attempt("hammer hit", () => hammerHit(player, hitEntity));
   attempt("relic hit", () => relicHit(player, heldType(player), hitEntity));
-  const imbue = activeImbue(player);
-  if (imbue && hitEntity?.isValid) runSeals([imbue.seal], "onImbueHit", onHitCtx(player), hitEntity);
+  attempt("imbue seal", () => imbueHit(player, hitEntity, () => onHitCtx(player)));
   const due = s.nextHit.filter((h) => h.until >= now);
   s.nextHit = [];
   for (const h of due) attempt("next-hit effect", () => h.fn(hitEntity, h.ctx.sure()));
   hitNow(player, hitEntity);   // Poisoned Blade, Metronome
   sealsAnswer(player, "onHit", hitEntity);
   castAction(player, "hit_mob", { event: { mob: hitEntity } });
+});
+
+// ---- 0.60.0: a swing with an imbue seal on leaves a trail, also when it hits nothing (needs @minecraft/server 2.5.0)
+const NO_SWING = new Set(["Build", "DropItem", "Interact", "ThrowItem", "UseItem"]);
+world.afterEvents.playerSwingStart.subscribe(({ player, swingSource }) => {
+  if (!NO_SWING.has(swingSource)) attempt("imbue trail", () => imbueTrail(player, () => onHitCtx(player)));
 });
 
 // ---- 0.55.0: the hammer: a shove, and more damage the farther you fell (John: like the mace, "just add a cap to it"). A blow that lands breaks your fall.

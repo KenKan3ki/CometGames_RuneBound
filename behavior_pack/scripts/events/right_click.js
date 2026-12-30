@@ -62,6 +62,7 @@ world.afterEvents.itemUse.subscribe(({ source: player, itemStack }) => {
     if (player.isSneaking) openStatsScreen(player); else openBookScreen(player);
     return;
   }
+  if (lookingUp(player) && (isBow(itemStack.typeId) || isCrossbow(itemStack.typeId))) tryImbue(player, true);   // 0.60.0: the shot still goes off
   if (isBow(itemStack.typeId)) return;                                       // the Ranger's bow casts on overdraw (below)
   if (isCrossbow(itemStack.typeId)) return crossbowUse(player);
   if (justSentAway(player)) return;                                          // 0.20.0
@@ -77,6 +78,7 @@ world.afterEvents.itemUse.subscribe(({ source: player, itemStack }) => {
 // cancels it and spends nothing. Letting go before the threshold is a normal click and casts Right-click (or Crouch +
 // right-click) at once. Without a Hold skill, right-click casts on the press and once per round while held.
 world.afterEvents.itemStartUse.subscribe(({ source: player, itemStack }) => {
+  if (isPlayer(player) && lookingUp(player) && (isBow(itemStack?.typeId) || isCrossbow(itemStack?.typeId))) tryImbue(player, true);
   if (isPlayer(player) && isBow(itemStack?.typeId)) return startDraw(player);
   if (isPlayer(player) && isCrossbow(itemStack?.typeId)) return startLoad(player);
   if (!isPlayer(player) || !canHold(itemStack?.typeId)) return;

@@ -8,6 +8,7 @@ import { weatherNow } from "../engine/charges.js";
 import { openFirstStart } from "../engine/class_screen.js";
 import { classOf, hasStarted } from "../engine/classes.js";
 import { forgetHud } from "../engine/hud.js";
+import { imbueKill } from "../engine/imbue.js";
 import { dropSigils, growMob, onKill as killXp } from "../engine/levels.js";
 import { diedNow, killedNow, playerBack, playerFell } from "../engine/moments.js";
 import { isRisen, onMobDeath, ownerOfRisen } from "../engine/necro.js";
@@ -60,6 +61,7 @@ world.afterEvents.entityDie.subscribe(({ deadEntity, damageSource }) => {
     killedNow(killer, loc);   // Endless Fury
     castAction(killer, "kill", { event: { loc, typeId: deadEntity.typeId } });
   }
+  if (mob && credit?.isValid) attempt("imbue kill", () => imbueKill(credit, deadEntity));   // 0.60.0
   if (mob && credit?.isValid) sealsAnswer(credit, "onKill", deadEntity);   // yours, and your minions' and risen's
   attempt("summon scroll", () => dropSummonScroll(deadEntity));
   if (killer) dropCrystal(deadEntity);
