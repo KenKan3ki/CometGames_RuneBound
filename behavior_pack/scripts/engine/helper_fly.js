@@ -25,7 +25,6 @@ export const FLY = {
   lost: 20, hidden: 60,    // farther from you than this, or behind something that hides you this long (you went into a house): it comes to you at once
   drop: [0.09, 0.1],       // how much the hawk's speed may change in a tick when it dives
   perch: 7,                // one that landed stays down while you're this near
-  walk: 0.055, leap: 5,    // its walk; ticks it crouches before it jumps into the air
 };
 const deg = (v) => Math.atan2(-v.x, v.z) * 180 / Math.PI;
 const wrap = (a) => ((a + 540) % 360 + 360) % 360 - 180;
@@ -116,7 +115,10 @@ export function escort(f, now) {
       const seen = clear(e.dimension, me.center, V.up(home, 1.5)); f.via = seen ? undefined : trail.findLast((x) => fits(e, me, x)) ?? trail.findLast((x) => clear(e.dimension, me.center, x));
       f.hid = seen ? 0 : (f.hid ?? 0) + (f.via && V.dist(f.via, me.center) > 0.8 ? 1.5 : 5);   // on its way it gets 10 seconds, else 3
     }
-    if (V.dist(me.center, home) > FLY.lost || f.hid > FLY.hidden) return come(f, room(e, V.up(home, 1.5), me, spot, FLY.near + me.extent.x) ? spot(...f.fit) : V.up(home, 1));   // 1 and not 2: a mine is 2 high
+    if (V.dist(me.center, home) > FLY.lost || f.hid > FLY.hidden) {
+      const fit = room(e, V.up(home, 1.5), me, spot, FLY.near + me.extent.x), at = fit ? spot(...fit) : V.up(home, me.extent.y + 0.6);
+      if (fit || holds(e, at, me)) return come(f, at);   // else it's too big for where you are (a mine): it waits outside
+    }
   }
   if (p && f.via && f.up !== false) { glide(f, f.via, k.speed * FLY.hurry, now, 0.2); if (Math.hypot(f.v.x, f.v.z) > 0.08) turnTo(f, deg(f.v), FLY.curve); return; }
   if (k.lands && perch(f, home, now)) return;
@@ -128,9 +130,13 @@ export function escort(f, now) {
 }
 /** Can it fly straight there, wings and all? */
 function fits(e, me, to) { const s = V.scale(V.rotY(V.flat(V.sub(to, me.center)), 90), me.extent.x); return clear(e.dimension, V.add(me.center, s), V.add(to, s)) && clear(e.dimension, V.sub(me.center, s), V.sub(to, s)); }
+/** Is there room for all of its body, with its middle here? */
+const holds = (e, at, { extent: x }) => [[x.x, 0, 0], [0, 0, x.z], [0, x.y, 0]].every(([a, b, c]) => {   // right across and back: clear() says yes to anything under half a block
+  const p = V.add(at, { x: a, y: b, z: c }), q = V.sub(at, { x: a, y: b, z: c }); return clear(e.dimension, p, q) && clear(e.dimension, q, p);
+});
 /** How far from you and how high there's room for it: closer and lower in a cave or a house. */
 function room(e, head, me, spot, r) {
-  for (const [far, h] of [[r, FLY.up], [r, 0.8], [1.2, FLY.up], [1.2, 0.8]]) { const at = spot(far, h); try { if (clear(e.dimension, head, at) && clear(e.dimension, at, V.up(at, me.extent.y + 0.3))) return [far, h]; } catch { return undefined; } }
+  for (const [far, h] of [[r, FLY.up], [r, 0.8], [1.2, FLY.up], [1.2, 0.8]]) { const at = spot(far, h); try { if (clear(e.dimension, head, at) && holds(e, at, me)) return [far, h]; } catch { return undefined; } }
   return undefined;
 }
 /** To you at once. */
@@ -150,23 +156,24 @@ function pose(f, n) { if (f.kind.fly.walks && f.pose !== n) { f.pose = n; f.e.se
 export const held = (e) => !!e.getProperty("mcrpg:sits") || !!e.getComponent("minecraft:leashable")?.isLeashed || !!e.getComponent("minecraft:riding");
 /** True: it's down or on its way down, and flying is over for this tick. stay: on standby. */
 export function perch(f, home, now, stay = false) {
-  const { e, kind: { fly: k } } = f, l = e.location, sit = stay || held(e), away = Math.hypot(l.x - home.x, l.z - home.z), high = Math.abs(l.y - home.y);
+  const { e, kind: { fly: k } } = f, l = e.location, near = FLY.perch + wide(e), sit = stay || held(e), away = Math.hypot(l.x - home.x, l.z - home.z), high = Math.abs(l.y - home.y);
   if (f.up === undefined) wing(f, !e.isOnGround);
   if (!f.up) {
-    if (sit || (away < FLY.perch && high < 5 && !f.leap)) { if (k.walks && !sit) stroll(f, home, now); return true; }
+    if (sit || (away < near && high < 5 && !f.leap)) { if (k.walks && !sit) stroll(f, home, now); return true; }
     if (k.walks) {   // a crouch, and then a jump into the air
-      if (!f.leap) { f.leap = now + FLY.leap; pose(f, POSE.leap); }
+      if (!f.leap) { f.leap = now + k.leap; pose(f, POSE.leap); }
       if (now < f.leap) return true;
-      try { e.dimension.playSound("mob.phantom.flap", l, { volume: 0.5, pitch: 1.5 }); } catch { /* unloaded */ }
+      try { e.dimension.playSound(k.flap[0], l, { volume: k.flap[1], pitch: k.flap[2] }); } catch { /* unloaded */ }
       wing(f, true); e.applyImpulse({ x: 0, y: 0.3, z: 0 }); return true;
     }
     wing(f, true);
   }
   const you = f.home && V.dist(f.home, home) > 1.5; if (!f.home || you) { f.home = { ...home }; f.quiet = now; }
-  if (!sit && (away > FLY.perch || now - f.quiet < 40)) { f.land = undefined; pose(f, POSE.air); return false; }   // you're on the move
+  if (!sit && (away > near || now - f.quiet < 40)) { f.land = undefined; pose(f, POSE.air); return false; }   // you're on the move
   if (e.isOnGround) { wing(f, false); return true; }
   if (!f.land || now % 20 === 0) {
-    const a = f.slot * Math.PI / 180, r = sit ? 0 : Math.min(1.8, f.fit[0]), x = sit ? l.x : home.x - Math.sin(a) * r, z = sit ? l.z : home.z + Math.cos(a) * r;
+    const a = (f.slot ?? 0) * Math.PI / 180, r = Math.min(1.8 + wide(e), f.fit?.[0] ?? 0), beside = { x: home.x - Math.sin(a) * r, y: home.y + 0.8, z: home.z + Math.cos(a) * r };
+    const { x, z } = sit || !clear(e.dimension, V.up(home, 1.2), beside) ? l : beside;   // on standby (it may never have followed you yet), or no room beside you: where it is
     f.land = floorAt(e.dimension, x, Math.max(l.y, home.y + 1) + 0.3, z, 24);   // shortcut: a slab counts as a whole block, it drops the last half by itself
   }
   if (!f.land) { pose(f, POSE.air); return false; }
@@ -181,11 +188,14 @@ function floorAt(dimension, x, y, z, far) {
   const under = dimension.getBlockFromRay({ x, y, z }, { x: 0, y: -1, z: 0 }, { includePassableBlocks: false, includeLiquidBlocks: true, maxDistance: far });
   return under && !under.block.isLiquid ? { x, y: under.block.location.y + 1, z } : undefined;
 }
-/** On the ground beside you: it stands and looks about, and every few seconds walks a bit. When you're farther than 3 blocks it comes after you. */
+/** How much more room than the raven it needs from you. */
+const wide = (e) => Math.max(0, bodyOf(e).extent.x - 0.4) * 3;
+/** On the ground beside you: it stands and looks about, and every few seconds walks a bit. When you're farther than 3 blocks it comes after you (a big one: 4). */
 function stroll(f, home, now) {
-  const { e } = f, l = e.location, s = (f.stroll ??= { at: now + 40 }), v = e.getVelocity(), far = Math.hypot(home.x - l.x, home.z - l.z) > 3.2;
+  const { e } = f, l = e.location, s = (f.stroll ??= { at: now + 40 }), v = e.getVelocity(), more = wide(e), far = Math.hypot(home.x - l.x, home.z - l.z) > 3.2 + more;
   if (!s.to && (now >= s.at || (far && now >= s.at - 60))) {
-    const a = far ? Math.atan2(l.x - home.x, l.z - home.z) + Math.random() - 0.5 : Math.random() * Math.PI * 2, r = 1.4 + Math.random() * 1.2, to = floorAt(e.dimension, home.x + Math.sin(a) * r, l.y + 1.4, home.z + Math.cos(a) * r, 2.6);
+    const a = Math.atan2(l.x - home.x, l.z - home.z) + (Math.random() - 0.5) * (far ? 1 : 2.4), r = 1.4 + more + Math.random() * 1.2, to = floorAt(e.dimension, home.x + Math.sin(a) * r, l.y + 1.4, home.z + Math.cos(a) * r, 2.6);
+    // a bit farther round you, never through you
     if (to && clear(e.dimension, V.up(l, 0.6), V.up(to, 0.6))) Object.assign(s, { to, end: now + 120 }); else s.at = now + 20 + (far ? 60 : 0);   // no way there: another try in a second
   }
   if (!s.to) return;
@@ -193,6 +203,6 @@ function stroll(f, home, now) {
   if (d < 0.2 || now > s.end) { f.stroll = { at: now + 60 + Math.random() * 120 }; return; }
   turnTo(f, way, 10);
   if (!e.isOnGround || Math.abs(wrap(way - f.yaw)) > 50) return;
-  const w = Math.min(FLY.walk, d * 0.3);
+  const w = Math.min(f.kind.fly.walk, d * 0.3);
   e.applyImpulse({ x: dx / d * w - v.x, y: s.to.y > l.y + 0.3 && d < 1.2 ? 0.36 : 0, z: dz / d * w - v.z });   // a step up: it hops
 }

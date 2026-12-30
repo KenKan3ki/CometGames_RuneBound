@@ -7,7 +7,7 @@ import glob, json, re, sys
 SRC = sys.argv[1]
 B = "minecraft:behavior."; NEAR = B + "nearest_attackable_target"; PREY = "mcrpg_prey"
 FLY = {"mcrpg:storm_raven", "mcrpg:wisp", "mcrpg:frost_sprite", "mcrpg:spirit_dragon", "mcrpg:hawk"}; MANTA = "mcrpg:sky_manta"
-LANDS = {"mcrpg:storm_raven"}   # 0.68.0: comes down, walks and takes off (helper_fly.js perch); its clips: art_scripts/flying
+LANDS = {"mcrpg:storm_raven", "mcrpg:spirit_dragon"}   # 0.68.0: comes down, walks and takes off (helper_fly.js perch); its clips: art_scripts/flying
 WALK = {"mcrpg:spirit_wolf", "mcrpg:stone_golem", "mcrpg:thorn_guardian", "mcrpg:bog_toad", "mcrpg:crystal_beetle", "mcrpg:ancient_treant"}
 BOLTS = {"mcrpg:wisp_bolt", "mcrpg:ember_bolt", "mcrpg:frost_shard", "mcrpg:rune_bolt"}
 STILL = {"minecraft:movement": {"value": 0}}
