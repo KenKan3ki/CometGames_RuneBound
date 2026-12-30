@@ -30,12 +30,12 @@ function flyer(id, at = { x: 2, y: 64, z: 0 }) {
 const free = (e, l) => { const w = e.box.w / 2 - 0.01; for (const x of [-w, w]) for (const z of [-w, w]) for (let y = 0.01; y <= e.box.h; y += Math.min(0.45, e.box.h - 0.02)) if (solid(l.x + x, l.y + y, l.z + z)) return false; return true; };
 function carry(e) {
   if (!e.isValid || e.dead) return; const was = e.moved ?? { x: 0, y: 0, z: 0 }, from = { ...e.location };
-  if (!e.up) e.mv = { x: 0, y: Math.max(-1, e.mv.y - 0.08), z: 0 };
+  if (!e.up) e.mv = { x: e.mv.x, y: Math.max(-1, e.mv.y - 0.08), z: e.mv.z };
   e.isOnGround = false;
   for (const k of ["x", "y", "z"]) { const l = { ...e.location, [k]: e.location[k] + e.mv[k] }; if (free(e, l) || !free(e, e.location)) e.location = l; else { if (k === "y" && e.mv.y <= 0) { e.isOnGround = true; if (!free(e, { ...e.location, y: e.location.y - 0.02 })) e.location.y = Math.round(e.location.y * 100) / 100; } e.mv[k] = 0; } }
   e.moved = sub(e.location, from); if (e.up) e.jerk = Math.max(e.jerk, len(sub(e.moved, was)));
   const y = e.getRotation().y; if (e.yaw !== undefined) { const d = Math.abs(((y - e.yaw + 540) % 360 + 360) % 360 - 180); e.spin = Math.max(e.spin, d); } e.yaw = y;
-  e.mv = { x: e.mv.x * 0.91, y: e.mv.y * 0.91, z: e.mv.z * 0.91 };
+  const rub = e.isOnGround ? 0.546 : 0.91; e.mv = { x: e.mv.x * rub, y: e.mv.y * 0.91, z: e.mv.z * rub };   // the ground holds it back
 }
 const zombie = (n, x, z, o = {}) => dress(addMob(n, x, z, { max: 5000, type: "minecraft:zombie", families: ["monster"], ...o }), 0.6, 1.9), short = (id) => id.replace("mcrpg:", "");
 const away = (e, q = p) => Math.hypot(e.location.x - q.location.x, e.location.z - q.location.z), hit = (z) => z.applyDamage(1, { cause: "entityAttack", damagingEntity: p });
@@ -48,9 +48,9 @@ for (const id of FLYERS) {
   await scene(); { const e = flyer(id); await run(70, () => carry(e)); e.jerk = e.spin = 0; let most = 0; const walk = async (v, t) => run(t, () => { p.location = { ...p.location, z: p.location.z + v }; carry(e); most = Math.max(most, away(e)); });
     await walk(0.216, 160); ok(most < 9 && !e.tpd, `${n} keeps up while you walk (${most.toFixed(1)} blocks behind at most)`); await walk(0.28, 200); ok(most < 12, `${n} keeps up while you run (${most.toFixed(1)})`);
     await walk(0, 160); ok(away(e) < 5, `${n} is with you when you stop (${away(e).toFixed(1)})`); const l = { ...e.location }; let far = 0; await run(100, () => { carry(e); far = Math.max(far, len(sub(e.location, l))); });
-    ok(far < 0.8, `${n} stays calm while you stand (${far.toFixed(2)})`); if (id === HAWK) ok(e.isOnGround && !e.up, "the hawk has come down beside you"); else ok(e.location.y > 65 && e.location.y < 67.5, `${n} hangs in the air at ${(e.location.y - 64).toFixed(1)}`);
+    ok(far < (KINDS[id].fly.walks ? 6 : 0.8), `${n} stays calm while you stand (${far.toFixed(2)})`); if (KINDS[id].fly.lands) ok(e.isOnGround && !e.up, `${n} has come down beside you`); else ok(e.location.y > 65 && e.location.y < 67.5, `${n} hangs in the air at ${(e.location.y - 64).toFixed(1)}`);
     ok(e.jerk < 0.14 && e.spin <= FLY.turn + 0.01, `${n}: no jerk and no sudden turn (${e.jerk.toFixed(3)}, ${e.spin.toFixed(0)})`);
-    if (id !== HAWK) { p.getRotation = () => ({ x: 0, y: 77 }); await run(120, () => carry(e)); const to = Math.atan2(-(e.location.x - p.location.x), e.location.z - p.location.z) * 180 / Math.PI, off = Math.abs(((to - 77 + 540) % 360 + 360) % 360 - 180); ok(off > 40, `${n} keeps out of your eyes (${off.toFixed(0)} degrees beside where you look)`); }
+    if (!KINDS[id].fly.lands) { p.getRotation = () => ({ x: 0, y: 77 }); await run(120, () => carry(e)); const to = Math.atan2(-(e.location.x - p.location.x), e.location.z - p.location.z) * 180 / Math.PI, off = Math.abs(((to - 77 + 540) % 360 + 360) % 360 - 180); ok(off > 40, `${n} keeps out of your eyes (${off.toFixed(0)} degrees beside where you look)`); }
     p.location = { x: 60, y: 64, z: 0 }; await run(3, () => carry(e)); ok(away(e) < 6, `${n} comes along when you're suddenly far away (${away(e).toFixed(1)})`);
     p.dimension = { ...W.dim, id: "nether" }; const at = { ...e.location }; await run(60, () => carry(e)); ok(e.isValid && len(sub(e.location, at)) < 4, `${n}: you went to the Nether, it waits`); p.dimension = W.dim; }
   // a low cave: two blocks high, and a house
@@ -70,7 +70,7 @@ for (const id of FLYERS) {
 // two at one enemy keep apart
 for (const id of ["mcrpg:storm_raven", "mcrpg:wisp"]) { await scene(); const a = flyer(id, { x: 1, y: 64, z: 1 }), b = flyer(id, { x: 1.1, y: 64, z: 1 }), z = zombie("z", 0, 8); await run(120, () => { carry(a); carry(b); }); let inside = 0; await run(200, () => { carry(a); carry(b); if (away(a, b) < 0.3 && Math.abs(a.location.y - b.location.y) < 0.3) inside++; }); ok(inside < 30 && z.hp < z.max, `two of ${short(id)} at one enemy: inside each other for ${inside} of 200 ticks`); }
 // standby, the manta's rider, the hawk that sits
-await scene(); { const e = flyer("mcrpg:storm_raven"); await run(100, () => carry(e)); O.setOrder(p, "standby", [e]); await run(5); const n = e.pushed, l = { ...e.location }; p.location = { x: 0, y: 64, z: 12 }; await run(60, () => carry(e)); ok(e.pushed === n && len(sub(e.location, l)) < 1.5, "on standby nobody pushes it"); }
+await scene(); { const e = flyer("mcrpg:spirit_dragon"); await run(100, () => carry(e)); O.setOrder(p, "standby", [e]); await run(5); const n = e.pushed, l = { ...e.location }; p.location = { x: 0, y: 64, z: 12 }; await run(60, () => carry(e)); ok(e.pushed === n && len(sub(e.location, l)) < 1.5, "on standby nobody pushes it"); }
 await scene(); { const e = flyer(MANTA); await run(100, () => carry(e)); const riders = [p], c = e.getComponent.bind(e); e.getComponent = (n) => (n === "minecraft:rideable" ? { getRiders: () => riders } : c(n)); await run(2); const n = e.pushed; await run(60, () => carry(e)); ok(e.pushed === n, "with you on its back the script leaves the manta alone"); riders.length = 0; await run(40, () => carry(e)); ok(e.pushed > n, "and flies it again when you got off"); }
 await scene(); { const e = flyer(HAWK); await run(100, () => carry(e)); e.setProperty("mcrpg:sits", true); const z = zombie("z", 0, 4); hit(z); p.location = { x: 0, y: 64, z: 18 }; const n = e.pushed; await run(100, () => { hit(z); carry(e); }); ok(e.pushed === n && !e.getProperty("mcrpg:hunt") && e.isOnGround, "a hawk that sits stays, and leaves your enemy alone"); z.isValid = false; e.setProperty("mcrpg:sits", false); await run(160, () => carry(e)); ok(away(e) < 6, `told to stand up it comes (${away(e).toFixed(1)})`); }
 // what John's other Claude session found in its review, Dec 30
@@ -102,5 +102,13 @@ for (const [id, bolt] of [["mcrpg:wisp", "mcrpg:wisp_bolt"], ["mcrpg:ember_imp",
   shots.length = 0; await scene({ blocks: (x, y, z) => z === 5 && y < 90 }); watch(); { const e = dress(S.summon(p, id, { x: 1, y: 64, z: 1 }), 0.6, 1.2), z = zombie("z", 1, 8); hit(z); await run(200, () => hit(z)); ok(!shots.length && e.isValid, `${n} doesn't shoot at one behind a wall (${shots.length})`); }
   shots.length = 0; let wall = false; await scene({ blocks: (x, y, z) => wall && z === 5 }); watch(); { dress(S.summon(p, id, { x: 1, y: 64, z: 1 }), 0.6, 1.2); const z = zombie("z", 1, 9); await run(150, () => { if (shots.length) wall = true; }); const h = heard.length; await run(40); ok(shots.length && shots.every((s) => !s.e.isValid) && !shots.some((s) => s.e.dead) && z.hp === z.max && heard.length === h, `${n}: a block in the way ends its shot without a sound (${shots.length}, ${z.max - z.hp})`); }
 }
+// those that walk: down beside you, a stroll now and then, after you when you wander off, a crouch before the jump, and on standby they come down and wait
+for (const id of FLYERS.filter((x) => KINDS[x].fly.walks)) { const n = short(id); await scene(); const e = flyer(id), seen = []; let steps = 0, was = { ...e.location };
+  const watch = (t, step) => run(t, (i) => { step?.(i); carry(e); const s = e.getProperty("mcrpg:pose") ?? 0; if (seen.at(-1) !== s) seen.push(s); if (s === 2) steps += Math.hypot(e.location.x - was.x, e.location.z - was.z); was = { ...e.location }; });
+  await watch(900); ok(seen.join() === "0,1,2" && steps > 2 && away(e) < 4, `${n} lands beside you and strolls about (${seen}, ${steps.toFixed(1)} blocks)`);
+  await watch(300, (i) => { if (i < 33) p.location = { ...p.location, z: p.location.z + 0.15 }; }); ok(seen.length === 3 && away(e) < 4, `${n} walks after you when you go a few steps (${away(e).toFixed(1)})`);
+  await watch(80, () => { p.location = { ...p.location, z: p.location.z + 0.28 }; }); ok(seen.join() === "0,1,2,3,0" && e.location.y > 65, `${n} crouches, jumps and flies when you leave (${seen})`);
+  O.setOrder(p, "standby", [e]); await watch(160); const l = { ...e.location }; ok(e.isOnGround && seen.at(-1) === 2, `${n} comes down on standby`); p.location = { ...p.location, z: p.location.z + 15 }; await watch(200); ok(len(sub(e.location, l)) < 0.1, `${n} waits there`);
+  O.setOrder(p, "sight", [e]); await watch(200); ok(away(e) < 5, `${n} comes when you call it back (${away(e).toFixed(1)})`); }
 const l = problems(); ok(!l.length, `nothing here that Minecraft would refuse: ${l.slice(0, 5).join(" | ")}`);
 console.log(`${good} checks passed, ${bad} FAILED`); process.exit(bad ? 1 : 0);

@@ -59,7 +59,7 @@ for (const id of IDS) for (const party of [false, true]) {
     ok(e.groups.filter((g) => /:o_/.test(g)).length === (o === "standby" ? 0 : 1) && "minecraft:is_tamed" in e.all(), `${n}, ${o}: one mode at a time (${e.groups})`);
     if (RISEN(id)) ok(e.all()["minecraft:timer"]?.time_down_event.event === "mcrpg:crumble", `${n}, ${o}: its 60 seconds go on`);
   }
-  const told = () => e.told.filter((x) => !/engage|cease/.test(x)).length, k = told(); await run(100); ok(told() === k, `${n}: told once, not every second`);
+  const told = () => e.told.filter((x) => !/engage|cease|take_off|land/.test(x)).length, k = told(); await run(100); ok(told() === k, `${n}: told once, not every second`);
 }
 // an interaction in each file: empty hand = away, crouch with something = mode, nothing else
 for (const id of IDS) { const it = FILES[id].components["minecraft:interact"].interactions; ok(it.length === 2 && it[0].on_interact.event === "mcrpg:send_away" && it[1].on_interact.event === "mcrpg:orders" && it.every((x) => FILES[id].events[x.on_interact.event]), `${id}: its two buttons`); }

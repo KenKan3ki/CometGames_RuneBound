@@ -7,6 +7,7 @@ import glob, json, re, sys
 SRC = sys.argv[1]
 B = "minecraft:behavior."; NEAR = B + "nearest_attackable_target"; PREY = "mcrpg_prey"
 FLY = {"mcrpg:storm_raven", "mcrpg:wisp", "mcrpg:frost_sprite", "mcrpg:spirit_dragon", "mcrpg:hawk"}; MANTA = "mcrpg:sky_manta"
+LANDS = {"mcrpg:storm_raven"}   # 0.68.0: comes down, walks and takes off (helper_fly.js perch); its clips: art_scripts/flying
 WALK = {"mcrpg:spirit_wolf", "mcrpg:stone_golem", "mcrpg:thorn_guardian", "mcrpg:bog_toad", "mcrpg:crystal_beetle", "mcrpg:ancient_treant"}
 BOLTS = {"mcrpg:wisp_bolt", "mcrpg:ember_bolt", "mcrpg:frost_shard", "mcrpg:rune_bolt"}
 STILL = {"minecraft:movement": {"value": 0}}
@@ -66,6 +67,11 @@ for p in sorted(glob.glob(f"{SRC}/behavior_pack/entities/*.json")):
         if fly:
             for k in WINGS + LOOKS: c.pop(k, None); g["mcrpg:bound"].pop(k, None); g["mcrpg:arriving"].pop(k, None); g["mcrpg:waiting"].pop(k, None)
             c.update({**STILL, **LEGS}); g["mcrpg:moving"] = STILL
+        if id in LANDS:   # gravity comes and goes with a group, as with the hawk
+            d["properties"]["mcrpg:pose"] = {"type": "int", "range": [0, 3], "default": 0, "client_sync": True}
+            c.pop("minecraft:physics", None); g["mcrpg:up"], g["mcrpg:down"] = {"minecraft:physics": {"has_gravity": False}}, {"minecraft:physics": {}}
+            ev["minecraft:entity_spawned"] = {"add": {"component_groups": ["mcrpg:arriving", "mcrpg:up"]}}
+            ev["mcrpg:take_off"], ev["mcrpg:land"] = swap(["mcrpg:down"], ["mcrpg:up"]), swap(["mcrpg:up"], ["mcrpg:down"])
         ev["mcrpg:engage"], ev["mcrpg:cease"] = swap([], ["mcrpg:fighting"]), swap(["mcrpg:fighting"], [])
         into = ev["mcrpg:arrived"]["add"]["component_groups"]; into[:] = [x for x in into if x != "mcrpg:fighting"]
         ev["mcrpg:wake"] = swap(["mcrpg:waiting"], ["mcrpg:moving"])

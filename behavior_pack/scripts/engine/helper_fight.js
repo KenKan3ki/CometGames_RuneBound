@@ -13,7 +13,7 @@ import { system, world } from "@minecraft/server";
 import * as V from "./vec.js";
 import { alive, bodyOf, isFriend, playerOf } from "./helper_aim.js";
 import { BOLTS, lineTo, shoot } from "./helper_bolts.js";
-import { escort, fight, held, wing } from "./helper_fly.js";
+import { escort, fight, held, perch, wing } from "./helper_fly.js";
 import { riderOf } from "./beasts.js";
 import { HAWK } from "./hawk.js";
 import { __test as rest, enemyInReach, foeOf, foesNear, land, modeOf, wants } from "./helper_hits.js";
@@ -26,7 +26,7 @@ const melee = (id, reach, hit, every, more) => ({ damage: HELPERS[id].hit, reach
 const shot = (bolt, charge, every, more) => ({ bolt, charge, every, sees: BOLTS[bolt].range - 2, ...more });
 /** reach: blocks between the two bodies; hit: ticks from the start of the swing to the blow in its clip; every: ticks from one attack to the next (longer than the clip);
  *  charge: ticks before a shot leaves; sees: how far it looks for an enemy; fly: blocks a tick, and for those that keep their distance how far (hold) and how high above it (up);
- *  dive: how high above its enemy it goes first. */
+ *  dive: how high above its enemy it goes first; lands: it comes down beside you; walks: it walks there, and has the clips for all of that. */
 export const KINDS = {
   "mcrpg:spirit_wolf": melee("mcrpg:spirit_wolf", 1.2, 4, 20),
   "mcrpg:stone_golem": melee("mcrpg:stone_golem", 2, 12, 26),
@@ -34,8 +34,8 @@ export const KINDS = {
   "mcrpg:bog_toad": melee("mcrpg:bog_toad", 1.8, 9, 26),
   "mcrpg:crystal_beetle": melee("mcrpg:crystal_beetle", 1.8, 10, 22),
   "mcrpg:ancient_treant": melee("mcrpg:ancient_treant", 2, 18, 34),
-  "mcrpg:storm_raven": melee("mcrpg:storm_raven", 1.6, 12, 27, { fly: { speed: 0.42 } }),
-  [HAWK]: melee(HAWK, 1.7, 8, 18, { fly: { speed: 0.5, dive: 4 }, sees: 20 }),
+  "mcrpg:storm_raven": melee("mcrpg:storm_raven", 1.6, 12, 27, { fly: { speed: 0.42, lands: true, walks: true } }),
+  [HAWK]: melee(HAWK, 1.7, 8, 18, { fly: { speed: 0.5, dive: 4, lands: true }, sees: 20 }),
   "mcrpg:wisp": shot("mcrpg:wisp_bolt", 14, 30, { fly: { speed: 0.3, hold: 5, up: 1.2 } }),
   "mcrpg:frost_sprite": shot("mcrpg:frost_shard", 14, 46, { fly: { speed: 0.3, hold: 5, up: 1.2 } }),
   "mcrpg:ember_imp": shot("mcrpg:ember_bolt", 18, 42),
@@ -86,7 +86,7 @@ function engage(f, foe) {
   f.foe = foe; tag(foe, true);
   if (f.on) return;
   f.on = true;
-  if (f.e.typeId === HAWK) wing(f, true); else tell(f.e, "mcrpg:engage");
+  if (f.kind.fly?.lands) wing(f, true); if (f.e.typeId !== HAWK) tell(f.e, "mcrpg:engage");
   if (!f.kind.risen) show(f.e, "hunt", true);
 }
 /** Nobody left: it lets go at once. */
@@ -159,8 +159,8 @@ function tick() {
       if (f.foe && !fair(f.e, f.foe)) cease(f);
       if ((now + i) % LOOK === 0) { const foe = !f.kind.sees || now < (f.blind ?? 0) || (f.e.typeId === HAWK && held(f.e)) ? undefined : pick(f, now); if (foe) engage(f, foe); else cease(f); }
       if (f.kind.fly && f.on !== undefined) {   // once it has looked round for the first time
-        if (modeOf(f.e) === "standby" || (!f.kind.sees && riderOf(f.e))) f.v = undefined;
-        else if (f.foe) fight(f, now); else escort(f, now);
+        if (modeOf(f.e) === "standby" || (!f.kind.sees && riderOf(f.e))) { if (!f.kind.fly.walks || !perch(f, f.wait ??= { ...f.e.location }, now, true)) f.v = undefined; }
+        else { f.wait = undefined; if (f.foe) fight(f, now); else escort(f, now); }
       }
       if (!f.foe || f.kind.risen) continue;
       if (f.kind.bolt) fire(f, now); else if (f.kind.hit) strike(f, now);

@@ -15,6 +15,15 @@
           "type": "bool",
           "default": false,
           "client_sync": true
+        },
+        "mcrpg:pose": {
+          "type": "int",
+          "range": [
+            0,
+            3
+          ],
+          "default": 0,
+          "client_sync": true
         }
       }
     },
@@ -591,6 +600,14 @@
         "minecraft:movement": {
           "value": 0
         }
+      },
+      "mcrpg:up": {
+        "minecraft:physics": {
+          "has_gravity": false
+        }
+      },
+      "mcrpg:down": {
+        "minecraft:physics": {}
       }
     },
     "components": {
@@ -613,9 +630,6 @@
         "value": 0
       },
       "minecraft:jump.static": {},
-      "minecraft:physics": {
-        "has_gravity": false
-      },
       "minecraft:pushable": {
         "is_pushable": true,
         "is_pushable_by_piston": true
@@ -734,7 +748,8 @@
       "minecraft:entity_spawned": {
         "add": {
           "component_groups": [
-            "mcrpg:arriving"
+            "mcrpg:arriving",
+            "mcrpg:up"
           ]
         }
       },
@@ -987,6 +1002,42 @@
             "remove": {
               "component_groups": [
                 "mcrpg:fighting"
+              ]
+            }
+          }
+        ]
+      },
+      "mcrpg:take_off": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "mcrpg:down"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "mcrpg:up"
+              ]
+            }
+          }
+        ]
+      },
+      "mcrpg:land": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "mcrpg:up"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "mcrpg:down"
               ]
             }
           }
