@@ -14,12 +14,21 @@ Up to date for version 0.48.0. This is the only backlog: every session reads and
 | Bosses | Lore and fights, to figure out soon | Say if the pitched story fits: five optional apprentice bosses before the level gates (levels 5 to 45), then the Runebinder after 50, called at an altar with an item from a biome |
 | Fishing | The seventh side skill | Try the fishing test pack in game and send a picture of its result page. Fishing stays off until then (0.30.0) |
 | Classes for his five sets | Not his ask, a suggestion: give Knight, Castle, Frost Warden, Atlas and Washi a class and a set bonus | Say if these fit: Knight for the Fighter, Castle for the Vanguard, Frost Warden for the Mage, Atlas for the Ranger, Washi for the Rogue |
+| Main and sub scrolls | "make the first spell of a “action” like right click be considered the “main” scroll and then every other scroll after be the “sub” scroll and change their behavior", so spells combo better and 8 slots on one action are worth filling. "Will need to discuss more". Today every scroll on a trigger goes off in order at full strength and full price; only runes care about the order (`engine/cast.js` runChain) | 1. Does a sub scroll cast a smaller version of itself, or change the main one, like a rune does? 2. Is it for every trigger, or only the ones you press? 3. Does each class need its own pairs, or one rule for all 300 scrolls? |
+| Price and strength by trigger | "maybe the price/the strength of the scroll should differ depending on where its put, like if it on “every hit”, it should cost little but be weaker but still be the same spell". Not there today: price and strength are the same on every trigger | It changes his "Any trigger" choice of Dec 24 (0.24.1), and `t_anytrigger.mjs` checks for the same price and damage. Say if it's for every scroll, and if only "Hit a mob" gets cheaper and weaker. Best settled together with main and sub scrolls |
 
 ## Next
 
 | Item | What John asked for |
 | --- | --- |
 | Fix the hawk | The Ranger's hawk doesn't get stronger with your level like the summons do, so it can lose to a zombie from level 11 (0.47.0) |
+| Hawk: a sitting pose | "Hawk doesnt have a sitting pose". It can be told to sit, but looks the same as when it stands (`perch` in `hawk.animation.json`). Goes well with Fix the hawk |
+| Hawk for every class | "Any class should have access to the hawk since if you tame it and switch, its still your pet and follows you anyways". It does follow and fight after a switch, but only a Ranger can tame one, and only a Ranger gets Focus, XP and its sure hits (`engine/hawk.js`, `helper_hits.js` watchHelpers). Goes with Fix the hawk: it then grows with the level of the class you play |
+| Vanguard: Resolve from being close | "being hit gives more and you passively regen some when being close", so nobody has to get hit on purpose. Today only hits fill it, 10 for each heart you lose, and it fades 10 seconds after a fight (`RESOURCES.resolve` in `engine/classes.js`) |
+| No "not enough mana" message | "make the mana bar glow or smt instead", for every class's bar. The messages are in `engine/cast.js` (pay, payRes) and `engine/songs.js`. The Mage's "press again to overcharge" is one of them |
+| Spells go off with no mob there | "those spells should activate regardless", with their sound and particles: "i dont want to limit the player in any way". 45 scrolls show "No mob in reach" or "Look at a mob", take their price and do nothing (Headbutt, Shadow Strike, Curse, Chain Lightning...). Five more wait for a poisoned or bleeding mob, two mobs, or a third hit. Ask him if a cast that hits nobody still costs its full price |
+| Move the warnings | "somewhere other than the middle of the screen like below the health,mana,exp card". They're a red box under the crosshair (`rb_warn` in `tools/hud/hud_card.py`). On touch, the news already sits under the card, so both need room there |
+| Summon count on the card | "For the summoner and necromancer, in the hp,mana,exp card, there should be how many summons x/x you have active." The Necromancer shows x/x: the limit is 3, or 4 from level 10. The Summoner has no limit in number (minions lock mana), so it shows only how many are active: "for the summoner, you can list how many summons are active at once in that case" (Dec 29) |
 
 ## Found in the audit (December 30, 2026)
 
