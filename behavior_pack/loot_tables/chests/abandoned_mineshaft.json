@@ -341,6 +341,20 @@
      "weight": 80
     }
    ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "item",
+     "name": "mcrpg:magpie_hook",
+     "weight": 12
+    },
+    {
+     "type": "empty",
+     "weight": 88
+    }
+   ]
   }
  ]
 }

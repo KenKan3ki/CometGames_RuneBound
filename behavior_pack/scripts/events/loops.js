@@ -15,6 +15,7 @@ import { sealProduct } from "../engine/mana.js";
 import { risenOf, tickNecro } from "../engine/necro.js";
 import { tickOrders } from "../engine/orders.js";
 import { notify, warn } from "../engine/notify.js";
+import { tickTrinkets } from "../engine/relics.js";
 import { sealsAnswer } from "../engine/seals.js";
 import { tickSongs } from "../engine/songs.js";
 import { st } from "../engine/state.js";
@@ -77,6 +78,7 @@ export function everySecond() {
     s.seals = sealsOf(gear);
     payJobXp(player);         // class-job XP from the last second
     tickImbue(player);
+    attempt("trinkets", () => tickTrinkets(player));   // 0.49.0: charges come back
     if (system.currentTick % 100 < 20) { try { checkExplore(player); } catch { /* ignore */ } }   // every 5 seconds: a new biome or structure
     tickResource(player, s.seals, classOf(player) === "mage" ? sealProduct(s.seals, "regenMult") : 1);
     sealsAnswer(player, "onTick");

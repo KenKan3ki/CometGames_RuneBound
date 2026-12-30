@@ -465,6 +465,20 @@
      "weight": 80
     }
    ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "item",
+     "name": "mcrpg:echo_bell",
+     "weight": 12
+    },
+    {
+     "type": "empty",
+     "weight": 88
+    }
+   ]
   }
  ]
 }

@@ -23,6 +23,7 @@ main.js only starts things. events/ = what the game tells us. engine/ = classes,
 - **Runes and seals:** 0.22.0 runes; 0.23.1 seals
 - **Summons and risen:** 0.14.0 four minions, Dunelatch; 0.20.0 13 risen, sending away; 0.20.1 Wisp, Spirit Wolf; 0.38.0 hitting; 0.43.0 modes; 0.46.1 fall damage; 0.47.0 numbers and growth; 0.48.0 John's six; 0.48.1 Sky Manta fix, mana back
 - **Armor and weapons:** 0.16.0 John's art, ten sets; 0.16.1 scythe size; 0.17.0 set bonuses; 0.18.0 Origami Armory; 0.19.1 John's own build, relics; 0.21.0 held models
+- **Trinkets:** 0.19.1 the first nine; 0.49.0 charges, six new ones, chests. The pouch and the ones still to come: plans/armor-scrolls-seals-trinkets-runes.md
 - **Book screens:** 0.14.1 old pipeline; 0.15.0 layouts; 0.15.1 spell texts; 0.20.2 the name Grimoire; 0.23.0 lore, stats screen; 0.24.1 Grimoire pages; 0.45.0 Arcane Table
 - **HUD:** 0.15.2 orbs; 0.24.0 character card; 0.25.0 spell row; 0.25.2 touch; 0.27.1 the row's place
 - **Food:** 0.29.0 Butcher Table, crops; 0.31.0 Kitchen Counter; 0.33.0, 0.34.0 meats; 0.35.0 49 meals; 0.36.0 one picture; 0.40.0 no cooking time; 0.43.1 log warnings

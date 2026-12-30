@@ -73,7 +73,7 @@ const WEAPON = { mage: Object.keys(CFG.WANDS), fighter: ["minecraft:iron_sword",
   ranger: ["minecraft:bow", "minecraft:crossbow"], rogue: ["mcrpg:dagger", "mcrpg:netherite_dagger", "mcrpg:umbral_chakram"], cleric: Object.keys(CFG.SCEPTRES), bard: Object.keys(CFG.INSTRUMENTS), summoner: Object.keys(CFG.STAVES), necromancer: Object.keys(CFG.SCYTHES) };
 const SETS = { fighter: "duelist", vanguard: "bulwark", barbarian: "berserker", rogue: "nightblade", ranger: "falconer", mage: "runecaster", cleric: "lightbearer", bard: "minstrel", summoner: "binder", necromancer: "gravecaller" };
 const PIECES = [["Head", "helmet"], ["Chest", "chestplate"], ["Legs", "leggings"], ["Feet", "boots"]];
-const TRINKETS = ["blood_chalice", "ember_lantern", "evoker_signet", "frostheart", "raven_feather", "star_compass", "storm_jar", "jack_bomb", "plague_vial"].map((x) => `mcrpg:${x}`);
+const TRINKETS = ["blood_chalice", "ember_lantern", "evoker_signet", "frostheart", "raven_feather", "star_compass", "storm_jar", "jack_bomb", "plague_vial", "tide_pearl", "magpie_hook", "echo_bell", "vine_hook", "ender_anchor", "saints_knucklebone"].map((x) => `mcrpg:${x}`);
 const fires = (type, extra) => fire(`after.${type}`, extra);
 
 function arm(p, cls, round) {

@@ -9,7 +9,7 @@ Runes fit a kind of skill, with three extra for each class, and trinkets should 
 | Tab | You have | New here | In short |
 | --- | --- | --- | --- |
 | Runes | 3 | 57, and 16 for later | Each rune fits a kind of skill (Shot, Area, Summon, Song...). 30 are general, and each class gets 3 of its own |
-| Trinkets | 9 | 18 | They hold 2 to 6 charges, fill slowly anywhere and fast in one kind of place. No cooldowns |
+| Trinkets | 15 | 12 | They hold 2 to 6 charges, fill slowly anywhere and fast in one kind of place. No cooldowns |
 | Seals | 6 | 35 | 7 to switch on, 14 for weapons, 8 for armor, 6 for any gear |
 | Armor | 15 sets | 85 sets | 10 per class, each with a look, a recipe and a full set bonus |
 | Scrolls | 54 | 246 | 30 per class, with level, cost, trigger and kind |
@@ -27,7 +27,7 @@ I read “around 30 scrolls minimum” as 30 per class in all, counting the ones
 ## What I’d build first
 
 1. **The runes are built (0.22.0). The seal system is next.** Seals would take functions like runes do now. It’s code only, needs no art, and the 35 new seals plug into it.
-2. **Your seven trinkets on charges, and a bonus for your five sets.** No new art here either, so you’d have something to test quickly.
+2. **A bonus for your five sets.** The trinkets are on charges since 0.49.0. No new art here either, so you’d have something to test quickly.
 3. **The first five new scrolls of each class.** 50 scrolls, up to level 11, and only one needs a model (Caltrops). This is also when the armor triggers get their first scrolls.
 4. **10 seals.** For example Momentum, First Blood, Toll, Huntsman, Pin, Soft Landing, Barbed, Everlast, Venom and Bramble.
 5. **Two armor sets per class at a time.** They need the most art: 340 icons in all.
@@ -36,7 +36,7 @@ The summoned creatures and everything marked Hard come last.
 
 ## Where this meets your earlier rules
 
-- **No cooldowns.** Today’s trinkets have them, from 2 seconds to 2 minutes. Charge replaces them.
+- **No cooldowns.** The old trinkets had them, from 2 seconds to 2 minutes. Charges replaced them in 0.49.0.
 - **Non-casters never make elements.** So the four element runes are for the five casters only, and no Fighter, Vanguard, Barbarian, Ranger or Rogue set or scroll makes fire, ice or lightning. Imbue seals and trinkets still can.
 - **One imbue seal per item.** Unchanged, with 7 more to choose from.
 - **7 actions at most for the Fighter.** Duelist stays the only set that adds one.
@@ -287,21 +287,21 @@ Newer than the rest of this chapter. **[John]** he decided it, **[idea]** we sug
 - **[John]** Right-click uses the trinket that's picked. Crouch + right-click switches to the next, and its name and charges show on screen.
 - **[John]** Trinkets that work by themselves, like Saint's Knucklebone, work from inside the pouch, even when you aren't holding it.
 - **[idea]** A bigger pouch with four or five places as a reward later.
-- **[John]** These six new ones first, "yes add them in" (pictures first, then the build. They don't wait for the pouch): Tide Pearl, Magpie Hook, Echo Bell, Vine Hook, Ender Anchor, Saint's Knucklebone.
+- **[John]** These six new ones first, "yes add them in" (in the add-on since 0.49.0, before the pouch): Tide Pearl, Magpie Hook, Echo Bell, Vine Hook, Ender Anchor, Saint's Knucklebone.
 
 How to build it, not tested yet. He asked if it would use dynamic properties or an entity:
 - **The plan:** a real bundle of our own (`minecraft:storage_item` and `minecraft:bundle_interaction`), so the trinkets stay real items inside it and nothing can be copied. The charges are dynamic properties on each trinket, so they stay with it.
 - **No entity:** it would have to follow you, and trinkets could get lost with it.
 - **The pouch waits for John's test.** The test pack has to show if scripts can read the bundle in the version we use, and if right-click is free or makes the bundle drop its items.
 - **If that fails:** the pouch saves what's in it as dynamic properties on itself.
-- Trinkets hold their numbers and what they do in `engine/relics.js` (`TRINKETS`, `useTrinket`). They still have cooldowns there.
+- Trinkets hold their numbers and what they do in `engine/relics.js` (`TRINKETS`, `useTrinket`). Charges are in `engine/charges.js`. For the pouch each one still needs `minecraft:storage_weight_modifier`.
 
-## Decided on December 29: charges, and found in chests
+## Decided on December 29, built in 0.49.0: charges, and found in chests
 
 - **[John]** Every trinket you can use again works on charges, the old ones too: "Yes, all on charges".
 - **[John]** You find trinkets, you don't craft them: "trinkets shouldnt be craftable". The old ones lose their recipe. Only the Jack Bomb and the Plague Vial keep one, because they're used up.
 - **[John]** Each one hides in chests where it makes sense, in about one chest out of three ("Yes, do it that way"). Tide Pearl: shipwrecks and ocean ruins. Vine Hook: jungle temples. Echo Bell: ancient cities. Ender Anchor: End cities. Evoker Signet: woodland mansions. The others get a place the same way.
-- Being built now, together with the six new ones.
+- What each trinket holds, where it fills and the chance per chest, as built: [notes/0.49.0.md](../notes/0.49.0.md). That page is right where it differs from the tables below. Not tried in Minecraft yet.
 
 ## What sets them apart from seals
 
@@ -315,9 +315,9 @@ How to build it, not tested yet. He asked if it would use dynamic properties or 
 
 ## The rules
 
-1. **Charge, not cooldown.** Each trinket holds a few charges, listed below. A use takes one, and you can use it again as long as one is left. This also fits your “no cooldowns” rule, which today’s trinkets break with their 30 to 120 second waits.
+1. **Charge, not cooldown.** Each trinket holds a few charges, listed below. A use takes one, and you can use it again as long as one is left. This also fits your “no cooldowns” rule, which the trinkets broke before 0.49.0 with their 30 to 120 second waits.
 2. **It fills everywhere, slowly.** So it’s never useless. It fills four times faster near its source. The times in the tables are for near the source, so 40 seconds there is 160 seconds anywhere else.
-3. **Three count, in the pouch.** Only the trinkets in your Trinket Pouch draw mana and work (see above).
+3. **Three count, in the pouch.** Once the pouch is built, only the trinkets in it draw mana and work (see above). Until then every trinket you carry works.
 4. **One charge per kind.** Two Frostheart in your bag share the same charges, so copies don’t help.
 5. **No class needed.** A trinket never spends your class bar. The Blood Chalice is the one that fills it.
 

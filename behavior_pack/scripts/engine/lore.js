@@ -14,6 +14,7 @@ import { ItemStack } from "@minecraft/server";
 import { ARCANE_TABLE, CLASS_TABLE, MANA_CRYSTAL, MANA_CRYSTAL_BONUS, MANA_CRYSTAL_MAX, RELICS, TOOLS, WANDS, gearSize, weaponKind } from "./config.js";
 import { CLASS, weaponClassOf } from "./classes.js";
 import { SET_BONUS, armorSetOf, setBonusText } from "./armor_sets.js";
+import { FASTER, SOURCES } from "./charges.js";
 import { ELEMENT_NAME } from "./codex.js";
 import { aboutText, factsOf } from "./facts.js";
 import { MAX_LEVEL, SIGILS } from "./levels.js";
@@ -87,9 +88,10 @@ function armorLore(typeId, set) {
   return [...out, ...holds(typeId, true)];
 }
 
+const span = (s) => (s < 60 ? `${s} s` : s % 60 ? `${Math.floor(s / 60)} min ${s % 60} s` : `${s / 60} min`);
 function trinketLore(t) {
-  const out = [...say("6", "Trinket · any class"), ...(t.one ? fact("Uses", "1") : t.cd > 2 ? fact("Ready again in", `${t.cd} seconds`) : [])];
-  return [...out, GAP, ...say("7", `Right-click: ${t.about(t)}`)];
+  const time = t.one ? fact("Uses", "1") : t.charges ? [...fact("Charges", `${t.charges}`), ...fact("One comes back in", span(t.refill * FASTER)), ...(SOURCES[t.mana].kills ? fact("Or", `${SOURCES[t.mana].kills} mobs dying near you`, "b") : fact("4 times faster", SOURCES[t.mana].text, "b"))] : t.cd > 2 ? fact("Ready again in", `${t.cd} seconds`) : [];
+  return [...say("6", "Trinket · any class"), ...time, GAP, ...say("7", `${t.passive ? "By itself" : "Right-click"}: ${t.about(t)}`)];
 }
 
 /** 0.31.0: a meal says how much it fills and what it gives. */

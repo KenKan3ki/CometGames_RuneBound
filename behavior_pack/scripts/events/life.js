@@ -3,6 +3,7 @@ import { ItemStack, system, world } from "@minecraft/server";
 import { KILL_TRIGGER_COOLDOWN, MANA_CRYSTAL, isHelper } from "../engine/config.js";
 import { attempt } from "../engine/attempt.js";
 import { castAction } from "../engine/cast.js";
+import { weatherNow } from "../engine/charges.js";
 import { openFirstStart } from "../engine/class_screen.js";
 import { classOf, hasStarted } from "../engine/classes.js";
 import { forgetHud } from "../engine/hud.js";
@@ -11,6 +12,7 @@ import { diedNow, killedNow, playerBack, playerFell } from "../engine/moments.js
 import { isRisen, onMobDeath, ownerOfRisen } from "../engine/necro.js";
 import { isPlayer } from "../engine/player.js";
 import { all } from "../engine/registry.js";
+import { trinketsFeed } from "../engine/relics.js";
 import { onPlayerDeath, onPlayerRespawn, sealsAnswer } from "../engine/seals.js";
 import { forget, st } from "../engine/state.js";
 import { dropSummonScroll } from "../engine/summon_loot.js";
@@ -47,6 +49,7 @@ world.afterEvents.entityDie.subscribe(({ deadEntity, damageSource }) => {
   if (isMinion(deadEntity)) attempt("second life", () => minionDied(deadEntity));
   attempt("souls", () => onMobDeath(deadEntity, damageSource));
   diedNow(deadEntity);   // Plague Touch
+  if (mob) attempt("trinkets", () => trinketsFeed(deadEntity));   // 0.49.0: the Blood Chalice
   attempt("sigils", () => dropSigils(deadEntity, world.getAllPlayers()));
   if (mob && killer?.isValid) {   // the "Kill a mob" trigger. A short pause, so a spell that kills a crowd casts once
     const s = st(killer), now = system.currentTick;
@@ -77,3 +80,4 @@ world.afterEvents.entitySpawn.subscribe(({ entity }) => {
   try { if (!isPlayer(entity) && entity?.typeId !== "minecraft:item") growMob(entity, world.getAllPlayers()); } catch { /* gone */ }
 });
 world.afterEvents.playerLeave.subscribe(({ playerId }) => { forget(playerId); forgetHud(playerId); });
+world.afterEvents.weatherChange.subscribe(({ newWeather }) => weatherNow(newWeather));   // 0.49.0: the Storm Jar fills in the rain

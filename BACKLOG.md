@@ -1,6 +1,6 @@
 # Runebound backlog
 
-Up to date for version 0.48.2. This is the only backlog: every session reads and changes it here.
+Up to date for version 0.49.0. This is the only backlog: every session reads and changes it here.
 
 **How to update it:** pull first, then move or edit the row in the same commit as the work. John decides the order, and nothing gets built from here until he says so. New ideas from him go under Next. Numbers in brackets are the version's note in `docs/notes/`.
 
@@ -11,6 +11,7 @@ Up to date for version 0.48.2. This is the only backlog: every session reads and
 | Armor sets | At least 10 sets for every class | Pick from the 85 listed in [the content plan](docs/plans/armor-scrolls-seals-trinkets-runes.md) |
 | Seals | At least 30 new seals | Pick from the 35 listed in [the content plan](docs/plans/armor-scrolls-seals-trinkets-runes.md#seals). A seal is always on or adds a power to your hits. Five that went off by themselves are Guard scrolls now. Six seals are in the add-on |
 | Trinket Pouch | One hotbar slot that holds three trinkets ("I like the pouch"). How it works and how to build it: [the content plan](docs/plans/armor-scrolls-seals-trinkets-runes.md#trinkets) | Try the pouch in the test pack and send a picture of its results page |
+| More trinkets | 15 are in the add-on, 12 more are planned | Pick which come next: [the content plan](docs/plans/armor-scrolls-seals-trinkets-runes.md#trinkets) |
 | Fishing | The seventh side skill | Try the fishing test pack in game and send a picture of its result page. Fishing stays off until then (0.30.0) |
 | Classes for his five sets | Not his ask, a suggestion: give Knight, Castle, Frost Warden, Atlas and Washi a class and a set bonus | Say if these fit: Knight for the Fighter, Castle for the Vanguard, Frost Warden for the Mage, Atlas for the Ranger, Washi for the Rogue |
 | Main and sub scrolls | The first scroll on a button is the main one, the ones after it are smaller, cheaper copies, so 8 slots on one button are worth filling: "yes it feels better". Rules and mana example: [scroll rework](docs/plans/scroll-rework.md) | Say when to build it, and answer the open questions on that page |
@@ -24,8 +25,6 @@ Up to date for version 0.48.2. This is the only backlog: every session reads and
 | Fix the hawk | The Ranger's hawk doesn't get stronger with your level like the summons do, so it can lose to a zombie from level 11 (0.47.0) |
 | Hawk: a sitting pose | "Hawk doesnt have a sitting pose". It can be told to sit, but looks the same as when it stands (`perch` in `hawk.animation.json`). Goes well with Fix the hawk |
 | Hawk for every class | "Any class should have access to the hawk since if you tame it and switch, its still your pet and follows you anyways". It does follow and fight after a switch, but only a Ranger can tame one, and only a Ranger gets Focus, XP and its sure hits (`engine/hawk.js`, `helper_hits.js` watchHelpers). Goes with Fix the hawk: it then grows with the level of the class you play |
-| Six new trinkets | "yes add them in": Tide Pearl, Magpie Hook, Echo Bell, Vine Hook, Ender Anchor and Saint's Knucklebone. Being made, pictures first. What each one does: [the content plan](docs/plans/armor-scrolls-seals-trinkets-runes.md#trinkets) |
-| Trinkets on charges, found in chests | "Yes, all on charges" and "trinkets shouldnt be craftable". Being made with the six new ones: each holds a few uses that refill, faster near its source, and hides in about one chest out of three where it makes sense. Only the Jack Bomb and the Plague Vial keep a recipe. Rules and the other 12 new trinkets: [the content plan](docs/plans/armor-scrolls-seals-trinkets-runes.md#trinkets) |
 | Hold on every class weapon | "its just good to have another possible action". Our own weapons get it. Vanilla swords, axes and the mace keep scrolls without a Hold slot. Needs a new weapon line for the Fighter and one for the Barbarian: [scroll rework](docs/plans/scroll-rework.md) |
 | Vanguard: hammers | "yes hammers", from wood to netherite, with the mace's fall bonus up to a cap. The mace stays a Vanguard weapon. Bone Maul and Dawnhammer already count as maces (`RELICS` in `engine/config.js`). The rest: [scroll rework](docs/plans/scroll-rework.md) |
 | Vanguard: Resolve from being close | "being hit gives more and you passively regen some when being close", so nobody has to get hit on purpose. Today only hits fill it, 10 for each heart you lose, and it fades 10 seconds after a fight (`RESOURCES.resolve` in `engine/classes.js`) |
@@ -45,7 +44,6 @@ Bugs and gaps from a read of the code, checked again in 0.48.0. **High:** player
 | **High** | Soulbound gear is lost if you quit on the death screen | The seal takes the gear off the ground and keeps it only in memory until you respawn. Leaving clears that memory, so the item is gone. Happened in the mock game (`engine/seals.js` onPlayerDeath, `events/life.js` playerLeave) | When the player leaves, drop the waiting gear where they died, before `forget()`. Also test closing the whole world on the death screen: this may not cover it |
 | **Medium** | Wounded mobs heal when they load again | The game also sends `entitySpawn` for a mob that loads back in, and `growMob` then fills its health. From level 11 on, walking away and coming back undoes a fight. The healing happened in the mock game (`events/life.js`, `engine/levels.js` growMob) | Skip `growMob` when the event's `cause` is `Loaded` |
 | **Low** | Imbue seals can stop refilling | The refill uses the world clock. If the clock is set back, the seal stays at 0% until the clock catches up. Not checked: which time commands do that in the real game (`engine/imbue.js` chargeOf) | Treat the seal as full if its saved time is in the future |
-| **Low** | Trinket cooldowns reset when you rejoin | They are only in memory (`engine/relics.js` useTrinket) | Leave it if trinkets get charges (see Next). The charges are saved on each trinket then |
 | **Low** | Owner Lock doesn't stop imbue seals | `tryImbue` never checks the owner. It can't happen yet: no seal in the add-on turns Owner Lock on | Check the owner in `tryImbue` before an Owner Lock seal is added |
 | **Low** | One small list is never emptied | `cooldown` in `engine/elements.js` keeps every mob that had a reaction until the world restarts | Clear old entries past 300, as `marks` in the same file does |
 
@@ -74,6 +72,7 @@ The tests pass for all of these, but only John can say if they work in Minecraft
 | Summons and risen | Hit what they attack, take no fall damage, beat a zombie and grow with the enemies (0.38.0, 0.46.1, 0.47.0) | If any still misses, and if the flying ones flash red when they land |
 | Summon modes | Standby, attack on sight, attack only what I hit, defend, one mode for all of them (0.43.0) | If they stop at once when the mode changes |
 | Scrolls | Around 30 for every class: all 300 are in, 30 per class (0.26.0 to 0.48.0) | If the new models of 0.46.0 show and move right |
+| Trinkets | Six new ones, "Yes, all on charges", and found in chests: "trinkets shouldnt be craftable" (0.49.0) | If the charge bar shows on phone and TV and the item stays still when a charge comes back, how the Vine Hook pulls, if the Echo Bell's marks show on walls, and if you see and breathe under water with the Tide Pearl |
 | New scroll pictures | "we need to redesign the base and every item": all 300 redrawn (0.48.2). Rules and scripts: [art_scripts/scroll_redesign](art_scripts/scroll_redesign/STYLE.md) | If they read well in the bag, the Grimoire, the Arcane Table and the spell row. The seals and shields mean nothing until the four kinds are built |
 | Arcane Table | A chest screen that shows all your gear, in the book look (0.45.0) | John has used it: it refreshes oddly and feels slow (see Next). Which device that was isn't known, so still ask about the PS5 controller and the phone |
 | Party switch | Spells work on other players, with a quick on and off (0.42.0) | Spells on a second player, with the switch on and off |
@@ -113,4 +112,4 @@ From the design plan in [docs/plans/classes-design-and-research.md](docs/plans/c
 
 ## Adding new content
 
-A new rune, spell or seal is one small file with a function in it. The nine trinkets in the add-on carry their own function too. `docs/README.md` says which note explains each.
+A new rune, spell or seal is one small file with a function in it. The trinkets in the add-on carry their own function too. `docs/README.md` says which note explains each.

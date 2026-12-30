@@ -18,9 +18,12 @@
         "value": "Storm Jar"
       },
       "minecraft:max_stack_size": 1,
-      "minecraft:cooldown": {
-        "category": "mcrpg_storm_jar",
-        "duration": 45
+      "minecraft:durability": {
+        "max_durability": 1000,
+        "damage_chance": {
+          "min": 0,
+          "max": 0
+        }
       }
     }
   }

@@ -314,6 +314,20 @@
      "weight": 80
     }
    ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "item",
+     "name": "mcrpg:ember_lantern",
+     "weight": 33
+    },
+    {
+     "type": "empty",
+     "weight": 67
+    }
+   ]
   }
  ]
 }

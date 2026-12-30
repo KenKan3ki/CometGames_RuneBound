@@ -287,6 +287,20 @@
      "weight": 80
     }
    ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "item",
+     "name": "mcrpg:saints_knucklebone",
+     "weight": 15
+    },
+    {
+     "type": "empty",
+     "weight": 85
+    }
+   ]
   }
  ]
 }

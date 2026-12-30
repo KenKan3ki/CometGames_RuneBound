@@ -392,6 +392,20 @@
      "weight": 80
     }
    ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "item",
+     "name": "mcrpg:ender_anchor",
+     "weight": 20
+    },
+    {
+     "type": "empty",
+     "weight": 80
+    }
+   ]
   }
  ]
 }

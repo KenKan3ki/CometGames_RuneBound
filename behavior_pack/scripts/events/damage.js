@@ -17,6 +17,7 @@ import { chainedHurt, dealtNow, exposedHurt, guardsAnswer, hurtNow, parried, swu
 import { notify } from "../engine/notify.js";
 import { mayHit } from "../engine/party.js";
 import { isPlayer } from "../engine/player.js";
+import { lowTrinkets } from "../engine/relics.js";
 import { onLowHealth, sealsAnswer } from "../engine/seals.js";
 import { onNearbyDamage } from "../engine/songs.js";
 import { st } from "../engine/state.js";
@@ -105,7 +106,7 @@ world.afterEvents.entityHurt.subscribe(({ hurtEntity: player, damage, damageSour
   // you heal back to 4 hearts (checked every second, loops.js), so a fight at low health doesn't fire it every hit.
   // Overcharging (health paying for a spell) counts too: that is still your health running low.
   let hp = 99; try { hp = player.getComponent("minecraft:health").currentValue; } catch { /* ignore */ }
-  if (s.lowArmed && hp > 0 && hp < LOW_HEALTH) { s.lowArmed = false; castAction(player, "low_hp", { event: { by: damageSource?.damagingEntity, damage } }); }
+  if (s.lowArmed && hp > 0 && hp < LOW_HEALTH) { s.lowArmed = false; attempt("low trinkets", () => lowTrinkets(player)); castAction(player, "low_hp", { event: { by: damageSource?.damagingEntity, damage } }); }
   if (now <= s.selfHurtUntil || now - s.lastHurtTrigger < HURT_TRIGGER_COOLDOWN) return;
   s.lastHurtTrigger = now;
   castAction(player, "hurt", { event: { by: damageSource?.damagingEntity, damage } });

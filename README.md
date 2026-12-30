@@ -1,8 +1,8 @@
 # CometGames: Runebound
 
-A class RPG add-on for Minecraft Bedrock. Current version: **0.48.2** (December 29, 2026).
+A class RPG add-on for Minecraft Bedrock. Current version: **0.49.0** (December 29, 2026).
 
-- `behavior_pack/` and `resource_pack/`: the full add-on, the same files as in Runebound-0.48.2.zip
+- `behavior_pack/` and `resource_pack/`: the full add-on, the same files as in Runebound-0.49.0.zip
 - `docs/HANDOFF.md`: **read this first.** The rules, where things stand, and how to test and zip
 - `BACKLOG.md`: what is next, what waits on John, and what still needs a try in game
 - `docs/README.md`: which note to open for what you want to change
@@ -10,7 +10,7 @@ A class RPG add-on for Minecraft Bedrock. Current version: **0.48.2** (December 
 - `docs/plans/`: the design documents, as they were on December 30, 2026
 - `docs/scroll_lists/`: the lists the scroll batches were built from
 - `tools/`: build scripts and tests
-- `art_scripts/`: the scripts that drew the scroll pictures, food, side skill items and held weapons
+- `art_scripts/`: the scripts that drew the scroll pictures, trinkets, food, side skill items and held weapons
 
 Most of what was added after 0.19.1 passes the tests in `tools/` but hasn't been tried in Minecraft yet.
 The Kitchen Counter, Scribing Desk and Arcane Table need Minecraft 26.70 or newer.

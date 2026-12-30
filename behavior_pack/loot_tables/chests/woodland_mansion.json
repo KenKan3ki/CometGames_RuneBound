@@ -319,6 +319,20 @@
      "weight": 80
     }
    ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "item",
+     "name": "mcrpg:evoker_signet",
+     "weight": 25
+    },
+    {
+     "type": "empty",
+     "weight": 75
+    }
+   ]
   }
  ]
 }

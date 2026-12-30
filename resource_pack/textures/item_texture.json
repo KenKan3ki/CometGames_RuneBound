@@ -2086,6 +2086,24 @@
     },
     "mcrpg_summon_treant": {
       "textures": "textures/items/mcrpg_summon_treant"
+    },
+    "mcrpg_tide_pearl": {
+      "textures": "textures/items/mcrpg_tide_pearl"
+    },
+    "mcrpg_magpie_hook": {
+      "textures": "textures/items/mcrpg_magpie_hook"
+    },
+    "mcrpg_echo_bell": {
+      "textures": "textures/items/mcrpg_echo_bell"
+    },
+    "mcrpg_vine_hook": {
+      "textures": "textures/items/mcrpg_vine_hook"
+    },
+    "mcrpg_ender_anchor": {
+      "textures": "textures/items/mcrpg_ender_anchor"
+    },
+    "mcrpg_saints_knucklebone": {
+      "textures": "textures/items/mcrpg_saints_knucklebone"
     }
   }
 }

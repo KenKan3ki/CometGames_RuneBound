@@ -18,9 +18,12 @@
         "value": "Archevoker's Signet"
       },
       "minecraft:max_stack_size": 1,
-      "minecraft:cooldown": {
-        "category": "mcrpg_evoker_signet",
-        "duration": 60
+      "minecraft:durability": {
+        "max_durability": 1000,
+        "damage_chance": {
+          "min": 0,
+          "max": 0
+        }
       }
     }
   }

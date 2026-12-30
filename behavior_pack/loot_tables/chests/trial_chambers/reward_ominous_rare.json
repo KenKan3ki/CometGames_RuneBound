@@ -187,6 +187,20 @@
      "weight": 80
     }
    ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "item",
+     "name": "mcrpg:storm_jar",
+     "weight": 33
+    },
+    {
+     "type": "empty",
+     "weight": 67
+    }
+   ]
   }
  ]
 }

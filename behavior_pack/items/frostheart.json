@@ -18,9 +18,12 @@
         "value": "Frostheart"
       },
       "minecraft:max_stack_size": 1,
-      "minecraft:cooldown": {
-        "category": "mcrpg_frostheart",
-        "duration": 30
+      "minecraft:durability": {
+        "max_durability": 1000,
+        "damage_chance": {
+          "min": 0,
+          "max": 0
+        }
       }
     }
   }

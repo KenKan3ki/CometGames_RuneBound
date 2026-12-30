@@ -34,7 +34,7 @@ ok(true, "every scroll names its class, the level it needs and its cost");
 ok(plain("mcrpg:lunge").includes("Cost: 1 action ") && plain("mcrpg:rend").includes("15 rage") && plain("mcrpg:soul_siphon").includes("1 soul "), "costs are in the class's own bar: action, rage, soul");
 ok(plain("mcrpg:summon_wolf").includes("Locks: 20 mana"), "a summon says how much mana it locks");
 ok(plain("mcrpg:empower").includes("Cost: +50% of the skill's cost") && plain("mcrpg:clean_cut").includes("actions return 30% slower"), "rune costs, and a Fighter rune's cost in time");
-ok(plain("mcrpg:runecaster_helmet").includes(`+${SET_BONUS.runecaster.mana} max mana`) && plain("mcrpg:storm_jar").includes("45 seconds"), "armor sets and trinkets");
+ok(plain("mcrpg:runecaster_helmet").includes(`+${SET_BONUS.runecaster.mana} max mana`) && plain("mcrpg:storm_jar").includes("Charges: 6") && plain("mcrpg:storm_jar").includes("One comes back in: 1 min 20 s"), "armor sets and trinkets");
 ok(!itemLore("minecraft:iron_sword").length, "vanilla items get none");
 // ---- on items
 const p = player(world([])); p.typeId = "minecraft:player"; const props = {}; p.getDynamicProperty = (k) => props[k]; p.setDynamicProperty = (k, v) => { props[k] = v; };
