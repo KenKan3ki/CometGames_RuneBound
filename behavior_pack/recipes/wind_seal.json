@@ -21,6 +21,7 @@
         "item": "minecraft:feather"
       }
     ],
+    "unlock": { "context": "AlwaysUnlocked" },
     "result": {
       "item": "mcrpg:wind_seal"
     }

@@ -42,7 +42,7 @@
       },
       "minecraft:block_entity": {
         "container": {
-          "slot_count": 50,
+          "slot_count": 54,
           "title": "Kitchen Counter"
         }
       },

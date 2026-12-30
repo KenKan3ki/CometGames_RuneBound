@@ -34,9 +34,9 @@
      "variable.flare = 0.0;"
     ],
     "pre_animation": [
-     "variable.hunt = math.clamp(variable.hunt + ((query.has_target && !query.is_delayed_attacking) ? 3.0 : -3.0) * query.delta_time, 0.0, 1.0);",
+     "variable.hunt = math.clamp(variable.hunt + ((query.property('mcrpg:hunt') && !query.property('mcrpg:strike')) ? 3.0 : -3.0) * query.delta_time, 0.0, 1.0);",
      "variable.hunt_e = variable.hunt * variable.hunt * (3.0 - 2.0 * variable.hunt);",
-     "variable.flare = math.clamp(variable.flare + ((query.is_delayed_attacking || (query.life_time > 2.3 && query.life_time < 2.65)) ? 4.0 : -1.4) * query.delta_time, 0.0, 1.0);",
+     "variable.flare = math.clamp(variable.flare + ((query.property('mcrpg:strike') || (query.life_time > 2.3 && query.life_time < 2.65)) ? 4.0 : -1.4) * query.delta_time, 0.0, 1.0);",
      "variable.gait = query.modified_distance_moved * 52.0;"
     ],
     "animate": [

@@ -18,6 +18,7 @@
         "item": "minecraft:sugar"
       }
     ],
+    "unlock": { "context": "AlwaysUnlocked" },
     "result": {
       "item": "mcrpg:quicken"
     }

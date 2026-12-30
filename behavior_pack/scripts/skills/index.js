@@ -3,11 +3,12 @@
 //   gather.js     Farming, Mining, Woodcutting (placed.js: blocks a player placed)
 //   butchering.js what the Butcher Table tells
 //   learn.js      which skills a player knows; worn.js the Worn Scroll; desk.js, desk_recipes.js, scribing_desk.js the Scribing Desk
-//   fishing.js    waits for the fishing test (not loaded)
+//   fishing.js    Fishing: sees a catch by itself, there is no event for it (0.66.0)
 import { system, world } from "@minecraft/server";
 import { attempt } from "../engine/attempt.js";
 import { tickGather } from "./gather.js";
 import "./butchering.js";
+import "./fishing.js";
 import { catchUp, forgetLearned, learned } from "./learn.js";
 import { forgetSide, ready, tellSide } from "./side.js";
 import "./worn.js";

@@ -22,6 +22,110 @@
           },
           {
             "group_identifier": {
+              "icon": "mcrpg:duelist_chestplate",
+              "name": "mcrpg:itemGroup.name.class_armor"
+            },
+            "items": [
+              "mcrpg:duelist_helmet",
+              "mcrpg:duelist_chestplate",
+              "mcrpg:duelist_leggings",
+              "mcrpg:duelist_boots",
+              "mcrpg:bulwark_helmet",
+              "mcrpg:bulwark_chestplate",
+              "mcrpg:bulwark_leggings",
+              "mcrpg:bulwark_boots",
+              "mcrpg:berserker_helmet",
+              "mcrpg:berserker_chestplate",
+              "mcrpg:berserker_leggings",
+              "mcrpg:berserker_boots",
+              "mcrpg:falconer_helmet",
+              "mcrpg:falconer_chestplate",
+              "mcrpg:falconer_leggings",
+              "mcrpg:falconer_boots",
+              "mcrpg:nightblade_helmet",
+              "mcrpg:nightblade_chestplate",
+              "mcrpg:nightblade_leggings",
+              "mcrpg:nightblade_boots",
+              "mcrpg:runecaster_helmet",
+              "mcrpg:runecaster_chestplate",
+              "mcrpg:runecaster_leggings",
+              "mcrpg:runecaster_boots",
+              "mcrpg:lightbearer_helmet",
+              "mcrpg:lightbearer_chestplate",
+              "mcrpg:lightbearer_leggings",
+              "mcrpg:lightbearer_boots",
+              "mcrpg:minstrel_helmet",
+              "mcrpg:minstrel_chestplate",
+              "mcrpg:minstrel_leggings",
+              "mcrpg:minstrel_boots",
+              "mcrpg:binder_helmet",
+              "mcrpg:binder_chestplate",
+              "mcrpg:binder_leggings",
+              "mcrpg:binder_boots",
+              "mcrpg:gravecaller_helmet",
+              "mcrpg:gravecaller_chestplate",
+              "mcrpg:gravecaller_leggings",
+              "mcrpg:gravecaller_boots"
+            ]
+          },
+          {
+            "group_identifier": {
+              "icon": "mcrpg:knight_helmet",
+              "name": "mcrpg:itemGroup.name.special_armor"
+            },
+            "items": [
+              "mcrpg:knight_helmet",
+              "mcrpg:knight_chestplate",
+              "mcrpg:knight_leggings",
+              "mcrpg:knight_boots",
+              "mcrpg:castle_helmet",
+              "mcrpg:castle_chestplate",
+              "mcrpg:castle_leggings",
+              "mcrpg:castle_boots",
+              "mcrpg:frost_warden_helmet",
+              "mcrpg:frost_warden_chestplate",
+              "mcrpg:frost_warden_leggings",
+              "mcrpg:frost_warden_boots"
+            ]
+          },
+          {
+            "group_identifier": {
+              "icon": "origami:washi_sword",
+              "name": "mcrpg:itemGroup.name.washi"
+            },
+            "items": [
+              "origami:washi_sword",
+              "origami:washi_spear",
+              "origami:washi_pickaxe",
+              "origami:washi_axe",
+              "origami:washi_shovel",
+              "origami:washi_hoe",
+              "origami:washi_helmet",
+              "origami:washi_chestplate",
+              "origami:washi_leggings",
+              "origami:washi_boots"
+            ]
+          },
+          {
+            "group_identifier": {
+              "icon": "origami:atlas_sword",
+              "name": "mcrpg:itemGroup.name.atlas"
+            },
+            "items": [
+              "origami:atlas_sword",
+              "origami:atlas_spear",
+              "origami:atlas_pickaxe",
+              "origami:atlas_axe",
+              "origami:atlas_shovel",
+              "origami:atlas_hoe",
+              "origami:atlas_helmet",
+              "origami:atlas_chestplate",
+              "origami:atlas_leggings",
+              "origami:atlas_boots"
+            ]
+          },
+          {
+            "group_identifier": {
               "icon": "mcrpg:cow_carcass",
               "name": "mcrpg:itemGroup.name.food_carcasses"
             },
@@ -390,110 +494,6 @@
               "mcrpg:harp",
               "mcrpg:horn",
               "mcrpg:sanctified_bell"
-            ]
-          },
-          {
-            "group_identifier": {
-              "icon": "mcrpg:duelist_chestplate",
-              "name": "mcrpg:itemGroup.name.class_armor"
-            },
-            "items": [
-              "mcrpg:duelist_helmet",
-              "mcrpg:duelist_chestplate",
-              "mcrpg:duelist_leggings",
-              "mcrpg:duelist_boots",
-              "mcrpg:bulwark_helmet",
-              "mcrpg:bulwark_chestplate",
-              "mcrpg:bulwark_leggings",
-              "mcrpg:bulwark_boots",
-              "mcrpg:berserker_helmet",
-              "mcrpg:berserker_chestplate",
-              "mcrpg:berserker_leggings",
-              "mcrpg:berserker_boots",
-              "mcrpg:falconer_helmet",
-              "mcrpg:falconer_chestplate",
-              "mcrpg:falconer_leggings",
-              "mcrpg:falconer_boots",
-              "mcrpg:nightblade_helmet",
-              "mcrpg:nightblade_chestplate",
-              "mcrpg:nightblade_leggings",
-              "mcrpg:nightblade_boots",
-              "mcrpg:runecaster_helmet",
-              "mcrpg:runecaster_chestplate",
-              "mcrpg:runecaster_leggings",
-              "mcrpg:runecaster_boots",
-              "mcrpg:lightbearer_helmet",
-              "mcrpg:lightbearer_chestplate",
-              "mcrpg:lightbearer_leggings",
-              "mcrpg:lightbearer_boots",
-              "mcrpg:minstrel_helmet",
-              "mcrpg:minstrel_chestplate",
-              "mcrpg:minstrel_leggings",
-              "mcrpg:minstrel_boots",
-              "mcrpg:binder_helmet",
-              "mcrpg:binder_chestplate",
-              "mcrpg:binder_leggings",
-              "mcrpg:binder_boots",
-              "mcrpg:gravecaller_helmet",
-              "mcrpg:gravecaller_chestplate",
-              "mcrpg:gravecaller_leggings",
-              "mcrpg:gravecaller_boots"
-            ]
-          },
-          {
-            "group_identifier": {
-              "icon": "mcrpg:knight_helmet",
-              "name": "mcrpg:itemGroup.name.special_armor"
-            },
-            "items": [
-              "mcrpg:knight_helmet",
-              "mcrpg:knight_chestplate",
-              "mcrpg:knight_leggings",
-              "mcrpg:knight_boots",
-              "mcrpg:castle_helmet",
-              "mcrpg:castle_chestplate",
-              "mcrpg:castle_leggings",
-              "mcrpg:castle_boots",
-              "mcrpg:frost_warden_helmet",
-              "mcrpg:frost_warden_chestplate",
-              "mcrpg:frost_warden_leggings",
-              "mcrpg:frost_warden_boots"
-            ]
-          },
-          {
-            "group_identifier": {
-              "icon": "origami:washi_sword",
-              "name": "mcrpg:itemGroup.name.washi"
-            },
-            "items": [
-              "origami:washi_sword",
-              "origami:washi_spear",
-              "origami:washi_pickaxe",
-              "origami:washi_axe",
-              "origami:washi_shovel",
-              "origami:washi_hoe",
-              "origami:washi_helmet",
-              "origami:washi_chestplate",
-              "origami:washi_leggings",
-              "origami:washi_boots"
-            ]
-          },
-          {
-            "group_identifier": {
-              "icon": "origami:atlas_sword",
-              "name": "mcrpg:itemGroup.name.atlas"
-            },
-            "items": [
-              "origami:atlas_sword",
-              "origami:atlas_spear",
-              "origami:atlas_pickaxe",
-              "origami:atlas_axe",
-              "origami:atlas_shovel",
-              "origami:atlas_hoe",
-              "origami:atlas_helmet",
-              "origami:atlas_chestplate",
-              "origami:atlas_leggings",
-              "origami:atlas_boots"
             ]
           }
         ]

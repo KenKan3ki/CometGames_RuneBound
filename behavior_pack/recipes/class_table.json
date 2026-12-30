@@ -26,6 +26,7 @@
         "tag": "minecraft:planks"
       }
     },
+    "unlock": { "context": "AlwaysUnlocked" },
     "result": {
       "item": "mcrpg:class_table"
     }

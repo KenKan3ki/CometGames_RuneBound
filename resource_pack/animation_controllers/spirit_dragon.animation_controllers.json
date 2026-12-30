@@ -7,7 +7,7 @@
     "calm": {
      "transitions": [
       {
-       "noticing": "query.has_target && query.life_time > 2.4"
+       "noticing": "query.property('mcrpg:hunt') && query.life_time > 2.4"
       }
      ],
      "blend_transition": 0.05
@@ -26,7 +26,7 @@
     "hunting": {
      "transitions": [
       {
-       "calm": "!query.has_target"
+       "calm": "!query.property('mcrpg:hunt')"
       }
      ]
     }

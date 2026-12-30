@@ -24,6 +24,7 @@
         "item": "minecraft:leather"
       }
     ],
+    "unlock": { "context": "AlwaysUnlocked" },
     "result": {
       "item": "mcrpg:bone_maul"
     }

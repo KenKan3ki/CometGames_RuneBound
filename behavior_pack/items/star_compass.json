@@ -18,9 +18,10 @@
         "value": "Star Compass"
       },
       "minecraft:max_stack_size": 1,
-      "minecraft:cooldown": {
-        "category": "mcrpg_star_compass",
-        "duration": 2
+      "minecraft:tags": {
+        "tags": [
+          "mcrpg:steady"
+        ]
       }
     }
   }

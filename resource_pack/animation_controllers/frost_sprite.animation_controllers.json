@@ -7,7 +7,7 @@
     "calm": {
      "transitions": [
       {
-       "noticing": "query.has_target && query.life_time > 2.0"
+       "noticing": "query.property('mcrpg:hunt') && query.life_time > 2.0"
       }
      ],
      "blend_transition": 0.05
@@ -18,7 +18,7 @@
      ],
      "transitions": [
       {
-       "hunting": "query.all_animations_finished || query.is_charged"
+       "hunting": "query.all_animations_finished || query.property('mcrpg:strike')"
       }
      ],
      "blend_transition": 0.2
@@ -26,7 +26,7 @@
     "hunting": {
      "transitions": [
       {
-       "calm": "!query.has_target"
+       "calm": "!query.property('mcrpg:hunt')"
       }
      ]
     }

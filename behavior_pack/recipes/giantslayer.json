@@ -18,6 +18,7 @@
         "item": "minecraft:saddle"
       }
     ],
+    "unlock": { "context": "AlwaysUnlocked" },
     "result": {
       "item": "mcrpg:giantslayer"
     }

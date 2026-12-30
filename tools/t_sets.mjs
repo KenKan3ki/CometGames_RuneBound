@@ -106,7 +106,7 @@ const items = (r) => (r.ingredients ?? r.pattern.join("").replace(/ /g, "").spli
 const seen = {}; for (const r of all) if (r.tags?.includes("crafting_table") && (r.ingredients || r.pattern)) (seen[items(r)] ??= []).push(r);
 const same = Object.values(seen).filter((l) => l.length > 1 && l.some((r) => r.ingredients)).map((l) => l.map((r) => r.f)); ok(!same.length, `no two recipes take the same items ${same.join(" / ")}`);
 ok(new Set(all.map((r) => r.description.identifier)).size === all.length, "every recipe has its own name");
-for (const [set, item, words] of [["atlas", "minecraft:empty_map", "2 empty maps"], ["washi", "minecraft:paper", "2 paper"]]) for (const piece of Object.values(SLOT)) {
+for (const [set, item, words] of [["atlas", "minecraft:emptymap", "2 empty maps"], ["washi", "minecraft:paper", "2 paper"]]) for (const piece of Object.values(SLOT)) {
   const r = all.find((x) => x.f === `${set}_${piece}.json`); if (r?.result.item !== idOf(set, piece) || items(r) !== [`minecraft:iron_${piece}`, item, item].sort().join() || RECIPES[`${set}_${piece}`] !== `iron ${piece} + ${words}`) ok(false, `${set} ${piece} recipe`);
 }
 ok(true, "Atlas: the iron piece + 2 empty maps; Washi: the iron piece + 2 paper");

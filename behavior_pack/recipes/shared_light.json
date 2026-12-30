@@ -18,6 +18,7 @@
         "item": "minecraft:torch"
       }
     ],
+    "unlock": { "context": "AlwaysUnlocked" },
     "result": {
       "item": "mcrpg:shared_light"
     }

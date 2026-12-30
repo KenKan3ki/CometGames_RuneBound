@@ -4,40 +4,45 @@
 //   What goes in   any order, any slot. When exactly a recipe's items are inside, the scroll shows in the big slot
 //   What comes out a press on that picture writes it: the items are used up and the scroll goes to your bag. Until then nothing is used (0.41.0: no wait, like
 //                  the Kitchen Counter)
-//   The book       the skills you know, your own class first: press one and its items jump in from your bag. Red: something's missing. A second
-//                  tab has the runes (from Scribing 10), the arrows turn the page, the button shows only what you have at least one ingredient of
+//   The list       the skills you know: press one and its items jump in from your bag. Red: something's missing. It scrolls, and its lines (your class,
+//                  Every class, Runes from Scribing 10, Other classes) open one at a time (0.66.0): there are more skills than slots, and only what's
+//                  in a slot can be pressed. The button shows only what you have at least one ingredient of
 //   A scroll in    with an ink sac it becomes the skill you press (from 20); three of them and a glow ink sac make a Worn Scroll (from 30)
 //   Whose work     the player who presses: what they know counts, and they get the XP
 // desk.js has the costs, desk_recipes.js finds the recipe.
 import { ItemStack, system, world } from "@minecraft/server";
 import { attempt } from "../engine/attempt.js";
+import { GHOST } from "../engine/config.js";
 import { newItem } from "../engine/lore.js";
 import { renewed } from "../engine/refuse.js";
 import { typeIdOf } from "../engine/registry.js";
 import { handOver } from "../food/eating.js";
 import { isGhost } from "../food/counter.js";
 import { INK, PARCHMENT, bagOf, nameOf as itemName, plain } from "./desk.js";
-import { PER_PAGE, WORN, defOf, isScroll, matching, missing, nameOf, pagesOf, partsOf, perkOf, scrollsIn, started, timesOf, typeOf } from "./desk_recipes.js";
+import { MOST, WORN, defOf, isScroll, matching, missing, nameOf, partsOf, perkOf, scrollsIn, started, timesOf, typeOf } from "./desk_recipes.js";
 import { learned } from "./learn.js";
 import { WORN_SCROLL } from "./worn.js";
 import { creative, gain, has, lucky, perkLevel } from "./side.js";
 
 export const SCRIBING_DESK = "mcrpg:scribing_desk";
 const range = (from, n) => Array.from({ length: n }, (_, i) => from + i);
-/** The same numbers as in desk_ui.py. A container has 54 slots at most, so two pictures carry a text as well: the button the page's name, "back" the "1/2". */
-export const SLOT = { in: range(0, 9), out: 9, ghosts: range(10, 9), book: range(19, PER_PAGE), text: 47, result: 48, filter: 49, scrolls: 50, runes: 51, prev: 52, next: 53 };
+/** The same numbers as in desk_ui.py, all 54 a container can have. The last ghost's name is the red line under the slots, the button's name and number are the
+ *  open class's line under Other classes. */
+export const SLOT = { in: range(0, 9), out: 9, ghosts: range(10, 6), filter: 16, lines: range(17, 4), book: range(21, MOST) };
 export const SLOTS = 54;
-const GHOST = "§r§g§h§r", BLANK = "mcrpg:kitchen_blank", LACK = "§c§d", LOCKED = "§8§9", HIDDEN = "§0§0", CHOSEN = "§a§b", RESULT = "§7§6";   // as in food/counter.js: colour codes, so the name reads the same without them
-const ON = "§1§2", OFF = "§2§1", BACK = "§3§4", NEXT = "§4§3";   // the button's two sides and the two arrows
+const BLANK = "mcrpg:kitchen_blank", LACK = "§c§d", LOCKED = "§8§9", HIDDEN = "§0§0", RESULT = "§7§6";   // as in food/counter.js: colour codes, so the name reads the same without them
+const ON = "§1§2", OFF = "§2§1";   // the button's two sides
+const OPEN = "§a§b", ABOVE = "§3§4", BELOW = "§4§3", INNER = "§5§6", LINE = "§6§5";   // lines of the list: this one is open, it's above what's open or below it, the button's slot has one too, a class under Other classes
+const FEW = ["§1§3", "§3§1"];   // 0 and 1 under a line: the rest is the number of the picture
 const NEAR = 7, CYCLE = 30;
 const XP = { scroll: 80, rune: 50 };
-const PICTURES = [SLOT.out, ...range(SLOT.ghosts[0], SLOTS - SLOT.ghosts[0])];
+const PICTURES = range(SLOT.out, SLOTS - SLOT.out);
 
-const desks = new Map();   // "dimension x y z" -> { who: player id, pin: the recipe picked in the book, tab, page, only: just what you have something for,
-//                             pages: the book as it was sorted, drawn }
+const desks = new Map();   // "dimension x y z" -> { who: player id, pin: the recipe picked in the list, open: the line that's open, only: just what you have
+//                             something for, list: what's in it as it was sorted, keys: which line a picture stands for, drawn }
 const using = new Map();   // player id -> the desk they used last
 const placeOf = (block) => `${block.dimension.id} ${block.location.x} ${block.location.y} ${block.location.z}`;
-const stateOf = (block) => { const k = placeOf(block); if (!desks.has(k)) desks.set(k, { tab: "scroll", page: 0, drawn: [] }); return desks.get(k); };
+const stateOf = (block) => { const k = placeOf(block); if (!desks.has(k)) desks.set(k, { drawn: [] }); return desks.get(k); };
 const boxOf = (block) => block.getComponent("minecraft:inventory")?.container;
 const top = (block) => ({ x: block.location.x + 0.5, y: block.location.y + 1.1, z: block.location.z + 0.5 });
 const open = (player, recipe) => { const perk = perkOf(recipe); return !perk || has(player, perk); };
@@ -117,17 +122,15 @@ function draw(box, s, who) {
   if (s.pin?.how === "write" && ![...have.keys()].every((id) => s.pin.needs.some(([x]) => x === id) || (isScroll(id) && s.pin.def.type === "spell"))) s.pin = undefined;   // you put something else in
   const { recipe, ready } = readyFor(who, s, have), hint = ready ? undefined : recipe && recipe.how !== "write" ? recipe : s.pin;
   // the big slot: the scroll itself when you can write it, a pale one when it's what you picked
-  if (ready) put(box, s, SLOT.out, typeOf(recipe), `${RESULT}§f${nameOf(recipe)}`); else put(box, s, SLOT.out, BLANK, HIDDEN);
-  if (hint) put(box, s, SLOT.result, typeOf(hint), `§f${nameOf(hint)}`); else put(box, s, SLOT.result, BLANK, "");
+  if (ready || hint) put(box, s, SLOT.out, typeOf(ready ? recipe : hint), `${ready ? RESULT : ""}§f${nameOf(ready ? recipe : hint)}`); else put(box, s, SLOT.out, BLANK, HIDDEN);
   // what you picked: pale pictures of what still has to go in, red for what you don't have
   const gone = hint ? missing(hint, all).map(([id]) => id) : [], show = (hint ? missing(hint, have) : []).filter(([id]) => !have.has(id)).map(([id, n]) => [id, n, gone.includes(id)]);
   const scrolls = hint?.scrolls ? hint.scrolls - scrollsIn(have, hint.def) : 0;
   if (scrolls > 0) show.push([anyScroll(who, mine, hint.def), scrolls, !!mine && scrollsIn(mine, hint.def) < scrolls]);
   const free = SLOT.in.filter((i) => !box.getItem(i));
-  SLOT.ghosts.forEach((g, i) => { const it = show[free.indexOf(i)]; if (it) put(box, s, g, it[0], `${it[2] ? LACK : ""}§f${isScroll(it[0]) ? "Any scroll" : itemName(it[0])}`, it[1]); else put(box, s, g, BLANK, ""); });
   // like the anvil's "Too Expensive!": the one thing the pictures can't say
-  const above = recipe ?? s.pin, perk = above && perkOf(above);
-  put(box, s, SLOT.text, BLANK, perk && !has(who, perk) ? `§4Scribing level ${perkLevel(perk)}` : "");
+  const above = recipe ?? s.pin, perk = above && perkOf(above), words = perk && !has(who, perk) ? `§4Scribing level ${perkLevel(perk)}` : "";
+  SLOT.ghosts.forEach((g, i) => { const it = show[free.indexOf(i)]; put(box, s, g, it?.[0] ?? BLANK, `${it?.[2] ? LACK : ""}${g === SLOT.ghosts.at(-1) ? words : ""}`, it?.[1]); });
   drawBook(box, s, all, who);
 }
 /** Your bag and the desk in one Map. */
@@ -137,22 +140,34 @@ function anyScroll(who, mine, but) {
   const spare = [...(mine?.keys() ?? [])].filter((id) => isScroll(id) && defOf(id) !== but), pool = spare.length ? spare : [...learned(who)].map(typeIdOf).filter((id) => isScroll(id) && defOf(id) !== but);
   return pool[Math.floor(system.currentTick / CYCLE) % pool.length] ?? PARCHMENT;
 }
-/** One page of the book: what you can write first, then what you miss something for, then what's locked. Sorted when you open the desk or press a tab or
- *  the button and not after, so nothing moves under your finger. */
+/** The list: under the open line what you can write first, then what you miss something for, then what's locked. Sorted when you open the desk or press a
+ *  line or the button and not after, so nothing moves under your finger. */
 function drawBook(box, s, all, who) {
   const state = (r) => (!open(who, r) ? 2 : missing(r, all).length || (r.scrolls && !creative(who) && scrollsIn(together(who, box)) < r.scrolls) ? 1 : 0);
-  s.pages ??= pagesOf(partsOf(who, s.tab).map(({ title, list }) => ({ title, list: list.map((r, i) => [state(r), i, r]).filter(([, , r]) => !s.only || creative(who) || started(r, r === WORN ? together(who, box) : all)).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map((x) => x[2]) })).filter((g, i) => i === 0 || g.list.length));
-  const n = s.pages.length, page = s.pages[s.page = ((s.page % n) + n) % n];   // on from the last page is the first
+  const shown = ({ list }) => (!s.only || creative(who) ? list : list.filter((r) => started(r, r === WORN ? together(who, box) : all)));
+  if (!s.list) {
+    const { lines, others } = partsOf(who), n = (g) => shown(g).length;
+    if (s.open === undefined) s.open = (lines[0] ?? lines[1]).key;
+    const inner = others.find((g) => g.key === s.open), at = inner || s.open === "others" ? 3 : lines.findIndex((g) => g?.key === s.open);
+    const named = (title, count, ...codes) => [...codes, FEW[count] ?? "", title].join("§r");   // a §r between two codes, or their halves could make a third
+    const line = (key, title, code, count) => { const name = named(title, count, code, s.open === key || (inner && key === "others") ? OPEN : ""); s.keys.set(GHOST + name, key); return [name, Math.max(1, count)]; };
+    s.keys = new Map();
+    s.list = {
+      lines: [...lines, others.length ? { key: "others", title: "Other classes" } : undefined].map((g, i) => (g ? line(g.key, g.title, i <= at || at < 0 ? ABOVE : BELOW, i === 3 ? others.filter(n).length : n(g)) : [HIDDEN, 1])),
+      inner: inner ? [named(inner.title, n(inner), "", INNER, OPEN), Math.max(1, n(inner))] : ["", 1],
+      classes: s.open === "others" ? others.map((g) => line(g.key, g.title, LINE, n(g))) : [],
+      skills: shown(inner ?? lines[at] ?? { list: [] }).map((r, i) => [state(r), i, r]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map((x) => x[2]),
+    };
+  }
+  const { lines, inner, classes, skills } = s.list;
+  SLOT.lines.forEach((slot, i) => put(box, s, slot, BLANK, ...lines[i]));
+  put(box, s, SLOT.filter, BLANK, (s.only ? ON : OFF) + inner[0], inner[1]);
   SLOT.book.forEach((slot, i) => {
-    const r = page.list[i];
-    if (!r) return put(box, s, slot, BLANK, HIDDEN);   // filled, so a quick move never lands there
+    const r = skills[i];
+    if (!r) return put(box, s, slot, BLANK, ...(classes[i] ?? [HIDDEN]));   // filled, so a quick move never lands there
     const k = state(r);
     return put(box, s, slot, typeOf(r), `${["", LACK, LOCKED][k]}§f${nameOf(r)}${k === 2 ? `\n§7Scribing level ${perkLevel(perkOf(r))}` : ""}`);
   });
-  put(box, s, SLOT.scrolls, PARCHMENT, `${s.tab === "scroll" ? CHOSEN : ""}§fScrolls`);
-  put(box, s, SLOT.runes, "mcrpg:empower", `${s.tab === "rune" ? CHOSEN : ""}§fRunes`);
-  put(box, s, SLOT.filter, BLANK, `${s.only ? ON : OFF}§r${page.title}`);
-  put(box, s, SLOT.prev, BLANK, n > 1 ? `${BACK}§r${s.page + 1}/${n}` : HIDDEN); put(box, s, SLOT.next, BLANK, n > 1 ? NEXT : HIDDEN);
 }
 
 // ---------------------------------------------------------------- the book
@@ -163,12 +178,11 @@ export function press(player, picture) {
   if (block?.typeId !== SCRIBING_DESK) return;
   const box = boxOf(block), s = stateOf(block), full = picture.nameTag ?? "", name = full.replace(/§./g, "").split("\n")[0];
   if (!box) return;
-  const show = (what) => Object.assign(s, { page: 0, pages: undefined }, what);
+  const key = s.keys?.get(full);
   if (full.includes(RESULT)) write(player, block, box, s, picture.typeId);
-  else if (picture.typeId === BLANK) { if (full.includes(NEXT)) s.page++; else if (full.includes(BACK)) s.page--; else if (full.includes(ON) || full.includes(OFF)) show({ only: !s.only }); }
-  else if (name === "Scrolls") show({ tab: "scroll" });
-  else if (name === "Runes") show({ tab: "rune" });
-  else { const recipe = s.pages?.[s.page]?.list.find((r) => typeOf(r) === picture.typeId && nameOf(r) === name); if (recipe) pick(player, box, s, recipe); }
+  else if (key) Object.assign(s, { open: s.open === key ? null : key, list: undefined });   // a second press closes it
+  else if (full.includes(ON) || full.includes(OFF)) Object.assign(s, { only: !s.only, list: undefined });
+  else { const recipe = s.list?.skills.find((r) => typeOf(r) === picture.typeId && nameOf(r) === name); if (recipe) pick(player, box, s, recipe); }
   tickDesk(block);
 }
 /** One set of its items goes from your bag into the slots, another set with every press. If something's missing nothing moves, and the slots show what
@@ -220,7 +234,7 @@ world.beforeEvents.playerInteractWithBlock.subscribe(({ block, player, isFirstEv
   if (!boxOf(block)) { if (isFirstEvent !== false) system.run(() => attempt("scribing desk", () => renew(block, player))); return; }
   const s = stateOf(block);
   if (s.who !== player.id) s.pin = undefined;
-  Object.assign(s, { who: player.id, tab: "scroll", page: 0, pages: undefined });
+  Object.assign(s, { who: player.id, open: undefined, list: undefined });
   using.set(player.id, block);
 });
 world.afterEvents.playerLeave.subscribe(({ playerId }) => using.delete(playerId));

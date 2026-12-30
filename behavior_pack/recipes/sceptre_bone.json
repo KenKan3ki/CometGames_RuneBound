@@ -18,6 +18,7 @@
         "item": "minecraft:soul_torch"
       }
     ],
+    "unlock": { "context": "AlwaysUnlocked" },
     "result": {
       "item": "mcrpg:sceptre_bone"
     }

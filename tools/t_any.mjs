@@ -26,7 +26,7 @@ for (const cls of ["fighter", "mage", "necromancer"]) {
   ok(!L.teach(p, "bard", 14).some((d) => ANY.includes(d.id)), "and not a second time in another class");
 }
 ok(L.howToLearn(get("rebuke")) === "Reach level 5 in any class.", L.howToLearn(get("rebuke")));
-ok(D.partsOf(p, "scroll").some((x) => x.title === "Every class" && x.list.length === 5), "the Scribing Desk has a part for them");
+ok(D.partsOf(p).lines[1].title === "Every class" && D.partsOf(p).lines[1].list.length === 6, "the Scribing Desk has a part for them");
 // ---- where they go
 await scene("bard"); const data = G.gearAt(p, "chest").data;
 for (const [id, a] of [["last_light", "low_hp"], ["cinderproof", "hurt"], ["gillstone", "land"]]) {

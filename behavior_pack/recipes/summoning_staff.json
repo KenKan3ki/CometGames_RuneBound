@@ -21,6 +21,7 @@
         "item": "minecraft:emerald"
       }
     ],
+    "unlock": { "context": "AlwaysUnlocked" },
     "result": {
       "item": "mcrpg:summoning_staff"
     }

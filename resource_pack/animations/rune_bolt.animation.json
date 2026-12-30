@@ -6,8 +6,8 @@
    "bones": {
     "aim": {
      "rotation": [
-      "-query.target_x_rotation",
-      "-query.target_y_rotation",
+      "query.property('mcrpg:pitch')",
+      "query.property('mcrpg:yaw') - query.body_y_rotation",
       0
      ]
     },

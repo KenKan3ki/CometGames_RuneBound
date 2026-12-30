@@ -18,6 +18,7 @@
         "item": "minecraft:fishing_rod"
       }
     ],
+    "unlock": { "context": "AlwaysUnlocked" },
     "result": {
       "item": "mcrpg:pull"
     }

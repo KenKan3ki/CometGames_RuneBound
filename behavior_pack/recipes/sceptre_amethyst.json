@@ -15,6 +15,7 @@
         "item": "minecraft:amethyst_block"
       }
     ],
+    "unlock": { "context": "AlwaysUnlocked" },
     "result": {
       "item": "mcrpg:sceptre_amethyst"
     }

@@ -1,0 +1,45 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.mcrpg.held.star_compass.hf": {
+      "loop": true,
+      "bones": {
+        "held": {
+          "position": [
+            -5.1,
+            27.66,
+            -2.82
+          ]
+        },
+        "pose": {
+          "rotation": [
+            -60.88,
+            4.41,
+            -159.5
+          ],
+          "scale": 0.68
+        }
+      }
+    },
+    "animation.mcrpg.held.star_compass.ht": {
+      "loop": true,
+      "bones": {
+        "held": {
+          "position": [
+            0.0,
+            22.0,
+            -1.0
+          ]
+        },
+        "pose": {
+          "rotation": [
+            53.49,
+            3.91,
+            173.57
+          ],
+          "scale": 0.55
+        }
+      }
+    }
+  }
+}

@@ -18,6 +18,7 @@
         "item": "minecraft:red_wool"
       }
     ],
+    "unlock": { "context": "AlwaysUnlocked" },
     "result": {
       "item": "mcrpg:duelist_boots"
     }

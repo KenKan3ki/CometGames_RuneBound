@@ -7,7 +7,7 @@ const RB = process.env.RB_ITEMS + "/..", RP = RB + "/../resource_pack", json = (
 const G = JSON.parse(readFileSync(process.env.RB_GAMEDATA, "utf8"));
 const EFFECTS = new Set(G.effects), CAUSES = new Set(G.causes), SOUNDS = new Set(G.sounds), MOBS = new Set(G.entities.map((x) => "minecraft:" + x));
 try { for (const k of Object.keys(json(RP + "/sounds/sound_definitions.json").sound_definitions)) SOUNDS.add(k); } catch { /* the add-on has no sounds of its own */ }
-const EVENTS = {}; for (const f of readdirSync(RB + "/entities")) { const e = json(`${RB}/entities/${f}`)["minecraft:entity"]; EVENTS[e.description.identifier] = new Set(Object.keys(e.events ?? {})); }
+const EVENTS = {}, PROPS = {}; for (const f of readdirSync(RB + "/entities")) { const e = json(`${RB}/entities/${f}`)["minecraft:entity"]; EVENTS[e.description.identifier] = new Set(Object.keys(e.events ?? {})); PROPS[e.description.identifier] = e.description.properties ?? {}; }
 const PARTS = new Set(readdirSync(RP + "/particles").map((f) => json(`${RP}/particles/${f}`).particle_effect.description.identifier));
 export const hasSound = (id) => SOUNDS.has(id);
 let list = []; export const problems = () => { const l = [...new Set(list)]; list = []; return l; };
@@ -24,6 +24,9 @@ function entity(P) {
   wrap(P, "setOnFire", function (s) { if (!num(s) || s < 1) say(`fire for ${s} seconds`); });
   wrap(P, "triggerEvent", function (id) { if (EVENTS[this.typeId] && !EVENTS[this.typeId].has(id)) say(`${this.typeId} has no event ${id}`); });
   wrap(P, "setDynamicProperty", function (k, v) { if (v !== undefined && !["string", "number", "boolean"].includes(typeof v) && !vec(v)) say(`property ${k} = ${typeof v}`); if (typeof v === "number" && !num(v)) say(`property ${k} = ${v}`); });
+  wrap(P, "setProperty", function (k, v) { if (!this.isValid) throw new Error("InvalidEntityError"); const d = PROPS[this.typeId]?.[k]; if (!d) say(`${this.typeId} has no property ${k}`); else if (d.type === "bool" ? typeof v !== "boolean" : !num(v) || v < d.range[0] || v > d.range[1]) say(`${this.typeId} ${k} = ${v}`); });
+  wrap(P, "applyImpulse", function (v) { if (!this.isValid) throw new Error("InvalidEntityError"); if (!vec(v)) say(`impulse ${JSON.stringify(v)}`); });
+  wrap(P, "setRotation", function (r) { if (!num(r.x) || !num(r.y)) say(`rotation ${JSON.stringify(r)}`); });
   wrap(P, "playSound", function (id, o) { sound(id, o); });
   wrap(P, "clearVelocity", function () { if (!this.isValid) throw new Error("InvalidEntityError"); });
 }

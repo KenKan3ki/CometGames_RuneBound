@@ -3,6 +3,8 @@
 // This file must not import "@minecraft/server": the build tool reads it in Node.
 
 export const NAMESPACE = "mcrpg";
+/** How the name of a picture starts: an item that only shows something in a block's slots (food/counter.js). Colour codes, so the name reads the same without them. */
+export const GHOST = "§r§g§h§r";
 
 /** The Mage's base max mana. Mage levels add MANA_PER_LEVEL each, Mana Crystals add the rest (mana.js). */
 export const MAX_MANA = 100;

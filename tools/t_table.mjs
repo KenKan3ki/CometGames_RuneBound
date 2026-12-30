@@ -61,9 +61,11 @@ const load = (s) => G.readGear(s, G.partOf(s)), at = (r, k) => (r === SEALS ? 33
 /** What the screen is told about the rows, in the title's codes: the open one, and the names of those that show. */
 const open = () => [0, 1, 2, 3, 4].findIndex((r) => says(50, T.view + r)), names = () => [0, 1, 2, 3, 4].filter((r) => says(50, T.on + r)).map((r) => (r === SEALS ? "Seals" : shown(A.ACT.slice(...[[0, 1], [1, 2], [2, 3], [3, 4]][r]).concat({ 0: ["draw", "bolt", "hurt"], 1: ["draw_sneak", "land"], 2: ["arrow_hit", "kill"], 3: ["low_hp"] }[r]).find((a) => says(50, T.act + A.ACT.indexOf(a)))))),
   places = () => 4 + 2 * [0, 1, 2].findIndex((k) => says(50, T.size + k)), sockets = () => 1 + [0, 1, 2].findIndex((k) => says(50, T.seals + k));
+/** What the screen is told about a row's scrolls, in the price's codes: M the main one, s a sub (on the open row). */
+const marked = (r) => [...Array(8).keys()].map((k) => (says(51, T.main + 8 * r + k) ? "M" : r === open() && says(51, T.sub + k) ? "s" : "-")).join("");
 const { triggerName } = await import("./s/engine/glyphs.js"), { ACTIONS } = await import("./s/engine/config.js");
 const shown = (a, mode = says(50, T.keys) ? "kb" : "ps") => (a === "draw_sneak" ? "Crouch + draw" : triggerName(ACTIONS.find((x) => x.id === a), mode));   // the full name is too long for a phone
-const press = (p, what) => { const i = box.findIndex((s) => s && says(box.indexOf(s), what)); if (i < 0) throw new Error("no picture " + what); quick(p, i); };
+const press = (p, what, late) => { const i = box.findIndex((s) => s && says(box.indexOf(s), what)); if (i < 0) throw new Error("no picture " + what); quick(p, i, late); };
 globalThis.__players = [];
 const WAND = "mcrpg:wand_frost", STAFF = "mcrpg:staff_archmage";
 const fresh = (cls, items = {}, worn = {}) => { A.__test.sessions.clear(); ground.length = 0; under = "minecraft:stone"; carts = []; const p = person("p", cls); for (const [i, s] of Object.entries(items)) p.inv[i] = s; Object.assign(p.worn, worn); globalThis.__players = [p]; table(); p.location = { ...block.location, z: 1 }; return p; };
@@ -79,6 +81,11 @@ const it = (t, n) => new ItemStack(t, n);
   press(p, T.bag + 1); ok(name(SLOT.medal) === "Frost Wand" && p.inv[12]?.typeId === WAND && names().join() === "Use,Crouch + use,Hit a mob,Hold use,Seals", `press the wand: it's on the table and still in your bag (${names()})`);
   press(p, T.bag + 2); ok(name(0) === "Iron Helmet" && names()[0] === "Get hurt", "a helmet in the bag has a helmet's triggers"); press(p, T.worn + 3); ok(name(0) === "Diamond Boots" && says(44, T.open) && !says(46, T.open), "the boots you wear, without taking them off");
   ok(p.worn.Feet && count(p) === all && !p.inv.some(isGhost), "nothing moved, no picture left in the bag"); }
+// John's PS5, Dec 30: pressing the Bow again and again never chose it. Its picture flew to a free slot in front of the real one, and the table looked before it heard
+// of the press: two bows, and the first was gone by the time it looked for it
+{ const p = fresh("fighter", { 0: it("minecraft:iron_sword"), 1: it("minecraft:bread"), 2: it("minecraft:iron_helmet"), 9: it("mcrpg:cheese", 2), 11: it("minecraft:bow") }); const all = count(p); use(p); press(p, T.bag + 1, true); ok(name(0) === "Iron Helmet", "the helmet");
+  press(p, T.bag + 2, true); ok(name(0) === "Bow" && says(47, T.open) && !p.inv.some(isGhost), `the Bow, heard late, with a free slot in front of it: ${name(0)}`); press(p, T.bag, true); ok(name(0) === "Iron Sword", `and back: ${name(0)}`); for (let k = 0; k < 6; k++) { press(p, T.bag + (k % 3), true); ok(name(0) === ["Iron Sword", "Iron Helmet", "Bow"][k % 3], `press ${k}: ${name(0)}`); }
+  p.inv[3] = box[47].clone(); ok(G.allGear(p).length === 3, "a picture in the bag is never a piece of gear"); p.inv[3] = undefined; ok(count(p) === all, "counted"); }
 // the held weapon first; many pieces turn pages
 { const p = fresh("fighter", Object.fromEntries([...Array(12).keys()].map((i) => [i, it("minecraft:iron_sword")]))); p.selectedSlotIndex = 7; use(p);
   ok(A.__test.sessionOf(p).ref.slot === 7, "the weapon in your hand is on the table when you open it"); const seen = new Set();
@@ -108,7 +115,7 @@ const it = (t, n) => new ItemStack(t, n);
   click(p, p.inv, p.inv.findIndex((s) => s?.typeId === typeIdOf("firebolt"))); click(p, box, at(0, 0)); click(p, p.inv, 35); ok(count(p) === all, "the same scroll onto itself: counted"); }
 // runes, idle marks and messages
 { const p = fresh("mage", { 0: it(STAFF), 9: S("empower"), 10: S("blink"), 11: S("twin"), 12: S("firebolt") }), all = count(p); use(p);
-  quickIn(p, 9); ok(/Now add a skill/.test(name(50)), name(50)); quickIn(p, 10); const works = R.runeFits(get("empower"), get("blink")); ok(works || (/nothing/.test(name(50)) && says(at(0, 0), T.idle)), `a rune with nothing to do says so: ${name(50)}`);
+  quickIn(p, 9); ok(/Now add a skill/.test(name(50)), name(50)); quickIn(p, 10); const works = R.runeFits(get("empower"), get("blink")); ok(works || (/nothing/.test(name(50)) && says(51, T.idle)), `a rune with nothing to do says so: ${name(50)}`);
   quickIn(p, 11); if (!R.runeFits(get("twin"), get("blink"))) ok(/does nothing on Blink/.test(name(50)) && p.inv.some((s) => s?.typeId === typeIdOf("twin")), `and one that fits nothing here stays yours: ${name(50)}`); quickIn(p, 12); quickIn(p, p.inv.findIndex((s) => s?.typeId === typeIdOf("twin"))); ok(list(p.inv[0], 0).includes("twin,firebolt"), list(p.inv[0], 0)); ok(count(p) === all, "counted"); }
 // full circle, armor's own rules, a class rune
 { const p = fresh("mage", { 0: it("mcrpg:wand"), 9: S("firebolt", 9), 10: S("frost_armor", 2), 11: S("soulbound"), 12: S("carnage") }, { Chest: it("minecraft:iron_chestplate") }), all = count(p); use(p);
@@ -195,7 +202,7 @@ for (const cls of C.CLASSES.filter((c) => c.ready)) {
     const what = rnd(20), was = count(p); let did;
     if (what < 6) { const i = rnd(36); did = `quick in ${i} ${p.inv[i]?.typeId}`; if (!p.cursor) quickIn(p, i); }
     else if (what < 9) { const i = rnd(36); did = `quick out ${i}`; if (!p.cursor && (i > 0 && !says(i, T.none) && !says(i, T.hidden))) quick(p, i, rnd(2) === 0); }
-    else if (what < 11) { const t = [T.row + rnd(5), T.worn + rnd(2), T.bag + rnd(5), T.more][rnd(4)], i = SLOT.rows.concat(SLOT.worn, SLOT.bag).find((x) => says(x, t)); did = `press ${t}`; if (i && !p.cursor) quick(p, i); }
+    else if (what < 11) { const t = [T.row + rnd(5), T.worn + rnd(2), T.bag + rnd(5), T.more][rnd(4)], i = SLOT.rows.concat(SLOT.worn, SLOT.bag).find((x) => says(x, t)); did = `press ${t}`; if (i && !p.cursor) quick(p, i, rnd(2) === 0); }
     else if (what < 15) { const i = rnd(36); did = `click bag ${i}`; click(p, p.inv, i); }
     else if (what < 18) { const s = A.__test.sessionOf(p), i = rnd(6) ? at(s?.view ?? 0, rnd((s?.view ?? 0) === SEALS ? 3 : 8)) : 0; did = `click table ${i}`; if (!says(i, T.none) && !says(i, T.hidden)) click(p, box, i); }
     else if (what === 18) { did = "drop"; if (p.cursor && isGhost(p.cursor)) drop(p); }
@@ -209,12 +216,16 @@ console.log(`${moves} random moves counted`);
 
 // ---- 0.65.0: the MAIN and SUB name tags, on a button and on armor; a scroll alone, a Strike scroll, a song or another class's gets none
 { const p = fresh("mage", { 0: it(STAFF), 9: S("fireball"), 10: S("frost_nova"), 11: S("blizzard"), 12: S("homing"), 13: S("arcane_shield"), 14: S("frost_armor"), 15: S("storm_seal") }, { Chest: it("mcrpg:runecaster_chestplate") }); use(p);
-  const add = (id) => quickIn(p, p.inv.findIndex((s) => s?.typeId === typeIdOf(id))), tags = (r = 0) => [...Array(8).keys()].map((k) => (says(at(r, k), T.main) ? "M" : says(at(r, k), T.sub) ? "s" : "-")).join("");
+  const add = (id) => quickIn(p, p.inv.findIndex((s) => s?.typeId === typeIdOf(id))), tags = () => marked(open());
   add("homing"); add("fireball"); ok(tags() === "--------", `one scroll on its own: no tag (${tags()})`); add("frost_nova"); ok(tags() === "-Ms-----", `a second one: main and sub (${tags()})`); add("blizzard"); ok(tags() === "-Mss----", `and a third (${tags()})`);
-  quick(p, at(0, 1)); ok(tags() === "--Ms----", `the main one taken out: the next is the main one (${tags()})`); add("storm_seal"); press(p, T.row + 4); ok(tags(SEALS).startsWith("---"), "seals have none");
+  quick(p, at(0, 1)); ok(tags() === "--Ms----", `the main one taken out: the next is the main one (${tags()})`); add("storm_seal"); press(p, T.row + 4); ok(tags().startsWith("---"), "seals have none"); ok(marked(0) === "--M-----", `the small copy in the first row still has its gold rim (${marked(0)})`);
   press(p, T.worn + 1); add("arcane_shield"); add("frost_armor"); ok(tags() === "Ms------", `armor too (${tags()})`); ok(box.every((s) => !s?.nameTag || s.nameTag.startsWith("§")), "no name starts with a digit: the game's screens would read it as a number (seen on John's PS5, Dec 30)");
-  const q = fresh("barbarian", { 0: it("minecraft:iron_axe"), 9: S("rend"), 10: S("bone_crack") }); use(q); press(q, T.row + 2); quickIn(q, 9); quickIn(q, 10); ok([0, 1].every((k) => box[at(2, k)] && !says(at(2, k), T.main) && !says(at(2, k), T.sub)), "Strike scrolls have none");
-  const b = fresh("bard", { 0: it("mcrpg:guitar"), 9: S("song_of_valor"), 10: S("song_of_haste") }); use(b); quickIn(b, 9); quickIn(b, 10); ok([0, 1].every((k) => box[at(0, k)] && !says(at(0, k), T.main) && !says(at(0, k), T.sub)), "nor songs"); }
+  const q = fresh("barbarian", { 0: it("minecraft:iron_axe"), 9: S("rend"), 10: S("bone_crack") }); use(q); press(q, T.row + 2); quickIn(q, 9); quickIn(q, 10); ok([0, 1].every((k) => box[at(2, k)]) && marked(2) === "--------", "Strike scrolls have none");
+  const b = fresh("bard", { 0: it("mcrpg:guitar"), 9: S("song_of_valor"), 10: S("song_of_haste") }); use(b); quickIn(b, 9); quickIn(b, 10); ok([0, 1].every((k) => box[at(0, k)]) && marked(0) === "--------", "nor songs"); }
+
+// ---- a name holds 255 letters at most: a full circle with tags on every trigger
+{ const p = fresh("mage", { 0: it(STAFF), ...Object.fromEntries(["fireball", "frost_nova", "blizzard", "homing"].map((id, i) => [9 + i, S(id, 40)])) }); use(p); let most = 0;
+  for (let r = 0; r < 4; r++) { press(p, T.row + r); for (const id of ["fireball", "frost_nova", "blizzard", ...Array(5).fill("homing")]) { quickIn(p, p.inv.findIndex((s) => real(s) && s.typeId === typeIdOf(id))); most = Math.max(most, ...box.map((s) => s?.nameTag?.length ?? 0)); } } ok(most > 60 && most <= 200, `the longest name: ${most}`); }
 
 // ---- the files
 const walk2 = (c, see) => { if (Array.isArray(c)) c.forEach((x) => walk2(x, see)); else if (c && typeof c === "object") { see(c); Object.values(c).forEach((v) => walk2(v, see)); } };
@@ -233,6 +244,6 @@ if (fs.existsSync(f)) {
   // the rows' names are written in the screen: the same as the script's
   for (const a of A.ACT) for (const mode of ["ps", "kb"]) { const label = []; walk2(ui, (c) => { if (c.type === "label" && JSON.stringify(c.bindings ?? "").includes(tok(T.act + A.ACT.indexOf(a)))) label.push(c.text); }); ok(label.includes(shown(a, mode)) && label.every((x) => x === shown(a, "ps") || x === shown(a, "kb")), `${a} is called ${shown(a, mode)} (${[...new Set(label)]})`); }
   const all = JSON.stringify(ui); for (const t of new Set([...all.matchAll(/"(textures\/(?:spell_ui|spellbook)[^"]+)"/g)].map((m) => m[1]))) ok(fs.existsSync(`${src}/resource_pack/${t}.png`), `picture ${t}`);
-  for (const [k, n] of [["open", T.open], ["hidden", T.hidden], ["none", T.none], ["locked", T.locked], ["idle", T.idle], ["more", T.more], ["keys", T.keys], ["main", T.main], ["sub", T.sub], ...range5.flatMap((r) => [[`row ${r} open`, T.view + r], [`row ${r}`, T.on + r]]), ...[0, 1, 2].flatMap((k) => [[`size ${k}`, T.size + k], [`seals ${k}`, T.seals + k]]), ...A.ACT.map((a, i) => [a, T.act + i])]) ok(all.includes(tok(n)), `the screen knows the code for ${k}`);
+  for (const [k, n] of [["open", T.open], ["hidden", T.hidden], ["none", T.none], ["locked", T.locked], ["more", T.more], ["keys", T.keys], ...[...Array(8).keys()].flatMap((k) => [[`idle ${k}`, T.idle + k], [`sub ${k}`, T.sub + k], ...[0, 1, 2, 3].map((r) => [`main ${r} ${k}`, T.main + 8 * r + k])]), ...range5.flatMap((r) => [[`row ${r} open`, T.view + r], [`row ${r}`, T.on + r]]), ...[0, 1, 2].flatMap((k) => [[`size ${k}`, T.size + k], [`seals ${k}`, T.seals + k]]), ...A.ACT.map((a, i) => [a, T.act + i])]) ok(all.includes(tok(n)), `the screen knows the code for ${k}`);
 } else ok(false, "ui/arcane_table.json is missing");
 console.log(bad ? `${bad} BAD` : "all passed"); process.exit(bad ? 1 : 0);

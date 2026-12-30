@@ -102,6 +102,13 @@ scene(); w.wall = 6; addMob("z", 0, 12); give("mcrpg:echo_bell"); await run(25);
 scene(); w.wall = 12; give("mcrpg:vine_hook"); await run(25); use(); await run(70); ok(p.location.z > 9 && p.location.z < 12, `Vine Hook: you end up at the wall (${p.location.z.toFixed(1)} of 12)`);
 scene(); w.wall = 18; give("mcrpg:vine_hook"); await run(25); use(); await run(4); p.isSneaking = true; await run(60); ok(p.location.z < 12, `Vine Hook: crouching lets go (${p.location.z.toFixed(1)} of 18)`);
 scene(); w.wall = 12; give("mcrpg:vine_hook"); p.isOnGround = false; await run(25); use(); await run(70); ok(p.fx.slow_falling, "Vine Hook: in the air at the end, you fall slowly");
+// a tower 6 high, with the game's own gravity and air drag: even speed on the way, then you stand on it
+{ scene(); const top = 70, solid = (x, y, z) => y < (z >= 8 ? top : 64); w.ground = (x, z) => (z >= 8 ? top : 64); give("mcrpg:vine_hook"); p.look = { x: 0, y: 0.5, z: 0.866 };
+  w.dim.getBlockFromRay = () => ({ block: { location: { x: 0, y: 69, z: 8 } }, face: "North", faceLocation: { x: 0.5, y: 0.6, z: 0 } });
+  await run(25); const v = { y: 0, z: 0 }, path = []; let pushes = 0; p.applyKnockback = (h, up) => { v.z = h.z; v.y = up; pushes++; }; p.location = { x: 0.5, y: 64, z: 0 }; p.vel = undefined; use();
+  for (let k = 0; k < 60; k++) { await run(1); const l = p.location; let y = l.y + v.y, z = l.z + v.z; if (solid(0, y, l.z + 0.29)) { y = v.y < 0 ? Math.ceil(y) : l.y; v.y = 0; p.isOnGround = true; } else p.isOnGround = false; if (solid(0, y, z + 0.3)) z = l.z; path.push(Math.hypot(y - l.y, z - l.z)); p.location = { ...l, y, z }; v.y = (v.y - 0.08) * 0.98; v.z *= p.isOnGround ? 0.546 : 0.91; }
+  const way = path.slice(5, 12); ok(p.location.y === top && p.location.z > 7.9 && p.isOnGround, `Vine Hook: aimed at the top block of a tower, you stand on it (${p.location.y}, ${p.location.z.toFixed(1)})`);
+  ok(Math.max(...way) - Math.min(...way) < 0.08, `Vine Hook: even speed on the way (${way.map((n) => n.toFixed(2)).join(" ")})`); ok(pushes >= 12 && pushes < 40, `and it lets go by itself (${pushes} pushes)`); }
 // ---- the Ender Anchor: marking is free, 5 minutes, a rejoin keeps the spot, another dimension works
 scene(); give("mcrpg:ender_anchor"); await run(25); use(); await run(20); ok(left("mcrpg:ender_anchor") === 4 && says(/Spot marked/), "Ender Anchor: marking takes no charge");
 forget("me"); p.location = { x: 80, y: 70, z: 9 }; await run(20); use(); await run(20); ok(p.location.x === 0 && left("mcrpg:ender_anchor") === 3, "Ender Anchor: back at the spot after a rejoin, one charge for the trip");

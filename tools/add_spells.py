@@ -39,7 +39,7 @@ for d in new:
     dump(item(i), {"format_version": "1.21.60", "minecraft:item": {"description": {"identifier": f"mcrpg:{i}", "menu_category": {"category": "items", "group": f"mcrpg:itemGroup.name.scrolls_{d['cls']}_{d['kind']}"}},
         "components": {"minecraft:icon": {"textures": {"default": tex}}, "minecraft:display_name": {"value": f"{d['name']} Scroll"}, "minecraft:max_stack_size": 16}}})
     if d.get("recipe") and d.get("type") != "spell": dump(os.path.join(BP, "recipes", f"{i}.json"), {"format_version": "1.20.10", "minecraft:recipe_shapeless": {"description": {"identifier": f"mcrpg:recipe_{i}"},
-        "tags": ["crafting_table"], "ingredients": [{"item": x} for x in d["recipe"]], "result": {"item": f"mcrpg:{i}"}}})
+        "tags": ["crafting_table"], "ingredients": [{"item": x} for x in d["recipe"]], "unlock": {"context": "AlwaysUnlocked"}, "result": {"item": f"mcrpg:{i}"}}})
 cp = os.path.join(BP, "item_catalog/crafting_item_catalog.json"); cat = load(cp); groups = {g["group_identifier"]["name"]: g for c in cat["minecraft:crafting_items_catalog"]["categories"] for g in c["groups"]}
 for d in sorted(new, key=lambda d: d["level"]):
     mine = f"mcrpg:itemGroup.name.scrolls_{d['cls']}_"; g = next((g["items"] for n, g in groups.items() if n.startswith(mine)), None)   # scroll_groups.py puts it with its kind

@@ -1,6 +1,6 @@
 # Runebound backlog
 
-Up to date for version 0.65.1. This is the only backlog: every session reads and changes it here.
+Up to date for version 0.66.0. This is the only backlog: every session reads and changes it here.
 
 **How to update it:** pull first, then move or edit the row in the same commit as the work. John decides the order, and nothing gets built from here until he says so. New ideas from him go under Next. Numbers in brackets are the version's note in `docs/notes/`.
 
@@ -9,28 +9,10 @@ Up to date for version 0.65.1. This is the only backlog: every session reads and
 | Item | What John asked for | What he needs to decide or do |
 | --- | --- | --- |
 | Armor sets | At least 10 sets for every class | Pick from the 85 new ones listed in [the content plan](docs/plans/armor-scrolls-seals-trinkets-runes.md#armor-sets). Two per class at a time, because each one needs a lot of drawing |
-| Test pack on the phone | "I wont do the phone right now, just add it to the backlog if its still pertinent" (Dec 30). It is: touch controls and the small screen haven't been tried. The PS5 run is done | After 0.66.0: play the new test pack on the phone and send a picture of its results page |
+| Trinket Pouch | One hotbar slot that holds three trinkets ("I like the pouch"). On his PS5: "i couldnt put any trinkets inside of it". Not in 0.66.0. Likely cause, the test that settles it and a way round: [trinket pouch](docs/plans/trinket-pouch.md). What it does: [the content plan](docs/plans/armor-scrolls-seals-trinkets-runes.md#trinkets) | Play the pouch test in the next test pack |
+| Test pack on the phone | "I wont do the phone right now, just add it to the backlog if its still pertinent" (Dec 30). It is: touch controls and the small screen haven't been tried. The PS5 run is done | Play the next test pack on the phone too and send a picture of its results page |
 | More trinkets | 15 are in the add-on, 12 more are planned | Pick which come next: [the content plan](docs/plans/armor-scrolls-seals-trinkets-runes.md#trinkets) |
 | Toad and tree summons | "the toad and the tree summon will be replaced soon": Summon Bog Toad and Summon Ancient Treant. He didn't say with what. **Don't polish these two meanwhile** | Bring what replaces them |
-
-## Being built for 0.66.0
-
-What John found when he played the test pack on his PS5 on December 30. Causes we name are likely, not proven in game. On that run Fishing, Hold on a sabre, the hammer, the Kitchen Counter and Scribing Desk, and the 12 new seals worked.
-
-| Item | What John saw | What we do |
-| --- | --- | --- |
-| Summon modes | "The summons dont stop their aggression when switching between modes, they only stop when the thing is dead" | They let go of their target when the mode changes |
-| Flying mobs that attack | "the hawks dive doesnt work, he just stays in his dive animation and never gets any closer to the mob", and the same for the Spirit Dragon and every other flyer. The crow once had this defect | Fix them the way John's other session fixed the crow |
-| Wisp and Rune Sentinel shots | They miss, or die on grass, a tree or the ground they start too close to, and he hears it when a shot dies | Shots that get past, start higher and end without a sound |
-| Animations that jump | The Tollshell (from the test pack) shrinks and grows again and again. Likely how smooth keyframes are written, and 26 of our clips are written that way, the hawk's attack too | Rewrite those keyframes |
-| Arcane Table | "Use" and "Crouch + use" are always drawn over the row's name. "The menu still gets fully redrawn when picking up a item". "The selecting item in your bag doesnt always work too" | Fix all three |
-| Recipe lists | "The left side should be a scroll and not arrows. The crafting table doesnt use arrows for pages", "Same for the kitchen counter" | One list that scrolls. To solve first: every recipe shown takes a slot of the block, and there are more recipes than slots |
-| Star Compass | "the compass doesnt move its needle like the normal compass". On his PS5 the turning needle points the right way, but the arm moves while it turns | Keep the arm still, then it goes in the add-on |
-| Vine Hook | The pull isn't smooth | Smooth it |
-| Trinket Pouch | One hotbar slot that holds three trinkets ("I like the pouch"). His test of it wasn't finished. How it works and how to build it: [the content plan](docs/plans/armor-scrolls-seals-trinkets-runes.md#trinkets) | See what the results allow |
-| Fishing | The seventh side skill. Its test passed | Turn it on |
-| Bear Trap | Its new model doesn't show | Fix the model |
-| Atlas armor | He couldn't craft it in the test: he had no empty maps | Look at the empty maps recipe |
 
 ## Next
 
@@ -55,6 +37,18 @@ The tests pass for all of these, but only John can say if they work in Minecraft
 
 | Item | What John asked for | What to check |
 | --- | --- | --- |
+| Crafting recipes the game skipped | "Non of the armors for any class appeared" in the crafting table. 231 of our 258 crafting recipes had no `unlock`, so Minecraft threw them away: class armor, hammers, sabres, great axes, runes, seals and more. All have it now, and "Move the armor up": armor comes right after our tables (0.66.0) | Crafting table, Equipment tab: if the class armor is there, with hammers and sabres after it. Then make a Knight Helmet (iron helmet and 2 white wool) |
+| Summons, risen and the hawk fight by script | "the hawks dive doesnt work", the same for every flyer, and many hit nothing. Now a script flies them, lands their blows and moves their shots (0.66.0). What he saw on his PS5: [his words and results](docs/ps5-test-dec30.md) | **First:** if the hawk dives and hits, and the raven reaches its target. If they look smooth beside you, stay out of your way and come along into a house and a cave. If all eleven hurt something. If the hawk stays when told to sit |
+| Summon modes | "The summons dont stop their aggression when switching between modes": a switch ends the fight at once (0.66.0) | Attack on sight, then Attack what I hit in the middle of a fight: if they stop at once |
+| Wisp, Ember Imp, Frost Sprite and Rune Sentinel shots | They missed, or died on grass or a tree, and he heard it. Now they start at chest height, pass grass, follow their target and end without a sound (0.66.0) | In tall grass and between trees: if the shots get there, and if the dying sound is gone. If the Wisp, Frost Sprite and Spirit Dragon are too strong, since they win against a zombie unhurt now |
+| Animations that jumped | The Tollshell shrank and grew again and again. 17 of our files had keyframes written the same way, and all are mended (0.66.0) | If the hawk, raven, golem, treant and Strawjack move without jumps |
+| Arcane Table on the PS5 | "Use" and "Crouch + use" lay over the row's name, "The menu still gets fully redrawn when picking up a item", "The selecting item in your bag doesnt always work too": all three fixed (0.66.0) | If only one name shows above the circle, if all stays still when he picks a scroll up with X, and if each press on "In your bag" picks that piece. The same stillness on the Kitchen Counter and Scribing Desk |
+| Recipe lists that scroll | "The left side should be a scroll and not arrows", "Same for the kitchen counter", then "Build them": one list each, no arrows or pages. The desk has lines you press to open, one at a time (0.66.0) | **PS5 first:** if the right stick scrolls the list, if he can press what he scrolled to, and if the tabs and button on the counter answer. Phone: if a drag scrolls without pressing. If a counter that already stood there gives its food back |
+| Star Compass: a needle that turns | "the compass doesnt move its needle like the normal compass": it turns toward your bed now. On his PS5 it pointed right but the arm moved, which is fixed (0.66.0) | If the arm stays still while the needle turns, and if the compass looks the same in the hand |
+| Vine Hook | The pull wasn't smooth: now one steady speed, and it sets you down on the ledge (0.66.0) | If the pull is smooth, and if it puts him on top |
+| Fishing | The seventh side skill is on. It passed its test on his PS5 (0.66.0) | If it gives its XP line, and if the extra fish reach him |
+| Bear Trap, Net Shot and Snare Trap | The Bear Trap never showed in his test, likely because the arrow hit nothing. After a second and a half the trap now comes down under where you aimed (0.66.0) | If a trap shot too high comes down where he expects |
+| Atlas armor recipe | It asks for the empty map by the name Mojang's own recipes use (0.66.0) | If the four pieces can be made |
 | Floating down from the Sky Manta | "If you go too far up with the manta, you run out of slow falling and can die from fall damage": slow falling now lasts until you are on the ground or in water, and you have it while you ride too (0.65.1) | If he lands unhurt from very high up, and if the slow falling icon while riding bothers him |
 | Main and sub name tags | "For the arcane table, go with name tags": MAIN on a gold tag and SUB on a grey one, in the Arcane Table's circle (0.65.0). A scroll on its own, a Strike scroll and a song have no tag, our choice | If the tags read well on the phone and on the TV |
 | The other 23 seals | "For the seals, go with your pick": five imbue seals, twelve for weapons, five for armor and one for any gear, 41 in all, all craftable (0.65.0). The numbers and the items they cost are ours | If Deep Breath looks off (the skill goes off at 1.2 seconds, the arm still charges for 1.5), if Purity makes poison end sooner, if the weapon moves in your hand when Trophy writes its count, and if Rift pulls mobs in without them flying past you |
@@ -67,8 +61,6 @@ The tests pass for all of these, but only John can say if they work in Minecraft
 | Spells go off with no mob there | "those spells should activate regardless", "i dont want to limit the player in any way": 53 scrolls play on the spot you look at (0.63.0). Our choice: they cost what they always cost, and what feeds on a kill, raises the dead or needs a minion still says no, for free | If the melee ones look right on empty air, if a cast that hits nobody should cost less, and if the ones that still say no should go off too |
 | Main and sub scrolls, every class | The first scroll on a button is the main one, up to three more go off where it lands, at half power and half price. On armor, all scrolls on one trigger go off together. The Mage came first (0.54.0): "The mage spells feel alot better yes", then "You can start on all the other classes too" (0.62.0). He was away, so what a sub costs and does in the other nine is our choice, listed in [the scroll rework](docs/plans/scroll-rework.md) | If a Fighter's button of two to four scrolls feels right for the actions it takes, if half-strength minions are worth a sub's place, and if it's clear in a fight which scroll was the main one. Still to hear about the Mage: if the bar lasts, and if armor going off all at once but less often is better |
 | Six new summons | His own models for the toad, raven, beetle, manta, treant and dragon (0.48.0) | The Sky Manta spawns and flies (John rode it on Dec 30). Still to hear: how it steers, and if crouch + tap with an empty hand sends it away |
-| Summons and risen | Hit what they attack, take no fall damage, beat a zombie and grow with the enemies (0.38.0, 0.46.1, 0.47.0) | If any still misses, and if the flying ones flash red when they land |
-| Summon modes | Standby, attack on sight, attack only what I hit, defend, one mode for all of them (0.43.0) | If they stop at once when the mode changes |
 | Scrolls | Around 30 for every class: all 300 are in, 30 per class (0.26.0 to 0.48.0) | If the new models of 0.46.0 show and move right |
 | Trinkets | Six new ones, "Yes, all on charges", and found in chests: "trinkets shouldnt be craftable" (0.49.0) | If the charge bar shows on phone and TV and the item stays still when a charge comes back, how the Vine Hook pulls, if the Echo Bell's marks show on walls, and if you see and breathe under water with the Tide Pearl |
 | Old Strawjack | "add it to runebound": the scarecrow mini boss, found at night in plains or called with a pumpkin on a hay bale (0.55.0) | The fight itself worked in his test pack. With Runebound: if it is a good fight at level 5 with scrolls and seals, and if he drops the Worn Scroll |

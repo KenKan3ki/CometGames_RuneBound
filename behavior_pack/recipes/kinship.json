@@ -18,6 +18,7 @@
         "item": "minecraft:candle"
       }
     ],
+    "unlock": { "context": "AlwaysUnlocked" },
     "result": {
       "item": "mcrpg:kinship"
     }

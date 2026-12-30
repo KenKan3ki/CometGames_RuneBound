@@ -6,9 +6,11 @@ import { tickArrows } from "../engine/arrows.js";
 import { attempt } from "../engine/attempt.js";
 import { giveItem } from "../engine/book.js";
 import { castAction } from "../engine/cast.js";
+import { findCompasses, tickCompass } from "../engine/compass.js";
 import { classOf, gainResolve, resOf, tickCalm, tickPassives, tickResource } from "../engine/classes.js";
 import { equippedGear, returnGearOrphans, rememberHolder, sealsOf } from "../engine/gear.js";
 import { tickBeasts } from "../engine/beasts.js";
+import { watchFights } from "../engine/helper_fight.js";
 import { watchHelpers } from "../engine/helper_hits.js";
 import { imbueGlow, tickEnd, tickImbue } from "../engine/imbue.js";
 import { checkExplore, hostile, payJobXp } from "../engine/levels.js";
@@ -35,6 +37,7 @@ export function everyTick() {
     tickEnd(player, () => makeCtx(player, "other", { cls: classOf(player) }).sure());
     tickHold(player);
     tickLanding(player);
+    attempt("compass", () => tickCompass(player));
     tickStarts(player);
     tickChannel(player);
   }
@@ -105,6 +108,7 @@ export function everySecond() {
     s.seals = sealsOf(gear);
     payJobXp(player);         // class-job XP from the last second
     tickImbue(player);
+    attempt("compass", () => findCompasses(player));
     attempt("trinkets", () => tickTrinkets(player));   // 0.49.0: charges come back
     if (system.currentTick % 100 < 20) { try { checkExplore(player); } catch { /* ignore */ } }   // every 5 seconds: a new biome or structure
     tickNear(player);
@@ -117,7 +121,7 @@ export function everySecond() {
     tickNecro(player);        // the Necromancer's risen crumble on a class swap
     { const c = classOf(player); if (c === "summoner" || c === "necromancer") tickOrders(player, (c === "summoner" ? minionsOf : risenOf)(player).map((m) => m.entity)); }   // 0.43.0: their mode
     if (classOf(player) === "summoner") tickBeasts(player, minionsOf(player).map((m) => m.entity));   // 0.48.0: the tongue, the flare, the breath, the ride
-    watchHelpers(player);     // 0.38.0: their hits land when an enemy is within reach
+    watchFights(watchHelpers(player));   // 0.66.0: who they fight, how they fly, swing and shoot
   }
   tickArrows();               // forget skill arrows that never hit anything
 }

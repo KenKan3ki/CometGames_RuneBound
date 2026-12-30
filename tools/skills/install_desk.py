@@ -44,7 +44,7 @@ c["mcrpg:scribing_desk"] = {}; c["minecraft:tick"] = {"interval_range": [4, 4], 
 
 # ---- the screen: ui/scribing_desk.json in, desk_screen out
 (TOOLS / "skills").mkdir(exist_ok=True)
-for f in ("desk_ui.py", "desk_show.py", "install_desk.py"):
+for f in ("desk_ui.py", "install_desk.py"):
     if (HERE / f).exists() and (HERE / f) != (TOOLS / "skills" / f): shutil.copy(HERE / f, TOOLS / "skills" / f)
 # a missing block (obsidian, a pumpkin) fills its slot and hid the red behind it: the red lies thinly over the picture too, on the counter as well
 edit(TOOLS / "food/kitchen_ui.py", ('return panel((s, s), {"lack": fill("textures/spell_ui/kitchen/lack", 2, bindings=lit(LACK))}, {"item_renderer', 'return panel((s, s), {"lack": fill("textures/spell_ui/kitchen/lack", 2, bindings=lit(LACK))}, {"lack_over": fill("textures/spell_ui/kitchen/lack", 8, alpha=0.55, bindings=lit(LACK))}, {"item_renderer'))

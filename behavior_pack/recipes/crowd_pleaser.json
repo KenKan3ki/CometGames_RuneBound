@@ -18,6 +18,7 @@
         "item": "minecraft:cookie"
       }
     ],
+    "unlock": { "context": "AlwaysUnlocked" },
     "result": {
       "item": "mcrpg:crowd_pleaser"
     }

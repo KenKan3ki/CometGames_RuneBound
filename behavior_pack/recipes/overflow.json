@@ -18,6 +18,7 @@
         "item": "minecraft:glass_bottle"
       }
     ],
+    "unlock": { "context": "AlwaysUnlocked" },
     "result": {
       "item": "mcrpg:overflow"
     }

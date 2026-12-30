@@ -21,6 +21,7 @@
         "item": "minecraft:gold_block"
       }
     ],
+    "unlock": { "context": "AlwaysUnlocked" },
     "result": {
       "item": "mcrpg:staff_archmage"
     }

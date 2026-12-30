@@ -18,6 +18,7 @@
         "item": "minecraft:turtle_scute"
       }
     ],
+    "unlock": { "context": "AlwaysUnlocked" },
     "result": {
       "item": "mcrpg:deep_breath"
     }

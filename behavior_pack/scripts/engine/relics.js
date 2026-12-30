@@ -5,6 +5,7 @@ import { chargesOf, mobDied, spend, tickCharges } from "./charges.js";
 import { isHelper, LOW_HEALTH, RELICS } from "./config.js";
 import { classOf, gainRes, getRes, resMax, unitName, resOf } from "./classes.js";
 import { makeCtx } from "./api.js";
+import { plainTrinket } from "./compass.js";
 import * as FX from "./fx.js";
 import { hostile } from "./levels.js";
 import { notify } from "./notify.js";
@@ -168,23 +169,23 @@ function echoMark(ctx, player, mob) {
 
 /** The Vine Hook: small tugs toward the block until you're there, stuck, or let go by crouching. (applyImpulse doesn't move players.) */
 function vinePull(ctx, player, hit) {
-  const side = hit.face !== "Up" && hit.face !== "Down", goal = V.sub(hit.point, V.scale(ctx.dir, 0.6));
-  goal.y = hit.face === "Up" ? hit.point.y : hit.point.y - (hit.face === "Down" ? 2 : 0.6);   // your feet: on it, under it, or beside it
+  const side = hit.face !== "Up" && hit.face !== "Down", b = hit.block.location, top = b.y + 1, on = { x: b.x + 0.5, y: top, z: b.z + 0.5 };
+  const ledge = side && ctx.roomAt(on);   // room to stand on that block: over its edge first, then onto it, without a hop at the end
+  const near = V.sub(hit.point, V.scale(ctx.dir, 0.6));
+  near.y = ledge ? top + 0.3 : hit.face === "Up" ? hit.point.y : hit.point.y - (hit.face === "Down" ? 2 : 0.6);   // your feet: on it, under it, or beside it
   ctx.sound("random.bow", player.location, { pitch: 0.7 }); ctx.sound("dig.vines", hit.point);
-  let last = player.location, stuck = 0;
-  const end = () => {
-    if (side) ctx.push(player, V.scale(ctx.flatDir, 0.3), 0.45);   // up onto the ledge, if this is one
-    if (!player.isOnGround) ctx.effect(player, "slow_falling", 40);
-  };
+  let last = player.location, stuck = 0, over = false;
+  // 0.66.0: a push every tick at one speed. With one every second tick, gravity and air slowed you down in between: that was the stutter John saw.
   const tug = (k) => {
     if (player.dimension.id !== ctx.dim.id) return;
-    const at = player.location, to = V.sub(goal, at), d = V.len(to);
-    stuck = k && V.dist(at, last) < 0.15 ? stuck + 1 : 0; last = at;
-    if (d < 1.3 || k >= 30 || stuck >= 5 || (k && player.isSneaking)) return end();
-    const v = V.scale(to, Math.min(1.2, 0.35 + d * 0.12) / d);
-    ctx.push(player, v, v.y + 0.08);   // 0.08: what gravity takes in a tick
-    if (k % 2 === 0) ctx.streak(V.up(at, 1), hit.point, "nature", { step: 0.6, size: 0.1, life: 0.25 });
-    ctx.later(2, () => tug(k + 1));
+    const at = player.location; over ||= ledge && at.y >= top;
+    const to = V.sub(over ? on : near, at), d = V.len(to);
+    stuck = k && V.dist(at, last) < 0.08 ? stuck + 1 : 0; last = at;
+    if ((d < 0.6 && (over || !ledge)) || k >= 60 || stuck >= 10 || (k && player.isSneaking)) { if (!player.isOnGround) ctx.effect(player, "slow_falling", 40); return; }
+    const v = V.scale(to, Math.min(0.75, 0.35 + k * 0.15, 0.35 + d * 0.2) / Math.max(d, 0.01));   // eases in, then out near the end
+    ctx.push(player, v, v.y + 0.04);   // 0.04: half of what gravity takes in a tick, in case a push comes a tick late
+    if (k % 4 === 0) ctx.streak(V.up(at, 1), hit.point, "nature", { step: 0.6, size: 0.1, life: 0.25 });
+    ctx.later(1, () => tug(k + 1));
   };
   tug(0);
 }
@@ -199,6 +200,7 @@ function anchorOf(player) {
 const creative = (player) => { try { return String(player.getGameMode()).toLowerCase() === "creative"; } catch { return false; } };
 /** Right-click with a trinket. Returns true if the item is one (whether or not it was ready). */
 export function useTrinket(player, typeId) {
+  typeId = plainTrinket(typeId);
   const t = TRINKETS[typeId];
   if (!t) return false;
   const s = st(player), now = system.currentTick;

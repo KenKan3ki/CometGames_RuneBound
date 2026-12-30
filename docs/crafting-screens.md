@@ -11,6 +11,8 @@ Written by the food thread for the Kitchen Counter (0.31.0). Not tried in Minecr
 
 **A press that reaches the script** is a quick move (button.container_auto_place) on a slot holding a marked picture: see "press" in kitchen_ui.py and playerInventoryItemChange in counter.js. Needs one free bag slot. Tested by others on phone touch and mouse, not on a controller. Tabs that only change your own screen are radio toggles with $toggle_binding_type "none".
 
+**Since 0.66.0** the list scrolls: `scroller()` and `rows()` in tools/food/kitchen_ui.py, no pages, no arrows, tabs and button without a slot (notes/0.66.0.md, Part 2b). The page's numbers above are older. Preview: tools/food/screen_show.py, it draws the ui file itself.
+
 **Since 0.40.0** the counter copies the crafting table, not the furnace: no flame, arrow_large at (82, 37) on TV, slots at x 37 and 55, y 26 and 44, result at (113, 31), craft_toggle_on / _off, no text under the page. The result is a picture you press. Details: README.md, 0.40.0, and HANDOFF.md.
 
 **Variables (0.43.1):** a number on a picture (common.stack_count_label) needs `"$stack_count_required": true` on the panel around it, next to `$item_collection_name`, never on the label itself. The game reads "ignored" before a control's own variables. Templates that do it right: ghost and result in ui/kitchen.json. tools/check_vars.py finds the mistake.

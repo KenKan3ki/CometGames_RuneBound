@@ -20,6 +20,7 @@
         "item": "minecraft:stick"
       }
     },
+    "unlock": { "context": "AlwaysUnlocked" },
     "result": {
       "item": "mcrpg:stone_hammer"
     }

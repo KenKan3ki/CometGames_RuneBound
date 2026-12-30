@@ -19,8 +19,9 @@ export default {
       cast(ctx) {
         const { v } = ctx, l = ctx.landLater(), st = ctx.state();
         st.bearTraps = (st.bearTraps ?? []).filter((t) => t.live);
-        const set = (loc, prey) => {
-          if (!loc) return l.done();
+        let set = false;
+        const put = (loc, prey) => {
+          set = true;
           const at = ctx.groundAt(loc), trap = { at, live: true, box: ctx.model("bear_trap", at, { life: 60, dir: ctx.flatDir }) };
           const snap = (e) => {
             trap.live = false; trap.box?.jaw(76); ctx.later(ctx.lasts(60), () => trap.box?.remove());
@@ -42,9 +43,10 @@ export default {
           ctx.sound("random.click", at, { volume: 0.8, pitch: 0.6 });
           if (prey?.isValid) ctx.later(2, () => (prey.isValid ? snap(prey) : wait(0))); else ctx.later(6, () => wait(0));
         };
-        if (ctx.fromImpact) { const e = ctx.nearest(1.5); set({ ...(e?.location ?? ctx.center) }, e); return l.promise; }
+        if (ctx.fromImpact) { const e = ctx.nearest(1.5); put({ ...(e?.location ?? ctx.center) }, e); return l.promise; }
         ctx.sound("random.bow", ctx.center, { volume: 0.8, pitch: 0.6 });
-        ctx.shootArrow({ speed: 2.2, applies: true, onMob: (e) => set({ ...e.location }, e), onBlock: (loc) => set(loc ? v.add(loc, { x: 0.5, y: 1, z: 0.5 }) : undefined) });
+        const drop = ctx.dropSpot(), a = ctx.shootArrow({ speed: 2.2, applies: true, onMob: (e) => put({ ...e.location }, e), onBlock: (loc) => put(v.add(loc, { x: 0.5, y: 1, z: 0.5 })) });
+        ctx.later(30, () => { if (set) return; if (a?.isValid) a.remove(); put(drop); });   // shot at the sky
         ctx.later(80, () => { if (!st.bearTraps.length) l.done(); });
         return l.promise;
       },

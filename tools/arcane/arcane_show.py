@@ -1,10 +1,12 @@
 """Draws ui/arcane_table.json itself, control by control, with what the script really puts in the slots (rec_table.mjs). Not a game screenshot: the font, the
-items and the hotbar are drawn by hand here.   python3 arcane_show.py RP VANILLA_UI VANILLA_FLAT slots.json SHOT.png OUT_DIR"""
+items and the hotbar are drawn by hand here.   python3 arcane_show.py RP VANILLA_UI VANILLA_FLAT slots.json SHOT.png OUT_DIR [hidden]
+"hidden" draws the moment in which the game empties every slot's name (the cursor picks something up): the pictures must be the same."""
 import json, re, sys
 from pathlib import Path
 from PIL import Image
 HERE = Path(__file__).resolve().parent; sys.path[:0] = [str(HERE), str(HERE / "../food"), str(HERE / "../hud")]
 import kitchen_show as S, layout as L
+S.R.F.setdefault("·", [0x08])
 VU, VI, RP, OUT = S.VU, S.VI, Path(S.RP), Path(S.OUT); UI = json.loads((RP / "ui/arcane_table.json").read_text()); Z = 4
 WORNP = re.compile(r"_(helmet|chestplate|leggings|boots)$")
 def icon(i):
@@ -28,9 +30,10 @@ def split(im, m, w, h, z):
             x0, x1, y0, y1 = map(round, (x0, x1, y0, y1))
             if x1 > x0 and y1 > y0: o.paste(im.crop((round(a * kx), round(e * ky), round(c * kx), round(g * ky))).resize((x1 - x0, y1 - y0), 0), (x0, y0))
     return o
+BLINK = sys.argv[7:] == ["hidden"]
 def test(expr, text):
-    """The visibility lines arcane_ui.py writes: has(code) and hasnt(code), joined by and."""
-    e = re.sub(r"\(\(#hover_text - '([^']*)'\) = #hover_text\)", lambda m: str(m[1] not in text), expr); assert "#" not in e, expr; return eval(e)
+    """The visibility lines arcane_ui.py writes: is a code in the name now (#hover_text) or in the last one (#kept), joined two by two."""
+    e = re.sub(r"\(\((#hover_text|#kept) - '([^']*)'\) = \1\)", lambda m: str(m[2] not in ("" if BLINK and m[1] == "#hover_text" else text)), expr); assert "#" not in e, expr; return eval(e)
 class Draw:
     def __init__(s, im, z, st): s.im, s.z, s.st, s.todo = im, z, st, []
     def num(s, v, whole): return v if isinstance(v, (int, float)) else (m := re.fullmatch(r"([\d.]+)%(?: ([+-]) ([\d.]+)px)?", v)) and whole * float(m[1]) / 100 + (float(m[3]) * (1 if m[2] == "+" else -1) if m[2] else 0)
@@ -39,18 +42,20 @@ class Draw:
         coll, i = ctx
         if coll == "container_items": e = s.st["slots"][i]; return e and (e["id"], e["n"])
         return s.st["bag"][i + (9 if coll == "inventory_items" else 0)]
-    def go(s, key, c, x, y, w, h, ctx, layer, clip=None):
+    def go(s, key, c, x, y, w, h, ctx, layer, src=None):
         name, _, ref = key.partition("@"); ns, _, base = ref.rpartition("."); body = c
+        if name.startswith("mcrpg_at"): return   # only keeps a name
         if ns.startswith("mcrpg"): src = UI if ns == "mcrpg_arcane" else S.K.build(); full = next(k for k in src if k.split("@")[0] == base); body = {**src[full], **c}; ref = full.partition("@")[2] or ""; ns, _, base = ref.rpartition(".")
         if base in ("gamepad_cursor_button", "inventory_take_progress_icon_button", "inventory_selected_icon_button", "container_gamepad_helpers", "container_gamepad_helpers_pocket", "selected_item_details_factory", "item_lock_notification_factory", "flying_item_renderer", "hover_text"): return
         sz = body.get("size", ["100%", "100%"]); W, H = s.num(sz[0], w), s.num(sz[1], h); fr, to = body.get("anchor_from", "center"), body.get("anchor_to", "center"); ax = lambda a: 0 if "left" in a else 1 if "right" in a else .5; ay = lambda a: 0 if "top" in a else 1 if "bottom" in a else .5; ox, oy = body.get("offset", [0, 0])
         x, y = x + w * ax(fr) - W * ax(to) + ox, y + h * ay(fr) - H * ay(to) + oy; layer += body.get("layer", 0); coll = body.get("collection_name", ctx[0]); ctx = (coll, body.get("collection_index", ctx[1]))
+        src = body.get("$from", src); kept = lambda b: s.text(("container_items", int((src if b["source_control_name"] == "$from" else b["source_control_name"]).removeprefix("mcrpg_at"))))
         for b in body.get("bindings", []):
-            if isinstance(b, dict) and b.get("target_property_name") == "#visible" and not test(b["source_property_name"], s.text(ctx)): return
+            if isinstance(b, dict) and b.get("target_property_name") == "#visible" and not test(b["source_property_name"], kept(b)): return
         t = body.get("type"); put = lambda im, a=1: s.todo.append((layer, len(s.todo), im, x, y, W, H, a))
         if t == "image": put(texture(body["texture"]), body.get("alpha", 1))
         elif t == "label":
-            text = body["text"]; text = s.text(ctx) if text == "#hover_text" else text; text = re.sub(r"^(?:§[0-9]§[a-f])+", "", text.replace("§r§g§h§r", "", 1)); lines = [text]
+            text = body["text"]; text = ("" if BLINK else s.text(ctx)) if text == "#hover_text" else kept(body["bindings"][0]) if text == "#text" else text; text = re.sub(r"^(?:§[0-9]§[a-js])+", "", text.replace("§r§g§h§r", "", 1)); lines = [text]
             if S.wide(text) > W + 1: s.st.setdefault("long", []).append((text, S.wide(text), W))
             s.todo.append((layer, len(s.todo), "text", x, y, W, H, (lines, tuple(round(255 * v) for v in body["color"]), body.get("text_alignment", "left"), body.get("shadow", False))))
         elif base == "item_renderer": s.todo.append((layer, len(s.todo), "item", x, y, W, H, (s.stack(ctx), W)))
@@ -66,7 +71,7 @@ class Draw:
         if t == "button": kids = [k for k in body["controls"] if "default" in k]
         else: kids = body.get("controls", [])
         for k in kids:
-            for a, b in k.items(): s.go(a, b, x, y, W, H, ctx, layer)
+            for a, b in k.items(): s.go(a, b, x, y, W, H, ctx, layer, src)
     def paint(s):
         for _, _, what, x, y, w, h, a in sorted(s.todo, key=lambda t: t[:2]):
             z = s.z

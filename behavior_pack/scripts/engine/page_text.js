@@ -122,7 +122,7 @@ export function helperLine(player, def) {
   if (!type) return undefined;
   const stage = stageAt(levelOf(player, def.cls)), { own, boost } = healthAt(type, stage, { times: def.risen ?? 1 });
   const hearts = (n) => `${Math.round(n) / 2} hearts`, hit = HELPERS[type].hit;
-  const has = `${hearts(own + boost)}${hit ? `, ${hearts(stronger(hit, stage) * (def.risen ?? 1))} ${HELPERS[type].script ? "every half second" : "a hit"}` : ""}.`;
+  const has = `${hearts(own + boost)}${hit ? `, ${hearts(stronger(hit, stage) * (def.risen ?? 1))} ${type === "mcrpg:spirit_dragon" ? "every half second" : "a hit"}` : ""}.`;
   return `§5At your level:§r ${def.minion ? "" : def.risen ? `a Risen Zombie${def.risen > 1 ? " champion" : ""} has ` : "your hawk has "}${has} ${stage < MAX_STAGE ? `Grows again at level ${stage * 10 + 11}, like the enemies.` : "Fully grown, like the enemies."}`;
 }
 

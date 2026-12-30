@@ -12,14 +12,15 @@
         "item": "minecraft:iron_helmet"
       },
       {
-        "item": "minecraft:empty_map",
+        "item": "minecraft:emptymap",
         "data": 0
       },
       {
-        "item": "minecraft:empty_map",
+        "item": "minecraft:emptymap",
         "data": 0
       }
     ],
+    "unlock": { "context": "AlwaysUnlocked" },
     "result": {
       "item": "origami:atlas_helmet"
     }

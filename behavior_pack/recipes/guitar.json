@@ -24,6 +24,7 @@
         "item": "minecraft:string"
       }
     ],
+    "unlock": { "context": "AlwaysUnlocked" },
     "result": {
       "item": "mcrpg:guitar"
     }

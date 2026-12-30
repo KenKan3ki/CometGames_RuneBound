@@ -4,6 +4,7 @@
 import fs from "node:fs";
 import { ItemStack, addMob, addPlayer, newWorld, run, system } from "./runesim.mjs";
 await import("./s/main.js");
+(await import("./s/engine/helper_hits.js")).__test.rest = true;   // the helpers beside you would go for the mob beside you: t_helpers.mjs
 const { all, get } = await import("./s/engine/registry.js"), C = await import("./s/engine/classes.js"), { castAction } = await import("./s/engine/cast.js"), { st, forget } = await import("./s/engine/state.js");
 const { raise } = await import("./s/engine/necro.js"), { summon } = await import("./s/engine/summons.js"), { joins } = await import("./s/engine/runes.js");
 let bad = 0; const ok = (c, m) => { if (!c) bad++; console.log(c ? "ok  " : "FAIL", m); };

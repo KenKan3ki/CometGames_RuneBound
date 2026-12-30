@@ -18,6 +18,7 @@
         "item": "minecraft:glow_ink_sac"
       }
     ],
+    "unlock": { "context": "AlwaysUnlocked" },
     "result": {
       "item": "mcrpg:twin"
     }

@@ -36,6 +36,7 @@
         "item": "minecraft:amethyst_shard"
       }
     ],
+    "unlock": { "context": "AlwaysUnlocked" },
     "result": {
       "item": "mcrpg:mana_crystal"
     }

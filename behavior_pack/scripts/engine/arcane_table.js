@@ -15,7 +15,7 @@ import { isGhost } from "../food/counter.js";
 import { attempt } from "./attempt.js";
 import { inventoryOf } from "./book.js";
 import { CLASS, weaponClassOf } from "./classes.js";
-import { ARCANE_TABLE, CHARGES } from "./config.js";
+import { ARCANE_TABLE, CHARGES, GHOST } from "./config.js";
 import { markSeen, noteFound } from "./found.js";
 import { actionsOf, allGear, equippedGear, gearName, putGear, sealsOf } from "./gear.js";
 import { fitsGear, idleSlots, kindRefusal, mainSlot, priceOf, subHere } from "./gear_edit.js";
@@ -34,13 +34,15 @@ export const SLOTS = 52;
 const LAST_SCROLL = 35;
 
 // What a picture says, hidden in its name as colour codes (arcane_ui.py: tok). A digit and then a letter, so two codes side by side never make a third.
-const tok = (n) => `§${Math.floor(n / 6)}§${"abcdef"[n % 6]}`;
-export const T = { row: 0, worn: 5, bag: 9, more: 14, scroll: 15, open: 16, hidden: 17, locked: 18, none: 19, size: 20, idle: 23, act: 24, badge: 36, view: 42, on: 47, seals: 52, keys: 55, main: 56, sub: 57 };
+const tok = (n) => (n < 60 ? `§${Math.floor(n / 6)}§${"abcdef"[n % 6]}` : `§${(n - 60) % 10}§${"ghijs"[Math.floor((n - 60) / 10)]}`);
+export const T = { row: 0, worn: 5, bag: 9, more: 14, scroll: 15, open: 16, hidden: 17, locked: 18, none: 19, size: 20, act: 24, badge: 36, view: 42, on: 47, seals: 52, keys: 55, main: 60, sub: 92, idle: 100 };
 export const ACT = ["use", "use_sneak", "hit_mob", "hold", "draw", "draw_sneak", "arrow_hit", "bolt", "hurt", "land", "kill", "low_hp"];
 const BADGE = { ps: 0, xbox: 2, kb: 4 };   // then the use button, and one more for the hit button
 // The title's name also says all the screen has to know about the rows and the circle: which row is open (view), which ones there are (on), their triggers
-// (act), sizes and badges. A press empties the slot you pressed until the script fills it again, so nothing you look at may hang on a row's own slot.
-const GHOST = "§r§g§h§r", BLANK = "mcrpg:kitchen_blank";
+// (act), sizes and badges. The price's name says which scroll is the main one on each trigger (main: row x 8 + place), and on the open one which are subs (sub:
+// place) and which do nothing (idle: place). A press empties the slot you pressed until the script fills it again, so nothing you look at may hang on a row's
+// own slot, and the game hides every name while the cursor picks something up (arcane_ui.py data()).
+const BLANK = "mcrpg:kitchen_blank";
 const says = (name, n) => name.includes(tok(n));
 const WORN = ["head", "chest", "legs", "feet"];
 
@@ -211,15 +213,25 @@ function draw(box, s, player) {
   for (let i = SLOT.scrolls; i <= LAST_SCROLL; i++) {
     const [r, p] = where(i), list = g && listOf(g, r), id = list?.[p];
     if (id && !s.lifted.has(i)) {
-      const sub = r !== SEALS && subHere(list.slice(0, p), get(id)), tag = r === SEALS ? "" : sub ? tok(T.sub) : mainSlot(list) === p ? tok(T.main) : "";   // the name tags
-      put(box, s, i, typeIdOf(id), `${tok(T.scroll)}§r§${r}§r§${p}${r !== SEALS && idleSlots(list).has(p) ? tok(T.idle) : ""}${tag}§r§f${get(id).name}${sub ? "§7 · sub" : ""}`, () => newItem(typeIdOf(id)));
+      const sub = r !== SEALS && subHere(list.slice(0, p), get(id));
+      put(box, s, i, typeIdOf(id), `${tok(T.scroll)}§r§${r}§r§${p}§r§f${get(id).name}${sub ? "§7 · sub" : ""}`, () => newItem(typeIdOf(id)));
     }
     else clear(box, s, i);   // empty for real. A quick move may land in another trigger's row: arrive() puts it on the open one
   }
   // the title: a message, or the piece's name. Then the price
   const full = inventoryOf(player).emptySlotsCount === 0, text = s.msgUntil > system.currentTick && s.msg ? s.msg : full ? "§cYour bag is full: free one slot" : g ? gearName(g.stack) : all.length ? "Press a piece of your gear" : "You carry no gear that takes scrolls";
   put(box, s, SLOT.title, BLANK, `${g ? state(player, s, g, acts) : ""}§r${text}`);
-  put(box, s, SLOT.cost, BLANK, g && s.view !== SEALS ? price(player, g, acts[s.view].id) : g ? "§8held or worn" : "");
+  put(box, s, SLOT.cost, BLANK, g ? `${marks(s, g, acts)}${s.view !== SEALS ? price(player, g, acts[s.view].id) : "§8held or worn"}` : "");
+}
+/** The codes in front of the price: the MAIN and SUB name tags and the red on a scroll that does nothing. None for a scroll that's on the cursor. */
+function marks(s, g, acts) {
+  const out = [], here = (r, p) => !s.lifted.has(SLOT.scrolls + r * ROW + p);
+  acts.forEach((_, r) => { const p = mainSlot(listOf(g, r)); if (p >= 0 && here(r, p)) out.push(T.main + r * ROW + p); });
+  if (s.view !== SEALS) {
+    const list = listOf(g, s.view), idle = idleSlots(list);
+    list.forEach((id, p) => { if (!id || !here(s.view, p)) return; if (subHere(list.slice(0, p), get(id))) out.push(T.sub + p); if (idle.has(p)) out.push(T.idle + p); });
+  }
+  return out.map(tok).join("");
 }
 /** The codes in front of the title (see T). */
 function state(player, s, g, acts) {

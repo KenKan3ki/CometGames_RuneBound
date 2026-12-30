@@ -38,6 +38,8 @@ export default {
         ctx.sound("crossbow.shoot", ctx.center, { volume: 1, pitch: 0.7 });
         const a = ctx.shootArrow({ dir, speed: 2.6, applies: true, onMob: (e) => open({ ...e.location }), onBlock: (loc) => open(loc ? v.up(v.add(loc, { x: 0.5, y: 0, z: 0.5 }), 1) : ctx.ray(40).point) });
         for (let t = 1; t < 30; t++) ctx.later(t, () => { if (!gone && a?.isValid) ctx.glow(a.location, "earth", { size: 0.22, life: 0.2, color: [0.72, 0.6, 0.4], shape: "chip" }); });
+        const drop = ctx.dropSpot();
+        ctx.later(30, () => { if (gone) return; if (a?.isValid) a.remove(); open(drop); });   // shot at the sky
         ctx.later(80, () => l.done());
         return l.promise;
       },

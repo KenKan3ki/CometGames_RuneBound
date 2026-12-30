@@ -32,8 +32,9 @@ export default {
           ctx.jobXp(caught.length);
           return true;
         };
+        let down = false;
         const place = (at) => {
-          if (!at) return l.done();
+          down = true;
           if (snap(at)) return;
           const trap = { at, live: true };
           st.traps.push(trap);
@@ -48,9 +49,10 @@ export default {
         };
         ctx.sound("random.bow", ctx.center, { volume: 0.8, pitch: 0.9 });
         if (ctx.fromImpact) { place({ ...ctx.center }); return l.promise; }
-        ctx.shootArrow({ speed: 2.2, applies: true,
-          onMob(e) { snap(e.location) || l.done(); },
-          onBlock(loc) { place(loc ? v.add(loc, { x: 0.5, y: 1, z: 0.5 }) : undefined); } });
+        const drop = ctx.dropSpot(), a = ctx.shootArrow({ speed: 2.2, applies: true,
+          onMob(e) { down = true; snap(e.location) || l.done(); },
+          onBlock(loc) { place(v.add(loc, { x: 0.5, y: 1, z: 0.5 })); } });
+        ctx.later(30, () => { if (down) return; if (a?.isValid) a.remove(); place(drop); });   // shot at the sky
         ctx.later(80, () => { if (!st.traps.length) l.done(); });
         return l.promise;
       },

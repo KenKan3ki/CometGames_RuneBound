@@ -18,6 +18,7 @@
         "item": "minecraft:gunpowder"
       }
     ],
+    "unlock": { "context": "AlwaysUnlocked" },
     "result": {
       "item": "mcrpg:dust_trail"
     }

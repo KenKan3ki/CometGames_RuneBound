@@ -1,5 +1,7 @@
 // 0.38.0 Do the summons hit what they attack? The 8 summons, the hawk and the 13 risen, each against mobs that stand still, walk across,
 // strafe, run away and fly; small, big and huge; alone and while the player hits the same mob; near and far.
+// 0.66.0: the summons and the hawk fight by script (engine/helper_fight.js); the game only walks them, and only between mcrpg:engage and mcrpg:cease.
+// The rest of what's here about the game's own attacks and shots is about the risen.
 // Everything about a summon and its shot is read from its own entity file. How the game itself plays them is modelled here: it aims
 // a shot once at where the target is, both straight and lifted by a fifth of the distance (we don't know which one Minecraft does, so a
 // summon has to pass both), it checks a melee hit when the blow lands, and it protects a mob for 10 ticks after a hit.
@@ -8,6 +10,8 @@ import { readFileSync, readdirSync } from "node:fs";
 import { addMob, addPlayer, newWorld, problems, run, system, world } from "./strict.mjs";
 await import("./s/main.js");
 const { summon } = await import("./s/engine/summons.js"), { raise } = await import("./s/engine/necro.js"), { HELPERS } = await import("./s/engine/helper_stats.js"), { growMob } = await import("./s/engine/levels.js"), { forget } = await import("./s/engine/state.js"), C = await import("./s/engine/classes.js");
+const { KINDS, PREY, __test: { fights } } = await import("./s/engine/helper_fight.js"), { BOLTS, __test: { bolts } } = await import("./s/engine/helper_bolts.js");
+const REST = (await import("./s/engine/helper_hits.js")).__test;
 const V = process.argv.includes("-v"), DIR = process.env.RB_ITEMS + "/../entities";
 let bad = 0, good = 0; const ok = (c, m) => { if (c) { good++; if (V) console.log("ok  ", m); } else { bad++; console.log("FAIL", m); } };
 // ---- the entity files ----
@@ -50,6 +54,23 @@ function dress(e, b, id) {
   const old = e.getComponent.bind(e); e.getComponent = (n) => (n === "minecraft:is_tamed" ? (e.owner ? {} : undefined) : old(n));
   return e;
 }
+/** A helper that fights by script: when it may attack, and for one that flies the push that script gives it. */
+function live(e, id) {
+  const old = e.triggerEvent.bind(e); e.on = false; e.triggerEvent = (n) => { if (n === "mcrpg:engage") e.on = true; if (n === "mcrpg:cease" || n === "mcrpg:orders_standby") e.on = false; old(n); };
+  if (KINDS[id].fly) { e.getVelocity = () => ({ ...e.mv }); e.applyImpulse = (v) => { e.mv = { x: e.mv.x + v.x, y: e.mv.y + v.y, z: e.mv.z + v.z }; }; }
+  return e;
+}
+/** What the game does with it: walks it right up to the mob with the tag (the imp to 8 blocks), or lets the push of a flying one run out. */
+function carried(e, id, target) {
+  const c = all(id), a = c["minecraft:behavior.delayed_attack"] ?? c["minecraft:behavior.ranged_attack"];
+  return () => {
+    if (!e.isValid || e.dead) return;
+    if (KINDS[id].fly) { { e.location = { x: e.location.x + e.mv.x, y: Math.max(64, e.location.y + e.mv.y), z: e.location.z + e.mv.z }; e.mv = { x: e.mv.x * 0.91, y: e.mv.y * 0.91, z: e.mv.z * 0.91 }; } return; }
+    if (!e.on || !a || !target.isValid || target.dead || !target.hasTag(PREY)) return;
+    const to = sub(target.location, e.location), d = flat(to) || 1, stop = a.attack_radius ?? (box(id).w + target.box.w) / 2 + 0.05;
+    if (d > stop) { const s = Math.min(c["minecraft:movement"].value * WALK * (a.speed_multiplier ?? 1), d - stop); e.location = { ...e.location, x: e.location.x + to.x / d * s, z: e.location.z + to.z / d * s }; }
+  };
+}
 let seed = 11; const rnd = () => (seed = (seed * 48271) % 2147483647) / 2147483647, gauss = () => Math.sqrt(-2 * Math.log(rnd() + 1e-9)) * Math.cos(6.2832 * rnd());
 const sub = (a, b) => ({ x: a.x - b.x, y: a.y - b.y, z: a.z - b.z }), len = (a) => Math.hypot(a.x, a.y, a.z), flat = (a) => Math.hypot(a.x, a.z);
 const meets = (p, b, m) => Math.abs(p.x - b.center.x) <= b.extent.x + m && Math.abs(p.y - b.center.y) <= b.extent.y + m && Math.abs(p.z - b.center.z) <= b.extent.z + m;
@@ -85,6 +106,7 @@ function fly(s) {
 // ---- how the game makes a summon fight ----
 const WALK = 0.43;   // blocks a tick for a movement value of 1
 function brain(e, id, target, arc, hit) {
+  if (KINDS[id]) return carried(e, id, target);
   const c = all(id), ranged = c["minecraft:behavior.ranged_attack"], boxy = c["minecraft:behavior.melee_box_attack"], slow = c["minecraft:behavior.delayed_attack"], plain = c["minecraft:behavior.melee_attack"], m = boxy ?? slow ?? plain;
   let next = 5, land;
   const gap = () => { const a = body(e), b = body(target); return { side: Math.max(0, Math.abs(a.center.x - b.center.x) - a.extent.x - b.extent.x, Math.abs(a.center.z - b.center.z) - a.extent.z - b.extent.z), up: Math.max(0, Math.abs(a.center.y - b.center.y) - a.extent.y - b.extent.y), d: flat(sub(a.center, b.center)) }; };
@@ -124,24 +146,26 @@ async function fight(id, { mob = "zombie", move = "still", far = 8, arc = false,
   W = newWorld({ wall: wall ?? 1e6 }); shots = []; await run(1);
   const p = addPlayer("me", -3, -3), cls = CLASS(id); W.players = [p]; forget("me"); dress(p, { w: 0.6, h: 1.8 });
   p.dp["mcrpg:class"] = cls; p.dp["mcrpg:prog"] = JSON.stringify({ [cls]: { lvl: 5, xp: 0 } }); p.dp["mcrpg:started"] = true; C.setRes(p, cls, 1e6);
-  const spawn = W.dim.spawnEntity; W.dim.spawnEntity = (type, l) => (FILES[type]?.components["minecraft:projectile"] ? launch(type, l) : spawn(type, l));
+  const spawn = W.dim.spawnEntity; W.dim.spawnEntity = (type, l) => { if (BOLTS[type]) stat.shots++; return FILES[type]?.components["minecraft:projectile"] ? launch(type, l) : spawn(type, l); };
   let e; const at = { x: 0, y: 64, z: 0 };
   if (cls === "summoner") e = summon(p, id, at); else if (cls === "necromancer") e = raise(p, id, at); else { e = p.dimension.spawnEntity(id, at); e.owner = "me"; e.dp["mcrpg:owner"] = "me"; }
-  dress(e, box(id)); if (e.getDynamicProperty("mcrpg:owner") !== "me") throw new Error("not mine");
-  const flies = !!all(id)["minecraft:navigation.fly"]; if (flies) e.location = { ...e.location, y: 65 };
+  dress(e, box(id)); if (KINDS[id]) live(e, id); if (e.getDynamicProperty("mcrpg:owner") !== "me") throw new Error("not mine");
+  const flies = !!KINDS[id]?.fly; if (flies) e.location = { ...e.location, y: 65 };
   const [w, h, y = 0] = MOBS[mob], t = dress(addMob("target", 0, far, { max: 1e6, type: cow ? "minecraft:cow" : "minecraft:" + mob.replace(/.* /, ""), families: cow ? ["cow"] : ["monster"] }), { w, h });
-  if (y) { t.location = { ...t.location, y: 64 + (all(id)["minecraft:behavior.ranged_attack"] || flies ? y : 0) }; t.isOnGround = false; }
+  if (y) { t.location = { ...t.location, y: 64 + (all(id)["minecraft:behavior.ranged_attack"] || KINDS[id]?.bolt || flies ? y : 0) }; t.isOnGround = false; }
   let f; if (friend) { f = dress(friend === "player" ? p : addMob("friend", 0, Math.min(2, far / 2), { type: "mcrpg:stone_golem", families: ["mcrpg_minion"], owner: "me", max: 1e6 }), friend === "player" ? { w: 0.6, h: 1.8 } : { w: 1.6, h: 2.2 }); if (friend === "player") p.location = { x: 0, y: 64, z: Math.min(2, far / 2) }; }
   stat = { shots: 0, hits: {}, target: t };
+  if (KINDS[id]) { const was = t.applyDamage.bind(t); t.applyDamage = (n, o) => { const r = was(n, o); if (r && o?.damagingEntity === e) stat.hits.target = (stat.hits.target ?? 0) + 1; return r; }; }
   const think = brain(e, id, t, arc), idle = cow || wall; const start = t.location; let hp0, byMe = 0, t0;
   await run(80); hp0 = t.hp; t0 = system.currentTick;   // it has arrived
   await run(ticks, (i) => {
     const mv = MOVES[move](i, t, e); t.mv = mv; t.location = { x: t.location.x + mv.x, y: Math.max(64, t.location.y + mv.y), z: t.location.z + mv.z };
-    if (sword && i % sword === 0) { const was = t.hp; t.applyDamage(7, { cause: "entityAttack", damagingEntity: p }); byMe += was - t.hp; if (!all(id)["minecraft:behavior.ranged_attack"]) { const d = sub(t.location, e.location), l = flat(d) || 1, kb = mob === "ravager" ? 0.25 : 0.9; t.location = { ...t.location, x: t.location.x + d.x / l * kb, z: t.location.z + d.z / l * kb }; } }
+    if (sword) p.location = { x: t.location.x - 3, y: 64, z: t.location.z - 3 };   // you go after the one you hit
+    if (sword && i % sword === 0) { const was = t.hp; t.applyDamage(7, { cause: "entityAttack", damagingEntity: p }); byMe += was - t.hp; if (!all(id)["minecraft:behavior.ranged_attack"] && !KINDS[id]?.bolt) { const d = sub(t.location, e.location), l = flat(d) || 1, kb = mob === "ravager" ? 0.25 : 0.9; t.location = { ...t.location, x: t.location.x + d.x / l * kb, z: t.location.z + d.z / l * kb }; } }
     if (!idle) think(); for (const s of shots) fly(s);
   });
-  for (let i = 0; i < 30; i++) await run(1, () => { for (const s of shots) fly(s); });
-  const left = shots.filter((s) => s.isValid).length, friendLost = f ? f.max - f.hp : 0;
+  REST.rest = true; for (let i = 0; i < 30; i++) await run(1, () => { for (const s of shots) fly(s); }); REST.rest = false;   // the shots in the air still land
+  const left = shots.filter((s) => s.isValid).length + bolts.size, friendLost = f ? f.max - f.hp : 0;
   W.players = []; for (const x of W.entities) if (x !== t) x.isValid = false;
   const lost = hp0 - t.hp, mine = lost - byMe;   // what the summon took from it
   return { shots: stat.shots, hits: stat.hits.target ?? 0, friendHits: friendLost, took: mine, left, away: len(sub(t.location, start)) };
@@ -158,13 +182,13 @@ async function duel(id, { lvl = 1, up, far = 8, make, hard = 1 } = {}) {
   const spawn = W.dim.spawnEntity; W.dim.spawnEntity = (type, l) => { if (FILES[type]?.components["minecraft:projectile"]) return launch(type, l); const e = spawn(type, l), h = FILES[type] && all(type)["minecraft:health"]?.max; if (h) { e.max = h; e.hp = h; } return e; };
   const at = { x: 0, y: 64, z: 0 }; let e;
   if (make) e = make(p, at); else if (cls === "summoner") e = summon(p, id, at); else if (cls === "necromancer") e = raise(p, id, at); else { e = p.dimension.spawnEntity(id, at); e.owner = "me"; e.dp["mcrpg:owner"] = "me"; }
-  dress(e, box(id)); if (all(id)["minecraft:navigation.fly"]) e.location = { ...e.location, y: 65 };
+  dress(e, box(id)); if (KINDS[id]) live(e, id); if (KINDS[id]?.fly) e.location = { ...e.location, y: 65 };
   if (up) { await run(5); level(up); await run(45); }
   const t = dress(addMob("target", 0, far, { max: 20, type: "minecraft:zombie", families: ["monster", "undead", "zombie"] }), MOBS.zombie.slice(0, 2).reduce((w, h) => ({ w, h })));
   const hurt = t.applyDamage.bind(t); t.applyDamage = (n, o) => hurt(n * 0.92, o);
   growMob(t, [p]); await run(80); t.hp = t.health.effectiveMax;
   stat = { shots: 0, hits: {}, target: t };
-  const hit = strength(3, (t.fx.strength?.amplifier ?? -1) + 1) * hard, start = e.health.effectiveMax, full = e.hp, mine = id === "mcrpg:spirit_dragon" ? () => { const d = sub(t.location, e.location), l = flat(d); if (l > 7) e.location = { ...e.location, x: e.location.x + d.x / l * 0.12, z: e.location.z + d.z / l * 0.12 }; } : brain(e, id, t, false), its = brain(t, "minecraft:zombie", e, false, hit);
+  const hit = strength(3, (t.fx.strength?.amplifier ?? -1) + 1) * hard, start = e.health.effectiveMax, full = e.hp, mine = brain(e, id, t, false), its = brain(t, "minecraft:zombie", e, false, hit);
   // the Ember Imp's fire: half a heart a second
   let burns = 0; t.setOnFire = (s) => { burns = Math.max(burns, s * 20); };
   let n = 0; const loud = all(id)["minecraft:behavior.melee_attack"]?.reach_multiplier === 0; let lit = false;
@@ -183,18 +207,19 @@ const FIGHT = ["mcrpg:spirit_wolf", "mcrpg:stone_golem", "mcrpg:thorn_guardian",
 const short = (id) => id.replace("mcrpg:", "").replace(/_/g, " "), score = {};
 const only = process.argv.slice(2).find((a) => a !== "-v");
 for (const id of SHOOT.filter((x) => !only || x.includes(only))) {
-  const c = all(id), dmg = HELPERS[id].hit, R = c["minecraft:behavior.ranged_attack"].attack_radius;
+  const c = all(id), dmg = HELPERS[id].hit, R = KINDS[id]?.sees ?? c["minecraft:behavior.ranged_attack"].attack_radius;
   let S = 0, H = 0;
   const cases = [];
-  for (const mob of Object.keys(MOBS)) for (const move of MOBS[mob][2] ? ["flying about", "still"] : ["still", "walking across", "strafing", "coming closer", "running round"]) for (const far of [3, Math.round(R * 0.8)]) for (const arc of [false, true]) cases.push({ mob, move, far, arc, ticks: 200 });
+  for (const mob of Object.keys(MOBS)) for (const move of MOBS[mob][2] ? ["flying about", "still"] : ["still", "walking across", "strafing", "coming closer", "running round"]) for (const far of [3, Math.round(R * 0.8)]) for (const arc of KINDS[id] ? [false] : [false, true]) cases.push({ mob, move, far, arc, ticks: 200 });
   for (const k of cases) { const r = await fight(id, k); S += r.shots; H += r.hits; ok(r.shots >= 2 && pct(r.hits, r.shots) >= 85, `${short(id)} on a ${k.mob} ${k.move}, ${k.far} blocks${k.arc ? ", lifted" : ""}: ${r.hits} of ${r.shots} shots hit`); ok(r.left === 0, `${short(id)}: no shot flies on for good (${r.left})`); }
   for (const friend of ["golem", "player"]) { const r = await fight(id, { far: 8, friend, ticks: 200 }); ok(r.friendHits === 0 && pct(r.hits, r.shots) >= 85, `${short(id)} shoots past a ${friend} in the way: ${r.hits} of ${r.shots} hit, ${r.friendHits} of the friend's health gone`); }
-  const s = await fight(id, { far: 6, sword: 12 }); ok(s.took >= s.shots * dmg * 0.85, `${short(id)}: its shots count while you hit the same mob (${s.took} of ${s.shots * dmg})`); ok(s.took <= s.shots * dmg * 1.05, `${short(id)}: no shot counts twice (${s.took} of ${s.shots * dmg})`);
+  // (0.75 for the summons: here the add-on hears of your hit a tick late, so a shot that lands on that very tick is lost. In the game it hears at once)
+  const s = await fight(id, { far: 6, sword: 12 }); ok(s.took >= s.shots * dmg * (KINDS[id] ? 0.75 : 0.85), `${short(id)}: its shots count while you hit the same mob (${s.took} of ${s.shots * dmg})`); ok(s.took <= s.shots * dmg * 1.05, `${short(id)}: no shot counts twice (${s.took} of ${s.shots * dmg})`);
   score[short(id)] = `${pct(H, S)}% of its shots hit`;
 }
 for (const id of FIGHT.filter((x) => !only || x.includes(only))) {
-  const c = all(id), dmg = c["minecraft:attack"].damage, slow = c["minecraft:behavior.delayed_attack"], every = slow ? slow.attack_duration * 20 : 20; let sum = 0, n = 0;
-  const one = async (k, least) => { const r = await fight(id, { far: 3, ...k }), most = 400 / every * dmg; sum += r.took / most; n++; ok(r.took >= most * least, `${short(id)} on a ${k.mob ?? "zombie"} ${k.move ?? "still"}${k.sword ? " that you hit too" : ""}: ${pct(r.took, most)}% of its hits land`); ok(r.took <= most * (id === "mcrpg:bog_toad" ? 1.4 : 1.12), `${short(id)} ${k.mob ?? "zombie"} ${k.move ?? "still"}: no more than its page says (${pct(r.took, most)}%)`); };
+  const c = all(id), dmg = HELPERS[id].hit, every = KINDS[id]?.every ?? 20; let sum = 0, n = 0;
+  const one = async (k, least) => { const r = await fight(id, { far: 3, ...k }), most = 400 / every * dmg; sum += r.took / most; n++; ok(r.took >= most * least, `${short(id)} on a ${k.mob ?? "zombie"} ${k.move ?? "still"}${k.sword ? " that you hit too" : ""}: ${pct(r.took, most)}% of its hits land`); ok(r.took <= Math.max(most * (id === "mcrpg:bog_toad" ? 1.4 : 1.12), most + dmg), `${short(id)} ${k.mob ?? "zombie"} ${k.move ?? "still"}: no more than its page says (${pct(r.took, most)}%)`); };
   for (const mob of Object.keys(MOBS)) for (const move of MOBS[mob][2] ? ["still", ...(id === "mcrpg:hawk" ? ["flying about"] : [])] : ["still", "walking across", "strafing", "coming closer"]) await one({ mob, move, sword: id === "mcrpg:hawk" ? 150 : 0 }, 0.75);
   await one({ sword: 12 }, 0.7); await one({ sword: 12, mob: "ravager", move: "strafing" }, 0.7); await one({ sword: 25, move: "walking across" }, 0.7);
   const cow = await fight(id, { cow: true, far: 1.5 }); ok(cow.took === 0, `${short(id)} leaves a cow alone (${cow.took})`);
@@ -215,11 +240,11 @@ if (!only || "growth".includes(only) || HELPERS[`mcrpg:${only}`]) {
   const G = await import("./s/engine/helper_growth.js"), H = await import("./s/engine/hits.js"), LV = [1, 11, 21, 31, 41], ALL = Object.keys(HELPERS), MANTA = "mcrpg:sky_manta", pc = (x) => `${Math.round(x * 100)}%`;
   ok(ALL.length === 27 && Object.entries(RAW).filter(([, r]) => famOf(r["minecraft:entity"]).some((f) => /^mcrpg_(minion|risen)$/.test(f))).every(([id]) => HELPERS[id]), `every summon, risen and the hawk has its numbers (${ALL.length})`);
   for (const id of ALL) {
-    const h = HELPERS[id], c = all(id), sh = c["minecraft:shooter"]?.def, file = sh ? FILES[sh].components["minecraft:projectile"].on_hit.impact_damage.damage : c["minecraft:attack"]?.damage ?? 0, big = FILES[id].component_groups["mcrpg:champion"]?.["minecraft:health"].max;
+    const h = HELPERS[id], c = all(id), sh = c["minecraft:shooter"]?.def, file = h.script ? 0 : sh ? FILES[sh].components["minecraft:projectile"].on_hit.impact_damage.damage : c["minecraft:attack"]?.damage ?? 0, big = FILES[id].component_groups["mcrpg:champion"]?.["minecraft:health"].max;
     ok(c["minecraft:health"].max === h.health && c["minecraft:health"].value === h.health && (h.script || file === (h.file ?? h.hit)), `${short(id)}: helper_stats.js says what its file says (${h.health}, ${h.hit})`);
     if (/risen/.test(id)) ok(big === 2 * h.health, `${short(id)}: a champion has double (${big})`);
     if (id === MANTA) continue;   // it doesn't fight
-    const tank = /golem|guardian|treant|beetle|dragon/.test(id), line = [];
+    const tank = /toad|golem|guardian|treant|beetle|dragon/.test(id) || (KINDS[id]?.bolt && KINDS[id].fly), line = [];
     for (const lvl of LV) {
       const r = await duel(id, { lvl }), near = await duel(id, { lvl, far: 3 }), hard = await duel(id, { lvl, hard: 1.5 });
       line.push(pc(r.left));

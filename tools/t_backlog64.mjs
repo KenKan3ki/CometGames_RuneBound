@@ -57,11 +57,11 @@ ok(await bar("vanguard", 3, 200, { type: "minecraft:cow", families: ["cow"] }) =
 { await scene(); C.setRes(p, "vanguard", 50); st(p).lastCombat = system.currentTick - 900; const z = addMob("m", 0, 4); await run(100); ok(C.getRes(p) > 60, "it doesn't fade while the mob is close"); z.isValid = false; await run(180); const left = C.getRes(p); await run(120); ok(C.getRes(p) < left - 10, "and fades 10 seconds after"); }
 
 // ---- the hawk, for every class
-const { HAWK, onFeedHawk } = await import("./s/engine/hawk.js"), H = await import("./s/engine/helper_hits.js");
+const { HAWK, onFeedHawk } = await import("./s/engine/hawk.js"), { __test: { fights } } = await import("./s/engine/helper_fight.js");
 for (const { id: cls } of C.READY) {
   await scene(cls); p.dp["mcrpg:prog"] = JSON.stringify({ [cls]: { lvl: 21, xp: 0 } }); const h = addMob("hawk", 1, 0, { type: HAWK, families: ["hawk"], max: 28 }); let tame = false; const base = h.getComponent.bind(h); h.getComponent = (n) => (n === "minecraft:is_tamed" ? (tame ? {} : undefined) : base(n));
   const ev = { player: p, target: h, itemStack: new ItemStack("minecraft:rabbit"), cancel: false }; onFeedHawk(ev); tame = true; h.owner = p.id; await run(45);
-  ok(!ev.cancel && h.dp["mcrpg:owner"] === p.id && h.health.effectiveMax === 56 && H.__test.fighters.has(h.id) && !p.msgs.some((m) => m.includes("Only a Ranger")), `a ${cls} can tame a hawk; it grows with their level and lands its hits`);
+  ok(!ev.cancel && h.dp["mcrpg:owner"] === p.id && h.health.effectiveMax === 56 && fights.has(h.id) && !p.msgs.some((m) => m.includes("Only a Ranger")), `a ${cls} can tame a hawk; it grows with their level and lands its hits`);
 }
 
 // ---- the food groups

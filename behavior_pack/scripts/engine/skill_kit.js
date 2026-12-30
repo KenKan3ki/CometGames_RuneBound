@@ -589,6 +589,8 @@ export const kit = {
   itemsNear(r) { try { return this.dim.getEntities({ type: "minecraft:item", location: this.player.location, maxDistance: r }); } catch { return []; } },
   /** That spot on the ground (models.js). */
   groundAt(at) { return groundAt(this.dim, at); },
+  /** 0.66.0: the ground under what you aim at, 24 blocks away at most: where a trap or a net comes down when its arrow flies off and hits nothing. */
+  dropSpot() { return groundAt(this.dim, this.ray(24).point, 3, 48); },
   /** Minions that guard a spot (Guard Spot, summons.js). */
   guards() { return posted(this.player); },
   sendToPost(m, at) { return sendToPost(m, at); },

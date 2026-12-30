@@ -18,6 +18,7 @@
         "item": "minecraft:rabbit_foot"
       }
     ],
+    "unlock": { "context": "AlwaysUnlocked" },
     "result": {
       "item": "mcrpg:huntsman"
     }

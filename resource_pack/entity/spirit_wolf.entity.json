@@ -34,7 +34,7 @@
      "variable.gait = 0.0;"
     ],
     "pre_animation": [
-     "variable.hunt = math.clamp(variable.hunt + ((query.has_target) ? 3.3 : -2.0) * query.delta_time, 0.0, 1.0);",
+     "variable.hunt = math.clamp(variable.hunt + ((query.property('mcrpg:hunt')) ? 3.3 : -2.0) * query.delta_time, 0.0, 1.0);",
      "variable.hunt_e = variable.hunt * variable.hunt * (3.0 - 2.0 * variable.hunt);",
      "variable.gait = query.modified_distance_moved * 44.0;"
     ],

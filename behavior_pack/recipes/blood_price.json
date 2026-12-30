@@ -18,6 +18,7 @@
         "item": "minecraft:beef"
       }
     ],
+    "unlock": { "context": "AlwaysUnlocked" },
     "result": {
       "item": "mcrpg:blood_price"
     }

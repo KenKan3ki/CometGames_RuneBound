@@ -18,6 +18,7 @@
         "item": "minecraft:tripwire_hook"
       }
     ],
+    "unlock": { "context": "AlwaysUnlocked" },
     "result": {
       "item": "mcrpg:pinning_shot"
     }

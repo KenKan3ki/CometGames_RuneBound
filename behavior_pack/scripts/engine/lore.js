@@ -15,6 +15,7 @@ import { ARCANE_TABLE, CLASS_TABLE, HAMMER_FALL, KIND_NAME, MANA_CRYSTAL, MANA_C
 import { CLASS, canHold, weaponClassOf } from "./classes.js";
 import { SET_BONUS, armorSetOf, setBonusText, setName } from "./armor_sets.js";
 import { FASTER, SOURCES } from "./charges.js";
+import { plainTrinket } from "./compass.js";
 import { ELEMENT_NAME } from "./codex.js";
 import { aboutText, factsOf } from "./facts.js";
 import { MAX_LEVEL, SIGILS } from "./levels.js";
@@ -119,6 +120,7 @@ function otherLore(typeId) {
 }
 
 function build(typeId) {
+  typeId = plainTrinket(typeId);
   const def = get(idOfType(typeId));
   if (def) return contentLore(def);
   if (TRINKETS[typeId]) return trinketLore(TRINKETS[typeId]);

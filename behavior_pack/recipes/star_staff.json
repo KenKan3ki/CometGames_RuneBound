@@ -21,6 +21,7 @@
         "item": "minecraft:glowstone_dust"
       }
     ],
+    "unlock": { "context": "AlwaysUnlocked" },
     "result": {
       "item": "mcrpg:star_staff"
     }

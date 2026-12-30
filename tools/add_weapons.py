@@ -29,7 +29,7 @@ for k, (name, group, icon, more, secs, tags, pattern) in KINDS.items():
         wr(f"{BP}/items/{i}.json", {"format_version": "1.21.130", "minecraft:item": {"description": {"identifier": f"mcrpg:{i}", "menu_category": {"category": "equipment", "group": f"mcrpg:itemGroup.name.{group}"}}, "components": c}})
         d = {"identifier": f"mcrpg:recipe_{i}"}
         if m == "netherite": r = {"minecraft:recipe_smithing_transform": {"description": d, "tags": ["smithing_table"], "template": "minecraft:netherite_upgrade_smithing_template", "base": f"mcrpg:diamond_{k}", "addition": item, "result": f"mcrpg:{i}"}}
-        else: r = {"minecraft:recipe_shaped": {"description": d, "tags": ["crafting_table"], "pattern": pattern, "key": {"M": {"tag" if m == "wooden" else "item": item}, "S": {"item": "minecraft:stick"}}, "result": {"item": f"mcrpg:{i}"}}}
+        else: r = {"minecraft:recipe_shaped": {"description": d, "tags": ["crafting_table"], "pattern": pattern, "key": {"M": {"tag" if m == "wooden" else "item": item}, "S": {"item": "minecraft:stick"}}, "unlock": {"context": "AlwaysUnlocked"}, "result": {"item": f"mcrpg:{i}"}}}
         wr(f"{BP}/recipes/{i}.json", {"format_version": "1.20.10", **r})
         shutil.copy(f"{ART}/{icon}_{m}.png", f"{RP}/textures/items/mcrpg_{i}.png")
         tex["texture_data"][f"mcrpg_{i}"] = {"textures": f"textures/items/mcrpg_{i}"}

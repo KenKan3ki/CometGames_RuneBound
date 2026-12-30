@@ -38,7 +38,7 @@
      "variable.flare = math.clamp(variable.flare + ((query.is_charged && query.is_alive) ? 3.6 : -2.6) * query.delta_time, 0.0, 1.0);",
      "variable.flare_e = variable.flare * variable.flare * (3.0 - 2.0 * variable.flare);",
      "variable.gait = query.modified_distance_moved / 3.571;",
-     "variable.lit = query.is_alive && (variable.flare > 0.35 || (query.life_time > 0.58 && query.life_time < 0.95) || query.is_delayed_attacking) ? 1.0 : 0.0;"
+     "variable.lit = query.is_alive && (variable.flare > 0.35 || (query.life_time > 0.58 && query.life_time < 0.95) || query.property('mcrpg:strike')) ? 1.0 : 0.0;"
     ],
     "animate": [
      {

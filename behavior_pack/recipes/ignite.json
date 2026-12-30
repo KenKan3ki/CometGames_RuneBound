@@ -18,6 +18,7 @@
         "item": "minecraft:fire_charge"
       }
     ],
+    "unlock": { "context": "AlwaysUnlocked" },
     "result": {
       "item": "mcrpg:ignite"
     }

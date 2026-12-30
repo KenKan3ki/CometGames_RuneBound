@@ -6,7 +6,7 @@
 // Every piece also has seal sockets. Seals work while the piece is held or worn; the same seal on two
 // pieces counts once.
 import { EquipmentSlot } from "@minecraft/server";
-import { ARMOR_ACTIONS, BOW_ACTIONS, CROSSBOW_ACTIONS, HAND_ACTIONS, HOLD_ACTION, MAX_SCROLLS, MAX_STRIKES, RENAMED_ACTIONS, gearSize, isBow, isCrossbow, maceText, scrollGoes, takesMace } from "./config.js";
+import { ARMOR_ACTIONS, BOW_ACTIONS, CROSSBOW_ACTIONS, GHOST, HAND_ACTIONS, HOLD_ACTION, MAX_SCROLLS, MAX_STRIKES, RENAMED_ACTIONS, gearSize, isBow, isCrossbow, maceText, scrollGoes, takesMace } from "./config.js";
 import { canHold, isClassWeapon } from "./classes.js";
 import { GEAR_NAMES } from "./gear_names.js";
 import { get, idOfType, isBookType } from "./registry.js";
@@ -31,7 +31,7 @@ const isSeal = (id) => typeof id === "string" && get(id)?.type === "seal";
 /** Can this item carry spells in this spot? (Must be a single item: stacks can't hold saved data.) */
 export function canBind(part, stack) {
   if (!stack || isBookType(stack.typeId) || idOfType(stack.typeId)) return false;
-  if (stack.maxAmount !== 1) return false;
+  if (stack.maxAmount !== 1 || stack.nameTag?.startsWith(GHOST)) return false;   // a picture you pressed at the Arcane Table is in the bag for a tick
   return part === "hand" ? isClassWeapon(stack.typeId) : true;   // Runebound: only a class weapon takes skills
 }
 

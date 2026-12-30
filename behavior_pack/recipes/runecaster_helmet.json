@@ -18,6 +18,7 @@
         "item": "minecraft:lapis_lazuli"
       }
     ],
+    "unlock": { "context": "AlwaysUnlocked" },
     "result": {
       "item": "mcrpg:runecaster_helmet"
     }

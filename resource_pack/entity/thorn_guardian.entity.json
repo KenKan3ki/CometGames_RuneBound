@@ -37,13 +37,13 @@
      "variable.club = 1.0;"
     ],
     "pre_animation": [
-     "variable.hunt = math.clamp(variable.hunt + ((query.has_target && !query.is_delayed_attacking) ? 3.0 : -3.0) * query.delta_time, 0.0, 1.0);",
+     "variable.hunt = math.clamp(variable.hunt + ((query.property('mcrpg:hunt') && !query.property('mcrpg:strike')) ? 3.0 : -3.0) * query.delta_time, 0.0, 1.0);",
      "variable.hunt_e = variable.hunt * variable.hunt * (3.0 - 2.0 * variable.hunt);",
      "variable.gait = query.modified_distance_moved * 90.0;",
-     "variable.fresh = query.is_delayed_attacking && (variable.swung < 0.5 || variable.slam >= 1.3) ? 1.0 : 0.0;",
+     "variable.fresh = query.property('mcrpg:strike') && (variable.swung < 0.5 || variable.slam >= 1.3) ? 1.0 : 0.0;",
      "variable.club = variable.fresh > 0.5 ? 1.0 - variable.club : variable.club;",
-     "variable.slam = query.is_delayed_attacking ? (variable.fresh > 0.5 ? 0.0 : variable.slam + query.delta_time) : 0.0;",
-     "variable.swung = query.is_delayed_attacking ? 1.0 : 0.0;"
+     "variable.slam = query.property('mcrpg:strike') ? (variable.fresh > 0.5 ? 0.0 : variable.slam + query.delta_time) : 0.0;",
+     "variable.swung = query.property('mcrpg:strike') ? 1.0 : 0.0;"
     ],
     "animate": [
      {

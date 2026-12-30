@@ -18,6 +18,7 @@
         "item": "minecraft:gold_ingot"
       }
     ],
+    "unlock": { "context": "AlwaysUnlocked" },
     "result": {
       "item": "mcrpg:lightbearer_boots"
     }

@@ -24,6 +24,7 @@
         "item": "minecraft:bone"
       }
     ],
+    "unlock": { "context": "AlwaysUnlocked" },
     "result": {
       "item": "mcrpg:golden_scythe"
     }

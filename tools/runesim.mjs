@@ -58,8 +58,8 @@ class Ent {
   matches({ families }) { return families.every((f) => this.families.includes(f)); }
   getViewDirection() { return this.look; }
   getDynamicProperty(k) { return this.dp[k]; } setDynamicProperty(k, v) { if (v === undefined) delete this.dp[k]; else this.dp[k] = v; }
-  addTag(t) { this.tags.add(t); } hasTag(t) { return this.tags.has(t); } remove() { W.log.push([system.currentTick, this.name, "removed"]); this.isValid = false; }
-  playSound() {} getRotation() { return { x: 0, y: 0 }; } runCommand() {}
+  addTag(t) { this.tags.add(t); } hasTag(t) { return this.tags.has(t); } removeTag(t) { return this.tags.delete(t); } remove() { W.log.push([system.currentTick, this.name, "removed"]); this.isValid = false; }
+  playSound() {} getVelocity() { return { x: 0, y: 0, z: 0 }; } getRotation() { return this.rot ?? { x: 0, y: 0 }; } setRotation(r) { this.rot = { ...r }; } getProperty(k) { return this.props?.[k]; } setProperty(k, v) { (this.props ??= {})[k] = v; } runCommand() {}
 }
 class Arrow extends Ent {
   constructor(t, at) { super(t, at, { families: ["arrow"] }); this.v = { x: 0, y: 0, z: 0 }; W.arrows.push(this); W.log.push([system.currentTick, "arrow", "shot"]); }
@@ -96,8 +96,8 @@ export function newWorld({ wall = 14 } = {}) {
       if (dir.z > 1e-6 && from.z < W.wall) { const t = (W.wall - from.z) / dir.z; if (t <= maxDistance && (best === undefined || t < best)) { best = t; face = "North"; } }
       if (best === undefined) return undefined; const p = add(from, mul(dir, best)); const b = { x: Math.floor(p.x), y: face === "Up" ? 63 : Math.floor(p.y), z: face === "North" ? W.wall : Math.floor(p.z) };
       return { block: { typeId: "minecraft:stone", location: b }, face, faceLocation: sub(p, b) }; },
-    getBlock(l) { const s = solid({ x: l.x, y: l.y + 0.5, z: l.z + 0.5 }); return { typeId: s ? "minecraft:stone" : "minecraft:air", isAir: !s, isLiquid: false, location: l }; },
-    spawnEntity(t, at) { const e = t === "minecraft:arrow" ? new Arrow(t, at) : new Ent(t, at, { max: 16, families: /risen/.test(t) ? ["mcrpg_risen"] : /fx_model|spike/.test(t) ? ["inanimate"] : ["mcrpg_minion"], name: t.replace("mcrpg:", "") + W.entities.filter((x) => x.typeId === t).length });
+    getBlock(l) { const s = solid({ x: l.x, y: l.y + 0.5, z: l.z + 0.5 }); return { typeId: s ? "minecraft:stone" : "minecraft:air", isAir: !s, isSolid: s, isLiquid: false, location: l }; },
+    spawnEntity(t, at) { const e = t === "minecraft:arrow" ? new Arrow(t, at) : new Ent(t, at, { max: 16, families: /risen/.test(t) ? ["mcrpg_risen"] : /fx_model|spike|_bolt|_shard/.test(t) ? ["inanimate"] : ["mcrpg_minion"], name: t.replace("mcrpg:", "") + W.entities.filter((x) => x.typeId === t).length });
       W.entities.push(e); if (!/fx_model|spike|arrow/.test(t)) W.log.push([system.currentTick, e.name, "spawn", +at.x.toFixed(1), +at.z.toFixed(1)]); return e; },
     spawnItem() {} };
   return W;

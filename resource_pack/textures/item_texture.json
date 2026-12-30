@@ -2332,6 +2332,54 @@
     },
     "mcrpg_wellspring": {
       "textures": "textures/items/mcrpg_wellspring"
+    },
+    "mcrpg_star_compass_00": {
+      "textures": "textures/items/mcrpg_star_compass_00"
+    },
+    "mcrpg_star_compass_01": {
+      "textures": "textures/items/mcrpg_star_compass_01"
+    },
+    "mcrpg_star_compass_02": {
+      "textures": "textures/items/mcrpg_star_compass_02"
+    },
+    "mcrpg_star_compass_03": {
+      "textures": "textures/items/mcrpg_star_compass_03"
+    },
+    "mcrpg_star_compass_04": {
+      "textures": "textures/items/mcrpg_star_compass_04"
+    },
+    "mcrpg_star_compass_05": {
+      "textures": "textures/items/mcrpg_star_compass_05"
+    },
+    "mcrpg_star_compass_06": {
+      "textures": "textures/items/mcrpg_star_compass_06"
+    },
+    "mcrpg_star_compass_07": {
+      "textures": "textures/items/mcrpg_star_compass_07"
+    },
+    "mcrpg_star_compass_08": {
+      "textures": "textures/items/mcrpg_star_compass_08"
+    },
+    "mcrpg_star_compass_09": {
+      "textures": "textures/items/mcrpg_star_compass_09"
+    },
+    "mcrpg_star_compass_10": {
+      "textures": "textures/items/mcrpg_star_compass_10"
+    },
+    "mcrpg_star_compass_11": {
+      "textures": "textures/items/mcrpg_star_compass_11"
+    },
+    "mcrpg_star_compass_12": {
+      "textures": "textures/items/mcrpg_star_compass_12"
+    },
+    "mcrpg_star_compass_13": {
+      "textures": "textures/items/mcrpg_star_compass_13"
+    },
+    "mcrpg_star_compass_14": {
+      "textures": "textures/items/mcrpg_star_compass_14"
+    },
+    "mcrpg_star_compass_15": {
+      "textures": "textures/items/mcrpg_star_compass_15"
     }
   }
 }

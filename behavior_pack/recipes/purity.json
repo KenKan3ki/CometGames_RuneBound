@@ -18,6 +18,7 @@
         "item": "minecraft:milk_bucket"
       }
     ],
+    "unlock": { "context": "AlwaysUnlocked" },
     "result": {
       "item": "mcrpg:purity"
     }

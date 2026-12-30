@@ -21,6 +21,7 @@
         "item": "minecraft:string"
       }
     ],
+    "unlock": { "context": "AlwaysUnlocked" },
     "result": {
       "item": "mcrpg:jack_bomb",
       "count": 4

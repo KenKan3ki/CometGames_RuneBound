@@ -34,9 +34,9 @@
      "variable.glow = 0.0;"
     ],
     "pre_animation": [
-     "variable.hunt = math.clamp(variable.hunt + ((query.has_target) ? 2.5 : -1.2) * query.delta_time, 0.0, 1.0);",
+     "variable.hunt = math.clamp(variable.hunt + ((query.property('mcrpg:hunt')) ? 2.5 : -1.2) * query.delta_time, 0.0, 1.0);",
      "variable.hunt_e = variable.hunt * variable.hunt * (3.0 - 2.0 * variable.hunt);",
-     "variable.glow = math.pow(math.max(0.0, math.sin(query.life_time * 41.0 + 200.0)), 26.0) > 0.25 || (query.is_delayed_attacking && query.is_alive) ? 3.0 : math.mod(math.floor(query.life_time * 2.4), 3.0);"
+     "variable.glow = math.pow(math.max(0.0, math.sin(query.life_time * 41.0 + 200.0)), 26.0) > 0.25 || (query.property('mcrpg:strike') && query.is_alive) ? 3.0 : math.mod(math.floor(query.life_time * 2.4), 3.0);"
     ],
     "animate": [
      {

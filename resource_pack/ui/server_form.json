@@ -77,7 +77,7 @@
       {
        "binding_type": "view",
        "source_control_name": "spellbook_long_form",
-       "source_property_name": "((#title_text - '§s§p§g§m§r') = #title_text) and ((#title_text - '§s§p§c§l§r') = #title_text) and ((#title_text - '§s§p§s§c§r') = #title_text)",
+       "source_property_name": "((((#title_text - '§s§p§g§m§r') = #title_text) and ((#title_text - '§s§p§c§l§r') = #title_text)) and ((#title_text - '§s§p§s§c§r') = #title_text))",
        "target_property_name": "#visible"
       }
      ],

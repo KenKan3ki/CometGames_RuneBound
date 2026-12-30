@@ -9,8 +9,8 @@ import { learned } from "./learn.js";
 import { has } from "./side.js";
 import { WORN_SCROLL } from "./worn.js";
 
-/** How many skills fit on a page of the book. */
-export const PER_PAGE = 28;
+/** How many skills fit under one line of the list. shortcut: a class with more than 33 loses the rest, give it a second line then (t_skills.mjs watches). */
+export const MOST = 33;
 export const defOf = (typeId) => { const id = idOfType(typeId); return id ? get(id) : undefined; };
 export const isScroll = (typeId) => defOf(typeId)?.type === "spell";
 const made = new Map();
@@ -29,19 +29,13 @@ export function writable(player) {
   const know = learned(player);
   return [...all().filter((d) => d.type === "spell" && know.has(d.id)), ...(has(player, "rune_writer") ? runesFor(player) : [])].map(writing);
 }
-/** The book, one part after the other: [{ title, list }]. Your own class first, then every other class you know a skill of. Runes have a tab of their own. */
-export function partsOf(player, tab) {
-  const byLevel = (a, b) => (a.level ?? 1) - (b.level ?? 1) || a.name.localeCompare(b.name);
-  if (tab === "rune") return [{ title: "Runes", list: runesFor(player).sort((a, b) => (b.cls ? 1 : 0) - (a.cls ? 1 : 0) || a.name.localeCompare(b.name)).map(writing) }];
-  const know = learned(player), mine = classOf(player), of = (cls) => all().filter((d) => d.type === "spell" && d.cls === cls && know.has(d.id)).sort(byLevel).map(writing);
-  return [{ title: mine ? CLASS[mine].name : "Scrolls", list: [...(mine ? of(mine) : []), WORN] },
-    ...[{ title: "Every class", list: of(undefined) }, ...CLASSES.filter((c) => c.id !== mine).map((c) => ({ title: c.name, list: of(c.id) }))].filter((g) => g.list.length)];
-}
-/** Cut into pages. There's always one, even when it's empty. */
-export function pagesOf(parts) {
-  const out = [];
-  for (const { title, list } of parts) for (let i = 0; i < list.length; i += PER_PAGE) out.push({ title, list: list.slice(i, i + PER_PAGE) });
-  return out.length ? out : [{ title: parts[0].title, list: [] }];
+/** The list: { lines: your own class (none without one), Every class, Runes, others: every other class you know a skill of }, each { key, title, list }. */
+export function partsOf(player) {
+  const byLevel = (a, b) => (a.level ?? 1) - (b.level ?? 1) || a.name.localeCompare(b.name), know = learned(player), mine = classOf(player);
+  const of = (key, title, cls) => ({ key, title, list: all().filter((d) => d.type === "spell" && d.cls === cls && know.has(d.id)).sort(byLevel).map(writing) });
+  const every = of("every", "Every class"), runes = runesFor(player).sort((a, b) => (b.cls ? 1 : 0) - (a.cls ? 1 : 0) || a.name.localeCompare(b.name)).map(writing);
+  every.list.push(WORN);
+  return { lines: [mine && of(mine, CLASS[mine].name, mine), every, { key: "runes", title: "Runes", list: runes }], others: CLASSES.filter((c) => c.id !== mine).map((c) => of(c.id, c.name, c.id)).filter((g) => g.list.length) };
 }
 const BASE = [PARCHMENT, INK, GLOW];
 /** You have at least one of its ingredients. Parchment and ink alone don't count: every scroll takes them, so one parchment would show the whole book. */

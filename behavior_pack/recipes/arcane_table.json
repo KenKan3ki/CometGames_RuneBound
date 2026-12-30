@@ -10,6 +10,7 @@
       "T": { "item": "minecraft:crafting_table" },
       "C": { "item": "minecraft:cobblestone" }
     },
+    "unlock": { "context": "AlwaysUnlocked" },
     "result": { "item": "mcrpg:arcane_table" }
   }
 }

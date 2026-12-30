@@ -5,7 +5,7 @@
   mcrpg:life                   a risen's 60 seconds, out of its fighting group
   events mcrpg:orders_<mode>[_peace], mcrpg:guard, mcrpg:follow, mcrpg:orders (the button's own: the script does the work)
 and the interact component: an empty hand sends it away, crouching with something in your hand switches the mode.
-Run it after make_risen.py, minion_posts.py, risen_champion.py or send_away.py. Safe to run again. Usage: python3 -I summon_modes.py <src>"""
+Run it after make_risen.py, minion_posts.py, risen_champion.py or send_away.py, and summon_fight.py after it. Safe to run again. Usage: python3 -I summon_modes.py <src>"""
 import copy, glob, json, sys
 SRC = sys.argv[1]
 LANG = ("action.interact.mcrpg_orders", "Switch mode")
@@ -18,7 +18,7 @@ PRIORITY = {"owner_hurt_by_target": 1, "owner_hurt_target": 2, "hurt_by_target":
 n = 0
 for p in sorted(glob.glob(f"{SRC}/behavior_pack/entities/*.json")):
     j = json.load(open(p, encoding="utf-8")); e = j["minecraft:entity"]; g = e.get("component_groups", {})
-    if "mcrpg:bound" not in g:
+    if "mcrpg:bound" not in g or "mcrpg:sky_manta" in e["description"]["identifier"]:   # the manta fights in no mode: its file is its own
         continue
     near = g["mcrpg:bound"].get(T + "nearest_attackable_target") or g["mcrpg:o_sight"][T + "nearest_attackable_target"]
     for k in ("mcrpg:bound", "mcrpg:posted"):
