@@ -163,6 +163,18 @@ const drops = []; const boss = { typeId: "minecraft:wither", location: { x: 0, y
 L.dropSummonScroll(boss); boss.typeId = "minecraft:warden"; L.dropSummonScroll(boss); boss.typeId = "minecraft:zombie"; L.dropSummonScroll(boss);
 ok(drops.join() === "mcrpg:summon_imp,mcrpg:rune_sentinel", `bosses drop their summon scroll (${drops.join()})`);
 
+// 0.48.1: a summon Minecraft won't place costs nothing, sends nobody away, and says so (the Sky Manta took its mana every time).
+hold(STAFF, "use", ["summon_wolf"]); C.setRes(p, "summoner", 100); await tick(25); castAction(p, "use"); await tick(2);
+hold(STAFF, "use", ["twin", "summon_dragon"]); C.setRes(p, "summoner", 80); await tick(25);
+const spawn = dim.spawnEntity, stay = alive().join(), before = mana(), said = msgs.length; dim.spawnEntity = () => { throw new Error("no such entity"); };
+castAction(p, "use"); await tick(60); dim.spawnEntity = spawn;
+ok(before === 80 && Math.abs(mana() - before) < 0.01, `a summon that can't be placed gives its mana back, once (${before} -> ${mana()})`);
+ok(stay === "spirit_wolf" && alive().join() === stay, `and the summon you had stays (${alive()})`);
+ok(msgs.slice(said).some((m) => /can't appear here: your mana is back/.test(m.replace(/\n/g, " "))), "and you're told");
+S.dismissAll(p); await tick(2); hold(STAFF, "use", ["summon_manta"]); C.setRes(p, "summoner", 100); await tick(25); castAction(p, "use"); await tick(2);
+ok(last().typeId === "mcrpg:sky_manta" && alive().join() === "sky_manta" && mana() <= 40, `the Sky Manta comes, and is paid for (${mana()})`);
+S.dismissAll(p); hold(STAFF, "use", ["summon_wolf"]); C.setRes(p, "summoner", 100); await tick(25); castAction(p, "use"); await tick(2);
+
 // Swapping class sends every minion away and frees the mana.
 C.setClass(p, "mage"); await tick(21);
 ok(!w9.isValid && S.boundLocked(p) === 0, "swapping class sends your minions away");

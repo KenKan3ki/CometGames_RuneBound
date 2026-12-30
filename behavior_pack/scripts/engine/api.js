@@ -246,8 +246,16 @@ const Ctx = {
   summon(type, at = spotNear(this.player)) {
     const o = helperRunes(this.mod);
     const e = summonMinion(this.player, type, at, this.wand ?? {}, o);
+    if (!e) this.refund();
     if (e && o.pack) summonMinion(this.player, type, beside(this, at), this.wand ?? {}, { ...o, second: true });
     return e;
+  },
+  /** 0.48.1: the summon couldn't be placed, so what this skill cost comes back. Once per use: a rune that casts it again was paid for only once. */
+  refund() {
+    if (!this.once("refund")) return;
+    const total = (this.prices ?? []).reduce((n, p) => n + p.cost, 0), back = total ? (this.paid ?? 0) * (this.price?.cost ?? 0) / total : 0;
+    this.gain(back);
+    this.warn(`§cYour summon can't appear here${back ? ": your mana is back" : ""}`);
   },
   /** Your living minions, oldest first: [{ id, type, entity }]. */
   minions() { return minionsOf(this.player); },

@@ -106,10 +106,8 @@
       "minecraft:physics": {
         "has_gravity": false
       },
-      "minecraft:pushable": {
-        "is_pushable": true,
-        "is_pushable_by_piston": true
-      },
+      "minecraft:pushable_by_entity": {},
+      "minecraft:pushable_by_block": {},
       "minecraft:breathable": {
         "total_supply": 15,
         "suffocate_time": 0
@@ -175,10 +173,10 @@
         "y_dist": 2,
         "y_offset": -1,
         "interval": 1,
-        "hover_height": [
-          1,
-          3
-        ]
+        "hover_height": {
+          "min": 1,
+          "max": 3
+        }
       },
       "minecraft:interact": {
         "interactions": [

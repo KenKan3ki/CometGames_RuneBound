@@ -30,6 +30,13 @@ for (const [id, r] of Object.entries(RAW)) {
   if (mine) ok(sensors(r).every((l) => l.some((t) => stops(r, t) && JSON.stringify(t.on_damage ?? "").includes('"is_owner"'))), `${id} isn't hurt by its owner's own swings`);
   if (famOf(e).includes("spellbook_fx") || id === "mcrpg:fx_model") ok(safeFrom(r, "all"), `${id}: a spell's model can't be hurt`);
 }
+// ---- 0.48.1: what newer formats write another way. The Sky Manta (1.26.30) still had both old forms: Minecraft refuses such a file, so it never spawned.
+const since = (r, v) => { const [a, b, c] = r.format_version.split(".").map(Number); return a * 1e6 + b * 1e3 + c >= v; };
+for (const [id, r] of Object.entries(RAW)) for (const c of [r["minecraft:entity"].components, ...Object.values(r["minecraft:entity"].component_groups ?? {})]) {
+  if (since(r, 1026010)) ok(!c["minecraft:pushable"], `${id}: format ${r.format_version} has pushable_by_entity and pushable_by_block, not pushable`);
+  const h = c["minecraft:behavior.random_hover"]?.hover_height;
+  if (h) ok(Array.isArray(h) !== since(r, 1026020), `${id}: format ${r.format_version} wants hover_height as ${since(r, 1026020) ? "{ min, max }" : "[min, max]"}`);
+}
 ok(helpers >= 21, `the 7 summons, the 13 risen and the hawk were all looked at (${helpers})`);
 for (const id of ["mcrpg:spirit_wolf", "mcrpg:ember_imp"]) for (const c of ["fire", "fire_tick", "lava"]) ok(safeFrom(RAW[id], c), `${id} takes no damage from ${c}`);
 FILES["minecraft:arrow"] = { components: { "minecraft:projectile": { power: 1.6, gravity: 0.05, inertia: 0.99, uncertainty_base: 16, uncertainty_multiplier: 4, on_hit: { impact_damage: { damage: 3 } } } }, component_groups: {} };

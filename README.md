@@ -1,6 +1,6 @@
 # CometGames: Runebound
 
-A class RPG add-on for Minecraft Bedrock. Current version: **0.48.0** (December 26, 2026).
+A class RPG add-on for Minecraft Bedrock. Current version: **0.48.1** (December 29, 2026).
 
 - `behavior_pack/` and `resource_pack/`: the full add-on, the same files as in Runebound-0.48.0.zip
 - `docs/HANDOFF.md`: **read this first.** The rules, where things stand, and how to test and zip

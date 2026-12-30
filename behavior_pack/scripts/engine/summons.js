@@ -129,12 +129,12 @@ export function summon(player, type, at, staff = {}, runes = {}) {
   if (runes.bound != null) bound = runes.bound;
   const list = minionsOf(player);
   const sent = [];
+  let e;
+  try { e = player.dimension.spawnEntity(type, at); } catch (err) { console.warn(`[spellbook] ${type} can't be placed: ${err}`); return undefined; }   // before the others leave to make room (0.48.1)
   while (list.length && boundLocked(player) + bound > boundCap(player)) {
     const old = list.shift(); dismiss(old); sent.push(MINIONS[old.type].name);
     save(player, list);
   }
-  let e;
-  try { e = player.dimension.spawnEntity(type, at); } catch { return undefined; }
   try { e.getComponent("minecraft:tameable")?.tame(player); } catch { /* the bound group still follows the owner via the event */ }
   // make sure the follow/guard behaviour is on even if tame() didn't fire the tame event (adding the group twice is harmless)
   try { e.triggerEvent("mcrpg:bound"); } catch { /* old entity */ }

@@ -56,7 +56,7 @@ g["mcrpg:fighting"] = {B + "ranged_attack": {"priority": 4, "attack_interval_min
 c[B + "random_hover"]["hover_height"] = [2, 4]; c["minecraft:knockback_resistance"] = {"value": 1.0}; charge(g, ev, "mcrpg:breathe_on", "mcrpg:breathe_off"); save(j, "spirit_dragon")
 
 j, c, g, ev = base(FLY, "sky_manta", (1.6, 0.7), 40, 2.0, 0.3)
-j["format_version"] = "1.26.30"   # the Happy Ghast's: older files don't know its riding components. From 1.21.40 on, damage_sensor wants words
+j["format_version"] = "1.26.30"; c.pop("minecraft:pushable"); c["minecraft:pushable_by_entity"] = {}; c["minecraft:pushable_by_block"] = {}; c[B + "random_hover"]["hover_height"] = {"min": 1, "max": 3}   # the Happy Ghast's: older files don't know its riding components. From 1.21.40 on, damage_sensor wants words
 for t in c["minecraft:damage_sensor"]["triggers"]: t["deals_damage"] = "no"
 g["mcrpg:fighting"] = {}          # it doesn't fight, whatever the mode
 for k in list(g):
