@@ -34,13 +34,12 @@ Bugs and gaps from a read of the code, checked again in 0.48.0. **High:** player
 | **Low** | Owner Lock doesn't stop imbue seals | `tryImbue` never checks the owner. It can't happen yet: no seal in the add-on turns Owner Lock on | Check the owner in `tryImbue` before an Owner Lock seal is added |
 | **Low** | One small list is never emptied | `cooldown` in `engine/elements.js` keeps every mob that had a reaction until the world restarts | Clear old entries past 300, as `marks` in the same file does |
 
-Not in this repo: the mob, armor and item skill, and its test mob Snuffwick. John's other session has those files.
+Not in this repo: the mob, armor and item skill. John's other session has those files.
 
 | Importance | Item | What goes wrong | Smallest fix |
 | --- | --- | --- | --- |
 | **Medium** | The skill's preview can load the wrong model | It accepts any model whose name starts the same: `wisp` can load `wisp_bolt` (`scripts/simulate.py`) | Compare the exact name |
-| **Medium** | The skill's motion check gives false alarms and misses clipping | It counts flat smoke as a solid part, reports turns too big, and only checks the parts you name (`scripts/anim_tool.py`) | Leave out flat sheets, measure the real turn, and add the "deeper than at rest" check |
-| **Medium** | The skill's release test isn't saved | The script that builds the examples before each release is in a temporary folder | Move it next to `build.py` |
+| **Low** | The skill's motion check gives false alarms | It counts flat smoke as a solid part and reports turns too big (`scripts/anim_tool.py` check). It no longer misses clipping: the skill has a check for that since v25 | Leave out flat sheets and measure the real turn |
 | **Low** | The same helper code exists two or three times | Older examples have their own copies, so a fix in one doesn't reach the others | Import them from the skill's `scripts/` folder |
 
 ## On hold
