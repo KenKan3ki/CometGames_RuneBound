@@ -1,0 +1,98 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "mcrpg:dunelatch",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "desert": "textures/entity/dunelatch_desert",
+    "badlands": "textures/entity/dunelatch_badlands",
+    "grassland": "textures/entity/dunelatch_grassland",
+    "snowy": "textures/entity/dunelatch_snowy",
+    "jungle": "textures/entity/dunelatch_jungle",
+    "swamp": "textures/entity/dunelatch_swamp",
+    "savanna": "textures/entity/dunelatch_savanna"
+   },
+   "geometry": {
+    "default": "geometry.test.dunelatch"
+   },
+   "render_controllers": [
+    "controller.render.mcrpg_dunelatch"
+   ],
+   "spawn_egg": {
+    "base_color": "#d1ba8a",
+    "overlay_color": "#33201a"
+   },
+   "animations": {
+    "idle": "animation.mcrpg_dunelatch.idle",
+    "walk": "animation.mcrpg_dunelatch.walk",
+    "look": "animation.mcrpg_dunelatch.look",
+    "attack": "animation.mcrpg_dunelatch.attack",
+    "dig": "animation.mcrpg_dunelatch.dig",
+    "buried": "animation.mcrpg_dunelatch.buried",
+    "burst": "animation.mcrpg_dunelatch.burst",
+    "hurt": "animation.mcrpg_dunelatch.hurt",
+    "die": "animation.mcrpg_dunelatch.die",
+    "trail": "animation.mcrpg_dunelatch.trail",
+    "state_controller": "controller.animation.mcrpg_dunelatch.state",
+    "attack_controller": "controller.animation.mcrpg_dunelatch.attack",
+    "trail_controller": "controller.animation.mcrpg_dunelatch.trail"
+   },
+   "particle_effects": {
+    "scoop": "mcrpg:dunelatch_scoop",
+    "dust": "mcrpg:dunelatch_dust",
+    "blast": "mcrpg:dunelatch_blast",
+    "trail": "mcrpg:dunelatch_trail"
+   },
+   "sound_effects": {
+    "dig": "dig.sand",
+    "clap": "dig.stone",
+    "burst": "mob.evocation_fangs.attack",
+    "hiss": "mob.spider.say",
+    "stab": "mob.ravager.bite"
+   },
+   "scripts": {
+    "initialize": [
+     "variable.state = 0.0;",
+     "variable.gait = 0.0;",
+     "variable.alert = 0.0;",
+     "variable.alert_e = 0.0;",
+     "variable.creep = 0.0;",
+     "variable.out = 0.0;",
+     "variable.dig_t = 0.0;"
+    ],
+    "pre_animation": [
+     "variable.state = query.is_alive ? query.property('mcrpg:state') : 0.0;",
+     "variable.dig_t = variable.state == 1.0 ? variable.dig_t + query.delta_time : 0.0;",
+     "variable.gait = query.modified_distance_moved * 104.41;",
+     "variable.out = math.clamp(variable.out + (variable.state == 0.0 ? 5.0 : -8.0) * query.delta_time, 0.0, 1.0);",
+     "variable.alert = math.clamp(variable.alert + ((variable.state == 2.0 && query.has_target && !query.property('mcrpg:watched')) ? 2.2 : -5.0) * query.delta_time, 0.0, 1.0);",
+     "variable.alert_e = variable.alert * variable.alert * (3.0 - 2.0 * variable.alert);",
+     "variable.creep = math.clamp(variable.creep + ((variable.state == 2.0 && query.modified_move_speed > 0.02) ? 4.0 : -4.0) * query.delta_time, 0.0, 1.0);"
+    ],
+    "animate": [
+     {
+      "idle": "variable.out * (1.0 - 0.7 * math.min(1.0, query.modified_move_speed * 2.5))"
+     },
+     {
+      "walk": "variable.out * math.min(1.0, query.modified_move_speed * 2.5)"
+     },
+     {
+      "look": "variable.out"
+     },
+     "state_controller",
+     "attack_controller",
+     "trail_controller",
+     {
+      "hurt": "variable.out * math.min(1.0, query.hurt_time * 0.12)"
+     },
+     {
+      "die": "query.is_alive ? 0.0 : math.min(1.0, query.death_ticks * 0.1)"
+     }
+    ]
+   }
+  }
+ }
+}

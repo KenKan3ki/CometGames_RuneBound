@@ -1,0 +1,27 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "mcrpg:evoker_signet",
+      "menu_category": {
+        "category": "items",
+        "group": "mcrpg:itemGroup.name.relics"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "mcrpg_evoker_signet"
+        }
+      },
+      "minecraft:display_name": {
+        "value": "Archevoker's Signet"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:cooldown": {
+        "category": "mcrpg_evoker_signet",
+        "duration": 60
+      }
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "format_version": "1.21.130",
+  "minecraft:item": {
+    "description": {
+      "identifier": "mcrpg:scythe",
+      "menu_category": {
+        "category": "equipment",
+        "group": "mcrpg:itemGroup.name.scythes"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "mcrpg_scythe"
+        }
+      },
+      "minecraft:display_name": {
+        "value": "Iron Scythe"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:hand_equipped": true,
+      "minecraft:damage": 6,
+      "minecraft:durability": {
+        "max_durability": 250
+      },
+      "minecraft:repairable": {
+        "repair_items": [
+          {
+            "items": [
+              "minecraft:iron_ingot"
+            ],
+            "repair_amount": "context.other->query.remaining_durability + 0.05 * context.other->query.max_durability"
+          }
+        ]
+      },
+      "minecraft:enchantable": {
+        "slot": "sword",
+        "value": 14
+      },
+      "minecraft:can_destroy_in_creative": false,
+      "minecraft:use_modifiers": {
+        "use_duration": 72000,
+        "movement_modifier": 1.0
+      },
+      "minecraft:tags": {
+        "tags": [
+          "mcrpg:two_handed"
+        ]
+      },
+      "minecraft:swing_duration": {
+        "value": 0.7
+      },
+      "minecraft:cooldown": {
+        "category": "mcrpg_scythe",
+        "duration": 0.7,
+        "type": "attack"
+      }
+    }
+  }
+}

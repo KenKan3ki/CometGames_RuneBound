@@ -1,0 +1,16 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_furnace": {
+    "description": {
+      "identifier": "mcrpg:recipe_fried_chicken_wing"
+    },
+    "tags": [
+      "furnace",
+      "smoker",
+      "campfire",
+      "soul_campfire"
+    ],
+    "input": "mcrpg:chicken_wing",
+    "output": "mcrpg:fried_chicken_wing"
+  }
+}

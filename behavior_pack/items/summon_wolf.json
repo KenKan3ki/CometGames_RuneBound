@@ -1,0 +1,23 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "mcrpg:summon_wolf",
+      "menu_category": {
+        "category": "items",
+        "group": "mcrpg:itemGroup.name.scrolls_summoner"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "mcrpg_summon_wolf"
+        }
+      },
+      "minecraft:display_name": {
+        "value": "Summon Spirit Wolf Scroll"
+      },
+      "minecraft:max_stack_size": 16
+    }
+  }
+}

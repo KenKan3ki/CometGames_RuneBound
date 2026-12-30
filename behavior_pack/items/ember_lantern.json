@@ -1,0 +1,27 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "mcrpg:ember_lantern",
+      "menu_category": {
+        "category": "items",
+        "group": "mcrpg:itemGroup.name.relics"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "mcrpg_ember_lantern"
+        }
+      },
+      "minecraft:display_name": {
+        "value": "Ember Lantern"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:cooldown": {
+        "category": "mcrpg_ember_lantern",
+        "duration": 120
+      }
+    }
+  }
+}

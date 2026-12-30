@@ -1,0 +1,23 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "mcrpg:shared_light",
+      "menu_category": {
+        "category": "items",
+        "group": "mcrpg:itemGroup.name.runes"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "mcrpg_shared_light"
+        }
+      },
+      "minecraft:display_name": {
+        "value": "Shared Light Rune"
+      },
+      "minecraft:max_stack_size": 16
+    }
+  }
+}

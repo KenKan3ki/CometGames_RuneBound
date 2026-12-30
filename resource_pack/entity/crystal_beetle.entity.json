@@ -1,0 +1,85 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "mcrpg:crystal_beetle",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "t0": "textures/entity/crystal_beetle_0",
+    "t1": "textures/entity/crystal_beetle_1"
+   },
+   "geometry": {
+    "default": "geometry.mcrpg.crystal_beetle"
+   },
+   "animations": {
+    "idle": "animation.mcrpg.crystal_beetle.idle",
+    "walk": "animation.mcrpg.crystal_beetle.walk",
+    "sway": "animation.mcrpg.crystal_beetle.sway",
+    "look": "animation.mcrpg.crystal_beetle.look",
+    "notice": "animation.mcrpg.crystal_beetle.notice",
+    "attack": "animation.mcrpg.crystal_beetle.attack",
+    "flare": "animation.mcrpg.crystal_beetle.flare",
+    "spawn": "animation.mcrpg.crystal_beetle.spawn",
+    "hurt": "animation.mcrpg.crystal_beetle.hurt",
+    "die": "animation.mcrpg.crystal_beetle.die",
+    "attack_controller": "controller.animation.mcrpg.crystal_beetle.attack",
+    "notice_controller": "controller.animation.mcrpg.crystal_beetle.notice"
+   },
+   "scripts": {
+    "initialize": [
+     "variable.flare = 0.0;",
+     "variable.flare_e = 0.0;",
+     "variable.gait = 0.0;",
+     "variable.lit = 0.0;"
+    ],
+    "pre_animation": [
+     "variable.flare = math.clamp(variable.flare + ((query.is_charged && query.is_alive) ? 3.6 : -2.6) * query.delta_time, 0.0, 1.0);",
+     "variable.flare_e = variable.flare * variable.flare * (3.0 - 2.0 * variable.flare);",
+     "variable.gait = query.modified_distance_moved / 3.571;",
+     "variable.lit = query.is_alive && (variable.flare > 0.35 || (query.life_time > 0.58 && query.life_time < 0.95) || query.is_delayed_attacking) ? 1.0 : 0.0;"
+    ],
+    "animate": [
+     {
+      "idle": "math.clamp((query.life_time - 1.6) * 4.0, 0.0, 1.0) * (1.0 - variable.flare_e)"
+     },
+     {
+      "walk": "query.life_time > 1.8 ? math.min(1.0, query.modified_move_speed * 3.0) * (1.0 - variable.flare_e) : 0.0"
+     },
+     {
+      "sway": "query.life_time > 1.8 ? math.min(1.0, query.modified_move_speed * 3.0) : 0.0"
+     },
+     {
+      "look": "query.life_time > 1.8"
+     },
+     "notice_controller",
+     "attack_controller",
+     {
+      "flare": "variable.flare_e"
+     },
+     {
+      "spawn": "query.life_time < 1.8"
+     },
+     {
+      "hurt": "math.min(1.0, query.hurt_time * 0.12)"
+     },
+     {
+      "die": "query.is_alive ? 0.0 : math.min(1.0, query.death_ticks * 0.1)"
+     }
+    ]
+   },
+   "render_controllers": [
+    "controller.render.mcrpg.crystal_beetle"
+   ],
+   "particle_effects": {
+    "dust": "mcrpg:stone_dust",
+    "shards": "mcrpg:crystal_shards"
+   },
+   "spawn_egg": {
+    "base_color": "#3d3a50",
+    "overlay_color": "#b17df0"
+   }
+  }
+ }
+}

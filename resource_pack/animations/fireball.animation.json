@@ -1,0 +1,121 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.mcrpg_fireball.fly": {
+      "loop": true,
+      "bones": {
+        "core": {
+          "rotation": [
+            "query.life_time * -270.0",
+            0,
+            "math.sin(query.life_time * 90.0) * 25.0"
+          ]
+        },
+        "tail": {
+          "rotation": [
+            0,
+            0,
+            "query.life_time * 90.0"
+          ],
+          "scale": [
+            1,
+            1,
+            "1.0 + math.sin(query.life_time * 540.0) * 0.08"
+          ]
+        },
+        "flame_0": {
+          "rotation": [
+            0,
+            0,
+            "query.life_time * -90.0"
+          ],
+          "scale": [
+            1,
+            1,
+            "1.0 + math.sin(query.life_time * 720.0 + 0.0) * 0.1"
+          ]
+        },
+        "ember_0": {
+          "position": [
+            "math.sin(query.life_time * 360.0 + 0.0) * 0.8",
+            "math.mod(query.life_time * 1.5 + 0.0, 1.0) * 2.0",
+            "math.mod(query.life_time * 1.5 + 0.0, 1.0) * 16.0"
+          ],
+          "scale": "1.6 * (1.0 - math.mod(query.life_time * 1.5 + 0.0, 1.0))"
+        },
+        "flame_1": {
+          "rotation": [
+            0,
+            0,
+            "query.life_time * -90.0"
+          ],
+          "scale": [
+            1,
+            1,
+            "1.0 + math.sin(query.life_time * 720.0 + 90.0) * 0.1"
+          ]
+        },
+        "ember_1": {
+          "position": [
+            "math.sin(query.life_time * 360.0 + 90.0) * 0.8",
+            "math.mod(query.life_time * 1.5 + 0.25, 1.0) * 2.0",
+            "math.mod(query.life_time * 1.5 + 0.25, 1.0) * 16.0"
+          ],
+          "scale": "1.6 * (1.0 - math.mod(query.life_time * 1.5 + 0.25, 1.0))"
+        },
+        "flame_2": {
+          "rotation": [
+            0,
+            0,
+            "query.life_time * -90.0"
+          ],
+          "scale": [
+            1,
+            1,
+            "1.0 + math.sin(query.life_time * 720.0 + 180.0) * 0.1"
+          ]
+        },
+        "ember_2": {
+          "position": [
+            "math.sin(query.life_time * 360.0 + 180.0) * 0.8",
+            "math.mod(query.life_time * 1.5 + 0.5, 1.0) * 2.0",
+            "math.mod(query.life_time * 1.5 + 0.5, 1.0) * 16.0"
+          ],
+          "scale": "1.6 * (1.0 - math.mod(query.life_time * 1.5 + 0.5, 1.0))"
+        },
+        "flame_3": {
+          "rotation": [
+            0,
+            0,
+            "query.life_time * -90.0"
+          ],
+          "scale": [
+            1,
+            1,
+            "1.0 + math.sin(query.life_time * 720.0 + 270.0) * 0.1"
+          ]
+        },
+        "ember_3": {
+          "position": [
+            "math.sin(query.life_time * 360.0 + 270.0) * 0.8",
+            "math.mod(query.life_time * 1.5 + 0.75, 1.0) * 2.0",
+            "math.mod(query.life_time * 1.5 + 0.75, 1.0) * 16.0"
+          ],
+          "scale": "1.6 * (1.0 - math.mod(query.life_time * 1.5 + 0.75, 1.0))"
+        }
+      }
+    },
+    "animation.mcrpg_fireball.aim": {
+      "loop": true,
+      "bones": {
+        "fireball": {
+          "rotation": [
+            "-query.target_x_rotation",
+            "-query.target_y_rotation",
+            0
+          ]
+        }
+      }
+    }
+  }
+}

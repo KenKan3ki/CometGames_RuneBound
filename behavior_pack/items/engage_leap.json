@@ -1,0 +1,23 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "mcrpg:engage_leap",
+      "menu_category": {
+        "category": "items",
+        "group": "mcrpg:itemGroup.name.scrolls_vanguard"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "mcrpg_engage_leap"
+        }
+      },
+      "minecraft:display_name": {
+        "value": "Engage Leap Scroll"
+      },
+      "minecraft:max_stack_size": 16
+    }
+  }
+}

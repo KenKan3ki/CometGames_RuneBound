@@ -1,0 +1,23 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "mcrpg:split",
+      "menu_category": {
+        "category": "items",
+        "group": "mcrpg:itemGroup.name.runes"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "mcrpg_split"
+        }
+      },
+      "minecraft:display_name": {
+        "value": "Split Rune"
+      },
+      "minecraft:max_stack_size": 16
+    }
+  }
+}

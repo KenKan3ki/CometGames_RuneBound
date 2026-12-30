@@ -1,0 +1,133 @@
+// Runes: which skills a rune works on, what it costs there, and the hooks a rune file can have.
+//
+// A rune is one small file in content/runes/. It says:
+//   fits: ["shot", "area"]   the kinds of skill it changes (a skill lists its kinds in `shapes`). Kinds: strike (hits what's in
+//                            front of you), shot (something flies), area, move, summon, song, aid (heals, shields, strengthens)
+//   needs: ["damage"]        optional: the skill must also do one of these (a skill lists them in `does`): damage, heal, hits
+//                            (touches mobs), reach, radius, lasts, minion, one (helps one player), finisher, target
+//   cls: "mage"              only this class's skills        casters: true   only the five caster classes
+//   costShare: 0.5           adds half of the skill's own cost
+//   priceMult: 0.5           multiplies the price instead (a number, or a function of the player)
+//   costFlat: 1              adds a flat amount (the Necromancer's runes: whole souls)
+//   costHealth: 2            the skill costs this much health (2 = one heart) and none of your bar
+// and what it does, with any of these functions:
+//   modify(cast)                    before the skill goes off: power, angles, twin, homing, or a field on cast.mod
+//   onCast(ctx, cast)               as it goes off
+//   boost(ctx, mob, info)           returns a damage multiplier for one mob (info: { hp, max })
+//   onDamage(ctx, mob, dealt)       after it hurts a mob
+//   onHit(ctx, mob, dealt, dir)     after it touches a mob, even with no damage
+//   onKill(ctx, mob)                when it kills a mob
+// ctx.mod.memo is an object that lasts for one use of the skill (all its copies share it).
+//
+// A rune that doesn't work on the skill after it does nothing and costs nothing there. A skill can also name runes that
+// would change nothing on it: noRunes: ["split"].
+import { CLASS } from "./classes.js";
+import { get } from "./registry.js";
+import { st } from "./state.js";
+import { system } from "@minecraft/server";
+
+export const SHAPE_NAME = { strike: "strikes", shot: "shots", area: "area skills", move: "skills that move you", summon: "summons", song: "songs", aid: "healing and shield skills" };
+/** Actions a second the Fighter gets back (classes.js RESOURCES.actions): used to say how long a rune delays them. */
+const ACTION_SECONDS = 3;
+
+/** Does this modifier rune change this skill? */
+export function runeFits(rune, skill) {
+  if (!rune || rune.type !== "rune" || skill?.type !== "spell") return false;
+  if (rune.kind === "flow") return true;
+  if (rune.cls && rune.cls !== skill.cls) return false;
+  if (rune.casters && !CLASS[skill.cls]?.caster) return false;
+  if (skill.noRunes?.includes(rune.id)) return false;
+  if (rune.fits && !rune.fits.some((k) => skill.shapes?.includes(k))) return false;
+  if (rune.needs && !rune.needs.some((k) => skill.does?.includes(k))) return false;
+  return true;
+}
+
+/** Could this rune ever work for a class? (The weapon screen only shows those.) */
+export const runeForClass = (rune, cls) => (!rune.cls || rune.cls === cls) && (!rune.casters || !!CLASS[cls]?.caster);
+
+/** What a rune adds, in words: "+50%", "half price", "+1 soul", "1 heart", "free". */
+export function runeCostText(rune) {
+  if (rune.costText) return rune.costText;
+  if (rune.costHealth) return rune.costHealth === 2 ? "1 heart" : `${rune.costHealth / 2} hearts`;
+  if (rune.costFlat) return `+${rune.costFlat} soul${rune.costFlat > 1 ? "s" : ""}`;
+  if (rune.costShare) return `+${Math.round(rune.costShare * 100)}%`;
+  if (rune.priceMult === 0.5) return "half price";
+  return "free";
+}
+
+/** The cost rule: every rune's share is added, then the total is rounded up once. Returns { cost, factor, health }. */
+function priceOf(skill, runes, res, player, attuned) {
+  let share = 0, mult = 1, flat = 0, health = 0;
+  for (const r of runes) {
+    share += r.costShare ?? 0;
+    flat += r.costFlat ?? 0;
+    health += r.costHealth ?? 0;
+    if (r.priceMult != null) mult *= typeof r.priceMult === "function" ? (player ? r.priceMult(player, skill) : 1) : r.priceMult;
+  }
+  if (attuned) mult *= 0.6;
+  const factor = (1 + share) * mult, base = skill.cost ?? 0;
+  if (health) return { cost: 0, factor: 1, health };
+  if (res === "actions") return { cost: base, factor, health: 0 };   // the Fighter pays in time, not in actions
+  const own = skill.spendsAll ? Math.max(0, skill.spendsAll * (factor - 1)) : base * factor;   // the Finale: runes cost their share of its least
+  const step = res === "souls" && factor < 1 ? 2 : 1;               // a soul can be split in two
+  return { cost: Math.ceil(own * step - 1e-6) / step + flat, factor, health: 0 };
+}
+
+/**
+ * What a chain costs before seals and the held tool. `skip(def)` leaves out skills that won't run.
+ * Returns { cost, health, reserve, parts } with one part per skill: { i, def, runes, cost, factor }.
+ */
+export function chainPrice(steps, { skip = () => false, res = undefined, player = undefined, preview = false } = {}) {
+  const out = { cost: 0, health: 0, reserve: 0, usedAttune: false, parts: [] };
+  let mods = [];
+  const a = !preview && player ? st(player).attune : undefined;
+  steps.forEach((id, i) => {
+    const def = get(id);
+    if (!def) return;
+    if (def.type === "rune") { if (def.kind === "modifier") mods.push(def); return; }
+    if (def.type !== "spell") return;
+    const runes = mods.filter((r) => runeFits(r, def));
+    mods = [];
+    if (skip(def)) return;
+    const attuned = !!a && !out.usedAttune && a.until > system.currentTick && !!def.element && def.element !== a.el;
+    const p = priceOf(def, runes, res, player, attuned);
+    if (attuned) out.usedAttune = true;
+    out.cost += p.cost; out.health += p.health;
+    if (def.spendsAll) out.reserve = Math.max(out.reserve, def.spendsAll);
+    out.parts.push({ i, def, runes, cost: p.cost, factor: p.factor });
+  });
+  return out;
+}
+
+/** Fighter: how many seconds until every action a chain used is back. */
+export const backIn = (price) => price.parts.reduce((t, p) => t + p.cost * ACTION_SECONDS * p.factor, 0);
+
+/** Runes before each skill of a chain that do nothing there: [{ rune, skill }] (skill undefined: no skill after it). */
+export function idleRunes(steps) {
+  const out = []; let mods = [];
+  for (const id of steps) {
+    const def = get(id);
+    if (!def) continue;
+    if (def.type === "rune" && def.kind === "modifier") mods.push(def);
+    else if (def.type === "spell") { for (const r of mods) if (!runeFits(r, def)) out.push({ rune: r, skill: def }); mods = []; }
+  }
+  for (const r of mods) out.push({ rune: r, skill: undefined });
+  return out;
+}
+
+/** Run one hook on every rune of this use of the skill. */
+export function runHook(ctx, hook, ...args) {
+  for (const r of ctx.mod?.runes ?? []) {
+    if (typeof r[hook] !== "function") continue;
+    try { r[hook](ctx, ...args); } catch (e) { console.warn(`[runebound] rune ${r.id} ${hook}: ${e}`); }
+  }
+}
+/** Multiply the boost() of every rune for one mob. */
+export function runeBoost(ctx, mob, info) {
+  let m = 1;
+  for (const r of ctx.mod?.runes ?? []) {
+    if (typeof r.boost !== "function") continue;
+    try { m *= r.boost(ctx, mob, info) ?? 1; } catch (e) { console.warn(`[runebound] rune ${r.id} boost: ${e}`); }
+  }
+  return m;
+}

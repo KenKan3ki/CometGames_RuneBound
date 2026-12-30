@@ -1,0 +1,904 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:block": {
+    "description": {
+      "identifier": "mcrpg:butcher_table",
+      "menu_category": {
+        "category": "equipment",
+        "group": "mcrpg:itemGroup.name.tables"
+      },
+      "states": {
+        "mcrpg:animal": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "mcrpg:animal_more": [
+          false,
+          true
+        ],
+        "mcrpg:chops": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "traits": {
+        "minecraft:placement_direction": {
+          "enabled_states": [
+            "minecraft:cardinal_direction"
+          ],
+          "y_rotation_offset": 180
+        }
+      }
+    },
+    "components": {
+      "minecraft:custom_components": [
+        "mcrpg:butcher_table"
+      ],
+      "minecraft:display_name": "Butcher Table",
+      "minecraft:geometry": "geometry.mcrpg.butcher_table",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "mcrpg_butcher_table_side",
+          "render_method": "opaque"
+        },
+        "top": {
+          "texture": "mcrpg_butcher_table_top",
+          "render_method": "opaque"
+        },
+        "side": {
+          "texture": "mcrpg_butcher_table_side",
+          "render_method": "opaque"
+        },
+        "bottom": {
+          "texture": "mcrpg_butcher_table_bottom",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:light_dampening": 0,
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 2.5
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 3
+      },
+      "minecraft:flammable": {
+        "catch_chance_modifier": 5,
+        "destroy_chance_modifier": 5
+      },
+      "minecraft:map_color": "#b17b45"
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'north'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'west'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'south'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              180,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'east'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              -90,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('mcrpg:animal') == 1 && q.block_state('mcrpg:animal_more') == false",
+        "components": {
+          "minecraft:geometry": {
+            "identifier": "geometry.mcrpg.butcher_table_cow",
+            "bone_visibility": {
+              "piece_1": "q.block_state('mcrpg:chops') <= 0",
+              "piece_2": "q.block_state('mcrpg:chops') <= 1",
+              "piece_3": "q.block_state('mcrpg:chops') <= 2",
+              "piece_4": "q.block_state('mcrpg:chops') <= 3"
+            }
+          },
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "mcrpg_butcher_table_side",
+              "render_method": "opaque"
+            },
+            "top": {
+              "texture": "mcrpg_butcher_table_top",
+              "render_method": "opaque"
+            },
+            "side": {
+              "texture": "mcrpg_butcher_table_side",
+              "render_method": "opaque"
+            },
+            "bottom": {
+              "texture": "mcrpg_butcher_table_bottom",
+              "render_method": "opaque"
+            },
+            "meat": {
+              "texture": "mcrpg_cow_carcass_on_table",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('mcrpg:animal') == 2 && q.block_state('mcrpg:animal_more') == false",
+        "components": {
+          "minecraft:geometry": {
+            "identifier": "geometry.mcrpg.butcher_table_pig",
+            "bone_visibility": {
+              "piece_1": "q.block_state('mcrpg:chops') <= 0",
+              "piece_2": "q.block_state('mcrpg:chops') <= 1",
+              "piece_3": "q.block_state('mcrpg:chops') <= 2",
+              "piece_4": "q.block_state('mcrpg:chops') <= 3"
+            }
+          },
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "mcrpg_butcher_table_side",
+              "render_method": "opaque"
+            },
+            "top": {
+              "texture": "mcrpg_butcher_table_top",
+              "render_method": "opaque"
+            },
+            "side": {
+              "texture": "mcrpg_butcher_table_side",
+              "render_method": "opaque"
+            },
+            "bottom": {
+              "texture": "mcrpg_butcher_table_bottom",
+              "render_method": "opaque"
+            },
+            "meat": {
+              "texture": "mcrpg_pig_carcass_on_table",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('mcrpg:animal') == 3 && q.block_state('mcrpg:animal_more') == false",
+        "components": {
+          "minecraft:geometry": {
+            "identifier": "geometry.mcrpg.butcher_table_sheep",
+            "bone_visibility": {
+              "piece_1": "q.block_state('mcrpg:chops') <= 0",
+              "piece_2": "q.block_state('mcrpg:chops') <= 1",
+              "piece_3": "q.block_state('mcrpg:chops') <= 2",
+              "piece_4": "q.block_state('mcrpg:chops') <= 3"
+            }
+          },
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "mcrpg_butcher_table_side",
+              "render_method": "opaque"
+            },
+            "top": {
+              "texture": "mcrpg_butcher_table_top",
+              "render_method": "opaque"
+            },
+            "side": {
+              "texture": "mcrpg_butcher_table_side",
+              "render_method": "opaque"
+            },
+            "bottom": {
+              "texture": "mcrpg_butcher_table_bottom",
+              "render_method": "opaque"
+            },
+            "meat": {
+              "texture": "mcrpg_sheep_carcass_on_table",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('mcrpg:animal') == 4 && q.block_state('mcrpg:animal_more') == false",
+        "components": {
+          "minecraft:geometry": {
+            "identifier": "geometry.mcrpg.butcher_table_goat",
+            "bone_visibility": {
+              "piece_1": "q.block_state('mcrpg:chops') <= 0",
+              "piece_2": "q.block_state('mcrpg:chops') <= 1",
+              "piece_3": "q.block_state('mcrpg:chops') <= 2",
+              "piece_4": "q.block_state('mcrpg:chops') <= 3"
+            }
+          },
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "mcrpg_butcher_table_side",
+              "render_method": "opaque"
+            },
+            "top": {
+              "texture": "mcrpg_butcher_table_top",
+              "render_method": "opaque"
+            },
+            "side": {
+              "texture": "mcrpg_butcher_table_side",
+              "render_method": "opaque"
+            },
+            "bottom": {
+              "texture": "mcrpg_butcher_table_bottom",
+              "render_method": "opaque"
+            },
+            "meat": {
+              "texture": "mcrpg_goat_carcass_on_table",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('mcrpg:animal') == 5 && q.block_state('mcrpg:animal_more') == false",
+        "components": {
+          "minecraft:geometry": {
+            "identifier": "geometry.mcrpg.butcher_table_chicken",
+            "bone_visibility": {
+              "piece_1": "q.block_state('mcrpg:chops') <= 0",
+              "piece_2": "q.block_state('mcrpg:chops') <= 1"
+            }
+          },
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "mcrpg_butcher_table_side",
+              "render_method": "opaque"
+            },
+            "top": {
+              "texture": "mcrpg_butcher_table_top",
+              "render_method": "opaque"
+            },
+            "side": {
+              "texture": "mcrpg_butcher_table_side",
+              "render_method": "opaque"
+            },
+            "bottom": {
+              "texture": "mcrpg_butcher_table_bottom",
+              "render_method": "opaque"
+            },
+            "meat": {
+              "texture": "mcrpg_chicken_on_table",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('mcrpg:animal') == 6 && q.block_state('mcrpg:animal_more') == false",
+        "components": {
+          "minecraft:geometry": {
+            "identifier": "geometry.mcrpg.butcher_table_rabbit",
+            "bone_visibility": {
+              "piece_1": "q.block_state('mcrpg:chops') <= 0"
+            }
+          },
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "mcrpg_butcher_table_side",
+              "render_method": "opaque"
+            },
+            "top": {
+              "texture": "mcrpg_butcher_table_top",
+              "render_method": "opaque"
+            },
+            "side": {
+              "texture": "mcrpg_butcher_table_side",
+              "render_method": "opaque"
+            },
+            "bottom": {
+              "texture": "mcrpg_butcher_table_bottom",
+              "render_method": "opaque"
+            },
+            "meat": {
+              "texture": "mcrpg_rabbit_on_table",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('mcrpg:animal') == 7 && q.block_state('mcrpg:animal_more') == false",
+        "components": {
+          "minecraft:geometry": {
+            "identifier": "geometry.mcrpg.butcher_table_cod",
+            "bone_visibility": {
+              "piece_1": "q.block_state('mcrpg:chops') <= 0"
+            }
+          },
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "mcrpg_butcher_table_side",
+              "render_method": "opaque"
+            },
+            "top": {
+              "texture": "mcrpg_butcher_table_top",
+              "render_method": "opaque"
+            },
+            "side": {
+              "texture": "mcrpg_butcher_table_side",
+              "render_method": "opaque"
+            },
+            "bottom": {
+              "texture": "mcrpg_butcher_table_bottom",
+              "render_method": "opaque"
+            },
+            "meat": {
+              "texture": "mcrpg_cod_on_table",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('mcrpg:animal') == 8 && q.block_state('mcrpg:animal_more') == false",
+        "components": {
+          "minecraft:geometry": {
+            "identifier": "geometry.mcrpg.butcher_table_salmon",
+            "bone_visibility": {
+              "piece_1": "q.block_state('mcrpg:chops') <= 0"
+            }
+          },
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "mcrpg_butcher_table_side",
+              "render_method": "opaque"
+            },
+            "top": {
+              "texture": "mcrpg_butcher_table_top",
+              "render_method": "opaque"
+            },
+            "side": {
+              "texture": "mcrpg_butcher_table_side",
+              "render_method": "opaque"
+            },
+            "bottom": {
+              "texture": "mcrpg_butcher_table_bottom",
+              "render_method": "opaque"
+            },
+            "meat": {
+              "texture": "mcrpg_salmon_on_table",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('mcrpg:animal') == 9 && q.block_state('mcrpg:animal_more') == false",
+        "components": {
+          "minecraft:geometry": {
+            "identifier": "geometry.mcrpg.butcher_table_tropical_fish",
+            "bone_visibility": {
+              "piece_1": "q.block_state('mcrpg:chops') <= 0"
+            }
+          },
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "mcrpg_butcher_table_side",
+              "render_method": "opaque"
+            },
+            "top": {
+              "texture": "mcrpg_butcher_table_top",
+              "render_method": "opaque"
+            },
+            "side": {
+              "texture": "mcrpg_butcher_table_side",
+              "render_method": "opaque"
+            },
+            "bottom": {
+              "texture": "mcrpg_butcher_table_bottom",
+              "render_method": "opaque"
+            },
+            "meat": {
+              "texture": "mcrpg_tropical_fish_on_table",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('mcrpg:animal') == 10 && q.block_state('mcrpg:animal_more') == false",
+        "components": {
+          "minecraft:geometry": {
+            "identifier": "geometry.mcrpg.butcher_table_horse",
+            "bone_visibility": {
+              "piece_1": "q.block_state('mcrpg:chops') <= 0",
+              "piece_2": "q.block_state('mcrpg:chops') <= 1",
+              "piece_3": "q.block_state('mcrpg:chops') <= 2",
+              "piece_4": "q.block_state('mcrpg:chops') <= 3"
+            }
+          },
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "mcrpg_butcher_table_side",
+              "render_method": "opaque"
+            },
+            "top": {
+              "texture": "mcrpg_butcher_table_top",
+              "render_method": "opaque"
+            },
+            "side": {
+              "texture": "mcrpg_butcher_table_side",
+              "render_method": "opaque"
+            },
+            "bottom": {
+              "texture": "mcrpg_butcher_table_bottom",
+              "render_method": "opaque"
+            },
+            "meat": {
+              "texture": "mcrpg_horse_carcass_on_table",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('mcrpg:animal') == 11 && q.block_state('mcrpg:animal_more') == false",
+        "components": {
+          "minecraft:geometry": {
+            "identifier": "geometry.mcrpg.butcher_table_donkey",
+            "bone_visibility": {
+              "piece_1": "q.block_state('mcrpg:chops') <= 0",
+              "piece_2": "q.block_state('mcrpg:chops') <= 1",
+              "piece_3": "q.block_state('mcrpg:chops') <= 2"
+            }
+          },
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "mcrpg_butcher_table_side",
+              "render_method": "opaque"
+            },
+            "top": {
+              "texture": "mcrpg_butcher_table_top",
+              "render_method": "opaque"
+            },
+            "side": {
+              "texture": "mcrpg_butcher_table_side",
+              "render_method": "opaque"
+            },
+            "bottom": {
+              "texture": "mcrpg_butcher_table_bottom",
+              "render_method": "opaque"
+            },
+            "meat": {
+              "texture": "mcrpg_donkey_carcass_on_table",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('mcrpg:animal') == 12 && q.block_state('mcrpg:animal_more') == false",
+        "components": {
+          "minecraft:geometry": {
+            "identifier": "geometry.mcrpg.butcher_table_mule",
+            "bone_visibility": {
+              "piece_1": "q.block_state('mcrpg:chops') <= 0",
+              "piece_2": "q.block_state('mcrpg:chops') <= 1",
+              "piece_3": "q.block_state('mcrpg:chops') <= 2",
+              "piece_4": "q.block_state('mcrpg:chops') <= 3"
+            }
+          },
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "mcrpg_butcher_table_side",
+              "render_method": "opaque"
+            },
+            "top": {
+              "texture": "mcrpg_butcher_table_top",
+              "render_method": "opaque"
+            },
+            "side": {
+              "texture": "mcrpg_butcher_table_side",
+              "render_method": "opaque"
+            },
+            "bottom": {
+              "texture": "mcrpg_butcher_table_bottom",
+              "render_method": "opaque"
+            },
+            "meat": {
+              "texture": "mcrpg_mule_carcass_on_table",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('mcrpg:animal') == 13 && q.block_state('mcrpg:animal_more') == false",
+        "components": {
+          "minecraft:geometry": {
+            "identifier": "geometry.mcrpg.butcher_table_camel",
+            "bone_visibility": {
+              "piece_1": "q.block_state('mcrpg:chops') <= 0",
+              "piece_2": "q.block_state('mcrpg:chops') <= 1",
+              "piece_3": "q.block_state('mcrpg:chops') <= 2",
+              "piece_4": "q.block_state('mcrpg:chops') <= 3"
+            }
+          },
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "mcrpg_butcher_table_side",
+              "render_method": "opaque"
+            },
+            "top": {
+              "texture": "mcrpg_butcher_table_top",
+              "render_method": "opaque"
+            },
+            "side": {
+              "texture": "mcrpg_butcher_table_side",
+              "render_method": "opaque"
+            },
+            "bottom": {
+              "texture": "mcrpg_butcher_table_bottom",
+              "render_method": "opaque"
+            },
+            "meat": {
+              "texture": "mcrpg_camel_carcass_on_table",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('mcrpg:animal') == 14 && q.block_state('mcrpg:animal_more') == false",
+        "components": {
+          "minecraft:geometry": {
+            "identifier": "geometry.mcrpg.butcher_table_llama",
+            "bone_visibility": {
+              "piece_1": "q.block_state('mcrpg:chops') <= 0",
+              "piece_2": "q.block_state('mcrpg:chops') <= 1",
+              "piece_3": "q.block_state('mcrpg:chops') <= 2",
+              "piece_4": "q.block_state('mcrpg:chops') <= 3"
+            }
+          },
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "mcrpg_butcher_table_side",
+              "render_method": "opaque"
+            },
+            "top": {
+              "texture": "mcrpg_butcher_table_top",
+              "render_method": "opaque"
+            },
+            "side": {
+              "texture": "mcrpg_butcher_table_side",
+              "render_method": "opaque"
+            },
+            "bottom": {
+              "texture": "mcrpg_butcher_table_bottom",
+              "render_method": "opaque"
+            },
+            "meat": {
+              "texture": "mcrpg_llama_carcass_on_table",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('mcrpg:animal') == 15 && q.block_state('mcrpg:animal_more') == false",
+        "components": {
+          "minecraft:geometry": {
+            "identifier": "geometry.mcrpg.butcher_table_hoglin",
+            "bone_visibility": {
+              "piece_1": "q.block_state('mcrpg:chops') <= 0",
+              "piece_2": "q.block_state('mcrpg:chops') <= 1",
+              "piece_3": "q.block_state('mcrpg:chops') <= 2",
+              "piece_4": "q.block_state('mcrpg:chops') <= 3"
+            }
+          },
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "mcrpg_butcher_table_side",
+              "render_method": "opaque"
+            },
+            "top": {
+              "texture": "mcrpg_butcher_table_top",
+              "render_method": "opaque"
+            },
+            "side": {
+              "texture": "mcrpg_butcher_table_side",
+              "render_method": "opaque"
+            },
+            "bottom": {
+              "texture": "mcrpg_butcher_table_bottom",
+              "render_method": "opaque"
+            },
+            "meat": {
+              "texture": "mcrpg_hoglin_carcass_on_table",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('mcrpg:animal') == 0 && q.block_state('mcrpg:animal_more') == true",
+        "components": {
+          "minecraft:geometry": {
+            "identifier": "geometry.mcrpg.butcher_table_polar_bear",
+            "bone_visibility": {
+              "piece_1": "q.block_state('mcrpg:chops') <= 0",
+              "piece_2": "q.block_state('mcrpg:chops') <= 1",
+              "piece_3": "q.block_state('mcrpg:chops') <= 2",
+              "piece_4": "q.block_state('mcrpg:chops') <= 3"
+            }
+          },
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "mcrpg_butcher_table_side",
+              "render_method": "opaque"
+            },
+            "top": {
+              "texture": "mcrpg_butcher_table_top",
+              "render_method": "opaque"
+            },
+            "side": {
+              "texture": "mcrpg_butcher_table_side",
+              "render_method": "opaque"
+            },
+            "bottom": {
+              "texture": "mcrpg_butcher_table_bottom",
+              "render_method": "opaque"
+            },
+            "meat": {
+              "texture": "mcrpg_polar_bear_carcass_on_table",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('mcrpg:animal') == 1 && q.block_state('mcrpg:animal_more') == true",
+        "components": {
+          "minecraft:geometry": {
+            "identifier": "geometry.mcrpg.butcher_table_turtle",
+            "bone_visibility": {
+              "piece_1": "q.block_state('mcrpg:chops') <= 0",
+              "piece_2": "q.block_state('mcrpg:chops') <= 1"
+            }
+          },
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "mcrpg_butcher_table_side",
+              "render_method": "opaque"
+            },
+            "top": {
+              "texture": "mcrpg_butcher_table_top",
+              "render_method": "opaque"
+            },
+            "side": {
+              "texture": "mcrpg_butcher_table_side",
+              "render_method": "opaque"
+            },
+            "bottom": {
+              "texture": "mcrpg_butcher_table_bottom",
+              "render_method": "opaque"
+            },
+            "meat": {
+              "texture": "mcrpg_turtle_carcass_on_table",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('mcrpg:animal') == 2 && q.block_state('mcrpg:animal_more') == true",
+        "components": {
+          "minecraft:geometry": {
+            "identifier": "geometry.mcrpg.butcher_table_armadillo",
+            "bone_visibility": {
+              "piece_1": "q.block_state('mcrpg:chops') <= 0",
+              "piece_2": "q.block_state('mcrpg:chops') <= 1"
+            }
+          },
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "mcrpg_butcher_table_side",
+              "render_method": "opaque"
+            },
+            "top": {
+              "texture": "mcrpg_butcher_table_top",
+              "render_method": "opaque"
+            },
+            "side": {
+              "texture": "mcrpg_butcher_table_side",
+              "render_method": "opaque"
+            },
+            "bottom": {
+              "texture": "mcrpg_butcher_table_bottom",
+              "render_method": "opaque"
+            },
+            "meat": {
+              "texture": "mcrpg_armadillo_carcass_on_table",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('mcrpg:animal') == 3 && q.block_state('mcrpg:animal_more') == true",
+        "components": {
+          "minecraft:geometry": {
+            "identifier": "geometry.mcrpg.butcher_table_sniffer",
+            "bone_visibility": {
+              "piece_1": "q.block_state('mcrpg:chops') <= 0",
+              "piece_2": "q.block_state('mcrpg:chops') <= 1",
+              "piece_3": "q.block_state('mcrpg:chops') <= 2",
+              "piece_4": "q.block_state('mcrpg:chops') <= 3"
+            }
+          },
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "mcrpg_butcher_table_side",
+              "render_method": "opaque"
+            },
+            "top": {
+              "texture": "mcrpg_butcher_table_top",
+              "render_method": "opaque"
+            },
+            "side": {
+              "texture": "mcrpg_butcher_table_side",
+              "render_method": "opaque"
+            },
+            "bottom": {
+              "texture": "mcrpg_butcher_table_bottom",
+              "render_method": "opaque"
+            },
+            "meat": {
+              "texture": "mcrpg_sniffer_carcass_on_table",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('mcrpg:animal') == 4 && q.block_state('mcrpg:animal_more') == true",
+        "components": {
+          "minecraft:geometry": {
+            "identifier": "geometry.mcrpg.butcher_table_strider",
+            "bone_visibility": {
+              "piece_1": "q.block_state('mcrpg:chops') <= 0",
+              "piece_2": "q.block_state('mcrpg:chops') <= 1"
+            }
+          },
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "mcrpg_butcher_table_side",
+              "render_method": "opaque"
+            },
+            "top": {
+              "texture": "mcrpg_butcher_table_top",
+              "render_method": "opaque"
+            },
+            "side": {
+              "texture": "mcrpg_butcher_table_side",
+              "render_method": "opaque"
+            },
+            "bottom": {
+              "texture": "mcrpg_butcher_table_bottom",
+              "render_method": "opaque"
+            },
+            "meat": {
+              "texture": "mcrpg_strider_carcass_on_table",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('mcrpg:animal') == 5 && q.block_state('mcrpg:animal_more') == true",
+        "components": {
+          "minecraft:geometry": {
+            "identifier": "geometry.mcrpg.butcher_table_squid",
+            "bone_visibility": {
+              "piece_1": "q.block_state('mcrpg:chops') <= 0",
+              "piece_2": "q.block_state('mcrpg:chops') <= 1"
+            }
+          },
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "mcrpg_butcher_table_side",
+              "render_method": "opaque"
+            },
+            "top": {
+              "texture": "mcrpg_butcher_table_top",
+              "render_method": "opaque"
+            },
+            "side": {
+              "texture": "mcrpg_butcher_table_side",
+              "render_method": "opaque"
+            },
+            "bottom": {
+              "texture": "mcrpg_butcher_table_bottom",
+              "render_method": "opaque"
+            },
+            "meat": {
+              "texture": "mcrpg_squid_carcass_on_table",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('mcrpg:animal') == 6 && q.block_state('mcrpg:animal_more') == true",
+        "components": {
+          "minecraft:geometry": {
+            "identifier": "geometry.mcrpg.butcher_table_dunelatch",
+            "bone_visibility": {
+              "piece_1": "q.block_state('mcrpg:chops') <= 0",
+              "piece_2": "q.block_state('mcrpg:chops') <= 1"
+            }
+          },
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "mcrpg_butcher_table_side",
+              "render_method": "opaque"
+            },
+            "top": {
+              "texture": "mcrpg_butcher_table_top",
+              "render_method": "opaque"
+            },
+            "side": {
+              "texture": "mcrpg_butcher_table_side",
+              "render_method": "opaque"
+            },
+            "bottom": {
+              "texture": "mcrpg_butcher_table_bottom",
+              "render_method": "opaque"
+            },
+            "meat": {
+              "texture": "mcrpg_dunelatch_carcass_on_table",
+              "render_method": "opaque"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

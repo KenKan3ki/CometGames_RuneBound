@@ -1,0 +1,16 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_furnace": {
+    "description": {
+      "identifier": "mcrpg:recipe_smoked_camel_brisket"
+    },
+    "tags": [
+      "furnace",
+      "smoker",
+      "campfire",
+      "soul_campfire"
+    ],
+    "input": "mcrpg:camel_brisket",
+    "output": "mcrpg:smoked_camel_brisket"
+  }
+}

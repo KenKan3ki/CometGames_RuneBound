@@ -1,0 +1,24 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "mcrpg:recipe_pig_carcass_by_hand"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "item": "mcrpg:pig_carcass"
+      }
+    ],
+    "unlock": [
+      {
+        "item": "mcrpg:pig_carcass"
+      }
+    ],
+    "result": {
+      "item": "minecraft:porkchop"
+    }
+  }
+}

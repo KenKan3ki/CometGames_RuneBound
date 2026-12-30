@@ -1,0 +1,23 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "mcrpg:symphony",
+      "menu_category": {
+        "category": "items",
+        "group": "mcrpg:itemGroup.name.scrolls_bard"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "mcrpg_symphony"
+        }
+      },
+      "minecraft:display_name": {
+        "value": "Symphony Scroll"
+      },
+      "minecraft:max_stack_size": 16
+    }
+  }
+}

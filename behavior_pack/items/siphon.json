@@ -1,0 +1,23 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "mcrpg:siphon",
+      "menu_category": {
+        "category": "items",
+        "group": "mcrpg:itemGroup.name.class_runes"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "mcrpg_siphon"
+        }
+      },
+      "minecraft:display_name": {
+        "value": "Siphon Rune"
+      },
+      "minecraft:max_stack_size": 16
+    }
+  }
+}

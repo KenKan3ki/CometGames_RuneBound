@@ -1,0 +1,88 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.spellbook_fx": {
+      "arrays": {
+        "textures": {
+          "Array.tex": [
+            "Texture.none",
+            "Texture.fire_charge",
+            "Texture.meteor",
+            "Texture.flask",
+            "Texture.ice_lance",
+            "Texture.dart",
+            "Texture.crystal",
+            "Texture.void_orb",
+            "Texture.thorn",
+            "Texture.axe",
+            "Texture.blade",
+            "Texture.tornado",
+            "Texture.vines",
+            "Texture.rally_banner",
+            "Texture.stone_bastion",
+            "Texture.straw_decoy",
+            "Texture.caltrops",
+            "Texture.net",
+            "Texture.bear_trap",
+            "Texture.holy_hammer",
+            "Texture.beacon_of_hope",
+            "Texture.frozen_tomb",
+            "Texture.sword_wall",
+            "Texture.boulder",
+            "Texture.bone_prison",
+            "Texture.bone_wall",
+            "Texture.hunt_hound",
+            "Texture.hunt_hawk"
+          ]
+        },
+        "geometries": {
+          "Array.geo": [
+            "Geometry.none",
+            "Geometry.fire_charge",
+            "Geometry.meteor",
+            "Geometry.flask",
+            "Geometry.ice_lance",
+            "Geometry.dart",
+            "Geometry.crystal",
+            "Geometry.void_orb",
+            "Geometry.thorn",
+            "Geometry.axe",
+            "Geometry.blade",
+            "Geometry.tornado",
+            "Geometry.vines",
+            "Geometry.rally_banner",
+            "Geometry.stone_bastion",
+            "Geometry.straw_decoy",
+            "Geometry.caltrops",
+            "Geometry.net",
+            "Geometry.bear_trap",
+            "Geometry.holy_hammer",
+            "Geometry.beacon_of_hope",
+            "Geometry.frozen_tomb",
+            "Geometry.sword_wall",
+            "Geometry.boulder",
+            "Geometry.bone_prison",
+            "Geometry.bone_wall",
+            "Geometry.hunt_hound",
+            "Geometry.hunt_hawk"
+          ]
+        },
+        "materials": {
+          "Array.mat": [
+            "Material.default",
+            "Material.glass"
+          ]
+        }
+      },
+      "geometry": "Array.geo[query.property('mcrpg:model')]",
+      "materials": [
+        {
+          "*": "Array.mat[query.property('mcrpg:model') == 21 ? 1 : 0]"
+        }
+      ],
+      "textures": [
+        "Array.tex[query.property('mcrpg:model')]"
+      ]
+    }
+  }
+}

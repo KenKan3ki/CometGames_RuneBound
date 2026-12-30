@@ -1,0 +1,16 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_furnace": {
+    "description": {
+      "identifier": "mcrpg:recipe_braised_lamb_shank"
+    },
+    "tags": [
+      "furnace",
+      "smoker",
+      "campfire",
+      "soul_campfire"
+    ],
+    "input": "mcrpg:lamb_shank",
+    "output": "mcrpg:braised_lamb_shank"
+  }
+}

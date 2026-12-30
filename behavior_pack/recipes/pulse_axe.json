@@ -1,0 +1,42 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "mcrpg:recipe_pulse_axe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "QRB",
+      "QAB",
+      " U "
+    ],
+    "key": {
+      "Q": {
+        "item": "minecraft:quartz"
+      },
+      "R": {
+        "item": "minecraft:redstone"
+      },
+      "B": {
+        "item": "minecraft:smooth_stone"
+      },
+      "A": {
+        "item": "mcrpg:quartz_axe"
+      },
+      "U": {
+        "item": "minecraft:stone_button"
+      }
+    },
+    "unlock": [
+      {
+        "item": "minecraft:quartz"
+      }
+    ],
+    "result": {
+      "item": "mcrpg:pulse_axe",
+      "count": 1
+    }
+  }
+}

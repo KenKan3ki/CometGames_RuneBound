@@ -1,0 +1,27 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "mcrpg:blood_chalice",
+      "menu_category": {
+        "category": "items",
+        "group": "mcrpg:itemGroup.name.relics"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "mcrpg_blood_chalice"
+        }
+      },
+      "minecraft:display_name": {
+        "value": "Blood Chalice"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:cooldown": {
+        "category": "mcrpg_blood_chalice",
+        "duration": 30
+      }
+    }
+  }
+}

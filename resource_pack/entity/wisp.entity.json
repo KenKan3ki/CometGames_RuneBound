@@ -1,0 +1,82 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "mcrpg:wisp",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "t0": "textures/entity/wisp_0",
+    "t1": "textures/entity/wisp_1",
+    "t2": "textures/entity/wisp_2"
+   },
+   "geometry": {
+    "default": "geometry.mcrpg.wisp"
+   },
+   "animations": {
+    "idle": "animation.mcrpg.wisp.idle",
+    "fly": "animation.mcrpg.wisp.fly",
+    "look": "animation.mcrpg.wisp.look",
+    "notice": "animation.mcrpg.wisp.notice",
+    "shoot": "animation.mcrpg.wisp.shoot",
+    "spawn": "animation.mcrpg.wisp.spawn",
+    "hurt": "animation.mcrpg.wisp.hurt",
+    "die": "animation.mcrpg.wisp.die",
+    "notice_controller": "controller.animation.mcrpg.wisp.notice"
+   },
+   "scripts": {
+    "initialize": [
+     "variable.heat = 0.0;",
+     "variable.heat_e = 0.0;",
+     "variable.was = 0.0;",
+     "variable.kick = 0.0;",
+     "variable.thrust = 0.0;",
+     "variable.recoil = 0.0;",
+     "variable.orbit = 0.0;",
+     "variable.fly = 0.0;"
+    ],
+    "pre_animation": [
+     "variable.kick = (variable.was > 0.5 && !query.is_charged && variable.heat > 0.5) ? 1.0 : math.max(0.0, variable.kick - query.delta_time * 1.4);",
+     "variable.heat = math.clamp(variable.heat + ((query.is_charged) ? 1.6 : -4.5) * query.delta_time, 0.0, 1.0);",
+     "variable.was = query.is_charged ? 1.0 : 0.0;",
+     "variable.heat_e = variable.heat * variable.heat * (3.0 - 2.0 * variable.heat);",
+     "variable.thrust = variable.kick > 0.0 ? math.sin(math.min(1.0, (1.0 - variable.kick) * 4.5) * 180.0) : 0.0;",
+     "variable.recoil = variable.kick > 0.0 ? math.sin(math.sqrt(math.clamp((0.86 - variable.kick) * 1.17, 0.0, 1.0)) * 180.0) : 0.0;",
+     "variable.orbit = math.mod(variable.orbit + (query.is_charged ? (math.round(variable.orbit / 360.0) * 360.0 - variable.orbit) * math.min(1.0, query.delta_time * 5.0) : 48.0 * query.delta_time), 360.0);",
+     "variable.fly = variable.fly + (math.min(1.0, query.modified_move_speed) - variable.fly) * math.min(1.0, query.delta_time * 6.0);"
+    ],
+    "animate": [
+     "idle",
+     {
+      "fly": "variable.fly * (1.0 - 0.7 * variable.heat_e)"
+     },
+     {
+      "look": "query.life_time > 1.6"
+     },
+     "shoot",
+     "notice_controller",
+     {
+      "spawn": "query.life_time < 1.6"
+     },
+     {
+      "hurt": "math.min(1.0, query.hurt_time * 0.12)"
+     },
+     {
+      "die": "query.is_alive ? 0.0 : math.min(1.0, query.death_ticks * 0.1)"
+     }
+    ]
+   },
+   "render_controllers": [
+    "controller.render.mcrpg.wisp"
+   ],
+   "particle_effects": {
+    "embers": "mcrpg:soul_embers"
+   },
+   "spawn_egg": {
+    "base_color": "#2f6e24",
+    "overlay_color": "#bfffe0"
+   }
+  }
+ }
+}

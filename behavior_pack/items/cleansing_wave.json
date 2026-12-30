@@ -1,0 +1,23 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "mcrpg:cleansing_wave",
+      "menu_category": {
+        "category": "items",
+        "group": "mcrpg:itemGroup.name.scrolls_cleric"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "mcrpg_cleansing_wave"
+        }
+      },
+      "minecraft:display_name": {
+        "value": "Cleansing Wave Scroll"
+      },
+      "minecraft:max_stack_size": 16
+    }
+  }
+}

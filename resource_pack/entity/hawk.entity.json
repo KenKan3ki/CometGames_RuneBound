@@ -1,0 +1,80 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "mcrpg:hawk",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "default": "textures/entity/hawk"
+   },
+   "geometry": {
+    "default": "geometry.mcrpg.hawk"
+   },
+   "animations": {
+    "fly": "animation.mcrpg.hawk.fly",
+    "perch": "animation.mcrpg.hawk.perch",
+    "dive": "animation.mcrpg.hawk.dive",
+    "look": "animation.mcrpg.hawk.look",
+    "notice": "animation.mcrpg.hawk.notice",
+    "attack": "animation.mcrpg.hawk.attack",
+    "hurt": "animation.mcrpg.hawk.hurt",
+    "die": "animation.mcrpg.hawk.die",
+    "attack_controller": "controller.animation.mcrpg.hawk.attack",
+    "notice_controller": "controller.animation.mcrpg.hawk.notice"
+   },
+   "scripts": {
+    "initialize": [
+     "variable.strike = 0.0;",
+     "variable.busy = 0.0;",
+     "variable.fold = 0.0;",
+     "variable.fold_e = 0.0;",
+     "variable.dive = 0.0;",
+     "variable.dive_e = 0.0;",
+     "variable.stroke = 0.0;",
+     "variable.beat = 0.0;",
+     "variable.gait_hop = 0.0;"
+    ],
+    "pre_animation": [
+     "variable.fold = math.clamp(variable.fold + (((query.is_on_ground || query.is_sitting || query.is_riding) && query.is_alive) ? 2.6 : -3.4) * query.delta_time, 0.0, 1.0);",
+     "variable.fold_e = variable.fold * variable.fold * (3.0 - 2.0 * variable.fold);",
+     "variable.strike = ((variable.attack_time > 0.0 || query.is_delayed_attacking) && variable.strike <= 0.0) ? 0.9 : math.max(0.0, variable.strike - query.delta_time);",
+     "variable.busy = math.clamp(variable.busy + ((variable.strike > 0.15) ? 9.0 : -4.0) * query.delta_time, 0.0, 1.0);",
+     "variable.dive = math.clamp(variable.dive + ((query.has_target && variable.strike <= 0.0 && variable.fold < 0.2 && query.vertical_speed < 0.5) ? 2.2 : -5.0) * query.delta_time, 0.0, 1.0);",
+     "variable.dive_e = variable.dive * variable.dive * (3.0 - 2.0 * variable.dive);",
+     "variable.beat = math.clamp(0.5 + math.sin(query.life_time * 52.0 + 40.0) * 1.1 + query.vertical_speed * 0.6 + 2.5 * variable.fold_e, 0.10, 1.0) * (1.0 - 0.75 * variable.dive_e) * (1.0 - variable.busy);",
+     "variable.stroke = math.mod(variable.stroke + query.delta_time * (380.0 + 190.0 * variable.beat), 360.0);",
+     "variable.gait_hop = math.abs(math.sin(query.modified_distance_moved * 40.0)) * math.min(1.0, query.modified_move_speed * 1.5);"
+    ],
+    "animate": [
+     {
+      "fly": "1.0 - variable.fold_e"
+     },
+     {
+      "perch": "variable.fold_e"
+     },
+     {
+      "dive": "variable.dive_e * (1.0 - variable.fold_e)"
+     },
+     "look",
+     "notice_controller",
+     "attack_controller",
+     {
+      "hurt": "math.min(1.0, query.hurt_time * 0.12)"
+     },
+     {
+      "die": "query.is_alive ? 0.0 : math.min(1.0, query.death_ticks * 0.1)"
+     }
+    ]
+   },
+   "render_controllers": [
+    "controller.render.mcrpg.hawk"
+   ],
+   "spawn_egg": {
+    "base_color": "#6a4424",
+    "overlay_color": "#c86234"
+   }
+  }
+ }
+}

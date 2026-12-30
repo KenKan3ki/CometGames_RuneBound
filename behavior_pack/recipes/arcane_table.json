@@ -1,0 +1,15 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": { "identifier": "mcrpg:recipe_arcane_table" },
+    "tags": ["crafting_table"],
+    "pattern": [" B ", "ATA", "CCC"],
+    "key": {
+      "B": { "item": "minecraft:book" },
+      "A": { "item": "minecraft:amethyst_shard" },
+      "T": { "item": "minecraft:crafting_table" },
+      "C": { "item": "minecraft:cobblestone" }
+    },
+    "result": { "item": "mcrpg:arcane_table" }
+  }
+}

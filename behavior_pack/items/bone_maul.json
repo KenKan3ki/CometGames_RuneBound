@@ -1,0 +1,43 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "mcrpg:bone_maul",
+      "menu_category": {
+        "category": "equipment",
+        "group": "mcrpg:itemGroup.name.relic_weapons"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "mcrpg_bone_maul"
+        }
+      },
+      "minecraft:display_name": {
+        "value": "Bone Maul"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:damage": 9,
+      "minecraft:durability": {
+        "max_durability": 700
+      },
+      "minecraft:hand_equipped": true,
+      "minecraft:enchantable": {
+        "slot": "sword",
+        "value": 15
+      },
+      "minecraft:can_destroy_in_creative": false,
+      "minecraft:repairable": {
+        "repair_items": [
+          {
+            "items": [
+              "minecraft:bone"
+            ],
+            "repair_amount": "query.max_durability * 0.25"
+          }
+        ]
+      }
+    }
+  }
+}

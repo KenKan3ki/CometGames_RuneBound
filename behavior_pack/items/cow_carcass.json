@@ -1,0 +1,23 @@
+{
+  "format_version": "1.21.130",
+  "minecraft:item": {
+    "description": {
+      "identifier": "mcrpg:cow_carcass",
+      "menu_category": {
+        "category": "equipment",
+        "group": "minecraft:itemGroup.name.rawFood"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "mcrpg_cow_carcass"
+        }
+      },
+      "minecraft:display_name": {
+        "value": "Cow Carcass"
+      },
+      "minecraft:max_stack_size": 16
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "mcrpg:crowd_pleaser",
+      "menu_category": {
+        "category": "items",
+        "group": "mcrpg:itemGroup.name.class_runes"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "mcrpg_crowd_pleaser"
+        }
+      },
+      "minecraft:display_name": {
+        "value": "Crowd Pleaser Rune"
+      },
+      "minecraft:max_stack_size": 16
+    }
+  }
+}

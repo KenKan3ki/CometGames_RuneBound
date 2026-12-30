@@ -1,0 +1,23 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "mcrpg:iron_skin",
+      "menu_category": {
+        "category": "items",
+        "group": "mcrpg:itemGroup.name.scrolls_vanguard"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "mcrpg_iron_skin"
+        }
+      },
+      "minecraft:display_name": {
+        "value": "Iron Skin Scroll"
+      },
+      "minecraft:max_stack_size": 16
+    }
+  }
+}

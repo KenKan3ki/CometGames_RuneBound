@@ -1,0 +1,70 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "mcrpg:sky_manta",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "t0": "textures/entity/sky_manta_0",
+    "t1": "textures/entity/sky_manta_1",
+    "t2": "textures/entity/sky_manta_2"
+   },
+   "geometry": {
+    "default": "geometry.mcrpg.sky_manta"
+   },
+   "animations": {
+    "fly": "animation.mcrpg.sky_manta.fly",
+    "look": "animation.mcrpg.sky_manta.look",
+    "notice": "animation.mcrpg.sky_manta.notice",
+    "spawn": "animation.mcrpg.sky_manta.spawn",
+    "hurt": "animation.mcrpg.sky_manta.hurt",
+    "die": "animation.mcrpg.sky_manta.die",
+    "notice_controller": "controller.animation.mcrpg.sky_manta.notice"
+   },
+   "scripts": {
+    "initialize": [
+     "variable.ride = 0.0;",
+     "variable.ride_e = 0.0;",
+     "variable.amp = 0.0;",
+     "variable.flap = 0.0;",
+     "variable.bank = 0.0;"
+    ],
+    "pre_animation": [
+     "variable.ride = math.clamp(variable.ride + ((query.has_rider) ? 1.6 : -1.6) * query.delta_time, 0.0, 1.0);",
+     "variable.ride_e = variable.ride * variable.ride * (3.0 - 2.0 * variable.ride);",
+     "variable.amp = math.clamp(0.55 + 0.45 * math.min(1.0, query.modified_move_speed * 1.5) + query.vertical_speed * 0.5, 0.35, 1.25) * math.clamp((query.life_time - 1.5) * 2.0, 0.0, 1.0);",
+     "variable.flap = math.mod(variable.flap + query.delta_time * (110.0 + 130.0 * math.min(1.0, query.modified_move_speed) + 60.0 * math.max(0.0, query.vertical_speed)), 720.0);",
+     "variable.bank = math.clamp(variable.bank + (math.clamp(query.yaw_speed * -4.0, -24.0, 24.0) - variable.bank) * math.min(1.0, query.delta_time * 4.0), -24.0, 24.0);"
+    ],
+    "animate": [
+     "fly",
+     {
+      "look": "query.life_time > 2.0 ? 1.0 - variable.ride_e : 0.0"
+     },
+     "notice_controller",
+     {
+      "spawn": "query.life_time < 2.0"
+     },
+     {
+      "hurt": "math.min(1.0, query.hurt_time * 0.12)"
+     },
+     {
+      "die": "query.is_alive ? 0.0 : math.min(1.0, query.death_ticks * 0.1)"
+     }
+    ]
+   },
+   "render_controllers": [
+    "controller.render.mcrpg.sky_manta"
+   ],
+   "particle_effects": {
+    "stars": "mcrpg:star_dust"
+   },
+   "spawn_egg": {
+    "base_color": "#1d2350",
+    "overlay_color": "#a583d8"
+   }
+  }
+ }
+}

@@ -1,0 +1,38 @@
+{
+  "format_version": "1.21.130",
+  "minecraft:item": {
+    "description": {
+      "identifier": "mcrpg:calamari_wrap",
+      "menu_category": {
+        "category": "equipment",
+        "group": "minecraft:itemGroup.name.cookedFood"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "mcrpg_calamari_wrap"
+        }
+      },
+      "minecraft:display_name": {
+        "value": "Calamari Wrap"
+      },
+      "minecraft:max_stack_size": 64,
+      "minecraft:food": {
+        "nutrition": 15,
+        "saturation_modifier": 1,
+        "can_always_eat": false
+      },
+      "minecraft:use_animation": "eat",
+      "minecraft:use_modifiers": {
+        "use_duration": 0.8,
+        "movement_modifier": 0.35
+      },
+      "minecraft:tags": {
+        "tags": [
+          "minecraft:is_food"
+        ]
+      }
+    }
+  }
+}

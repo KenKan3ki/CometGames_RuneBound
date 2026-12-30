@@ -1,0 +1,23 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "mcrpg:song_of_haste",
+      "menu_category": {
+        "category": "items",
+        "group": "mcrpg:itemGroup.name.scrolls_bard"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "mcrpg_song_of_haste"
+        }
+      },
+      "minecraft:display_name": {
+        "value": "Song of Haste Scroll"
+      },
+      "minecraft:max_stack_size": 16
+    }
+  }
+}

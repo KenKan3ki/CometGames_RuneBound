@@ -1,0 +1,23 @@
+{
+  "format_version": "1.21.130",
+  "minecraft:item": {
+    "description": {
+      "identifier": "mcrpg:horse_carcass",
+      "menu_category": {
+        "category": "equipment",
+        "group": "minecraft:itemGroup.name.rawFood"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "mcrpg_horse_carcass"
+        }
+      },
+      "minecraft:display_name": {
+        "value": "Horse Carcass"
+      },
+      "minecraft:max_stack_size": 16
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "format_version": "1.21.130",
+  "minecraft:item": {
+    "description": {
+      "identifier": "mcrpg:golden_dagger",
+      "menu_category": {
+        "category": "equipment",
+        "group": "mcrpg:itemGroup.name.daggers"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "mcrpg_golden_dagger"
+        }
+      },
+      "minecraft:display_name": {
+        "value": "Golden Dagger"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:hand_equipped": true,
+      "minecraft:damage": 3,
+      "minecraft:durability": {
+        "max_durability": 32
+      },
+      "minecraft:repairable": {
+        "repair_items": [
+          {
+            "items": [
+              "minecraft:gold_ingot"
+            ],
+            "repair_amount": "context.other->query.remaining_durability + 0.05 * context.other->query.max_durability"
+          }
+        ]
+      },
+      "minecraft:enchantable": {
+        "slot": "sword",
+        "value": 22
+      },
+      "minecraft:can_destroy_in_creative": false,
+      "minecraft:tags": {
+        "tags": [
+          "minecraft:is_sword",
+          "mcrpg:reverse_grip"
+        ]
+      },
+      "minecraft:swing_duration": {
+        "value": 0.5
+      },
+      "minecraft:cooldown": {
+        "category": "mcrpg_dagger",
+        "duration": 0.5,
+        "type": "attack"
+      }
+    }
+  }
+}

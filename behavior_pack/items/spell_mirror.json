@@ -1,0 +1,23 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "mcrpg:spell_mirror",
+      "menu_category": {
+        "category": "items",
+        "group": "mcrpg:itemGroup.name.scrolls_mage"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "mcrpg_spell_mirror"
+        }
+      },
+      "minecraft:display_name": {
+        "value": "Spell Mirror Scroll"
+      },
+      "minecraft:max_stack_size": 16
+    }
+  }
+}

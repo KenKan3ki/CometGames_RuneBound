@@ -1,0 +1,23 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "mcrpg:wings_of_light",
+      "menu_category": {
+        "category": "items",
+        "group": "mcrpg:itemGroup.name.scrolls_cleric"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "mcrpg_wings_of_light"
+        }
+      },
+      "minecraft:display_name": {
+        "value": "Wings of Light Scroll"
+      },
+      "minecraft:max_stack_size": 16
+    }
+  }
+}

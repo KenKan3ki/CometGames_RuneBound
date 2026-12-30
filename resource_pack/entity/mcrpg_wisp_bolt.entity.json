@@ -1,0 +1,28 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "mcrpg:wisp_bolt",
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "textures": {
+        "default": "textures/entity/mcrpg_wisp_bolt"
+      },
+      "geometry": {
+        "default": "geometry.mcrpg.wisp_bolt"
+      },
+      "scripts": {
+        "animate": [
+          "spin"
+        ]
+      },
+      "animations": {
+        "spin": "animation.mcrpg_wisp_bolt.spin"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
+    }
+  }
+}

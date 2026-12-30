@@ -1,0 +1,72 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "mcrpg:fireball",
+      "is_summonable": true,
+      "is_spawnable": false
+    },
+    "component_groups": {
+      "mcrpg:exploding": {
+        "minecraft:explode": {
+          "causes_fire": true,
+          "fire_affected_by_griefing": true,
+          "destroy_affected_by_griefing": true,
+          "fuse_lit": true,
+          "fuse_length": 0,
+          "power": 1
+        }
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "projectile",
+          "fireball"
+        ]
+      },
+      "minecraft:collision_box": {
+        "width": 0.85,
+        "height": 0.85
+      },
+      "minecraft:physics": {},
+      "minecraft:projectile": {
+        "anchor": 1,
+        "gravity": 0.0,
+        "inertia": 1,
+        "liquid_inertia": 1,
+        "power": 1.6,
+        "offset": [
+          0,
+          -0.5,
+          0
+        ],
+        "reflect_on_hurt": true,
+        "uncertainty_base": 0,
+        "uncertainty_multiplier": 0,
+        "on_hit": {
+          "impact_damage": {
+            "damage": 6,
+            "knockback": false
+          },
+          "definition_event": {
+            "affect_projectile": true,
+            "event_trigger": {
+              "event": "mcrpg:explode",
+              "target": "self"
+            }
+          }
+        }
+      }
+    },
+    "events": {
+      "mcrpg:explode": {
+        "add": {
+          "component_groups": [
+            "mcrpg:exploding"
+          ]
+        }
+      }
+    }
+  }
+}

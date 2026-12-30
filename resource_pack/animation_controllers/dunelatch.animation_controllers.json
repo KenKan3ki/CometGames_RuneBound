@@ -1,0 +1,121 @@
+{
+ "format_version": "1.10.0",
+ "animation_controllers": {
+  "controller.animation.mcrpg_dunelatch.state": {
+   "initial_state": "surface",
+   "states": {
+    "surface": {
+     "transitions": [
+      {
+       "digging": "variable.state == 1.0"
+      },
+      {
+       "buried": "variable.state == 2.0"
+      },
+      {
+       "bursting": "variable.state == 3.0"
+      }
+     ],
+     "blend_transition": 0.08
+    },
+    "digging": {
+     "animations": [
+      "dig"
+     ],
+     "transitions": [
+      {
+       "surface": "variable.state == 0.0"
+      },
+      {
+       "buried": "variable.state == 2.0"
+      },
+      {
+       "bursting": "variable.state == 3.0"
+      }
+     ],
+     "blend_transition": 0.08
+    },
+    "buried": {
+     "animations": [
+      "buried"
+     ],
+     "transitions": [
+      {
+       "surface": "variable.state == 0.0"
+      },
+      {
+       "digging": "variable.state == 1.0"
+      },
+      {
+       "bursting": "variable.state == 3.0"
+      }
+     ],
+     "blend_transition": 0.05
+    },
+    "bursting": {
+     "animations": [
+      "burst"
+     ],
+     "transitions": [
+      {
+       "surface": "variable.state == 0.0"
+      },
+      {
+       "digging": "variable.state == 1.0"
+      },
+      {
+       "buried": "variable.state == 2.0"
+      }
+     ],
+     "blend_transition": 0.12
+    }
+   }
+  },
+  "controller.animation.mcrpg_dunelatch.attack": {
+   "initial_state": "default",
+   "states": {
+    "default": {
+     "transitions": [
+      {
+       "attacking": "query.is_delayed_attacking && variable.state == 0.0"
+      }
+     ],
+     "blend_transition": 0.05
+    },
+    "attacking": {
+     "animations": [
+      "attack"
+     ],
+     "transitions": [
+      {
+       "default": "query.all_animations_finished || variable.state != 0.0"
+      }
+     ],
+     "blend_transition": 0.12
+    }
+   }
+  },
+  "controller.animation.mcrpg_dunelatch.trail": {
+   "initial_state": "still",
+   "states": {
+    "still": {
+     "transitions": [
+      {
+       "creeping": "variable.creep > 0.5"
+      }
+     ]
+    },
+    "creeping": {
+     "animations": [
+      "trail"
+     ],
+     "transitions": [
+      {
+       "still": "variable.creep < 0.4"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,33 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "mcrpg:ice_spike",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/spellbook/ice_spike"
+      },
+      "geometry": {
+        "default": "geometry.spellbook.spike"
+      },
+      "animations": {
+        "rise": "animation.spellbook.spike.rise",
+        "still": "animation.spellbook.spike.still"
+      },
+      "scripts": {
+        "initialize": [
+          "variable.yaw = math.random(0, 360);"
+        ],
+        "animate": [
+          "rise",
+          "still"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
+    }
+  }
+}

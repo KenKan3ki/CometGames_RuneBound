@@ -1,0 +1,148 @@
+{
+ "format_version": "1.8.0",
+ "render_controllers": {
+  "controller.render.mcrpg_dunelatch": {
+   "geometry": "Geometry.default",
+   "materials": [
+    {
+     "*": "Material.default"
+    }
+   ],
+   "textures": [
+    "Array.disguise[query.property('mcrpg:biome')]"
+   ],
+   "part_visibility": [
+    {
+     "*": true
+    },
+    {
+     "belly": "variable.state != 2.0 && !(variable.state == 1.0 && variable.dig_t > 0.8)"
+    },
+    {
+     "head": "variable.state != 2.0 && !(variable.state == 1.0 && variable.dig_t > 0.8)"
+    },
+    {
+     "eyes": "variable.state != 2.0 && !(variable.state == 1.0 && variable.dig_t > 0.8)"
+    },
+    {
+     "jaw_l": "variable.state != 2.0 && !(variable.state == 1.0 && variable.dig_t > 0.8)"
+    },
+    {
+     "jaw_r": "variable.state != 2.0 && !(variable.state == 1.0 && variable.dig_t > 0.8)"
+    },
+    {
+     "arm_l": "variable.state != 2.0 && !(variable.state == 1.0 && variable.dig_t > 0.8)"
+    },
+    {
+     "fore_l": "variable.state != 2.0 && !(variable.state == 1.0 && variable.dig_t > 0.8)"
+    },
+    {
+     "claw_l": "variable.state != 2.0 && !(variable.state == 1.0 && variable.dig_t > 0.8)"
+    },
+    {
+     "arm_r": "variable.state != 2.0 && !(variable.state == 1.0 && variable.dig_t > 0.8)"
+    },
+    {
+     "fore_r": "variable.state != 2.0 && !(variable.state == 1.0 && variable.dig_t > 0.8)"
+    },
+    {
+     "claw_r": "variable.state != 2.0 && !(variable.state == 1.0 && variable.dig_t > 0.8)"
+    },
+    {
+     "hip_fl": "variable.state != 2.0 && !(variable.state == 1.0 && variable.dig_t > 0.3)"
+    },
+    {
+     "leg_fl": "variable.state != 2.0 && !(variable.state == 1.0 && variable.dig_t > 0.3)"
+    },
+    {
+     "shin_fl": "variable.state != 2.0 && !(variable.state == 1.0 && variable.dig_t > 0.3)"
+    },
+    {
+     "foot_fl": "variable.state != 2.0 && !(variable.state == 1.0 && variable.dig_t > 0.3)"
+    },
+    {
+     "hip_ml": "variable.state != 2.0 && !(variable.state == 1.0 && variable.dig_t > 0.3)"
+    },
+    {
+     "leg_ml": "variable.state != 2.0 && !(variable.state == 1.0 && variable.dig_t > 0.3)"
+    },
+    {
+     "shin_ml": "variable.state != 2.0 && !(variable.state == 1.0 && variable.dig_t > 0.3)"
+    },
+    {
+     "foot_ml": "variable.state != 2.0 && !(variable.state == 1.0 && variable.dig_t > 0.3)"
+    },
+    {
+     "hip_bl": "variable.state != 2.0 && !(variable.state == 1.0 && variable.dig_t > 0.3)"
+    },
+    {
+     "leg_bl": "variable.state != 2.0 && !(variable.state == 1.0 && variable.dig_t > 0.3)"
+    },
+    {
+     "shin_bl": "variable.state != 2.0 && !(variable.state == 1.0 && variable.dig_t > 0.3)"
+    },
+    {
+     "foot_bl": "variable.state != 2.0 && !(variable.state == 1.0 && variable.dig_t > 0.3)"
+    },
+    {
+     "hip_fr": "variable.state != 2.0 && !(variable.state == 1.0 && variable.dig_t > 0.3)"
+    },
+    {
+     "leg_fr": "variable.state != 2.0 && !(variable.state == 1.0 && variable.dig_t > 0.3)"
+    },
+    {
+     "shin_fr": "variable.state != 2.0 && !(variable.state == 1.0 && variable.dig_t > 0.3)"
+    },
+    {
+     "foot_fr": "variable.state != 2.0 && !(variable.state == 1.0 && variable.dig_t > 0.3)"
+    },
+    {
+     "hip_mr": "variable.state != 2.0 && !(variable.state == 1.0 && variable.dig_t > 0.3)"
+    },
+    {
+     "leg_mr": "variable.state != 2.0 && !(variable.state == 1.0 && variable.dig_t > 0.3)"
+    },
+    {
+     "shin_mr": "variable.state != 2.0 && !(variable.state == 1.0 && variable.dig_t > 0.3)"
+    },
+    {
+     "foot_mr": "variable.state != 2.0 && !(variable.state == 1.0 && variable.dig_t > 0.3)"
+    },
+    {
+     "hip_br": "variable.state != 2.0 && !(variable.state == 1.0 && variable.dig_t > 0.3)"
+    },
+    {
+     "leg_br": "variable.state != 2.0 && !(variable.state == 1.0 && variable.dig_t > 0.3)"
+    },
+    {
+     "shin_br": "variable.state != 2.0 && !(variable.state == 1.0 && variable.dig_t > 0.3)"
+    },
+    {
+     "foot_br": "variable.state != 2.0 && !(variable.state == 1.0 && variable.dig_t > 0.3)"
+    },
+    {
+     "mound": "variable.state != 0.0 && variable.state != 2.0 && variable.out <= 0.0"
+    },
+    {
+     "hole": "variable.state != 0.0 && variable.state != 2.0 && variable.out <= 0.0"
+    },
+    {
+     "peek": "variable.state == 2.0"
+    }
+   ],
+   "arrays": {
+    "textures": {
+     "Array.disguise": [
+      "Texture.desert",
+      "Texture.badlands",
+      "Texture.grassland",
+      "Texture.snowy",
+      "Texture.jungle",
+      "Texture.swamp",
+      "Texture.savanna"
+     ]
+    }
+   }
+  }
+ }
+}

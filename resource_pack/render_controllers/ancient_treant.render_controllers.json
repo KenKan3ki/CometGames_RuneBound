@@ -1,0 +1,24 @@
+{
+ "format_version": "1.8.0",
+ "render_controllers": {
+  "controller.render.mcrpg.ancient_treant": {
+   "arrays": {
+    "textures": {
+     "Array.skin": [
+      "Texture.t0",
+      "Texture.t1"
+     ]
+    }
+   },
+   "geometry": "Geometry.default",
+   "materials": [
+    {
+     "*": "Material.default"
+    }
+   ],
+   "textures": [
+    "Array.skin[variable.lit]"
+   ]
+  }
+ }
+}

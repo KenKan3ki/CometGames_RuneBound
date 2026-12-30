@@ -1,0 +1,54 @@
+{
+  "format_version": "1.26.20",
+  "minecraft:block": {
+    "description": {
+      "identifier": "mcrpg:scribing_desk",
+      "menu_category": {
+        "category": "equipment",
+        "group": "mcrpg:itemGroup.name.tables"
+      }
+    },
+    "components": {
+      "minecraft:display_name": "Scribing Desk",
+      "minecraft:geometry": "minecraft:geometry.full_block",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "mcrpg_scribing_desk_side",
+          "render_method": "opaque"
+        },
+        "up": {
+          "texture": "mcrpg_scribing_desk_top",
+          "render_method": "opaque"
+        },
+        "down": {
+          "texture": "mcrpg_scribing_desk_bottom",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 2.5
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 3
+      },
+      "minecraft:map_color": "#2c3e80",
+      "mcrpg:scribing_desk": {},
+      "minecraft:tick": {
+        "interval_range": [
+          2,
+          2
+        ],
+        "looping": true
+      },
+      "minecraft:block_entity": {
+        "container": {
+          "slot_count": 54,
+          "title": "Scribing Desk"
+        }
+      },
+      "minecraft:movable": {
+        "movement_type": "immovable"
+      }
+    }
+  }
+}

@@ -1,0 +1,1664 @@
+{
+ "format_version": "1.10.0",
+ "animations": {
+  "animation.mcrpg.held.wand.ht": {
+   "loop": true,
+   "bones": {
+    "held": {
+     "position": [
+      0.0,
+      22.0,
+      -1.0
+     ]
+    },
+    "pose": {
+     "rotation": [
+      27.83,
+      -0.93,
+      177.15
+     ]
+    }
+   }
+  },
+  "animation.mcrpg.held.wand.ct": {
+   "loop": true,
+   "bones": {
+    "held": {
+     "position": [
+      0.0,
+      22.0,
+      -1.0
+     ]
+    },
+    "pose": {
+     "rotation": [
+      -46.13,
+      0.89,
+      180.42
+     ]
+    }
+   }
+  },
+  "animation.mcrpg.held.wand.hf": {
+   "loop": true,
+   "bones": {
+    "held": {
+     "position": [
+      -0.23,
+      26.91,
+      0.1
+     ]
+    },
+    "pose": {
+     "rotation": [
+      30.09,
+      -11.81,
+      36.13
+     ]
+    }
+   }
+  },
+  "animation.mcrpg.held.wand.cf": {
+   "loop": true,
+   "bones": {
+    "held": {
+     "position": [
+      0.38,
+      25.58,
+      -1.97
+     ]
+    },
+    "pose": {
+     "rotation": [
+      41.05,
+      -7.08,
+      35.73
+     ]
+    }
+   }
+  },
+  "animation.mcrpg.held.wand.loop": {
+   "loop": true,
+   "bones": {
+    "twirl": {
+     "rotation": [
+      "math.sin(query.life_time * 760) * 17",
+      "math.sin(query.life_time * 760 + 90) * 17",
+      0
+     ],
+     "position": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  "animation.mcrpg.held.wand.size": {
+   "loop": true,
+   "bones": {
+    "twirl": {
+     "scale": 0.9
+    }
+   }
+  },
+  "animation.mcrpg.held.sceptre.ht": {
+   "loop": true,
+   "bones": {
+    "held": {
+     "position": [
+      0.0,
+      22.0,
+      -1.0
+     ]
+    },
+    "pose": {
+     "rotation": [
+      33.54,
+      -0.93,
+      177.15
+     ]
+    }
+   }
+  },
+  "animation.mcrpg.held.sceptre.ct": {
+   "loop": true,
+   "bones": {
+    "held": {
+     "position": [
+      0.0,
+      22.0,
+      -1.0
+     ]
+    },
+    "pose": {
+     "rotation": [
+      -51.71,
+      -11.44,
+      175.07
+     ]
+    }
+   }
+  },
+  "animation.mcrpg.held.sceptre.hf": {
+   "loop": true,
+   "bones": {
+    "held": {
+     "position": [
+      1.19,
+      26.15,
+      0.83
+     ]
+    },
+    "pose": {
+     "rotation": [
+      32.83,
+      -11.43,
+      35.39
+     ]
+    }
+   }
+  },
+  "animation.mcrpg.held.sceptre.cf": {
+   "loop": true,
+   "bones": {
+    "held": {
+     "position": [
+      3.29,
+      24.93,
+      -1.71
+     ]
+    },
+    "pose": {
+     "rotation": [
+      47.34,
+      -4.3,
+      36.42
+     ]
+    }
+   }
+  },
+  "animation.mcrpg.held.sceptre.loop": {
+   "loop": true,
+   "bones": {
+    "twirl": {
+     "rotation": [
+      "math.sin(query.life_time * 200) * 3",
+      0,
+      "math.sin(query.life_time * 170) * 24"
+     ],
+     "position": [
+      0,
+      0,
+      "math.sin(query.life_time * 170) * -0.7"
+     ]
+    }
+   }
+  },
+  "animation.mcrpg.held.sceptre.size": {
+   "loop": true,
+   "bones": {
+    "twirl": {
+     "scale": 0.9
+    }
+   }
+  },
+  "animation.mcrpg.held.staff.ht": {
+   "loop": true,
+   "bones": {
+    "held": {
+     "position": [
+      0.0,
+      22.0,
+      -1.0
+     ]
+    },
+    "pose": {
+     "rotation": [
+      66.31,
+      -0.93,
+      177.15
+     ]
+    }
+   }
+  },
+  "animation.mcrpg.held.staff.ct": {
+   "loop": true,
+   "bones": {
+    "held": {
+     "position": [
+      0.0,
+      22.0,
+      -1.0
+     ]
+    },
+    "pose": {
+     "rotation": [
+      -26.1,
+      -5.61,
+      214.27
+     ]
+    }
+   }
+  },
+  "animation.mcrpg.held.staff.hf": {
+   "loop": true,
+   "bones": {
+    "held": {
+     "position": [
+      2.69,
+      25.26,
+      3.93
+     ]
+    },
+    "pose": {
+     "rotation": [
+      39.86,
+      -6.31,
+      36.72
+     ]
+    }
+   }
+  },
+  "animation.mcrpg.held.staff.cf": {
+   "loop": true,
+   "bones": {
+    "held": {
+     "position": [
+      5.89,
+      24.5,
+      0.58
+     ]
+    },
+    "pose": {
+     "rotation": [
+      49.79,
+      -5.84,
+      33.89
+     ]
+    }
+   }
+  },
+  "animation.mcrpg.held.staff.loop": {
+   "loop": true,
+   "bones": {
+    "twirl": {
+     "rotation": [
+      "math.sin(query.life_time * 300) * 7",
+      "math.sin(query.life_time * 300 + 90) * 7",
+      0
+     ],
+     "position": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  "animation.mcrpg.held.staff.size": {
+   "loop": true,
+   "bones": {
+    "twirl": {
+     "scale": 0.85
+    }
+   }
+  },
+  "animation.mcrpg.held.guitar.ht": {
+   "loop": true,
+   "bones": {
+    "held": {
+     "position": [
+      0.0,
+      22.0,
+      -1.0
+     ]
+    },
+    "pose": {
+     "rotation": [
+      -31.19,
+      -3.98,
+      0.15
+     ]
+    }
+   }
+  },
+  "animation.mcrpg.held.guitar.ct": {
+   "loop": true,
+   "bones": {
+    "held": {
+     "position": [
+      0.0,
+      22.0,
+      -1.0
+     ]
+    },
+    "pose": {
+     "rotation": [
+      64.12,
+      -45.22,
+      -72.58
+     ]
+    }
+   }
+  },
+  "animation.mcrpg.held.guitar.hf": {
+   "loop": true,
+   "bones": {
+    "held": {
+     "position": [
+      0.73,
+      26.59,
+      -1.42
+     ]
+    },
+    "pose": {
+     "rotation": [
+      -33.51,
+      38.82,
+      -132.34
+     ]
+    }
+   }
+  },
+  "animation.mcrpg.held.guitar.cf": {
+   "loop": true,
+   "bones": {
+    "held": {
+     "position": [
+      2.63,
+      28.76,
+      -4.4
+     ]
+    },
+    "pose": {
+     "rotation": [
+      14.58,
+      1.97,
+      -128.49
+     ]
+    }
+   }
+  },
+  "animation.mcrpg.held.guitar.loop": {
+   "loop": true,
+   "bones": {
+    "twirl": {
+     "rotation": [
+      0,
+      "math.sin(query.life_time * 860) * 1.2",
+      0
+     ],
+     "position": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  "animation.mcrpg.held.guitar.size": {
+   "loop": true,
+   "bones": {
+    "twirl": {
+     "scale": 1.15
+    }
+   }
+  },
+  "animation.mcrpg.held.flute.ht": {
+   "loop": true,
+   "bones": {
+    "held": {
+     "position": [
+      0.0,
+      22.0,
+      -1.0
+     ]
+    },
+    "pose": {
+     "rotation": [
+      -18.89,
+      0.93,
+      -2.85
+     ]
+    }
+   }
+  },
+  "animation.mcrpg.held.flute.ct": {
+   "loop": true,
+   "bones": {
+    "held": {
+     "position": [
+      0.0,
+      22.0,
+      -1.0
+     ]
+    },
+    "pose": {
+     "rotation": [
+      103.62,
+      -13.01,
+      45.74
+     ]
+    }
+   }
+  },
+  "animation.mcrpg.held.flute.hf": {
+   "loop": true,
+   "bones": {
+    "held": {
+     "position": [
+      -0.47,
+      26.88,
+      -2.27
+     ]
+    },
+    "pose": {
+     "rotation": [
+      17.76,
+      43.94,
+      -62.11
+     ]
+    }
+   }
+  },
+  "animation.mcrpg.held.flute.cf": {
+   "loop": true,
+   "bones": {
+    "held": {
+     "position": [
+      -2.26,
+      29.01,
+      -6.53
+     ]
+    },
+    "pose": {
+     "rotation": [
+      -25.93,
+      166.27,
+      -140.81
+     ]
+    }
+   }
+  },
+  "animation.mcrpg.held.flute.loop": {
+   "loop": true,
+   "bones": {
+    "twirl": {
+     "rotation": [
+      "math.sin(query.life_time * 190) * 3",
+      "math.sin(query.life_time * 140) * 2",
+      0
+     ],
+     "position": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  "animation.mcrpg.held.flute.size": {
+   "loop": true,
+   "bones": {
+    "twirl": {
+     "scale": 0.95
+    }
+   }
+  },
+  "animation.mcrpg.held.drum.ht": {
+   "loop": true,
+   "bones": {
+    "held": {
+     "position": [
+      0.0,
+      22.0,
+      -1.0
+     ]
+    },
+    "pose": {
+     "rotation": [
+      -69.16,
+      0.93,
+      -2.85
+     ]
+    }
+   }
+  },
+  "animation.mcrpg.held.drum.ct": {
+   "loop": true,
+   "bones": {
+    "held": {
+     "position": [
+      0.0,
+      22.0,
+      -1.0
+     ]
+    },
+    "pose": {
+     "rotation": [
+      22.09,
+      26.08,
+      126.73
+     ]
+    }
+   }
+  },
+  "animation.mcrpg.held.drum.hf": {
+   "loop": true,
+   "bones": {
+    "held": {
+     "position": [
+      0.26,
+      26.1,
+      -1.22
+     ]
+    },
+    "pose": {
+     "rotation": [
+      57.19,
+      14.89,
+      30.96
+     ]
+    }
+   }
+  },
+  "animation.mcrpg.held.drum.cf": {
+   "loop": true,
+   "bones": {
+    "held": {
+     "position": [
+      2.87,
+      29.87,
+      -6.12
+     ]
+    },
+    "pose": {
+     "rotation": [
+      62.41,
+      -8.38,
+      22.83
+     ]
+    }
+   }
+  },
+  "animation.mcrpg.held.drum.loop": {
+   "loop": true,
+   "bones": {
+    "twirl": {
+     "rotation": [
+      "math.sin(query.life_time * 760) * 2",
+      0,
+      0
+     ],
+     "position": [
+      0,
+      "math.sin(query.life_time * 1520) * 0.25",
+      0
+     ]
+    }
+   }
+  },
+  "animation.mcrpg.held.drum.size": {
+   "loop": true,
+   "bones": {
+    "twirl": {
+     "scale": 1.0
+    }
+   }
+  },
+  "animation.mcrpg.held.harp.ht": {
+   "loop": true,
+   "bones": {
+    "held": {
+     "position": [
+      0.0,
+      22.0,
+      -1.0
+     ]
+    },
+    "pose": {
+     "rotation": [
+      -66.31,
+      0.93,
+      -2.85
+     ]
+    }
+   }
+  },
+  "animation.mcrpg.held.harp.ct": {
+   "loop": true,
+   "bones": {
+    "held": {
+     "position": [
+      0.0,
+      22.0,
+      -1.0
+     ]
+    },
+    "pose": {
+     "rotation": [
+      -28.93,
+      -19.84,
+      -24.59
+     ]
+    }
+   }
+  },
+  "animation.mcrpg.held.harp.hf": {
+   "loop": true,
+   "bones": {
+    "held": {
+     "position": [
+      -0.06,
+      25.8,
+      -1.45
+     ]
+    },
+    "pose": {
+     "rotation": [
+      -40.19,
+      46.73,
+      -98.88
+     ]
+    }
+   }
+  },
+  "animation.mcrpg.held.harp.cf": {
+   "loop": true,
+   "bones": {
+    "held": {
+     "position": [
+      0.36,
+      27.95,
+      -4.95
+     ]
+    },
+    "pose": {
+     "rotation": [
+      -58.27,
+      24.31,
+      -122.16
+     ]
+    }
+   }
+  },
+  "animation.mcrpg.held.harp.loop": {
+   "loop": true,
+   "bones": {
+    "twirl": {
+     "rotation": [
+      "math.sin(query.life_time * 170) * 2",
+      0,
+      0
+     ],
+     "position": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  "animation.mcrpg.held.harp.size": {
+   "loop": true,
+   "bones": {
+    "twirl": {
+     "scale": 1.05
+    }
+   }
+  },
+  "animation.mcrpg.held.horn.ht": {
+   "loop": true,
+   "bones": {
+    "held": {
+     "position": [
+      0.0,
+      22.0,
+      -1.0
+     ]
+    },
+    "pose": {
+     "rotation": [
+      -15.55,
+      0.93,
+      -2.85
+     ]
+    }
+   }
+  },
+  "animation.mcrpg.held.horn.ct": {
+   "loop": true,
+   "bones": {
+    "held": {
+     "position": [
+      0.0,
+      22.0,
+      -1.0
+     ]
+    },
+    "pose": {
+     "rotation": [
+      73.91,
+      -10.98,
+      48.9
+     ]
+    }
+   }
+  },
+  "animation.mcrpg.held.horn.hf": {
+   "loop": true,
+   "bones": {
+    "held": {
+     "position": [
+      -0.47,
+      26.88,
+      -2.27
+     ]
+    },
+    "pose": {
+     "rotation": [
+      21.96,
+      45.18,
+      -65.5
+     ]
+    }
+   }
+  },
+  "animation.mcrpg.held.horn.cf": {
+   "loop": true,
+   "bones": {
+    "held": {
+     "position": [
+      0.48,
+      28.26,
+      -7.17
+     ]
+    },
+    "pose": {
+     "rotation": [
+      32.57,
+      -38.82,
+      17.9
+     ]
+    }
+   }
+  },
+  "animation.mcrpg.held.horn.loop": {
+   "loop": true,
+   "bones": {
+    "twirl": {
+     "rotation": [
+      "math.sin(query.life_time * 1100) * 2.5 - 4.0",
+      0,
+      0
+     ],
+     "position": [
+      0,
+      0,
+      "math.sin(query.life_time * 1300) * 0.15"
+     ]
+    }
+   }
+  },
+  "animation.mcrpg.held.horn.size": {
+   "loop": true,
+   "bones": {
+    "twirl": {
+     "scale": 1.0
+    }
+   }
+  },
+  "animation.mcrpg.held.book.ht": {
+   "loop": true,
+   "bones": {
+    "held": {
+     "position": [
+      0.0,
+      22.0,
+      -1.0
+     ]
+    },
+    "pose": {
+     "rotation": [
+      53.49,
+      3.91,
+      173.57
+     ]
+    }
+   }
+  },
+  "animation.mcrpg.held.book.ct": {
+   "loop": true,
+   "bones": {
+    "held": {
+     "position": [
+      0.2,
+      23.82,
+      -5.11
+     ]
+    },
+    "pose": {
+     "rotation": [
+      6.12,
+      48.53,
+      110.09
+     ]
+    }
+   }
+  },
+  "animation.mcrpg.held.book.hf": {
+   "loop": true,
+   "bones": {
+    "held": {
+     "position": [
+      -0.46,
+      26.16,
+      -2.0
+     ]
+    },
+    "pose": {
+     "rotation": [
+      55.07,
+      10.42,
+      22.33
+     ]
+    }
+   }
+  },
+  "animation.mcrpg.held.book.cf": {
+   "loop": true,
+   "bones": {
+    "held": {
+     "position": [
+      2.41,
+      27.31,
+      -6.47
+     ]
+    },
+    "pose": {
+     "rotation": [
+      65.55,
+      -15.59,
+      7.84
+     ]
+    }
+   }
+  },
+  "animation.mcrpg.held.book.loop": {
+   "loop": true,
+   "bones": {
+    "twirl": {
+     "rotation": [
+      "math.sin(query.life_time * 150) * 5",
+      "math.sin(query.life_time * 110) * 9",
+      0
+     ],
+     "position": [
+      0,
+      0,
+      "math.sin(query.life_time * 190) * -0.8"
+     ]
+    }
+   }
+  },
+  "animation.mcrpg.held.book.size": {
+   "loop": true,
+   "bones": {
+    "twirl": {
+     "scale": 0.9
+    }
+   }
+  },
+  "animation.mcrpg.held.censer.ht": {
+   "loop": true,
+   "bones": {
+    "held": {
+     "position": [
+      0.0,
+      22.0,
+      -1.0
+     ]
+    },
+    "pose": {
+     "rotation": [
+      -72.02,
+      0.93,
+      -2.85
+     ]
+    }
+   }
+  },
+  "animation.mcrpg.held.censer.ct": {
+   "loop": true,
+   "bones": {
+    "held": {
+     "position": [
+      0.0,
+      22.0,
+      -1.0
+     ]
+    },
+    "pose": {
+     "rotation": [
+      0.42,
+      -3.98,
+      90.33
+     ]
+    }
+   }
+  },
+  "animation.mcrpg.held.censer.hf": {
+   "loop": true,
+   "bones": {
+    "held": {
+     "position": [
+      -3.45,
+      22.71,
+      -4.96
+     ]
+    },
+    "pose": {
+     "rotation": [
+      59.43,
+      20.35,
+      35.2
+     ]
+    }
+   }
+  },
+  "animation.mcrpg.held.censer.cf": {
+   "loop": true,
+   "bones": {
+    "held": {
+     "position": [
+      -4.12,
+      21.69,
+      -9.05
+     ]
+    },
+    "pose": {
+     "rotation": [
+      61.17,
+      8.54,
+      42.14
+     ]
+    }
+   }
+  },
+  "animation.mcrpg.held.censer.loop": {
+   "loop": true,
+   "bones": {
+    "twirl": {
+     "rotation": [
+      0,
+      "math.sin(query.life_time * 330) * 30",
+      0
+     ],
+     "position": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  "animation.mcrpg.held.censer.size": {
+   "loop": true,
+   "bones": {
+    "twirl": {
+     "scale": 0.95
+    }
+   }
+  },
+  "animation.mcrpg.held.bell.ht": {
+   "loop": true,
+   "bones": {
+    "held": {
+     "position": [
+      0.0,
+      22.0,
+      -1.0
+     ]
+    },
+    "pose": {
+     "rotation": [
+      -72.02,
+      0.93,
+      -2.85
+     ]
+    }
+   }
+  },
+  "animation.mcrpg.held.bell.ct": {
+   "loop": true,
+   "bones": {
+    "held": {
+     "position": [
+      0.0,
+      22.0,
+      -1.0
+     ]
+    },
+    "pose": {
+     "rotation": [
+      5.36,
+      -33.62,
+      86.72
+     ]
+    }
+   }
+  },
+  "animation.mcrpg.held.bell.hf": {
+   "loop": true,
+   "bones": {
+    "held": {
+     "position": [
+      -3.16,
+      23.67,
+      -4.45
+     ]
+    },
+    "pose": {
+     "rotation": [
+      59.43,
+      20.35,
+      35.2
+     ]
+    }
+   }
+  },
+  "animation.mcrpg.held.bell.cf": {
+   "loop": true,
+   "bones": {
+    "held": {
+     "position": [
+      -4.92,
+      21.6,
+      -9.13
+     ]
+    },
+    "pose": {
+     "rotation": [
+      61.17,
+      8.54,
+      42.14
+     ]
+    }
+   }
+  },
+  "animation.mcrpg.held.bell.loop": {
+   "loop": true,
+   "bones": {
+    "twirl": {
+     "rotation": [
+      0,
+      "math.sin(query.life_time * 900) * 34",
+      0
+     ],
+     "position": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  "animation.mcrpg.held.bell.size": {
+   "loop": true,
+   "bones": {
+    "twirl": {
+     "scale": 0.9
+    }
+   }
+  },
+  "animation.mcrpg.held.glow": {
+   "loop": true,
+   "bones": {
+    "glow_gem": {
+     "rotation": [
+      0,
+      "variable.spin",
+      0
+     ],
+     "position": [
+      0,
+      "math.sin(query.life_time * 120.0) * 0.35 + variable.ease * 0.6",
+      0
+     ]
+    },
+    "glow_star": {
+     "rotation": [
+      0,
+      "variable.spin",
+      0
+     ]
+    },
+    "glow_sun": {
+     "rotation": [
+      0,
+      0,
+      "variable.spin"
+     ]
+    },
+    "glow_bolt": {
+     "rotation": [
+      0,
+      "math.sin(variable.spin * 2.0) * 12.0",
+      0
+     ],
+     "scale": [
+      "1.0 + math.sin(query.life_time * 900.0) * 0.04 * (1.0 + variable.ease)",
+      "1.0 + math.sin(query.life_time * 900.0) * 0.04 * (1.0 + variable.ease)",
+      "1.0 + math.sin(query.life_time * 900.0) * 0.04 * (1.0 + variable.ease)"
+     ]
+    },
+    "glow_fire": {
+     "rotation": [
+      0,
+      "math.sin(query.life_time * 260.0) * 6.0",
+      "math.sin(query.life_time * 330.0) * 3.0"
+     ],
+     "scale": [
+      "1.0 + math.sin(query.life_time * 700.0) * 0.05",
+      "1.0 + math.sin(query.life_time * 540.0) * 0.10 + variable.ease * 0.22",
+      "1.0 + math.sin(query.life_time * 610.0 + 60.0) * 0.05"
+     ]
+    }
+   }
+  },
+  "animation.mcrpg.held.crystals": {
+   "loop": true,
+   "bones": {
+    "glow_gem": {
+     "scale": [
+      "1.0 + variable.ease * (0.06 + math.sin(query.life_time * 800.0) * 0.03)",
+      "1.0 + variable.ease * (0.06 + math.sin(query.life_time * 800.0) * 0.03)",
+      "1.0 + variable.ease * (0.06 + math.sin(query.life_time * 800.0) * 0.03)"
+     ]
+    }
+   }
+  },
+  "animation.mcrpg.dagger.hold_third": {
+   "loop": true,
+   "bones": {
+    "held": {
+     "position": [
+      0.0,
+      22.0,
+      -1.0
+     ]
+    },
+    "lean": {
+     "rotation": [
+      -24.0,
+      180.0,
+      0.0
+     ]
+    }
+   }
+  },
+  "animation.mcrpg.dagger.hold_first": {
+   "loop": true,
+   "bones": {
+    "held": {
+     "position": [
+      0.0,
+      22.0,
+      0.0
+     ]
+    },
+    "lean": {
+     "rotation": [
+      -9.08,
+      54.08,
+      -9.18
+     ]
+    }
+   }
+  },
+  "animation.mcrpg.dagger.swing_third": {
+   "loop": true,
+   "animation_length": 1.0,
+   "anim_time_update": "variable.swing",
+   "bones": {
+    "held": {
+     "position": [
+      0.0,
+      22.0,
+      -1.0
+     ]
+    },
+    "roll": {
+     "rotation": {
+      "0.0": [
+       0,
+       0.0,
+       0
+      ],
+      "0.0413": [
+       0,
+       12.75,
+       0
+      ],
+      "0.0826": [
+       0,
+       40.24,
+       0
+      ],
+      "0.1157": [
+       0,
+       62.04,
+       0
+      ],
+      "0.1487": [
+       0,
+       76.64,
+       0
+      ],
+      "0.1817": [
+       0,
+       86.99,
+       0
+      ],
+      "0.2148": [
+       0,
+       89.52,
+       0
+      ],
+      "0.2478": [
+       0,
+       91.05,
+       0
+      ],
+      "0.2809": [
+       0,
+       91.89,
+       0
+      ],
+      "0.3139": [
+       0,
+       92.0,
+       0
+      ],
+      "0.347": [
+       0,
+       92.0,
+       0
+      ],
+      "0.38": [
+       0,
+       92.0,
+       0
+      ],
+      "0.4489": [
+       0,
+       86.17,
+       0
+      ],
+      "0.5178": [
+       0,
+       74.04,
+       0
+      ],
+      "0.6096": [
+       0,
+       55.33,
+       0
+      ],
+      "0.7015": [
+       0,
+       32.57,
+       0
+      ],
+      "0.7933": [
+       0,
+       17.13,
+       0
+      ],
+      "0.8852": [
+       0,
+       6.43,
+       0
+      ],
+      "1.0": [
+       0,
+       0.0,
+       0
+      ]
+     }
+    },
+    "lean": {
+     "rotation": [
+      -24.0,
+      180.0,
+      0.0
+     ]
+    },
+    "spin": {
+     "rotation": {
+      "0.0": [
+       0.0,
+       0,
+       0
+      ],
+      "0.0413": [
+       8.85,
+       0,
+       0
+      ],
+      "0.0826": [
+       27.29,
+       0,
+       0
+      ],
+      "0.1157": [
+       40.81,
+       0,
+       0
+      ],
+      "0.1487": [
+       47.74,
+       0,
+       0
+      ],
+      "0.1817": [
+       51.51,
+       0,
+       0
+      ],
+      "0.2148": [
+       53.07,
+       0,
+       0
+      ],
+      "0.2478": [
+       54.23,
+       0,
+       0
+      ],
+      "0.2809": [
+       54.91,
+       0,
+       0
+      ],
+      "0.3139": [
+       55.0,
+       0,
+       0
+      ],
+      "0.347": [
+       55.0,
+       0,
+       0
+      ],
+      "0.38": [
+       55.0,
+       0,
+       0
+      ],
+      "0.4489": [
+       75.11,
+       0,
+       0
+      ],
+      "0.5178": [
+       116.45,
+       0,
+       0
+      ],
+      "0.6096": [
+       177.29,
+       0,
+       0
+      ],
+      "0.7015": [
+       249.21,
+       0,
+       0
+      ],
+      "0.7933": [
+       299.82,
+       0,
+       0
+      ],
+      "0.8852": [
+       337.17,
+       0,
+       0
+      ],
+      "1.0": [
+       360.0,
+       0,
+       0
+      ]
+     }
+    }
+   }
+  },
+  "animation.mcrpg.dagger.swing_first": {
+   "loop": true,
+   "animation_length": 1.0,
+   "anim_time_update": "variable.swing",
+   "bones": {
+    "held": {
+     "position": [
+      0.0,
+      22.0,
+      0.0
+     ]
+    },
+    "lean": {
+     "rotation": {
+      "0.0": [
+       -9.08,
+       54.08,
+       -9.18
+      ],
+      "0.0413": [
+       24.24,
+       45.11,
+       23.58
+      ],
+      "0.0826": [
+       44.71,
+       4.67,
+       51.39
+      ],
+      "0.1157": [
+       44.36,
+       -5.73,
+       49.86
+      ],
+      "0.1487": [
+       46.65,
+       0.35,
+       45.9
+      ],
+      "0.1817": [
+       51.13,
+       15.82,
+       39.79
+      ],
+      "0.2148": [
+       50.87,
+       42.65,
+       27.94
+      ],
+      "0.2478": [
+       -7.62,
+       74.54,
+       -36.94
+      ],
+      "0.2809": [
+       -79.34,
+       68.91,
+       -105.95
+      ],
+      "0.3139": [
+       -108.98,
+       63.75,
+       -129.75
+      ],
+      "0.347": [
+       -133.93,
+       54.49,
+       -146.73
+      ],
+      "0.38": [
+       -141.61,
+       49.35,
+       -150.15
+      ],
+      "0.4489": [
+       -117.67,
+       53.38,
+       -134.09
+      ],
+      "0.5178": [
+       -77.36,
+       59.03,
+       -108.14
+      ],
+      "0.6096": [
+       -54.94,
+       63.53,
+       -82.11
+      ],
+      "0.7015": [
+       -27.22,
+       64.68,
+       -45.04
+      ],
+      "0.7933": [
+       -13.29,
+       60.99,
+       -23.49
+      ],
+      "0.8852": [
+       -9.65,
+       56.76,
+       -13.65
+      ],
+      "1.0": [
+       -9.08,
+       54.08,
+       -9.18
+      ]
+     }
+    },
+    "spin": {
+     "rotation": {
+      "0.0": [
+       0.0,
+       0,
+       0
+      ],
+      "0.0413": [
+       0.0,
+       0,
+       0
+      ],
+      "0.0826": [
+       0.0,
+       0,
+       0
+      ],
+      "0.1157": [
+       0.0,
+       0,
+       0
+      ],
+      "0.1487": [
+       0.0,
+       0,
+       0
+      ],
+      "0.1817": [
+       0.0,
+       0,
+       0
+      ],
+      "0.2148": [
+       0.0,
+       0,
+       0
+      ],
+      "0.2478": [
+       0.0,
+       0,
+       0
+      ],
+      "0.2809": [
+       0.0,
+       0,
+       0
+      ],
+      "0.3139": [
+       -0.72,
+       0,
+       0
+      ],
+      "0.347": [
+       -3.59,
+       0,
+       0
+      ],
+      "0.38": [
+       -8.0,
+       0,
+       0
+      ],
+      "0.4489": [
+       -32.81,
+       0,
+       0
+      ],
+      "0.5178": [
+       -75.06,
+       0,
+       0
+      ],
+      "0.6096": [
+       -148.38,
+       0,
+       0
+      ],
+      "0.7015": [
+       -240.87,
+       0,
+       0
+      ],
+      "0.7933": [
+       -300.33,
+       0,
+       0
+      ],
+      "0.8852": [
+       -337.96,
+       0,
+       0
+      ],
+      "1.0": [
+       -360.0,
+       0,
+       0
+      ]
+     }
+    }
+   }
+  },
+  "animation.mcrpg.dagger.draw": {
+   "loop": true,
+   "bones": {
+    "spin": {
+     "rotation": [
+      "-360.0 * math.pow(1.0 - variable.draw, 2.0)",
+      0,
+      0
+     ]
+    }
+   }
+  }
+ }
+}

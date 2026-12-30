@@ -1,0 +1,24 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "mcrpg:recipe_cow_carcass_by_hand"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "item": "mcrpg:cow_carcass"
+      }
+    ],
+    "unlock": [
+      {
+        "item": "mcrpg:cow_carcass"
+      }
+    ],
+    "result": {
+      "item": "minecraft:beef"
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:block": {
+    "description": {
+      "identifier": "mcrpg:class_table",
+      "menu_category": {
+        "category": "equipment",
+        "group": "mcrpg:itemGroup.name.tables"
+      }
+    },
+    "components": {
+      "minecraft:custom_components": [
+        "mcrpg:class_table"
+      ],
+      "minecraft:display_name": "Class Table",
+      "minecraft:geometry": "minecraft:geometry.full_block",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "mcrpg_class_table_side",
+          "render_method": "opaque"
+        },
+        "up": {
+          "texture": "mcrpg_class_table_top",
+          "render_method": "opaque"
+        },
+        "down": {
+          "texture": "mcrpg_class_table_bottom",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 2.5
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 1200
+      },
+      "minecraft:light_emission": 7,
+      "minecraft:map_color": "#8a3b1f"
+    }
+  }
+}

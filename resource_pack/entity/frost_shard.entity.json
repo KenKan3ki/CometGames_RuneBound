@@ -1,0 +1,28 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "mcrpg:frost_shard",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "default": "textures/entity/frost_shard"
+   },
+   "geometry": {
+    "default": "geometry.mcrpg.frost_shard"
+   },
+   "scripts": {
+    "animate": [
+     "fly"
+    ]
+   },
+   "animations": {
+    "fly": "animation.mcrpg.frost_shard.fly"
+   },
+   "render_controllers": [
+    "controller.render.default"
+   ]
+  }
+ }
+}

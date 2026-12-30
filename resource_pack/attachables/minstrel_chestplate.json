@@ -1,0 +1,25 @@
+{
+ "format_version": "1.8.0",
+ "minecraft:attachable": {
+  "description": {
+   "identifier": "mcrpg:minstrel_chestplate",
+   "materials": {
+    "default": "armor",
+    "enchanted": "armor_enchanted"
+   },
+   "textures": {
+    "default": "textures/models/armor/minstrel",
+    "enchanted": "textures/misc/enchanted_actor_glint"
+   },
+   "geometry": {
+    "default": "geometry.mcrpg.minstrel.chestplate"
+   },
+   "scripts": {
+    "parent_setup": "variable.chest_layer_visible = 0.0;"
+   },
+   "render_controllers": [
+    "controller.render.armor"
+   ]
+  }
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.mcrpg.ember_bolt.fly": {
+   "loop": true,
+   "bones": {
+    "aim": {
+     "rotation": [
+      "-query.target_x_rotation",
+      "-query.target_y_rotation",
+      0
+     ]
+    },
+    "spin": {
+     "rotation": [
+      0,
+      0,
+      "query.life_time * 540.0"
+     ]
+    },
+    "bolt": {
+     "scale": [
+      1,
+      1,
+      "1.0 + math.sin(query.life_time * 1100.0) * 0.12"
+     ]
+    }
+   }
+  }
+ }
+}

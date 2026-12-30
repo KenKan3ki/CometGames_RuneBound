@@ -1,0 +1,23 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "mcrpg:feast",
+      "menu_category": {
+        "category": "items",
+        "group": "mcrpg:itemGroup.name.scrolls_necromancer"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "mcrpg_feast"
+        }
+      },
+      "minecraft:display_name": {
+        "value": "Feast Scroll"
+      },
+      "minecraft:max_stack_size": 16
+    }
+  }
+}

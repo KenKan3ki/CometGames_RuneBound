@@ -1,0 +1,23 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "mcrpg:toxic_bloom",
+      "menu_category": {
+        "category": "items",
+        "group": "mcrpg:itemGroup.name.scrolls_rogue"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "mcrpg_toxic_bloom"
+        }
+      },
+      "minecraft:display_name": {
+        "value": "Toxic Bloom Scroll"
+      },
+      "minecraft:max_stack_size": 16
+    }
+  }
+}

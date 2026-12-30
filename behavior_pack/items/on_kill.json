@@ -1,0 +1,23 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "mcrpg:on_kill",
+      "menu_category": {
+        "category": "items",
+        "group": "mcrpg:itemGroup.name.runes"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "mcrpg_on_kill"
+        }
+      },
+      "minecraft:display_name": {
+        "value": "On Kill Rune"
+      },
+      "minecraft:max_stack_size": 16
+    }
+  }
+}

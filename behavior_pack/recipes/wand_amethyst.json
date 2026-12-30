@@ -1,0 +1,22 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "mcrpg:recipe_wand_amethyst"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "item": "mcrpg:wand"
+      },
+      {
+        "item": "minecraft:amethyst_block"
+      }
+    ],
+    "result": {
+      "item": "mcrpg:wand_amethyst"
+    }
+  }
+}

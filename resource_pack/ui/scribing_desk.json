@@ -1,0 +1,1981 @@
+{
+ "namespace": "mcrpg_desk",
+ "filter": {
+  "type": "panel",
+  "size": [27, 15],
+  "controls": [
+   {
+    "off": {
+     "type": "image",
+     "texture": "textures/ui/craft_toggle_off",
+     "size": ["100%", "100%"],
+     "layer": 1,
+     "bindings": [
+      {"binding_type": "collection_details", "binding_collection_name": "container_items"},
+      {"binding_type": "collection", "binding_collection_name": "container_items", "binding_name": "#hover_text"},
+      {"binding_type": "view", "source_property_name": "(not ((#hover_text - '\u00a72\u00a71') = #hover_text))", "target_property_name": "#visible"}
+     ]
+    }
+   },
+   {
+    "on": {
+     "type": "image",
+     "texture": "textures/ui/craft_toggle_on",
+     "size": ["100%", "100%"],
+     "layer": 1,
+     "bindings": [
+      {"binding_type": "collection_details", "binding_collection_name": "container_items"},
+      {"binding_type": "collection", "binding_collection_name": "container_items", "binding_name": "#hover_text"},
+      {"binding_type": "view", "source_property_name": "(not ((#hover_text - '\u00a71\u00a72') = #hover_text))", "target_property_name": "#visible"}
+     ]
+    }
+   },
+   {"press@mcrpg_kitchen.press": {"layer": 20, "$tip": false}}
+  ]
+ },
+ "icon_book": {"type": "image", "texture": "textures/items/mcrpg_parchment", "size": [16, 16], "layer": 1},
+ "icon_bag": {"type": "image", "texture": "textures/ui/inventory_icon", "size": [19, 13], "layer": 1},
+ "tv": {
+  "type": "panel",
+  "size": ["100%", "100%"],
+  "controls": [
+   {
+    "sides": {
+     "type": "stack_panel",
+     "orientation": "horizontal",
+     "size": ["100%c", "100%cm"],
+     "controls": [
+      {
+       "book@common.root_panel": {
+        "size": [146, 166],
+        "controls": [
+         {
+          "tabs": {
+           "type": "panel",
+           "size": ["100%", "100%"],
+           "controls": [
+            {
+             "tab0": {
+              "type": "stack_panel",
+              "size": ["100%", "100%"],
+              "anchor_from": "top_left",
+              "anchor_to": "top_left",
+              "collection_name": "container_items",
+              "controls": [
+               {
+                "at": {
+                 "type": "panel",
+                 "size": ["100%", "100%"],
+                 "collection_index": 50,
+                 "controls": [
+                  {
+                   "back": {
+                    "type": "image",
+                    "texture": "textures/ui/TabTopBackLeftMost",
+                    "size": [25, 27],
+                    "offset": [0, 0],
+                    "layer": 0,
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "bindings": [
+                     {"binding_type": "collection_details", "binding_collection_name": "container_items"},
+                     {"binding_type": "collection", "binding_collection_name": "container_items", "binding_name": "#hover_text"},
+                     {"binding_type": "view", "source_property_name": "((#hover_text - '\u00a7a\u00a7b') = #hover_text)", "target_property_name": "#visible"}
+                    ]
+                   }
+                  },
+                  {
+                   "front": {
+                    "type": "image",
+                    "texture": "textures/ui/TabTopFrontLeftMost",
+                    "size": [25, 27],
+                    "offset": [0, 0],
+                    "layer": 6,
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "bindings": [
+                     {"binding_type": "collection_details", "binding_collection_name": "container_items"},
+                     {"binding_type": "collection", "binding_collection_name": "container_items", "binding_name": "#hover_text"},
+                     {"binding_type": "view", "source_property_name": "(not ((#hover_text - '\u00a7a\u00a7b') = #hover_text))", "target_property_name": "#visible"}
+                    ]
+                   }
+                  },
+                  {"icon": {"type": "image", "texture": "textures/items/mcrpg_parchment", "size": [16, 16], "offset": [4, 5], "layer": 7, "anchor_from": "top_left", "anchor_to": "top_left"}},
+                  {"hit": {"type": "panel", "size": [25, 27], "controls": [{"press@mcrpg_kitchen.press": {"$tip": true}}], "offset": [0, 0], "layer": 10, "anchor_from": "top_left", "anchor_to": "top_left"}}
+                 ]
+                }
+               }
+              ]
+             }
+            },
+            {
+             "tab1": {
+              "type": "stack_panel",
+              "size": ["100%", "100%"],
+              "anchor_from": "top_left",
+              "anchor_to": "top_left",
+              "collection_name": "container_items",
+              "controls": [
+               {
+                "at": {
+                 "type": "panel",
+                 "size": ["100%", "100%"],
+                 "collection_index": 51,
+                 "controls": [
+                  {
+                   "back": {
+                    "type": "image",
+                    "texture": "textures/ui/TabTopBack",
+                    "size": [25, 27],
+                    "offset": [25, 0],
+                    "layer": 0,
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "bindings": [
+                     {"binding_type": "collection_details", "binding_collection_name": "container_items"},
+                     {"binding_type": "collection", "binding_collection_name": "container_items", "binding_name": "#hover_text"},
+                     {"binding_type": "view", "source_property_name": "((#hover_text - '\u00a7a\u00a7b') = #hover_text)", "target_property_name": "#visible"}
+                    ]
+                   }
+                  },
+                  {
+                   "front": {
+                    "type": "image",
+                    "texture": "textures/ui/TabTopFront",
+                    "size": [25, 27],
+                    "offset": [25, 0],
+                    "layer": 6,
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "bindings": [
+                     {"binding_type": "collection_details", "binding_collection_name": "container_items"},
+                     {"binding_type": "collection", "binding_collection_name": "container_items", "binding_name": "#hover_text"},
+                     {"binding_type": "view", "source_property_name": "(not ((#hover_text - '\u00a7a\u00a7b') = #hover_text))", "target_property_name": "#visible"}
+                    ]
+                   }
+                  },
+                  {"icon": {"type": "image", "texture": "textures/items/mcrpg_empower", "size": [16, 16], "offset": [29, 5], "layer": 7, "anchor_from": "top_left", "anchor_to": "top_left"}},
+                  {"hit": {"type": "panel", "size": [25, 27], "controls": [{"press@mcrpg_kitchen.press": {"$tip": true}}], "offset": [25, 0], "layer": 10, "anchor_from": "top_left", "anchor_to": "top_left"}}
+                 ]
+                }
+               }
+              ]
+             }
+            }
+           ],
+           "anchor_from": "top_left",
+           "anchor_to": "top_left",
+           "offset": [0, -23]
+          }
+         },
+         {"bg@common.common_panel": {"$show_close_button": false, "layer": 3}},
+         {
+          "inside": {
+           "type": "panel",
+           "size": ["100%", "100%"],
+           "controls": [
+            {
+             "head": {
+              "type": "stack_panel",
+              "size": ["100%", "100%"],
+              "anchor_from": "top_left",
+              "anchor_to": "top_left",
+              "collection_name": "container_items",
+              "controls": [
+               {
+                "at": {
+                 "type": "panel",
+                 "size": ["100%", "100%"],
+                 "collection_index": 49,
+                 "controls": [
+                  {
+                   "text": {
+                    "type": "label",
+                    "text": "#hover_text",
+                    "size": [100, 10],
+                    "offset": [8, 9],
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "text_alignment": "right",
+                    "color": "$title_text_color",
+                    "localize": false,
+                    "layer": 2,
+                    "bindings": [{"binding_type": "collection_details", "binding_collection_name": "container_items"}, {"binding_type": "collection", "binding_collection_name": "container_items", "binding_name": "#hover_text"}]
+                   }
+                  }
+                 ]
+                }
+               }
+              ]
+             }
+            },
+            {
+             "filter": {
+              "type": "stack_panel",
+              "size": [27, 15],
+              "offset": [-9, 7],
+              "anchor_from": "top_right",
+              "anchor_to": "top_right",
+              "collection_name": "container_items",
+              "controls": [{"item@mcrpg_desk.filter": {"collection_index": 49}}]
+             }
+            },
+            {
+             "d0": {
+              "type": "stack_panel",
+              "size": [18, 18],
+              "offset": [10, 26],
+              "anchor_from": "top_left",
+              "anchor_to": "top_left",
+              "collection_name": "container_items",
+              "controls": [{"item@mcrpg_kitchen.dish": {"collection_index": 19}}]
+             }
+            },
+            {
+             "d1": {
+              "type": "stack_panel",
+              "size": [18, 18],
+              "offset": [28, 26],
+              "anchor_from": "top_left",
+              "anchor_to": "top_left",
+              "collection_name": "container_items",
+              "controls": [{"item@mcrpg_kitchen.dish": {"collection_index": 20}}]
+             }
+            },
+            {
+             "d2": {
+              "type": "stack_panel",
+              "size": [18, 18],
+              "offset": [46, 26],
+              "anchor_from": "top_left",
+              "anchor_to": "top_left",
+              "collection_name": "container_items",
+              "controls": [{"item@mcrpg_kitchen.dish": {"collection_index": 21}}]
+             }
+            },
+            {
+             "d3": {
+              "type": "stack_panel",
+              "size": [18, 18],
+              "offset": [64, 26],
+              "anchor_from": "top_left",
+              "anchor_to": "top_left",
+              "collection_name": "container_items",
+              "controls": [{"item@mcrpg_kitchen.dish": {"collection_index": 22}}]
+             }
+            },
+            {
+             "d4": {
+              "type": "stack_panel",
+              "size": [18, 18],
+              "offset": [82, 26],
+              "anchor_from": "top_left",
+              "anchor_to": "top_left",
+              "collection_name": "container_items",
+              "controls": [{"item@mcrpg_kitchen.dish": {"collection_index": 23}}]
+             }
+            },
+            {
+             "d5": {
+              "type": "stack_panel",
+              "size": [18, 18],
+              "offset": [100, 26],
+              "anchor_from": "top_left",
+              "anchor_to": "top_left",
+              "collection_name": "container_items",
+              "controls": [{"item@mcrpg_kitchen.dish": {"collection_index": 24}}]
+             }
+            },
+            {
+             "d6": {
+              "type": "stack_panel",
+              "size": [18, 18],
+              "offset": [118, 26],
+              "anchor_from": "top_left",
+              "anchor_to": "top_left",
+              "collection_name": "container_items",
+              "controls": [{"item@mcrpg_kitchen.dish": {"collection_index": 25}}]
+             }
+            },
+            {
+             "d7": {
+              "type": "stack_panel",
+              "size": [18, 18],
+              "offset": [10, 44],
+              "anchor_from": "top_left",
+              "anchor_to": "top_left",
+              "collection_name": "container_items",
+              "controls": [{"item@mcrpg_kitchen.dish": {"collection_index": 26}}]
+             }
+            },
+            {
+             "d8": {
+              "type": "stack_panel",
+              "size": [18, 18],
+              "offset": [28, 44],
+              "anchor_from": "top_left",
+              "anchor_to": "top_left",
+              "collection_name": "container_items",
+              "controls": [{"item@mcrpg_kitchen.dish": {"collection_index": 27}}]
+             }
+            },
+            {
+             "d9": {
+              "type": "stack_panel",
+              "size": [18, 18],
+              "offset": [46, 44],
+              "anchor_from": "top_left",
+              "anchor_to": "top_left",
+              "collection_name": "container_items",
+              "controls": [{"item@mcrpg_kitchen.dish": {"collection_index": 28}}]
+             }
+            },
+            {
+             "d10": {
+              "type": "stack_panel",
+              "size": [18, 18],
+              "offset": [64, 44],
+              "anchor_from": "top_left",
+              "anchor_to": "top_left",
+              "collection_name": "container_items",
+              "controls": [{"item@mcrpg_kitchen.dish": {"collection_index": 29}}]
+             }
+            },
+            {
+             "d11": {
+              "type": "stack_panel",
+              "size": [18, 18],
+              "offset": [82, 44],
+              "anchor_from": "top_left",
+              "anchor_to": "top_left",
+              "collection_name": "container_items",
+              "controls": [{"item@mcrpg_kitchen.dish": {"collection_index": 30}}]
+             }
+            },
+            {
+             "d12": {
+              "type": "stack_panel",
+              "size": [18, 18],
+              "offset": [100, 44],
+              "anchor_from": "top_left",
+              "anchor_to": "top_left",
+              "collection_name": "container_items",
+              "controls": [{"item@mcrpg_kitchen.dish": {"collection_index": 31}}]
+             }
+            },
+            {
+             "d13": {
+              "type": "stack_panel",
+              "size": [18, 18],
+              "offset": [118, 44],
+              "anchor_from": "top_left",
+              "anchor_to": "top_left",
+              "collection_name": "container_items",
+              "controls": [{"item@mcrpg_kitchen.dish": {"collection_index": 32}}]
+             }
+            },
+            {
+             "d14": {
+              "type": "stack_panel",
+              "size": [18, 18],
+              "offset": [10, 62],
+              "anchor_from": "top_left",
+              "anchor_to": "top_left",
+              "collection_name": "container_items",
+              "controls": [{"item@mcrpg_kitchen.dish": {"collection_index": 33}}]
+             }
+            },
+            {
+             "d15": {
+              "type": "stack_panel",
+              "size": [18, 18],
+              "offset": [28, 62],
+              "anchor_from": "top_left",
+              "anchor_to": "top_left",
+              "collection_name": "container_items",
+              "controls": [{"item@mcrpg_kitchen.dish": {"collection_index": 34}}]
+             }
+            },
+            {
+             "d16": {
+              "type": "stack_panel",
+              "size": [18, 18],
+              "offset": [46, 62],
+              "anchor_from": "top_left",
+              "anchor_to": "top_left",
+              "collection_name": "container_items",
+              "controls": [{"item@mcrpg_kitchen.dish": {"collection_index": 35}}]
+             }
+            },
+            {
+             "d17": {
+              "type": "stack_panel",
+              "size": [18, 18],
+              "offset": [64, 62],
+              "anchor_from": "top_left",
+              "anchor_to": "top_left",
+              "collection_name": "container_items",
+              "controls": [{"item@mcrpg_kitchen.dish": {"collection_index": 36}}]
+             }
+            },
+            {
+             "d18": {
+              "type": "stack_panel",
+              "size": [18, 18],
+              "offset": [82, 62],
+              "anchor_from": "top_left",
+              "anchor_to": "top_left",
+              "collection_name": "container_items",
+              "controls": [{"item@mcrpg_kitchen.dish": {"collection_index": 37}}]
+             }
+            },
+            {
+             "d19": {
+              "type": "stack_panel",
+              "size": [18, 18],
+              "offset": [100, 62],
+              "anchor_from": "top_left",
+              "anchor_to": "top_left",
+              "collection_name": "container_items",
+              "controls": [{"item@mcrpg_kitchen.dish": {"collection_index": 38}}]
+             }
+            },
+            {
+             "d20": {
+              "type": "stack_panel",
+              "size": [18, 18],
+              "offset": [118, 62],
+              "anchor_from": "top_left",
+              "anchor_to": "top_left",
+              "collection_name": "container_items",
+              "controls": [{"item@mcrpg_kitchen.dish": {"collection_index": 39}}]
+             }
+            },
+            {
+             "d21": {
+              "type": "stack_panel",
+              "size": [18, 18],
+              "offset": [10, 80],
+              "anchor_from": "top_left",
+              "anchor_to": "top_left",
+              "collection_name": "container_items",
+              "controls": [{"item@mcrpg_kitchen.dish": {"collection_index": 40}}]
+             }
+            },
+            {
+             "d22": {
+              "type": "stack_panel",
+              "size": [18, 18],
+              "offset": [28, 80],
+              "anchor_from": "top_left",
+              "anchor_to": "top_left",
+              "collection_name": "container_items",
+              "controls": [{"item@mcrpg_kitchen.dish": {"collection_index": 41}}]
+             }
+            },
+            {
+             "d23": {
+              "type": "stack_panel",
+              "size": [18, 18],
+              "offset": [46, 80],
+              "anchor_from": "top_left",
+              "anchor_to": "top_left",
+              "collection_name": "container_items",
+              "controls": [{"item@mcrpg_kitchen.dish": {"collection_index": 42}}]
+             }
+            },
+            {
+             "d24": {
+              "type": "stack_panel",
+              "size": [18, 18],
+              "offset": [64, 80],
+              "anchor_from": "top_left",
+              "anchor_to": "top_left",
+              "collection_name": "container_items",
+              "controls": [{"item@mcrpg_kitchen.dish": {"collection_index": 43}}]
+             }
+            },
+            {
+             "d25": {
+              "type": "stack_panel",
+              "size": [18, 18],
+              "offset": [82, 80],
+              "anchor_from": "top_left",
+              "anchor_to": "top_left",
+              "collection_name": "container_items",
+              "controls": [{"item@mcrpg_kitchen.dish": {"collection_index": 44}}]
+             }
+            },
+            {
+             "d26": {
+              "type": "stack_panel",
+              "size": [18, 18],
+              "offset": [100, 80],
+              "anchor_from": "top_left",
+              "anchor_to": "top_left",
+              "collection_name": "container_items",
+              "controls": [{"item@mcrpg_kitchen.dish": {"collection_index": 45}}]
+             }
+            },
+            {
+             "d27": {
+              "type": "stack_panel",
+              "size": [18, 18],
+              "offset": [118, 80],
+              "anchor_from": "top_left",
+              "anchor_to": "top_left",
+              "collection_name": "container_items",
+              "controls": [{"item@mcrpg_kitchen.dish": {"collection_index": 46}}]
+             }
+            },
+            {
+             "prev": {
+              "type": "stack_panel",
+              "size": [18, 18],
+              "offset": [10, 140],
+              "anchor_from": "top_left",
+              "anchor_to": "top_left",
+              "collection_name": "container_items",
+              "controls": [{"item@mcrpg_kitchen.prev": {"collection_index": 52}}]
+             }
+            },
+            {
+             "next": {
+              "type": "stack_panel",
+              "size": [18, 18],
+              "offset": [118, 140],
+              "anchor_from": "top_left",
+              "anchor_to": "top_left",
+              "collection_name": "container_items",
+              "controls": [{"item@mcrpg_kitchen.next": {"collection_index": 53}}]
+             }
+            },
+            {
+             "page_no": {
+              "type": "stack_panel",
+              "size": ["100%", "100%"],
+              "anchor_from": "top_left",
+              "anchor_to": "top_left",
+              "collection_name": "container_items",
+              "controls": [
+               {
+                "at": {
+                 "type": "panel",
+                 "size": ["100%", "100%"],
+                 "collection_index": 52,
+                 "controls": [
+                  {
+                   "text": {
+                    "type": "label",
+                    "text": "#hover_text",
+                    "size": [126, 10],
+                    "offset": [10, 145],
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "text_alignment": "center",
+                    "color": "$title_text_color",
+                    "localize": false,
+                    "layer": 2,
+                    "bindings": [{"binding_type": "collection_details", "binding_collection_name": "container_items"}, {"binding_type": "collection", "binding_collection_name": "container_items", "binding_name": "#hover_text"}]
+                   }
+                  }
+                 ]
+                }
+               }
+              ]
+             }
+            }
+           ],
+           "layer": 8
+          }
+         }
+        ],
+        "bindings": [{"binding_type": "view", "source_control_name": "mcrpg_book", "source_property_name": "#toggle_state", "target_property_name": "#visible"}]
+       }
+      },
+      {"center_fold@common.center_fold": {"bindings": [{"binding_type": "view", "source_control_name": "mcrpg_book", "source_property_name": "#toggle_state", "target_property_name": "#visible"}]}},
+      {
+       "desk@common.root_panel": {
+        "size": [176, 166],
+        "layer": 1,
+        "controls": [
+         {"common_panel@common.common_panel": {"$show_close_button": false}},
+         {
+          "inside": {
+           "type": "panel",
+           "size": ["100%", "100%"],
+           "controls": [
+            {"title": {"type": "label", "text": "Scribing Desk", "color": "$title_text_color", "localize": false, "layer": 2, "anchor_from": "top_middle", "anchor_to": "top_middle", "offset": [0, 5]}},
+            {
+             "machine": {
+              "type": "panel",
+              "size": ["100%", "100%"],
+              "controls": [
+               {"cell0": {"type": "image", "texture": "textures/ui/cell_image", "size": [18, 18], "offset": [28, 17], "layer": 1, "anchor_from": "top_left", "anchor_to": "top_left"}},
+               {
+                "ghost0": {
+                 "type": "stack_panel",
+                 "size": [16, 16],
+                 "offset": [29, 18],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "container_items",
+                 "controls": [{"item@mcrpg_kitchen.ghost": {"collection_index": 10}}]
+                }
+               },
+               {"veil0": {"type": "image", "texture": "textures/spell_ui/kitchen/veil", "size": [16, 16], "offset": [29, 18], "layer": 14, "anchor_from": "top_left", "anchor_to": "top_left"}},
+               {
+                "in0": {
+                 "type": "stack_panel",
+                 "size": [18, 18],
+                 "offset": [28, 17],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "container_items",
+                 "controls": [{"item@mcrpg_kitchen.slot": {"collection_index": 0}}]
+                }
+               },
+               {"cell1": {"type": "image", "texture": "textures/ui/cell_image", "size": [18, 18], "offset": [46, 17], "layer": 1, "anchor_from": "top_left", "anchor_to": "top_left"}},
+               {
+                "ghost1": {
+                 "type": "stack_panel",
+                 "size": [16, 16],
+                 "offset": [47, 18],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "container_items",
+                 "controls": [{"item@mcrpg_kitchen.ghost": {"collection_index": 11}}]
+                }
+               },
+               {"veil1": {"type": "image", "texture": "textures/spell_ui/kitchen/veil", "size": [16, 16], "offset": [47, 18], "layer": 14, "anchor_from": "top_left", "anchor_to": "top_left"}},
+               {
+                "in1": {
+                 "type": "stack_panel",
+                 "size": [18, 18],
+                 "offset": [46, 17],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "container_items",
+                 "controls": [{"item@mcrpg_kitchen.slot": {"collection_index": 1}}]
+                }
+               },
+               {"cell2": {"type": "image", "texture": "textures/ui/cell_image", "size": [18, 18], "offset": [64, 17], "layer": 1, "anchor_from": "top_left", "anchor_to": "top_left"}},
+               {
+                "ghost2": {
+                 "type": "stack_panel",
+                 "size": [16, 16],
+                 "offset": [65, 18],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "container_items",
+                 "controls": [{"item@mcrpg_kitchen.ghost": {"collection_index": 12}}]
+                }
+               },
+               {"veil2": {"type": "image", "texture": "textures/spell_ui/kitchen/veil", "size": [16, 16], "offset": [65, 18], "layer": 14, "anchor_from": "top_left", "anchor_to": "top_left"}},
+               {
+                "in2": {
+                 "type": "stack_panel",
+                 "size": [18, 18],
+                 "offset": [64, 17],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "container_items",
+                 "controls": [{"item@mcrpg_kitchen.slot": {"collection_index": 2}}]
+                }
+               },
+               {"cell3": {"type": "image", "texture": "textures/ui/cell_image", "size": [18, 18], "offset": [28, 35], "layer": 1, "anchor_from": "top_left", "anchor_to": "top_left"}},
+               {
+                "ghost3": {
+                 "type": "stack_panel",
+                 "size": [16, 16],
+                 "offset": [29, 36],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "container_items",
+                 "controls": [{"item@mcrpg_kitchen.ghost": {"collection_index": 13}}]
+                }
+               },
+               {"veil3": {"type": "image", "texture": "textures/spell_ui/kitchen/veil", "size": [16, 16], "offset": [29, 36], "layer": 14, "anchor_from": "top_left", "anchor_to": "top_left"}},
+               {
+                "in3": {
+                 "type": "stack_panel",
+                 "size": [18, 18],
+                 "offset": [28, 35],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "container_items",
+                 "controls": [{"item@mcrpg_kitchen.slot": {"collection_index": 3}}]
+                }
+               },
+               {"cell4": {"type": "image", "texture": "textures/ui/cell_image", "size": [18, 18], "offset": [46, 35], "layer": 1, "anchor_from": "top_left", "anchor_to": "top_left"}},
+               {
+                "ghost4": {
+                 "type": "stack_panel",
+                 "size": [16, 16],
+                 "offset": [47, 36],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "container_items",
+                 "controls": [{"item@mcrpg_kitchen.ghost": {"collection_index": 14}}]
+                }
+               },
+               {"veil4": {"type": "image", "texture": "textures/spell_ui/kitchen/veil", "size": [16, 16], "offset": [47, 36], "layer": 14, "anchor_from": "top_left", "anchor_to": "top_left"}},
+               {
+                "in4": {
+                 "type": "stack_panel",
+                 "size": [18, 18],
+                 "offset": [46, 35],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "container_items",
+                 "controls": [{"item@mcrpg_kitchen.slot": {"collection_index": 4}}]
+                }
+               },
+               {"cell5": {"type": "image", "texture": "textures/ui/cell_image", "size": [18, 18], "offset": [64, 35], "layer": 1, "anchor_from": "top_left", "anchor_to": "top_left"}},
+               {
+                "ghost5": {
+                 "type": "stack_panel",
+                 "size": [16, 16],
+                 "offset": [65, 36],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "container_items",
+                 "controls": [{"item@mcrpg_kitchen.ghost": {"collection_index": 15}}]
+                }
+               },
+               {"veil5": {"type": "image", "texture": "textures/spell_ui/kitchen/veil", "size": [16, 16], "offset": [65, 36], "layer": 14, "anchor_from": "top_left", "anchor_to": "top_left"}},
+               {
+                "in5": {
+                 "type": "stack_panel",
+                 "size": [18, 18],
+                 "offset": [64, 35],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "container_items",
+                 "controls": [{"item@mcrpg_kitchen.slot": {"collection_index": 5}}]
+                }
+               },
+               {"cell6": {"type": "image", "texture": "textures/ui/cell_image", "size": [18, 18], "offset": [28, 53], "layer": 1, "anchor_from": "top_left", "anchor_to": "top_left"}},
+               {
+                "ghost6": {
+                 "type": "stack_panel",
+                 "size": [16, 16],
+                 "offset": [29, 54],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "container_items",
+                 "controls": [{"item@mcrpg_kitchen.ghost": {"collection_index": 16}}]
+                }
+               },
+               {"veil6": {"type": "image", "texture": "textures/spell_ui/kitchen/veil", "size": [16, 16], "offset": [29, 54], "layer": 14, "anchor_from": "top_left", "anchor_to": "top_left"}},
+               {
+                "in6": {
+                 "type": "stack_panel",
+                 "size": [18, 18],
+                 "offset": [28, 53],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "container_items",
+                 "controls": [{"item@mcrpg_kitchen.slot": {"collection_index": 6}}]
+                }
+               },
+               {"cell7": {"type": "image", "texture": "textures/ui/cell_image", "size": [18, 18], "offset": [46, 53], "layer": 1, "anchor_from": "top_left", "anchor_to": "top_left"}},
+               {
+                "ghost7": {
+                 "type": "stack_panel",
+                 "size": [16, 16],
+                 "offset": [47, 54],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "container_items",
+                 "controls": [{"item@mcrpg_kitchen.ghost": {"collection_index": 17}}]
+                }
+               },
+               {"veil7": {"type": "image", "texture": "textures/spell_ui/kitchen/veil", "size": [16, 16], "offset": [47, 54], "layer": 14, "anchor_from": "top_left", "anchor_to": "top_left"}},
+               {
+                "in7": {
+                 "type": "stack_panel",
+                 "size": [18, 18],
+                 "offset": [46, 53],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "container_items",
+                 "controls": [{"item@mcrpg_kitchen.slot": {"collection_index": 7}}]
+                }
+               },
+               {"cell8": {"type": "image", "texture": "textures/ui/cell_image", "size": [18, 18], "offset": [64, 53], "layer": 1, "anchor_from": "top_left", "anchor_to": "top_left"}},
+               {
+                "ghost8": {
+                 "type": "stack_panel",
+                 "size": [16, 16],
+                 "offset": [65, 54],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "container_items",
+                 "controls": [{"item@mcrpg_kitchen.ghost": {"collection_index": 18}}]
+                }
+               },
+               {"veil8": {"type": "image", "texture": "textures/spell_ui/kitchen/veil", "size": [16, 16], "offset": [65, 54], "layer": 14, "anchor_from": "top_left", "anchor_to": "top_left"}},
+               {
+                "in8": {
+                 "type": "stack_panel",
+                 "size": [18, 18],
+                 "offset": [64, 53],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "container_items",
+                 "controls": [{"item@mcrpg_kitchen.slot": {"collection_index": 8}}]
+                }
+               },
+               {"cell_out": {"type": "image", "texture": "textures/ui/cell_image", "size": [26, 26], "offset": [122, 31], "layer": 1, "anchor_from": "top_left", "anchor_to": "top_left"}},
+               {
+                "ghost_out": {
+                 "type": "stack_panel",
+                 "size": [16, 16],
+                 "offset": [127, 36],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "container_items",
+                 "controls": [{"item@mcrpg_kitchen.ghost": {"collection_index": 48}}]
+                }
+               },
+               {"veil_out": {"type": "image", "texture": "textures/spell_ui/kitchen/veil", "size": [24, 24], "offset": [123, 32], "layer": 14, "anchor_from": "top_left", "anchor_to": "top_left"}},
+               {
+                "out": {
+                 "type": "stack_panel",
+                 "size": [26, 26],
+                 "offset": [122, 31],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "container_items",
+                 "controls": [{"item@mcrpg_kitchen.result": {"collection_index": 9}}]
+                }
+               },
+               {"arrow": {"type": "image", "texture": "textures/ui/arrow_large", "size": [22, 15], "offset": [91, 37], "layer": 1, "anchor_from": "top_left", "anchor_to": "top_left"}},
+               {
+                "words": {
+                 "type": "stack_panel",
+                 "size": ["100%", "100%"],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "container_items",
+                 "controls": [
+                  {
+                   "at": {
+                    "type": "panel",
+                    "size": ["100%", "100%"],
+                    "collection_index": 47,
+                    "controls": [
+                     {
+                      "text": {
+                       "type": "label",
+                       "text": "#hover_text",
+                       "size": [90, 10],
+                       "offset": [82, 61],
+                       "anchor_from": "top_left",
+                       "anchor_to": "top_left",
+                       "text_alignment": "center",
+                       "color": "$title_text_color",
+                       "localize": false,
+                       "layer": 2,
+                       "bindings": [{"binding_type": "collection_details", "binding_collection_name": "container_items"}, {"binding_type": "collection", "binding_collection_name": "container_items", "binding_name": "#hover_text"}]
+                      }
+                     }
+                    ]
+                   }
+                  }
+                 ]
+                }
+               }
+              ]
+             }
+            },
+            {"inventory_panel_bottom_half_with_label@common.inventory_panel_bottom_half_with_label": {}},
+            {"hotbar_grid@common.hotbar_grid_template": {}},
+            {"inventory_take_progress_icon_button@common.inventory_take_progress_icon_button": {}}
+           ],
+           "layer": 5
+          }
+         },
+         {"inventory_selected_icon_button@common.inventory_selected_icon_button": {}},
+         {"gamepad_cursor@common.gamepad_cursor_button": {}}
+        ]
+       }
+      },
+      {
+       "toolbar_anchor": {
+        "type": "panel",
+        "size": [0, 0],
+        "inherit_max_sibling_height": true,
+        "controls": [
+         {
+          "toolbar@common.root_panel": {
+           "size": [84, 20],
+           "anchor_from": "top_right",
+           "anchor_to": "bottom_right",
+           "controls": [
+            {"back@common.toolbar_background_image": {"size": [84, 28], "offset": [0, -3], "anchor_from": "top_right", "anchor_to": "top_right"}},
+            {
+             "row": {
+              "type": "stack_panel",
+              "orientation": "horizontal",
+              "size": [84, 20],
+              "layer": 2,
+              "controls": [
+               {"gap8": {"type": "panel", "size": [8, 0]}},
+               {
+                "a": {
+                 "type": "panel",
+                 "size": [25, 20],
+                 "controls": [
+                  {
+                   "book@common.recipe_book_layout_toggle": {
+                    "$toggle_name": "mcrpg_desk_layout",
+                    "$toggle_view_binding_name": "mcrpg_book",
+                    "$toggle_group_forced_index": 0,
+                    "$toggle_group_default_selected": 0,
+                    "$radio_toggle_group": true,
+                    "$toggle_binding_type": "none"
+                   }
+                  }
+                 ]
+                }
+               },
+               {"gap1": {"type": "panel", "size": [1, 0]}},
+               {
+                "b": {
+                 "type": "panel",
+                 "size": [25, 20],
+                 "controls": [
+                  {
+                   "shut@common.survival_layout_toggle": {
+                    "$toggle_name": "mcrpg_desk_layout",
+                    "$toggle_view_binding_name": "mcrpg_shut",
+                    "$toggle_group_forced_index": 1,
+                    "$toggle_group_default_selected": 0,
+                    "$radio_toggle_group": true,
+                    "$toggle_binding_type": "none"
+                   }
+                  }
+                 ]
+                }
+               },
+               {"gap4": {"type": "panel", "size": [4, 0]}},
+               {"x": {"type": "panel", "size": [15, 20], "controls": [{"close@common.light_close_button": {"offset": [0, 0], "anchor_from": "center", "anchor_to": "center"}}]}},
+               {"gap6": {"type": "panel", "size": [6, 0]}}
+              ]
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   },
+   {"container_gamepad_helpers@common.container_gamepad_helpers": {}},
+   {"selected_item_details_factory@common.selected_item_details_factory": {}},
+   {"item_lock_notification_factory@common.item_lock_notification_factory": {}},
+   {"flying_item_renderer@common.flying_item_renderer": {"layer": 45}}
+  ]
+ },
+ "phone": {
+  "type": "panel",
+  "size": ["100%", "100%"],
+  "controls": [
+   {"root_panel@common.root_panel": {"layer": 1, "anchor_from": "top_left", "anchor_to": "top_left", "offset": ["33px", "2px"], "size": ["100% - 66px", "100% - 38px"]}},
+   {"container_gamepad_helpers_pocket@common.container_gamepad_helpers_pocket": {}},
+   {"inventory_selected_icon_button@common.inventory_selected_icon_button": {}},
+   {"hold_icon@common.inventory_take_progress_icon_button": {}},
+   {
+    "all": {
+     "type": "stack_panel",
+     "orientation": "vertical",
+     "size": ["100% - 4px", "100%"],
+     "controls": [
+      {"top": {"type": "panel", "size": ["100%", "2px"]}},
+      {
+       "sides": {
+        "type": "stack_panel",
+        "orientation": "horizontal",
+        "size": ["100%", "fill"],
+        "controls": [
+         {
+          "left_tabs": {
+           "type": "panel",
+           "size": [31, "100%"],
+           "controls": [
+            {
+             "ours": {
+              "type": "panel",
+              "size": ["100%", 58],
+              "controls": [
+               {
+                "tab0": {
+                 "type": "stack_panel",
+                 "size": ["100%", "100%"],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "container_items",
+                 "controls": [
+                  {
+                   "at": {
+                    "type": "panel",
+                    "size": ["100%", "100%"],
+                    "collection_index": 50,
+                    "controls": [
+                     {
+                      "back": {
+                       "type": "image",
+                       "texture": "textures/ui/TabLeftBackTopMost",
+                       "size": [35, 29],
+                       "offset": [0, 0],
+                       "layer": 0,
+                       "anchor_from": "top_left",
+                       "anchor_to": "top_left",
+                       "bindings": [
+                        {"binding_type": "collection_details", "binding_collection_name": "container_items"},
+                        {"binding_type": "collection", "binding_collection_name": "container_items", "binding_name": "#hover_text"},
+                        {"binding_type": "view", "source_property_name": "((#hover_text - '\u00a7a\u00a7b') = #hover_text)", "target_property_name": "#visible"}
+                       ]
+                      }
+                     },
+                     {
+                      "front": {
+                       "type": "image",
+                       "texture": "textures/ui/TabLeftFrontTopMost",
+                       "size": [35, 29],
+                       "offset": [0, 0],
+                       "layer": 6,
+                       "anchor_from": "top_left",
+                       "anchor_to": "top_left",
+                       "bindings": [
+                        {"binding_type": "collection_details", "binding_collection_name": "container_items"},
+                        {"binding_type": "collection", "binding_collection_name": "container_items", "binding_name": "#hover_text"},
+                        {"binding_type": "view", "source_property_name": "(not ((#hover_text - '\u00a7a\u00a7b') = #hover_text))", "target_property_name": "#visible"}
+                       ]
+                      }
+                     },
+                     {"icon": {"type": "image", "texture": "textures/items/mcrpg_parchment", "size": [16, 16], "offset": [7, 6], "layer": 7, "anchor_from": "top_left", "anchor_to": "top_left"}},
+                     {"hit": {"type": "panel", "size": [35, 29], "controls": [{"press@mcrpg_kitchen.press": {"$tip": true}}], "offset": [0, 0], "layer": 10, "anchor_from": "top_left", "anchor_to": "top_left"}}
+                    ]
+                   }
+                  }
+                 ]
+                }
+               },
+               {
+                "tab1": {
+                 "type": "stack_panel",
+                 "size": ["100%", "100%"],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "container_items",
+                 "controls": [
+                  {
+                   "at": {
+                    "type": "panel",
+                    "size": ["100%", "100%"],
+                    "collection_index": 51,
+                    "controls": [
+                     {
+                      "back": {
+                       "type": "image",
+                       "texture": "textures/ui/TabLeftBack",
+                       "size": [35, 29],
+                       "offset": [0, 29],
+                       "layer": 0,
+                       "anchor_from": "top_left",
+                       "anchor_to": "top_left",
+                       "bindings": [
+                        {"binding_type": "collection_details", "binding_collection_name": "container_items"},
+                        {"binding_type": "collection", "binding_collection_name": "container_items", "binding_name": "#hover_text"},
+                        {"binding_type": "view", "source_property_name": "((#hover_text - '\u00a7a\u00a7b') = #hover_text)", "target_property_name": "#visible"}
+                       ]
+                      }
+                     },
+                     {
+                      "front": {
+                       "type": "image",
+                       "texture": "textures/ui/TabLeftFront",
+                       "size": [35, 29],
+                       "offset": [0, 29],
+                       "layer": 6,
+                       "anchor_from": "top_left",
+                       "anchor_to": "top_left",
+                       "bindings": [
+                        {"binding_type": "collection_details", "binding_collection_name": "container_items"},
+                        {"binding_type": "collection", "binding_collection_name": "container_items", "binding_name": "#hover_text"},
+                        {"binding_type": "view", "source_property_name": "(not ((#hover_text - '\u00a7a\u00a7b') = #hover_text))", "target_property_name": "#visible"}
+                       ]
+                      }
+                     },
+                     {"icon": {"type": "image", "texture": "textures/items/mcrpg_empower", "size": [16, 16], "offset": [7, 35], "layer": 7, "anchor_from": "top_left", "anchor_to": "top_left"}},
+                     {"hit": {"type": "panel", "size": [35, 29], "controls": [{"press@mcrpg_kitchen.press": {"$tip": true}}], "offset": [0, 29], "layer": 10, "anchor_from": "top_left", "anchor_to": "top_left"}}
+                    ]
+                   }
+                  }
+                 ]
+                }
+               }
+              ],
+              "anchor_from": "top_left",
+              "anchor_to": "top_left",
+              "bindings": [{"binding_type": "view", "source_control_name": "mcrpg_side_bag", "source_property_name": "(not #toggle_state)", "target_property_name": "#visible"}]
+             }
+            },
+            {
+             "column": {
+              "type": "stack_panel",
+              "orientation": "vertical",
+              "size": ["100% + 4px", "100%"],
+              "anchor_from": "top_left",
+              "anchor_to": "top_left",
+              "controls": [
+               {
+                "hold_book": {
+                 "type": "panel",
+                 "size": ["100%", 29],
+                 "controls": [
+                  {
+                   "shown": {
+                    "type": "panel",
+                    "size": ["100%", "100%"],
+                    "controls": [
+                     {
+                      "tab_book@common_tabs.pocket_left_tab_v2": {
+                       "$tab_view_binding_name": "mcrpg_side_book",
+                       "$tab_icon": "mcrpg_desk.icon_book",
+                       "$toggle_name": "mcrpg_desk_side",
+                       "$toggle_group_forced_index": 0,
+                       "$toggle_group_default_selected": 0,
+                       "$radio_toggle_group": true,
+                       "$toggle_binding_type": "none",
+                       "$toggle_focus_enabled": false,
+                       "$is_top_most_tab": true
+                      }
+                     }
+                    ],
+                    "bindings": [{"binding_type": "view", "source_control_name": "mcrpg_side_bag", "source_property_name": "#toggle_state", "target_property_name": "#visible"}]
+                   }
+                  }
+                 ]
+                }
+               },
+               {"space": {"type": "panel", "size": ["100%", "fill"], "controls": []}},
+               {
+                "hold_bag": {
+                 "type": "panel",
+                 "size": ["100%", 29],
+                 "controls": [
+                  {
+                   "tab_bag@common_tabs.pocket_left_tab_v2": {
+                    "$tab_view_binding_name": "mcrpg_side_bag",
+                    "$tab_icon": "mcrpg_desk.icon_bag",
+                    "$toggle_name": "mcrpg_desk_side",
+                    "$toggle_group_forced_index": 1,
+                    "$toggle_group_default_selected": 0,
+                    "$radio_toggle_group": true,
+                    "$toggle_binding_type": "none",
+                    "$toggle_focus_enabled": false,
+                    "$is_bottom_most_tab": true
+                   }
+                  }
+                 ]
+                }
+               }
+              ]
+             }
+            }
+           ],
+           "layer": 4
+          }
+         },
+         {
+          "page": {
+           "type": "panel",
+           "size": ["fill", "100%"],
+           "layer": 3,
+           "controls": [
+            {"bg": {"type": "image", "texture": "textures/ui/background_panel", "size": ["100%", "100%"], "layer": 0}},
+            {
+             "skills": {
+              "type": "panel",
+              "size": ["100%", "100%"],
+              "controls": [
+               {
+                "head": {
+                 "type": "stack_panel",
+                 "size": ["100%", "100%"],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "container_items",
+                 "controls": [
+                  {
+                   "at": {
+                    "type": "panel",
+                    "size": ["100%", "100%"],
+                    "collection_index": 49,
+                    "controls": [
+                     {
+                      "text": {
+                       "type": "label",
+                       "text": "#hover_text",
+                       "size": [160, 10],
+                       "offset": [8, 10],
+                       "anchor_from": "top_left",
+                       "anchor_to": "top_left",
+                       "text_alignment": "left",
+                       "color": "$title_text_color",
+                       "localize": false,
+                       "layer": 2,
+                       "bindings": [{"binding_type": "collection_details", "binding_collection_name": "container_items"}, {"binding_type": "collection", "binding_collection_name": "container_items", "binding_name": "#hover_text"}]
+                      }
+                     }
+                    ]
+                   }
+                  }
+                 ]
+                }
+               },
+               {
+                "filter": {
+                 "type": "stack_panel",
+                 "size": [27, 15],
+                 "offset": [-10, 8],
+                 "anchor_from": "top_right",
+                 "anchor_to": "top_right",
+                 "collection_name": "container_items",
+                 "controls": [{"item@mcrpg_desk.filter": {"collection_index": 49}}]
+                }
+               },
+               {
+                "d0": {
+                 "type": "stack_panel",
+                 "size": [28, 28],
+                 "offset": [8, 28],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "container_items",
+                 "controls": [{"item@mcrpg_kitchen.dish_phone": {"collection_index": 19}}]
+                }
+               },
+               {
+                "d1": {
+                 "type": "stack_panel",
+                 "size": [28, 28],
+                 "offset": [36, 28],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "container_items",
+                 "controls": [{"item@mcrpg_kitchen.dish_phone": {"collection_index": 20}}]
+                }
+               },
+               {
+                "d2": {
+                 "type": "stack_panel",
+                 "size": [28, 28],
+                 "offset": [64, 28],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "container_items",
+                 "controls": [{"item@mcrpg_kitchen.dish_phone": {"collection_index": 21}}]
+                }
+               },
+               {
+                "d3": {
+                 "type": "stack_panel",
+                 "size": [28, 28],
+                 "offset": [92, 28],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "container_items",
+                 "controls": [{"item@mcrpg_kitchen.dish_phone": {"collection_index": 22}}]
+                }
+               },
+               {
+                "d4": {
+                 "type": "stack_panel",
+                 "size": [28, 28],
+                 "offset": [120, 28],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "container_items",
+                 "controls": [{"item@mcrpg_kitchen.dish_phone": {"collection_index": 23}}]
+                }
+               },
+               {
+                "d5": {
+                 "type": "stack_panel",
+                 "size": [28, 28],
+                 "offset": [148, 28],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "container_items",
+                 "controls": [{"item@mcrpg_kitchen.dish_phone": {"collection_index": 24}}]
+                }
+               },
+               {
+                "d6": {
+                 "type": "stack_panel",
+                 "size": [28, 28],
+                 "offset": [176, 28],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "container_items",
+                 "controls": [{"item@mcrpg_kitchen.dish_phone": {"collection_index": 25}}]
+                }
+               },
+               {
+                "d7": {
+                 "type": "stack_panel",
+                 "size": [28, 28],
+                 "offset": [8, 56],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "container_items",
+                 "controls": [{"item@mcrpg_kitchen.dish_phone": {"collection_index": 26}}]
+                }
+               },
+               {
+                "d8": {
+                 "type": "stack_panel",
+                 "size": [28, 28],
+                 "offset": [36, 56],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "container_items",
+                 "controls": [{"item@mcrpg_kitchen.dish_phone": {"collection_index": 27}}]
+                }
+               },
+               {
+                "d9": {
+                 "type": "stack_panel",
+                 "size": [28, 28],
+                 "offset": [64, 56],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "container_items",
+                 "controls": [{"item@mcrpg_kitchen.dish_phone": {"collection_index": 28}}]
+                }
+               },
+               {
+                "d10": {
+                 "type": "stack_panel",
+                 "size": [28, 28],
+                 "offset": [92, 56],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "container_items",
+                 "controls": [{"item@mcrpg_kitchen.dish_phone": {"collection_index": 29}}]
+                }
+               },
+               {
+                "d11": {
+                 "type": "stack_panel",
+                 "size": [28, 28],
+                 "offset": [120, 56],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "container_items",
+                 "controls": [{"item@mcrpg_kitchen.dish_phone": {"collection_index": 30}}]
+                }
+               },
+               {
+                "d12": {
+                 "type": "stack_panel",
+                 "size": [28, 28],
+                 "offset": [148, 56],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "container_items",
+                 "controls": [{"item@mcrpg_kitchen.dish_phone": {"collection_index": 31}}]
+                }
+               },
+               {
+                "d13": {
+                 "type": "stack_panel",
+                 "size": [28, 28],
+                 "offset": [176, 56],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "container_items",
+                 "controls": [{"item@mcrpg_kitchen.dish_phone": {"collection_index": 32}}]
+                }
+               },
+               {
+                "d14": {
+                 "type": "stack_panel",
+                 "size": [28, 28],
+                 "offset": [8, 84],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "container_items",
+                 "controls": [{"item@mcrpg_kitchen.dish_phone": {"collection_index": 33}}]
+                }
+               },
+               {
+                "d15": {
+                 "type": "stack_panel",
+                 "size": [28, 28],
+                 "offset": [36, 84],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "container_items",
+                 "controls": [{"item@mcrpg_kitchen.dish_phone": {"collection_index": 34}}]
+                }
+               },
+               {
+                "d16": {
+                 "type": "stack_panel",
+                 "size": [28, 28],
+                 "offset": [64, 84],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "container_items",
+                 "controls": [{"item@mcrpg_kitchen.dish_phone": {"collection_index": 35}}]
+                }
+               },
+               {
+                "d17": {
+                 "type": "stack_panel",
+                 "size": [28, 28],
+                 "offset": [92, 84],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "container_items",
+                 "controls": [{"item@mcrpg_kitchen.dish_phone": {"collection_index": 36}}]
+                }
+               },
+               {
+                "d18": {
+                 "type": "stack_panel",
+                 "size": [28, 28],
+                 "offset": [120, 84],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "container_items",
+                 "controls": [{"item@mcrpg_kitchen.dish_phone": {"collection_index": 37}}]
+                }
+               },
+               {
+                "d19": {
+                 "type": "stack_panel",
+                 "size": [28, 28],
+                 "offset": [148, 84],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "container_items",
+                 "controls": [{"item@mcrpg_kitchen.dish_phone": {"collection_index": 38}}]
+                }
+               },
+               {
+                "d20": {
+                 "type": "stack_panel",
+                 "size": [28, 28],
+                 "offset": [176, 84],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "container_items",
+                 "controls": [{"item@mcrpg_kitchen.dish_phone": {"collection_index": 39}}]
+                }
+               },
+               {
+                "d21": {
+                 "type": "stack_panel",
+                 "size": [28, 28],
+                 "offset": [8, 112],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "container_items",
+                 "controls": [{"item@mcrpg_kitchen.dish_phone": {"collection_index": 40}}]
+                }
+               },
+               {
+                "d22": {
+                 "type": "stack_panel",
+                 "size": [28, 28],
+                 "offset": [36, 112],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "container_items",
+                 "controls": [{"item@mcrpg_kitchen.dish_phone": {"collection_index": 41}}]
+                }
+               },
+               {
+                "d23": {
+                 "type": "stack_panel",
+                 "size": [28, 28],
+                 "offset": [64, 112],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "container_items",
+                 "controls": [{"item@mcrpg_kitchen.dish_phone": {"collection_index": 42}}]
+                }
+               },
+               {
+                "d24": {
+                 "type": "stack_panel",
+                 "size": [28, 28],
+                 "offset": [92, 112],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "container_items",
+                 "controls": [{"item@mcrpg_kitchen.dish_phone": {"collection_index": 43}}]
+                }
+               },
+               {
+                "d25": {
+                 "type": "stack_panel",
+                 "size": [28, 28],
+                 "offset": [120, 112],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "container_items",
+                 "controls": [{"item@mcrpg_kitchen.dish_phone": {"collection_index": 44}}]
+                }
+               },
+               {
+                "d26": {
+                 "type": "stack_panel",
+                 "size": [28, 28],
+                 "offset": [148, 112],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "container_items",
+                 "controls": [{"item@mcrpg_kitchen.dish_phone": {"collection_index": 45}}]
+                }
+               },
+               {
+                "d27": {
+                 "type": "stack_panel",
+                 "size": [28, 28],
+                 "offset": [176, 112],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "container_items",
+                 "controls": [{"item@mcrpg_kitchen.dish_phone": {"collection_index": 46}}]
+                }
+               },
+               {
+                "prev": {
+                 "type": "stack_panel",
+                 "size": [28, 28],
+                 "offset": [8, 146],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "container_items",
+                 "controls": [{"item@mcrpg_kitchen.prev_phone": {"collection_index": 52}}]
+                }
+               },
+               {
+                "next": {
+                 "type": "stack_panel",
+                 "size": [28, 28],
+                 "offset": [176, 146],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "container_items",
+                 "controls": [{"item@mcrpg_kitchen.next_phone": {"collection_index": 53}}]
+                }
+               },
+               {
+                "page_no": {
+                 "type": "stack_panel",
+                 "size": ["100%", "100%"],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "container_items",
+                 "controls": [
+                  {
+                   "at": {
+                    "type": "panel",
+                    "size": ["100%", "100%"],
+                    "collection_index": 52,
+                    "controls": [
+                     {
+                      "text": {
+                       "type": "label",
+                       "text": "#hover_text",
+                       "size": [196, 10],
+                       "offset": [8, 156],
+                       "anchor_from": "top_left",
+                       "anchor_to": "top_left",
+                       "text_alignment": "center",
+                       "color": "$title_text_color",
+                       "localize": false,
+                       "layer": 2,
+                       "bindings": [{"binding_type": "collection_details", "binding_collection_name": "container_items"}, {"binding_type": "collection", "binding_collection_name": "container_items", "binding_name": "#hover_text"}]
+                      }
+                     }
+                    ]
+                   }
+                  }
+                 ]
+                }
+               }
+              ],
+              "bindings": [{"binding_type": "view", "source_control_name": "mcrpg_side_bag", "source_property_name": "(not #toggle_state)", "target_property_name": "#visible"}]
+             }
+            },
+            {
+             "page_bag": {
+              "type": "panel",
+              "size": ["100%", "100%"],
+              "controls": [
+               {"title": {"type": "label", "text": "container.inventory", "color": "$title_text_color", "size": [120, 10], "offset": [8, 10], "anchor_from": "top_left", "anchor_to": "top_left", "layer": 2}},
+               {
+                "grid": {
+                 "type": "grid",
+                 "size": [196, 112],
+                 "grid_dimensions": [7, 4],
+                 "maximum_grid_items": 27,
+                 "offset": [8, 28],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "inventory_items",
+                 "grid_item_template": "common.pocket_ui_container_item",
+                 "$item_collection_name": "inventory_items",
+                 "layer": 2
+                }
+               }
+              ],
+              "bindings": [{"binding_type": "view", "source_control_name": "mcrpg_side_bag", "source_property_name": "#toggle_state", "target_property_name": "#visible"}]
+             }
+            }
+           ]
+          }
+         },
+         {"fold": {"type": "panel", "size": [4, "100%"], "controls": [{"center_bg": {"type": "image", "texture": "textures/ui/recipe_back_panel", "size": [12, "100% - 4px"]}}]}},
+         {
+          "write": {
+           "type": "panel",
+           "size": ["50% - 31px", "100%"],
+           "layer": 3,
+           "controls": [
+            {"bg": {"type": "image", "texture": "textures/ui/background_panel", "size": ["100%", "100%"], "layer": 0, "offset": ["1px", 0]}},
+            {"title": {"type": "label", "text": "Scribing Desk", "color": "$pocket_title_text_color", "localize": false, "layer": 3, "anchor_from": "top_middle", "anchor_to": "top_middle", "offset": [0, 9]}},
+            {
+             "machine": {
+              "type": "panel",
+              "size": [170, 84],
+              "controls": [
+               {"cell0": {"type": "image", "texture": "textures/ui/cell_image", "size": [28, 28], "offset": [0, 0], "layer": 1, "anchor_from": "top_left", "anchor_to": "top_left"}},
+               {
+                "ghost0": {
+                 "type": "stack_panel",
+                 "size": [26, 26],
+                 "offset": [1, 1],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "container_items",
+                 "controls": [{"item@mcrpg_kitchen.ghost_phone": {"collection_index": 10}}]
+                }
+               },
+               {"veil0": {"type": "image", "texture": "textures/spell_ui/kitchen/veil", "size": [26, 26], "offset": [1, 1], "layer": 14, "anchor_from": "top_left", "anchor_to": "top_left"}},
+               {
+                "in0": {
+                 "type": "stack_panel",
+                 "size": [28, 28],
+                 "offset": [0, 0],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "container_items",
+                 "controls": [{"item@mcrpg_kitchen.slot_phone": {"collection_index": 0}}]
+                }
+               },
+               {"cell1": {"type": "image", "texture": "textures/ui/cell_image", "size": [28, 28], "offset": [28, 0], "layer": 1, "anchor_from": "top_left", "anchor_to": "top_left"}},
+               {
+                "ghost1": {
+                 "type": "stack_panel",
+                 "size": [26, 26],
+                 "offset": [29, 1],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "container_items",
+                 "controls": [{"item@mcrpg_kitchen.ghost_phone": {"collection_index": 11}}]
+                }
+               },
+               {"veil1": {"type": "image", "texture": "textures/spell_ui/kitchen/veil", "size": [26, 26], "offset": [29, 1], "layer": 14, "anchor_from": "top_left", "anchor_to": "top_left"}},
+               {
+                "in1": {
+                 "type": "stack_panel",
+                 "size": [28, 28],
+                 "offset": [28, 0],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "container_items",
+                 "controls": [{"item@mcrpg_kitchen.slot_phone": {"collection_index": 1}}]
+                }
+               },
+               {"cell2": {"type": "image", "texture": "textures/ui/cell_image", "size": [28, 28], "offset": [56, 0], "layer": 1, "anchor_from": "top_left", "anchor_to": "top_left"}},
+               {
+                "ghost2": {
+                 "type": "stack_panel",
+                 "size": [26, 26],
+                 "offset": [57, 1],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "container_items",
+                 "controls": [{"item@mcrpg_kitchen.ghost_phone": {"collection_index": 12}}]
+                }
+               },
+               {"veil2": {"type": "image", "texture": "textures/spell_ui/kitchen/veil", "size": [26, 26], "offset": [57, 1], "layer": 14, "anchor_from": "top_left", "anchor_to": "top_left"}},
+               {
+                "in2": {
+                 "type": "stack_panel",
+                 "size": [28, 28],
+                 "offset": [56, 0],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "container_items",
+                 "controls": [{"item@mcrpg_kitchen.slot_phone": {"collection_index": 2}}]
+                }
+               },
+               {"cell3": {"type": "image", "texture": "textures/ui/cell_image", "size": [28, 28], "offset": [0, 28], "layer": 1, "anchor_from": "top_left", "anchor_to": "top_left"}},
+               {
+                "ghost3": {
+                 "type": "stack_panel",
+                 "size": [26, 26],
+                 "offset": [1, 29],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "container_items",
+                 "controls": [{"item@mcrpg_kitchen.ghost_phone": {"collection_index": 13}}]
+                }
+               },
+               {"veil3": {"type": "image", "texture": "textures/spell_ui/kitchen/veil", "size": [26, 26], "offset": [1, 29], "layer": 14, "anchor_from": "top_left", "anchor_to": "top_left"}},
+               {
+                "in3": {
+                 "type": "stack_panel",
+                 "size": [28, 28],
+                 "offset": [0, 28],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "container_items",
+                 "controls": [{"item@mcrpg_kitchen.slot_phone": {"collection_index": 3}}]
+                }
+               },
+               {"cell4": {"type": "image", "texture": "textures/ui/cell_image", "size": [28, 28], "offset": [28, 28], "layer": 1, "anchor_from": "top_left", "anchor_to": "top_left"}},
+               {
+                "ghost4": {
+                 "type": "stack_panel",
+                 "size": [26, 26],
+                 "offset": [29, 29],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "container_items",
+                 "controls": [{"item@mcrpg_kitchen.ghost_phone": {"collection_index": 14}}]
+                }
+               },
+               {"veil4": {"type": "image", "texture": "textures/spell_ui/kitchen/veil", "size": [26, 26], "offset": [29, 29], "layer": 14, "anchor_from": "top_left", "anchor_to": "top_left"}},
+               {
+                "in4": {
+                 "type": "stack_panel",
+                 "size": [28, 28],
+                 "offset": [28, 28],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "container_items",
+                 "controls": [{"item@mcrpg_kitchen.slot_phone": {"collection_index": 4}}]
+                }
+               },
+               {"cell5": {"type": "image", "texture": "textures/ui/cell_image", "size": [28, 28], "offset": [56, 28], "layer": 1, "anchor_from": "top_left", "anchor_to": "top_left"}},
+               {
+                "ghost5": {
+                 "type": "stack_panel",
+                 "size": [26, 26],
+                 "offset": [57, 29],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "container_items",
+                 "controls": [{"item@mcrpg_kitchen.ghost_phone": {"collection_index": 15}}]
+                }
+               },
+               {"veil5": {"type": "image", "texture": "textures/spell_ui/kitchen/veil", "size": [26, 26], "offset": [57, 29], "layer": 14, "anchor_from": "top_left", "anchor_to": "top_left"}},
+               {
+                "in5": {
+                 "type": "stack_panel",
+                 "size": [28, 28],
+                 "offset": [56, 28],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "container_items",
+                 "controls": [{"item@mcrpg_kitchen.slot_phone": {"collection_index": 5}}]
+                }
+               },
+               {"cell6": {"type": "image", "texture": "textures/ui/cell_image", "size": [28, 28], "offset": [0, 56], "layer": 1, "anchor_from": "top_left", "anchor_to": "top_left"}},
+               {
+                "ghost6": {
+                 "type": "stack_panel",
+                 "size": [26, 26],
+                 "offset": [1, 57],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "container_items",
+                 "controls": [{"item@mcrpg_kitchen.ghost_phone": {"collection_index": 16}}]
+                }
+               },
+               {"veil6": {"type": "image", "texture": "textures/spell_ui/kitchen/veil", "size": [26, 26], "offset": [1, 57], "layer": 14, "anchor_from": "top_left", "anchor_to": "top_left"}},
+               {
+                "in6": {
+                 "type": "stack_panel",
+                 "size": [28, 28],
+                 "offset": [0, 56],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "container_items",
+                 "controls": [{"item@mcrpg_kitchen.slot_phone": {"collection_index": 6}}]
+                }
+               },
+               {"cell7": {"type": "image", "texture": "textures/ui/cell_image", "size": [28, 28], "offset": [28, 56], "layer": 1, "anchor_from": "top_left", "anchor_to": "top_left"}},
+               {
+                "ghost7": {
+                 "type": "stack_panel",
+                 "size": [26, 26],
+                 "offset": [29, 57],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "container_items",
+                 "controls": [{"item@mcrpg_kitchen.ghost_phone": {"collection_index": 17}}]
+                }
+               },
+               {"veil7": {"type": "image", "texture": "textures/spell_ui/kitchen/veil", "size": [26, 26], "offset": [29, 57], "layer": 14, "anchor_from": "top_left", "anchor_to": "top_left"}},
+               {
+                "in7": {
+                 "type": "stack_panel",
+                 "size": [28, 28],
+                 "offset": [28, 56],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "container_items",
+                 "controls": [{"item@mcrpg_kitchen.slot_phone": {"collection_index": 7}}]
+                }
+               },
+               {"cell8": {"type": "image", "texture": "textures/ui/cell_image", "size": [28, 28], "offset": [56, 56], "layer": 1, "anchor_from": "top_left", "anchor_to": "top_left"}},
+               {
+                "ghost8": {
+                 "type": "stack_panel",
+                 "size": [26, 26],
+                 "offset": [57, 57],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "container_items",
+                 "controls": [{"item@mcrpg_kitchen.ghost_phone": {"collection_index": 18}}]
+                }
+               },
+               {"veil8": {"type": "image", "texture": "textures/spell_ui/kitchen/veil", "size": [26, 26], "offset": [57, 57], "layer": 14, "anchor_from": "top_left", "anchor_to": "top_left"}},
+               {
+                "in8": {
+                 "type": "stack_panel",
+                 "size": [28, 28],
+                 "offset": [56, 56],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "container_items",
+                 "controls": [{"item@mcrpg_kitchen.slot_phone": {"collection_index": 8}}]
+                }
+               },
+               {"cell_out": {"type": "image", "texture": "textures/ui/cell_image", "size": [32, 32], "offset": [138, 26], "layer": 1, "anchor_from": "top_left", "anchor_to": "top_left"}},
+               {
+                "ghost_out": {
+                 "type": "stack_panel",
+                 "size": [26, 26],
+                 "offset": [141, 29],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "container_items",
+                 "controls": [{"item@mcrpg_kitchen.ghost_phone": {"collection_index": 48}}]
+                }
+               },
+               {"veil_out": {"type": "image", "texture": "textures/spell_ui/kitchen/veil", "size": [30, 30], "offset": [139, 27], "layer": 14, "anchor_from": "top_left", "anchor_to": "top_left"}},
+               {
+                "out": {
+                 "type": "stack_panel",
+                 "size": [32, 32],
+                 "offset": [138, 26],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "container_items",
+                 "controls": [{"item@mcrpg_kitchen.result_phone": {"collection_index": 9}}]
+                }
+               },
+               {"arrow": {"type": "image", "texture": "textures/ui/arrow_large", "size": [22, 15], "offset": [100, 35], "layer": 1, "anchor_from": "top_left", "anchor_to": "top_left"}},
+               {
+                "words": {
+                 "type": "stack_panel",
+                 "size": ["100%", "100%"],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "container_items",
+                 "controls": [
+                  {
+                   "at": {
+                    "type": "panel",
+                    "size": ["100%", "100%"],
+                    "collection_index": 47,
+                    "controls": [
+                     {
+                      "text": {
+                       "type": "label",
+                       "text": "#hover_text",
+                       "size": [170, 10],
+                       "offset": [0, 90],
+                       "anchor_from": "top_left",
+                       "anchor_to": "top_left",
+                       "text_alignment": "center",
+                       "color": "$title_text_color",
+                       "localize": false,
+                       "layer": 2,
+                       "bindings": [{"binding_type": "collection_details", "binding_collection_name": "container_items"}, {"binding_type": "collection", "binding_collection_name": "container_items", "binding_name": "#hover_text"}]
+                      }
+                     }
+                    ]
+                   }
+                  }
+                 ]
+                }
+               }
+              ],
+              "offset": [0, 4],
+              "layer": 2
+             }
+            }
+           ]
+          }
+         },
+         {
+          "right_tabs": {
+           "type": "panel",
+           "size": [31, "100%"],
+           "controls": [
+            {
+             "close": {
+              "type": "image",
+              "texture": "textures/ui/TabRightBackTopMost",
+              "size": ["100% + 4px", 29],
+              "anchor_from": "top_right",
+              "anchor_to": "top_right",
+              "controls": [{"close_button@common.light_close_button": {"anchor_from": "center", "anchor_to": "center", "offset": [0, 0], "layer": 2}}]
+             }
+            }
+           ],
+           "layer": 2
+          }
+         }
+        ]
+       }
+      },
+      {"hotbar_section_panel@common.drop_item_panel": {"size": ["100%", "100%c"], "controls": [{"hotbar@common.pocket_hotbar_panel": {"anchor_from": "center", "anchor_to": "center", "layer": 2}}]}}
+     ]
+    }
+   },
+   {"selected_item_details_factory@common.selected_item_details_factory": {"$offset": [0, "-37px"]}},
+   {"item_lock_notification_factory@common.item_lock_notification_factory": {"$offset": [0, "85%"]}},
+   {"gamepad_cursor@common.gamepad_cursor_button": {}},
+   {"flying_item_renderer@common.flying_item_renderer": {"layer": 45}}
+  ]
+ }
+}

@@ -1,0 +1,37 @@
+// Records the custom screens' form data (title, body, buttons) for render_jsonui.py: the Arcane Table's first screen,
+// a wand's page, its Right-click editor, the Grimoire and the class screen. Usage: sh run_node.sh rec_forms.mjs out.json
+import { ItemStack } from "@minecraft/server";
+import { shown } from "@minecraft/server-ui";
+import { writeFileSync } from "fs";
+import { world, player } from "./sim.mjs";
+const C = await import("./s/engine/classes.js");
+const G = await import("./s/engine/gear.js");
+const B = (await import("./s/engine/book_screen.js")).__test;
+const CS = (await import("./s/engine/class_screen.js")).__test;
+const dim = world([]); const p = player(dim); p.typeId = "minecraft:player";
+const props = {}; p.getDynamicProperty = (k) => props[k]; p.setDynamicProperty = (k, v) => { props[k] = v; };
+p.isValid = true; p.name = "John"; p.getRotation = () => ({ x: 0, y: 0 });
+const inv = Array(36).fill(undefined);
+const container = { size: 36, getItem: (i) => inv[i]?.clone(), setItem: (i, s) => { inv[i] = s?.clone(); }, addItem: (s) => { inv[inv.findIndex((x) => !x)] = s.clone(); } };
+const eq = { Head: new ItemStack("minecraft:iron_helmet") };
+const equippable = { getEquipment: (s) => (s === "Mainhand" ? inv[0]?.clone() : eq[s]?.clone()), setEquipment: (s, it) => { if (s === "Mainhand") inv[0] = it?.clone(); else eq[s] = it?.clone(); return true; } };
+p.selectedSlotIndex = 0;
+p.getComponent = (n) => (n === "minecraft:inventory" ? { container } : n === "minecraft:equippable" ? equippable : n === "minecraft:health" ? { currentValue: 20, effectiveMax: 20 } : undefined);
+inv[0] = new ItemStack("mcrpg:wand");
+for (const id of ["firebolt", "frost_nova", "blink", "empower", "widen", "fire_seal"]) container.addItem(new ItemStack("mcrpg:" + id, 1));
+C.setClass(p, "mage");
+const g = G.gearAt(p, "hand"); g.data.binds.use = ["arcane_bolt", "firebolt", null, null]; g.data.binds.hold[0] = "meteor"; g.data.seals[0] = "fire_seal";
+G.saveGear(p, { part: "hand", typeId: "mcrpg:wand" }, g.data);
+const forms = [];
+const keep = (r) => forms.push({ t: r.form.t, bd: r.form.bd, b: r.form.b, on: [] });
+inv[0] = new ItemStack("mcrpg:staff_archmage");
+const g8 = G.gearAt(p, "hand"); g8.data.binds.use = ["arcane_bolt", "firebolt", "frost_nova", null, null, null, null, null];
+G.saveGear(p, { part: "hand", typeId: "mcrpg:staff_archmage" }, g8.data);
+const s8 = B.newState("table"); s8.ref = { part: "hand", id: G.gearAt(p, "hand").id, typeId: "mcrpg:staff_archmage" }; s8.focus = { key: "s:2" };
+keep(B.renderWeapon(p, G.gearAt(p, "hand"), s8));
+s8.view = "seals"; keep(B.renderWeapon(p, G.gearAt(p, "hand"), s8));
+C.setClass(p, "fighter"); inv[0] = new ItemStack("minecraft:diamond_sword");
+const s6 = B.newState("table"); s6.ref = { part: "hand", id: G.gearAt(p, "hand").id, typeId: "minecraft:diamond_sword" };
+keep(B.renderWeapon(p, G.gearAt(p, "hand"), s6));
+writeFileSync(process.argv[2], JSON.stringify(forms, null, 1));
+console.log("forms:", forms.length);

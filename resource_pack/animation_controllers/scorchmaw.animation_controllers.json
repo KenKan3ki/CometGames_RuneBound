@@ -1,0 +1,106 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.mcrpg_scorchmaw.attack": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "slamming": "query.is_delayed_attacking"
+            }
+          ],
+          "blend_transition": 0.05
+        },
+        "slamming": {
+          "animations": [
+            "slam"
+          ],
+          "transitions": [
+            {
+              "default": "query.all_animations_finished"
+            }
+          ],
+          "blend_transition": 0.1
+        }
+      }
+    },
+    "controller.animation.mcrpg_scorchmaw.roar": {
+      "initial_state": "calm",
+      "states": {
+        "calm": {
+          "transitions": [
+            {
+              "roaring": "query.has_target"
+            }
+          ],
+          "blend_transition": 0.05
+        },
+        "roaring": {
+          "animations": [
+            {
+              "roar": "1.0 - variable.ease"
+            }
+          ],
+          "blend_transition": 0.25,
+          "transitions": [
+            {
+              "hunting": "query.all_animations_finished || query.is_delayed_attacking"
+            }
+          ]
+        },
+        "hunting": {
+          "transitions": [
+            {
+              "calm": "!query.has_target"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.mcrpg_scorchmaw.smoke": {
+      "initial_state": "calm",
+      "states": {
+        "calm": {
+          "animations": [
+            "smoke_calm"
+          ],
+          "transitions": [
+            {
+              "hot": "query.is_charged"
+            }
+          ]
+        },
+        "hot": {
+          "animations": [
+            "smoke_hot"
+          ],
+          "transitions": [
+            {
+              "fired": "variable.thrust > 0.0"
+            },
+            {
+              "calm": "!query.is_charged"
+            }
+          ]
+        },
+        "fired": {
+          "animations": [
+            "smoke_calm"
+          ],
+          "particle_effects": [
+            {
+              "effect": "sparks",
+              "locator": "mouth"
+            }
+          ],
+          "transitions": [
+            {
+              "calm": "variable.kick <= 0.0"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

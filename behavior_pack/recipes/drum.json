@@ -1,0 +1,31 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "mcrpg:recipe_drum"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "item": "minecraft:leather"
+      },
+      {
+        "item": "minecraft:leather"
+      },
+      {
+        "tag": "minecraft:logs"
+      },
+      {
+        "item": "minecraft:string"
+      },
+      {
+        "item": "minecraft:red_dye"
+      }
+    ],
+    "result": {
+      "item": "mcrpg:drum"
+    }
+  }
+}

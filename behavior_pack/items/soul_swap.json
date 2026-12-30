@@ -1,0 +1,23 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "mcrpg:soul_swap",
+      "menu_category": {
+        "category": "items",
+        "group": "mcrpg:itemGroup.name.scrolls_necromancer"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "mcrpg_soul_swap"
+        }
+      },
+      "minecraft:display_name": {
+        "value": "Soul Swap Scroll"
+      },
+      "minecraft:max_stack_size": 16
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "format_version": "1.21.130",
+  "minecraft:item": {
+    "description": {
+      "identifier": "mcrpg:hoglin_barbecue",
+      "menu_category": {
+        "category": "equipment",
+        "group": "minecraft:itemGroup.name.cookedFood"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "mcrpg_hoglin_barbecue"
+        }
+      },
+      "minecraft:display_name": {
+        "value": "Hoglin Barbecue"
+      },
+      "minecraft:max_stack_size": 16,
+      "minecraft:food": {
+        "nutrition": 19,
+        "saturation_modifier": 0.9,
+        "can_always_eat": true
+      },
+      "minecraft:use_animation": "eat",
+      "minecraft:use_modifiers": {
+        "use_duration": 1.6,
+        "movement_modifier": 0.35
+      },
+      "minecraft:tags": {
+        "tags": [
+          "minecraft:is_food"
+        ]
+      }
+    }
+  }
+}

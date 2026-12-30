@@ -1,0 +1,28 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "mcrpg:rune_bolt",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "default": "textures/entity/rune_bolt"
+   },
+   "geometry": {
+    "default": "geometry.mcrpg.rune_bolt"
+   },
+   "scripts": {
+    "animate": [
+     "fly"
+    ]
+   },
+   "animations": {
+    "fly": "animation.mcrpg.rune_bolt.fly"
+   },
+   "render_controllers": [
+    "controller.render.default"
+   ]
+  }
+ }
+}

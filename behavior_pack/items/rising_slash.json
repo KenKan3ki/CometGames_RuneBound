@@ -1,0 +1,23 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "mcrpg:rising_slash",
+      "menu_category": {
+        "category": "items",
+        "group": "mcrpg:itemGroup.name.scrolls_fighter"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "mcrpg_rising_slash"
+        }
+      },
+      "minecraft:display_name": {
+        "value": "Rising Slash Scroll"
+      },
+      "minecraft:max_stack_size": 16
+    }
+  }
+}

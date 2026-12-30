@@ -1,0 +1,33 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "mcrpg:recipe_quartz_axe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "QQ",
+      "QS",
+      " S"
+    ],
+    "key": {
+      "Q": {
+        "item": "minecraft:quartz"
+      },
+      "S": {
+        "item": "minecraft:stick"
+      }
+    },
+    "unlock": [
+      {
+        "item": "minecraft:quartz"
+      }
+    ],
+    "result": {
+      "item": "mcrpg:quartz_axe",
+      "count": 1
+    }
+  }
+}

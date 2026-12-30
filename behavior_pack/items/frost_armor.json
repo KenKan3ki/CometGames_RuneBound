@@ -1,0 +1,23 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "mcrpg:frost_armor",
+      "menu_category": {
+        "category": "items",
+        "group": "mcrpg:itemGroup.name.scrolls_mage"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "mcrpg_frost_armor"
+        }
+      },
+      "minecraft:display_name": {
+        "value": "Frost Armor Scroll"
+      },
+      "minecraft:max_stack_size": 16
+    }
+  }
+}

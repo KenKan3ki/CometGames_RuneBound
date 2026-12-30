@@ -1,0 +1,30 @@
+{
+ "format_version": "1.8.0",
+ "render_controllers": {
+  "controller.render.mcrpg.thorn_guardian": {
+   "geometry": "Geometry.default",
+   "materials": [
+    {
+     "*": "Material.default"
+    }
+   ],
+   "textures": [
+    "Texture.default"
+   ],
+   "part_visibility": [
+    {
+     "*": true
+    },
+    {
+     "briar_a": "variable.club < 0.5 && variable.slam > 0.5 && variable.slam < 1.28"
+    },
+    {
+     "briar_b": "variable.club < 0.5 && variable.slam > 0.5 && variable.slam < 1.28"
+    },
+    {
+     "briar_c": "variable.club < 0.5 && variable.slam > 0.5 && variable.slam < 1.28"
+    }
+   ]
+  }
+ }
+}

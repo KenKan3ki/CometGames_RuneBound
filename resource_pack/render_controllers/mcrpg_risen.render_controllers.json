@@ -1,0 +1,75 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.mcrpg.risen": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "overlay_color": {
+        "r": "0.35",
+        "g": "0.85",
+        "b": "0.85",
+        "a": "0.32"
+      }
+    },
+    "controller.render.mcrpg.risen_clothes": {
+      "geometry": "Geometry.overlay",
+      "materials": [
+        {
+          "*": "Material.overlay"
+        }
+      ],
+      "textures": [
+        "Texture.overlay"
+      ],
+      "overlay_color": {
+        "r": "0.35",
+        "g": "0.85",
+        "b": "0.85",
+        "a": "0.32"
+      },
+      "rebuild_animation_matrices": true
+    },
+    "controller.render.mcrpg.risen_robe": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.masked"
+        }
+      ],
+      "textures": [
+        "Texture.biome",
+        "Texture.job"
+      ],
+      "overlay_color": {
+        "r": "0.35",
+        "g": "0.85",
+        "b": "0.85",
+        "a": "0.32"
+      }
+    },
+    "controller.render.mcrpg.risen_creeper": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "overlay_color": {
+        "r": "(variable.flash == 0.0 || query.swelling_dir < 0.0) ? 0.35 : 1.0",
+        "g": "(variable.flash == 0.0 || query.swelling_dir < 0.0) ? 0.85 : 1.0",
+        "b": "(variable.flash == 0.0 || query.swelling_dir < 0.0) ? 0.85 : 1.0",
+        "a": "(variable.flash == 0.0 || query.swelling_dir < 0.0) ? 0.32 : 0.5"
+      }
+    }
+  }
+}

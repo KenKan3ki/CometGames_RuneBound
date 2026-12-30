@@ -1,0 +1,203 @@
+{
+  "resource_pack_name": "mcrpg",
+  "texture_name": "atlas.terrain",
+  "padding": 8,
+  "num_mip_levels": 4,
+  "texture_data": {
+    "mcrpg_arcane_table_top": {
+      "textures": "textures/blocks/mcrpg_arcane_table_top"
+    },
+    "mcrpg_arcane_table_side": {
+      "textures": "textures/blocks/mcrpg_arcane_table_side"
+    },
+    "mcrpg_arcane_table_bottom": {
+      "textures": "textures/blocks/mcrpg_arcane_table_bottom"
+    },
+    "mcrpg_class_table_top": {
+      "textures": "textures/blocks/mcrpg_class_table_top"
+    },
+    "mcrpg_class_table_side": {
+      "textures": "textures/blocks/mcrpg_class_table_side"
+    },
+    "mcrpg_class_table_bottom": {
+      "textures": "textures/blocks/mcrpg_class_table_bottom"
+    },
+    "mcrpg_butcher_table_top": {
+      "textures": "textures/blocks/mcrpg_butcher_table_top"
+    },
+    "mcrpg_butcher_table_side": {
+      "textures": "textures/blocks/mcrpg_butcher_table_side"
+    },
+    "mcrpg_butcher_table_bottom": {
+      "textures": "textures/blocks/mcrpg_butcher_table_bottom"
+    },
+    "mcrpg_cow_carcass_on_table": {
+      "textures": "textures/items/mcrpg_cow_carcass"
+    },
+    "mcrpg_pig_carcass_on_table": {
+      "textures": "textures/items/mcrpg_pig_carcass"
+    },
+    "mcrpg_sheep_carcass_on_table": {
+      "textures": "textures/items/mcrpg_sheep_carcass"
+    },
+    "mcrpg_goat_carcass_on_table": {
+      "textures": "textures/items/mcrpg_goat_carcass"
+    },
+    "mcrpg_chicken_on_table": {
+      "textures": "textures/items/chicken_raw"
+    },
+    "mcrpg_rabbit_on_table": {
+      "textures": "textures/items/rabbit_raw"
+    },
+    "mcrpg_cod_on_table": {
+      "textures": "textures/items/fish_raw"
+    },
+    "mcrpg_salmon_on_table": {
+      "textures": "textures/items/fish_salmon_raw"
+    },
+    "mcrpg_tropical_fish_on_table": {
+      "textures": "textures/items/fish_clownfish_raw"
+    },
+    "mcrpg_tomato_stage_0": {
+      "textures": "textures/blocks/mcrpg_tomato_stage_0"
+    },
+    "mcrpg_tomato_stage_1": {
+      "textures": "textures/blocks/mcrpg_tomato_stage_1"
+    },
+    "mcrpg_tomato_stage_2": {
+      "textures": "textures/blocks/mcrpg_tomato_stage_2"
+    },
+    "mcrpg_tomato_stage_3": {
+      "textures": "textures/blocks/mcrpg_tomato_stage_3"
+    },
+    "mcrpg_lettuce_stage_0": {
+      "textures": "textures/blocks/mcrpg_lettuce_stage_0"
+    },
+    "mcrpg_lettuce_stage_1": {
+      "textures": "textures/blocks/mcrpg_lettuce_stage_1"
+    },
+    "mcrpg_lettuce_stage_2": {
+      "textures": "textures/blocks/mcrpg_lettuce_stage_2"
+    },
+    "mcrpg_lettuce_stage_3": {
+      "textures": "textures/blocks/mcrpg_lettuce_stage_3"
+    },
+    "mcrpg_onion_stage_0": {
+      "textures": "textures/blocks/mcrpg_onion_stage_0"
+    },
+    "mcrpg_onion_stage_1": {
+      "textures": "textures/blocks/mcrpg_onion_stage_1"
+    },
+    "mcrpg_onion_stage_2": {
+      "textures": "textures/blocks/mcrpg_onion_stage_2"
+    },
+    "mcrpg_onion_stage_3": {
+      "textures": "textures/blocks/mcrpg_onion_stage_3"
+    },
+    "mcrpg_corn_stage_0": {
+      "textures": "textures/blocks/mcrpg_corn_stage_0"
+    },
+    "mcrpg_corn_stage_1": {
+      "textures": "textures/blocks/mcrpg_corn_stage_1"
+    },
+    "mcrpg_corn_stage_2": {
+      "textures": "textures/blocks/mcrpg_corn_stage_2"
+    },
+    "mcrpg_corn_stage_3": {
+      "textures": "textures/blocks/mcrpg_corn_stage_3"
+    },
+    "mcrpg_chili_stage_0": {
+      "textures": "textures/blocks/mcrpg_chili_stage_0"
+    },
+    "mcrpg_chili_stage_1": {
+      "textures": "textures/blocks/mcrpg_chili_stage_1"
+    },
+    "mcrpg_chili_stage_2": {
+      "textures": "textures/blocks/mcrpg_chili_stage_2"
+    },
+    "mcrpg_chili_stage_3": {
+      "textures": "textures/blocks/mcrpg_chili_stage_3"
+    },
+    "mcrpg_rice_stage_0": {
+      "textures": "textures/blocks/mcrpg_rice_stage_0"
+    },
+    "mcrpg_rice_stage_1": {
+      "textures": "textures/blocks/mcrpg_rice_stage_1"
+    },
+    "mcrpg_rice_stage_2": {
+      "textures": "textures/blocks/mcrpg_rice_stage_2"
+    },
+    "mcrpg_rice_stage_3": {
+      "textures": "textures/blocks/mcrpg_rice_stage_3"
+    },
+    "mcrpg_strawberry_stage_0": {
+      "textures": "textures/blocks/mcrpg_strawberry_stage_0"
+    },
+    "mcrpg_strawberry_stage_1": {
+      "textures": "textures/blocks/mcrpg_strawberry_stage_1"
+    },
+    "mcrpg_strawberry_stage_2": {
+      "textures": "textures/blocks/mcrpg_strawberry_stage_2"
+    },
+    "mcrpg_strawberry_stage_3": {
+      "textures": "textures/blocks/mcrpg_strawberry_stage_3"
+    },
+    "mcrpg_scribing_desk_top": {
+      "textures": "textures/blocks/mcrpg_scribing_desk_top"
+    },
+    "mcrpg_scribing_desk_side": {
+      "textures": "textures/blocks/mcrpg_scribing_desk_side"
+    },
+    "mcrpg_scribing_desk_bottom": {
+      "textures": "textures/blocks/mcrpg_scribing_desk_bottom"
+    },
+    "mcrpg_kitchen_counter_top": {
+      "textures": "textures/blocks/mcrpg_kitchen_counter_top"
+    },
+    "mcrpg_kitchen_counter_side": {
+      "textures": "textures/blocks/mcrpg_kitchen_counter_side"
+    },
+    "mcrpg_kitchen_counter_bottom": {
+      "textures": "textures/blocks/mcrpg_kitchen_counter_bottom"
+    },
+    "mcrpg_horse_carcass_on_table": {
+      "textures": "textures/items/mcrpg_horse_carcass"
+    },
+    "mcrpg_donkey_carcass_on_table": {
+      "textures": "textures/items/mcrpg_donkey_carcass"
+    },
+    "mcrpg_mule_carcass_on_table": {
+      "textures": "textures/items/mcrpg_mule_carcass"
+    },
+    "mcrpg_camel_carcass_on_table": {
+      "textures": "textures/items/mcrpg_camel_carcass"
+    },
+    "mcrpg_llama_carcass_on_table": {
+      "textures": "textures/items/mcrpg_llama_carcass"
+    },
+    "mcrpg_hoglin_carcass_on_table": {
+      "textures": "textures/items/mcrpg_hoglin_carcass"
+    },
+    "mcrpg_polar_bear_carcass_on_table": {
+      "textures": "textures/items/mcrpg_polar_bear_carcass"
+    },
+    "mcrpg_turtle_carcass_on_table": {
+      "textures": "textures/items/mcrpg_turtle_carcass"
+    },
+    "mcrpg_armadillo_carcass_on_table": {
+      "textures": "textures/items/mcrpg_armadillo_carcass"
+    },
+    "mcrpg_sniffer_carcass_on_table": {
+      "textures": "textures/items/mcrpg_sniffer_carcass"
+    },
+    "mcrpg_strider_carcass_on_table": {
+      "textures": "textures/items/mcrpg_strider_carcass"
+    },
+    "mcrpg_squid_carcass_on_table": {
+      "textures": "textures/items/mcrpg_squid_carcass"
+    },
+    "mcrpg_dunelatch_carcass_on_table": {
+      "textures": "textures/items/mcrpg_dunelatch_carcass"
+    }
+  }
+}

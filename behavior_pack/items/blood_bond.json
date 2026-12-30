@@ -1,0 +1,23 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "mcrpg:blood_bond",
+      "menu_category": {
+        "category": "items",
+        "group": "mcrpg:itemGroup.name.scrolls_summoner"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "mcrpg_blood_bond"
+        }
+      },
+      "minecraft:display_name": {
+        "value": "Blood Bond Scroll"
+      },
+      "minecraft:max_stack_size": 16
+    }
+  }
+}

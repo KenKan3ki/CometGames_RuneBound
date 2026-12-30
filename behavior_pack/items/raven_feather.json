@@ -1,0 +1,27 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "mcrpg:raven_feather",
+      "menu_category": {
+        "category": "items",
+        "group": "mcrpg:itemGroup.name.relics"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "mcrpg_raven_feather"
+        }
+      },
+      "minecraft:display_name": {
+        "value": "Raven Feather"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:cooldown": {
+        "category": "mcrpg_raven_feather",
+        "duration": 45
+      }
+    }
+  }
+}

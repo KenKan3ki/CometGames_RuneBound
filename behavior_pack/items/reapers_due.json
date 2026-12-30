@@ -1,0 +1,23 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "mcrpg:reapers_due",
+      "menu_category": {
+        "category": "items",
+        "group": "mcrpg:itemGroup.name.scrolls_necromancer"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "mcrpg_reapers_due"
+        }
+      },
+      "minecraft:display_name": {
+        "value": "Reaper's Due Scroll"
+      },
+      "minecraft:max_stack_size": 16
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "mcrpg:ember_brand",
+      "menu_category": {
+        "category": "equipment",
+        "group": "mcrpg:itemGroup.name.relic_weapons"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "mcrpg_ember_brand"
+        }
+      },
+      "minecraft:display_name": {
+        "value": "Ember Brand"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:damage": 8,
+      "minecraft:durability": {
+        "max_durability": 750
+      },
+      "minecraft:hand_equipped": true,
+      "minecraft:enchantable": {
+        "slot": "sword",
+        "value": 15
+      },
+      "minecraft:can_destroy_in_creative": false,
+      "minecraft:repairable": {
+        "repair_items": [
+          {
+            "items": [
+              "minecraft:blaze_rod"
+            ],
+            "repair_amount": "query.max_durability * 0.25"
+          }
+        ]
+      },
+      "minecraft:tags": {
+        "tags": [
+          "minecraft:is_sword"
+        ]
+      }
+    }
+  }
+}

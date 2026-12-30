@@ -1,0 +1,33 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "mcrpg:fireball",
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "textures": {
+        "f0": "textures/entity/fireball/fireball_0",
+        "f1": "textures/entity/fireball/fireball_1",
+        "f2": "textures/entity/fireball/fireball_2",
+        "f3": "textures/entity/fireball/fireball_3"
+      },
+      "geometry": {
+        "default": "geometry.mcrpg_fireball"
+      },
+      "animations": {
+        "fly": "animation.mcrpg_fireball.fly",
+        "aim": "animation.mcrpg_fireball.aim"
+      },
+      "scripts": {
+        "animate": [
+          "aim",
+          "fly"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.mcrpg_fireball"
+      ]
+    }
+  }
+}

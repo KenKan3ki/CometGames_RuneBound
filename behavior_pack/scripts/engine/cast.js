@@ -1,0 +1,298 @@
+// Runs a gear trigger's chain: modifiers -> spells -> flow runes, in order.
+// Runebound: a chain spends the active class's resource (mana for the Mage, actions for the Fighter...), only a
+// class's own weapon casts its skills, and looking up steeply keeps right-click free for imbue seals.
+import { EntityDamageCause, EquipmentSlot, system } from "@minecraft/server";
+import { BOW_ACTIONS, CROSSBOW_ACTIONS, CAST_PAUSE, HAND_ACTIONS, HOLD_ACTION, LOOK_UP_RESERVED, OVERCHARGE_HP_PER_10_MANA, TOOLS, heldCostMult, toolOf, weaponKind } from "./config.js";
+import { CLASS, classOf, getRes, inFrenzy, levelOf, resMax, resOf, setRes, unitName, weaponClassOf } from "./classes.js";
+import { imbuedElement } from "./imbue.js";
+import { get, variantOf } from "./registry.js";
+import { equippedGear, sealsOf } from "./gear.js";
+import { getMana, maxMana, sealProduct, setMana } from "./mana.js";
+import { chainPrice, runHook, runeFits } from "./runes.js";
+import * as FX from "./fx.js";
+import { makeCtx } from "./api.js";
+import { notify, warn } from "./notify.js";
+import { isHeld } from "./sleep.js";
+import { st } from "./state.js";
+import { runSeals } from "./seal_hooks.js";
+import { ULTIMATES, castUltimate, ultReady } from "./ultimate.js";
+import * as V from "./vec.js";
+
+/** @param {import("@minecraft/server").Player} player */
+const mainhand = (player) => player.getComponent("minecraft:equippable")?.getEquipment(EquipmentSlot.Mainhand);
+
+/** Fighter: a technique paid for within this many ticks of the last one costs 1 less (never below 1). */
+export const TECH_CHAIN = 30;
+const HANDS = [...HAND_ACTIONS, HOLD_ACTION, ...BOW_ACTIONS, ...CROSSBOW_ACTIONS];
+/** Hand triggers a player presses on purpose (so a refusal is worth a message); hit_mob fires on every swing. */
+/** 0.22.1: these go off on the tick of a normal hit, when the game already protects the mob: their damage must count anyway (hits.js). */
+const ON_HIT = new Set(["hit_mob", "arrow_hit"]);
+const PRESSED = new Set(["use", "use_sneak", "hold", "draw", "draw_sneak", "bolt"]);
+
+/** Why a spell can't run right now (or undefined if it can). Spells have no cooldowns: the resource is the limit.
+ *  A reason starting with "~" is quiet: nothing is shown (a Finisher waiting for its third hit, say). */
+function blocked(def, ctx) {
+  if (def.cls && def.cls !== ctx.cls) return `${def.name} is a ${CLASS[def.cls]?.name ?? def.cls} skill`;
+  if (def.level > 1 && levelOf(ctx.player, def.cls) < def.level) return `${def.name} needs ${CLASS[def.cls]?.name ?? ""} level ${def.level}`;
+  if (def.only && def.only !== ctx.tool) return `${def.name} needs a ${TOOLS[def.only].name.toLowerCase()}`;
+  return def.canCast?.(ctx);
+}
+
+/** Is the player looking up steeply (reserved for imbue seals)? */
+function lookingUp(player) {
+  try { return player.getRotation().x <= -LOOK_UP_RESERVED; } catch { return false; }
+}
+
+/**
+ * Called by the action detectors. Hand actions cast what the held item has bound; armor actions cast
+ * what each worn piece has bound to that trigger (every piece that has something). Returns true if
+ * anything was bound to the action.
+ * @param {import("@minecraft/server").Player} player
+ * @param {string} action one of config ACTIONS ids
+ * @param {{ again?: boolean, event?: any }} [how] again: a repeat while the button is held; it never pays with health.
+ *   event: what set it off, for the skill (skill_kit.js): the mob you hit, who hurt you, how far you fell, what you killed
+ */
+export function castAction(player, action, { again = false, event } = {}) {
+  const gear = equippedGear(player);
+  const isHand = HANDS.some((a) => a.id === action);
+  const pressed = PRESSED.has(action);
+  if (pressed && lookingUp(player)) return false;   // look up + right-click is the imbue seal's (phase 4)
+  let sources = gear.filter((g) => (g.part === "hand") === isHand && (g.data.binds[action] ?? []).some(Boolean));
+  if (!sources.length) return false;
+  const held = mainhand(player);
+  const cls = classOf(player);
+  if (!cls) { if (pressed) warn(player, "§ePick a class first: use a Class Table."); return true; }
+  if (isHand) {
+    const wcls = weaponClassOf(held?.typeId);
+    if (wcls !== cls) {
+      if (pressed) warn(player, `§eThis ${CLASS[wcls]?.weaponName ?? "item"} holds ${CLASS[wcls]?.name ?? "other"} skills. You're a ${CLASS[cls].name}: swap at a Class Table.`, 60);
+      return true;
+    }
+  }
+  const seals = sealsOf(gear);
+  const now = system.currentTick, s = st(player);
+  // A short pause between hand casts (shorter with Haste), so mashing can't outrun the spells' effects.
+  // Armor triggers have their own cooldowns (events/), and one trigger can fire several armor pieces together.
+  if (isHand && isHeld(player)) { if (pressed) warn(player, "§7You're stunned"); return true; }   // 0.42.0: by another player's skill
+  if (isHand) {
+    const pause = Math.round(CAST_PAUSE * sealProduct(seals, "castPauseMult"));
+    if (now - s.lastCast < pause) return true;
+  }
+  for (const g of sources) castSteps(player, g.data.binds[action].filter(Boolean), seals, held, isHand, cls, pressed, { again, sure: ON_HIT.has(action), action, event });
+  return true;
+}
+
+/** Pay for and run one chain. */
+function castSteps(player, steps, seals, held, isHand, cls, pressed, { again = false, sure = false, action = undefined, event = undefined } = {}) {
+  // 0.26.0: armor casts as the class's own weapon would, without the bonuses of the one you hold
+  const tool = isHand ? toolOf(held?.typeId) : CLASS[cls].weapon;
+  // armor goes off by itself, like a swing: when you can't pay it just doesn't (no hearts spent, no message)
+  if (!isHand) sure = true;
+  const wand = isHand ? weaponKind(held?.typeId) : undefined;   // the kind of wand, sceptre, instrument, staff or scythe
+  const make = () => makeCtx(player, tool, { seals, wand, cls, trigger: action, event });
+  const ctx = make();
+
+  // Work out the cost of what will actually run.
+  let runnable = 0, firstProblem;
+  const skip = (def) => {
+    const why = blocked(def, ctx);
+    if (why) { firstProblem ??= why; return true; }
+    runnable++;
+    return false;
+  };
+  const price = chainPrice(steps, { skip, res: CLASS[cls].res, player }), base = price.cost;
+  if (!runnable) { if (pressed && !firstProblem?.startsWith("~")) warn(player, `§c${firstProblem ?? "Nothing to cast"}`); return; }
+
+  // Lucky Charm and the like: a chance the whole chain is free.
+  const free = seals.some((id) => Math.random() < (get(id)?.freeCastChance ?? 0));
+  const s = st(player), now = system.currentTick;
+  const caster = CLASS[cls].res === "mana";   // tool and wand discounts are mana rules
+  const whole = (n) => (Number.isInteger(base) ? Math.round(n) : Math.round(n * 2) / 2);   // half souls (Quicken) stay halves
+  let cost = free ? 0 : whole(base * sealProduct(seals, "manaCostMult") * (isHand ? heldCostMult(caster, tool, held?.typeId) : 1));
+  // Fighter: chaining a second technique quickly makes it cheaper.
+  if (cls === "fighter" && cost > 1 && now - s.lastTech <= TECH_CHAIN) cost -= 1;
+  if (cls === "fighter" && cost > 1 && (s.battleFocus ?? 0) > now) cost -= 1;   // Battle Focus
+  if (free) notify(player, "§6Lucky Charm: free cast!", 30);
+  // Tempo (Fighter rune): the technique right after it is free. A free one can't make the next one free too.
+  const tempo = cls === "fighter" && cost > 0 && (s.tempoUntil ?? 0) > now;
+  if (tempo) { cost = 0; s.tempoUntil = 0; notify(player, "§6Tempo: §7this one is free", 30); }
+  // Blood Price (Barbarian rune): hearts instead of Rage (nothing at all in Frenzy)
+  if (price.health && !(cls === "barbarian" && inFrenzy(player))) {
+    const h = player.getComponent("minecraft:health");
+    if (!h || h.currentValue <= price.health + 0.01) { if (isHand) warn(player, "§cNot enough health for Blood Price", 30); return; }
+    if (!payRes(player, cls, cost, seals, 0, !isHand)) return;
+    s.selfHurtUntil = now + 1;
+    h.setCurrentValue(h.currentValue - price.health);
+    try { FX.burst(player.dimension, V.up(player.location, 1), FX.elementOf("fire"), { count: 10, speed: 2, size: 0.1, color: [0.75, 0.05, 0.05] }); player.playSound("game.player.hurt", { volume: 0.5 }); } catch { /* unloaded */ }
+  } else if (!(caster ? pay(player, cost, seals, { again, swing: sure }) : payRes(player, cls, cost, seals, price.reserve, !isHand))) return;
+  if (cls === "fighter" && cost > 0) {
+    s.lastTech = now;
+    // a rune slows (or Quicken speeds up) the return of the actions its technique used (classes.js refillWithRunes)
+    s.slow = (s.slow ?? 0) + price.parts.reduce((t, p) => t + p.cost * (p.factor - 1), 0) * (base ? cost / base : 1);
+  }
+  if (price.usedAttune) { s.attune = undefined; notify(player, "§bAttuned: §7this one cost 40% less", 30); }
+  ctx.paid = cost;
+  ctx.prices = price.parts;
+  ctx.tempoUsed = tempo;
+
+  if (isHand) st(player).lastCast = system.currentTick;
+  runSeals(seals, "onCast", ctx);
+  runChain(steps, ctx, seals, false).catch((e) => console.warn(`[spellbook] chain: ${e}`));
+  runSeals(seals, "afterChain", {
+    player, seals,
+    repeat: (delay = 12) => system.runTimeout(() => { if (player.isValid) runChain(steps, make(), seals, true).catch(() => {}); }, delay),
+  });
+}
+
+/** Non-mana resources: take the cost, or refuse (no health payment). */
+function payRes(player, cls, cost, seals, reserve = 0, quiet = false) {
+  if (cost <= 0 || (cls === "barbarian" && inFrenzy(player))) return true;   // Frenzy: every skill is free
+  const have = getRes(player, cls);
+  if (have + 1e-6 >= cost + reserve) { setRes(player, cls, have - cost, resMax(player, cls, seals)); return true; }
+  if (quiet) return false;
+  const r = resOf(cls);
+  warn(player, `§cNot enough ${unitName(r.unit)} (${Math.floor(have)} of ${cost + reserve})`, 30);
+  return false;
+}
+
+/** Take mana; if short, overcharge with health. Not on a repeat (`again`: the button is still held), and not on a `swing` (Hit a mob, and armor):
+ * there a skill you can't pay for just doesn't go off, without a word, so hitting never costs hearts (John, Dec 24: "Stop it").
+ * @param {import("@minecraft/server").Player} player */
+function pay(player, cost, seals, { again = false, swing = false } = {}) {
+  const max = maxMana(seals, player), mana = Math.min(getMana(player), max);
+  if (mana >= cost) { setMana(player, mana - cost, max); return true; }
+  if (swing) return false;
+  if (again) { warn(player, "§7Out of mana: press again to overcharge", 40); return false; }   // 0.22.1: only a new press spends hearts
+  const hp = ((cost - mana) / 10) * OVERCHARGE_HP_PER_10_MANA * sealProduct(seals, "overchargeMult");
+  const health = player.getComponent("minecraft:health");
+  if (!health || health.currentValue <= hp + 1) { warn(player, `§cNot enough mana (${Math.floor(mana)} of ${cost})`); return false; }
+  setMana(player, 0, max);
+  st(player).selfHurtUntil = system.currentTick + 1;
+  player.applyDamage(hp, { cause: EntityDamageCause.magic });
+  notify(player, `§dOvercharged: -${(hp / 2).toFixed(1)} hearts`);
+  return true;
+}
+
+/** A spell "landed" only if it actually struck a mob or a block. */
+export const landed = (hit) => !!hit && !!(hit.entity || hit.block);
+
+/** Wait up to `ticks` for a spell that reports its hit later (barrage, ground pound…). */
+function settle(result, ticks = 100) {
+  if (!result || typeof result.then !== "function") return Promise.resolve(result);
+  return new Promise((resolve) => {
+    let done = false;
+    const finish = (h) => { if (!done) { done = true; resolve(h); } };
+    result.then(finish, () => finish(undefined));
+    system.runTimeout(() => finish(undefined), ticks);
+  });
+}
+const sleep = (ticks) => new Promise((r) => system.runTimeout(() => r(undefined), ticks));
+
+/** Execute steps in order. `echo` = a free repeat (Echo seal). */
+async function runChain(steps, startCtx, seals, echo) {
+  const player = startCtx.player;
+  let ctx = startCtx, mods = [];
+  let impact;                       // what the last spell hit (or a promise of it)
+  let last, castTick = 0;           // the last spell and its runes (Encore), and when it was cast (On Kill)
+  // After each spell, cast from wherever the player is now (they may have blinked or leapt),
+  // unless an "On Hit" moved the chain to an impact point.
+  const refresh = () => {
+    if (!ctx.fromImpact && player.isValid)
+      ctx = ctx.with({ dim: player.dimension, origin: player.getHeadLocation(), dir: player.getViewDirection(), center: player.location });
+  };
+
+  for (let i = 0; i < steps.length; i++) {
+    if (!player.isValid) return;
+    const def = get(steps[i]);
+    if (!def || def.type === "seal") continue;
+
+    if (def.type === "rune" && def.kind === "modifier") { mods.push(def); continue; }
+
+    if (def.type === "rune") { // flow rune: controls what happens next
+      const hit = def.needsImpact ? await settle(impact) : undefined;
+      if (!player.isValid) return;
+      const killed = (st(player).lastKill ?? -1) >= castTick && castTick > 0;
+      const flow = {
+        impact: hit, landed: landed(hit), killed, ctx, player, stopped: false, delayTicks: 0, encore: false,
+        stop() { this.stopped = true; },
+        delay(ticks) { this.delayTicks = ticks; },
+        /** Cast the rest of the chain from a point (e.g. where the last spell hit). */
+        continueFrom(loc) { ctx = ctx.with({ origin: V.sub(loc, V.scale(ctx.dir, 0.4)), center: loc, fromImpact: true }); },
+      };
+      def.run(flow);
+      if (flow.stopped) return;
+      if (flow.encore && last) { await sleep(REPEAT_TICKS); refresh(); impact = castSpell(last.def, ctx, last.mods, seals, true); refresh(); continue; }
+      if (flow.delayTicks > 0) { await sleep(flow.delayTicks); refresh(); }
+      impact = undefined;
+      continue;
+    }
+
+    castTick = system.currentTick;
+    impact = castSpell(def, ctx.with({ price: ctx.prices?.find((p) => p.i === i) }), mods, seals, echo);
+    last = { def, mods };
+    mods = [];
+    refresh();
+  }
+}
+
+/** Ticks before a rune repeats a skill (Twin, Frenzied, Encore). More than the 10 ticks a mob is protected after a hit
+ *  (engine/hits.js), so you see two casts and both of them hurt. A skill that takes longer sets its own twinDelay. */
+export const REPEAT_TICKS = 12;
+const repeatCue = (player) => {
+  try {
+    FX.ring(player.dimension, V.up(player.location, 1), FX.elementOf("gold"), { radius: 0.5, count: 18, speed: 2.5, size: 0.12, life: 0.35 });
+    FX.sound(player.dimension, "note.pling", player.location, { volume: 0.5, pitch: 1.7 });
+  } catch { /* unloaded */ }
+};
+
+/** Cast one spell (with its modifier runes). Returns its hit, a promise of it, or undefined. */
+function castSpell(def, ctx, mods, seals, echo) {
+  const why = blocked(def, ctx);
+  if (why) return undefined;
+  const variant = variantOf(def, ctx.tool);
+  // `cast` is what modifier runes change. Runes that change how the spell behaves (Pierce, Widen,
+  // Ignite...) set fields on cast.mod, which the spell's ctx carries (see api.js and projectile.js).
+  const runes = mods.filter((m) => runeFits(m, def));   // a rune that doesn't work on this skill does nothing (and cost nothing)
+  const cast = { ctx, spell: def, power: ctx.power, dir: ctx.dir, angles: [0], homing: ctx.homing ?? 0, mod: { runes, memo: {}, sure: true }, twin: 0 };   // sure: its damage counts even right after your own swing or another hit (hits.js)
+  for (const m of runes) { try { m.modify?.(cast); } catch (e) { console.warn(`[spellbook] rune ${m.id}: ${e}`); } }
+  cast.mod.powerRatio = cast.power / (ctx.power || 1);   // what the runes alone do to the damage (arrows.js: real arrows)
+  runes.forEach((r, k) => {                               // a spark in each rune's colour at your hand
+    try { FX.burst(ctx.dim, V.add(ctx.origin, V.add(V.scale(ctx.dir, 0.9), { x: 0, y: -0.25 + k * 0.12, z: 0 })), FX.elementOf("gold"), { count: 5, speed: 1.2, size: 0.09, life: 0.4, color: r.spark ?? [1, 0.85, 0.4] }); } catch { /* unloaded */ }
+  });
+  // Runebound: an active imbue seal gives skills without an element of their own (Fighter techniques, Arcane) its element.
+  const imb = imbuedElement(ctx.player);
+  if (imb && !cast.mod.element && (!def.element || def.element === "arcane")) cast.mod.element = imb;
+
+  // 0.13.0: a full ultimate meter and the spell's home tool in hand: the ultimate fires instead (free, double damage).
+  const u = ULTIMATES[def.id];
+  if (u && !echo && !ctx.ult && u.home === ctx.tool && ultReady(ctx.player)) {
+    const base = ctx.with({ power: cast.power * 2, homing: Math.max(cast.homing ?? 0, 2), ult: true,
+      range: ctx.range * (cast.mod.rangeMult ?? 1), mod: { ...cast.mod }, dir: cast.dir });
+    ctx.restoreMana(Math.round((def.cost ?? 0) * (TOOLS[ctx.tool]?.manaMult ?? 1)));   // the chain already paid for it: give it back
+    return castUltimate(def, u, variant, base);
+  }
+
+  const results = [];
+  const fire = () => {
+    for (const a of cast.angles) {
+      try { results.push(variant.cast(ctx.with({ dir: a ? V.rotY(cast.dir, a) : cast.dir, power: cast.power, homing: cast.homing, range: ctx.range * (cast.mod.rangeMult ?? 1), mod: { ...cast.mod } }))); }
+      catch (e) { console.warn(`[spellbook] spell ${def.id}: ${e}`); }
+    }
+  };
+  fire();
+  runHook(ctx.with({ mod: { ...cast.mod }, spell: def }), "onCast", cast);
+  // Twin: the spell is cast again a moment later (it aims where you look then), with a ring and a chime so you notice.
+  for (let k = 1; k <= cast.twin; k++) system.runTimeout(() => {
+    if (!ctx.player.isValid) return;
+    const p = ctx.player;
+    const again = ctx.fromImpact ? ctx : ctx.with({ origin: p.getHeadLocation(), dir: p.getViewDirection(), center: p.location });
+    repeatCue(p);
+    for (const a of cast.angles) {
+      try { variant.cast(again.with({ dir: a ? V.rotY(again.dir, a) : again.dir, power: cast.power, homing: cast.homing, range: ctx.range * (cast.mod.rangeMult ?? 1), mod: { ...cast.mod, sure: true } })); } catch (e) { console.warn(`[spellbook] twin ${def.id}: ${e}`); }
+    }
+  }, (def.twinDelay ?? REPEAT_TICKS) * k);
+  // With Split, the chain continues from the first copy that actually hit something.
+  if (results.length <= 1) return results[0];
+  if (results.every((r) => !r || typeof r.then !== "function")) return results.find(landed);
+  return Promise.all(results.map((r) => settle(r))).then((hits) => hits.find(landed));
+}

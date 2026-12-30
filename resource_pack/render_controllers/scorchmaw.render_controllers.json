@@ -1,0 +1,31 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.mcrpg_scorchmaw": {
+      "arrays": {
+        "textures": {
+          "Array.heat": [
+            "Texture.h0",
+            "Texture.h1",
+            "Texture.h2",
+            "Texture.h3"
+          ]
+        }
+      },
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Array.heat[math.min(3, math.floor(variable.heat * 4.0))]"
+      ],
+      "part_visibility": [
+        {
+          "charge": "variable.heat > 0.02 && variable.kick <= 0.0"
+        }
+      ]
+    }
+  }
+}

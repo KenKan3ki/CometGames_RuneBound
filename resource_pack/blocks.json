@@ -1,0 +1,39 @@
+{
+  "format_version": "1.21.40",
+  "mcrpg:arcane_table": {
+    "sound": "stone"
+  },
+  "mcrpg:class_table": {
+    "sound": "wood"
+  },
+  "mcrpg:butcher_table": {
+    "sound": "wood"
+  },
+  "mcrpg:tomato_crop": {
+    "sound": "grass"
+  },
+  "mcrpg:lettuce_crop": {
+    "sound": "grass"
+  },
+  "mcrpg:onion_crop": {
+    "sound": "grass"
+  },
+  "mcrpg:corn_crop": {
+    "sound": "grass"
+  },
+  "mcrpg:chili_crop": {
+    "sound": "grass"
+  },
+  "mcrpg:rice_crop": {
+    "sound": "grass"
+  },
+  "mcrpg:strawberry_crop": {
+    "sound": "grass"
+  },
+  "mcrpg:scribing_desk": {
+    "sound": "wood"
+  },
+  "mcrpg:kitchen_counter": {
+    "sound": "wood"
+  }
+}

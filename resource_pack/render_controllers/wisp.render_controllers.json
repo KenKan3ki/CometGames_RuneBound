@@ -1,0 +1,33 @@
+{
+ "format_version": "1.8.0",
+ "render_controllers": {
+  "controller.render.mcrpg.wisp": {
+   "geometry": "Geometry.default",
+   "materials": [
+    {
+     "*": "Material.default"
+    }
+   ],
+   "textures": [
+    "Array.skin[math.mod(math.floor(query.life_time * 8.0), 3.0)]"
+   ],
+   "arrays": {
+    "textures": {
+     "Array.skin": [
+      "Texture.t0",
+      "Texture.t1",
+      "Texture.t2"
+     ]
+    }
+   },
+   "part_visibility": [
+    {
+     "*": true
+    },
+    {
+     "charge": "variable.heat > 0.02 && variable.kick <= 0.0"
+    }
+   ]
+  }
+ }
+}

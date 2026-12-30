@@ -1,0 +1,97 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "mcrpg:fx_model",
+      "materials": {
+        "default": "entity_emissive_alpha",
+        "glass": "entity_alphablend"
+      },
+      "textures": {
+        "none": "textures/entity/spellbook/fx/none",
+        "fire_charge": "textures/entity/spellbook/fx/fire_charge",
+        "meteor": "textures/entity/spellbook/fx/meteor",
+        "flask": "textures/entity/spellbook/fx/flask",
+        "ice_lance": "textures/entity/spellbook/fx/ice_lance",
+        "dart": "textures/entity/spellbook/fx/dart",
+        "crystal": "textures/entity/spellbook/fx/crystal",
+        "void_orb": "textures/entity/spellbook/fx/void_orb",
+        "thorn": "textures/entity/spellbook/fx/thorn",
+        "axe": "textures/entity/spellbook/fx/axe",
+        "blade": "textures/entity/spellbook/fx/blade",
+        "tornado": "textures/entity/spellbook/fx/tornado",
+        "vines": "textures/entity/spellbook/fx/vines",
+        "rally_banner": "textures/entity/spellbook/fx/rally_banner",
+        "stone_bastion": "textures/entity/spellbook/fx/stone_bastion",
+        "straw_decoy": "textures/entity/spellbook/fx/straw_decoy",
+        "caltrops": "textures/entity/spellbook/fx/caltrops",
+        "net": "textures/entity/spellbook/fx/net",
+        "bear_trap": "textures/entity/spellbook/fx/bear_trap",
+        "holy_hammer": "textures/entity/spellbook/fx/holy_hammer",
+        "beacon_of_hope": "textures/entity/spellbook/fx/beacon_of_hope",
+        "frozen_tomb": "textures/entity/spellbook/fx/frozen_tomb",
+        "sword_wall": "textures/entity/spellbook/fx/sword_wall",
+        "boulder": "textures/entity/spellbook/fx/boulder",
+        "bone_prison": "textures/entity/spellbook/fx/bone_prison",
+        "bone_wall": "textures/entity/spellbook/fx/bone_wall",
+        "hunt_hound": "textures/entity/spellbook/fx/hunt_hound",
+        "hunt_hawk": "textures/entity/spellbook/fx/hunt_hawk"
+      },
+      "geometry": {
+        "none": "geometry.spellbook.fx.none",
+        "fire_charge": "geometry.spellbook.fx.fire_charge",
+        "meteor": "geometry.spellbook.fx.meteor",
+        "flask": "geometry.spellbook.fx.flask",
+        "ice_lance": "geometry.spellbook.fx.ice_lance",
+        "dart": "geometry.spellbook.fx.dart",
+        "crystal": "geometry.spellbook.fx.crystal",
+        "void_orb": "geometry.spellbook.fx.void_orb",
+        "thorn": "geometry.spellbook.fx.thorn",
+        "axe": "geometry.spellbook.fx.axe",
+        "blade": "geometry.spellbook.fx.blade",
+        "tornado": "geometry.spellbook.fx.tornado",
+        "vines": "geometry.spellbook.fx.vines",
+        "rally_banner": "geometry.spellbook.fx.rally_banner",
+        "stone_bastion": "geometry.spellbook.fx.stone_bastion",
+        "straw_decoy": "geometry.spellbook.fx.straw_decoy",
+        "caltrops": "geometry.spellbook.fx.caltrops",
+        "net": "geometry.spellbook.fx.net",
+        "bear_trap": "geometry.spellbook.fx.bear_trap",
+        "holy_hammer": "geometry.spellbook.fx.holy_hammer",
+        "beacon_of_hope": "geometry.spellbook.fx.beacon_of_hope",
+        "frozen_tomb": "geometry.spellbook.fx.frozen_tomb",
+        "sword_wall": "geometry.spellbook.fx.sword_wall",
+        "boulder": "geometry.spellbook.fx.boulder",
+        "bone_prison": "geometry.spellbook.fx.bone_prison",
+        "bone_wall": "geometry.spellbook.fx.bone_wall",
+        "hunt_hound": "geometry.spellbook.fx.hunt_hound",
+        "hunt_hawk": "geometry.spellbook.fx.hunt_hawk"
+      },
+      "animations": {
+        "move": "animation.spellbook.fx.move",
+        "props": "animation.spellbook.fx.props"
+      },
+      "scripts": {
+        "initialize": [
+          "variable.endt = 0;",
+          "variable.jaw = 0;"
+        ],
+        "pre_animation": [
+          "variable.m = query.property('mcrpg:model');",
+          "variable.endt = query.property('mcrpg:end') ? variable.endt + query.delta_time : 0;",
+          "variable.fade = variable.endt <= 0 ? 1 : (variable.endt < 0.06 ? 1 + variable.endt * 4 : math.max(0, 1.24 - (variable.endt - 0.06) * 4.6));",
+          "variable.jaw = variable.jaw + (query.property('mcrpg:pitch') - variable.jaw) * math.min(1.0, query.delta_time * 28.0);"
+        ],
+        "animate": [
+          "move",
+          {
+            "props": "variable.m > 12"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.spellbook_fx"
+      ]
+    }
+  }
+}

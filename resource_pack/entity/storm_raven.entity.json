@@ -1,0 +1,77 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "mcrpg:storm_raven",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "t0": "textures/entity/storm_raven_0",
+    "t1": "textures/entity/storm_raven_1",
+    "t2": "textures/entity/storm_raven_2"
+   },
+   "geometry": {
+    "default": "geometry.mcrpg.storm_raven"
+   },
+   "animations": {
+    "fly": "animation.mcrpg.storm_raven.fly",
+    "look": "animation.mcrpg.storm_raven.look",
+    "notice": "animation.mcrpg.storm_raven.notice",
+    "attack": "animation.mcrpg.storm_raven.attack",
+    "spawn": "animation.mcrpg.storm_raven.spawn",
+    "hurt": "animation.mcrpg.storm_raven.hurt",
+    "die": "animation.mcrpg.storm_raven.die",
+    "attack_controller": "controller.animation.mcrpg.storm_raven.attack",
+    "notice_controller": "controller.animation.mcrpg.storm_raven.notice"
+   },
+   "scripts": {
+    "initialize": [
+     "variable.hunt = 0.0;",
+     "variable.hunt_e = 0.0;",
+     "variable.strike = 0.0;",
+     "variable.busy = 0.0;",
+     "variable.beat = 0.0;",
+     "variable.flap = 0.0;",
+     "variable.spark = 0.0;"
+    ],
+    "pre_animation": [
+     "variable.hunt = math.clamp(variable.hunt + ((query.has_target) ? 2.5 : -1.5) * query.delta_time, 0.0, 1.0);",
+     "variable.hunt_e = variable.hunt * variable.hunt * (3.0 - 2.0 * variable.hunt);",
+     "variable.strike = (query.is_delayed_attacking && variable.strike <= 0.0) ? 1.35 : math.max(0.0, variable.strike - query.delta_time);",
+     "variable.busy = math.clamp(variable.busy + ((variable.strike > 0.25) ? 9.0 : -4.0) * query.delta_time, 0.0, 1.0);",
+     "variable.beat = math.clamp(0.62 + math.sin(query.life_time * 48.0 + 40.0) * 1.0 - math.min(1.0, query.modified_move_speed) * 0.1 + query.vertical_speed * 0.6, 0.12, 1.0) * (1.0 - variable.busy) * math.clamp((query.life_time - 1.0) * 3.0, 0.0, 1.0);",
+     "variable.flap = math.mod(variable.flap + query.delta_time * (420.0 + 260.0 * variable.beat), 360.0);",
+     "variable.spark = (variable.strike > 0.60 && variable.strike < 1.05) || query.life_time < 0.45 ? 2.0 : (math.mod(math.floor(query.life_time * 12.0), 31.0) < 2.0 || math.mod(math.floor(query.life_time * 12.0), 47.0) == 9.0 ? 1.0 : 0.0);"
+    ],
+    "animate": [
+     "fly",
+     {
+      "look": "query.life_time > 1.4 ? 1.0 - variable.busy : 0.0"
+     },
+     "notice_controller",
+     "attack_controller",
+     {
+      "spawn": "query.life_time < 1.4"
+     },
+     {
+      "hurt": "math.min(1.0, query.hurt_time * 0.12)"
+     },
+     {
+      "die": "query.is_alive ? 0.0 : math.min(1.0, query.death_ticks * 0.1)"
+     }
+    ]
+   },
+   "render_controllers": [
+    "controller.render.mcrpg.storm_raven"
+   ],
+   "particle_effects": {
+    "spark": "mcrpg:storm_sparks"
+   },
+   "spawn_egg": {
+    "base_color": "#212a47",
+    "overlay_color": "#ffdf4a"
+   }
+  }
+ }
+}

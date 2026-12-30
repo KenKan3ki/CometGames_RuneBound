@@ -1,0 +1,23 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "mcrpg:guard_stance",
+      "menu_category": {
+        "category": "items",
+        "group": "mcrpg:itemGroup.name.scrolls_fighter"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "mcrpg_guard_stance"
+        }
+      },
+      "minecraft:display_name": {
+        "value": "Guard Stance Scroll"
+      },
+      "minecraft:max_stack_size": 16
+    }
+  }
+}

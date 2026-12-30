@@ -1,0 +1,59 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "mcrpg:frostbite_axe",
+      "menu_category": {
+        "category": "equipment",
+        "group": "mcrpg:itemGroup.name.relic_weapons"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "mcrpg_frostbite_axe"
+        }
+      },
+      "minecraft:display_name": {
+        "value": "Frostbite Axe"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:damage": 9,
+      "minecraft:durability": {
+        "max_durability": 750
+      },
+      "minecraft:hand_equipped": true,
+      "minecraft:enchantable": {
+        "slot": "axe",
+        "value": 15
+      },
+      "minecraft:can_destroy_in_creative": false,
+      "minecraft:repairable": {
+        "repair_items": [
+          {
+            "items": [
+              "minecraft:blue_ice"
+            ],
+            "repair_amount": "query.max_durability * 0.25"
+          }
+        ]
+      },
+      "minecraft:tags": {
+        "tags": [
+          "minecraft:is_axe"
+        ]
+      },
+      "minecraft:digger": {
+        "use_efficiency": true,
+        "destroy_speeds": [
+          {
+            "block": {
+              "tags": "q.any_tag('wood', 'log', 'minecraft:is_axe_item_destructible')"
+            },
+            "speed": 7
+          }
+        ]
+      }
+    }
+  }
+}

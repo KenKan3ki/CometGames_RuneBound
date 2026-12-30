@@ -1,0 +1,112 @@
+// Damage: what you deal (Rage, Inspiration), what your hawk, minions and risen deal, and what hits you.
+// Three listeners for the same event, in this order; a mistake in one doesn't stop the others.
+import { system, world } from "@minecraft/server";
+import { HURT_TRIGGER_COOLDOWN, LOW_HEALTH, isHelper } from "../engine/config.js";
+import { isSkillArrow, skillArrowHurt } from "../engine/arrows.js";
+import { attempt } from "../engine/attempt.js";
+import { castAction } from "../engine/cast.js";
+import { classOf, getRes, inFrenzy, onDealDamage, onHurtBy, setFrenzyNotice } from "../engine/classes.js";
+import { HAWK, hawkHit } from "../engine/hawk.js";
+import { isFriend } from "../engine/helper_aim.js";
+import { plainArrowHurt, tippedHurt } from "../engine/hunter.js";
+import { wake } from "../engine/sleep.js";
+import { helperHit, noteHit, sawHit } from "../engine/hits.js";
+import { hostile, jobXp } from "../engine/levels.js";
+import { CREEPER, creeperBang, creeperLit, onHit as necroHit, risenOf } from "../engine/necro.js";
+import { chainedHurt, dealtNow, exposedHurt, guardsAnswer, hurtNow, parried, swungNow } from "../engine/moments.js";
+import { notify } from "../engine/notify.js";
+import { mayHit } from "../engine/party.js";
+import { isPlayer } from "../engine/player.js";
+import { onLowHealth, sealsAnswer } from "../engine/seals.js";
+import { onNearbyDamage } from "../engine/songs.js";
+import { st } from "../engine/state.js";
+import { isMinion, minionHit, minionsOf, shareHurt } from "../engine/summons.js";
+
+// ---- What you deal (Rage and Frenzy, a Bard's Inspiration) ----
+setFrenzyNotice((p) => notify(p, "§cFrenzy! §7Every skill is free for 8 seconds", 60));
+world.afterEvents.entityHurt.subscribe(({ hurtEntity, damage, damageSource }) => {
+  const player = damageSource?.damagingEntity;
+  if (!isPlayer(player) || hurtEntity?.id === player.id || isHelper(hurtEntity?.typeId) || !(damage > 0)) return;
+  if (isPlayer(hurtEntity) && !mayHit(player, hurtEntity)) return;
+  const frenzy = inFrenzy(player);
+  onDealDamage(player, damage);
+  onNearbyDamage(player, damage);   // phase 5: Bards near the fight gain Inspiration
+  dealtNow(player, hurtEntity, damage);   // Bloodlust
+  swungNow(player, hurtEntity, damage, damageSource.cause);   // Blood Oath, Twin Shadow
+  if (classOf(player) !== "barbarian") return;
+  // the Barbarian's class job: damage dealt in Frenzy (or with Rage half full or more), on hostile mobs
+  if (hostile(hurtEntity) && (frenzy || getRes(player, "barbarian") >= 50)) jobXp(player, damage * 0.5);
+  if (frenzy && damageSource.cause === "entityAttack") {
+    try { const h = player.getComponent("minecraft:health"); h.setCurrentValue(Math.min(h.effectiveMax, h.currentValue + 1)); } catch { /* ignore */ }
+  }
+});
+
+// ---- What your hawk, minions, risen, pets and skill arrows deal ----
+world.afterEvents.entityHurt.subscribe(({ hurtEntity, damage, damageSource }) => {
+  const d = damageSource?.damagingEntity;
+  if (d?.typeId === HAWK) hawkHit(d, hurtEntity);
+  else if (isMinion(d)) minionHit(d, hurtEntity, damage);   // the wisp's bolts count as its own
+  // runes: arrows a skill shot, and pets, minions and risen that a rune made stronger or pointed at this mob
+  attempt("rune hit", () => {
+    noteHit(hurtEntity);
+    if (isPlayer(hurtEntity)) sawHit(hurtEntity, damage);
+    if (damage > 0) wake(hurtEntity);   // Lullaby
+    if (isPlayer(d) && isPlayer(hurtEntity) && !mayHit(d, hurtEntity)) { if (isSkillArrow(damageSource?.damagingProjectile)) skillArrowHurt(damageSource.damagingProjectile, hurtEntity, damage); return; }   // your party: nothing extra
+    exposedHurt(hurtEntity, damage, d);   // Sunder
+    chainedHurt(hurtEntity, damage);   // Soul Chain
+    if (isPlayer(d) && damageSource.cause === "projectile") tippedHurt(d, hurtEntity);   // Venom Tips
+    if (isPlayer(d) && damageSource.cause === "projectile" && damageSource.damagingProjectile && !isSkillArrow(damageSource.damagingProjectile)) plainArrowHurt(d, damageSource.damagingProjectile, hurtEntity, damage);
+    if (isSkillArrow(damageSource?.damagingProjectile)) skillArrowHurt(damageSource.damagingProjectile, hurtEntity, damage);
+    else if (d && !isPlayer(d) && (isPlayer(hurtEntity) ? isRivalOf(d, hurtEntity) : !isFriend(hurtEntity, d))) helperHit(d, hurtEntity, damage, helperOwner(d));
+  });
+  attempt("necro hit", () => necroHit(hurtEntity, damage, damageSource));   // the Curse's bonus, and hits by risen
+});
+
+/** Is this player outside the party of whoever this pet, minion or risen belongs to? */
+function isRivalOf(e, player) { const id = helperOwner(e), p = id && world.getAllPlayers().find((x) => x.id === id); return !!p && mayHit(p, player); }
+/** The player a pet, minion or risen belongs to (their id). */
+function helperOwner(e) {
+  try { const v = e.getDynamicProperty("mcrpg:owner"); if (typeof v === "string") return v; } catch { /* a vanilla mob */ }
+  try { return e.getComponent("minecraft:tameable")?.tamedToPlayerId; } catch { return undefined; }
+}
+
+// ---- 0.28.0 Parry: a hit that did no damage has no hurt event, so the hit itself counts
+world.afterEvents.entityHitEntity.subscribe(({ damagingEntity, hitEntity }) => { if (isPlayer(hitEntity)) parried(hitEntity, damagingEntity); });
+world.afterEvents.projectileHitEntity.subscribe((ev) => { let hit; try { hit = ev.getEntityHit()?.entity; } catch { return; } if (isPlayer(hit) && ev.source && ev.source.id !== hit.id) parried(hit, ev.source); });
+
+// ---- 0.20.0: the Necromancer's Risen Creeper: its fuse, and its bang (which breaks no blocks) ----
+world.afterEvents.dataDrivenEntityTrigger.subscribe(({ entity }) => creeperLit(entity), { entityTypes: [CREEPER], eventTypes: ["mcrpg:lit"] });
+world.beforeEvents.explosion.subscribe(creeperBang);
+
+const alive = (p) => { try { return p.getComponent("minecraft:health").currentValue > 0; } catch { return false; } };
+// ---- Get hurt, and Low health ----
+world.afterEvents.entityHurt.subscribe(({ hurtEntity: player, damage, damageSource }) => {
+  if (!isPlayer(player)) return;
+  const s = st(player), now = system.currentTick;
+  if (damageSource?.damagingEntity && parried(player, damageSource.damagingEntity, damage)) return;   // Parry: as if it never hit you
+  s.lastHurt = now;
+  if (damageSource?.cause === "fall") {   // Crater and the soft landings give it back (skill_kit.js)
+    s.fallHurt = { at: now, n: damage ?? 0 };
+    const soft = s.soft; s.soft = undefined;
+    if (soft && soft.until >= now && alive(player)) attempt("soft landing", () => soft.ctx.healFall(player));
+  }
+  // Runebound: only hits from mobs and players count as combat (not falls, cactus or lava)
+  if (damageSource?.damagingEntity && now > s.selfHurtUntil) {
+    onHurtBy(player, damage ?? 0);
+    attempt("lifebond", () => shareHurt(player, damage ?? 0, [...minionsOf(player), ...risenOf(player)].map((m) => m.entity)));
+    if (alive(player)) guardsAnswer(player, damageSource.damagingEntity, damage ?? 0);   // Song of Thorns, Bodyguard
+    if (alive(player)) hurtNow(player, damageSource.damagingEntity, damage ?? 0);   // Loyal Shield, Pain Into Power
+    // the Vanguard's class job: damage taken from hostile mobs in a fight
+    if (classOf(player) === "vanguard" && hostile(damageSource.damagingEntity)) jobXp(player, (damage ?? 0) * 0.5);
+  }
+  sealsAnswer(player, "onHurt", damage ?? 0, damageSource?.damagingEntity);
+  onLowHealth(player);
+  // 0.22.0 Low health: fires once when a hit leaves you alive but below 3 hearts. It's ready again only after
+  // you heal back to 4 hearts (checked every second, loops.js), so a fight at low health doesn't fire it every hit.
+  // Overcharging (health paying for a spell) counts too: that is still your health running low.
+  let hp = 99; try { hp = player.getComponent("minecraft:health").currentValue; } catch { /* ignore */ }
+  if (s.lowArmed && hp > 0 && hp < LOW_HEALTH) { s.lowArmed = false; castAction(player, "low_hp", { event: { by: damageSource?.damagingEntity, damage } }); }
+  if (now <= s.selfHurtUntil || now - s.lastHurtTrigger < HURT_TRIGGER_COOLDOWN) return;
+  s.lastHurtTrigger = now;
+  castAction(player, "hurt", { event: { by: damageSource?.damagingEntity, damage } });
+});

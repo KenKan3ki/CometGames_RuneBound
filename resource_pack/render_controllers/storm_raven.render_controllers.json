@@ -1,0 +1,25 @@
+{
+ "format_version": "1.8.0",
+ "render_controllers": {
+  "controller.render.mcrpg.storm_raven": {
+   "arrays": {
+    "textures": {
+     "Array.skin": [
+      "Texture.t0",
+      "Texture.t1",
+      "Texture.t2"
+     ]
+    }
+   },
+   "geometry": "Geometry.default",
+   "materials": [
+    {
+     "*": "Material.default"
+    }
+   ],
+   "textures": [
+    "Array.skin[variable.spark]"
+   ]
+  }
+ }
+}

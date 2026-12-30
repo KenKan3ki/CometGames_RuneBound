@@ -1,0 +1,79 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "mcrpg:spirit_wolf",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "t0": "textures/entity/spirit_wolf_0",
+    "t1": "textures/entity/spirit_wolf_1",
+    "t2": "textures/entity/spirit_wolf_2"
+   },
+   "geometry": {
+    "default": "geometry.mcrpg.spirit_wolf"
+   },
+   "animations": {
+    "idle": "animation.mcrpg.spirit_wolf.idle",
+    "walk": "animation.mcrpg.spirit_wolf.walk",
+    "look": "animation.mcrpg.spirit_wolf.look",
+    "snarl": "animation.mcrpg.spirit_wolf.snarl",
+    "notice": "animation.mcrpg.spirit_wolf.notice",
+    "attack": "animation.mcrpg.spirit_wolf.attack",
+    "spawn": "animation.mcrpg.spirit_wolf.spawn",
+    "hurt": "animation.mcrpg.spirit_wolf.hurt",
+    "die": "animation.mcrpg.spirit_wolf.die",
+    "attack_controller": "controller.animation.mcrpg.spirit_wolf.attack",
+    "notice_controller": "controller.animation.mcrpg.spirit_wolf.notice"
+   },
+   "scripts": {
+    "initialize": [
+     "variable.hunt = 0.0;",
+     "variable.hunt_e = 0.0;",
+     "variable.gait = 0.0;"
+    ],
+    "pre_animation": [
+     "variable.hunt = math.clamp(variable.hunt + ((query.has_target) ? 3.3 : -2.0) * query.delta_time, 0.0, 1.0);",
+     "variable.hunt_e = variable.hunt * variable.hunt * (3.0 - 2.0 * variable.hunt);",
+     "variable.gait = query.modified_distance_moved * 44.0;"
+    ],
+    "animate": [
+     {
+      "idle": "(1.0 - 0.6 * variable.hunt_e) * math.clamp((query.life_time - 2.2) * 3.0, 0.0, 1.0)"
+     },
+     {
+      "walk": "query.life_time > 2.5 ? query.modified_move_speed : 0.0"
+     },
+     {
+      "look": "query.life_time > 2.5"
+     },
+     {
+      "snarl": "query.life_time > 2.5 ? variable.hunt_e : 0.0"
+     },
+     "notice_controller",
+     "attack_controller",
+     {
+      "spawn": "query.life_time < 2.5"
+     },
+     {
+      "hurt": "math.min(1.0, query.hurt_time * 0.12)"
+     },
+     {
+      "die": "query.is_alive ? 0.0 : math.min(1.0, query.death_ticks * 0.1)"
+     }
+    ]
+   },
+   "render_controllers": [
+    "controller.render.mcrpg.spirit_wolf"
+   ],
+   "particle_effects": {
+    "embers": "mcrpg:soul_embers"
+   },
+   "spawn_egg": {
+    "base_color": "#16346a",
+    "overlay_color": "#9adcff"
+   }
+  }
+ }
+}

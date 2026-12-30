@@ -1,0 +1,153 @@
+{
+ "format_version": "1.8.0",
+ "render_controllers": {
+  "controller.render.mcrpg.spirit_dragon": {
+   "arrays": {
+    "textures": {
+     "Array.skin": [
+      "Texture.t0",
+      "Texture.t1",
+      "Texture.t2",
+      "Texture.t3"
+     ]
+    }
+   },
+   "geometry": "Geometry.default",
+   "materials": [
+    {
+     "*": "Material.default"
+    }
+   ],
+   "textures": [
+    "Array.skin[math.mod(math.floor(query.life_time * 8.0), 4.0)]"
+   ],
+   "part_visibility": [
+    {
+     "*": true
+    },
+    {
+     "breath": "variable.heat > 0.78 && query.is_alive"
+    },
+    {
+     "throat": "variable.heat > 0.3 && query.is_alive"
+    },
+    {
+     "skin_chest": false
+    },
+    {
+     "skin_hip": false
+    },
+    {
+     "skin_neck": false
+    },
+    {
+     "skin_neck2": false
+    },
+    {
+     "skin_neck3": false
+    },
+    {
+     "skin_tail": false
+    },
+    {
+     "skin_tail2": false
+    },
+    {
+     "skin_tail3": false
+    },
+    {
+     "skin_tail4": false
+    },
+    {
+     "skin_wing2_l": false
+    },
+    {
+     "skin_wing2_r": false
+    },
+    {
+     "skin_wing3_l": false
+    },
+    {
+     "skin_wing3_r": false
+    },
+    {
+     "skin_wing_l": false
+    },
+    {
+     "skin_wing_r": false
+    }
+   ]
+  },
+  "controller.render.mcrpg.spirit_dragon_skin": {
+   "arrays": {
+    "textures": {
+     "Array.skin": [
+      "Texture.t0",
+      "Texture.t1",
+      "Texture.t2",
+      "Texture.t3"
+     ]
+    }
+   },
+   "geometry": "Geometry.default",
+   "materials": [
+    {
+     "*": "Material.skin"
+    }
+   ],
+   "textures": [
+    "Array.skin[math.mod(math.floor(query.life_time * 8.0), 4.0)]"
+   ],
+   "part_visibility": [
+    {
+     "*": false
+    },
+    {
+     "skin_chest": true
+    },
+    {
+     "skin_hip": true
+    },
+    {
+     "skin_neck": true
+    },
+    {
+     "skin_neck2": true
+    },
+    {
+     "skin_neck3": true
+    },
+    {
+     "skin_tail": true
+    },
+    {
+     "skin_tail2": true
+    },
+    {
+     "skin_tail3": true
+    },
+    {
+     "skin_tail4": true
+    },
+    {
+     "skin_wing2_l": true
+    },
+    {
+     "skin_wing2_r": true
+    },
+    {
+     "skin_wing3_l": true
+    },
+    {
+     "skin_wing3_r": true
+    },
+    {
+     "skin_wing_l": true
+    },
+    {
+     "skin_wing_r": true
+    }
+   ]
+  }
+ }
+}

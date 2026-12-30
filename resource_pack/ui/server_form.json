@@ -1,0 +1,191 @@
+{
+ "namespace": "server_form",
+ "main_screen_content": {
+  "type": "panel",
+  "size": [
+   "100%",
+   "100%"
+  ],
+  "controls": [
+   {
+    "server_form_factory": {
+     "type": "factory",
+     "control_ids": {
+      "long_form": "@server_form.spellbook_long_form",
+      "custom_form": "@server_form.custom_form"
+     }
+    }
+   }
+  ]
+ },
+ "spellbook_long_form": {
+  "type": "panel",
+  "size": [
+   "100%",
+   "100%"
+  ],
+  "bindings": [
+   {
+    "binding_name": "#title_text"
+   }
+  ],
+  "controls": [
+   {
+    "book@spellbook_form.book_screen": {
+     "bindings": [
+      {
+       "binding_type": "view",
+       "source_control_name": "spellbook_long_form",
+       "source_property_name": "(not ((#title_text - '§s§p§b§k§r') = #title_text))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "editor@spellbook_form.editor_screen": {
+     "bindings": [
+      {
+       "binding_type": "view",
+       "source_control_name": "spellbook_long_form",
+       "source_property_name": "(not ((#title_text - '§s§p§e§d§r') = #title_text))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "grimoire@spellbook_form.grimoire_screen": {
+     "bindings": [
+      {
+       "binding_type": "view",
+       "source_control_name": "spellbook_long_form",
+       "source_property_name": "(not ((#title_text - '§s§p§g§m§r') = #title_text))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "stand@spellbook_form.stand_screen": {
+     "bindings": [
+      {
+       "binding_type": "view",
+       "source_control_name": "spellbook_long_form",
+       "source_property_name": "(not ((#title_text - '§s§p§s§t§r') = #title_text))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "cls@spellbook_form.class_screen": {
+     "bindings": [
+      {
+       "binding_type": "view",
+       "source_control_name": "spellbook_long_form",
+       "source_property_name": "(not ((#title_text - '§s§p§c§l§r') = #title_text))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "wp@spellbook_form.weapon_screen": {
+     "bindings": [
+      {
+       "binding_type": "view",
+       "source_control_name": "spellbook_long_form",
+       "source_property_name": "(not ((#title_text - '§s§p§w§p§r') = #title_text))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "stats@spellbook_form.stats_screen": {
+     "bindings": [
+      {
+       "binding_type": "view",
+       "source_control_name": "spellbook_long_form",
+       "source_property_name": "(not ((#title_text - '§s§p§s§c§r') = #title_text))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "vanilla": {
+     "type": "panel",
+     "size": [
+      0,
+      0
+     ],
+     "bindings": [
+      {
+       "binding_type": "view",
+       "source_control_name": "spellbook_long_form",
+       "source_property_name": "((#title_text - '§s§p§b§k§r') = #title_text) and ((#title_text - '§s§p§e§d§r') = #title_text) and ((#title_text - '§s§p§g§m§r') = #title_text) and ((#title_text - '§s§p§s§t§r') = #title_text) and ((#title_text - '§s§p§c§l§r') = #title_text) and ((#title_text - '§s§p§w§p§r') = #title_text) and ((#title_text - '§s§p§s§c§r') = #title_text)",
+       "target_property_name": "#visible"
+      }
+     ],
+     "controls": [
+      {
+       "long_form@server_form.long_form": {}
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "spellbook_no_slide_exit_push": {
+  "anim_type": "alpha",
+  "easing": "linear",
+  "duration": 0.01,
+  "from": 1.0,
+  "to": 1.0,
+  "play_event": "screen.exit_push",
+  "end_event": "screen.exit_end"
+ },
+ "spellbook_no_slide_exit_pop": {
+  "anim_type": "alpha",
+  "easing": "linear",
+  "duration": 0.01,
+  "from": 1.0,
+  "to": 1.0,
+  "play_event": "screen.exit_pop",
+  "end_event": "screen.exit_end"
+ },
+ "spellbook_no_slide_entrance_push": {
+  "anim_type": "alpha",
+  "easing": "linear",
+  "duration": 0.01,
+  "from": 1.0,
+  "to": 1.0,
+  "play_event": "screen.entrance_push",
+  "end_event": "screen.entrance_end"
+ },
+ "spellbook_no_slide_entrance_pop": {
+  "anim_type": "alpha",
+  "easing": "linear",
+  "duration": 0.01,
+  "from": 1.0,
+  "to": 1.0,
+  "play_event": "screen.entrance_pop",
+  "end_event": "screen.entrance_end"
+ },
+ "third_party_server_screen": {
+  "$screen_animations": [
+   "@server_form.spellbook_no_slide_exit_push",
+   "@server_form.spellbook_no_slide_exit_pop",
+   "@server_form.spellbook_no_slide_entrance_push",
+   "@server_form.spellbook_no_slide_entrance_pop"
+  ],
+  "$background_animations": [
+   "@server_form.spellbook_no_slide_exit_push",
+   "@server_form.spellbook_no_slide_exit_pop",
+   "@server_form.spellbook_no_slide_entrance_push",
+   "@server_form.spellbook_no_slide_entrance_pop"
+  ]
+ }
+}

@@ -1,0 +1,81 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "mcrpg:ancient_treant",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "t0": "textures/entity/ancient_treant_0",
+    "t1": "textures/entity/ancient_treant_1"
+   },
+   "geometry": {
+    "default": "geometry.mcrpg.ancient_treant"
+   },
+   "animations": {
+    "idle": "animation.mcrpg.ancient_treant.idle",
+    "walk": "animation.mcrpg.ancient_treant.walk",
+    "sway": "animation.mcrpg.ancient_treant.sway",
+    "look": "animation.mcrpg.ancient_treant.look",
+    "notice": "animation.mcrpg.ancient_treant.notice",
+    "attack": "animation.mcrpg.ancient_treant.attack",
+    "spawn": "animation.mcrpg.ancient_treant.spawn",
+    "hurt": "animation.mcrpg.ancient_treant.hurt",
+    "die": "animation.mcrpg.ancient_treant.die",
+    "attack_controller": "controller.animation.mcrpg.ancient_treant.attack",
+    "notice_controller": "controller.animation.mcrpg.ancient_treant.notice"
+   },
+   "scripts": {
+    "initialize": [
+     "variable.hunt = 0.0;",
+     "variable.hunt_e = 0.0;",
+     "variable.gait = 0.0;",
+     "variable.lit = 0.0;"
+    ],
+    "pre_animation": [
+     "variable.hunt = math.clamp(variable.hunt + ((query.has_target) ? 2.0 : -1.0) * query.delta_time, 0.0, 1.0);",
+     "variable.hunt_e = variable.hunt * variable.hunt * (3.0 - 2.0 * variable.hunt);",
+     "variable.gait = query.modified_distance_moved / 2.734;",
+     "variable.lit = query.is_delayed_attacking && query.is_alive ? 1.0 : 0.0;"
+    ],
+    "animate": [
+     {
+      "idle": "math.clamp((query.life_time - 2.4) * 3.0, 0.0, 1.0)"
+     },
+     {
+      "walk": "query.life_time > 2.7 ? math.min(1.0, query.modified_move_speed * 3.0) : 0.0"
+     },
+     {
+      "sway": "query.life_time > 2.7 ? math.min(1.0, query.modified_move_speed * 3.0) : 0.0"
+     },
+     {
+      "look": "query.life_time > 2.7"
+     },
+     "notice_controller",
+     "attack_controller",
+     {
+      "spawn": "query.life_time < 2.7"
+     },
+     {
+      "hurt": "math.min(1.0, query.hurt_time * 0.12)"
+     },
+     {
+      "die": "query.is_alive ? 0.0 : math.min(1.0, query.death_ticks * 0.1)"
+     }
+    ]
+   },
+   "render_controllers": [
+    "controller.render.mcrpg.ancient_treant"
+   ],
+   "particle_effects": {
+    "dust": "mcrpg:stone_dust",
+    "leaves": "mcrpg:oak_leaves"
+   },
+   "spawn_egg": {
+    "base_color": "#5d5245",
+    "overlay_color": "#5b9434"
+   }
+  }
+ }
+}

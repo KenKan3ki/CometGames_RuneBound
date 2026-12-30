@@ -1,0 +1,77 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "mcrpg:rune_sentinel",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "default": "textures/entity/rune_sentinel"
+   },
+   "geometry": {
+    "default": "geometry.mcrpg.rune_sentinel"
+   },
+   "animations": {
+    "idle": "animation.mcrpg.rune_sentinel.idle",
+    "look": "animation.mcrpg.rune_sentinel.look",
+    "notice": "animation.mcrpg.rune_sentinel.notice",
+    "shoot": "animation.mcrpg.rune_sentinel.shoot",
+    "spawn": "animation.mcrpg.rune_sentinel.spawn",
+    "hurt": "animation.mcrpg.rune_sentinel.hurt",
+    "die": "animation.mcrpg.rune_sentinel.die",
+    "notice_controller": "controller.animation.mcrpg.rune_sentinel.notice"
+   },
+   "scripts": {
+    "initialize": [
+     "variable.heat = 0.0;",
+     "variable.heat_e = 0.0;",
+     "variable.was = 0.0;",
+     "variable.kick = 0.0;",
+     "variable.thrust = 0.0;",
+     "variable.recoil = 0.0;",
+     "variable.orbit = 0.0;",
+     "variable.spin = 0.0;"
+    ],
+    "pre_animation": [
+     "variable.kick = (variable.was > 0.5 && !query.is_charged && variable.heat > 0.5) ? 1.0 : math.max(0.0, variable.kick - query.delta_time * 1.4);",
+     "variable.heat = math.clamp(variable.heat + ((query.is_charged) ? 1.4 : -4.5) * query.delta_time, 0.0, 1.0);",
+     "variable.was = query.is_charged ? 1.0 : 0.0;",
+     "variable.heat_e = variable.heat * variable.heat * (3.0 - 2.0 * variable.heat);",
+     "variable.thrust = variable.kick > 0.0 ? math.sin(math.min(1.0, (1.0 - variable.kick) * 4.5) * 180.0) : 0.0;",
+     "variable.recoil = variable.kick > 0.0 ? math.sin(math.sqrt(math.clamp((0.86 - variable.kick) * 1.17, 0.0, 1.0)) * 180.0) : 0.0;",
+     "variable.orbit = math.mod(variable.orbit + (query.is_charged ? (math.round(variable.orbit / 360.0) * 360.0 - variable.orbit) * math.min(1.0, query.delta_time * 5.0) : 40.0 * query.delta_time), 360.0);",
+     "variable.spin = math.mod(variable.spin + query.delta_time * 560.0 * variable.heat_e, 360.0);"
+    ],
+    "animate": [
+     "idle",
+     {
+      "look": "query.life_time > 2.0"
+     },
+     "shoot",
+     "notice_controller",
+     {
+      "spawn": "query.life_time < 2.0"
+     },
+     {
+      "hurt": "math.min(1.0, query.hurt_time * 0.12)"
+     },
+     {
+      "die": "query.is_alive ? 0.0 : math.min(1.0, query.death_ticks * 0.1)"
+     }
+    ]
+   },
+   "render_controllers": [
+    "controller.render.mcrpg.rune_sentinel"
+   ],
+   "spawn_egg": {
+    "base_color": "#2c2c33",
+    "overlay_color": "#4fe3e2"
+   },
+   "particle_effects": {
+    "embers": "mcrpg:soul_embers",
+    "dust": "mcrpg:stone_dust"
+   }
+  }
+ }
+}

@@ -1,0 +1,60 @@
+{
+  "format_version": "1.21.130",
+  "minecraft:item": {
+    "description": {
+      "identifier": "mcrpg:wardens_rib",
+      "menu_category": {
+        "category": "equipment",
+        "group": "mcrpg:itemGroup.name.scythes"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "mcrpg_wardens_rib"
+        }
+      },
+      "minecraft:display_name": {
+        "value": "Warden's Rib"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:damage": 9,
+      "minecraft:durability": {
+        "max_durability": 900
+      },
+      "minecraft:hand_equipped": true,
+      "minecraft:enchantable": {
+        "slot": "sword",
+        "value": 15
+      },
+      "minecraft:can_destroy_in_creative": false,
+      "minecraft:repairable": {
+        "repair_items": [
+          {
+            "items": [
+              "minecraft:echo_shard"
+            ],
+            "repair_amount": "query.max_durability * 0.5"
+          }
+        ]
+      },
+      "minecraft:use_modifiers": {
+        "use_duration": 72000,
+        "movement_modifier": 1.0
+      },
+      "minecraft:tags": {
+        "tags": [
+          "mcrpg:two_handed"
+        ]
+      },
+      "minecraft:swing_duration": {
+        "value": 0.7
+      },
+      "minecraft:cooldown": {
+        "category": "mcrpg_scythe",
+        "duration": 0.7,
+        "type": "attack"
+      }
+    }
+  }
+}

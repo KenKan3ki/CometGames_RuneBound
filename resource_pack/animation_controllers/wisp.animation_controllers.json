@@ -1,0 +1,36 @@
+{
+ "format_version": "1.10.0",
+ "animation_controllers": {
+  "controller.animation.mcrpg.wisp.notice": {
+   "initial_state": "calm",
+   "states": {
+    "calm": {
+     "transitions": [
+      {
+       "noticing": "query.has_target && query.life_time > 1.6"
+      }
+     ],
+     "blend_transition": 0.05
+    },
+    "noticing": {
+     "animations": [
+      "notice"
+     ],
+     "transitions": [
+      {
+       "hunting": "query.all_animations_finished || query.is_charged"
+      }
+     ],
+     "blend_transition": 0.2
+    },
+    "hunting": {
+     "transitions": [
+      {
+       "calm": "!query.has_target"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

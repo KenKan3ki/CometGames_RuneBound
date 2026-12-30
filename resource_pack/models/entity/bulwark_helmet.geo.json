@@ -1,0 +1,254 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.mcrpg.bulwark.helmet",
+    "texture_width": 128,
+    "texture_height": 128,
+    "visible_bounds_width": 3,
+    "visible_bounds_height": 4,
+    "visible_bounds_offset": [
+     0,
+     1.5,
+     0
+    ]
+   },
+   "bones": [
+    {
+     "name": "waist",
+     "pivot": [
+      0,
+      12,
+      0
+     ]
+    },
+    {
+     "name": "body",
+     "pivot": [
+      0,
+      24,
+      0
+     ],
+     "parent": "waist"
+    },
+    {
+     "name": "head",
+     "pivot": [
+      0,
+      24,
+      0
+     ],
+     "parent": "body",
+     "cubes": [
+      {
+       "origin": [
+        -4,
+        24,
+        -4
+       ],
+       "size": [
+        8,
+        8,
+        8
+       ],
+       "uv": [
+        0,
+        0
+       ],
+       "inflate": 0.82
+      },
+      {
+       "origin": [
+        -5,
+        23,
+        -5.7
+       ],
+       "size": [
+        10,
+        4,
+        4
+       ],
+       "uv": [
+        16,
+        25
+       ],
+       "inflate": 0.05
+      },
+      {
+       "origin": [
+        -5,
+        28.9,
+        -5.6
+       ],
+       "size": [
+        10,
+        3,
+        5
+       ],
+       "uv": [
+        78,
+        24
+       ],
+       "inflate": 0.02
+      },
+      {
+       "origin": [
+        -1,
+        22.8,
+        -6.05
+       ],
+       "size": [
+        2,
+        4,
+        1
+       ],
+       "uv": [
+        8,
+        41
+       ],
+       "inflate": -0.05
+      },
+      {
+       "origin": [
+        -1,
+        28.7,
+        -5.9
+       ],
+       "size": [
+        2,
+        4,
+        1
+       ],
+       "uv": [
+        14,
+        41
+       ],
+       "inflate": -0.05
+      },
+      {
+       "origin": [
+        -1,
+        32.6,
+        -4.6
+       ],
+       "size": [
+        2,
+        1,
+        10
+       ],
+       "uv": [
+        88,
+        13
+       ],
+       "inflate": 0.1
+      },
+      {
+       "origin": [
+        -1,
+        33.6,
+        -4
+       ],
+       "size": [
+        2,
+        2,
+        9
+       ],
+       "uv": [
+        56,
+        14
+       ],
+       "inflate": 0.2
+      },
+      {
+       "origin": [
+        -1,
+        35.6,
+        -2.6
+       ],
+       "size": [
+        2,
+        1,
+        7
+       ],
+       "uv": [
+        108,
+        24
+       ],
+       "inflate": 0.15
+      }
+     ]
+    },
+    {
+     "name": "rightArm",
+     "pivot": [
+      -5,
+      22,
+      0
+     ],
+     "parent": "body"
+    },
+    {
+     "name": "leftArm",
+     "pivot": [
+      5,
+      22,
+      0
+     ],
+     "parent": "body"
+    },
+    {
+     "name": "rightLeg",
+     "pivot": [
+      -1.9,
+      12,
+      0
+     ],
+     "parent": "body"
+    },
+    {
+     "name": "leftLeg",
+     "pivot": [
+      1.9,
+      12,
+      0
+     ],
+     "parent": "body"
+    },
+    {
+     "name": "tail",
+     "pivot": [
+      0,
+      34.6,
+      5
+     ],
+     "parent": "head",
+     "rotation": [
+      28,
+      0,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -1,
+        27.6,
+        4.4
+       ],
+       "size": [
+        2,
+        8,
+        2
+       ],
+       "uv": [
+        120,
+        0
+       ],
+       "inflate": 0.17
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "mcrpg:throwing_axe",
+      "menu_category": {
+        "category": "items",
+        "group": "mcrpg:itemGroup.name.scrolls_barbarian"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "mcrpg_throwing_axe"
+        }
+      },
+      "minecraft:display_name": {
+        "value": "Throwing Axe Scroll"
+      },
+      "minecraft:max_stack_size": 16
+    }
+  }
+}

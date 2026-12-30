@@ -1,0 +1,270 @@
+{
+ "entity_sounds": {
+  "entities": {
+   "mcrpg:dunelatch": {
+    "volume": 1.0,
+    "pitch": [
+     0.65,
+     0.8
+    ],
+    "events": {
+     "ambient": {
+      "sound": "dig.sand",
+      "volume": 0.35,
+      "pitch": 0.6
+     },
+     "hurt": "mob.spider.say",
+     "death": "mob.spider.death",
+     "step": {
+      "sound": "mob.spider.step",
+      "volume": 0.25,
+      "pitch": 0.8
+     }
+    }
+   },
+   "mcrpg:scorchmaw": {
+    "volume": 1.0,
+    "pitch": [
+     0.6,
+     0.75
+    ],
+    "events": {
+     "ambient": "mob.blaze.breathe",
+     "hurt": "mob.ravager.hurt",
+     "death": "mob.ravager.death",
+     "attack": "mob.ravager.bite",
+     "step": {
+      "sound": "mob.ravager.step",
+      "volume": 0.4,
+      "pitch": 0.9
+     },
+     "shoot": {
+      "sound": "mob.ghast.fireball",
+      "volume": 1.0,
+      "pitch": 0.8
+     },
+     "warn": {
+      "sound": "mob.blaze.breathe",
+      "volume": 1.5,
+      "pitch": 0.5
+     }
+    }
+   },
+   "mcrpg:risen_zombie": {
+    "volume": 0.8,
+    "pitch": [
+     0.7,
+     0.9
+    ],
+    "events": {
+     "ambient": "mob.zombie.say",
+     "hurt": "mob.zombie.hurt",
+     "death": "mob.zombie.death",
+     "step": {
+      "sound": "mob.zombie.step",
+      "volume": 0.45,
+      "pitch": 1.0
+     }
+    }
+   },
+   "mcrpg:risen_husk": {
+    "volume": 0.8,
+    "pitch": [
+     0.7,
+     0.9
+    ],
+    "events": {
+     "ambient": "mob.husk.ambient",
+     "hurt": "mob.husk.hurt",
+     "death": "mob.husk.death",
+     "step": {
+      "sound": "mob.husk.step",
+      "volume": 0.35,
+      "pitch": 1.0
+     }
+    }
+   },
+   "mcrpg:risen_drowned": {
+    "volume": 0.8,
+    "pitch": [
+     0.7,
+     0.9
+    ],
+    "events": {
+     "ambient": "mob.drowned.say",
+     "hurt": "mob.drowned.hurt",
+     "death": "mob.drowned.death",
+     "step": {
+      "sound": "mob.drowned.step",
+      "volume": 0.45,
+      "pitch": 1.0
+     }
+    }
+   },
+   "mcrpg:risen_zombie_villager": {
+    "volume": 0.8,
+    "pitch": [
+     0.7,
+     0.9
+    ],
+    "events": {
+     "ambient": "mob.zombie_villager.say",
+     "hurt": "mob.zombie_villager.hurt",
+     "death": "mob.zombie_villager.death",
+     "step": {
+      "sound": "mob.zombie.step",
+      "volume": 0.45,
+      "pitch": 1.0
+     }
+    }
+   },
+   "mcrpg:risen_zombified_piglin": {
+    "volume": 0.8,
+    "pitch": [
+     0.7,
+     0.9
+    ],
+    "events": {
+     "ambient": "mob.zombiepig.zpig",
+     "hurt": "mob.zombiepig.zpighurt",
+     "death": "mob.zombiepig.zpigdeath"
+    }
+   },
+   "mcrpg:risen_skeleton": {
+    "volume": 0.8,
+    "pitch": [
+     0.7,
+     0.9
+    ],
+    "events": {
+     "ambient": "mob.skeleton.say",
+     "hurt": "mob.skeleton.hurt",
+     "death": "mob.skeleton.death",
+     "step": {
+      "sound": "mob.skeleton.step",
+      "volume": 0.45,
+      "pitch": 1.0
+     }
+    }
+   },
+   "mcrpg:risen_stray": {
+    "volume": 0.8,
+    "pitch": [
+     0.7,
+     0.9
+    ],
+    "events": {
+     "ambient": "mob.stray.ambient",
+     "hurt": "mob.stray.hurt",
+     "death": "mob.stray.death",
+     "step": {
+      "sound": "mob.stray.step",
+      "volume": 0.45,
+      "pitch": 1.0
+     }
+    }
+   },
+   "mcrpg:risen_bogged": {
+    "volume": 0.8,
+    "pitch": [
+     0.7,
+     0.9
+    ],
+    "events": {
+     "ambient": "mob.bogged.ambient",
+     "hurt": "mob.bogged.hurt",
+     "death": "mob.bogged.death",
+     "step": {
+      "sound": "mob.bogged.step",
+      "volume": 0.45,
+      "pitch": 1.0
+     }
+    }
+   },
+   "mcrpg:risen_parched": {
+    "volume": 0.8,
+    "pitch": [
+     0.7,
+     0.9
+    ],
+    "events": {
+     "ambient": "mob.parched.ambient",
+     "hurt": "mob.parched.hurt",
+     "death": "mob.parched.death",
+     "step": {
+      "sound": "mob.parched.step",
+      "volume": 0.45,
+      "pitch": 1.0
+     }
+    }
+   },
+   "mcrpg:risen_wither_skeleton": {
+    "volume": 0.8,
+    "pitch": [
+     0.7,
+     0.9
+    ],
+    "events": {
+     "ambient": "entity.wither_skeleton.ambient",
+     "hurt": "entity.wither_skeleton.hurt",
+     "death": "entity.wither_skeleton.death",
+     "step": {
+      "sound": "entity.wither_skeleton.step",
+      "volume": 0.45,
+      "pitch": 1.0
+     }
+    }
+   },
+   "mcrpg:risen_spider": {
+    "volume": 0.8,
+    "pitch": [
+     0.7,
+     0.9
+    ],
+    "events": {
+     "ambient": "mob.spider.say",
+     "hurt": "mob.spider.say",
+     "death": "mob.spider.death",
+     "step": {
+      "sound": "mob.spider.step",
+      "volume": 0.35,
+      "pitch": 1.0
+     }
+    }
+   },
+   "mcrpg:risen_cave_spider": {
+    "volume": 0.8,
+    "pitch": [
+     0.7,
+     0.9
+    ],
+    "events": {
+     "ambient": "mob.spider.say",
+     "hurt": "mob.spider.say",
+     "death": "mob.spider.death",
+     "step": {
+      "sound": "mob.spider.step",
+      "volume": 0.35,
+      "pitch": 1.0
+     }
+    }
+   },
+   "mcrpg:risen_creeper": {
+    "volume": 0.8,
+    "pitch": [
+     0.7,
+     0.9
+    ],
+    "events": {
+     "hurt": "mob.creeper.say",
+     "death": "mob.creeper.death",
+     "fuse": {
+      "sound": "random.fuse",
+      "volume": 1.0,
+      "pitch": 0.5
+     }
+    }
+   }
+  }
+ }
+}

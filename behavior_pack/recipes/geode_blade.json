@@ -1,0 +1,39 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "mcrpg:recipe_geode_blade"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "AAA",
+      "CWC",
+      "BBB"
+    ],
+    "key": {
+      "A": {
+        "item": "minecraft:amethyst_shard"
+      },
+      "C": {
+        "item": "minecraft:calcite"
+      },
+      "W": {
+        "item": "mcrpg:amethyst_sword"
+      },
+      "B": {
+        "item": "minecraft:smooth_basalt"
+      }
+    },
+    "unlock": [
+      {
+        "item": "minecraft:amethyst_shard"
+      }
+    ],
+    "result": {
+      "item": "mcrpg:geode_blade",
+      "count": 1
+    }
+  }
+}

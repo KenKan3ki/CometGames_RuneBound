@@ -1,0 +1,134 @@
+// 0.31.0: the kitchen. Recipes, cooking, perks, meal effects on every class, hearts, HUD codes, and the files behind them.
+import { GameMode, ItemStack, system, world as W } from "@minecraft/server";
+import fs from "fs";
+import { player, run, world } from "./sim.mjs";
+await import("./s/main.js");
+const C = await import("./s/engine/classes.js"), S = await import("./s/skills/side.js"), M = await import("./s/food/meals.js"), K = await import("./s/food/kitchen.js"), CO = await import("./s/food/counter.js"),
+  F = await import("./s/food/meal_effect.js"), E = await import("./s/food/eating.js"), H = await import("./s/engine/hud.js"), SU = await import("./s/engine/summons.js"), L = await import("./s/engine/lore.js"), ST = await import("./s/engine/state.js");
+let bad = 0; const ok = (v, what) => { console.log(v ? "ok  " : "BAD ", what); if (!v) bad++; };
+const near = (a, b) => Math.abs(a - b) < 1e-6;
+const p = player(world([])), props = {}, inv = Array(36).fill(undefined), dropped = []; let mode = GameMode.Survival;
+p.typeId = "minecraft:player"; p.isValid = true; p.getDynamicProperty = (k) => props[k]; p.setDynamicProperty = (k, v) => { if (v === undefined) delete props[k]; else props[k] = v; };
+p.getRotation = () => ({ x: 0, y: 0 }); p.getGameMode = () => mode; p.playSound = () => {}; p.sendMessage = () => {}; p.dimension.spawnItem = (s) => { dropped.push(s); };
+const container = { size: 36, get emptySlotsCount() { return inv.filter((x) => !x).length; }, getItem: (i) => inv[i]?.clone(), setItem: (i, s) => { inv[i] = s?.clone(); }, addItem: (s) => { const same = inv.findIndex((x) => x?.typeId === s.typeId && x.amount + s.amount <= 64); if (same >= 0) { inv[same].amount += s.amount; return; } const i = inv.findIndex((x) => !x); if (i < 0) return s; inv[i] = s.clone(); } };
+// health and Health Boost the way the game does it: the effect's end takes health above the new maximum away
+const fx = {}, health = { currentValue: 20, get effectiveMax() { return 20 + (fx.health_boost ? 4 * (fx.health_boost.amplifier + 1) : 0); }, setCurrentValue(v) { this.currentValue = v; } };
+p.getEffect = (n) => fx[n]; p.addEffect = (n, duration, o) => { fx[n] = { amplifier: o.amplifier, duration }; }; p.removeEffect = (n) => { delete fx[n]; health.currentValue = Math.min(health.currentValue, health.effectiveMax); };
+p.getComponent = (n) => (n === "minecraft:inventory" ? { container } : n === "minecraft:health" ? health : n === "minecraft:equippable" ? { getEquipment: () => undefined, setEquipment: () => true } : undefined);
+const clear = () => { inv.fill(undefined); dropped.length = 0; }, put = (...list) => list.forEach(([id, n]) => container.addItem(new ItemStack(id, n)));
+const have = (id) => inv.reduce((n, s) => n + (s?.typeId === id ? s.amount : 0), 0), cooking = (lvl, xp = 0) => { props["mcrpg:side"] = JSON.stringify({ cooking: { lvl, xp } }); S.forgetSide(p.id); };
+
+// ---- the list
+ok(M.MEALS.length === 49 && new Set(M.MEALS.map((m) => m.id)).size === 49, "49 meals, each once");
+ok(["handheld", "bowl", "plate", "sweet"].map((k) => M.MEALS.filter((m) => m.kind === k).length).join() === "13,13,15,8", "13 handhelds, 13 bowls, 15 plates, 8 sweets");
+ok(M.MEALS.every((m) => m.needs.length <= 4 && Number.isInteger(m.fills * 2) && m.fills <= 10), "at most 4 ingredients (the counter has 4 slots), hunger in halves");
+const items = fs.readdirSync(process.env.RB_ITEMS).map((f) => JSON.parse(fs.readFileSync(`${process.env.RB_ITEMS}/${f}`, "utf8"))["minecraft:item"]), byId = Object.fromEntries(items.map((i) => [i.description.identifier, i.components]));
+const lost = [...M.MEALS, M.CHEESE_ITEM].flatMap((m) => [m.id, ...m.needs.map(([id]) => id)]).filter((id) => id.startsWith("mcrpg:") && !byId[id]);
+ok(!lost.length, `every meal and ingredient of ours has an item ${lost}`);
+ok(M.MEALS.every((m) => byId[m.id]["minecraft:food"].nutrition === m.fills * 2 && byId[m.id]["minecraft:food"].saturation_modifier === M.KINDS[m.kind].saturation), "items fill what the list says");
+ok(byId["mcrpg:blt"]["minecraft:use_modifiers"].use_duration === 0.8 && byId["mcrpg:beef_stew"]["minecraft:use_modifiers"].use_duration === 1.6, "handhelds are eaten in half the time");
+const block = JSON.parse(fs.readFileSync(`${process.env.RB_ITEMS}/../blocks/kitchen_counter.json`, "utf8"))["minecraft:block"], rp = `${process.env.RB_ITEMS}/../../resource_pack`;
+ok(block.components[CO.KITCHEN_COUNTER] && block.components["minecraft:block_entity"].container.slot_count === CO.SLOTS && fs.existsSync(`${rp}/textures/blocks/mcrpg_kitchen_counter_top.png`), "the Kitchen Counter is a block with pictures");
+// ---- the list: no two dishes are made of the same kinds of food, or the counter couldn't tell them apart
+ok(new Set(K.DISHES.map((d) => d.needs.map(([id]) => id).sort().join())).size === 50, "every dish has its own mix of ingredients");
+// ---- the counter
+globalThis.__players = [p]; p.id = "p"; p.dimension.id = "overworld"; p.location = { x: 1, y: 64, z: 1 }; p.dimension.playSound = () => {}; p.dimension.spawnParticle = () => {};
+const box = Array(CO.SLOTS).fill(undefined), bc = { size: CO.SLOTS, getItem: (i) => box[i]?.clone(), setItem: (i, x) => { box[i] = x?.clone(); } };
+const counter = { typeId: CO.KITCHEN_COUNTER, dimension: p.dimension, location: { x: 0, y: 64, z: 0 }, getComponent: () => ({ container: bc }) };
+const empty = () => { for (const i of [0, 1, 2, 3, 4]) box[i] = undefined; CO.__test.counters.clear(); clear(); }, into = (...l) => l.forEach(([id, n], i) => { box[i] = id ? new ItemStack(id, n) : undefined; });
+const look = async (n = 1) => { for (let i = 0; i < n; i++) { system.currentTick += 2; CO.tickCounter(counter); } }, bare = (x) => x.nameTag.replace("§r§g§h§r", ""), text = () => bare(box[10]), left = () => box.slice(0, 4).map((x) => (x ? `${x.amount} ${x.typeId.split(":")[1]}` : "-")).join(", ");
+const out = () => (box[4] && box[4].typeId !== "mcrpg:kitchen_blank" ? `${box[4].amount} ${box[4].typeId}` : "nothing"), hintOut = () => box[CO.SLOT.result].typeId;
+/** The press on the meal: the game quick-moves its picture into the bag. */
+const take = async () => { const at = inv.findIndex((x) => !x), it = box[4]?.clone(); if (at < 0 || !it) return false; box[4] = undefined; inv[at] = it; CO.__test.pressed({ player: p, itemStack: it.clone(), slot: at }); await look(); return true; };
+CO.__test.using.set("p", counter);
+cooking(1); empty(); into(["mcrpg:cheese", 2], ["minecraft:bread", 5]); await look(); ok(out() === "1 mcrpg:cheese_sandwich" && left() === "2 cheese, 5 bread, -, -" && CO.isGhost(box[4]), "the meal shows at once, and nothing is used yet");
+await take(); ok(have("mcrpg:cheese_sandwich") === 1 && left() === "1 cheese, 4 bread, -, -" && !inv.some((x) => x && CO.isGhost(x)), "a press: a real sandwich in your bag for 1 cheese and 1 bread"); ok(S.progress(p, "cooking").xp === 20, "and 20 Cooking XP");
+ok(out() === "1 mcrpg:cheese_sandwich", "the next one is there right away"); await take(); ok(have("mcrpg:cheese_sandwich") === 2 && left() === "-, 3 bread, -, -" && out() === "nothing", "until something runs out"); await take(); ok(have("mcrpg:cheese_sandwich") === 2, "then a press makes nothing");
+ok(text() === "" && box.slice(5, 9).every((x) => x.typeId === "mcrpg:kitchen_blank") && hintOut() === "mcrpg:kitchen_blank", "no words and no hints on their own, like a crafting table");
+empty(); into(["mcrpg:cheese", 1], ["minecraft:bread", 1]); await look(); { const pic = box[4].clone(); box[0] = undefined; inv[5] = pic; CO.__test.pressed({ player: p, itemStack: pic.clone(), slot: 5 }); ok(!inv.some(Boolean) && left() === "-, 1 bread, -, -", "food taken out just before the press: no meal out of nothing"); }
+empty(); into(["mcrpg:cheese", 1], ["minecraft:bread", 1]); await look(); { const pic = box[4].clone(); inv[5] = pic; CO.__test.pressed({ player: p, itemStack: pic.clone(), slot: 5 }); inv[5] = pic; CO.__test.pressed({ player: p, itemStack: pic.clone(), slot: 5 }); ok(have("mcrpg:cheese_sandwich") === 1 && left() === "-, -, -, -", "two presses at the same moment on food for one: one meal"); }
+{ empty(); into(["mcrpg:cheese", 1], ["minecraft:bread", 1]); await look(); const pic = box[4].clone(); CO.__test.using.delete("p"); inv[5] = pic; CO.__test.pressed({ player: p, itemStack: pic.clone(), slot: 5 }); ok(!inv.some(Boolean) && left() === "1 cheese, 1 bread, -, -", "a picture without a counter is only a picture"); CO.__test.using.set("p", counter); }
+empty(); into(["minecraft:bread", 1], ["mcrpg:bacon", 1], ["mcrpg:lettuce", 1], ["mcrpg:tomato", 1]); await look(); ok(out() === "nothing" && text() === "§4Cooking level 6", "a BLT waits for Cooking 6, and says so"); CO.__test.make(p, "mcrpg:blt"); ok(!have("mcrpg:blt") && box[0], "a press can't get round that");
+const xp0 = S.progress(p, "cooking").xp; empty(); into(["minecraft:milk_bucket", 1]); await look(); ok(out() === "3 mcrpg:cheese", "milk shows 3 cheese"); await take(); ok(have("mcrpg:cheese") === 3 && left() === "1 bucket, -, -, -" && S.progress(p, "cooking").xp === xp0, "a press: 3 cheese, the bucket stays, no XP");
+cooking(9); empty(); into(["mcrpg:roast_ham", 3], ["minecraft:brown_egg", 1], ["minecraft:egg", 1]); await look(); await take(); ok(have("mcrpg:ham_and_eggs") === 1 && left() === "2 roast_ham, -, -, -", "any color of egg works, from two slots");
+empty(); into(["minecraft:bowl", 9], ["mcrpg:tomato", 1], ["mcrpg:onion", 9]); await look(); ok(out() === "nothing" && text() === "", "one tomato short: no soup");
+empty(); into(["minecraft:cobblestone", 1]); await look(); ok(out() === "nothing" && text() === "", "something that isn't food: nothing");
+cooking(10); empty(); into(["minecraft:bowl", 9], ["mcrpg:tomato", 7], ["mcrpg:onion", 9]); await look(); ok(out() === "3 mcrpg:tomato_soup", "Big Batch: it shows 3 soups"); await take(); ok(have("mcrpg:tomato_soup") === 3 && left() === "6 bowl, 1 tomato, 6 onion, -", "and a press makes 3");
+box[1] = new ItemStack("mcrpg:tomato", 60); await look(); ok(out() === "4 mcrpg:tomato_soup", "4 at most");
+empty(); into(["mcrpg:cheese", 1], ["minecraft:bread", 1]); await look(); inv.fill(new ItemStack("minecraft:dirt", 64)); ok(!(await take()) && left() === "1 cheese, 1 bread, -, -", "a full bag: nothing moves, nothing is used"); clear();
+cooking(20); let kept = 0; const real = Math.random; for (let i = 0; i < 200; i++) { empty(); into(["minecraft:bread", 4], ["mcrpg:cheese", 4]); await look(); await take(); kept += (box[0]?.amount ?? 0) + (box[1]?.amount ?? 0); } ok(kept > 140 && kept < 260, `Nothing Wasted: ${kept} ingredients kept in 800 sandwiches`);
+Math.random = () => 0; empty(); into(["minecraft:bowl", 1], ["mcrpg:tomato", 2], ["mcrpg:onion", 1]); await look(); await take(); Math.random = real; ok(left() === "-, 1 tomato, -, -", "never the bowl");
+// every meal can be made, for exactly its food
+cooking(30); { const off = []; for (const d of K.DISHES) { empty(); into(...d.needs); await look(); const shows = out(); Math.random = () => 0.99; await take(); Math.random = real; if (shows !== `${d.makes ?? 1} ${d.id}` || have(d.id) !== (d.makes ?? 1) || left().replace("1 bucket", "-") !== "-, -, -, -") off.push(d.id); } ok(!off.length, `all 50 dishes: shown, made and paid for ${off}`); }
+// food that lands in the wrong place, and what an older counter still had in its result slot
+empty(); into(["mcrpg:corn", 1]); await look(); box[6] = new ItemStack("minecraft:egg", 5); box[4] = new ItemStack("minecraft:wheat", 2); await look(); ok(left() === "1 corn, 2 wheat, 5 egg, -" && out() === "nothing" && CO.isGhost(box[6]), "food in the wrong slot moves to a free one");
+empty(); into(["mcrpg:corn", 1], ["minecraft:wheat", 1], ["minecraft:egg", 1], ["mcrpg:fat", 1]); box[4] = new ItemStack("minecraft:dirt", 7); await look(); ok(have("minecraft:dirt") === 7 && out() === "nothing", "or goes back to you when all four are full");
+empty(); box[4] = new ItemStack("mcrpg:blt", 3); await look(); ok(have("mcrpg:blt") === 3 && left() === "-, -, -, -", "meals an older counter had finished come to you");
+p.location = { x: 50, y: 64, z: 0 }; empty(); into(["mcrpg:cheese", 1], ["minecraft:bread", 1]); await look(5); ok(left() === "1 cheese, 1 bread, -, -", "with nobody near it does nothing"); p.location = { x: 1, y: 64, z: 1 };
+for (let lvl = 1; lvl <= 30; lvl += 7) { cooking(lvl); for (const d of K.DISHES) for (let n = 0; n <= d.needs.length; n++) { empty(); into(...d.needs.slice(0, n)); await look(); if (!/^(§4Cooking level \d+)?$/.test(text()) || /undefined|NaN/.test(box.map((x) => `${x?.nameTag}`).slice(4).join())) ok(false, `text at level ${lvl}, ${d.name}, ${n} in: ${text()}`); } }
+// ---- the recipe book: a page of 28 pictures, and what a press does
+const page = () => CO.SLOT.book.map((i) => box[i]), first = () => page()[0].typeId.split(":")[1], bag = () => inv.filter(Boolean).map((x) => `${x.amount} ${x.typeId.split(":")[1]}`).join(", "), dish = (n) => K.dishOf(`mcrpg:${n}`);
+CO.SLOT.book.concat(CO.SLOT.result, CO.SLOT.filter).forEach((i) => { box[i] = undefined; }); cooking(6); empty(); put(["minecraft:bread", 6], ["mcrpg:bacon", 2], ["mcrpg:lettuce", 2], ["mcrpg:tomato", 7], ["mcrpg:onion", 1], ["minecraft:bowl", 1]); await look();
+ok(new Set(page().map((x) => x.typeId)).size === 28 && page().every(CO.isGhost), "page 1 of the book: 28 dishes, as pictures"); const tag = (i) => box[i].nameTag.replace("§r§g§h§r", "").replace(/§./g, ""); ok(tag(CO.SLOT.page) === "1/2" && tag(CO.SLOT.title) === "All", "1/2, All");
+ok(page().slice(0, 2).map((x) => x.typeId.split(":")[1]).join() === "tomato_soup,blt", `first what you can make: ${page().slice(0, 3).map((x) => x.typeId)}`);
+const marks = page().map((x) => (x.nameTag.includes("§8§9") ? 2 : x.nameTag.includes("§c§d") ? 1 : 0)); ok(marks.join("") === [...marks].sort().join("") && marks.filter((m) => m === 2).length === 28 - K.DISHES.filter((d) => d.level <= 6).length, `then what's missing something, then what's locked: ${marks.join("")}`);
+ok(page().every((x) => x.nameTag.length < 200 && !/undefined|NaN/.test(x.nameTag)), page()[1].nameTag.replace(/\n/g, " / "));
+const press = async (name) => { CO.turn(p, name); await look(); }, shown = () => page().filter((x) => x.typeId !== "mcrpg:kitchen_blank").map((x) => x.typeId);
+const one = shown(); await press("Next page"); const two = shown(); ok(two.length === 22 && new Set([...one, ...two]).size === 50 && tag(CO.SLOT.page) === "2/2", "page 2: the other 22, all 50 in the book"); await press("Next page"); ok(shown().join() === one.join(), "on from the last page is the first"); await press("Page back"); ok(shown().join() === two.join(), "and back from the first is the last");
+for (const [tab, kind, n] of [["Handhelds", "handheld", 14], ["Bowls", "bowl", 13], ["Plates", "plate", 15], ["Sweets", "sweet", 8]]) { await press(tab); ok(shown().length === n && shown().every((id) => (dish(id.split(":")[1]).kind ?? "handheld") === kind) && tag(CO.SLOT.title) === tab && box[CO.SLOT.next].nameTag.includes("§0§0") && box[CO.SLOT.prev].nameTag.includes("§0§0") && CO.SLOT.tabs.filter((i) => box[i].nameTag.includes("§a§b")).length === 1, `the ${tab} tab: ${n} dishes on one page, no arrows`); }
+await press("All"); ok(shown().join() === one.join(), "back to All, page 1"); { const was = JSON.stringify(shown()); await press("Cheese"); await press(""); ok(JSON.stringify(shown()) === was, "another name does nothing"); }
+{ const into30 = async (i) => { inv[30] = box[i].clone(); CO.__test.pressed({ player: p, itemStack: inv[30], slot: 30 }); await look(); return !inv[30]; };
+  ok(await into30(CO.SLOT.next) && shown().join() === two.join(), "the arrow's picture lands in your bag: it vanishes and the page turns"); ok(await into30(CO.SLOT.tabs[4]) && tag(CO.SLOT.title) === "Sweets", "a tab's too"); await into30(CO.SLOT.tabs[0]);
+  ok(await into30(CO.SLOT.filter) && box[CO.SLOT.filter].nameTag.includes("{on}"), "and the button's"); await into30(CO.SLOT.filter); ok(await into30(CO.SLOT.book[1]) && left() === "1 bread, 1 bacon, 1 lettuce, 1 tomato", `a dish's puts its food in: ${left()}`); empty(); put(["minecraft:bread", 6], ["mcrpg:bacon", 2], ["mcrpg:lettuce", 2], ["mcrpg:tomato", 7], ["mcrpg:onion", 1], ["minecraft:bowl", 1]); await look(); }
+CO.filter(p); await look(); { const mine = new Set(inv.filter(Boolean).map((x) => K.asFood(x.typeId))), any = K.DISHES.filter((d) => d.needs.some(([id]) => id !== "minecraft:bowl" && mine.has(id))), all = []; for (let i = 0; i < Math.ceil(any.length / 28); i++) { all.push(...shown()); await press("Next page"); }
+  ok(any.length > 10 && any.length < 50 && all.length === any.length && any.every((d) => all.includes(d.id)) && box[CO.SLOT.filter].nameTag.includes("{on}"), `the button shows every dish you have an ingredient of: ${any.length}, not only the 2 you can make`); ok(all.slice(0, 2).join() === "mcrpg:tomato_soup,mcrpg:blt", "the ones you can make come first"); ok(!all.includes("mcrpg:rice_pudding"), "a bowl alone doesn't count");
+  CO.__test.stateOf(counter).page = 0; inv[2] = undefined; await look(); ok(page()[1].typeId === "mcrpg:blt" && page()[1].nameTag.includes("§c§d"), "nothing jumps while the book is open, a dish only turns red"); }
+{ CO.filter(p); empty(); CO.filter(p); await look(); ok(shown().length === 0, "an empty bag: an empty page"); into(["mcrpg:fat", 1]); CO.filter(p); CO.filter(p); await look(); ok(shown().length > 0 && shown().every((id) => dish(id.split(":")[1]).needs.some(([x]) => x === "mcrpg:fat")), "what's already in the counter counts too"); CO.filter(p); }
+empty(); put(["minecraft:bread", 6], ["mcrpg:bacon", 2], ["mcrpg:lettuce", 2], ["mcrpg:tomato", 7], ["mcrpg:onion", 1], ["minecraft:bowl", 1]); await look(); ok(shown().length === 28, "again: all of them");
+CO.pick(p, dish("blt")); await look(); ok(left() === "1 bread, 1 bacon, 1 lettuce, 1 tomato" && bag() === "5 bread, 1 bacon, 1 lettuce, 6 tomato, 1 onion, 1 bowl", `a press puts one set in: ${left()}`); CO.pick(p, dish("blt")); ok(left() === "2 bread, 2 bacon, 2 lettuce, 2 tomato", "another press, another set"); CO.pick(p, dish("blt")); ok(left() === "2 bread, 2 bacon, 2 lettuce, 2 tomato", "a third does nothing: the bacon is gone");
+await look(); ok(page().map((x) => x.typeId).slice(0, 2).join() === "mcrpg:tomato_soup,mcrpg:blt", "nothing moves in the book while it's open");
+CO.pick(p, dish("tomato_soup")); await look(); ok(left() === "1 bowl, 1 onion, -, 2 tomato" && have("mcrpg:bacon") === 2 && have("minecraft:bread") === 6, `another dish: the old food goes back to the bag, the new food in: ${left()}`); ok(out() === "1 mcrpg:tomato_soup", "and it's ready");
+CO.pick(p, dish("cheese_sandwich")); await look(); ok(left() === "-, -, -, -" && text() === "" && box[6].nameTag.includes("§c§d") && box[CO.SLOT.result].typeId === "mcrpg:cheese_sandwich" && !box[5].nameTag.includes("§c§d"), `something missing: nothing moves, the slots show it, red for what you don't have`); await look(80); ok(hintOut() === "mcrpg:cheese_sandwich" && out() === "nothing", "and it stays");
+into(["mcrpg:onion", 1]); await look(); ok(hintOut() === "mcrpg:kitchen_blank", "until you put something else in"); empty(); CO.pick(p, dish("hunters_feast")); await look(); ok(text() === "§4Cooking level 30" && hintOut() === "mcrpg:hunters_feast", "a locked dish says its level");
+empty(); CO.__test.stateOf(counter).pin = undefined; into(["minecraft:bread", 64], ["mcrpg:cheese", 64]); put(["minecraft:bread", 2], ["mcrpg:cheese", 2]); CO.pick(p, dish("cheese_sandwich")); ok(left() === "64 bread, 64 cheese, 1 bread, 1 cheese", `a full slot: the rest goes in the next one (${left()})`); cooking(1); empty(); inv[0] = new ItemStack("minecraft:brown_egg", 1); inv[1] = new ItemStack("minecraft:egg", 9); inv[2] = new ItemStack("mcrpg:corn", 2); inv[3] = new ItemStack("minecraft:wheat", 1); cooking(2); CO.pick(p, dish("corn_bread")); ok(left() === "2 corn, 1 wheat, 1 brown_egg, -" && inv[1].amount === 9, "eggs of any color");
+empty(); box[20] = undefined; await look(); ok(CO.isGhost(box[20]), "the picture you pressed comes back"); box[20] = new ItemStack("minecraft:dirt", 1); await look(); ok(CO.isGhost(box[20]) && left().includes("dirt"), "food can't get lost in the book");
+// ---- a counter placed before 0.35.0 has 43 slots: the first press puts a new one in its place
+{ clear(); const old = Array(43).fill(undefined); old[1] = new ItemStack("mcrpg:cheese", 7); old[4] = new ItemStack("mcrpg:blt", 2); old[12] = box[CO.SLOT.book[1]].clone(); let now = null; const set = [];
+  const dim = { ...p.dimension, id: "overworld", setBlockType: (at, t) => { set.push(t); }, getBlock: () => ({ setPermutation: (x) => { set.push(x); now = 50; }, getComponent: () => (now ? { container: { size: now } } : undefined) }) };
+  const b = { typeId: CO.KITCHEN_COUNTER, dimension: dim, location: { x: 9, y: 64, z: 9 }, permutation: "same way round", getComponent: () => ({ container: { size: 43, getItem: (i) => old[i], setItem: (i, x) => { old[i] = x; } } }) };
+  CO.tickCounter(b); CO.renew(b, p); ok(set.join() === "minecraft:air,same way round" && have("mcrpg:cheese") === 7 && have("mcrpg:blt") === 2 && inv.filter(Boolean).length === 2, `an old counter: a new one, turned the same way, and you get its food (${bag()})`); clear(); }
+// ---- the screen file
+const ui = JSON.parse(fs.readFileSync(`${rp}/ui/kitchen.json`, "utf8")), hook = JSON.parse(fs.readFileSync(`${rp}/ui/data_driven_container_screen.json`, "utf8")).screen, all = JSON.stringify(ui);
+ok(hook.modifications[0].value.length === 6 && 2 === hook.modifications[0].value.filter((v) => v.requires.includes(`'${block.components["minecraft:block_entity"].container.title}'`)).length && ui.tv && ui.phone, "the game's screen makes way for ours by the container's title");
+ok([...Array(CO.SLOTS).keys()].every((i) => all.includes(`"collection_index":${i}`) || i === CO.SLOT.spare) && !/flame|fire|arrow_active/.test(all), "every slot is drawn, and no fire");
+for (const t of all.matchAll(/"texture":"(textures\/spell_ui[^"]+)"/g)) ok(fs.existsSync(`${rp}/${t[1]}.png`), t[1]);
+// ---- eating
+clear(); cooking(1); F.endMeals(p); C.setClass(p, "mage");
+E.ate(p, "mcrpg:blt"); ok(!F.mealsOn(p).length, "a handheld gives no effect");
+E.ate(p, "mcrpg:beef_stew"); ok(F.hasMeal(p, "bowl") && F.mealsOn(p)[0][1] === 303 && have("minecraft:bowl") === 1, "a stew: 5:03 at Cooking 1, and the bowl comes back");
+E.ate(p, "mcrpg:rice_pudding"); ok(!F.hasMeal(p, "bowl") && F.hasMeal(p, "sweet") && have("minecraft:bowl") === 2, "the next meal takes its place");
+E.ate(p, "mcrpg:hunters_feast"); ok(F.mealsOn(p)[0][1] === Math.round(960 * 1.01), "Hunter's Feast lasts twice as long");
+F.startMeal(p, "sweet", 3); F.forgetMeals(p.id); ok(F.hasMeal(p, "sweet"), "saved on the player"); F.tickMeals(p); F.tickMeals(p); ok(F.tickMeals(p)[0] === "sweet" && !F.mealsOn(p).length && !("mcrpg:meals" in props), "and gone when the time is up");
+cooking(30); E.ate(p, "mcrpg:beef_stew"); E.ate(p, "mcrpg:corn_bread"); ok(F.mealsOn(p).length === 2 && F.mealsOn(p)[0][1] === 390, "Second Helping: two at once, 30% longer"); E.ate(p, "mcrpg:sunday_roast"); ok(F.hasMeal(p, "sweet") && F.hasMeal(p, "plate") && !F.hasMeal(p, "bowl"), "a third pushes the oldest out"); F.endMeals(p); cooking(1);
+// ---- what a bowl does for each class
+const second = (cls, from = 0) => { C.setClass(p, cls); C.setRes(p, cls, from); ST.st(p).lastCombat = system.currentTick; C.tickResource(p, []); return C.getRes(p, cls) - from; };
+for (const [cls, plain, more] of [["mage", 5, 5.75], ["fighter", 1 / 3, 1 / 3 * 1.15], ["ranger", 3, 3.45], ["rogue", 10, 11.5], ["cleric", 1.5, 1.725], ["bard", 0.5, 0.575], ["necromancer", 0.2, 1 / 3]]) {
+  F.endMeals(p); const a = second(cls); F.startMeal(p, "bowl", 99); const b = second(cls); ok(near(a, plain) && near(b, more), `${cls}: ${plain.toFixed(2)} a second, ${more.toFixed(2)} with a bowl`);
+}
+const gain = (cls, fn) => { const one = () => { C.setClass(p, cls); C.setRes(p, cls, 0); fn(); return C.getRes(p, cls); }; F.endMeals(p); const a = one(); F.startMeal(p, "bowl", 99); return one() / a; };
+ok(near(gain("vanguard", () => C.onHurtBy(p, 4)), 1.15), "Vanguard: 15% more Resolve from hits"); ok(near(gain("barbarian", () => C.onDealDamage(p, 4)), 1.15), "Barbarian: 15% more Rage");
+C.setClass(p, "summoner"); F.endMeals(p); const cap = [SU.boundCap(p), C.resMax(p)]; F.startMeal(p, "bowl", 99); ok(SU.boundCap(p) === cap[0] + 10 && C.resMax(p) === cap[1] + 10 && near(second("summoner"), 4), "Summoner: 10 more mana to bind, same refill");
+// ---- sweets and hearts
+F.endMeals(p); props["mcrpg:side"] = "{}"; S.forgetSide(p.id); S.gain(p, "mining", 5); const a = S.progress(p, "mining").xp; F.startMeal(p, "sweet", 99); S.gain(p, "mining", 10); ok(near(S.progress(p, "mining").xp - a, 12), "sweet: 12 XP in place of 10");
+F.endMeals(p); C.setClass(p, "mage"); C.tickPassives(p); ok(health.effectiveMax === 20, "10 hearts"); E.ate(p, "mcrpg:sunday_roast"); await run(3); ok(health.effectiveMax === 24 && health.currentValue === 24, "a plate: 12 hearts, the new ones full");
+health.currentValue = 23; F.endMeals(p); C.tickPassives(p); ok(health.effectiveMax === 20 && health.currentValue === 20 && !("mcrpg:vg_boost" in props), "it ends: 10 hearts again");
+C.setClass(p, "vanguard"); C.tickPassives(p); ok(health.effectiveMax === 28, "Vanguard: 14 hearts"); F.startMeal(p, "plate", 99); C.tickPassives(p); ok(health.effectiveMax === 32, "with a plate: 16");
+health.currentValue = 26; F.endMeals(p); C.tickPassives(p); ok(health.effectiveMax === 28 && health.currentValue === 26, "the plate ends: 14, and no health is lost that still fits");
+props["mcrpg:vg_boost"] = true; C.setClass(p, "mage"); C.tickPassives(p); ok(health.effectiveMax === 20 && !fx.health_boost, "a world from before 0.31.0: leaving the Vanguard still takes its hearts");
+p.addEffect("health_boost", 600, { amplifier: 4 }); C.tickPassives(p); F.startMeal(p, "plate", 99); C.tickPassives(p); ok(fx.health_boost.amplifier === 4, "a stronger boost from somewhere else is left alone"); p.removeEffect("health_boost");
+// ---- HUD and lore
+F.endMeals(p); (await import("./s/engine/hud_source.js")).useSpellBookHud(); ok(!/bowl|plate|sweet/.test(H.buildHud(p).title), "no sign with no meal");
+F.startMeal(p, "bowl", 9, 2); F.startMeal(p, "sweet", 9, 2); ok(/\{bowl\}\{sweet_\}/.test(H.buildHud(p).title), "a sign for each meal");
+for (const m of [...M.MEALS, M.CHEESE_ITEM, { id: "mcrpg:kitchen_counter" }]) { const l = L.itemLore(m.id); if (!l.length || l.length > 20 || l.some((t) => L.sizeOf(t) > 50 || /undefined|NaN/.test(t))) ok(false, `lore of ${m.id}: ${l.join("|")}`); }
+console.log(L.itemLore("mcrpg:beef_stew").join("\n"), "\n" + L.itemLore("mcrpg:hunters_feast").join("\n"));
+console.log(bad ? `${bad} BAD` : "all passed"); process.exit(bad ? 1 : 0);

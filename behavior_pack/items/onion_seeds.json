@@ -1,0 +1,31 @@
+{
+  "format_version": "1.21.130",
+  "minecraft:item": {
+    "description": {
+      "identifier": "mcrpg:onion_seeds",
+      "menu_category": {
+        "category": "nature",
+        "group": "minecraft:itemGroup.name.seed"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "mcrpg_onion_seeds"
+        }
+      },
+      "minecraft:display_name": {
+        "value": "Onion Seeds"
+      },
+      "minecraft:block_placer": {
+        "block": "mcrpg:onion_crop",
+        "use_on": [
+          "minecraft:farmland"
+        ]
+      },
+      "minecraft:compostable": {
+        "composting_chance": 30
+      }
+    }
+  }
+}

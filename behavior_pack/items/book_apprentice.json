@@ -1,0 +1,24 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "mcrpg:book_apprentice",
+      "menu_category": {
+        "category": "equipment",
+        "group": "mcrpg:itemGroup.name.tables"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "mcrpg_book_apprentice"
+        }
+      },
+      "minecraft:display_name": {
+        "value": "Grimoire"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:glint": true
+    }
+  }
+}

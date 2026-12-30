@@ -1,0 +1,23 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "mcrpg:marked_for_death",
+      "menu_category": {
+        "category": "items",
+        "group": "mcrpg:itemGroup.name.scrolls_rogue"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "mcrpg_marked_for_death"
+        }
+      },
+      "minecraft:display_name": {
+        "value": "Marked for Death Scroll"
+      },
+      "minecraft:max_stack_size": 16
+    }
+  }
+}

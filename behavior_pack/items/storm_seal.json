@@ -1,0 +1,23 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "mcrpg:storm_seal",
+      "menu_category": {
+        "category": "items",
+        "group": "mcrpg:itemGroup.name.runes_seals"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "mcrpg_storm_seal"
+        }
+      },
+      "minecraft:display_name": {
+        "value": "Storm Seal"
+      },
+      "minecraft:max_stack_size": 16
+    }
+  }
+}

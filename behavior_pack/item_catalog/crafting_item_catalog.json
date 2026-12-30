@@ -1,0 +1,747 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:crafting_items_catalog": {
+    "categories": [
+      {
+        "category_name": "equipment",
+        "groups": [
+          {
+            "group_identifier": {
+              "icon": "mcrpg:class_table",
+              "name": "mcrpg:itemGroup.name.tables"
+            },
+            "items": [
+              "mcrpg:class_table",
+              "mcrpg:arcane_table",
+              "mcrpg:butcher_table",
+              "mcrpg:book_apprentice",
+              "mcrpg:scribing_desk",
+              "mcrpg:kitchen_counter"
+            ]
+          },
+          {
+            "group_identifier": {
+              "icon": "mcrpg:ember_brand",
+              "name": "mcrpg:itemGroup.name.relic_weapons"
+            },
+            "items": [
+              "mcrpg:amethyst_sword",
+              "mcrpg:geode_blade",
+              "mcrpg:ember_brand",
+              "mcrpg:quartz_axe",
+              "mcrpg:pulse_axe",
+              "mcrpg:frostbite_axe",
+              "mcrpg:bone_maul",
+              "mcrpg:dawnhammer"
+            ]
+          },
+          {
+            "group_identifier": {
+              "icon": "mcrpg:dagger",
+              "name": "mcrpg:itemGroup.name.daggers"
+            },
+            "items": [
+              "mcrpg:wooden_dagger",
+              "mcrpg:stone_dagger",
+              "mcrpg:copper_dagger",
+              "mcrpg:dagger",
+              "mcrpg:golden_dagger",
+              "mcrpg:diamond_dagger",
+              "mcrpg:netherite_dagger",
+              "mcrpg:umbral_chakram"
+            ]
+          },
+          {
+            "group_identifier": {
+              "icon": "mcrpg:scythe",
+              "name": "mcrpg:itemGroup.name.scythes"
+            },
+            "items": [
+              "mcrpg:wooden_scythe",
+              "mcrpg:stone_scythe",
+              "mcrpg:copper_scythe",
+              "mcrpg:scythe",
+              "mcrpg:golden_scythe",
+              "mcrpg:diamond_scythe",
+              "mcrpg:netherite_scythe",
+              "mcrpg:harvest_scythe",
+              "mcrpg:wardens_rib"
+            ]
+          },
+          {
+            "group_identifier": {
+              "icon": "mcrpg:wand",
+              "name": "mcrpg:itemGroup.name.wands"
+            },
+            "items": [
+              "mcrpg:wand",
+              "mcrpg:wand_amethyst",
+              "mcrpg:wand_blaze",
+              "mcrpg:wand_frost",
+              "mcrpg:wand_storm",
+              "mcrpg:wand_ender",
+              "mcrpg:wand_bone",
+              "mcrpg:star_staff",
+              "mcrpg:storm_staff",
+              "mcrpg:staff_archmage"
+            ]
+          },
+          {
+            "group_identifier": {
+              "icon": "mcrpg:sceptre",
+              "name": "mcrpg:itemGroup.name.sceptres"
+            },
+            "items": [
+              "mcrpg:sceptre",
+              "mcrpg:sceptre_amethyst",
+              "mcrpg:sceptre_golden",
+              "mcrpg:sceptre_bone",
+              "mcrpg:sceptre_prismarine",
+              "mcrpg:plague_censer"
+            ]
+          },
+          {
+            "group_identifier": {
+              "icon": "mcrpg:summoning_staff",
+              "name": "mcrpg:itemGroup.name.staffs"
+            },
+            "items": [
+              "mcrpg:summoning_staff",
+              "mcrpg:staff_amethyst",
+              "mcrpg:staff_bone",
+              "mcrpg:staff_blaze",
+              "mcrpg:staff_golden",
+              "mcrpg:evoker_grimoire"
+            ]
+          },
+          {
+            "group_identifier": {
+              "icon": "mcrpg:guitar",
+              "name": "mcrpg:itemGroup.name.instruments"
+            },
+            "items": [
+              "mcrpg:guitar",
+              "mcrpg:flute",
+              "mcrpg:drum",
+              "mcrpg:harp",
+              "mcrpg:horn",
+              "mcrpg:sanctified_bell"
+            ]
+          },
+          {
+            "group_identifier": {
+              "icon": "mcrpg:duelist_chestplate",
+              "name": "mcrpg:itemGroup.name.class_armor"
+            },
+            "items": [
+              "mcrpg:duelist_helmet",
+              "mcrpg:duelist_chestplate",
+              "mcrpg:duelist_leggings",
+              "mcrpg:duelist_boots",
+              "mcrpg:bulwark_helmet",
+              "mcrpg:bulwark_chestplate",
+              "mcrpg:bulwark_leggings",
+              "mcrpg:bulwark_boots",
+              "mcrpg:berserker_helmet",
+              "mcrpg:berserker_chestplate",
+              "mcrpg:berserker_leggings",
+              "mcrpg:berserker_boots",
+              "mcrpg:falconer_helmet",
+              "mcrpg:falconer_chestplate",
+              "mcrpg:falconer_leggings",
+              "mcrpg:falconer_boots",
+              "mcrpg:nightblade_helmet",
+              "mcrpg:nightblade_chestplate",
+              "mcrpg:nightblade_leggings",
+              "mcrpg:nightblade_boots",
+              "mcrpg:runecaster_helmet",
+              "mcrpg:runecaster_chestplate",
+              "mcrpg:runecaster_leggings",
+              "mcrpg:runecaster_boots",
+              "mcrpg:lightbearer_helmet",
+              "mcrpg:lightbearer_chestplate",
+              "mcrpg:lightbearer_leggings",
+              "mcrpg:lightbearer_boots",
+              "mcrpg:minstrel_helmet",
+              "mcrpg:minstrel_chestplate",
+              "mcrpg:minstrel_leggings",
+              "mcrpg:minstrel_boots",
+              "mcrpg:binder_helmet",
+              "mcrpg:binder_chestplate",
+              "mcrpg:binder_leggings",
+              "mcrpg:binder_boots",
+              "mcrpg:gravecaller_helmet",
+              "mcrpg:gravecaller_chestplate",
+              "mcrpg:gravecaller_leggings",
+              "mcrpg:gravecaller_boots"
+            ]
+          },
+          {
+            "group_identifier": {
+              "icon": "mcrpg:knight_helmet",
+              "name": "mcrpg:itemGroup.name.special_armor"
+            },
+            "items": [
+              "mcrpg:knight_helmet",
+              "mcrpg:knight_chestplate",
+              "mcrpg:knight_leggings",
+              "mcrpg:knight_boots",
+              "mcrpg:castle_helmet",
+              "mcrpg:castle_chestplate",
+              "mcrpg:castle_leggings",
+              "mcrpg:castle_boots",
+              "mcrpg:frost_warden_helmet",
+              "mcrpg:frost_warden_chestplate",
+              "mcrpg:frost_warden_leggings",
+              "mcrpg:frost_warden_boots"
+            ]
+          },
+          {
+            "group_identifier": {
+              "icon": "origami:washi_sword",
+              "name": "mcrpg:itemGroup.name.washi"
+            },
+            "items": [
+              "origami:washi_sword",
+              "origami:washi_spear",
+              "origami:washi_pickaxe",
+              "origami:washi_axe",
+              "origami:washi_shovel",
+              "origami:washi_hoe",
+              "origami:washi_helmet",
+              "origami:washi_chestplate",
+              "origami:washi_leggings",
+              "origami:washi_boots"
+            ]
+          },
+          {
+            "group_identifier": {
+              "icon": "origami:atlas_sword",
+              "name": "mcrpg:itemGroup.name.atlas"
+            },
+            "items": [
+              "origami:atlas_sword",
+              "origami:atlas_spear",
+              "origami:atlas_pickaxe",
+              "origami:atlas_axe",
+              "origami:atlas_shovel",
+              "origami:atlas_hoe",
+              "origami:atlas_helmet",
+              "origami:atlas_chestplate",
+              "origami:atlas_leggings",
+              "origami:atlas_boots"
+            ]
+          }
+        ]
+      },
+      {
+        "category_name": "items",
+        "groups": [
+          {
+            "group_identifier": {
+              "icon": "mcrpg:lunge",
+              "name": "mcrpg:itemGroup.name.scrolls_fighter"
+            },
+            "items": [
+              "mcrpg:lunge",
+              "mcrpg:cleave",
+              "mcrpg:finisher",
+              "mcrpg:rising_slash",
+              "mcrpg:whirlwind",
+              "mcrpg:riposte",
+              "mcrpg:pommel_strike",
+              "mcrpg:side_step",
+              "mcrpg:low_sweep",
+              "mcrpg:skewer",
+              "mcrpg:heavy_landing",
+              "mcrpg:twin_cut",
+              "mcrpg:guard_stance",
+              "mcrpg:blade_rush",
+              "mcrpg:adrenaline",
+              "mcrpg:sunder",
+              "mcrpg:crescent_wave",
+              "mcrpg:hamstring",
+              "mcrpg:parry",
+              "mcrpg:falling_star",
+              "mcrpg:iron_will",
+              "mcrpg:flurry",
+              "mcrpg:blade_dance",
+              "mcrpg:executioners_cut",
+              "mcrpg:battle_focus",
+              "mcrpg:thousand_cuts",
+              "mcrpg:sky_rush",
+              "mcrpg:unbroken",
+              "mcrpg:last_word",
+              "mcrpg:sword_wall"
+            ]
+          },
+          {
+            "group_identifier": {
+              "icon": "mcrpg:engage_leap",
+              "name": "mcrpg:itemGroup.name.scrolls_vanguard"
+            },
+            "items": [
+              "mcrpg:engage_leap",
+              "mcrpg:shield_wall",
+              "mcrpg:ground_pound",
+              "mcrpg:second_wind",
+              "mcrpg:challenge",
+              "mcrpg:shield_bash",
+              "mcrpg:brace",
+              "mcrpg:hook_chain",
+              "mcrpg:crater",
+              "mcrpg:interpose",
+              "mcrpg:iron_skin",
+              "mcrpg:upheaval",
+              "mcrpg:retaliate",
+              "mcrpg:steadfast",
+              "mcrpg:shieldbreaker",
+              "mcrpg:rolling_quake",
+              "mcrpg:bodyguard",
+              "mcrpg:last_rampart",
+              "mcrpg:magnet_slam",
+              "mcrpg:skydrop",
+              "mcrpg:oath",
+              "mcrpg:earthbind",
+              "mcrpg:vengeful_roar",
+              "mcrpg:stampede",
+              "mcrpg:guardians_vow",
+              "mcrpg:titans_grip",
+              "mcrpg:colossus",
+              "mcrpg:mountainfall",
+              "mcrpg:rally_banner",
+              "mcrpg:stone_bastion"
+            ]
+          },
+          {
+            "group_identifier": {
+              "icon": "mcrpg:leap_slam",
+              "name": "mcrpg:itemGroup.name.scrolls_barbarian"
+            },
+            "items": [
+              "mcrpg:leap_slam",
+              "mcrpg:rend",
+              "mcrpg:throwing_axe",
+              "mcrpg:war_cry",
+              "mcrpg:earthshaker",
+              "mcrpg:headbutt",
+              "mcrpg:blood_taste",
+              "mcrpg:hew",
+              "mcrpg:rough_landing",
+              "mcrpg:bull_rush",
+              "mcrpg:pain_into_power",
+              "mcrpg:double_axe",
+              "mcrpg:bone_crack",
+              "mcrpg:reckless_swing",
+              "mcrpg:ground_rip",
+              "mcrpg:thick_hide",
+              "mcrpg:cyclone_axe",
+              "mcrpg:bloodlust",
+              "mcrpg:trophy_roar",
+              "mcrpg:chain_hook",
+              "mcrpg:undying_rage",
+              "mcrpg:felling_blow",
+              "mcrpg:seismic_jump",
+              "mcrpg:open_wounds",
+              "mcrpg:warpath",
+              "mcrpg:axe_storm",
+              "mcrpg:blood_oath",
+              "mcrpg:split_the_earth",
+              "mcrpg:endless_fury",
+              "mcrpg:rockslide"
+            ]
+          },
+          {
+            "group_identifier": {
+              "icon": "mcrpg:power_shot",
+              "name": "mcrpg:itemGroup.name.scrolls_ranger"
+            },
+            "items": [
+              "mcrpg:power_shot",
+              "mcrpg:volley",
+              "mcrpg:snare_trap",
+              "mcrpg:piercing_shot",
+              "mcrpg:rain_of_arrows",
+              "mcrpg:crippling_arrow",
+              "mcrpg:quick_draw",
+              "mcrpg:disengage",
+              "mcrpg:marked_prey",
+              "mcrpg:eagle_eye",
+              "mcrpg:rolling_landing",
+              "mcrpg:smoke_arrow",
+              "mcrpg:hunters_rhythm",
+              "mcrpg:call_hawk",
+              "mcrpg:ricochet_shot",
+              "mcrpg:venom_tips",
+              "mcrpg:grapple_bolt",
+              "mcrpg:camouflage",
+              "mcrpg:arrow_fence",
+              "mcrpg:pack_hunt",
+              "mcrpg:heartseeker",
+              "mcrpg:explosive_bolt",
+              "mcrpg:suppressing_fire",
+              "mcrpg:hunting_ground",
+              "mcrpg:sky_volley",
+              "mcrpg:one_shot",
+              "mcrpg:caltrops",
+              "mcrpg:net_shot",
+              "mcrpg:bear_trap",
+              "mcrpg:wild_hunt"
+            ]
+          },
+          {
+            "group_identifier": {
+              "icon": "mcrpg:shadow_strike",
+              "name": "mcrpg:itemGroup.name.scrolls_rogue"
+            },
+            "items": [
+              "mcrpg:shadow_strike",
+              "mcrpg:venom_slash",
+              "mcrpg:vanish",
+              "mcrpg:eviscerate",
+              "mcrpg:fan_of_knives",
+              "mcrpg:quick_stab",
+              "mcrpg:throwing_knife",
+              "mcrpg:tumble",
+              "mcrpg:sand_in_eyes",
+              "mcrpg:low_blow",
+              "mcrpg:cat_landing",
+              "mcrpg:poisoned_blade",
+              "mcrpg:pickpocket",
+              "mcrpg:quickening",
+              "mcrpg:fresh_trail",
+              "mcrpg:crossing_blades",
+              "mcrpg:shadow_chain",
+              "mcrpg:garrote",
+              "mcrpg:smoke_screen",
+              "mcrpg:escape_artist",
+              "mcrpg:toxic_bloom",
+              "mcrpg:marked_for_death",
+              "mcrpg:knife_rain",
+              "mcrpg:ghost_step",
+              "mcrpg:razor_bloom",
+              "mcrpg:assassinate",
+              "mcrpg:twin_shadow",
+              "mcrpg:perfect_poison",
+              "mcrpg:night_falls",
+              "mcrpg:straw_decoy"
+            ]
+          },
+          {
+            "group_identifier": {
+              "icon": "mcrpg:arcane_bolt",
+              "name": "mcrpg:itemGroup.name.scrolls_mage"
+            },
+            "items": [
+              "mcrpg:arcane_bolt",
+              "mcrpg:firebolt",
+              "mcrpg:frost_nova",
+              "mcrpg:blink",
+              "mcrpg:meteor",
+              "mcrpg:ice_lance",
+              "mcrpg:magic_missile",
+              "mcrpg:gust",
+              "mcrpg:frost_armor",
+              "mcrpg:fireball",
+              "mcrpg:water_jet",
+              "mcrpg:static_step",
+              "mcrpg:chain_lightning",
+              "mcrpg:arcane_shield",
+              "mcrpg:earth_spike",
+              "mcrpg:mana_tap",
+              "mcrpg:gravity_well",
+              "mcrpg:blizzard",
+              "mcrpg:flame_wave",
+              "mcrpg:phase_step",
+              "mcrpg:thunder_orb",
+              "mcrpg:tornado",
+              "mcrpg:arcane_barrage",
+              "mcrpg:spell_mirror",
+              "mcrpg:elemental_surge",
+              "mcrpg:lava_fissure",
+              "mcrpg:comet_shower",
+              "mcrpg:void_rift",
+              "mcrpg:elemental_storm",
+              "mcrpg:frozen_tomb"
+            ]
+          },
+          {
+            "group_identifier": {
+              "icon": "mcrpg:smite",
+              "name": "mcrpg:itemGroup.name.scrolls_cleric"
+            },
+            "items": [
+              "mcrpg:smite",
+              "mcrpg:mend",
+              "mcrpg:aegis",
+              "mcrpg:sanctuary",
+              "mcrpg:divine_light",
+              "mcrpg:blessing",
+              "mcrpg:radiant_beam",
+              "mcrpg:purify",
+              "mcrpg:penance",
+              "mcrpg:prayer",
+              "mcrpg:soft_light",
+              "mcrpg:binding_light",
+              "mcrpg:lasting_light",
+              "mcrpg:turn_undead",
+              "mcrpg:last_rites",
+              "mcrpg:guiding_hand",
+              "mcrpg:lifelink",
+              "mcrpg:consecrate",
+              "mcrpg:judgement",
+              "mcrpg:wings_of_light",
+              "mcrpg:cleansing_wave",
+              "mcrpg:martyr",
+              "mcrpg:halo",
+              "mcrpg:pillars_of_dawn",
+              "mcrpg:resurrection",
+              "mcrpg:avenging_light",
+              "mcrpg:divine_shield",
+              "mcrpg:heavens_gate",
+              "mcrpg:holy_hammer",
+              "mcrpg:beacon_of_hope"
+            ]
+          },
+          {
+            "group_identifier": {
+              "icon": "mcrpg:song_of_valor",
+              "name": "mcrpg:itemGroup.name.scrolls_bard"
+            },
+            "items": [
+              "mcrpg:song_of_valor",
+              "mcrpg:song_of_haste",
+              "mcrpg:song_of_mending",
+              "mcrpg:discord",
+              "mcrpg:finale",
+              "mcrpg:sour_note",
+              "mcrpg:song_of_stone",
+              "mcrpg:quick_tempo",
+              "mcrpg:startle",
+              "mcrpg:lullaby",
+              "mcrpg:song_of_tides",
+              "mcrpg:grace_note",
+              "mcrpg:power_chord",
+              "mcrpg:song_of_road",
+              "mcrpg:metronome",
+              "mcrpg:ballad_courage",
+              "mcrpg:song_of_thorns",
+              "mcrpg:shatter_pitch",
+              "mcrpg:dissonance",
+              "mcrpg:second_verse",
+              "mcrpg:swan_song",
+              "mcrpg:song_focus",
+              "mcrpg:sonic_boom",
+              "mcrpg:puppet_dance",
+              "mcrpg:song_frost",
+              "mcrpg:crescendo",
+              "mcrpg:anthem_of_heroes",
+              "mcrpg:wall_of_sound",
+              "mcrpg:requiem",
+              "mcrpg:symphony"
+            ]
+          },
+          {
+            "group_identifier": {
+              "icon": "mcrpg:summon_wolf",
+              "name": "mcrpg:itemGroup.name.scrolls_summoner"
+            },
+            "items": [
+              "mcrpg:summon_wolf",
+              "mcrpg:summon_wisp",
+              "mcrpg:command",
+              "mcrpg:bolster",
+              "mcrpg:stone_golem",
+              "mcrpg:summon_imp",
+              "mcrpg:summon_sprite",
+              "mcrpg:thorn_guardian",
+              "mcrpg:rune_sentinel",
+              "mcrpg:fetch",
+              "mcrpg:guard_spot",
+              "mcrpg:spirit_bolt",
+              "mcrpg:blood_bond",
+              "mcrpg:swap_places",
+              "mcrpg:loyal_shield",
+              "mcrpg:mend_pack",
+              "mcrpg:soft_perch",
+              "mcrpg:sacrifice",
+              "mcrpg:thorn_leash",
+              "mcrpg:twin_spirits",
+              "mcrpg:pack_howl",
+              "mcrpg:last_guardian",
+              "mcrpg:overbind",
+              "mcrpg:convergence",
+              "mcrpg:summon_toad",
+              "mcrpg:summon_raven",
+              "mcrpg:summon_beetle",
+              "mcrpg:summon_manta",
+              "mcrpg:summon_treant",
+              "mcrpg:summon_dragon"
+            ]
+          },
+          {
+            "group_identifier": {
+              "icon": "mcrpg:soul_siphon",
+              "name": "mcrpg:itemGroup.name.scrolls_necromancer"
+            },
+            "items": [
+              "mcrpg:soul_siphon",
+              "mcrpg:raise_dead",
+              "mcrpg:bone_spear",
+              "mcrpg:curse",
+              "mcrpg:army_dead",
+              "mcrpg:grave_chill",
+              "mcrpg:bone_shield",
+              "mcrpg:corpse_burst",
+              "mcrpg:grave_hands",
+              "mcrpg:shadow_bolt",
+              "mcrpg:feast",
+              "mcrpg:life_tap",
+              "mcrpg:dark_command",
+              "mcrpg:plague_touch",
+              "mcrpg:soul_swap",
+              "mcrpg:dread",
+              "mcrpg:bone_storm",
+              "mcrpg:deaths_door",
+              "mcrpg:withering_field",
+              "mcrpg:raise_champion",
+              "mcrpg:soul_chain",
+              "mcrpg:spirit_walk",
+              "mcrpg:doom",
+              "mcrpg:consume_the_dead",
+              "mcrpg:soul_barrage",
+              "mcrpg:plague_wind",
+              "mcrpg:reapers_due",
+              "mcrpg:night_of_the_dead",
+              "mcrpg:bone_prison",
+              "mcrpg:bone_wall"
+            ]
+          },
+          {
+            "group_identifier": {
+              "icon": "mcrpg:blood_chalice",
+              "name": "mcrpg:itemGroup.name.relics"
+            },
+            "items": [
+              "mcrpg:blood_chalice",
+              "mcrpg:evoker_signet",
+              "mcrpg:frostheart",
+              "mcrpg:storm_jar",
+              "mcrpg:ember_lantern",
+              "mcrpg:raven_feather",
+              "mcrpg:star_compass",
+              "mcrpg:jack_bomb",
+              "mcrpg:plague_vial"
+            ]
+          },
+          {
+            "group_identifier": {
+              "icon": "mcrpg:empower",
+              "name": "mcrpg:itemGroup.name.runes"
+            },
+            "items": [
+              "mcrpg:dust_trail",
+              "mcrpg:empower",
+              "mcrpg:execute",
+              "mcrpg:far_reach",
+              "mcrpg:force",
+              "mcrpg:fork",
+              "mcrpg:frostbite",
+              "mcrpg:homing",
+              "mcrpg:hush",
+              "mcrpg:ignite",
+              "mcrpg:lasting",
+              "mcrpg:leech",
+              "mcrpg:lifebond",
+              "mcrpg:linger",
+              "mcrpg:mark",
+              "mcrpg:on_hit",
+              "mcrpg:on_kill",
+              "mcrpg:overflow",
+              "mcrpg:pack",
+              "mcrpg:pierce",
+              "mcrpg:pull",
+              "mcrpg:quicken",
+              "mcrpg:rebound",
+              "mcrpg:ricochet",
+              "mcrpg:shared_light",
+              "mcrpg:split",
+              "mcrpg:steady",
+              "mcrpg:swell",
+              "mcrpg:twin",
+              "mcrpg:widen"
+            ]
+          },
+          {
+            "group_identifier": {
+              "icon": "mcrpg:tempo",
+              "name": "mcrpg:itemGroup.name.class_runes"
+            },
+            "items": [
+              "mcrpg:clean_cut",
+              "mcrpg:combo_step",
+              "mcrpg:tempo",
+              "mcrpg:grounded",
+              "mcrpg:payback",
+              "mcrpg:provoke",
+              "mcrpg:blood_price",
+              "mcrpg:carnage",
+              "mcrpg:frenzied",
+              "mcrpg:long_shot",
+              "mcrpg:pet_signal",
+              "mcrpg:pinning_shot",
+              "mcrpg:festering",
+              "mcrpg:keepsake",
+              "mcrpg:opener",
+              "mcrpg:attune",
+              "mcrpg:catalyst",
+              "mcrpg:siphon",
+              "mcrpg:devotion",
+              "mcrpg:exorcism",
+              "mcrpg:zeal",
+              "mcrpg:crowd_pleaser",
+              "mcrpg:harmony",
+              "mcrpg:showstopper",
+              "mcrpg:pack_tactics",
+              "mcrpg:pact",
+              "mcrpg:second_life",
+              "mcrpg:blight",
+              "mcrpg:grave_gift",
+              "mcrpg:harvest"
+            ]
+          },
+          {
+            "group_identifier": {
+              "icon": "mcrpg:fire_seal",
+              "name": "mcrpg:itemGroup.name.runes_seals"
+            },
+            "items": [
+              "mcrpg:fire_seal",
+              "mcrpg:frost_seal",
+              "mcrpg:storm_seal",
+              "mcrpg:water_seal",
+              "mcrpg:wind_seal",
+              "mcrpg:soulbound"
+            ]
+          },
+          {
+            "group_identifier": {
+              "icon": "mcrpg:trial_sigil",
+              "name": "mcrpg:itemGroup.name.sigils"
+            },
+            "items": [
+              "mcrpg:trial_sigil",
+              "mcrpg:abyss_sigil",
+              "mcrpg:dragon_sigil",
+              "mcrpg:wither_sigil",
+              "mcrpg:warden_sigil",
+              "mcrpg:mana_crystal",
+              "mcrpg:parchment",
+              "mcrpg:worn_scroll"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

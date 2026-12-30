@@ -1,0 +1,57 @@
+// Runebound Ranger: an arrow that sets a snare where it lands. The first mobs to walk into it are held fast.
+const MAX_TRAPS = 3;
+export default {
+  id: "snare_trap",
+  type: "spell",
+  cls: "ranger",
+  only: "bow",
+  shapes: ["area"], does: ["damage", "hits", "radius"],   // which runes work on it (engine/runes.js)
+  name: "Snare Trap",
+  description: "Shoot a snare onto the ground. When a mob walks onto it, the snare holds it in place and hurts it.",
+  level: 4,
+  cost: 25,
+  icon: { art16: true, glyph: [], colors: ["#8a6b45", "#9aa6b2"] },
+  recipe: ["minecraft:paper", "minecraft:tripwire_hook"],
+  stats: [{ icon: "damage", value: "1.5 hearts", caption: "damage" }, { icon: "time", value: "4 sec", caption: "held" }, { icon: "area", value: "1.5 blocks", caption: "area" }, { icon: "time", value: "30 sec", caption: "waits" }],
+  tools: {
+    bow: {
+      text: "The snare waits up to 30 seconds, and you can have 3 at once. When a mob comes within 1.5 blocks, every mob there takes 1.5 hearts and can't move for 4 seconds. If the arrow hits a mob, the snare closes on it right away.",
+      cast(ctx) {
+        const { v } = ctx, l = ctx.landLater(), st = ctx.state();
+        st.traps = (st.traps ?? []).filter((t) => t.live);
+        const snap = (at) => {
+          const caught = ctx.mobsNear(at, ctx.area(1.5));
+          if (!caught.length) return false;
+          ctx.sound("random.anvil_land", at, { volume: 0.5, pitch: 1.8 });
+          ctx.glow(v.up(at, 0.3), "nature", { size: 0.5, life: 0.4 });
+          for (const e of caught) {
+            ctx.apply(e, { damage: 3, effects: [["slowness", 80, 6]] }, ctx.dir, "nature");
+            l.land(ctx.hitEntity(e));
+          }
+          ctx.jobXp(caught.length);
+          return true;
+        };
+        const place = (at) => {
+          if (!at) return l.done();
+          if (snap(at)) return;
+          const trap = { at, live: true };
+          st.traps.push(trap);
+          while (st.traps.filter((t) => t.live).length > MAX_TRAPS) st.traps.find((t) => t.live).live = false;
+          ctx.sound("random.click", at, { volume: 0.6, pitch: 0.8 });
+          for (let t = 10; t <= 600; t += 5) ctx.later(t, () => {
+            if (!trap.live) return;
+            if (t % 20 === 0) ctx.ring("minecraft:crop_growth_emitter", v.up(at, 0.05), 0.6, 60);
+            if (t >= 10 && snap(at)) trap.live = false;
+            if (t === 600) { trap.live = false; l.done(); }
+          });
+        };
+        ctx.sound("random.bow", ctx.center, { volume: 0.8, pitch: 0.9 });
+        ctx.shootArrow({ speed: 2.2, applies: true,
+          onMob(e) { snap(e.location) || l.done(); },
+          onBlock(loc) { place(loc ? v.add(loc, { x: 0.5, y: 1, z: 0.5 }) : undefined); } });
+        ctx.later(80, () => { if (!st.traps.length) l.done(); });
+        return l.promise;
+      },
+    },
+  },
+};

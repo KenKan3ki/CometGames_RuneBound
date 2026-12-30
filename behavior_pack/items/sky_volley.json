@@ -1,0 +1,23 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "mcrpg:sky_volley",
+      "menu_category": {
+        "category": "items",
+        "group": "mcrpg:itemGroup.name.scrolls_ranger"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "mcrpg_sky_volley"
+        }
+      },
+      "minecraft:display_name": {
+        "value": "Sky Volley Scroll"
+      },
+      "minecraft:max_stack_size": 16
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+ "format_version": "1.10.0",
+ "animation_controllers": {
+  "controller.animation.mcrpg.ancient_treant.attack": {
+   "initial_state": "default",
+   "states": {
+    "default": {
+     "transitions": [
+      {
+       "attacking": "query.is_delayed_attacking"
+      }
+     ],
+     "blend_transition": 0.05
+    },
+    "attacking": {
+     "animations": [
+      "attack"
+     ],
+     "transitions": [
+      {
+       "default": "query.all_animations_finished"
+      }
+     ],
+     "blend_transition": 0.12
+    }
+   }
+  },
+  "controller.animation.mcrpg.ancient_treant.notice": {
+   "initial_state": "calm",
+   "states": {
+    "calm": {
+     "transitions": [
+      {
+       "noticing": "query.has_target && query.life_time > 2.7"
+      }
+     ],
+     "blend_transition": 0.05
+    },
+    "noticing": {
+     "animations": [
+      "notice"
+     ],
+     "transitions": [
+      {
+       "hunting": "query.all_animations_finished || query.is_delayed_attacking"
+      }
+     ],
+     "blend_transition": 0.2
+    },
+    "hunting": {
+     "transitions": [
+      {
+       "calm": "!query.has_target"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,23 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "mcrpg:radiant_beam",
+      "menu_category": {
+        "category": "items",
+        "group": "mcrpg:itemGroup.name.scrolls_cleric"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "mcrpg_radiant_beam"
+        }
+      },
+      "minecraft:display_name": {
+        "value": "Radiant Beam Scroll"
+      },
+      "minecraft:max_stack_size": 16
+    }
+  }
+}

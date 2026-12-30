@@ -1,0 +1,69 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.spellbook.spike.rise": {
+      "animation_length": 2.5,
+      "loop": "hold_on_last_frame",
+      "bones": {
+        "root": {
+          "position": {
+            "0.0": [
+              0,
+              -30,
+              0
+            ],
+            "0.12": [
+              0,
+              2,
+              0
+            ],
+            "0.2": [
+              0,
+              0,
+              0
+            ],
+            "2.05": [
+              0,
+              0,
+              0
+            ],
+            "2.5": [
+              0,
+              -34,
+              0
+            ]
+          },
+          "scale": {
+            "0.0": [
+              1,
+              0.4,
+              1
+            ],
+            "0.12": [
+              1,
+              1.12,
+              1
+            ],
+            "0.22": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      }
+    },
+    "animation.spellbook.spike.still": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            "variable.yaw - query.body_y_rotation",
+            0
+          ]
+        }
+      }
+    }
+  }
+}

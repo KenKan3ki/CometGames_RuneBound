@@ -1,0 +1,91 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "mcrpg:ember_imp",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "t0": "textures/entity/ember_imp_0",
+    "t1": "textures/entity/ember_imp_1",
+    "t2": "textures/entity/ember_imp_2",
+    "t3": "textures/entity/ember_imp_3"
+   },
+   "geometry": {
+    "default": "geometry.mcrpg.ember_imp"
+   },
+   "animations": {
+    "idle": "animation.mcrpg.ember_imp.idle",
+    "walk": "animation.mcrpg.ember_imp.walk",
+    "look": "animation.mcrpg.ember_imp.look",
+    "notice": "animation.mcrpg.ember_imp.notice",
+    "shoot": "animation.mcrpg.ember_imp.shoot",
+    "spawn": "animation.mcrpg.ember_imp.spawn",
+    "hurt": "animation.mcrpg.ember_imp.hurt",
+    "die": "animation.mcrpg.ember_imp.die",
+    "notice_controller": "controller.animation.mcrpg.ember_imp.notice",
+    "throw": "animation.mcrpg.ember_imp.throw",
+    "flicker": "animation.mcrpg.ember_imp.flicker"
+   },
+   "scripts": {
+    "initialize": [
+     "variable.heat = 0.0;",
+     "variable.heat_e = 0.0;",
+     "variable.was = 0.0;",
+     "variable.kick = 0.0;",
+     "variable.thrust = 0.0;",
+     "variable.recoil = 0.0;",
+     "variable.gait = 0.0;"
+    ],
+    "pre_animation": [
+     "variable.kick = (variable.was > 0.5 && !query.is_charged && variable.heat > 0.5) ? 1.0 : math.max(0.0, variable.kick - query.delta_time * 1.4);",
+     "variable.heat = math.clamp(variable.heat + ((query.is_charged) ? 1.15 : -4.5) * query.delta_time, 0.0, 1.0);",
+     "variable.was = query.is_charged ? 1.0 : 0.0;",
+     "variable.heat_e = variable.heat * variable.heat * (3.0 - 2.0 * variable.heat);",
+     "variable.thrust = variable.kick > 0.0 ? math.sin(math.min(1.0, (1.0 - variable.kick) * 4.5) * 180.0) : 0.0;",
+     "variable.recoil = variable.kick > 0.0 ? math.sin(math.sqrt(math.clamp((0.86 - variable.kick) * 1.17, 0.0, 1.0)) * 180.0) : 0.0;",
+     "variable.gait = query.modified_distance_moved * 85.0;"
+    ],
+    "animate": [
+     {
+      "idle": "math.clamp((query.life_time - 1.2) * 4.0, 0.0, 1.0) * (variable.kick > 0.0 ? 1.0 - variable.kick : 1.0 - variable.heat_e)"
+     },
+     {
+      "walk": "query.life_time > 1.4 ? query.modified_move_speed * (1.0 - 0.6 * variable.heat_e) : 0.0"
+     },
+     {
+      "look": "query.life_time > 1.4"
+     },
+     {
+      "shoot": "variable.kick <= 0.0 && variable.heat > 0.0 ? 1.0 : 0.0"
+     },
+     {
+      "throw": "variable.kick > 0.0 ? 1.0 : 0.0"
+     },
+     "flicker",
+     "notice_controller",
+     {
+      "spawn": "query.life_time < 1.4"
+     },
+     {
+      "hurt": "math.min(1.0, query.hurt_time * 0.12)"
+     },
+     {
+      "die": "query.is_alive ? 0.0 : math.min(1.0, query.death_ticks * 0.1)"
+     }
+    ]
+   },
+   "render_controllers": [
+    "controller.render.mcrpg.ember_imp"
+   ],
+   "spawn_egg": {
+    "base_color": "#2d2428",
+    "overlay_color": "#f48522"
+   },
+   "particle_effects": {
+    "embers": "mcrpg:imp_embers"
+   }
+  }
+ }
+}

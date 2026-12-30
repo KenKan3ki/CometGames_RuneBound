@@ -1,0 +1,15 @@
+from PIL import Image, ImageDraw, ImageFont; import sys
+F=lambda s,b=1: ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans%s.ttf"%("-Bold" if b else ""),s); V="/home/user/w/van/items/"; O="tomato lettuce onion corn chili rice strawberry".split()
+seq="apple tomato carrot corn beetroot chili potato onion sugar rice sweet_berries strawberry melon lettuce bread glow_berries".split()
+g=Image.new("RGB",(1360,900),"#3b3f45"); d=ImageDraw.Draw(g)
+def im(n,old=0): return Image.open((f"co/pre/{n}.png" if old else f"st/3/out/{n}.png") if n in O else V+n+".png").convert("RGBA")
+def put(i,x,y,k,bg="#8b8b8b"): s=16*k; d.rectangle((x-4,y-4,x+s+3,y+s+3),fill=bg); b=i.resize((s,s),0); g.paste(b,(x,y),b)
+d.text((30,18),"Ours (bold) mixed with Minecraft's",font=F(26),fill="white")
+for i,n in enumerate(seq):
+    x,y=34+i%8*166,70+i//8*190; put(im(n),x,y,9); d.text((x-4,y+152),n.replace("_"," ").capitalize(),font=F(17,n in O),fill="white" if n in O else "#aeb4bb")
+d.text((30,462),"What I changed for this: before on top, new under it",font=F(22),fill="white")
+for i,n in enumerate(O): put(im(n,1),34+i*110,504,6); put(im(n),34+i*110,612,6)
+d.text((30,734),"In your bag",font=F(22),fill="white")
+for i,n in enumerate(seq): put(im(n),34+i*60,776,3)
+for i,n in enumerate(seq): put(im(n),34+i*60,836,3,"#1e1e22")
+g.save(sys.argv[1])

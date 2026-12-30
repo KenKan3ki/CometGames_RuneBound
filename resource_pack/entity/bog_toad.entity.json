@@ -1,0 +1,76 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "mcrpg:bog_toad",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "t0": "textures/entity/bog_toad_0",
+    "t1": "textures/entity/bog_toad_1",
+    "t2": "textures/entity/bog_toad_2",
+    "t3": "textures/entity/bog_toad_3"
+   },
+   "geometry": {
+    "default": "geometry.mcrpg.bog_toad"
+   },
+   "animations": {
+    "idle": "animation.mcrpg.bog_toad.idle",
+    "walk": "animation.mcrpg.bog_toad.walk",
+    "look": "animation.mcrpg.bog_toad.look",
+    "notice": "animation.mcrpg.bog_toad.notice",
+    "attack": "animation.mcrpg.bog_toad.attack",
+    "spawn": "animation.mcrpg.bog_toad.spawn",
+    "hurt": "animation.mcrpg.bog_toad.hurt",
+    "die": "animation.mcrpg.bog_toad.die",
+    "attack_controller": "controller.animation.mcrpg.bog_toad.attack",
+    "notice_controller": "controller.animation.mcrpg.bog_toad.notice"
+   },
+   "scripts": {
+    "initialize": [
+     "variable.hunt = 0.0;",
+     "variable.hunt_e = 0.0;",
+     "variable.glow = 0.0;"
+    ],
+    "pre_animation": [
+     "variable.hunt = math.clamp(variable.hunt + ((query.has_target) ? 2.5 : -1.2) * query.delta_time, 0.0, 1.0);",
+     "variable.hunt_e = variable.hunt * variable.hunt * (3.0 - 2.0 * variable.hunt);",
+     "variable.glow = math.pow(math.max(0.0, math.sin(query.life_time * 41.0 + 200.0)), 26.0) > 0.25 || (query.is_delayed_attacking && query.is_alive) ? 3.0 : math.mod(math.floor(query.life_time * 2.4), 3.0);"
+    ],
+    "animate": [
+     {
+      "idle": "math.clamp((query.life_time - 1.8) * 4.0, 0.0, 1.0)"
+     },
+     {
+      "walk": "query.life_time > 2.0 ? math.min(1.0, query.modified_move_speed * 3.0) : 0.0"
+     },
+     {
+      "look": "query.life_time > 2.0"
+     },
+     "notice_controller",
+     "attack_controller",
+     {
+      "spawn": "query.life_time < 2.0"
+     },
+     {
+      "hurt": "math.min(1.0, query.hurt_time * 0.12)"
+     },
+     {
+      "die": "query.is_alive ? 0.0 : math.min(1.0, query.death_ticks * 0.1)"
+     }
+    ]
+   },
+   "render_controllers": [
+    "controller.render.mcrpg.bog_toad"
+   ],
+   "particle_effects": {
+    "splash": "mcrpg:bog_splash"
+   },
+   "spawn_egg": {
+    "base_color": "#5a4d2a",
+    "overlay_color": "#f8962a"
+   }
+  }
+ }
+}

@@ -1,0 +1,58 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "CometGames: Runebound",
+    "description": "A class RPG for Minecraft: pick a class, bind skills to your weapon, level up.",
+    "uuid": "c9d0d59e-44b9-4963-8973-3a4af81d44b4",
+    "version": [
+      0,
+      48,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      130
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "68aff4f4-d375-42f7-aa2e-9068c70f09ee",
+      "version": [
+        0,
+        48,
+        0
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "57146544-0461-4c65-bf47-ce5cb9fe5b67",
+      "version": [
+        0,
+        48,
+        0
+      ],
+      "entry": "scripts/main.js"
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.4.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.0.0"
+    },
+    {
+      "uuid": "1c6504c3-33a5-4290-b760-3b9bfef61f26",
+      "version": [
+        0,
+        48,
+        0
+      ]
+    }
+  ]
+}

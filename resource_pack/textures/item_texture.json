@@ -1,0 +1,2091 @@
+{
+  "resource_pack_name": "mcrpg",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "mcrpg_book_apprentice": {
+      "textures": "textures/items/mcrpg_book_apprentice"
+    },
+    "mcrpg_wand": {
+      "textures": "textures/items/mcrpg_wand"
+    },
+    "mcrpg_wand_amethyst": {
+      "textures": "textures/items/mcrpg_wand_amethyst"
+    },
+    "mcrpg_wand_blaze": {
+      "textures": "textures/items/mcrpg_wand_blaze"
+    },
+    "mcrpg_wand_frost": {
+      "textures": "textures/items/mcrpg_wand_frost"
+    },
+    "mcrpg_wand_storm": {
+      "textures": "textures/items/mcrpg_wand_storm"
+    },
+    "mcrpg_wand_ender": {
+      "textures": "textures/items/mcrpg_wand_ender"
+    },
+    "mcrpg_wand_bone": {
+      "textures": "textures/items/mcrpg_wand_bone"
+    },
+    "mcrpg_staff_archmage": {
+      "textures": "textures/items/mcrpg_staff_archmage"
+    },
+    "mcrpg_mana_crystal": {
+      "textures": "textures/items/mcrpg_mana_crystal"
+    },
+    "mcrpg_arcane_bolt": {
+      "textures": "textures/items/mcrpg_arcane_bolt"
+    },
+    "mcrpg_blink": {
+      "textures": "textures/items/mcrpg_blink"
+    },
+    "mcrpg_cleave": {
+      "textures": "textures/items/mcrpg_cleave"
+    },
+    "mcrpg_finisher": {
+      "textures": "textures/items/mcrpg_finisher"
+    },
+    "mcrpg_firebolt": {
+      "textures": "textures/items/mcrpg_firebolt"
+    },
+    "mcrpg_frost_nova": {
+      "textures": "textures/items/mcrpg_frost_nova"
+    },
+    "mcrpg_lunge": {
+      "textures": "textures/items/mcrpg_lunge"
+    },
+    "mcrpg_meteor": {
+      "textures": "textures/items/mcrpg_meteor"
+    },
+    "mcrpg_rising_slash": {
+      "textures": "textures/items/mcrpg_rising_slash"
+    },
+    "mcrpg_whirlwind": {
+      "textures": "textures/items/mcrpg_whirlwind"
+    },
+    "mcrpg_empower": {
+      "textures": "textures/items/mcrpg_empower"
+    },
+    "mcrpg_far_reach": {
+      "textures": "textures/items/mcrpg_far_reach"
+    },
+    "mcrpg_widen": {
+      "textures": "textures/items/mcrpg_widen"
+    },
+    "mcrpg_soulbound": {
+      "textures": "textures/items/mcrpg_soulbound"
+    },
+    "mcrpg_trial_sigil": {
+      "textures": "textures/items/mcrpg_trial_sigil"
+    },
+    "mcrpg_abyss_sigil": {
+      "textures": "textures/items/mcrpg_abyss_sigil"
+    },
+    "mcrpg_dragon_sigil": {
+      "textures": "textures/items/mcrpg_dragon_sigil"
+    },
+    "mcrpg_wither_sigil": {
+      "textures": "textures/items/mcrpg_wither_sigil"
+    },
+    "mcrpg_warden_sigil": {
+      "textures": "textures/items/mcrpg_warden_sigil"
+    },
+    "mcrpg_fire_seal": {
+      "textures": "textures/items/mcrpg_fire_seal"
+    },
+    "mcrpg_frost_seal": {
+      "textures": "textures/items/mcrpg_frost_seal"
+    },
+    "mcrpg_storm_seal": {
+      "textures": "textures/items/mcrpg_storm_seal"
+    },
+    "mcrpg_water_seal": {
+      "textures": "textures/items/mcrpg_water_seal"
+    },
+    "mcrpg_wind_seal": {
+      "textures": "textures/items/mcrpg_wind_seal"
+    },
+    "mcrpg_earthshaker": {
+      "textures": "textures/items/mcrpg_earthshaker"
+    },
+    "mcrpg_leap_slam": {
+      "textures": "textures/items/mcrpg_leap_slam"
+    },
+    "mcrpg_rend": {
+      "textures": "textures/items/mcrpg_rend"
+    },
+    "mcrpg_throwing_axe": {
+      "textures": "textures/items/mcrpg_throwing_axe"
+    },
+    "mcrpg_war_cry": {
+      "textures": "textures/items/mcrpg_war_cry"
+    },
+    "mcrpg_challenge": {
+      "textures": "textures/items/mcrpg_challenge"
+    },
+    "mcrpg_engage_leap": {
+      "textures": "textures/items/mcrpg_engage_leap"
+    },
+    "mcrpg_ground_pound": {
+      "textures": "textures/items/mcrpg_ground_pound"
+    },
+    "mcrpg_second_wind": {
+      "textures": "textures/items/mcrpg_second_wind"
+    },
+    "mcrpg_shield_wall": {
+      "textures": "textures/items/mcrpg_shield_wall"
+    },
+    "mcrpg_dagger": {
+      "textures": "textures/items/mcrpg_dagger"
+    },
+    "mcrpg_eviscerate": {
+      "textures": "textures/items/mcrpg_eviscerate"
+    },
+    "mcrpg_fan_of_knives": {
+      "textures": "textures/items/mcrpg_fan_of_knives"
+    },
+    "mcrpg_shadow_strike": {
+      "textures": "textures/items/mcrpg_shadow_strike"
+    },
+    "mcrpg_vanish": {
+      "textures": "textures/items/mcrpg_vanish"
+    },
+    "mcrpg_venom_slash": {
+      "textures": "textures/items/mcrpg_venom_slash"
+    },
+    "mcrpg_wooden_dagger": {
+      "textures": "textures/items/mcrpg_wooden_dagger"
+    },
+    "mcrpg_stone_dagger": {
+      "textures": "textures/items/mcrpg_stone_dagger"
+    },
+    "mcrpg_golden_dagger": {
+      "textures": "textures/items/mcrpg_golden_dagger"
+    },
+    "mcrpg_diamond_dagger": {
+      "textures": "textures/items/mcrpg_diamond_dagger"
+    },
+    "mcrpg_netherite_dagger": {
+      "textures": "textures/items/mcrpg_netherite_dagger"
+    },
+    "mcrpg_copper_dagger": {
+      "textures": "textures/items/mcrpg_copper_dagger"
+    },
+    "mcrpg_piercing_shot": {
+      "textures": "textures/items/mcrpg_piercing_shot"
+    },
+    "mcrpg_power_shot": {
+      "textures": "textures/items/mcrpg_power_shot"
+    },
+    "mcrpg_rain_of_arrows": {
+      "textures": "textures/items/mcrpg_rain_of_arrows"
+    },
+    "mcrpg_snare_trap": {
+      "textures": "textures/items/mcrpg_snare_trap"
+    },
+    "mcrpg_volley": {
+      "textures": "textures/items/mcrpg_volley"
+    },
+    "mcrpg_sceptre": {
+      "textures": "textures/items/mcrpg_sceptre"
+    },
+    "mcrpg_aegis": {
+      "textures": "textures/items/mcrpg_aegis"
+    },
+    "mcrpg_divine_light": {
+      "textures": "textures/items/mcrpg_divine_light"
+    },
+    "mcrpg_mend": {
+      "textures": "textures/items/mcrpg_mend"
+    },
+    "mcrpg_sanctuary": {
+      "textures": "textures/items/mcrpg_sanctuary"
+    },
+    "mcrpg_smite": {
+      "textures": "textures/items/mcrpg_smite"
+    },
+    "mcrpg_sceptre_amethyst": {
+      "textures": "textures/items/mcrpg_sceptre_amethyst"
+    },
+    "mcrpg_sceptre_golden": {
+      "textures": "textures/items/mcrpg_sceptre_golden"
+    },
+    "mcrpg_sceptre_bone": {
+      "textures": "textures/items/mcrpg_sceptre_bone"
+    },
+    "mcrpg_sceptre_prismarine": {
+      "textures": "textures/items/mcrpg_sceptre_prismarine"
+    },
+    "mcrpg_guitar": {
+      "textures": "textures/items/mcrpg_guitar"
+    },
+    "mcrpg_flute": {
+      "textures": "textures/items/mcrpg_flute"
+    },
+    "mcrpg_drum": {
+      "textures": "textures/items/mcrpg_drum"
+    },
+    "mcrpg_harp": {
+      "textures": "textures/items/mcrpg_harp"
+    },
+    "mcrpg_horn": {
+      "textures": "textures/items/mcrpg_horn"
+    },
+    "mcrpg_discord": {
+      "textures": "textures/items/mcrpg_discord"
+    },
+    "mcrpg_finale": {
+      "textures": "textures/items/mcrpg_finale"
+    },
+    "mcrpg_song_of_haste": {
+      "textures": "textures/items/mcrpg_song_of_haste"
+    },
+    "mcrpg_song_of_mending": {
+      "textures": "textures/items/mcrpg_song_of_mending"
+    },
+    "mcrpg_song_of_valor": {
+      "textures": "textures/items/mcrpg_song_of_valor"
+    },
+    "mcrpg_summoning_staff": {
+      "textures": "textures/items/mcrpg_summoning_staff"
+    },
+    "mcrpg_bolster": {
+      "textures": "textures/items/mcrpg_bolster"
+    },
+    "mcrpg_command": {
+      "textures": "textures/items/mcrpg_command"
+    },
+    "mcrpg_stone_golem": {
+      "textures": "textures/items/mcrpg_stone_golem"
+    },
+    "mcrpg_summon_wisp": {
+      "textures": "textures/items/mcrpg_summon_wisp"
+    },
+    "mcrpg_summon_wolf": {
+      "textures": "textures/items/mcrpg_summon_wolf"
+    },
+    "mcrpg_staff_amethyst": {
+      "textures": "textures/items/mcrpg_staff_amethyst"
+    },
+    "mcrpg_staff_bone": {
+      "textures": "textures/items/mcrpg_staff_bone"
+    },
+    "mcrpg_staff_blaze": {
+      "textures": "textures/items/mcrpg_staff_blaze"
+    },
+    "mcrpg_staff_golden": {
+      "textures": "textures/items/mcrpg_staff_golden"
+    },
+    "mcrpg_scythe": {
+      "textures": "textures/items/mcrpg_scythe"
+    },
+    "mcrpg_army_dead": {
+      "textures": "textures/items/mcrpg_army_dead"
+    },
+    "mcrpg_bone_spear": {
+      "textures": "textures/items/mcrpg_bone_spear"
+    },
+    "mcrpg_curse": {
+      "textures": "textures/items/mcrpg_curse"
+    },
+    "mcrpg_raise_dead": {
+      "textures": "textures/items/mcrpg_raise_dead"
+    },
+    "mcrpg_soul_siphon": {
+      "textures": "textures/items/mcrpg_soul_siphon"
+    },
+    "mcrpg_wooden_scythe": {
+      "textures": "textures/items/mcrpg_wooden_scythe"
+    },
+    "mcrpg_stone_scythe": {
+      "textures": "textures/items/mcrpg_stone_scythe"
+    },
+    "mcrpg_copper_scythe": {
+      "textures": "textures/items/mcrpg_copper_scythe"
+    },
+    "mcrpg_golden_scythe": {
+      "textures": "textures/items/mcrpg_golden_scythe"
+    },
+    "mcrpg_diamond_scythe": {
+      "textures": "textures/items/mcrpg_diamond_scythe"
+    },
+    "mcrpg_netherite_scythe": {
+      "textures": "textures/items/mcrpg_netherite_scythe"
+    },
+    "mcrpg_rune_sentinel": {
+      "textures": "textures/items/mcrpg_rune_sentinel"
+    },
+    "mcrpg_summon_imp": {
+      "textures": "textures/items/mcrpg_summon_imp"
+    },
+    "mcrpg_summon_sprite": {
+      "textures": "textures/items/mcrpg_summon_sprite"
+    },
+    "mcrpg_thorn_guardian": {
+      "textures": "textures/items/mcrpg_thorn_guardian"
+    },
+    "mcrpg:berserker_helmet": {
+      "textures": "textures/items/berserker_helmet"
+    },
+    "mcrpg:berserker_chestplate": {
+      "textures": "textures/items/berserker_chestplate"
+    },
+    "mcrpg:berserker_leggings": {
+      "textures": "textures/items/berserker_leggings"
+    },
+    "mcrpg:berserker_boots": {
+      "textures": "textures/items/berserker_boots"
+    },
+    "mcrpg:bulwark_helmet": {
+      "textures": "textures/items/bulwark_helmet"
+    },
+    "mcrpg:bulwark_chestplate": {
+      "textures": "textures/items/bulwark_chestplate"
+    },
+    "mcrpg:bulwark_leggings": {
+      "textures": "textures/items/bulwark_leggings"
+    },
+    "mcrpg:bulwark_boots": {
+      "textures": "textures/items/bulwark_boots"
+    },
+    "mcrpg:duelist_helmet": {
+      "textures": "textures/items/duelist_helmet"
+    },
+    "mcrpg:duelist_chestplate": {
+      "textures": "textures/items/duelist_chestplate"
+    },
+    "mcrpg:duelist_leggings": {
+      "textures": "textures/items/duelist_leggings"
+    },
+    "mcrpg:duelist_boots": {
+      "textures": "textures/items/duelist_boots"
+    },
+    "mcrpg:falconer_helmet": {
+      "textures": "textures/items/falconer_helmet"
+    },
+    "mcrpg:falconer_chestplate": {
+      "textures": "textures/items/falconer_chestplate"
+    },
+    "mcrpg:falconer_leggings": {
+      "textures": "textures/items/falconer_leggings"
+    },
+    "mcrpg:falconer_boots": {
+      "textures": "textures/items/falconer_boots"
+    },
+    "mcrpg:nightblade_helmet": {
+      "textures": "textures/items/nightblade_helmet"
+    },
+    "mcrpg:nightblade_chestplate": {
+      "textures": "textures/items/nightblade_chestplate"
+    },
+    "mcrpg:nightblade_leggings": {
+      "textures": "textures/items/nightblade_leggings"
+    },
+    "mcrpg:nightblade_boots": {
+      "textures": "textures/items/nightblade_boots"
+    },
+    "mcrpg:runecaster_helmet": {
+      "textures": "textures/items/runecaster_helmet"
+    },
+    "mcrpg:runecaster_chestplate": {
+      "textures": "textures/items/runecaster_chestplate"
+    },
+    "mcrpg:runecaster_leggings": {
+      "textures": "textures/items/runecaster_leggings"
+    },
+    "mcrpg:runecaster_boots": {
+      "textures": "textures/items/runecaster_boots"
+    },
+    "mcrpg:lightbearer_helmet": {
+      "textures": "textures/items/lightbearer_helmet"
+    },
+    "mcrpg:lightbearer_chestplate": {
+      "textures": "textures/items/lightbearer_chestplate"
+    },
+    "mcrpg:lightbearer_leggings": {
+      "textures": "textures/items/lightbearer_leggings"
+    },
+    "mcrpg:lightbearer_boots": {
+      "textures": "textures/items/lightbearer_boots"
+    },
+    "mcrpg:minstrel_helmet": {
+      "textures": "textures/items/minstrel_helmet"
+    },
+    "mcrpg:minstrel_chestplate": {
+      "textures": "textures/items/minstrel_chestplate"
+    },
+    "mcrpg:minstrel_leggings": {
+      "textures": "textures/items/minstrel_leggings"
+    },
+    "mcrpg:minstrel_boots": {
+      "textures": "textures/items/minstrel_boots"
+    },
+    "mcrpg:binder_helmet": {
+      "textures": "textures/items/binder_helmet"
+    },
+    "mcrpg:binder_chestplate": {
+      "textures": "textures/items/binder_chestplate"
+    },
+    "mcrpg:binder_leggings": {
+      "textures": "textures/items/binder_leggings"
+    },
+    "mcrpg:binder_boots": {
+      "textures": "textures/items/binder_boots"
+    },
+    "mcrpg:gravecaller_helmet": {
+      "textures": "textures/items/gravecaller_helmet"
+    },
+    "mcrpg:gravecaller_chestplate": {
+      "textures": "textures/items/gravecaller_chestplate"
+    },
+    "mcrpg:gravecaller_leggings": {
+      "textures": "textures/items/gravecaller_leggings"
+    },
+    "mcrpg:gravecaller_boots": {
+      "textures": "textures/items/gravecaller_boots"
+    },
+    "origami:washi_helmet": {
+      "textures": "textures/items/washi_helmet"
+    },
+    "origami:washi_chestplate": {
+      "textures": "textures/items/washi_chestplate"
+    },
+    "origami:washi_leggings": {
+      "textures": "textures/items/washi_leggings"
+    },
+    "origami:washi_boots": {
+      "textures": "textures/items/washi_boots"
+    },
+    "origami:atlas_helmet": {
+      "textures": "textures/items/atlas_helmet"
+    },
+    "origami:atlas_chestplate": {
+      "textures": "textures/items/atlas_chestplate"
+    },
+    "origami:atlas_leggings": {
+      "textures": "textures/items/atlas_leggings"
+    },
+    "origami:atlas_boots": {
+      "textures": "textures/items/atlas_boots"
+    },
+    "origami:washi_sword": {
+      "textures": "textures/items/washi_sword"
+    },
+    "origami:washi_pickaxe": {
+      "textures": "textures/items/washi_pickaxe"
+    },
+    "origami:washi_axe": {
+      "textures": "textures/items/washi_axe"
+    },
+    "origami:washi_shovel": {
+      "textures": "textures/items/washi_shovel"
+    },
+    "origami:washi_hoe": {
+      "textures": "textures/items/washi_hoe"
+    },
+    "origami:washi_spear": {
+      "textures": "textures/items/washi_spear"
+    },
+    "origami:atlas_sword": {
+      "textures": "textures/items/atlas_sword"
+    },
+    "origami:atlas_pickaxe": {
+      "textures": "textures/items/atlas_pickaxe"
+    },
+    "origami:atlas_axe": {
+      "textures": "textures/items/atlas_axe"
+    },
+    "origami:atlas_shovel": {
+      "textures": "textures/items/atlas_shovel"
+    },
+    "origami:atlas_hoe": {
+      "textures": "textures/items/atlas_hoe"
+    },
+    "origami:atlas_spear": {
+      "textures": "textures/items/atlas_spear"
+    },
+    "mcrpg_amethyst_sword": {
+      "textures": "textures/items/mcrpg_amethyst_sword"
+    },
+    "mcrpg_geode_blade": {
+      "textures": "textures/items/mcrpg_geode_blade"
+    },
+    "mcrpg_ember_brand": {
+      "textures": "textures/items/mcrpg_ember_brand"
+    },
+    "mcrpg_quartz_axe": {
+      "textures": "textures/items/mcrpg_quartz_axe"
+    },
+    "mcrpg_pulse_axe": {
+      "textures": "textures/items/mcrpg_pulse_axe"
+    },
+    "mcrpg_frostbite_axe": {
+      "textures": "textures/items/mcrpg_frostbite_axe"
+    },
+    "mcrpg_dawnhammer": {
+      "textures": "textures/items/mcrpg_dawnhammer"
+    },
+    "mcrpg_bone_maul": {
+      "textures": "textures/items/mcrpg_bone_maul"
+    },
+    "mcrpg_umbral_chakram": {
+      "textures": "textures/items/mcrpg_umbral_chakram"
+    },
+    "mcrpg_wardens_rib": {
+      "textures": "textures/items/mcrpg_wardens_rib"
+    },
+    "mcrpg_harvest_scythe": {
+      "textures": "textures/items/mcrpg_harvest_scythe"
+    },
+    "mcrpg_star_staff": {
+      "textures": "textures/items/mcrpg_star_staff"
+    },
+    "mcrpg_storm_staff": {
+      "textures": "textures/items/mcrpg_storm_staff"
+    },
+    "mcrpg_plague_censer": {
+      "textures": "textures/items/mcrpg_plague_censer"
+    },
+    "mcrpg_sanctified_bell": {
+      "textures": "textures/items/mcrpg_sanctified_bell"
+    },
+    "mcrpg_evoker_grimoire": {
+      "textures": "textures/items/mcrpg_evoker_grimoire"
+    },
+    "mcrpg_blood_chalice": {
+      "textures": "textures/items/mcrpg_blood_chalice"
+    },
+    "mcrpg_ember_lantern": {
+      "textures": "textures/items/mcrpg_ember_lantern"
+    },
+    "mcrpg_evoker_signet": {
+      "textures": "textures/items/mcrpg_evoker_signet"
+    },
+    "mcrpg_frostheart": {
+      "textures": "textures/items/mcrpg_frostheart"
+    },
+    "mcrpg_raven_feather": {
+      "textures": "textures/items/mcrpg_raven_feather"
+    },
+    "mcrpg_star_compass": {
+      "textures": "textures/items/mcrpg_star_compass"
+    },
+    "mcrpg_storm_jar": {
+      "textures": "textures/items/mcrpg_storm_jar"
+    },
+    "mcrpg_jack_bomb": {
+      "textures": "textures/items/mcrpg_jack_bomb"
+    },
+    "mcrpg_plague_vial": {
+      "textures": "textures/items/mcrpg_plague_vial"
+    },
+    "mcrpg:knight_helmet": {
+      "textures": "textures/items/knight_helmet"
+    },
+    "mcrpg:knight_chestplate": {
+      "textures": "textures/items/knight_chestplate"
+    },
+    "mcrpg:knight_leggings": {
+      "textures": "textures/items/knight_leggings"
+    },
+    "mcrpg:knight_boots": {
+      "textures": "textures/items/knight_boots"
+    },
+    "mcrpg:castle_helmet": {
+      "textures": "textures/items/castle_helmet"
+    },
+    "mcrpg:castle_chestplate": {
+      "textures": "textures/items/castle_chestplate"
+    },
+    "mcrpg:castle_leggings": {
+      "textures": "textures/items/castle_leggings"
+    },
+    "mcrpg:castle_boots": {
+      "textures": "textures/items/castle_boots"
+    },
+    "mcrpg:frost_warden_helmet": {
+      "textures": "textures/items/frost_warden_helmet"
+    },
+    "mcrpg:frost_warden_chestplate": {
+      "textures": "textures/items/frost_warden_chestplate"
+    },
+    "mcrpg:frost_warden_leggings": {
+      "textures": "textures/items/frost_warden_leggings"
+    },
+    "mcrpg:frost_warden_boots": {
+      "textures": "textures/items/frost_warden_boots"
+    },
+    "mcrpg_blood_price": {
+      "textures": "textures/items/mcrpg_blood_price"
+    },
+    "mcrpg_catalyst": {
+      "textures": "textures/items/mcrpg_catalyst"
+    },
+    "mcrpg_devotion": {
+      "textures": "textures/items/mcrpg_devotion"
+    },
+    "mcrpg_force": {
+      "textures": "textures/items/mcrpg_force"
+    },
+    "mcrpg_fork": {
+      "textures": "textures/items/mcrpg_fork"
+    },
+    "mcrpg_frenzied": {
+      "textures": "textures/items/mcrpg_frenzied"
+    },
+    "mcrpg_frostbite": {
+      "textures": "textures/items/mcrpg_frostbite"
+    },
+    "mcrpg_harmony": {
+      "textures": "textures/items/mcrpg_harmony"
+    },
+    "mcrpg_homing": {
+      "textures": "textures/items/mcrpg_homing"
+    },
+    "mcrpg_hush": {
+      "textures": "textures/items/mcrpg_hush"
+    },
+    "mcrpg_ignite": {
+      "textures": "textures/items/mcrpg_ignite"
+    },
+    "mcrpg_lasting": {
+      "textures": "textures/items/mcrpg_lasting"
+    },
+    "mcrpg_leech": {
+      "textures": "textures/items/mcrpg_leech"
+    },
+    "mcrpg_lifebond": {
+      "textures": "textures/items/mcrpg_lifebond"
+    },
+    "mcrpg_linger": {
+      "textures": "textures/items/mcrpg_linger"
+    },
+    "mcrpg_mark": {
+      "textures": "textures/items/mcrpg_mark"
+    },
+    "mcrpg_on_hit": {
+      "textures": "textures/items/mcrpg_on_hit"
+    },
+    "mcrpg_on_kill": {
+      "textures": "textures/items/mcrpg_on_kill"
+    },
+    "mcrpg_overflow": {
+      "textures": "textures/items/mcrpg_overflow"
+    },
+    "mcrpg_pack": {
+      "textures": "textures/items/mcrpg_pack"
+    },
+    "mcrpg_pact": {
+      "textures": "textures/items/mcrpg_pact"
+    },
+    "mcrpg_payback": {
+      "textures": "textures/items/mcrpg_payback"
+    },
+    "mcrpg_pierce": {
+      "textures": "textures/items/mcrpg_pierce"
+    },
+    "mcrpg_pull": {
+      "textures": "textures/items/mcrpg_pull"
+    },
+    "mcrpg_quicken": {
+      "textures": "textures/items/mcrpg_quicken"
+    },
+    "mcrpg_ricochet": {
+      "textures": "textures/items/mcrpg_ricochet"
+    },
+    "mcrpg_second_life": {
+      "textures": "textures/items/mcrpg_second_life"
+    },
+    "mcrpg_shared_light": {
+      "textures": "textures/items/mcrpg_shared_light"
+    },
+    "mcrpg_siphon": {
+      "textures": "textures/items/mcrpg_siphon"
+    },
+    "mcrpg_split": {
+      "textures": "textures/items/mcrpg_split"
+    },
+    "mcrpg_steady": {
+      "textures": "textures/items/mcrpg_steady"
+    },
+    "mcrpg_swell": {
+      "textures": "textures/items/mcrpg_swell"
+    },
+    "mcrpg_twin": {
+      "textures": "textures/items/mcrpg_twin"
+    },
+    "mcrpg_attune": {
+      "textures": "textures/items/mcrpg_attune"
+    },
+    "mcrpg_blight": {
+      "textures": "textures/items/mcrpg_blight"
+    },
+    "mcrpg_carnage": {
+      "textures": "textures/items/mcrpg_carnage"
+    },
+    "mcrpg_clean_cut": {
+      "textures": "textures/items/mcrpg_clean_cut"
+    },
+    "mcrpg_combo_step": {
+      "textures": "textures/items/mcrpg_combo_step"
+    },
+    "mcrpg_crowd_pleaser": {
+      "textures": "textures/items/mcrpg_crowd_pleaser"
+    },
+    "mcrpg_dust_trail": {
+      "textures": "textures/items/mcrpg_dust_trail"
+    },
+    "mcrpg_execute": {
+      "textures": "textures/items/mcrpg_execute"
+    },
+    "mcrpg_exorcism": {
+      "textures": "textures/items/mcrpg_exorcism"
+    },
+    "mcrpg_festering": {
+      "textures": "textures/items/mcrpg_festering"
+    },
+    "mcrpg_grave_gift": {
+      "textures": "textures/items/mcrpg_grave_gift"
+    },
+    "mcrpg_grounded": {
+      "textures": "textures/items/mcrpg_grounded"
+    },
+    "mcrpg_harvest": {
+      "textures": "textures/items/mcrpg_harvest"
+    },
+    "mcrpg_keepsake": {
+      "textures": "textures/items/mcrpg_keepsake"
+    },
+    "mcrpg_long_shot": {
+      "textures": "textures/items/mcrpg_long_shot"
+    },
+    "mcrpg_opener": {
+      "textures": "textures/items/mcrpg_opener"
+    },
+    "mcrpg_pack_tactics": {
+      "textures": "textures/items/mcrpg_pack_tactics"
+    },
+    "mcrpg_pet_signal": {
+      "textures": "textures/items/mcrpg_pet_signal"
+    },
+    "mcrpg_pinning_shot": {
+      "textures": "textures/items/mcrpg_pinning_shot"
+    },
+    "mcrpg_provoke": {
+      "textures": "textures/items/mcrpg_provoke"
+    },
+    "mcrpg_rebound": {
+      "textures": "textures/items/mcrpg_rebound"
+    },
+    "mcrpg_showstopper": {
+      "textures": "textures/items/mcrpg_showstopper"
+    },
+    "mcrpg_tempo": {
+      "textures": "textures/items/mcrpg_tempo"
+    },
+    "mcrpg_zeal": {
+      "textures": "textures/items/mcrpg_zeal"
+    },
+    "mcrpg_blessing": {
+      "textures": "textures/items/mcrpg_blessing"
+    },
+    "mcrpg_blood_bond": {
+      "textures": "textures/items/mcrpg_blood_bond"
+    },
+    "mcrpg_blood_taste": {
+      "textures": "textures/items/mcrpg_blood_taste"
+    },
+    "mcrpg_bone_shield": {
+      "textures": "textures/items/mcrpg_bone_shield"
+    },
+    "mcrpg_brace": {
+      "textures": "textures/items/mcrpg_brace"
+    },
+    "mcrpg_bull_rush": {
+      "textures": "textures/items/mcrpg_bull_rush"
+    },
+    "mcrpg_corpse_burst": {
+      "textures": "textures/items/mcrpg_corpse_burst"
+    },
+    "mcrpg_crater": {
+      "textures": "textures/items/mcrpg_crater"
+    },
+    "mcrpg_crippling_arrow": {
+      "textures": "textures/items/mcrpg_crippling_arrow"
+    },
+    "mcrpg_disengage": {
+      "textures": "textures/items/mcrpg_disengage"
+    },
+    "mcrpg_eagle_eye": {
+      "textures": "textures/items/mcrpg_eagle_eye"
+    },
+    "mcrpg_fetch": {
+      "textures": "textures/items/mcrpg_fetch"
+    },
+    "mcrpg_fireball": {
+      "textures": "textures/items/mcrpg_fireball"
+    },
+    "mcrpg_frost_armor": {
+      "textures": "textures/items/mcrpg_frost_armor"
+    },
+    "mcrpg_grave_chill": {
+      "textures": "textures/items/mcrpg_grave_chill"
+    },
+    "mcrpg_grave_hands": {
+      "textures": "textures/items/mcrpg_grave_hands"
+    },
+    "mcrpg_guard_spot": {
+      "textures": "textures/items/mcrpg_guard_spot"
+    },
+    "mcrpg_gust": {
+      "textures": "textures/items/mcrpg_gust"
+    },
+    "mcrpg_headbutt": {
+      "textures": "textures/items/mcrpg_headbutt"
+    },
+    "mcrpg_hew": {
+      "textures": "textures/items/mcrpg_hew"
+    },
+    "mcrpg_hook_chain": {
+      "textures": "textures/items/mcrpg_hook_chain"
+    },
+    "mcrpg_ice_lance": {
+      "textures": "textures/items/mcrpg_ice_lance"
+    },
+    "mcrpg_interpose": {
+      "textures": "textures/items/mcrpg_interpose"
+    },
+    "mcrpg_low_blow": {
+      "textures": "textures/items/mcrpg_low_blow"
+    },
+    "mcrpg_low_sweep": {
+      "textures": "textures/items/mcrpg_low_sweep"
+    },
+    "mcrpg_lullaby": {
+      "textures": "textures/items/mcrpg_lullaby"
+    },
+    "mcrpg_magic_missile": {
+      "textures": "textures/items/mcrpg_magic_missile"
+    },
+    "mcrpg_marked_prey": {
+      "textures": "textures/items/mcrpg_marked_prey"
+    },
+    "mcrpg_penance": {
+      "textures": "textures/items/mcrpg_penance"
+    },
+    "mcrpg_pommel_strike": {
+      "textures": "textures/items/mcrpg_pommel_strike"
+    },
+    "mcrpg_prayer": {
+      "textures": "textures/items/mcrpg_prayer"
+    },
+    "mcrpg_purify": {
+      "textures": "textures/items/mcrpg_purify"
+    },
+    "mcrpg_quick_draw": {
+      "textures": "textures/items/mcrpg_quick_draw"
+    },
+    "mcrpg_quick_stab": {
+      "textures": "textures/items/mcrpg_quick_stab"
+    },
+    "mcrpg_quick_tempo": {
+      "textures": "textures/items/mcrpg_quick_tempo"
+    },
+    "mcrpg_radiant_beam": {
+      "textures": "textures/items/mcrpg_radiant_beam"
+    },
+    "mcrpg_riposte": {
+      "textures": "textures/items/mcrpg_riposte"
+    },
+    "mcrpg_rough_landing": {
+      "textures": "textures/items/mcrpg_rough_landing"
+    },
+    "mcrpg_sand_in_eyes": {
+      "textures": "textures/items/mcrpg_sand_in_eyes"
+    },
+    "mcrpg_shadow_bolt": {
+      "textures": "textures/items/mcrpg_shadow_bolt"
+    },
+    "mcrpg_shield_bash": {
+      "textures": "textures/items/mcrpg_shield_bash"
+    },
+    "mcrpg_side_step": {
+      "textures": "textures/items/mcrpg_side_step"
+    },
+    "mcrpg_skewer": {
+      "textures": "textures/items/mcrpg_skewer"
+    },
+    "mcrpg_song_of_stone": {
+      "textures": "textures/items/mcrpg_song_of_stone"
+    },
+    "mcrpg_sour_note": {
+      "textures": "textures/items/mcrpg_sour_note"
+    },
+    "mcrpg_spirit_bolt": {
+      "textures": "textures/items/mcrpg_spirit_bolt"
+    },
+    "mcrpg_startle": {
+      "textures": "textures/items/mcrpg_startle"
+    },
+    "mcrpg_swap_places": {
+      "textures": "textures/items/mcrpg_swap_places"
+    },
+    "mcrpg_throwing_knife": {
+      "textures": "textures/items/mcrpg_throwing_knife"
+    },
+    "mcrpg_tumble": {
+      "textures": "textures/items/mcrpg_tumble"
+    },
+    "mcrpg_adrenaline": {
+      "textures": "textures/items/mcrpg_adrenaline"
+    },
+    "mcrpg_arcane_shield": {
+      "textures": "textures/items/mcrpg_arcane_shield"
+    },
+    "mcrpg_binding_light": {
+      "textures": "textures/items/mcrpg_binding_light"
+    },
+    "mcrpg_blade_rush": {
+      "textures": "textures/items/mcrpg_blade_rush"
+    },
+    "mcrpg_bone_crack": {
+      "textures": "textures/items/mcrpg_bone_crack"
+    },
+    "mcrpg_call_hawk": {
+      "textures": "textures/items/mcrpg_call_hawk"
+    },
+    "mcrpg_cat_landing": {
+      "textures": "textures/items/mcrpg_cat_landing"
+    },
+    "mcrpg_chain_lightning": {
+      "textures": "textures/items/mcrpg_chain_lightning"
+    },
+    "mcrpg_dark_command": {
+      "textures": "textures/items/mcrpg_dark_command"
+    },
+    "mcrpg_double_axe": {
+      "textures": "textures/items/mcrpg_double_axe"
+    },
+    "mcrpg_earth_spike": {
+      "textures": "textures/items/mcrpg_earth_spike"
+    },
+    "mcrpg_feast": {
+      "textures": "textures/items/mcrpg_feast"
+    },
+    "mcrpg_fresh_trail": {
+      "textures": "textures/items/mcrpg_fresh_trail"
+    },
+    "mcrpg_grace_note": {
+      "textures": "textures/items/mcrpg_grace_note"
+    },
+    "mcrpg_ground_rip": {
+      "textures": "textures/items/mcrpg_ground_rip"
+    },
+    "mcrpg_guard_stance": {
+      "textures": "textures/items/mcrpg_guard_stance"
+    },
+    "mcrpg_heavy_landing": {
+      "textures": "textures/items/mcrpg_heavy_landing"
+    },
+    "mcrpg_hunters_rhythm": {
+      "textures": "textures/items/mcrpg_hunters_rhythm"
+    },
+    "mcrpg_iron_skin": {
+      "textures": "textures/items/mcrpg_iron_skin"
+    },
+    "mcrpg_last_rites": {
+      "textures": "textures/items/mcrpg_last_rites"
+    },
+    "mcrpg_lasting_light": {
+      "textures": "textures/items/mcrpg_lasting_light"
+    },
+    "mcrpg_life_tap": {
+      "textures": "textures/items/mcrpg_life_tap"
+    },
+    "mcrpg_loyal_shield": {
+      "textures": "textures/items/mcrpg_loyal_shield"
+    },
+    "mcrpg_mend_pack": {
+      "textures": "textures/items/mcrpg_mend_pack"
+    },
+    "mcrpg_metronome": {
+      "textures": "textures/items/mcrpg_metronome"
+    },
+    "mcrpg_pain_into_power": {
+      "textures": "textures/items/mcrpg_pain_into_power"
+    },
+    "mcrpg_pickpocket": {
+      "textures": "textures/items/mcrpg_pickpocket"
+    },
+    "mcrpg_plague_touch": {
+      "textures": "textures/items/mcrpg_plague_touch"
+    },
+    "mcrpg_poisoned_blade": {
+      "textures": "textures/items/mcrpg_poisoned_blade"
+    },
+    "mcrpg_power_chord": {
+      "textures": "textures/items/mcrpg_power_chord"
+    },
+    "mcrpg_quickening": {
+      "textures": "textures/items/mcrpg_quickening"
+    },
+    "mcrpg_reckless_swing": {
+      "textures": "textures/items/mcrpg_reckless_swing"
+    },
+    "mcrpg_retaliate": {
+      "textures": "textures/items/mcrpg_retaliate"
+    },
+    "mcrpg_ricochet_shot": {
+      "textures": "textures/items/mcrpg_ricochet_shot"
+    },
+    "mcrpg_rolling_landing": {
+      "textures": "textures/items/mcrpg_rolling_landing"
+    },
+    "mcrpg_sacrifice": {
+      "textures": "textures/items/mcrpg_sacrifice"
+    },
+    "mcrpg_shieldbreaker": {
+      "textures": "textures/items/mcrpg_shieldbreaker"
+    },
+    "mcrpg_smoke_arrow": {
+      "textures": "textures/items/mcrpg_smoke_arrow"
+    },
+    "mcrpg_soft_light": {
+      "textures": "textures/items/mcrpg_soft_light"
+    },
+    "mcrpg_soft_perch": {
+      "textures": "textures/items/mcrpg_soft_perch"
+    },
+    "mcrpg_song_of_road": {
+      "textures": "textures/items/mcrpg_song_of_road"
+    },
+    "mcrpg_song_of_tides": {
+      "textures": "textures/items/mcrpg_song_of_tides"
+    },
+    "mcrpg_soul_swap": {
+      "textures": "textures/items/mcrpg_soul_swap"
+    },
+    "mcrpg_static_step": {
+      "textures": "textures/items/mcrpg_static_step"
+    },
+    "mcrpg_steadfast": {
+      "textures": "textures/items/mcrpg_steadfast"
+    },
+    "mcrpg_thorn_leash": {
+      "textures": "textures/items/mcrpg_thorn_leash"
+    },
+    "mcrpg_turn_undead": {
+      "textures": "textures/items/mcrpg_turn_undead"
+    },
+    "mcrpg_twin_cut": {
+      "textures": "textures/items/mcrpg_twin_cut"
+    },
+    "mcrpg_upheaval": {
+      "textures": "textures/items/mcrpg_upheaval"
+    },
+    "mcrpg_water_jet": {
+      "textures": "textures/items/mcrpg_water_jet"
+    },
+    "mcrpg_arrow_fence": {
+      "textures": "textures/items/mcrpg_arrow_fence"
+    },
+    "mcrpg_ballad_courage": {
+      "textures": "textures/items/mcrpg_ballad_courage"
+    },
+    "mcrpg_blizzard": {
+      "textures": "textures/items/mcrpg_blizzard"
+    },
+    "mcrpg_bloodlust": {
+      "textures": "textures/items/mcrpg_bloodlust"
+    },
+    "mcrpg_bodyguard": {
+      "textures": "textures/items/mcrpg_bodyguard"
+    },
+    "mcrpg_bone_storm": {
+      "textures": "textures/items/mcrpg_bone_storm"
+    },
+    "mcrpg_camouflage": {
+      "textures": "textures/items/mcrpg_camouflage"
+    },
+    "mcrpg_chain_hook": {
+      "textures": "textures/items/mcrpg_chain_hook"
+    },
+    "mcrpg_consecrate": {
+      "textures": "textures/items/mcrpg_consecrate"
+    },
+    "mcrpg_convergence": {
+      "textures": "textures/items/mcrpg_convergence"
+    },
+    "mcrpg_crescent_wave": {
+      "textures": "textures/items/mcrpg_crescent_wave"
+    },
+    "mcrpg_crossing_blades": {
+      "textures": "textures/items/mcrpg_crossing_blades"
+    },
+    "mcrpg_cyclone_axe": {
+      "textures": "textures/items/mcrpg_cyclone_axe"
+    },
+    "mcrpg_deaths_door": {
+      "textures": "textures/items/mcrpg_deaths_door"
+    },
+    "mcrpg_dissonance": {
+      "textures": "textures/items/mcrpg_dissonance"
+    },
+    "mcrpg_dread": {
+      "textures": "textures/items/mcrpg_dread"
+    },
+    "mcrpg_escape_artist": {
+      "textures": "textures/items/mcrpg_escape_artist"
+    },
+    "mcrpg_falling_star": {
+      "textures": "textures/items/mcrpg_falling_star"
+    },
+    "mcrpg_flame_wave": {
+      "textures": "textures/items/mcrpg_flame_wave"
+    },
+    "mcrpg_garrote": {
+      "textures": "textures/items/mcrpg_garrote"
+    },
+    "mcrpg_grapple_bolt": {
+      "textures": "textures/items/mcrpg_grapple_bolt"
+    },
+    "mcrpg_gravity_well": {
+      "textures": "textures/items/mcrpg_gravity_well"
+    },
+    "mcrpg_guiding_hand": {
+      "textures": "textures/items/mcrpg_guiding_hand"
+    },
+    "mcrpg_hamstring": {
+      "textures": "textures/items/mcrpg_hamstring"
+    },
+    "mcrpg_judgement": {
+      "textures": "textures/items/mcrpg_judgement"
+    },
+    "mcrpg_last_guardian": {
+      "textures": "textures/items/mcrpg_last_guardian"
+    },
+    "mcrpg_last_rampart": {
+      "textures": "textures/items/mcrpg_last_rampart"
+    },
+    "mcrpg_lifelink": {
+      "textures": "textures/items/mcrpg_lifelink"
+    },
+    "mcrpg_magnet_slam": {
+      "textures": "textures/items/mcrpg_magnet_slam"
+    },
+    "mcrpg_mana_tap": {
+      "textures": "textures/items/mcrpg_mana_tap"
+    },
+    "mcrpg_overbind": {
+      "textures": "textures/items/mcrpg_overbind"
+    },
+    "mcrpg_pack_howl": {
+      "textures": "textures/items/mcrpg_pack_howl"
+    },
+    "mcrpg_pack_hunt": {
+      "textures": "textures/items/mcrpg_pack_hunt"
+    },
+    "mcrpg_parry": {
+      "textures": "textures/items/mcrpg_parry"
+    },
+    "mcrpg_phase_step": {
+      "textures": "textures/items/mcrpg_phase_step"
+    },
+    "mcrpg_raise_champion": {
+      "textures": "textures/items/mcrpg_raise_champion"
+    },
+    "mcrpg_rolling_quake": {
+      "textures": "textures/items/mcrpg_rolling_quake"
+    },
+    "mcrpg_second_verse": {
+      "textures": "textures/items/mcrpg_second_verse"
+    },
+    "mcrpg_shadow_chain": {
+      "textures": "textures/items/mcrpg_shadow_chain"
+    },
+    "mcrpg_shatter_pitch": {
+      "textures": "textures/items/mcrpg_shatter_pitch"
+    },
+    "mcrpg_skydrop": {
+      "textures": "textures/items/mcrpg_skydrop"
+    },
+    "mcrpg_smoke_screen": {
+      "textures": "textures/items/mcrpg_smoke_screen"
+    },
+    "mcrpg_song_of_thorns": {
+      "textures": "textures/items/mcrpg_song_of_thorns"
+    },
+    "mcrpg_sunder": {
+      "textures": "textures/items/mcrpg_sunder"
+    },
+    "mcrpg_thick_hide": {
+      "textures": "textures/items/mcrpg_thick_hide"
+    },
+    "mcrpg_trophy_roar": {
+      "textures": "textures/items/mcrpg_trophy_roar"
+    },
+    "mcrpg_twin_spirits": {
+      "textures": "textures/items/mcrpg_twin_spirits"
+    },
+    "mcrpg_venom_tips": {
+      "textures": "textures/items/mcrpg_venom_tips"
+    },
+    "mcrpg_wings_of_light": {
+      "textures": "textures/items/mcrpg_wings_of_light"
+    },
+    "mcrpg_withering_field": {
+      "textures": "textures/items/mcrpg_withering_field"
+    },
+    "mcrpg_beef_loin": {
+      "textures": "textures/items/mcrpg_beef_loin"
+    },
+    "mcrpg_loin_steak": {
+      "textures": "textures/items/mcrpg_loin_steak"
+    },
+    "mcrpg_beef_ribs": {
+      "textures": "textures/items/mcrpg_beef_ribs"
+    },
+    "mcrpg_grilled_ribs": {
+      "textures": "textures/items/mcrpg_grilled_ribs"
+    },
+    "mcrpg_raw_ham": {
+      "textures": "textures/items/mcrpg_raw_ham"
+    },
+    "mcrpg_roast_ham": {
+      "textures": "textures/items/mcrpg_roast_ham"
+    },
+    "mcrpg_pork_belly": {
+      "textures": "textures/items/mcrpg_pork_belly"
+    },
+    "mcrpg_bacon": {
+      "textures": "textures/items/mcrpg_bacon"
+    },
+    "mcrpg_leg_of_lamb": {
+      "textures": "textures/items/mcrpg_leg_of_lamb"
+    },
+    "mcrpg_roast_leg_of_lamb": {
+      "textures": "textures/items/mcrpg_roast_leg_of_lamb"
+    },
+    "mcrpg_lamb_rack": {
+      "textures": "textures/items/mcrpg_lamb_rack"
+    },
+    "mcrpg_roast_lamb_rack": {
+      "textures": "textures/items/mcrpg_roast_lamb_rack"
+    },
+    "mcrpg_goat_leg": {
+      "textures": "textures/items/mcrpg_goat_leg"
+    },
+    "mcrpg_roast_goat_leg": {
+      "textures": "textures/items/mcrpg_roast_goat_leg"
+    },
+    "mcrpg_goat_meat": {
+      "textures": "textures/items/mcrpg_goat_meat"
+    },
+    "mcrpg_cooked_goat_meat": {
+      "textures": "textures/items/mcrpg_cooked_goat_meat"
+    },
+    "mcrpg_chicken_breast": {
+      "textures": "textures/items/mcrpg_chicken_breast"
+    },
+    "mcrpg_grilled_chicken_breast": {
+      "textures": "textures/items/mcrpg_grilled_chicken_breast"
+    },
+    "mcrpg_chicken_drumstick": {
+      "textures": "textures/items/mcrpg_chicken_drumstick"
+    },
+    "mcrpg_fried_drumstick": {
+      "textures": "textures/items/mcrpg_fried_drumstick"
+    },
+    "mcrpg_rabbit_leg": {
+      "textures": "textures/items/mcrpg_rabbit_leg"
+    },
+    "mcrpg_roast_rabbit_leg": {
+      "textures": "textures/items/mcrpg_roast_rabbit_leg"
+    },
+    "mcrpg_fish_fillet": {
+      "textures": "textures/items/mcrpg_fish_fillet"
+    },
+    "mcrpg_cooked_fillet": {
+      "textures": "textures/items/mcrpg_cooked_fillet"
+    },
+    "mcrpg_cow_carcass": {
+      "textures": "textures/items/mcrpg_cow_carcass"
+    },
+    "mcrpg_pig_carcass": {
+      "textures": "textures/items/mcrpg_pig_carcass"
+    },
+    "mcrpg_sheep_carcass": {
+      "textures": "textures/items/mcrpg_sheep_carcass"
+    },
+    "mcrpg_goat_carcass": {
+      "textures": "textures/items/mcrpg_goat_carcass"
+    },
+    "mcrpg_fat": {
+      "textures": "textures/items/mcrpg_fat"
+    },
+    "mcrpg_cleaver": {
+      "textures": "textures/items/mcrpg_cleaver"
+    },
+    "mcrpg_tomato": {
+      "textures": "textures/items/mcrpg_tomato"
+    },
+    "mcrpg_tomato_seeds": {
+      "textures": "textures/items/mcrpg_tomato_seeds"
+    },
+    "mcrpg_lettuce": {
+      "textures": "textures/items/mcrpg_lettuce"
+    },
+    "mcrpg_lettuce_seeds": {
+      "textures": "textures/items/mcrpg_lettuce_seeds"
+    },
+    "mcrpg_onion": {
+      "textures": "textures/items/mcrpg_onion"
+    },
+    "mcrpg_onion_seeds": {
+      "textures": "textures/items/mcrpg_onion_seeds"
+    },
+    "mcrpg_corn": {
+      "textures": "textures/items/mcrpg_corn"
+    },
+    "mcrpg_corn_seeds": {
+      "textures": "textures/items/mcrpg_corn_seeds"
+    },
+    "mcrpg_chili": {
+      "textures": "textures/items/mcrpg_chili"
+    },
+    "mcrpg_chili_seeds": {
+      "textures": "textures/items/mcrpg_chili_seeds"
+    },
+    "mcrpg_rice": {
+      "textures": "textures/items/mcrpg_rice"
+    },
+    "mcrpg_strawberry": {
+      "textures": "textures/items/mcrpg_strawberry"
+    },
+    "mcrpg_strawberry_seeds": {
+      "textures": "textures/items/mcrpg_strawberry_seeds"
+    },
+    "mcrpg_skill_butchering": {
+      "textures": "textures/items/mcrpg_skill_butchering"
+    },
+    "mcrpg_skill_cooking": {
+      "textures": "textures/items/mcrpg_skill_cooking"
+    },
+    "mcrpg_skill_farming": {
+      "textures": "textures/items/mcrpg_skill_farming"
+    },
+    "mcrpg_skill_fishing": {
+      "textures": "textures/items/mcrpg_skill_fishing"
+    },
+    "mcrpg_skill_mining": {
+      "textures": "textures/items/mcrpg_skill_mining"
+    },
+    "mcrpg_skill_scribing": {
+      "textures": "textures/items/mcrpg_skill_scribing"
+    },
+    "mcrpg_skill_woodcutting": {
+      "textures": "textures/items/mcrpg_skill_woodcutting"
+    },
+    "mcrpg_parchment": {
+      "textures": "textures/items/mcrpg_parchment"
+    },
+    "mcrpg_worn_scroll": {
+      "textures": "textures/items/mcrpg_worn_scroll"
+    },
+    "mcrpg_cheese_sandwich": {
+      "textures": "textures/items/mcrpg_cheese_sandwich"
+    },
+    "mcrpg_fish_sandwich": {
+      "textures": "textures/items/mcrpg_fish_sandwich"
+    },
+    "mcrpg_chicken_sandwich": {
+      "textures": "textures/items/mcrpg_chicken_sandwich"
+    },
+    "mcrpg_blt": {
+      "textures": "textures/items/mcrpg_blt"
+    },
+    "mcrpg_beef_taco": {
+      "textures": "textures/items/mcrpg_beef_taco"
+    },
+    "mcrpg_goat_burger": {
+      "textures": "textures/items/mcrpg_goat_burger"
+    },
+    "mcrpg_lamb_wrap": {
+      "textures": "textures/items/mcrpg_lamb_wrap"
+    },
+    "mcrpg_steak_burger": {
+      "textures": "textures/items/mcrpg_steak_burger"
+    },
+    "mcrpg_tomato_soup": {
+      "textures": "textures/items/mcrpg_tomato_soup"
+    },
+    "mcrpg_chicken_soup": {
+      "textures": "textures/items/mcrpg_chicken_soup"
+    },
+    "mcrpg_corn_chowder": {
+      "textures": "textures/items/mcrpg_corn_chowder"
+    },
+    "mcrpg_beef_stew": {
+      "textures": "textures/items/mcrpg_beef_stew"
+    },
+    "mcrpg_chili_con_carne": {
+      "textures": "textures/items/mcrpg_chili_con_carne"
+    },
+    "mcrpg_poutine": {
+      "textures": "textures/items/mcrpg_poutine"
+    },
+    "mcrpg_fried_rice": {
+      "textures": "textures/items/mcrpg_fried_rice"
+    },
+    "mcrpg_goat_curry": {
+      "textures": "textures/items/mcrpg_goat_curry"
+    },
+    "mcrpg_chicken_dinner": {
+      "textures": "textures/items/mcrpg_chicken_dinner"
+    },
+    "mcrpg_ham_and_eggs": {
+      "textures": "textures/items/mcrpg_ham_and_eggs"
+    },
+    "mcrpg_fish_and_chips": {
+      "textures": "textures/items/mcrpg_fish_and_chips"
+    },
+    "mcrpg_rabbit_and_rice": {
+      "textures": "textures/items/mcrpg_rabbit_and_rice"
+    },
+    "mcrpg_rib_platter": {
+      "textures": "textures/items/mcrpg_rib_platter"
+    },
+    "mcrpg_sunday_roast": {
+      "textures": "textures/items/mcrpg_sunday_roast"
+    },
+    "mcrpg_surf_and_turf": {
+      "textures": "textures/items/mcrpg_surf_and_turf"
+    },
+    "mcrpg_hunters_feast": {
+      "textures": "textures/items/mcrpg_hunters_feast"
+    },
+    "mcrpg_corn_bread": {
+      "textures": "textures/items/mcrpg_corn_bread"
+    },
+    "mcrpg_strawberry_tart": {
+      "textures": "textures/items/mcrpg_strawberry_tart"
+    },
+    "mcrpg_rice_pudding": {
+      "textures": "textures/items/mcrpg_rice_pudding"
+    },
+    "mcrpg_strawberry_shortcake": {
+      "textures": "textures/items/mcrpg_strawberry_shortcake"
+    },
+    "mcrpg_pumpkin_cheesecake": {
+      "textures": "textures/items/mcrpg_pumpkin_cheesecake"
+    },
+    "mcrpg_cheese": {
+      "textures": "textures/items/mcrpg_cheese"
+    },
+    "mcrpg_kitchen_blank": {
+      "textures": "textures/items/mcrpg_kitchen_blank"
+    },
+    "mcrpg_horse_meat": {
+      "textures": "textures/items/mcrpg_horse_meat"
+    },
+    "mcrpg_horse_steak": {
+      "textures": "textures/items/mcrpg_horse_steak"
+    },
+    "mcrpg_camel_meat": {
+      "textures": "textures/items/mcrpg_camel_meat"
+    },
+    "mcrpg_camel_roast": {
+      "textures": "textures/items/mcrpg_camel_roast"
+    },
+    "mcrpg_llama_meat": {
+      "textures": "textures/items/mcrpg_llama_meat"
+    },
+    "mcrpg_llama_jerky": {
+      "textures": "textures/items/mcrpg_llama_jerky"
+    },
+    "mcrpg_hoglin_ham": {
+      "textures": "textures/items/mcrpg_hoglin_ham"
+    },
+    "mcrpg_roast_hoglin_ham": {
+      "textures": "textures/items/mcrpg_roast_hoglin_ham"
+    },
+    "mcrpg_bear_meat": {
+      "textures": "textures/items/mcrpg_bear_meat"
+    },
+    "mcrpg_bear_roast": {
+      "textures": "textures/items/mcrpg_bear_roast"
+    },
+    "mcrpg_turtle_flipper": {
+      "textures": "textures/items/mcrpg_turtle_flipper"
+    },
+    "mcrpg_grilled_turtle_flipper": {
+      "textures": "textures/items/mcrpg_grilled_turtle_flipper"
+    },
+    "mcrpg_armadillo_meat": {
+      "textures": "textures/items/mcrpg_armadillo_meat"
+    },
+    "mcrpg_armadillo_in_shell": {
+      "textures": "textures/items/mcrpg_armadillo_in_shell"
+    },
+    "mcrpg_sniffer_steak": {
+      "textures": "textures/items/mcrpg_sniffer_steak"
+    },
+    "mcrpg_herbed_sniffer_steak": {
+      "textures": "textures/items/mcrpg_herbed_sniffer_steak"
+    },
+    "mcrpg_strider_leg": {
+      "textures": "textures/items/mcrpg_strider_leg"
+    },
+    "mcrpg_roast_strider_leg": {
+      "textures": "textures/items/mcrpg_roast_strider_leg"
+    },
+    "mcrpg_squid_tentacle": {
+      "textures": "textures/items/mcrpg_squid_tentacle"
+    },
+    "mcrpg_grilled_tentacle": {
+      "textures": "textures/items/mcrpg_grilled_tentacle"
+    },
+    "mcrpg_dunelatch_leg": {
+      "textures": "textures/items/mcrpg_dunelatch_leg"
+    },
+    "mcrpg_roast_dunelatch_leg": {
+      "textures": "textures/items/mcrpg_roast_dunelatch_leg"
+    },
+    "mcrpg_horse_carcass": {
+      "textures": "textures/items/mcrpg_horse_carcass"
+    },
+    "mcrpg_donkey_carcass": {
+      "textures": "textures/items/mcrpg_donkey_carcass"
+    },
+    "mcrpg_mule_carcass": {
+      "textures": "textures/items/mcrpg_mule_carcass"
+    },
+    "mcrpg_camel_carcass": {
+      "textures": "textures/items/mcrpg_camel_carcass"
+    },
+    "mcrpg_llama_carcass": {
+      "textures": "textures/items/mcrpg_llama_carcass"
+    },
+    "mcrpg_hoglin_carcass": {
+      "textures": "textures/items/mcrpg_hoglin_carcass"
+    },
+    "mcrpg_polar_bear_carcass": {
+      "textures": "textures/items/mcrpg_polar_bear_carcass"
+    },
+    "mcrpg_turtle_carcass": {
+      "textures": "textures/items/mcrpg_turtle_carcass"
+    },
+    "mcrpg_armadillo_carcass": {
+      "textures": "textures/items/mcrpg_armadillo_carcass"
+    },
+    "mcrpg_sniffer_carcass": {
+      "textures": "textures/items/mcrpg_sniffer_carcass"
+    },
+    "mcrpg_strider_carcass": {
+      "textures": "textures/items/mcrpg_strider_carcass"
+    },
+    "mcrpg_squid_carcass": {
+      "textures": "textures/items/mcrpg_squid_carcass"
+    },
+    "mcrpg_dunelatch_carcass": {
+      "textures": "textures/items/mcrpg_dunelatch_carcass"
+    },
+    "mcrpg_horse_sirloin": {
+      "textures": "textures/items/mcrpg_horse_sirloin"
+    },
+    "mcrpg_seared_horse_sirloin": {
+      "textures": "textures/items/mcrpg_seared_horse_sirloin"
+    },
+    "mcrpg_horse_flank": {
+      "textures": "textures/items/mcrpg_horse_flank"
+    },
+    "mcrpg_grilled_horse_flank": {
+      "textures": "textures/items/mcrpg_grilled_horse_flank"
+    },
+    "mcrpg_camel_hump": {
+      "textures": "textures/items/mcrpg_camel_hump"
+    },
+    "mcrpg_roast_camel_hump": {
+      "textures": "textures/items/mcrpg_roast_camel_hump"
+    },
+    "mcrpg_camel_brisket": {
+      "textures": "textures/items/mcrpg_camel_brisket"
+    },
+    "mcrpg_smoked_camel_brisket": {
+      "textures": "textures/items/mcrpg_smoked_camel_brisket"
+    },
+    "mcrpg_llama_neck": {
+      "textures": "textures/items/mcrpg_llama_neck"
+    },
+    "mcrpg_roast_llama_neck": {
+      "textures": "textures/items/mcrpg_roast_llama_neck"
+    },
+    "mcrpg_llama_shoulder": {
+      "textures": "textures/items/mcrpg_llama_shoulder"
+    },
+    "mcrpg_roast_llama_shoulder": {
+      "textures": "textures/items/mcrpg_roast_llama_shoulder"
+    },
+    "mcrpg_hoglin_ribs": {
+      "textures": "textures/items/mcrpg_hoglin_ribs"
+    },
+    "mcrpg_grilled_hoglin_ribs": {
+      "textures": "textures/items/mcrpg_grilled_hoglin_ribs"
+    },
+    "mcrpg_hoglin_cheek": {
+      "textures": "textures/items/mcrpg_hoglin_cheek"
+    },
+    "mcrpg_braised_hoglin_cheek": {
+      "textures": "textures/items/mcrpg_braised_hoglin_cheek"
+    },
+    "mcrpg_bear_paw": {
+      "textures": "textures/items/mcrpg_bear_paw"
+    },
+    "mcrpg_roast_bear_paw": {
+      "textures": "textures/items/mcrpg_roast_bear_paw"
+    },
+    "mcrpg_bear_loin": {
+      "textures": "textures/items/mcrpg_bear_loin"
+    },
+    "mcrpg_roast_bear_loin": {
+      "textures": "textures/items/mcrpg_roast_bear_loin"
+    },
+    "mcrpg_turtle_neck": {
+      "textures": "textures/items/mcrpg_turtle_neck"
+    },
+    "mcrpg_stewed_turtle_neck": {
+      "textures": "textures/items/mcrpg_stewed_turtle_neck"
+    },
+    "mcrpg_turtle_tail": {
+      "textures": "textures/items/mcrpg_turtle_tail"
+    },
+    "mcrpg_stewed_turtle_tail": {
+      "textures": "textures/items/mcrpg_stewed_turtle_tail"
+    },
+    "mcrpg_sniffer_rib_steak": {
+      "textures": "textures/items/mcrpg_sniffer_rib_steak"
+    },
+    "mcrpg_grilled_sniffer_rib_steak": {
+      "textures": "textures/items/mcrpg_grilled_sniffer_rib_steak"
+    },
+    "mcrpg_sniffer_tongue": {
+      "textures": "textures/items/mcrpg_sniffer_tongue"
+    },
+    "mcrpg_roast_sniffer_tongue": {
+      "textures": "textures/items/mcrpg_roast_sniffer_tongue"
+    },
+    "mcrpg_armadillo_leg": {
+      "textures": "textures/items/mcrpg_armadillo_leg"
+    },
+    "mcrpg_fried_armadillo_leg": {
+      "textures": "textures/items/mcrpg_fried_armadillo_leg"
+    },
+    "mcrpg_strider_fillet": {
+      "textures": "textures/items/mcrpg_strider_fillet"
+    },
+    "mcrpg_seared_strider_fillet": {
+      "textures": "textures/items/mcrpg_seared_strider_fillet"
+    },
+    "mcrpg_squid_tube": {
+      "textures": "textures/items/mcrpg_squid_tube"
+    },
+    "mcrpg_calamari": {
+      "textures": "textures/items/mcrpg_calamari"
+    },
+    "mcrpg_dunelatch_body": {
+      "textures": "textures/items/mcrpg_dunelatch_body"
+    },
+    "mcrpg_roast_dunelatch_body": {
+      "textures": "textures/items/mcrpg_roast_dunelatch_body"
+    },
+    "mcrpg_beef_shank": {
+      "textures": "textures/items/mcrpg_beef_shank"
+    },
+    "mcrpg_braised_beef_shank": {
+      "textures": "textures/items/mcrpg_braised_beef_shank"
+    },
+    "mcrpg_pork_ribs": {
+      "textures": "textures/items/mcrpg_pork_ribs"
+    },
+    "mcrpg_barbecue_pork_ribs": {
+      "textures": "textures/items/mcrpg_barbecue_pork_ribs"
+    },
+    "mcrpg_lamb_shank": {
+      "textures": "textures/items/mcrpg_lamb_shank"
+    },
+    "mcrpg_braised_lamb_shank": {
+      "textures": "textures/items/mcrpg_braised_lamb_shank"
+    },
+    "mcrpg_goat_shoulder": {
+      "textures": "textures/items/mcrpg_goat_shoulder"
+    },
+    "mcrpg_roast_goat_shoulder": {
+      "textures": "textures/items/mcrpg_roast_goat_shoulder"
+    },
+    "mcrpg_chicken_wing": {
+      "textures": "textures/items/mcrpg_chicken_wing"
+    },
+    "mcrpg_fried_chicken_wing": {
+      "textures": "textures/items/mcrpg_fried_chicken_wing"
+    },
+    "mcrpg_rabbit_saddle": {
+      "textures": "textures/items/mcrpg_rabbit_saddle"
+    },
+    "mcrpg_roast_rabbit_saddle": {
+      "textures": "textures/items/mcrpg_roast_rabbit_saddle"
+    },
+    "mcrpg_salmon_steak": {
+      "textures": "textures/items/mcrpg_salmon_steak"
+    },
+    "mcrpg_grilled_salmon_steak": {
+      "textures": "textures/items/mcrpg_grilled_salmon_steak"
+    },
+    "mcrpg_spicy_wings": {
+      "textures": "textures/items/mcrpg_spicy_wings"
+    },
+    "mcrpg_rib_sandwich": {
+      "textures": "textures/items/mcrpg_rib_sandwich"
+    },
+    "mcrpg_calamari_wrap": {
+      "textures": "textures/items/mcrpg_calamari_wrap"
+    },
+    "mcrpg_camel_burger": {
+      "textures": "textures/items/mcrpg_camel_burger"
+    },
+    "mcrpg_tongue_taco": {
+      "textures": "textures/items/mcrpg_tongue_taco"
+    },
+    "mcrpg_turtle_soup": {
+      "textures": "textures/items/mcrpg_turtle_soup"
+    },
+    "mcrpg_llama_stew": {
+      "textures": "textures/items/mcrpg_llama_stew"
+    },
+    "mcrpg_bear_chili": {
+      "textures": "textures/items/mcrpg_bear_chili"
+    },
+    "mcrpg_braised_shank": {
+      "textures": "textures/items/mcrpg_braised_shank"
+    },
+    "mcrpg_seafood_rice": {
+      "textures": "textures/items/mcrpg_seafood_rice"
+    },
+    "mcrpg_tourtiere": {
+      "textures": "textures/items/mcrpg_tourtiere"
+    },
+    "mcrpg_salmon_dinner": {
+      "textures": "textures/items/mcrpg_salmon_dinner"
+    },
+    "mcrpg_horse_steak_and_fries": {
+      "textures": "textures/items/mcrpg_horse_steak_and_fries"
+    },
+    "mcrpg_hoglin_barbecue": {
+      "textures": "textures/items/mcrpg_hoglin_barbecue"
+    },
+    "mcrpg_nether_grill": {
+      "textures": "textures/items/mcrpg_nether_grill"
+    },
+    "mcrpg_dunelatch_platter": {
+      "textures": "textures/items/mcrpg_dunelatch_platter"
+    },
+    "mcrpg_butchers_feast": {
+      "textures": "textures/items/mcrpg_butchers_feast"
+    },
+    "mcrpg_sugar_pie": {
+      "textures": "textures/items/mcrpg_sugar_pie"
+    },
+    "mcrpg_strawberry_ice_cream": {
+      "textures": "textures/items/mcrpg_strawberry_ice_cream"
+    },
+    "mcrpg_chocolate_cake": {
+      "textures": "textures/items/mcrpg_chocolate_cake"
+    },
+    "mcrpg_arcane_barrage": {
+      "textures": "textures/items/mcrpg_arcane_barrage"
+    },
+    "mcrpg_assassinate": {
+      "textures": "textures/items/mcrpg_assassinate"
+    },
+    "mcrpg_axe_storm": {
+      "textures": "textures/items/mcrpg_axe_storm"
+    },
+    "mcrpg_battle_focus": {
+      "textures": "textures/items/mcrpg_battle_focus"
+    },
+    "mcrpg_blade_dance": {
+      "textures": "textures/items/mcrpg_blade_dance"
+    },
+    "mcrpg_cleansing_wave": {
+      "textures": "textures/items/mcrpg_cleansing_wave"
+    },
+    "mcrpg_consume_the_dead": {
+      "textures": "textures/items/mcrpg_consume_the_dead"
+    },
+    "mcrpg_crescendo": {
+      "textures": "textures/items/mcrpg_crescendo"
+    },
+    "mcrpg_doom": {
+      "textures": "textures/items/mcrpg_doom"
+    },
+    "mcrpg_earthbind": {
+      "textures": "textures/items/mcrpg_earthbind"
+    },
+    "mcrpg_elemental_surge": {
+      "textures": "textures/items/mcrpg_elemental_surge"
+    },
+    "mcrpg_executioners_cut": {
+      "textures": "textures/items/mcrpg_executioners_cut"
+    },
+    "mcrpg_explosive_bolt": {
+      "textures": "textures/items/mcrpg_explosive_bolt"
+    },
+    "mcrpg_felling_blow": {
+      "textures": "textures/items/mcrpg_felling_blow"
+    },
+    "mcrpg_flurry": {
+      "textures": "textures/items/mcrpg_flurry"
+    },
+    "mcrpg_ghost_step": {
+      "textures": "textures/items/mcrpg_ghost_step"
+    },
+    "mcrpg_guardians_vow": {
+      "textures": "textures/items/mcrpg_guardians_vow"
+    },
+    "mcrpg_halo": {
+      "textures": "textures/items/mcrpg_halo"
+    },
+    "mcrpg_heartseeker": {
+      "textures": "textures/items/mcrpg_heartseeker"
+    },
+    "mcrpg_hunting_ground": {
+      "textures": "textures/items/mcrpg_hunting_ground"
+    },
+    "mcrpg_iron_will": {
+      "textures": "textures/items/mcrpg_iron_will"
+    },
+    "mcrpg_knife_rain": {
+      "textures": "textures/items/mcrpg_knife_rain"
+    },
+    "mcrpg_lava_fissure": {
+      "textures": "textures/items/mcrpg_lava_fissure"
+    },
+    "mcrpg_marked_for_death": {
+      "textures": "textures/items/mcrpg_marked_for_death"
+    },
+    "mcrpg_martyr": {
+      "textures": "textures/items/mcrpg_martyr"
+    },
+    "mcrpg_oath": {
+      "textures": "textures/items/mcrpg_oath"
+    },
+    "mcrpg_open_wounds": {
+      "textures": "textures/items/mcrpg_open_wounds"
+    },
+    "mcrpg_pillars_of_dawn": {
+      "textures": "textures/items/mcrpg_pillars_of_dawn"
+    },
+    "mcrpg_puppet_dance": {
+      "textures": "textures/items/mcrpg_puppet_dance"
+    },
+    "mcrpg_razor_bloom": {
+      "textures": "textures/items/mcrpg_razor_bloom"
+    },
+    "mcrpg_resurrection": {
+      "textures": "textures/items/mcrpg_resurrection"
+    },
+    "mcrpg_seismic_jump": {
+      "textures": "textures/items/mcrpg_seismic_jump"
+    },
+    "mcrpg_sky_volley": {
+      "textures": "textures/items/mcrpg_sky_volley"
+    },
+    "mcrpg_song_focus": {
+      "textures": "textures/items/mcrpg_song_focus"
+    },
+    "mcrpg_song_frost": {
+      "textures": "textures/items/mcrpg_song_frost"
+    },
+    "mcrpg_sonic_boom": {
+      "textures": "textures/items/mcrpg_sonic_boom"
+    },
+    "mcrpg_soul_barrage": {
+      "textures": "textures/items/mcrpg_soul_barrage"
+    },
+    "mcrpg_soul_chain": {
+      "textures": "textures/items/mcrpg_soul_chain"
+    },
+    "mcrpg_spell_mirror": {
+      "textures": "textures/items/mcrpg_spell_mirror"
+    },
+    "mcrpg_spirit_walk": {
+      "textures": "textures/items/mcrpg_spirit_walk"
+    },
+    "mcrpg_stampede": {
+      "textures": "textures/items/mcrpg_stampede"
+    },
+    "mcrpg_suppressing_fire": {
+      "textures": "textures/items/mcrpg_suppressing_fire"
+    },
+    "mcrpg_swan_song": {
+      "textures": "textures/items/mcrpg_swan_song"
+    },
+    "mcrpg_thousand_cuts": {
+      "textures": "textures/items/mcrpg_thousand_cuts"
+    },
+    "mcrpg_thunder_orb": {
+      "textures": "textures/items/mcrpg_thunder_orb"
+    },
+    "mcrpg_tornado": {
+      "textures": "textures/items/mcrpg_tornado"
+    },
+    "mcrpg_toxic_bloom": {
+      "textures": "textures/items/mcrpg_toxic_bloom"
+    },
+    "mcrpg_undying_rage": {
+      "textures": "textures/items/mcrpg_undying_rage"
+    },
+    "mcrpg_vengeful_roar": {
+      "textures": "textures/items/mcrpg_vengeful_roar"
+    },
+    "mcrpg_warpath": {
+      "textures": "textures/items/mcrpg_warpath"
+    },
+    "mcrpg_anthem_of_heroes": {
+      "textures": "textures/items/mcrpg_anthem_of_heroes"
+    },
+    "mcrpg_avenging_light": {
+      "textures": "textures/items/mcrpg_avenging_light"
+    },
+    "mcrpg_blood_oath": {
+      "textures": "textures/items/mcrpg_blood_oath"
+    },
+    "mcrpg_colossus": {
+      "textures": "textures/items/mcrpg_colossus"
+    },
+    "mcrpg_comet_shower": {
+      "textures": "textures/items/mcrpg_comet_shower"
+    },
+    "mcrpg_divine_shield": {
+      "textures": "textures/items/mcrpg_divine_shield"
+    },
+    "mcrpg_elemental_storm": {
+      "textures": "textures/items/mcrpg_elemental_storm"
+    },
+    "mcrpg_endless_fury": {
+      "textures": "textures/items/mcrpg_endless_fury"
+    },
+    "mcrpg_heavens_gate": {
+      "textures": "textures/items/mcrpg_heavens_gate"
+    },
+    "mcrpg_last_word": {
+      "textures": "textures/items/mcrpg_last_word"
+    },
+    "mcrpg_mountainfall": {
+      "textures": "textures/items/mcrpg_mountainfall"
+    },
+    "mcrpg_night_falls": {
+      "textures": "textures/items/mcrpg_night_falls"
+    },
+    "mcrpg_night_of_the_dead": {
+      "textures": "textures/items/mcrpg_night_of_the_dead"
+    },
+    "mcrpg_one_shot": {
+      "textures": "textures/items/mcrpg_one_shot"
+    },
+    "mcrpg_perfect_poison": {
+      "textures": "textures/items/mcrpg_perfect_poison"
+    },
+    "mcrpg_plague_wind": {
+      "textures": "textures/items/mcrpg_plague_wind"
+    },
+    "mcrpg_reapers_due": {
+      "textures": "textures/items/mcrpg_reapers_due"
+    },
+    "mcrpg_requiem": {
+      "textures": "textures/items/mcrpg_requiem"
+    },
+    "mcrpg_sky_rush": {
+      "textures": "textures/items/mcrpg_sky_rush"
+    },
+    "mcrpg_split_the_earth": {
+      "textures": "textures/items/mcrpg_split_the_earth"
+    },
+    "mcrpg_symphony": {
+      "textures": "textures/items/mcrpg_symphony"
+    },
+    "mcrpg_titans_grip": {
+      "textures": "textures/items/mcrpg_titans_grip"
+    },
+    "mcrpg_twin_shadow": {
+      "textures": "textures/items/mcrpg_twin_shadow"
+    },
+    "mcrpg_unbroken": {
+      "textures": "textures/items/mcrpg_unbroken"
+    },
+    "mcrpg_void_rift": {
+      "textures": "textures/items/mcrpg_void_rift"
+    },
+    "mcrpg_wall_of_sound": {
+      "textures": "textures/items/mcrpg_wall_of_sound"
+    },
+    "mcrpg_beacon_of_hope": {
+      "textures": "textures/items/mcrpg_beacon_of_hope"
+    },
+    "mcrpg_bear_trap": {
+      "textures": "textures/items/mcrpg_bear_trap"
+    },
+    "mcrpg_bone_prison": {
+      "textures": "textures/items/mcrpg_bone_prison"
+    },
+    "mcrpg_bone_wall": {
+      "textures": "textures/items/mcrpg_bone_wall"
+    },
+    "mcrpg_caltrops": {
+      "textures": "textures/items/mcrpg_caltrops"
+    },
+    "mcrpg_frozen_tomb": {
+      "textures": "textures/items/mcrpg_frozen_tomb"
+    },
+    "mcrpg_holy_hammer": {
+      "textures": "textures/items/mcrpg_holy_hammer"
+    },
+    "mcrpg_net_shot": {
+      "textures": "textures/items/mcrpg_net_shot"
+    },
+    "mcrpg_rally_banner": {
+      "textures": "textures/items/mcrpg_rally_banner"
+    },
+    "mcrpg_rockslide": {
+      "textures": "textures/items/mcrpg_rockslide"
+    },
+    "mcrpg_stone_bastion": {
+      "textures": "textures/items/mcrpg_stone_bastion"
+    },
+    "mcrpg_straw_decoy": {
+      "textures": "textures/items/mcrpg_straw_decoy"
+    },
+    "mcrpg_sword_wall": {
+      "textures": "textures/items/mcrpg_sword_wall"
+    },
+    "mcrpg_wild_hunt": {
+      "textures": "textures/items/mcrpg_wild_hunt"
+    },
+    "mcrpg_summon_beetle": {
+      "textures": "textures/items/mcrpg_summon_beetle"
+    },
+    "mcrpg_summon_dragon": {
+      "textures": "textures/items/mcrpg_summon_dragon"
+    },
+    "mcrpg_summon_manta": {
+      "textures": "textures/items/mcrpg_summon_manta"
+    },
+    "mcrpg_summon_raven": {
+      "textures": "textures/items/mcrpg_summon_raven"
+    },
+    "mcrpg_summon_toad": {
+      "textures": "textures/items/mcrpg_summon_toad"
+    },
+    "mcrpg_summon_treant": {
+      "textures": "textures/items/mcrpg_summon_treant"
+    }
+  }
+}

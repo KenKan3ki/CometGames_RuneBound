@@ -1,0 +1,8 @@
+{
+  "ui_defs": [
+    "ui/spellbook_form.json",
+    "ui/kitchen.json",
+    "ui/scribing_desk.json",
+    "ui/arcane_table.json"
+  ]
+}

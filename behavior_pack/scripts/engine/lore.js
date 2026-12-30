@@ -1,0 +1,140 @@
+// Item lore: the lines under an item's name when you point at it (John, Dec 24: "crucial information like how much mana it
+// costs/minimum lvl needed to use that spell/what class it belongs to").
+//
+// Nothing is written by hand here: every number comes from the file that uses it (facts.js for skills, runes and seals;
+// config.js, armor_sets.js, relics.js, levels.js), so changing a skill's cost changes its lore too. Items players already have are
+// rewritten the next time they're carried (lore_stamp.js).
+//
+//   itemLore(typeId)     the lines for an item of this add-on ([] for anything else)
+//   newItem(typeId, n)   a new item with its lore already on it
+// Skills, runes and seals bound to a weapon or armour are listed under these lines by gear.js (loreOf).
+//
+// The game allows 20 lines of 50 characters, colour codes included. In case it counts bytes, § and · count as two here.
+import { ItemStack } from "@minecraft/server";
+import { ARCANE_TABLE, CLASS_TABLE, MANA_CRYSTAL, MANA_CRYSTAL_BONUS, MANA_CRYSTAL_MAX, RELICS, TOOLS, WANDS, gearSize, weaponKind } from "./config.js";
+import { CLASS, weaponClassOf } from "./classes.js";
+import { SET_BONUS, armorSetOf, setBonusText } from "./armor_sets.js";
+import { ELEMENT_NAME } from "./codex.js";
+import { aboutText, factsOf } from "./facts.js";
+import { MAX_LEVEL, SIGILS } from "./levels.js";
+import { TRINKETS } from "./relics.js";
+import { all, get, idOfType, isBookType } from "./registry.js";
+import { CHEESE_ITEM, KINDS, MEAL, clock, inBowl, secondsOf } from "../food/meals.js";
+/** 0.30.0: the items of the Scribing Desk. */
+const SCRIBE = { "mcrpg:worn_scroll": ["d", "Faded, but still readable", "Right-click: learn a hidden skill of your class and keep its scroll."], "mcrpg:parchment": ["6", "For writing scrolls", "Used at the Scribing Desk, with ink."], "mcrpg:scribing_desk": ["6", "For scrolls", "Write copies of the skills you know."] };
+
+export const MAX_LINES = 20, MAX_CHARS = 50;
+/** A line's length as the game may count it (UTF-8 bytes). */
+export const sizeOf = (t) => [...t].reduce((n, ch) => n + (ch < "\x80" ? 1 : ch < "\u0800" ? 2 : 3), 0);
+/** Letters to a line. With the two colour codes in front ("§r§7") a line stays under MAX_CHARS. */
+const WIDTH = 38;
+const OWN = /^(mcrpg|origami):/;
+const upper = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+
+/** Text broken into lines of at most WIDTH letters. */
+function wrap(text, width = WIDTH) {
+  const out = [""];
+  for (const w of text.split(" ")) {
+    const last = out[out.length - 1];
+    if (last && last.length + 1 + w.length > width) out.push(w); else out[out.length - 1] = last ? `${last} ${w}` : w;
+  }
+  return out;
+}
+/** Plain text in one colour. (§r first: the game draws lore in purple italics otherwise.) */
+const say = (color, text) => wrap(text).map((t) => `§r§${color}${t}`);
+/** "Cost: 14 mana": the label in grey, the value in a colour. */
+function fact(label, value, color = "f") {
+  const line = `§r§7${label}: §${color}${value}`;
+  if (sizeOf(line) <= MAX_CHARS) return [line];
+  const rows = wrap(`${label}: ${value}`, WIDTH - 2);
+  return [`§r§7${label}: §${color}${rows[0].slice(label.length + 2)}`, ...rows.slice(1).map((t) => `§r§${color}${t}`)];
+}
+const GAP = "§r ";
+
+// ---------------------------------------------------------------- each kind of item
+
+/** A skill's, rune's or seal's facts, a line each (facts.js: the Grimoire's page is made from the same list). */
+const facts = (def) => factsOf(def).filter((f) => !f.skipLore).flatMap((f) => fact(f.label, f.value, f.color));
+function contentLore(def) {
+  const cls = CLASS[def.cls];
+  const head = def.type === "spell" ? say("d", `${cls?.name ?? "Any class"} skill${def.element ? ` · ${ELEMENT_NAME[def.element]}` : ""}`)
+    : def.type === "rune" ? say("d", def.cls ? `${cls.name} rune` : def.casters ? "Rune · caster classes" : "Rune · any class")
+    : say("6", def.imbue ? "Imbue seal · any class" : "Seal · any class");
+  const out = [...head, ...facts(def), GAP, ...say("7", aboutText(def))];
+  if (def.type === "spell" && out.length < 14) out.splice(out.indexOf(GAP), 0, ...fact("Right-click", "learn it, and keep it"));
+  return out;
+}
+
+/** "Holds: 6 slots a trigger, 2 seals". Armour shows its slots only once there are skills made for armour. */
+function holds(typeId, armor) {
+  const { slots, seals } = gearSize(typeId), n = `${seals} seal${seals > 1 ? "s" : ""}`;
+  return fact("Holds", armor && !all().some((d) => d.armor) ? n : `${slots} slots a trigger, ${n}`);
+}
+
+const PLAIN = new Set(["name", "gear", "rule", "tool"]);   // a kind with only these has no bonus to tell
+function weaponLore(typeId, cls) {
+  const kind = weaponKind(typeId) ?? RELICS[typeId];
+  const out = [...say("d", `${CLASS[cls].name} weapon`)];
+  if (kind?.rule && Object.keys(kind).some((k) => !PLAIN.has(k))) out.push(...say("e", kind.rule));
+  if (WANDS[typeId]) out.push(...say("7", `Every wand: spells cost ${Math.round((1 - TOOLS.wand.manaMult) * 100)}% less mana.`));
+  return [...out, ...holds(typeId)];
+}
+
+function armorLore(typeId, set) {
+  const b = SET_BONUS[set], out = [];
+  if (b) out.push(...say("d", `${CLASS[b.cls].name} armor · ${upper(set)} set`), ...fact("All 4 pieces", setBonusText(set), "e"), ...say("7", `Only while you're a ${CLASS[b.cls].name}.`));
+  else out.push(...say("d", "Armor · any class"));
+  return [...out, ...holds(typeId, true)];
+}
+
+function trinketLore(t) {
+  const out = [...say("6", "Trinket · any class"), ...(t.one ? fact("Uses", "1") : t.cd > 2 ? fact("Ready again in", `${t.cd} seconds`) : [])];
+  return [...out, GAP, ...say("7", `Right-click: ${t.about(t)}`)];
+}
+
+/** 0.31.0: a meal says how much it fills and what it gives. */
+function mealLore(m) {
+  const k = KINDS[m.kind], s = secondsOf(m, 0), long = clock(s);
+  return [...say("6", `${k.name} meal · Cooking ${m.level}`), ...fact("Fills", `${m.fills} of 10 hunger`), GAP, ...say("a", `${upper(k.gives)}${s ? ` for ${long.endsWith(":00") ? `${s / 60} minutes` : long}` : ""}.`), ...(inBowl(m) ? say("7", "You get the bowl back.") : [])];
+}
+
+function otherLore(typeId) {
+  if (MEAL[typeId]) return mealLore(MEAL[typeId]);
+  if (typeId === CHEESE_ITEM.id) return [...say("6", "Food"), GAP, ...say("7", "Three from a milk bucket, at a Kitchen Counter.")];
+  if (typeId === "mcrpg:kitchen_counter") return [...say("6", "For cooking"), GAP, ...say("7", "A crafting table for food, with four slots. 49 meals.")];
+  if (SCRIBE[typeId]) return [...say(SCRIBE[typeId][0], SCRIBE[typeId][1]), GAP, ...say("7", SCRIBE[typeId][2])];
+  const gate = SIGILS[typeId];
+  if (gate) return [...say("6", "Boss sigil · every class"), GAP,
+    ...say("7", `Right-click: opens the ${gate.name}, so ${gate.lvl < MAX_LEVEL ? `your classes can pass level ${gate.lvl}` : "your classes can earn mastery"}.`)];
+  if (typeId === MANA_CRYSTAL) return [...say("d", "For the Mage"), GAP, ...say("7", `Right-click: +${MANA_CRYSTAL_BONUS} max mana for good, up to +${MANA_CRYSTAL_MAX}.`)];
+  if (isBookType(typeId)) return [...fact("Right-click", "every scroll, rune and seal"), ...fact("Crouch + right-click", "your stats")];
+  if (typeId === ARCANE_TABLE) return say("7", "Put skills, runes and seals on the gear you hold or wear.");
+  if (typeId === CLASS_TABLE) return say("7", "Pick or swap your class, and see your stats. Every class keeps its level.");
+  return [];
+}
+
+function build(typeId) {
+  const def = get(idOfType(typeId));
+  if (def) return contentLore(def);
+  if (TRINKETS[typeId]) return trinketLore(TRINKETS[typeId]);
+  const cls = weaponClassOf(typeId), set = armorSetOf(typeId);
+  return cls ? weaponLore(typeId, cls) : set ? armorLore(typeId, set) : otherLore(typeId);
+}
+
+const cache = new Map();
+/** The lore of one of this add-on's items, or [] for anything else (vanilla items keep theirs).
+ * @param {string} typeId @returns {string[]} */
+export function itemLore(typeId) {
+  if (!OWN.test(typeId ?? "")) return [];
+  if (!cache.has(typeId)) cache.set(typeId, build(typeId).slice(0, MAX_LINES));
+  return cache.get(typeId);
+}
+
+// ---------------------------------------------------------------- writing it on items
+
+/** A new item of this add-on with its lore on it, so it stacks with the ones you carry. */
+export function newItem(typeId, amount = 1) {
+  const stack = new ItemStack(typeId, amount), lore = itemLore(typeId);
+  if (lore.length) stack.setLore(lore);
+  return stack;
+}

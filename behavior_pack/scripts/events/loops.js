@@ -1,0 +1,97 @@
+// What runs all the time: a little every tick, the rest once a second.
+import { system, world } from "@minecraft/server";
+import { LAND_MIN_FALL, LOW_HEALTH_REARM } from "../engine/config.js";
+import { tickArrows } from "../engine/arrows.js";
+import { attempt } from "../engine/attempt.js";
+import { giveItem } from "../engine/book.js";
+import { castAction } from "../engine/cast.js";
+import { classOf, tickPassives, tickResource } from "../engine/classes.js";
+import { equippedGear, returnGearOrphans, rememberHolder, sealsOf } from "../engine/gear.js";
+import { tickBeasts } from "../engine/beasts.js";
+import { watchHelpers } from "../engine/helper_hits.js";
+import { imbueGlow, tickImbue } from "../engine/imbue.js";
+import { checkExplore, payJobXp } from "../engine/levels.js";
+import { sealProduct } from "../engine/mana.js";
+import { risenOf, tickNecro } from "../engine/necro.js";
+import { tickOrders } from "../engine/orders.js";
+import { notify, warn } from "../engine/notify.js";
+import { sealsAnswer } from "../engine/seals.js";
+import { tickSongs } from "../engine/songs.js";
+import { st } from "../engine/state.js";
+import { minionsOf, tickSummons } from "../engine/summons.js";
+import { tickClick, tickHold } from "./right_click.js";
+
+// ---- Every tick ----
+export function everyTick() {
+  for (const player of world.getAllPlayers()) {
+    tickClick(player);
+    if (system.currentTick % 5 === 0) imbueGlow(player);
+    tickHold(player);
+    tickLanding(player);
+    tickChannel(player);
+  }
+}
+
+/** The Land trigger: remember how high a jump or fall went, and act when it ends. */
+function tickLanding(player) {
+  const s = st(player), now = system.currentTick, y = player.location.y;
+  if (player.isInWater || player.isFlying || player.isGliding) { s.airborne = false; s.peakY = y; return; }
+  if (!player.isOnGround) { s.peakY = s.airborne ? Math.max(s.peakY, y) : y; s.airborne = true; return; }
+  if (!s.airborne) return;
+  s.airborne = false;
+  const fall = s.peakY - y, due = s.nextLanding.filter((l) => l.until >= now);
+  s.nextLanding = [];
+  for (const l of due) attempt("landing effect", () => l.fn(l.ctx.with({ center: player.location, origin: player.getHeadLocation() })));
+  if (fall < LAND_MIN_FALL) return;
+  s.fell = { at: now, n: fall };
+  castAction(player, "land", { event: { fell: fall } });
+}
+
+/** Skills that charge while you stand still (ctx.channel): moving or getting hurt cancels them. The HUD draws the bar. */
+function tickChannel(player) {
+  const s = st(player), now = system.currentTick, ch = s.channel;
+  if (!ch) return;
+  const moved = Math.hypot(player.location.x - ch.loc.x, player.location.z - ch.loc.z) > 0.5;
+  if (moved || s.lastHurt > ch.start || player.dimension.id !== ch.ctx.dim.id) {
+    s.channel = null;
+    warn(player, `§c${ch.label ?? "Spell"} cancelled`);
+    attempt("channel", () => ch.onCancel?.(ch.ctx));
+  } else if (now >= ch.end) {
+    s.channel = null;
+    attempt("channel", () => ch.onDone(ch.ctx));
+  } else if ((now - ch.start) % (ch.every ?? 5) === 0) {
+    attempt("channel", () => ch.onTick?.(ch.ctx, ch.end - now));
+  }
+}
+
+// ---- Every second ----
+export function everySecond() {
+  for (const player of world.getAllPlayers()) {
+    const s = st(player), gear = equippedGear(player);
+    for (const g of gear) {
+      // 0.45.0: and then this piece is left alone until the next second. g is how it was before, and saving that again gave the same items back twice
+      if (returnGearOrphans(player, g, giveItem)) { notify(player, "§eItems from slots your gear no longer has were returned to you.", 80); continue; }
+      rememberHolder(player, g);
+    }
+    if (!s.lowArmed) rearmLowHealth(player);
+    s.seals = sealsOf(gear);
+    payJobXp(player);         // class-job XP from the last second
+    tickImbue(player);
+    if (system.currentTick % 100 < 20) { try { checkExplore(player); } catch { /* ignore */ } }   // every 5 seconds: a new biome or structure
+    tickResource(player, s.seals, classOf(player) === "mage" ? sealProduct(s.seals, "regenMult") : 1);
+    sealsAnswer(player, "onTick");
+    tickPassives(player);     // the Vanguard's extra hearts
+    tickSongs(player);        // the Bard's songs
+    tickSummons(player);      // the Summoner's minions and their bound mana
+    tickNecro(player);        // the Necromancer's risen crumble on a class swap
+    { const c = classOf(player); if (c === "summoner" || c === "necromancer") tickOrders(player, (c === "summoner" ? minionsOf : risenOf)(player).map((m) => m.entity)); }   // 0.43.0: their mode
+    if (classOf(player) === "summoner") tickBeasts(player, minionsOf(player).map((m) => m.entity));   // 0.48.0: the tongue, the flare, the breath, the ride
+    watchHelpers(player);     // 0.38.0: their hits land when an enemy is within reach
+  }
+  tickArrows();               // forget skill arrows that never hit anything
+}
+
+/** Low health can fire again once you're back to 4 hearts (or after a respawn). */
+function rearmLowHealth(player) {
+  try { if (player.getComponent("minecraft:health").currentValue >= LOW_HEALTH_REARM) st(player).lowArmed = true; } catch { /* left */ }
+}

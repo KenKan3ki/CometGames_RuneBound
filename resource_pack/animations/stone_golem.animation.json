@@ -1,0 +1,10846 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.mcrpg.stone_golem.idle": {
+   "loop": true,
+   "bones": {
+    "torso": {
+     "position": [
+      "math.sin(query.life_time * 30.0 + 0.0) * 0.6",
+      "math.sin(query.life_time * 75.0 + 0.0) * 0.35",
+      0
+     ],
+     "rotation": [
+      "math.sin(query.life_time * 75.0 + 30.0) * 1.4 + 4.0 * math.pow(math.max(0.0, math.sin(query.life_time * 33.0 + 150.0)), 26.0)",
+      "math.sin(query.life_time * 30.0 + 70.0) * 2.4",
+      "math.sin(query.life_time * 30.0 + 0.0) * 2.0"
+     ]
+    },
+    "head": {
+     "rotation": [
+      "math.sin(query.life_time * 75.0 + -40.0) * 2.0 + 5.0 * math.pow(math.max(0.0, math.sin(query.life_time * 33.0 + 150.0)), 26.0)",
+      "math.sin(query.life_time * 30.0 + 190.0) * 10.0 + math.sin(query.life_time * 52.0 + 0.0) * 5.0",
+      "math.sin(query.life_time * 30.0 + 40.0) * -2.5"
+     ]
+    },
+    "jaw": {
+     "rotation": [
+      "2.0 + math.sin(query.life_time * 75.0 + -20.0) * 2.0 + 8.0 * math.pow(math.max(0.0, math.sin(query.life_time * 33.0 + 150.0)), 26.0)",
+      0,
+      0
+     ]
+    },
+    "eyes": {
+     "scale": [
+      1.0,
+      "1.0 - 0.95 * math.pow(math.max(0.0, math.sin(query.life_time * 70.0 + 0.0)), 400.0)",
+      1.0
+     ]
+    },
+    "rune": {
+     "position": [
+      0,
+      "math.sin(query.life_time * 110.0 + 0.0) * 0.45",
+      0
+     ],
+     "rotation": [
+      0,
+      "math.sin(query.life_time * 55.0 + 0.0) * 16.0",
+      0
+     ],
+     "scale": "1.0 + math.sin(query.life_time * 150.0 + 0.0) * 0.06"
+    },
+    "fern": {
+     "rotation": [
+      "math.sin(query.life_time * 65.0 + 0.0) * 5.0",
+      0,
+      "math.sin(query.life_time * 90.0 + 40.0) * 7.0"
+     ]
+    },
+    "shoulder_l": {
+     "position": [
+      0,
+      "math.sin(query.life_time * 75.0 + -40.0) * 0.6 + 2.0 * math.pow(math.max(0.0, math.sin(query.life_time * 33.0 + 150.0)), 26.0)",
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      "math.sin(query.life_time * 75.0 + -60.0) * 2.0"
+     ]
+    },
+    "shoulder_r": {
+     "position": [
+      0,
+      "math.sin(query.life_time * 75.0 + -80.0) * 0.6 + 2.0 * math.pow(math.max(0.0, math.sin(query.life_time * 33.0 + 135.0)), 26.0)",
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      "math.sin(query.life_time * 75.0 + -100.0) * -2.0"
+     ]
+    },
+    "arm_l": {
+     "rotation": [
+      "math.sin(query.life_time * 75.0 + 30.0) * -1.4",
+      0,
+      "math.sin(query.life_time * 30.0 + 0.0) * -2.0 - 1.5"
+     ]
+    },
+    "arm_r": {
+     "rotation": [
+      "math.sin(query.life_time * 75.0 + 30.0) * -1.4 - 20.0 * math.pow(math.max(0.0, math.sin(query.life_time * 33.0 + 150.0)), 26.0)",
+      0,
+      "math.sin(query.life_time * 30.0 + 0.0) * -2.0 + 1.5"
+     ]
+    },
+    "fist_l": {
+     "position": [
+      0,
+      "math.sin(query.life_time * 95.0 + 0.0) * 0.35",
+      0
+     ],
+     "rotation": [
+      0,
+      "math.sin(query.life_time * 47.0 + 0.0) * 4.0",
+      0
+     ]
+    },
+    "fist_r": {
+     "position": [
+      0,
+      "math.sin(query.life_time * 95.0 + 120.0) * 0.35",
+      0
+     ],
+     "rotation": [
+      "-16.0 * math.pow(math.max(0.0, math.sin(query.life_time * 33.0 + 150.0)), 26.0)",
+      "math.sin(query.life_time * 47.0 + 90.0) * 4.0 + math.sin(query.life_time * 900.0 + 0.0) * 9.0 * math.pow(math.max(0.0, math.sin(query.life_time * 33.0 + 150.0)), 26.0)",
+      0
+     ]
+    },
+    "stone_a": {
+     "position": [
+      0,
+      "math.sin(query.life_time * 80.0 + 0.0) * 0.5",
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      "math.sin(query.life_time * 60.0 + 0.0) * 1.5"
+     ]
+    },
+    "stone_b": {
+     "position": [
+      0,
+      "math.sin(query.life_time * 80.0 + -70.0) * 0.5",
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      "math.sin(query.life_time * 60.0 + 90.0) * 1.5"
+     ]
+    },
+    "stone_c": {
+     "position": [
+      0,
+      "math.sin(query.life_time * 80.0 + -140.0) * 0.5",
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      "math.sin(query.life_time * 60.0 + 180.0) * 1.5"
+     ]
+    }
+   }
+  },
+  "animation.mcrpg.stone_golem.walk": {
+   "loop": true,
+   "bones": {
+    "hips": {
+     "position": [
+      "math.sin(variable.gait * 1.0 + 20.0) * -0.9",
+      "math.abs(math.sin(variable.gait * 1.0 + 20.0)) * 1.5 - 0.9",
+      0
+     ],
+     "rotation": [
+      0,
+      "math.sin(variable.gait * 1.0 + 90.0) * -5.0",
+      "math.sin(variable.gait * 1.0 + 20.0) * 4.0"
+     ]
+    },
+    "torso": {
+     "rotation": [
+      "5.0 + math.sin(variable.gait * 2.0 + 50.0) * 2.6",
+      "math.sin(variable.gait * 1.0 + 90.0) * 11.0",
+      "math.sin(variable.gait * 1.0 + -5.0) * 3.0"
+     ]
+    },
+    "head": {
+     "rotation": [
+      "-3.0 + math.sin(variable.gait * 2.0 + 0.0) * -3.0",
+      "math.sin(variable.gait * 1.0 + 90.0) * -6.0",
+      "math.sin(variable.gait * 1.0 + 0.0) * -6.0"
+     ]
+    },
+    "jaw": {
+     "rotation": [
+      "3.0 + math.sin(variable.gait * 2.0 + -40.0) * 3.0",
+      0,
+      0
+     ]
+    },
+    "fern": {
+     "rotation": [
+      "math.sin(variable.gait * 2.0 + -80.0) * 9.0",
+      0,
+      "math.sin(variable.gait * 1.0 + -60.0) * 9.0"
+     ]
+    },
+    "rune": {
+     "position": [
+      0,
+      "math.sin(variable.gait * 2.0 + -60.0) * 0.7",
+      0
+     ]
+    },
+    "leg_l": {
+     "rotation": [
+      "math.sin(variable.gait * 1.0 + 90.0) * 27.0",
+      0,
+      "math.sin(variable.gait * 1.0 + 20.0) * -4.0"
+     ],
+     "position": [
+      0,
+      "math.max(0.0, math.sin(variable.gait * 1.0 + 0.0)) * 2.0 + math.abs(math.sin(variable.gait * 1.0 + 90.0)) * 1.4",
+      "math.max(0.0, math.sin(variable.gait * 1.0 + 0.0)) * -0.6"
+     ]
+    },
+    "arm_l": {
+     "rotation": [
+      "math.sin(variable.gait * 1.0 + -90.0) * 22.0 - 6.0",
+      0,
+      "math.sin(variable.gait * 1.0 + 20.0) * -4.0 - 3.0"
+     ]
+    },
+    "fist_l": {
+     "rotation": [
+      "math.sin(variable.gait * 1.0 + -120.0) * 9.0 - 8.0",
+      0,
+      0
+     ],
+     "position": [
+      0,
+      "math.sin(variable.gait * 2.0 + -60.0) * 0.6",
+      0
+     ]
+    },
+    "shoulder_l": {
+     "position": [
+      0,
+      "math.sin(variable.gait * 2.0 + -90.0) * 1.3",
+      0
+     ],
+     "rotation": [
+      "math.sin(variable.gait * 2.0 + -70.0) * 3.0",
+      0,
+      "math.sin(variable.gait * 1.0 + -50.0) * 5.0"
+     ]
+    },
+    "leg_r": {
+     "rotation": [
+      "math.sin(variable.gait * 1.0 + 270.0) * 27.0",
+      0,
+      "math.sin(variable.gait * 1.0 + 20.0) * -4.0"
+     ],
+     "position": [
+      0,
+      "math.max(0.0, math.sin(variable.gait * 1.0 + 180.0)) * 2.0 + math.abs(math.sin(variable.gait * 1.0 + 270.0)) * 1.4",
+      "math.max(0.0, math.sin(variable.gait * 1.0 + 180.0)) * -0.6"
+     ]
+    },
+    "arm_r": {
+     "rotation": [
+      "math.sin(variable.gait * 1.0 + 90.0) * 22.0 - 6.0",
+      0,
+      "math.sin(variable.gait * 1.0 + 20.0) * -4.0 - -3.0"
+     ]
+    },
+    "fist_r": {
+     "rotation": [
+      "math.sin(variable.gait * 1.0 + 60.0) * 9.0 - 8.0",
+      0,
+      0
+     ],
+     "position": [
+      0,
+      "math.sin(variable.gait * 2.0 + -60.0) * 0.6",
+      0
+     ]
+    },
+    "shoulder_r": {
+     "position": [
+      0,
+      "math.sin(variable.gait * 2.0 + -50.0) * 1.3",
+      0
+     ],
+     "rotation": [
+      "math.sin(variable.gait * 2.0 + -70.0) * 3.0",
+      0,
+      "math.sin(variable.gait * 1.0 + -50.0) * 5.0"
+     ]
+    },
+    "stone_a": {
+     "position": [
+      0,
+      "math.sin(variable.gait * 2.0 + -80.0) * 0.7",
+      0
+     ],
+     "rotation": [
+      "math.sin(variable.gait * 2.0 + -60.0) * 3.0",
+      0,
+      "math.sin(variable.gait * 1.0 + -60.0) * 4.0"
+     ]
+    },
+    "stone_b": {
+     "position": [
+      0,
+      "math.sin(variable.gait * 2.0 + -105.0) * 0.7",
+      0
+     ],
+     "rotation": [
+      "math.sin(variable.gait * 2.0 + -80.0) * 3.0",
+      0,
+      "math.sin(variable.gait * 1.0 + -60.0) * 4.0"
+     ]
+    },
+    "stone_c": {
+     "position": [
+      0,
+      "math.sin(variable.gait * 2.0 + -130.0) * 0.7",
+      0
+     ],
+     "rotation": [
+      "math.sin(variable.gait * 2.0 + -100.0) * 3.0",
+      0,
+      "math.sin(variable.gait * 1.0 + -60.0) * 4.0"
+     ]
+    }
+   }
+  },
+  "animation.mcrpg.stone_golem.look": {
+   "loop": true,
+   "bones": {
+    "head": {
+     "rotation": [
+      "math.clamp(query.target_x_rotation, -22.0, 22.0)",
+      "math.clamp(query.target_y_rotation, -35.0, 35.0)",
+      0
+     ]
+    }
+   }
+  },
+  "animation.mcrpg.stone_golem.hunt": {
+   "loop": true,
+   "bones": {
+    "torso": {
+     "rotation": [
+      8,
+      0,
+      0
+     ],
+     "position": [
+      0,
+      -0.6,
+      0
+     ]
+    },
+    "head": {
+     "rotation": [
+      2,
+      0,
+      0
+     ],
+     "position": [
+      0,
+      -0.5,
+      -0.6
+     ]
+    },
+    "brow": {
+     "position": [
+      0,
+      -0.5,
+      -0.2
+     ],
+     "rotation": [
+      6,
+      0,
+      0
+     ]
+    },
+    "jaw": {
+     "rotation": [
+      "6.0 + math.sin(query.life_time * 180.0 + 0.0) * 2.0",
+      0,
+      0
+     ]
+    },
+    "arm_l": {
+     "rotation": [
+      "-34.0 + math.sin(query.life_time * 120.0 + 0.0) * 3.0",
+      0,
+      -12
+     ]
+    },
+    "arm_r": {
+     "rotation": [
+      "-28.0 + math.sin(query.life_time * 120.0 + 80.0) * 3.0",
+      0,
+      12
+     ]
+    },
+    "fist_l": {
+     "rotation": [
+      -34,
+      0,
+      10
+     ]
+    },
+    "fist_r": {
+     "rotation": [
+      -38,
+      0,
+      -10
+     ]
+    },
+    "rune": {
+     "scale": "1.12 + math.sin(query.life_time * 420.0 + 0.0) * 0.07"
+    },
+    "shoulder_l": {
+     "position": [
+      0.4,
+      0.8,
+      0
+     ]
+    },
+    "shoulder_r": {
+     "position": [
+      -0.4,
+      0.8,
+      0
+     ]
+    }
+   }
+  },
+  "animation.mcrpg.stone_golem.notice": {
+   "animation_length": 1.5,
+   "bones": {
+    "torso": {
+     "rotation": {
+      "0.00": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.18": {
+       "post": [
+        6,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.42": {
+       "post": [
+        -7,
+        16,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.95": {
+       "post": [
+        -6,
+        16,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.15": {
+       "post": [
+        4,
+        4,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.50": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      }
+     },
+     "position": {
+      "0.00": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.18": {
+       "post": [
+        0,
+        -1,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.42": {
+       "post": [
+        0,
+        0.4,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.00": {
+       "post": [
+        0,
+        0.3,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.18": {
+       "post": [
+        0,
+        -1,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.50": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      }
+     }
+    },
+    "head": {
+     "rotation": {
+      "0.00": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.18": {
+       "post": [
+        6,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.42": {
+       "post": [
+        -2,
+        -14,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.95": {
+       "post": [
+        -1,
+        -14,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.50": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      }
+     }
+    },
+    "jaw": {
+     "rotation": {
+      "0.00": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.46": {
+       "post": [
+        4,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.56": {
+       "post": [
+        22,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.90": {
+       "post": [
+        18,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.10": {
+       "post": [
+        -2,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.50": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      }
+     }
+    },
+    "brow": {
+     "position": {
+      "0.00": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.40": {
+       "post": [
+        0,
+        0.8,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.60": {
+       "post": [
+        0,
+        -0.4,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.50": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      }
+     }
+    },
+    "arm_r": {
+     "rotation": {
+      "0.00": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.20": {
+       "post": [
+        14,
+        0,
+        4
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.44": {
+       "post": [
+        -52,
+        -6,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.52": {
+       "post": [
+        -52,
+        -6,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.61": {
+       "post": [
+        -52,
+        -6,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.70": {
+       "post": [
+        -52,
+        -6,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.80": {
+       "post": [
+        -52,
+        -6,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.89": {
+       "post": [
+        -52,
+        -6,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.98": {
+       "post": [
+        -52,
+        -6,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.20": {
+       "post": [
+        -24,
+        0,
+        4
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.50": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      }
+     }
+    },
+    "fist_r": {
+     "rotation": {
+      "0.00": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.44": {
+       "post": [
+        30,
+        0,
+        6
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.98": {
+       "post": [
+        30,
+        0,
+        6
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.20": {
+       "post": [
+        4,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.50": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      }
+     },
+     "position": {
+      "0.00": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.40": {
+       "post": [
+        0,
+        1,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.50": {
+       "post": [
+        0,
+        -2.2,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.64": {
+       "post": [
+        0,
+        -0.4,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.50": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      }
+     }
+    },
+    "arm_l": {
+     "rotation": {
+      "0.00": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.42": {
+       "post": [
+        12,
+        0,
+        -10
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.98": {
+       "post": [
+        12,
+        0,
+        -10
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.50": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      }
+     }
+    },
+    "rune": {
+     "scale": {
+      "0.00": {
+       "post": [
+        1,
+        1,
+        1
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.36": {
+       "post": [
+        0.8,
+        0.8,
+        0.8
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.50": {
+       "post": [
+        1.45,
+        1.45,
+        1.45
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.90": {
+       "post": [
+        1.25,
+        1.25,
+        1.25
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.50": {
+       "post": [
+        1,
+        1,
+        1
+       ],
+       "lerp_mode": "catmullrom"
+      }
+     }
+    },
+    "shoulder_l": {
+     "position": {
+      "0.00": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.44": {
+       "post": [
+        0,
+        2.6,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.95": {
+       "post": [
+        0,
+        2,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.16": {
+       "post": [
+        0,
+        -0.8,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.30": {
+       "post": [
+        0,
+        0.4,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.50": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      }
+     }
+    },
+    "shoulder_r": {
+     "position": {
+      "0.00": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.40": {
+       "post": [
+        0,
+        3,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.95": {
+       "post": [
+        0,
+        2.2,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.12": {
+       "post": [
+        0,
+        -0.8,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.26": {
+       "post": [
+        0,
+        0.4,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.50": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      }
+     }
+    },
+    "stone_a": {
+     "position": {
+      "0.00": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.46": {
+       "post": [
+        0,
+        2.6,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.95": {
+       "post": [
+        0,
+        2,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.18": {
+       "post": [
+        0,
+        -0.5,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.50": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      }
+     }
+    },
+    "stone_b": {
+     "position": {
+      "0.00": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.52": {
+       "post": [
+        0,
+        2.6,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.95": {
+       "post": [
+        0,
+        2,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.22": {
+       "post": [
+        0,
+        -0.5,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.50": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      }
+     }
+    },
+    "stone_c": {
+     "position": {
+      "0.00": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.58": {
+       "post": [
+        0,
+        2.6,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.95": {
+       "post": [
+        0,
+        2,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.26": {
+       "post": [
+        0,
+        -0.5,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.50": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      }
+     }
+    }
+   }
+  },
+  "animation.mcrpg.stone_golem.attack": {
+   "animation_length": 1.3,
+   "bones": {
+    "hips": {
+     "position": {
+      "0.00": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.13": {
+       "post": [
+        0,
+        -1,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.36": {
+       "post": [
+        0,
+        0.4,
+        1
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.50": {
+       "post": [
+        0,
+        0.6,
+        1.2
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.62": [
+       0,
+       -0.6,
+       -2.4
+      ],
+      "0.78": {
+       "post": [
+        0,
+        -0.6,
+        -2
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.02": {
+       "post": [
+        0,
+        -0.4,
+        -0.6
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.30": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      }
+     }
+    },
+    "torso": {
+     "rotation": {
+      "0.00": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.13": {
+       "post": [
+        9,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.36": {
+       "post": [
+        -19,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.50": {
+       "post": [
+        -23,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.62": [
+       25,
+       0,
+       0
+      ],
+      "0.78": {
+       "post": [
+        22,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.02": {
+       "post": [
+        7,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.30": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      }
+     }
+    },
+    "head": {
+     "rotation": {
+      "0.00": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.13": {
+       "post": [
+        -4,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.36": {
+       "post": [
+        12,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.50": {
+       "post": [
+        15,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.62": [
+       -28,
+       0,
+       0
+      ],
+      "0.78": {
+       "post": [
+        -18,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.02": {
+       "post": [
+        -6,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.30": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      }
+     }
+    },
+    "jaw": {
+     "rotation": {
+      "0.00": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.36": {
+       "post": [
+        20,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.50": {
+       "post": [
+        26,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.62": [
+       -2,
+       0,
+       0
+      ],
+      "0.72": {
+       "post": [
+        14,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.30": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      }
+     }
+    },
+    "brow": {
+     "position": {
+      "0.00": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.40": {
+       "post": [
+        0,
+        0.8,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.62": {
+       "post": [
+        0,
+        -0.6,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.30": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      }
+     }
+    },
+    "arm_l": {
+     "rotation": {
+      "0.00": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.13": {
+       "post": [
+        18,
+        0,
+        -4
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.36": {
+       "post": [
+        -150,
+        0,
+        -10
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.50": {
+       "post": [
+        -160,
+        0,
+        -8
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.62": [
+       -70,
+       0,
+       7
+      ],
+      "0.78": {
+       "post": [
+        -66,
+        0,
+        7
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.02": {
+       "post": [
+        -26,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.30": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      }
+     }
+    },
+    "arm_r": {
+     "rotation": {
+      "0.00": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.13": {
+       "post": [
+        18,
+        0,
+        4
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.36": {
+       "post": [
+        -150,
+        0,
+        10
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.50": {
+       "post": [
+        -160,
+        0,
+        8
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.62": [
+       -70,
+       0,
+       -7
+      ],
+      "0.78": {
+       "post": [
+        -66,
+        0,
+        -7
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.02": {
+       "post": [
+        -26,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.30": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      }
+     }
+    },
+    "fist_l": {
+     "rotation": {
+      "0.00": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.36": {
+       "post": [
+        -14,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.50": {
+       "post": [
+        -22,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.62": [
+       30,
+       0,
+       0
+      ],
+      "0.78": {
+       "post": [
+        30,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.02": {
+       "post": [
+        8,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.30": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      }
+     },
+     "position": {
+      "0.00": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.40": {
+       "post": [
+        0,
+        -1,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.52": {
+       "post": [
+        0,
+        0.6,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.62": [
+       0,
+       -0.4,
+       0
+      ],
+      "0.74": {
+       "post": [
+        0,
+        0.6,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.30": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      }
+     }
+    },
+    "fist_r": {
+     "rotation": {
+      "0.00": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.36": {
+       "post": [
+        -14,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.50": {
+       "post": [
+        -22,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.62": [
+       30,
+       0,
+       0
+      ],
+      "0.78": {
+       "post": [
+        30,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.02": {
+       "post": [
+        8,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.30": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      }
+     },
+     "position": {
+      "0.00": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.40": {
+       "post": [
+        0,
+        -1,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.52": {
+       "post": [
+        0,
+        0.6,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.62": [
+       0,
+       -0.4,
+       0
+      ],
+      "0.74": {
+       "post": [
+        0,
+        0.6,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.30": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      }
+     }
+    },
+    "leg_l": {
+     "rotation": {
+      "0.00": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.36": {
+       "post": [
+        6,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.62": {
+       "post": [
+        -10,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.78": {
+       "post": [
+        -8,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.30": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      }
+     }
+    },
+    "leg_r": {
+     "rotation": {
+      "0.00": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.36": {
+       "post": [
+        -4,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.62": {
+       "post": [
+        12,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.78": {
+       "post": [
+        10,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.30": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      }
+     }
+    },
+    "rune": {
+     "scale": {
+      "0.00": {
+       "post": [
+        1,
+        1,
+        1
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.48": {
+       "post": [
+        1.4,
+        1.4,
+        1.4
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.62": {
+       "post": [
+        1.7,
+        1.7,
+        1.7
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.90": {
+       "post": [
+        1.1,
+        1.1,
+        1.1
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.30": {
+       "post": [
+        1,
+        1,
+        1
+       ],
+       "lerp_mode": "catmullrom"
+      }
+     }
+    },
+    "fern": {
+     "rotation": {
+      "0.00": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.36": {
+       "post": [
+        -14,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.62": {
+       "post": [
+        26,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.76": {
+       "post": [
+        -14,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.92": {
+       "post": [
+        7,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.30": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      }
+     }
+    },
+    "shoulder_l": {
+     "position": {
+      "0.00": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.13": {
+       "post": [
+        0,
+        -0.6,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.40": {
+       "post": [
+        1.4,
+        2.6,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.52": {
+       "post": [
+        1.4,
+        3,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.62": [
+       0,
+       -1,
+       0
+      ],
+      "0.72": {
+       "post": [
+        0.6,
+        3.4,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.88": {
+       "post": [
+        0,
+        -0.7,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.00": {
+       "post": [
+        0,
+        0.6,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.30": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      }
+     }
+    },
+    "shoulder_r": {
+     "position": {
+      "0.00": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.13": {
+       "post": [
+        0,
+        -0.6,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.40": {
+       "post": [
+        -1.4,
+        2.6,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.52": {
+       "post": [
+        -1.4,
+        3,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.62": [
+       0,
+       -1,
+       0
+      ],
+      "0.72": {
+       "post": [
+        -0.6,
+        3.4,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.88": {
+       "post": [
+        0,
+        -0.7,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.00": {
+       "post": [
+        0,
+        0.6,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.30": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      }
+     }
+    },
+    "stone_a": {
+     "position": {
+      "0.00": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.62": {
+       "post": [
+        0,
+        -0.6,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.70": {
+       "post": [
+        0,
+        3.4,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.86": {
+       "post": [
+        0,
+        -0.7,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.00": {
+       "post": [
+        0,
+        0.5,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.30": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      }
+     }
+    },
+    "stone_b": {
+     "position": {
+      "0.00": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.62": {
+       "post": [
+        0,
+        -0.6,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.74": {
+       "post": [
+        0,
+        3.4,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.90": {
+       "post": [
+        0,
+        -0.7,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.04": {
+       "post": [
+        0,
+        0.5,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.30": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      }
+     }
+    },
+    "stone_c": {
+     "position": {
+      "0.00": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.62": {
+       "post": [
+        0,
+        -0.6,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.78": {
+       "post": [
+        0,
+        3.4,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.94": {
+       "post": [
+        0,
+        -0.7,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.08": {
+       "post": [
+        0,
+        0.5,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.30": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      }
+     }
+    }
+   },
+   "particle_effects": {
+    "0.62": [
+     {
+      "effect": "dust",
+      "locator": "slam"
+     },
+     {
+      "effect": "embers",
+      "locator": "slam"
+     }
+    ]
+   }
+  },
+  "animation.mcrpg.stone_golem.spawn": {
+   "animation_length": 2.94,
+   "bones": {
+    "root": {
+     "position": {
+      "0.00": [
+       0,
+       -47,
+       0
+      ],
+      "0.02": [
+       0,
+       -47.024,
+       0
+      ],
+      "0.04": [
+       0,
+       -47.152,
+       0
+      ],
+      "0.06": [
+       0,
+       -47.168,
+       0
+      ],
+      "0.08": [
+       0,
+       -46.856,
+       0
+      ],
+      "0.10": [
+       0,
+       -46.0,
+       0
+      ],
+      "0.12": [
+       0,
+       -45.015,
+       0
+      ],
+      "0.14": [
+       0,
+       -43.648,
+       0
+      ],
+      "0.16": [
+       0,
+       -42.036,
+       0
+      ],
+      "0.18": [
+       0,
+       -40.312,
+       0
+      ],
+      "0.20": [
+       0,
+       -38.612,
+       0
+      ],
+      "0.22": [
+       0,
+       -37.07,
+       0
+      ],
+      "0.24": [
+       0,
+       -35.821,
+       0
+      ],
+      "0.26": [
+       0,
+       -35.0,
+       0
+      ],
+      "0.28": [
+       0,
+       -34.638,
+       0
+      ],
+      "0.30": [
+       0,
+       -34.621,
+       0
+      ],
+      "0.32": [
+       0,
+       -34.864,
+       0
+      ],
+      "0.34": [
+       0,
+       -35.281,
+       0
+      ],
+      "0.36": [
+       0,
+       -35.789,
+       0
+      ],
+      "0.38": [
+       0,
+       -36.301,
+       0
+      ],
+      "0.40": [
+       0,
+       -36.733,
+       0
+      ],
+      "0.42": [
+       0,
+       -37.0,
+       0
+      ],
+      "0.44": [
+       0,
+       -37.194,
+       0
+      ],
+      "0.46": [
+       0,
+       -37.398,
+       0
+      ],
+      "0.48": [
+       0,
+       -37.582,
+       0
+      ],
+      "0.50": [
+       0,
+       -37.714,
+       0
+      ],
+      "0.52": [
+       0,
+       -37.765,
+       0
+      ],
+      "0.54": [
+       0,
+       -37.704,
+       0
+      ],
+      "0.56": [
+       0,
+       -37.5,
+       0
+      ],
+      "0.58": [
+       0,
+       -36.964,
+       0
+      ],
+      "0.60": [
+       0,
+       -36.13,
+       0
+      ],
+      "0.62": [
+       0,
+       -35.156,
+       0
+      ],
+      "0.64": [
+       0,
+       -34.204,
+       0
+      ],
+      "0.66": [
+       0,
+       -33.432,
+       0
+      ],
+      "0.68": [
+       0,
+       -33.0,
+       0
+      ],
+      "0.70": [
+       0,
+       -32.946,
+       0
+      ],
+      "0.72": [
+       0,
+       -33.066,
+       0
+      ],
+      "0.74": [
+       0,
+       -33.318,
+       0
+      ],
+      "0.76": [
+       0,
+       -33.656,
+       0
+      ],
+      "0.78": [
+       0,
+       -34.038,
+       0
+      ],
+      "0.80": [
+       0,
+       -34.418,
+       0
+      ],
+      "0.82": [
+       0,
+       -34.753,
+       0
+      ],
+      "0.84": [
+       0,
+       -35.0,
+       0
+      ],
+      "0.86": [
+       0,
+       -35.398,
+       0
+      ],
+      "0.88": [
+       0,
+       -35.963,
+       0
+      ],
+      "0.90": [
+       0,
+       -36.5,
+       0
+      ],
+      "0.92": [
+       0,
+       -36.815,
+       0
+      ],
+      "0.94": [
+       0,
+       -36.713,
+       0
+      ],
+      "0.96": [
+       0,
+       -36.0,
+       0
+      ],
+      "0.98": [
+       0,
+       -35.316,
+       0
+      ],
+      "1.00": [
+       0,
+       -34.378,
+       0
+      ],
+      "1.02": [
+       0,
+       -33.238,
+       0
+      ],
+      "1.04": [
+       0,
+       -31.944,
+       0
+      ],
+      "1.06": [
+       0,
+       -30.546,
+       0
+      ],
+      "1.08": [
+       0,
+       -29.094,
+       0
+      ],
+      "1.10": [
+       0,
+       -27.636,
+       0
+      ],
+      "1.12": [
+       0,
+       -26.222,
+       0
+      ],
+      "1.14": [
+       0,
+       -24.902,
+       0
+      ],
+      "1.16": [
+       0,
+       -23.726,
+       0
+      ],
+      "1.18": [
+       0,
+       -22.742,
+       0
+      ],
+      "1.20": [
+       0,
+       -22.0,
+       0
+      ],
+      "1.22": [
+       0,
+       -20.855,
+       0
+      ],
+      "1.24": [
+       0,
+       -20.719,
+       0
+      ],
+      "1.26": [
+       0,
+       -21.098,
+       0
+      ],
+      "1.28": [
+       0,
+       -21.5,
+       0
+      ],
+      "1.30": [
+       0,
+       -21.717,
+       0
+      ],
+      "1.32": [
+       0,
+       -22.054,
+       0
+      ],
+      "1.34": [
+       0,
+       -22.466,
+       0
+      ],
+      "1.36": [
+       0,
+       -22.911,
+       0
+      ],
+      "1.38": [
+       0,
+       -23.344,
+       0
+      ],
+      "1.40": [
+       0,
+       -23.722,
+       0
+      ],
+      "1.42": [
+       0,
+       -24.0,
+       0
+      ],
+      "1.44": [
+       0,
+       -24.476,
+       0
+      ],
+      "1.46": [
+       0,
+       -25.088,
+       0
+      ],
+      "1.48": [
+       0,
+       -25.512,
+       0
+      ],
+      "1.50": [
+       0,
+       -25.424,
+       0
+      ],
+      "1.52": [
+       0,
+       -24.5,
+       0
+      ],
+      "1.54": [
+       0,
+       -23.872,
+       0
+      ],
+      "1.56": [
+       0,
+       -23.044,
+       0
+      ],
+      "1.58": [
+       0,
+       -22.049,
+       0
+      ],
+      "1.60": [
+       0,
+       -20.921,
+       0
+      ],
+      "1.62": [
+       0,
+       -19.692,
+       0
+      ],
+      "1.64": [
+       0,
+       -18.395,
+       0
+      ],
+      "1.66": [
+       0,
+       -17.063,
+       0
+      ],
+      "1.68": [
+       0,
+       -15.727,
+       0
+      ],
+      "1.70": [
+       0,
+       -14.423,
+       0
+      ],
+      "1.72": [
+       0,
+       -13.181,
+       0
+      ],
+      "1.74": [
+       0,
+       -12.035,
+       0
+      ],
+      "1.76": [
+       0,
+       -11.017,
+       0
+      ],
+      "1.78": [
+       0,
+       -10.162,
+       0
+      ],
+      "1.80": [
+       0,
+       -9.5,
+       0
+      ],
+      "1.82": [
+       0,
+       -8.167,
+       0
+      ],
+      "1.84": [
+       0,
+       -8.444,
+       0
+      ],
+      "1.86": [
+       0,
+       -9.0,
+       0
+      ],
+      "1.88": [
+       0,
+       -9.278,
+       0
+      ],
+      "1.90": [
+       0,
+       -9.735,
+       0
+      ],
+      "1.92": [
+       0,
+       -10.253,
+       0
+      ],
+      "1.94": [
+       0,
+       -10.714,
+       0
+      ],
+      "1.96": [
+       0,
+       -11.0,
+       0
+      ],
+      "1.98": [
+       0,
+       -11.456,
+       0
+      ],
+      "2.00": [
+       0,
+       -11.644,
+       0
+      ],
+      "2.02": [
+       0,
+       -10.6,
+       0
+      ],
+      "2.04": [
+       0,
+       -10.218,
+       0
+      ],
+      "2.06": [
+       0,
+       -9.741,
+       0
+      ],
+      "2.08": [
+       0,
+       -9.182,
+       0
+      ],
+      "2.10": [
+       0,
+       -8.552,
+       0
+      ],
+      "2.12": [
+       0,
+       -7.864,
+       0
+      ],
+      "2.14": [
+       0,
+       -7.13,
+       0
+      ],
+      "2.16": [
+       0,
+       -6.361,
+       0
+      ],
+      "2.18": [
+       0,
+       -5.57,
+       0
+      ],
+      "2.20": [
+       0,
+       -4.769,
+       0
+      ],
+      "2.22": [
+       0,
+       -3.97,
+       0
+      ],
+      "2.24": [
+       0,
+       -3.185,
+       0
+      ],
+      "2.26": [
+       0,
+       -2.426,
+       0
+      ],
+      "2.28": [
+       0,
+       -1.705,
+       0
+      ],
+      "2.30": [
+       0,
+       -1.035,
+       0
+      ],
+      "2.32": [
+       0,
+       -0.428,
+       0
+      ],
+      "2.34": [
+       0,
+       0.106,
+       0
+      ],
+      "2.36": [
+       0,
+       0.552,
+       0
+      ],
+      "2.38": [
+       0,
+       0.9,
+       0
+      ],
+      "2.40": [
+       0,
+       1.499,
+       0
+      ],
+      "2.42": [
+       0,
+       1.39,
+       0
+      ],
+      "2.44": [
+       0,
+       0.89,
+       0
+      ],
+      "2.46": [
+       0,
+       0.321,
+       0
+      ],
+      "2.48": [
+       0,
+       0.0,
+       0
+      ],
+      "2.50": [
+       0,
+       -0.018,
+       0
+      ],
+      "2.52": [
+       0,
+       -0.033,
+       0
+      ],
+      "2.54": [
+       0,
+       -0.044,
+       0
+      ],
+      "2.56": [
+       0,
+       -0.053,
+       0
+      ],
+      "2.58": [
+       0,
+       -0.06,
+       0
+      ],
+      "2.60": [
+       0,
+       -0.064,
+       0
+      ],
+      "2.62": [
+       0,
+       -0.066,
+       0
+      ],
+      "2.64": [
+       0,
+       -0.067,
+       0
+      ],
+      "2.66": [
+       0,
+       -0.065,
+       0
+      ],
+      "2.68": [
+       0,
+       -0.063,
+       0
+      ],
+      "2.70": [
+       0,
+       -0.059,
+       0
+      ],
+      "2.72": [
+       0,
+       -0.054,
+       0
+      ],
+      "2.74": [
+       0,
+       -0.048,
+       0
+      ],
+      "2.76": [
+       0,
+       -0.042,
+       0
+      ],
+      "2.78": [
+       0,
+       -0.036,
+       0
+      ],
+      "2.80": [
+       0,
+       -0.029,
+       0
+      ],
+      "2.82": [
+       0,
+       -0.023,
+       0
+      ],
+      "2.84": [
+       0,
+       -0.017,
+       0
+      ],
+      "2.86": [
+       0,
+       -0.011,
+       0
+      ],
+      "2.88": [
+       0,
+       -0.007,
+       0
+      ],
+      "2.90": [
+       0,
+       -0.003,
+       0
+      ],
+      "2.92": [
+       0,
+       -0.001,
+       0
+      ],
+      "2.94": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "torso": {
+     "rotation": {
+      "0.00": [
+       6,
+       0,
+       0
+      ],
+      "0.02": [
+       5.884,
+       0.0,
+       -0.436
+      ],
+      "0.04": [
+       5.702,
+       0.0,
+       -1.029
+      ],
+      "0.06": [
+       5.47,
+       0.0,
+       -1.749
+      ],
+      "0.08": [
+       5.204,
+       0.0,
+       -2.564
+      ],
+      "0.10": [
+       4.921,
+       0.0,
+       -3.443
+      ],
+      "0.12": [
+       4.637,
+       0.0,
+       -4.355
+      ],
+      "0.14": [
+       4.369,
+       0.0,
+       -5.267
+      ],
+      "0.16": [
+       4.132,
+       0.0,
+       -6.148
+      ],
+      "0.18": [
+       3.944,
+       0.0,
+       -6.968
+      ],
+      "0.20": [
+       3.82,
+       0.0,
+       -7.695
+      ],
+      "0.22": [
+       3.777,
+       0.0,
+       -8.296
+      ],
+      "0.24": [
+       3.832,
+       0.0,
+       -8.742
+      ],
+      "0.26": [
+       4.0,
+       0.0,
+       -9.0
+      ],
+      "0.28": [
+       4.631,
+       0.0,
+       -9.1
+      ],
+      "0.30": [
+       5.672,
+       0.0,
+       -8.922
+      ],
+      "0.32": [
+       6.971,
+       0.0,
+       -8.502
+      ],
+      "0.34": [
+       8.375,
+       0.0,
+       -7.875
+      ],
+      "0.36": [
+       9.732,
+       0.0,
+       -7.076
+      ],
+      "0.38": [
+       10.891,
+       0.0,
+       -6.141
+      ],
+      "0.40": [
+       11.697,
+       0.0,
+       -5.104
+      ],
+      "0.42": [
+       12.0,
+       0.0,
+       -4.0
+      ],
+      "0.44": [
+       11.86,
+       0.0,
+       -3.21
+      ],
+      "0.46": [
+       11.47,
+       0.0,
+       -2.25
+      ],
+      "0.48": [
+       10.878,
+       0.0,
+       -1.157
+      ],
+      "0.50": [
+       10.128,
+       0.0,
+       0.033
+      ],
+      "0.52": [
+       9.269,
+       0.0,
+       1.282
+      ],
+      "0.54": [
+       8.346,
+       0.0,
+       2.554
+      ],
+      "0.56": [
+       7.406,
+       0.0,
+       3.812
+      ],
+      "0.58": [
+       6.494,
+       0.0,
+       5.02
+      ],
+      "0.60": [
+       5.659,
+       0.0,
+       6.139
+      ],
+      "0.62": [
+       4.945,
+       0.0,
+       7.133
+      ],
+      "0.64": [
+       4.4,
+       0.0,
+       7.966
+      ],
+      "0.66": [
+       4.069,
+       0.0,
+       8.601
+      ],
+      "0.68": [
+       4.0,
+       0.0,
+       9.0
+      ],
+      "0.70": [
+       4.416,
+       0.0,
+       9.139
+      ],
+      "0.72": [
+       5.328,
+       0.0,
+       8.766
+      ],
+      "0.74": [
+       6.607,
+       0.0,
+       8.01
+      ],
+      "0.76": [
+       8.125,
+       0.0,
+       7.0
+      ],
+      "0.78": [
+       9.752,
+       0.0,
+       5.865
+      ],
+      "0.80": [
+       11.359,
+       0.0,
+       4.734
+      ],
+      "0.82": [
+       12.818,
+       0.0,
+       3.736
+      ],
+      "0.84": [
+       14.0,
+       0.0,
+       3.0
+      ],
+      "0.86": [
+       15.224,
+       0.0,
+       2.344
+      ],
+      "0.88": [
+       16.531,
+       0.0,
+       1.691
+      ],
+      "0.90": [
+       17.796,
+       0.0,
+       1.085
+      ],
+      "0.92": [
+       18.898,
+       0.0,
+       0.569
+      ],
+      "0.94": [
+       19.714,
+       0.0,
+       0.187
+      ],
+      "0.96": [
+       20.122,
+       0.0,
+       -0.017
+      ],
+      "0.98": [
+       20.0,
+       0.0,
+       0.0
+      ],
+      "1.00": [
+       19.48,
+       0.0,
+       0.203
+      ],
+      "1.02": [
+       18.535,
+       0.0,
+       0.598
+      ],
+      "1.04": [
+       17.268,
+       0.0,
+       1.138
+      ],
+      "1.06": [
+       15.784,
+       0.0,
+       1.776
+      ],
+      "1.08": [
+       14.185,
+       0.0,
+       2.464
+      ],
+      "1.10": [
+       12.576,
+       0.0,
+       3.156
+      ],
+      "1.12": [
+       11.059,
+       0.0,
+       3.802
+      ],
+      "1.14": [
+       9.74,
+       0.0,
+       4.358
+      ],
+      "1.16": [
+       8.721,
+       0.0,
+       4.774
+      ],
+      "1.18": [
+       8.107,
+       0.0,
+       5.004
+      ],
+      "1.20": [
+       8.0,
+       0.0,
+       5.0
+      ],
+      "1.22": [
+       8.448,
+       0.0,
+       4.72
+      ],
+      "1.24": [
+       9.367,
+       0.0,
+       4.188
+      ],
+      "1.26": [
+       10.669,
+       0.0,
+       3.458
+      ],
+      "1.28": [
+       12.261,
+       0.0,
+       2.585
+      ],
+      "1.30": [
+       14.056,
+       0.0,
+       1.623
+      ],
+      "1.32": [
+       15.961,
+       0.0,
+       0.625
+      ],
+      "1.34": [
+       17.887,
+       0.0,
+       -0.354
+      ],
+      "1.36": [
+       19.745,
+       0.0,
+       -1.26
+      ],
+      "1.38": [
+       21.443,
+       0.0,
+       -2.039
+      ],
+      "1.40": [
+       22.891,
+       0.0,
+       -2.637
+      ],
+      "1.42": [
+       24.0,
+       0.0,
+       -3.0
+      ],
+      "1.44": [
+       25.824,
+       0.0,
+       -2.976
+      ],
+      "1.46": [
+       27.232,
+       0.0,
+       -2.208
+      ],
+      "1.48": [
+       28.128,
+       0.0,
+       -1.152
+      ],
+      "1.50": [
+       28.416,
+       0.0,
+       -0.264
+      ],
+      "1.52": [
+       28.0,
+       0.0,
+       0.0
+      ],
+      "1.54": [
+       27.569,
+       0.0,
+       -0.134
+      ],
+      "1.56": [
+       26.88,
+       0.0,
+       -0.382
+      ],
+      "1.58": [
+       25.982,
+       0.0,
+       -0.723
+      ],
+      "1.60": [
+       24.921,
+       0.0,
+       -1.137
+      ],
+      "1.62": [
+       23.747,
+       0.0,
+       -1.605
+      ],
+      "1.64": [
+       22.507,
+       0.0,
+       -2.108
+      ],
+      "1.66": [
+       21.25,
+       0.0,
+       -2.625
+      ],
+      "1.68": [
+       20.023,
+       0.0,
+       -3.137
+      ],
+      "1.70": [
+       18.875,
+       0.0,
+       -3.624
+      ],
+      "1.72": [
+       17.854,
+       0.0,
+       -4.067
+      ],
+      "1.74": [
+       17.008,
+       0.0,
+       -4.446
+      ],
+      "1.76": [
+       16.385,
+       0.0,
+       -4.741
+      ],
+      "1.78": [
+       16.033,
+       0.0,
+       -4.932
+      ],
+      "1.80": [
+       16.0,
+       0.0,
+       -5.0
+      ],
+      "1.82": [
+       17.029,
+       0.0,
+       -4.819
+      ],
+      "1.84": [
+       19.297,
+       0.0,
+       -4.336
+      ],
+      "1.86": [
+       22.322,
+       0.0,
+       -3.638
+      ],
+      "1.88": [
+       25.625,
+       0.0,
+       -2.813
+      ],
+      "1.90": [
+       28.725,
+       0.0,
+       -1.948
+      ],
+      "1.92": [
+       31.141,
+       0.0,
+       -1.133
+      ],
+      "1.94": [
+       32.393,
+       0.0,
+       -0.454
+      ],
+      "1.96": [
+       32.0,
+       0.0,
+       0.0
+      ],
+      "1.98": [
+       31.295,
+       0.0,
+       0.108
+      ],
+      "2.00": [
+       30.252,
+       0.0,
+       0.195
+      ],
+      "2.02": [
+       28.907,
+       0.0,
+       0.262
+      ],
+      "2.04": [
+       27.295,
+       0.0,
+       0.312
+      ],
+      "2.06": [
+       25.453,
+       0.0,
+       0.346
+      ],
+      "2.08": [
+       23.417,
+       0.0,
+       0.364
+      ],
+      "2.10": [
+       21.222,
+       0.0,
+       0.37
+      ],
+      "2.12": [
+       18.905,
+       0.0,
+       0.365
+      ],
+      "2.14": [
+       16.501,
+       0.0,
+       0.35
+      ],
+      "2.16": [
+       14.047,
+       0.0,
+       0.327
+      ],
+      "2.18": [
+       11.579,
+       0.0,
+       0.297
+      ],
+      "2.20": [
+       9.131,
+       0.0,
+       0.262
+      ],
+      "2.22": [
+       6.741,
+       0.0,
+       0.225
+      ],
+      "2.24": [
+       4.444,
+       0.0,
+       0.185
+      ],
+      "2.26": [
+       2.277,
+       0.0,
+       0.146
+      ],
+      "2.28": [
+       0.275,
+       0.0,
+       0.108
+      ],
+      "2.30": [
+       -1.526,
+       0.0,
+       0.073
+      ],
+      "2.32": [
+       -3.09,
+       0.0,
+       0.044
+      ],
+      "2.34": [
+       -4.381,
+       0.0,
+       0.021
+      ],
+      "2.36": [
+       -5.363,
+       0.0,
+       0.005
+      ],
+      "2.38": [
+       -6.0,
+       0.0,
+       0.0
+      ],
+      "2.40": [
+       -5.416,
+       0.0,
+       0.0
+      ],
+      "2.42": [
+       -1.208,
+       0.0,
+       0.0
+      ],
+      "2.44": [
+       4.608,
+       0.0,
+       0.0
+      ],
+      "2.46": [
+       10.016,
+       0.0,
+       0.0
+      ],
+      "2.48": [
+       13.0,
+       0.0,
+       0.0
+      ],
+      "2.50": [
+       13.28,
+       0.0,
+       0.0
+      ],
+      "2.52": [
+       13.08,
+       0.0,
+       0.0
+      ],
+      "2.54": [
+       12.49,
+       0.0,
+       0.0
+      ],
+      "2.56": [
+       11.6,
+       0.0,
+       0.0
+      ],
+      "2.58": [
+       10.5,
+       0.0,
+       0.0
+      ],
+      "2.60": [
+       9.28,
+       0.0,
+       0.0
+      ],
+      "2.62": [
+       8.03,
+       0.0,
+       0.0
+      ],
+      "2.64": [
+       6.84,
+       0.0,
+       0.0
+      ],
+      "2.66": [
+       5.8,
+       0.0,
+       0.0
+      ],
+      "2.68": [
+       5.0,
+       0.0,
+       0.0
+      ],
+      "2.70": [
+       4.503,
+       0.0,
+       0.0
+      ],
+      "2.72": [
+       4.015,
+       0.0,
+       0.0
+      ],
+      "2.74": [
+       3.539,
+       0.0,
+       0.0
+      ],
+      "2.76": [
+       3.076,
+       0.0,
+       0.0
+      ],
+      "2.78": [
+       2.631,
+       0.0,
+       0.0
+      ],
+      "2.80": [
+       2.205,
+       0.0,
+       0.0
+      ],
+      "2.82": [
+       1.801,
+       0.0,
+       0.0
+      ],
+      "2.84": [
+       1.422,
+       0.0,
+       0.0
+      ],
+      "2.86": [
+       1.071,
+       0.0,
+       0.0
+      ],
+      "2.88": [
+       0.751,
+       0.0,
+       0.0
+      ],
+      "2.90": [
+       0.464,
+       0.0,
+       0.0
+      ],
+      "2.92": [
+       0.213,
+       0.0,
+       0.0
+      ],
+      "2.94": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "arm_l": {
+     "rotation": {
+      "0.00": [
+       -0.0,
+       0,
+       0
+      ],
+      "0.02": [
+       -0.0,
+       0,
+       0.0
+      ],
+      "0.04": [
+       -0.0,
+       0,
+       0.0
+      ],
+      "0.06": [
+       -0.0,
+       0,
+       0.0
+      ],
+      "0.08": [
+       -0.0,
+       0,
+       0.0
+      ],
+      "0.10": [
+       -0.0,
+       0,
+       0.0
+      ],
+      "0.12": [
+       -0.0,
+       0,
+       0.0
+      ],
+      "0.14": [
+       -0.0,
+       0,
+       0.0
+      ],
+      "0.16": [
+       -0.0,
+       0,
+       0.0
+      ],
+      "0.18": [
+       -0.0,
+       0,
+       0.0
+      ],
+      "0.20": [
+       -0.0,
+       0,
+       0.0
+      ],
+      "0.22": [
+       -0.0,
+       0,
+       0.0
+      ],
+      "0.24": [
+       -0.0,
+       0,
+       0.0
+      ],
+      "0.26": [
+       -0.0,
+       0,
+       0.0
+      ],
+      "0.28": [
+       -0.0,
+       0,
+       0.0
+      ],
+      "0.30": [
+       -0.0,
+       0,
+       0.0
+      ],
+      "0.32": [
+       -0.0,
+       0,
+       0.0
+      ],
+      "0.34": [
+       -0.0,
+       0,
+       0.0
+      ],
+      "0.36": [
+       -0.0,
+       0,
+       0.0
+      ],
+      "0.38": [
+       -0.0,
+       0,
+       0.0
+      ],
+      "0.40": [
+       -0.0,
+       0,
+       0.0
+      ],
+      "0.42": [
+       -0.0,
+       0,
+       0.0
+      ],
+      "0.44": [
+       -0.0,
+       0,
+       0.0
+      ],
+      "0.46": [
+       -0.0,
+       0,
+       0.0
+      ],
+      "0.48": [
+       -34.718,
+       0,
+       0.0
+      ],
+      "0.50": [
+       -56.399,
+       0,
+       -0.0
+      ],
+      "0.52": [
+       -74.909,
+       0,
+       -0.0
+      ],
+      "0.54": [
+       -91.62,
+       0,
+       -0.0
+      ],
+      "0.56": [
+       -107.11,
+       0,
+       -0.0
+      ],
+      "0.58": [
+       -121.69,
+       0,
+       -0.0
+      ],
+      "0.60": [
+       -135.556,
+       0,
+       -0.0
+      ],
+      "0.62": [
+       -148.837,
+       0,
+       -0.0
+      ],
+      "0.64": [
+       -161.629,
+       0,
+       -0.0
+      ],
+      "0.66": [
+       -174.0,
+       0,
+       -0.0
+      ],
+      "0.68": [
+       -174.0,
+       0,
+       -0.0
+      ],
+      "0.70": [
+       -174.0,
+       0,
+       -0.0
+      ],
+      "0.72": [
+       -173.956,
+       0,
+       -0.0
+      ],
+      "0.74": [
+       -173.697,
+       0,
+       -0.0
+      ],
+      "0.76": [
+       -173.467,
+       0,
+       -0.0
+      ],
+      "0.78": [
+       -173.601,
+       0,
+       -0.0
+      ],
+      "0.80": [
+       -174.393,
+       0,
+       -0.0
+      ],
+      "0.82": [
+       -176.009,
+       0,
+       -0.0
+      ],
+      "0.84": [
+       -178.406,
+       0,
+       -3.0
+      ],
+      "0.86": [
+       -180.15,
+       0,
+       -2.344
+      ],
+      "0.88": [
+       -182.075,
+       0,
+       -1.691
+      ],
+      "0.90": [
+       -183.918,
+       0,
+       -1.085
+      ],
+      "0.92": [
+       -185.439,
+       0,
+       -0.569
+      ],
+      "0.94": [
+       -186.408,
+       0,
+       -0.187
+      ],
+      "0.96": [
+       -186.583,
+       0,
+       0.017
+      ],
+      "0.98": [
+       -186.089,
+       0,
+       -0.0
+      ],
+      "1.00": [
+       -184.939,
+       0,
+       -0.203
+      ],
+      "1.02": [
+       -183.084,
+       0,
+       -0.598
+      ],
+      "1.04": [
+       -180.633,
+       0,
+       -1.138
+      ],
+      "1.06": [
+       -177.7,
+       0,
+       -1.776
+      ],
+      "1.08": [
+       -174.405,
+       0,
+       -2.464
+      ],
+      "1.10": [
+       -170.888,
+       0,
+       -3.156
+      ],
+      "1.12": [
+       -167.309,
+       0,
+       -3.802
+      ],
+      "1.14": [
+       -163.864,
+       0,
+       -4.358
+      ],
+      "1.16": [
+       -160.787,
+       0,
+       -4.774
+      ],
+      "1.18": [
+       -158.353,
+       0,
+       -5.004
+      ],
+      "1.20": [
+       -156.872,
+       0,
+       -5.0
+      ],
+      "1.22": [
+       -155.184,
+       0,
+       -4.72
+      ],
+      "1.24": [
+       -156.077,
+       0,
+       -4.188
+      ],
+      "1.26": [
+       -158.567,
+       0,
+       -3.458
+      ],
+      "1.28": [
+       -161.48,
+       0,
+       -2.585
+      ],
+      "1.30": [
+       -164.305,
+       0,
+       -1.623
+      ],
+      "1.32": [
+       -167.52,
+       0,
+       -0.625
+      ],
+      "1.34": [
+       -170.896,
+       0,
+       0.354
+      ],
+      "1.36": [
+       -174.212,
+       0,
+       1.26
+      ],
+      "1.38": [
+       -177.262,
+       0,
+       2.039
+      ],
+      "1.40": [
+       -179.862,
+       0,
+       2.637
+      ],
+      "1.42": [
+       -181.843,
+       0,
+       3.0
+      ],
+      "1.44": [
+       -185.253,
+       0,
+       2.976
+      ],
+      "1.46": [
+       -188.281,
+       0,
+       2.208
+      ],
+      "1.48": [
+       -190.297,
+       0,
+       1.152
+      ],
+      "1.50": [
+       -190.841,
+       0,
+       0.264
+      ],
+      "1.52": [
+       -189.371,
+       0,
+       -0.0
+      ],
+      "1.54": [
+       -188.0,
+       0,
+       0.134
+      ],
+      "1.56": [
+       -185.869,
+       0,
+       0.382
+      ],
+      "1.58": [
+       -182.957,
+       0,
+       0.723
+      ],
+      "1.60": [
+       -179.208,
+       0,
+       1.137
+      ],
+      "1.62": [
+       -174.524,
+       0,
+       1.605
+      ],
+      "1.64": [
+       -168.769,
+       0,
+       2.108
+      ],
+      "1.66": [
+       -161.794,
+       0,
+       2.625
+      ],
+      "1.68": [
+       -153.493,
+       0,
+       3.137
+      ],
+      "1.70": [
+       -143.93,
+       0,
+       3.624
+      ],
+      "1.72": [
+       -133.497,
+       0,
+       4.067
+      ],
+      "1.74": [
+       -122.981,
+       0,
+       4.446
+      ],
+      "1.76": [
+       -113.381,
+       0,
+       4.741
+      ],
+      "1.78": [
+       -105.569,
+       0,
+       4.932
+      ],
+      "1.80": [
+       -100.094,
+       0,
+       5.0
+      ],
+      "1.82": [
+       -91.409,
+       0,
+       4.819
+      ],
+      "1.84": [
+       -97.538,
+       0,
+       4.336
+      ],
+      "1.86": [
+       -108.485,
+       0,
+       3.638
+      ],
+      "1.88": [
+       -119.038,
+       0,
+       2.813
+      ],
+      "1.90": [
+       -132.21,
+       0,
+       1.948
+      ],
+      "1.92": [
+       -144.82,
+       0,
+       1.133
+      ],
+      "1.94": [
+       -153.426,
+       0,
+       0.454
+      ],
+      "1.96": [
+       -155.678,
+       0,
+       -0.0
+      ],
+      "1.98": [
+       -157.608,
+       0,
+       -0.108
+      ],
+      "2.00": [
+       -156.656,
+       0,
+       -0.195
+      ],
+      "2.02": [
+       -145.566,
+       0,
+       -0.262
+      ],
+      "2.04": [
+       -138.664,
+       0,
+       -0.312
+      ],
+      "2.06": [
+       -130.398,
+       0,
+       -0.346
+      ],
+      "2.08": [
+       -121.14,
+       0,
+       -0.364
+      ],
+      "2.10": [
+       -111.39,
+       0,
+       -0.37
+      ],
+      "2.12": [
+       -101.683,
+       0,
+       -0.365
+      ],
+      "2.14": [
+       -92.455,
+       0,
+       -0.35
+      ],
+      "2.16": [
+       -83.978,
+       0,
+       -0.327
+      ],
+      "2.18": [
+       -76.361,
+       0,
+       -0.297
+      ],
+      "2.20": [
+       -69.602,
+       0,
+       -0.0
+      ],
+      "2.22": [
+       -62.971,
+       0,
+       -0.0
+      ],
+      "2.24": [
+       -56.067,
+       0,
+       -0.0
+      ],
+      "2.26": [
+       -49.224,
+       0,
+       -0.0
+      ],
+      "2.28": [
+       -42.674,
+       0,
+       -0.0
+      ],
+      "2.30": [
+       -36.57,
+       0,
+       -0.0
+      ],
+      "2.32": [
+       -31.007,
+       0,
+       -0.0
+      ],
+      "2.34": [
+       -26.027,
+       0,
+       -0.0
+      ],
+      "2.36": [
+       -21.636,
+       0,
+       -0.0
+      ],
+      "2.38": [
+       -17.808,
+       0,
+       -0.0
+      ],
+      "2.40": [
+       -14.365,
+       0,
+       -0.0
+      ],
+      "2.42": [
+       -12.255,
+       0,
+       -0.0
+      ],
+      "2.44": [
+       -10.325,
+       0,
+       -0.0
+      ],
+      "2.46": [
+       -8.197,
+       0,
+       -0.0
+      ],
+      "2.48": [
+       -6.078,
+       0,
+       -0.0
+      ],
+      "2.50": [
+       -4.546,
+       0,
+       -0.0
+      ],
+      "2.52": [
+       -4.0,
+       0,
+       -0.0
+      ],
+      "2.54": [
+       -4.0,
+       0,
+       -0.0
+      ],
+      "2.56": [
+       -3.964,
+       0,
+       -0.0
+      ],
+      "2.58": [
+       -3.863,
+       0,
+       -0.0
+      ],
+      "2.60": [
+       -3.704,
+       0,
+       -0.0
+      ],
+      "2.62": [
+       -3.495,
+       0,
+       -0.0
+      ],
+      "2.64": [
+       -3.246,
+       0,
+       -0.0
+      ],
+      "2.66": [
+       -2.963,
+       0,
+       -0.0
+      ],
+      "2.68": [
+       -2.656,
+       0,
+       -0.0
+      ],
+      "2.70": [
+       -2.332,
+       0,
+       -0.0
+      ],
+      "2.72": [
+       -2.0,
+       0,
+       -0.0
+      ],
+      "2.74": [
+       -1.668,
+       0,
+       -0.0
+      ],
+      "2.76": [
+       -1.344,
+       0,
+       -0.0
+      ],
+      "2.78": [
+       -1.037,
+       0,
+       -0.0
+      ],
+      "2.80": [
+       -0.754,
+       0,
+       -0.0
+      ],
+      "2.82": [
+       -0.505,
+       0,
+       -0.0
+      ],
+      "2.84": [
+       -0.296,
+       0,
+       -0.0
+      ],
+      "2.86": [
+       -0.137,
+       0,
+       -0.0
+      ],
+      "2.88": [
+       -0.036,
+       0,
+       -0.0
+      ],
+      "2.90": [
+       0.0,
+       0,
+       -0.0
+      ],
+      "2.92": [
+       0.0,
+       0,
+       -0.0
+      ],
+      "2.94": [
+       0.0,
+       0,
+       0
+      ]
+     }
+    },
+    "arm_r": {
+     "rotation": {
+      "0.00": [
+       -174.0,
+       0,
+       0
+      ],
+      "0.02": [
+       -174.0,
+       0,
+       0.0
+      ],
+      "0.04": [
+       -174.0,
+       0,
+       0.0
+      ],
+      "0.06": [
+       -174.0,
+       0,
+       0.0
+      ],
+      "0.08": [
+       -174.0,
+       0,
+       0.0
+      ],
+      "0.10": [
+       -174.0,
+       0,
+       0.0
+      ],
+      "0.12": [
+       -174.0,
+       0,
+       0.0
+      ],
+      "0.14": [
+       -174.0,
+       0,
+       0.0
+      ],
+      "0.16": [
+       -174.0,
+       0,
+       0.0
+      ],
+      "0.18": [
+       -174.0,
+       0,
+       0.0
+      ],
+      "0.20": [
+       -174.0,
+       0,
+       0.0
+      ],
+      "0.22": [
+       -174.0,
+       0,
+       0.0
+      ],
+      "0.24": [
+       -174.0,
+       0,
+       0.0
+      ],
+      "0.26": [
+       -174.0,
+       0,
+       0.0
+      ],
+      "0.28": [
+       -174.0,
+       0,
+       0.0
+      ],
+      "0.30": [
+       -173.927,
+       0,
+       0.0
+      ],
+      "0.32": [
+       -173.436,
+       0,
+       0.0
+      ],
+      "0.34": [
+       -172.733,
+       0,
+       0.0
+      ],
+      "0.36": [
+       -172.092,
+       0,
+       0.0
+      ],
+      "0.38": [
+       -171.661,
+       0,
+       0.0
+      ],
+      "0.40": [
+       -171.34,
+       0,
+       0.0
+      ],
+      "0.42": [
+       -170.674,
+       0,
+       4.0
+      ],
+      "0.44": [
+       -170.494,
+       0,
+       3.21
+      ],
+      "0.46": [
+       -169.971,
+       0,
+       2.25
+      ],
+      "0.48": [
+       -169.148,
+       0,
+       1.157
+      ],
+      "0.50": [
+       -168.07,
+       0,
+       -0.033
+      ],
+      "0.52": [
+       -166.777,
+       0,
+       -1.282
+      ],
+      "0.54": [
+       -165.308,
+       0,
+       -2.554
+      ],
+      "0.56": [
+       -163.696,
+       0,
+       -3.812
+      ],
+      "0.58": [
+       -161.839,
+       0,
+       -5.02
+      ],
+      "0.60": [
+       -159.787,
+       0,
+       -6.139
+      ],
+      "0.62": [
+       -157.703,
+       0,
+       -7.133
+      ],
+      "0.64": [
+       -155.797,
+       0,
+       -7.966
+      ],
+      "0.66": [
+       -154.335,
+       0,
+       -8.601
+      ],
+      "0.68": [
+       -153.629,
+       0,
+       -9.0
+      ],
+      "0.70": [
+       -154.088,
+       0,
+       -9.139
+      ],
+      "0.72": [
+       -155.569,
+       0,
+       -8.766
+      ],
+      "0.74": [
+       -157.791,
+       0,
+       -8.01
+      ],
+      "0.76": [
+       -160.469,
+       0,
+       -7.0
+      ],
+      "0.78": [
+       -163.325,
+       0,
+       -5.865
+      ],
+      "0.80": [
+       -166.104,
+       0,
+       -4.734
+      ],
+      "0.82": [
+       -168.57,
+       0,
+       -3.736
+      ],
+      "0.84": [
+       -170.504,
+       0,
+       -3.0
+      ],
+      "0.86": [
+       -172.578,
+       0,
+       -2.344
+      ],
+      "0.88": [
+       -174.851,
+       0,
+       -1.691
+      ],
+      "0.90": [
+       -176.997,
+       0,
+       -1.085
+      ],
+      "0.92": [
+       -178.73,
+       0,
+       -0.569
+      ],
+      "0.94": [
+       -179.783,
+       0,
+       -0.187
+      ],
+      "0.96": [
+       -179.869,
+       0,
+       0.017
+      ],
+      "0.98": [
+       -179.229,
+       0,
+       -0.0
+      ],
+      "1.00": [
+       -177.813,
+       0,
+       -0.203
+      ],
+      "1.02": [
+       -175.557,
+       0,
+       -0.598
+      ],
+      "1.04": [
+       -172.565,
+       0,
+       -1.138
+      ],
+      "1.06": [
+       -168.943,
+       0,
+       -1.776
+      ],
+      "1.08": [
+       -164.812,
+       0,
+       -2.464
+      ],
+      "1.10": [
+       -160.321,
+       0,
+       -3.156
+      ],
+      "1.12": [
+       -155.668,
+       0,
+       -3.802
+      ],
+      "1.14": [
+       -151.116,
+       0,
+       -4.358
+      ],
+      "1.16": [
+       -147.001,
+       0,
+       -4.774
+      ],
+      "1.18": [
+       -143.73,
+       0,
+       -5.004
+      ],
+      "1.20": [
+       -141.752,
+       0,
+       -5.0
+      ],
+      "1.22": [
+       -139.565,
+       0,
+       -4.72
+      ],
+      "1.24": [
+       -140.926,
+       0,
+       -4.188
+      ],
+      "1.26": [
+       -144.392,
+       0,
+       -3.458
+      ],
+      "1.28": [
+       -148.372,
+       0,
+       -2.585
+      ],
+      "1.30": [
+       -152.185,
+       0,
+       -1.623
+      ],
+      "1.32": [
+       -156.397,
+       0,
+       -0.625
+      ],
+      "1.34": [
+       -160.691,
+       0,
+       0.354
+      ],
+      "1.36": [
+       -164.786,
+       0,
+       1.26
+      ],
+      "1.38": [
+       -168.444,
+       0,
+       2.039
+      ],
+      "1.40": [
+       -171.467,
+       0,
+       2.637
+      ],
+      "1.42": [
+       -173.679,
+       0,
+       3.0
+      ],
+      "1.44": [
+       -177.044,
+       0,
+       2.976
+      ],
+      "1.46": [
+       -179.674,
+       0,
+       2.208
+      ],
+      "1.48": [
+       -181.186,
+       0,
+       1.152
+      ],
+      "1.50": [
+       -181.2,
+       0,
+       0.264
+      ],
+      "1.52": [
+       -179.213,
+       0,
+       -0.0
+      ],
+      "1.54": [
+       -177.674,
+       0,
+       0.134
+      ],
+      "1.56": [
+       -175.394,
+       0,
+       0.382
+      ],
+      "1.58": [
+       -172.398,
+       0,
+       0.723
+      ],
+      "1.60": [
+       -168.707,
+       0,
+       1.137
+      ],
+      "1.62": [
+       -164.339,
+       0,
+       1.605
+      ],
+      "1.64": [
+       -159.326,
+       0,
+       2.108
+      ],
+      "1.66": [
+       -153.727,
+       0,
+       2.625
+      ],
+      "1.68": [
+       -147.652,
+       0,
+       3.137
+      ],
+      "1.70": [
+       -141.277,
+       0,
+       3.624
+      ],
+      "1.72": [
+       -134.853,
+       0,
+       4.067
+      ],
+      "1.74": [
+       -128.689,
+       0,
+       4.446
+      ],
+      "1.76": [
+       -123.126,
+       0,
+       4.741
+      ],
+      "1.78": [
+       -118.494,
+       0,
+       4.932
+      ],
+      "1.80": [
+       -115.092,
+       0,
+       5.0
+      ],
+      "1.82": [
+       -109.198,
+       0,
+       4.819
+      ],
+      "1.84": [
+       -113.376,
+       0,
+       4.336
+      ],
+      "1.86": [
+       -120.215,
+       0,
+       3.638
+      ],
+      "1.88": [
+       -126.064,
+       0,
+       2.813
+      ],
+      "1.90": [
+       -132.888,
+       0,
+       1.948
+      ],
+      "1.92": [
+       -139.17,
+       0,
+       1.133
+      ],
+      "1.94": [
+       -143.245,
+       0,
+       0.454
+      ],
+      "1.96": [
+       -143.531,
+       0,
+       -0.0
+      ],
+      "1.98": [
+       -144.653,
+       0,
+       -0.108
+      ],
+      "2.00": [
+       -143.652,
+       0,
+       -0.195
+      ],
+      "2.02": [
+       -135.147,
+       0,
+       -0.262
+      ],
+      "2.04": [
+       -129.965,
+       0,
+       -0.312
+      ],
+      "2.06": [
+       -123.941,
+       0,
+       -0.346
+      ],
+      "2.08": [
+       -117.299,
+       0,
+       -0.364
+      ],
+      "2.10": [
+       -110.286,
+       0,
+       -0.37
+      ],
+      "2.12": [
+       -103.148,
+       0,
+       -0.365
+      ],
+      "2.14": [
+       -96.103,
+       0,
+       -0.35
+      ],
+      "2.16": [
+       -89.324,
+       0,
+       -0.327
+      ],
+      "2.18": [
+       -82.928,
+       0,
+       -0.297
+      ],
+      "2.20": [
+       -76.989,
+       0,
+       -0.0
+      ],
+      "2.22": [
+       -70.782,
+       0,
+       -0.0
+      ],
+      "2.24": [
+       -63.908,
+       0,
+       -0.0
+      ],
+      "2.26": [
+       -56.792,
+       0,
+       -0.0
+      ],
+      "2.28": [
+       -49.751,
+       0,
+       -0.0
+      ],
+      "2.30": [
+       -43.008,
+       0,
+       -0.0
+      ],
+      "2.32": [
+       -36.712,
+       0,
+       -0.0
+      ],
+      "2.34": [
+       -30.95,
+       0,
+       -0.0
+      ],
+      "2.36": [
+       -25.761,
+       0,
+       -0.0
+      ],
+      "2.38": [
+       -21.149,
+       0,
+       -0.0
+      ],
+      "2.40": [
+       -16.996,
+       0,
+       -0.0
+      ],
+      "2.42": [
+       -14.296,
+       0,
+       -0.0
+      ],
+      "2.44": [
+       -11.817,
+       0,
+       -0.0
+      ],
+      "2.46": [
+       -9.152,
+       0,
+       -0.0
+      ],
+      "2.48": [
+       -6.544,
+       0,
+       -0.0
+      ],
+      "2.50": [
+       -4.668,
+       0,
+       -0.0
+      ],
+      "2.52": [
+       -4.0,
+       0,
+       -0.0
+      ],
+      "2.54": [
+       -4.0,
+       0,
+       -0.0
+      ],
+      "2.56": [
+       -3.964,
+       0,
+       -0.0
+      ],
+      "2.58": [
+       -3.863,
+       0,
+       -0.0
+      ],
+      "2.60": [
+       -3.704,
+       0,
+       -0.0
+      ],
+      "2.62": [
+       -3.495,
+       0,
+       -0.0
+      ],
+      "2.64": [
+       -3.246,
+       0,
+       -0.0
+      ],
+      "2.66": [
+       -2.963,
+       0,
+       -0.0
+      ],
+      "2.68": [
+       -2.656,
+       0,
+       -0.0
+      ],
+      "2.70": [
+       -2.332,
+       0,
+       -0.0
+      ],
+      "2.72": [
+       -2.0,
+       0,
+       -0.0
+      ],
+      "2.74": [
+       -1.668,
+       0,
+       -0.0
+      ],
+      "2.76": [
+       -1.344,
+       0,
+       -0.0
+      ],
+      "2.78": [
+       -1.037,
+       0,
+       -0.0
+      ],
+      "2.80": [
+       -0.754,
+       0,
+       -0.0
+      ],
+      "2.82": [
+       -0.505,
+       0,
+       -0.0
+      ],
+      "2.84": [
+       -0.296,
+       0,
+       -0.0
+      ],
+      "2.86": [
+       -0.137,
+       0,
+       -0.0
+      ],
+      "2.88": [
+       -0.036,
+       0,
+       -0.0
+      ],
+      "2.90": [
+       0.0,
+       0,
+       -0.0
+      ],
+      "2.92": [
+       0.0,
+       0,
+       -0.0
+      ],
+      "2.94": [
+       0.0,
+       0,
+       0
+      ]
+     }
+    },
+    "fist_l": {
+     "rotation": {
+      "0.00": [
+       0.0,
+       0,
+       0
+      ],
+      "0.02": [
+       0.0,
+       0,
+       0
+      ],
+      "0.04": [
+       0.0,
+       0,
+       0
+      ],
+      "0.06": [
+       0.0,
+       0,
+       0
+      ],
+      "0.08": [
+       0.0,
+       0,
+       0
+      ],
+      "0.10": [
+       0.0,
+       0,
+       0
+      ],
+      "0.12": [
+       0.0,
+       0,
+       0
+      ],
+      "0.14": [
+       0.0,
+       0,
+       0
+      ],
+      "0.16": [
+       0.0,
+       0,
+       0
+      ],
+      "0.18": [
+       0.0,
+       0,
+       0
+      ],
+      "0.20": [
+       0.0,
+       0,
+       0
+      ],
+      "0.22": [
+       0.0,
+       0,
+       0
+      ],
+      "0.24": [
+       0.0,
+       0,
+       0
+      ],
+      "0.26": [
+       0.0,
+       0,
+       0
+      ],
+      "0.28": [
+       0.0,
+       0,
+       0
+      ],
+      "0.30": [
+       0.0,
+       0,
+       0
+      ],
+      "0.32": [
+       0.0,
+       0,
+       0
+      ],
+      "0.34": [
+       0.0,
+       0,
+       0
+      ],
+      "0.36": [
+       0.0,
+       0,
+       0
+      ],
+      "0.38": [
+       0.0,
+       0,
+       0
+      ],
+      "0.40": [
+       0.0,
+       0,
+       0
+      ],
+      "0.42": [
+       0.0,
+       0,
+       0
+      ],
+      "0.44": [
+       0.0,
+       0,
+       0
+      ],
+      "0.46": [
+       0.0,
+       0,
+       0
+      ],
+      "0.48": [
+       0.0,
+       0,
+       0
+      ],
+      "0.50": [
+       0.0,
+       0,
+       0
+      ],
+      "0.52": [
+       0.0,
+       0,
+       0
+      ],
+      "0.54": [
+       0.0,
+       0,
+       0
+      ],
+      "0.56": [
+       0.0,
+       0,
+       0
+      ],
+      "0.58": [
+       0.0,
+       0,
+       0
+      ],
+      "0.60": [
+       0.0,
+       0,
+       0
+      ],
+      "0.62": [
+       0.0,
+       0,
+       0
+      ],
+      "0.64": [
+       0.0,
+       0,
+       0
+      ],
+      "0.66": [
+       0.0,
+       0,
+       0
+      ],
+      "0.68": [
+       0.0,
+       0,
+       0
+      ],
+      "0.70": [
+       0.0,
+       0,
+       0
+      ],
+      "0.72": [
+       0.954,
+       0,
+       0
+      ],
+      "0.74": [
+       8.612,
+       0,
+       0
+      ],
+      "0.76": [
+       24.005,
+       0,
+       0
+      ],
+      "0.78": [
+       47.224,
+       0,
+       0
+      ],
+      "0.80": [
+       78.345,
+       0,
+       0
+      ],
+      "0.82": [
+       117.412,
+       0,
+       0
+      ],
+      "0.84": [
+       164.406,
+       0,
+       0
+      ],
+      "0.86": [
+       164.926,
+       0,
+       0
+      ],
+      "0.88": [
+       165.544,
+       0,
+       0
+      ],
+      "0.90": [
+       166.122,
+       0,
+       0
+      ],
+      "0.92": [
+       166.541,
+       0,
+       0
+      ],
+      "0.94": [
+       166.694,
+       0,
+       0
+      ],
+      "0.96": [
+       166.46,
+       0,
+       0
+      ],
+      "0.98": [
+       166.089,
+       0,
+       0
+      ],
+      "1.00": [
+       165.459,
+       0,
+       0
+      ],
+      "1.02": [
+       164.549,
+       0,
+       0
+      ],
+      "1.04": [
+       163.365,
+       0,
+       0
+      ],
+      "1.06": [
+       161.916,
+       0,
+       0
+      ],
+      "1.08": [
+       160.221,
+       0,
+       0
+      ],
+      "1.10": [
+       158.312,
+       0,
+       0
+      ],
+      "1.12": [
+       156.249,
+       0,
+       0
+      ],
+      "1.14": [
+       154.124,
+       0,
+       0
+      ],
+      "1.16": [
+       152.066,
+       0,
+       0
+      ],
+      "1.18": [
+       150.247,
+       0,
+       0
+      ],
+      "1.20": [
+       148.872,
+       0,
+       0
+      ],
+      "1.22": [
+       146.736,
+       0,
+       0
+      ],
+      "1.24": [
+       146.71,
+       0,
+       0
+      ],
+      "1.26": [
+       147.898,
+       0,
+       0
+      ],
+      "1.28": [
+       149.219,
+       0,
+       0
+      ],
+      "1.30": [
+       150.249,
+       0,
+       0
+      ],
+      "1.32": [
+       151.559,
+       0,
+       0
+      ],
+      "1.34": [
+       153.008,
+       0,
+       0
+      ],
+      "1.36": [
+       154.467,
+       0,
+       0
+      ],
+      "1.38": [
+       155.82,
+       0,
+       0
+      ],
+      "1.40": [
+       156.971,
+       0,
+       0
+      ],
+      "1.42": [
+       157.843,
+       0,
+       0
+      ],
+      "1.44": [
+       159.429,
+       0,
+       0
+      ],
+      "1.46": [
+       161.049,
+       0,
+       0
+      ],
+      "1.48": [
+       162.169,
+       0,
+       0
+      ],
+      "1.50": [
+       162.425,
+       0,
+       0
+      ],
+      "1.52": [
+       161.371,
+       0,
+       0
+      ],
+      "1.54": [
+       160.431,
+       0,
+       0
+      ],
+      "1.56": [
+       158.988,
+       0,
+       0
+      ],
+      "1.58": [
+       156.975,
+       0,
+       0
+      ],
+      "1.60": [
+       154.287,
+       0,
+       0
+      ],
+      "1.62": [
+       150.777,
+       0,
+       0
+      ],
+      "1.64": [
+       146.262,
+       0,
+       0
+      ],
+      "1.66": [
+       140.544,
+       0,
+       0
+      ],
+      "1.68": [
+       133.47,
+       0,
+       0
+      ],
+      "1.70": [
+       125.055,
+       0,
+       0
+      ],
+      "1.72": [
+       115.643,
+       0,
+       0
+      ],
+      "1.74": [
+       105.973,
+       0,
+       0
+      ],
+      "1.76": [
+       96.997,
+       0,
+       0
+      ],
+      "1.78": [
+       89.536,
+       0,
+       0
+      ],
+      "1.80": [
+       84.094,
+       0,
+       0
+      ],
+      "1.82": [
+       74.38,
+       0,
+       0
+      ],
+      "1.84": [
+       78.241,
+       0,
+       0
+      ],
+      "1.86": [
+       86.162,
+       0,
+       0
+      ],
+      "1.88": [
+       93.413,
+       0,
+       0
+      ],
+      "1.90": [
+       103.485,
+       0,
+       0
+      ],
+      "1.92": [
+       113.679,
+       0,
+       0
+      ],
+      "1.94": [
+       121.033,
+       0,
+       0
+      ],
+      "1.96": [
+       123.678,
+       0,
+       0
+      ],
+      "1.98": [
+       126.313,
+       0,
+       0
+      ],
+      "2.00": [
+       126.404,
+       0,
+       0
+      ],
+      "2.02": [
+       116.659,
+       0,
+       0
+      ],
+      "2.04": [
+       111.369,
+       0,
+       0
+      ],
+      "2.06": [
+       104.945,
+       0,
+       0
+      ],
+      "2.08": [
+       97.723,
+       0,
+       0
+      ],
+      "2.10": [
+       90.168,
+       0,
+       0
+      ],
+      "2.12": [
+       82.777,
+       0,
+       0
+      ],
+      "2.14": [
+       75.953,
+       0,
+       0
+      ],
+      "2.16": [
+       69.931,
+       0,
+       0
+      ],
+      "2.18": [
+       64.783,
+       0,
+       0
+      ],
+      "2.20": [
+       60.471,
+       0,
+       0
+      ],
+      "2.22": [
+       56.261,
+       0,
+       0
+      ],
+      "2.24": [
+       51.642,
+       0,
+       0
+      ],
+      "2.26": [
+       46.788,
+       0,
+       0
+      ],
+      "2.28": [
+       41.817,
+       0,
+       0
+      ],
+      "2.30": [
+       36.815,
+       0,
+       0
+      ],
+      "2.32": [
+       31.854,
+       0,
+       0
+      ],
+      "2.34": [
+       27.0,
+       0,
+       0
+      ],
+      "2.36": [
+       22.318,
+       0,
+       0
+      ],
+      "2.38": [
+       17.875,
+       0,
+       0
+      ],
+      "2.40": [
+       13.344,
+       0,
+       0
+      ],
+      "2.42": [
+       9.463,
+       0,
+       0
+      ],
+      "2.44": [
+       6.23,
+       0,
+       0
+      ],
+      "2.46": [
+       3.642,
+       0,
+       0
+      ],
+      "2.48": [
+       1.692,
+       0,
+       0
+      ],
+      "2.50": [
+       0.442,
+       0,
+       0
+      ],
+      "2.52": [
+       0.0,
+       0,
+       0
+      ],
+      "2.54": [
+       0.0,
+       0,
+       0
+      ],
+      "2.56": [
+       0.0,
+       0,
+       0
+      ],
+      "2.58": [
+       0.0,
+       0,
+       0
+      ],
+      "2.60": [
+       0.0,
+       0,
+       0
+      ],
+      "2.62": [
+       0.0,
+       0,
+       0
+      ],
+      "2.64": [
+       0.0,
+       0,
+       0
+      ],
+      "2.66": [
+       0.0,
+       0,
+       0
+      ],
+      "2.68": [
+       0.0,
+       0,
+       0
+      ],
+      "2.70": [
+       0.0,
+       0,
+       0
+      ],
+      "2.72": [
+       0.0,
+       0,
+       0
+      ],
+      "2.74": [
+       0.0,
+       0,
+       0
+      ],
+      "2.76": [
+       0.0,
+       0,
+       0
+      ],
+      "2.78": [
+       0.0,
+       0,
+       0
+      ],
+      "2.80": [
+       0.0,
+       0,
+       0
+      ],
+      "2.82": [
+       0.0,
+       0,
+       0
+      ],
+      "2.84": [
+       0.0,
+       0,
+       0
+      ],
+      "2.86": [
+       0.0,
+       0,
+       0
+      ],
+      "2.88": [
+       0.0,
+       0,
+       0
+      ],
+      "2.90": [
+       0.0,
+       0,
+       0
+      ],
+      "2.92": [
+       0.0,
+       0,
+       0
+      ],
+      "2.94": [
+       0.0,
+       0,
+       0
+      ]
+     },
+     "position": {
+      "0.00": [
+       0,
+       0.0,
+       0
+      ],
+      "0.02": [
+       0,
+       0.0,
+       0
+      ],
+      "0.04": [
+       0,
+       0.0,
+       0
+      ],
+      "0.06": [
+       0,
+       0.0,
+       0
+      ],
+      "0.08": [
+       0,
+       0.0,
+       0
+      ],
+      "0.10": [
+       0,
+       0.0,
+       0
+      ],
+      "0.12": [
+       0,
+       0.0,
+       0
+      ],
+      "0.14": [
+       0,
+       0.0,
+       0
+      ],
+      "0.16": [
+       0,
+       0.0,
+       0
+      ],
+      "0.18": [
+       0,
+       0.0,
+       0
+      ],
+      "0.20": [
+       0,
+       0.0,
+       0
+      ],
+      "0.22": [
+       0,
+       0.0,
+       0
+      ],
+      "0.24": [
+       0,
+       0.0,
+       0
+      ],
+      "0.26": [
+       0,
+       0.0,
+       0
+      ],
+      "0.28": [
+       0,
+       0.0,
+       0
+      ],
+      "0.30": [
+       0,
+       0.0,
+       0
+      ],
+      "0.32": [
+       0,
+       0.0,
+       0
+      ],
+      "0.34": [
+       0,
+       0.0,
+       0
+      ],
+      "0.36": [
+       0,
+       0.0,
+       0
+      ],
+      "0.38": [
+       0,
+       0.0,
+       0
+      ],
+      "0.40": [
+       0,
+       0.0,
+       0
+      ],
+      "0.42": [
+       0,
+       0.0,
+       0
+      ],
+      "0.44": [
+       0,
+       0.0,
+       0
+      ],
+      "0.46": [
+       0,
+       0.0,
+       0
+      ],
+      "0.48": [
+       0,
+       0.0,
+       0
+      ],
+      "0.50": [
+       0,
+       0.0,
+       0
+      ],
+      "0.52": [
+       0,
+       0.0,
+       0
+      ],
+      "0.54": [
+       0,
+       0.0,
+       0
+      ],
+      "0.56": [
+       0,
+       0.0,
+       0
+      ],
+      "0.58": [
+       0,
+       0.0,
+       0
+      ],
+      "0.60": [
+       0,
+       0.0,
+       0
+      ],
+      "0.62": [
+       0,
+       0.0,
+       0
+      ],
+      "0.64": [
+       0,
+       0.0,
+       0
+      ],
+      "0.66": [
+       0,
+       0.0,
+       0
+      ],
+      "0.68": [
+       0,
+       0.0,
+       0
+      ],
+      "0.70": [
+       0,
+       0.0,
+       0
+      ],
+      "0.72": [
+       0,
+       -0.105,
+       0
+      ],
+      "0.74": [
+       0,
+       -0.952,
+       0
+      ],
+      "0.76": [
+       0,
+       -2.658,
+       0
+      ],
+      "0.78": [
+       0,
+       -5.241,
+       0
+      ],
+      "0.80": [
+       0,
+       -8.72,
+       0
+      ],
+      "0.82": [
+       0,
+       -13.108,
+       0
+      ],
+      "0.84": [
+       0,
+       -18.397,
+       0
+      ],
+      "0.86": [
+       0,
+       -18.658,
+       0
+      ],
+      "0.88": [
+       0,
+       -19.091,
+       0
+      ],
+      "0.90": [
+       0,
+       -19.513,
+       0
+      ],
+      "0.92": [
+       0,
+       -19.741,
+       0
+      ],
+      "0.94": [
+       0,
+       -19.587,
+       0
+      ],
+      "0.96": [
+       0,
+       -18.863,
+       0
+      ],
+      "0.98": [
+       0,
+       -18.197,
+       0
+      ],
+      "1.00": [
+       0,
+       -17.315,
+       0
+      ],
+      "1.02": [
+       0,
+       -16.27,
+       0
+      ],
+      "1.04": [
+       0,
+       -15.112,
+       0
+      ],
+      "1.06": [
+       0,
+       -13.888,
+       0
+      ],
+      "1.08": [
+       0,
+       -12.645,
+       0
+      ],
+      "1.10": [
+       0,
+       -11.426,
+       0
+      ],
+      "1.12": [
+       0,
+       -10.27,
+       0
+      ],
+      "1.14": [
+       0,
+       -9.209,
+       0
+      ],
+      "1.16": [
+       0,
+       -8.271,
+       0
+      ],
+      "1.18": [
+       0,
+       -7.475,
+       0
+      ],
+      "1.20": [
+       0,
+       -6.838,
+       0
+      ],
+      "1.22": [
+       0,
+       -5.795,
+       0
+      ],
+      "1.24": [
+       0,
+       -5.537,
+       0
+      ],
+      "1.26": [
+       0,
+       -5.663,
+       0
+      ],
+      "1.28": [
+       0,
+       -5.783,
+       0
+      ],
+      "1.30": [
+       0,
+       -5.734,
+       0
+      ],
+      "1.32": [
+       0,
+       -5.796,
+       0
+      ],
+      "1.34": [
+       0,
+       -5.947,
+       0
+      ],
+      "1.36": [
+       0,
+       -6.161,
+       0
+      ],
+      "1.38": [
+       0,
+       -6.409,
+       0
+      ],
+      "1.40": [
+       0,
+       -6.656,
+       0
+      ],
+      "1.42": [
+       0,
+       -6.865,
+       0
+      ],
+      "1.44": [
+       0,
+       -7.382,
+       0
+      ],
+      "1.46": [
+       0,
+       -8.199,
+       0
+      ],
+      "1.48": [
+       0,
+       -8.893,
+       0
+      ],
+      "1.50": [
+       0,
+       -9.032,
+       0
+      ],
+      "1.52": [
+       0,
+       -8.192,
+       0
+      ],
+      "1.54": [
+       0,
+       -7.546,
+       0
+      ],
+      "1.56": [
+       0,
+       -6.681,
+       0
+      ],
+      "1.58": [
+       0,
+       -5.646,
+       0
+      ],
+      "1.60": [
+       0,
+       -4.493,
+       0
+      ],
+      "1.62": [
+       0,
+       -3.278,
+       0
+      ],
+      "1.64": [
+       0,
+       -2.059,
+       0
+      ],
+      "1.66": [
+       0,
+       -0.902,
+       0
+      ],
+      "1.68": [
+       0,
+       0.128,
+       0
+      ],
+      "1.70": [
+       0,
+       0.968,
+       0
+      ],
+      "1.72": [
+       0,
+       1.569,
+       0
+      ],
+      "1.74": [
+       0,
+       1.923,
+       0
+      ],
+      "1.76": [
+       0,
+       2.064,
+       0
+      ],
+      "1.78": [
+       0,
+       2.068,
+       0
+      ],
+      "1.80": [
+       0,
+       2.026,
+       0
+      ],
+      "1.82": [
+       0,
+       1.939,
+       0
+      ],
+      "1.84": [
+       0,
+       2.375,
+       0
+      ],
+      "1.86": [
+       0,
+       2.908,
+       0
+      ],
+      "1.88": [
+       0,
+       3.338,
+       0
+      ],
+      "1.90": [
+       0,
+       3.577,
+       0
+      ],
+      "1.92": [
+       0,
+       3.544,
+       0
+      ],
+      "1.94": [
+       0,
+       3.324,
+       0
+      ],
+      "1.96": [
+       0,
+       3.096,
+       0
+      ],
+      "1.98": [
+       0,
+       2.794,
+       0
+      ],
+      "2.00": [
+       0,
+       2.634,
+       0
+      ],
+      "2.02": [
+       0,
+       3.107,
+       0
+      ],
+      "2.04": [
+       0,
+       3.141,
+       0
+      ],
+      "2.06": [
+       0,
+       3.121,
+       0
+      ],
+      "2.08": [
+       0,
+       3.009,
+       0
+      ],
+      "2.10": [
+       0,
+       2.777,
+       0
+      ],
+      "2.12": [
+       0,
+       2.411,
+       0
+      ],
+      "2.14": [
+       0,
+       1.916,
+       0
+      ],
+      "2.16": [
+       0,
+       1.309,
+       0
+      ],
+      "2.18": [
+       0,
+       0.616,
+       0
+      ],
+      "2.20": [
+       0,
+       -0.137,
+       0
+      ],
+      "2.22": [
+       0,
+       -0.91,
+       0
+      ],
+      "2.24": [
+       0,
+       -1.638,
+       0
+      ],
+      "2.26": [
+       0,
+       -2.257,
+       0
+      ],
+      "2.28": [
+       0,
+       -2.722,
+       0
+      ],
+      "2.30": [
+       0,
+       -3.006,
+       0
+      ],
+      "2.32": [
+       0,
+       -3.098,
+       0
+      ],
+      "2.34": [
+       0,
+       -3.005,
+       0
+      ],
+      "2.36": [
+       0,
+       -2.751,
+       0
+      ],
+      "2.38": [
+       0,
+       -2.37,
+       0
+      ],
+      "2.40": [
+       0,
+       -1.961,
+       0
+      ],
+      "2.42": [
+       0,
+       -1.304,
+       0
+      ],
+      "2.44": [
+       0,
+       -0.707,
+       0
+      ],
+      "2.46": [
+       0,
+       -0.312,
+       0
+      ],
+      "2.48": [
+       0,
+       -0.117,
+       0
+      ],
+      "2.50": [
+       0,
+       -0.03,
+       0
+      ],
+      "2.52": [
+       0,
+       0.0,
+       0
+      ],
+      "2.54": [
+       0,
+       0.0,
+       0
+      ],
+      "2.56": [
+       0,
+       0.0,
+       0
+      ],
+      "2.58": [
+       0,
+       0.0,
+       0
+      ],
+      "2.60": [
+       0,
+       0.0,
+       0
+      ],
+      "2.62": [
+       0,
+       0.0,
+       0
+      ],
+      "2.64": [
+       0,
+       0.0,
+       0
+      ],
+      "2.66": [
+       0,
+       0.0,
+       0
+      ],
+      "2.68": [
+       0,
+       0.0,
+       0
+      ],
+      "2.70": [
+       0,
+       0.0,
+       0
+      ],
+      "2.72": [
+       0,
+       0.0,
+       0
+      ],
+      "2.74": [
+       0,
+       0.0,
+       0
+      ],
+      "2.76": [
+       0,
+       0.0,
+       0
+      ],
+      "2.78": [
+       0,
+       0.0,
+       0
+      ],
+      "2.80": [
+       0,
+       0.0,
+       0
+      ],
+      "2.82": [
+       0,
+       0.0,
+       0
+      ],
+      "2.84": [
+       0,
+       0.0,
+       0
+      ],
+      "2.86": [
+       0,
+       0.0,
+       0
+      ],
+      "2.88": [
+       0,
+       0.0,
+       0
+      ],
+      "2.90": [
+       0,
+       0.0,
+       0
+      ],
+      "2.92": [
+       0,
+       0.0,
+       0
+      ],
+      "2.94": [
+       0,
+       0.0,
+       0
+      ]
+     }
+    },
+    "fist_r": {
+     "rotation": {
+      "0.00": [
+       0.0,
+       0,
+       0
+      ],
+      "0.02": [
+       0.0,
+       0,
+       0
+      ],
+      "0.04": [
+       0.0,
+       0,
+       0
+      ],
+      "0.06": [
+       0.0,
+       0,
+       0
+      ],
+      "0.08": [
+       0.0,
+       0,
+       0
+      ],
+      "0.10": [
+       0.0,
+       0,
+       0
+      ],
+      "0.12": [
+       0.0,
+       0,
+       0
+      ],
+      "0.14": [
+       0.0,
+       0,
+       0
+      ],
+      "0.16": [
+       0.0,
+       0,
+       0
+      ],
+      "0.18": [
+       0.0,
+       0,
+       0
+      ],
+      "0.20": [
+       0.0,
+       0,
+       0
+      ],
+      "0.22": [
+       0.0,
+       0,
+       0
+      ],
+      "0.24": [
+       0.0,
+       0,
+       0
+      ],
+      "0.26": [
+       0.0,
+       0,
+       0
+      ],
+      "0.28": [
+       0.0,
+       0,
+       0
+      ],
+      "0.30": [
+       0.923,
+       0,
+       0
+      ],
+      "0.32": [
+       8.331,
+       0,
+       0
+      ],
+      "0.34": [
+       23.234,
+       0,
+       0
+      ],
+      "0.36": [
+       45.72,
+       0,
+       0
+      ],
+      "0.38": [
+       75.838,
+       0,
+       0
+      ],
+      "0.40": [
+       113.545,
+       0,
+       0
+      ],
+      "0.42": [
+       158.674,
+       0,
+       0
+      ],
+      "0.44": [
+       158.634,
+       0,
+       0
+      ],
+      "0.46": [
+       158.5,
+       0,
+       0
+      ],
+      "0.48": [
+       158.271,
+       0,
+       0
+      ],
+      "0.50": [
+       157.942,
+       0,
+       0
+      ],
+      "0.52": [
+       157.508,
+       0,
+       0
+      ],
+      "0.54": [
+       156.962,
+       0,
+       0
+      ],
+      "0.56": [
+       156.29,
+       0,
+       0
+      ],
+      "0.58": [
+       155.345,
+       0,
+       0
+      ],
+      "0.60": [
+       154.128,
+       0,
+       0
+      ],
+      "0.62": [
+       152.758,
+       0,
+       0
+      ],
+      "0.64": [
+       151.398,
+       0,
+       0
+      ],
+      "0.66": [
+       150.266,
+       0,
+       0
+      ],
+      "0.68": [
+       149.629,
+       0,
+       0
+      ],
+      "0.70": [
+       149.672,
+       0,
+       0
+      ],
+      "0.72": [
+       150.241,
+       0,
+       0
+      ],
+      "0.74": [
+       151.184,
+       0,
+       0
+      ],
+      "0.76": [
+       152.344,
+       0,
+       0
+      ],
+      "0.78": [
+       153.573,
+       0,
+       0
+      ],
+      "0.80": [
+       154.745,
+       0,
+       0
+      ],
+      "0.82": [
+       155.752,
+       0,
+       0
+      ],
+      "0.84": [
+       156.504,
+       0,
+       0
+      ],
+      "0.86": [
+       157.353,
+       0,
+       0
+      ],
+      "0.88": [
+       158.32,
+       0,
+       0
+      ],
+      "0.90": [
+       159.201,
+       0,
+       0
+      ],
+      "0.92": [
+       159.832,
+       0,
+       0
+      ],
+      "0.94": [
+       160.069,
+       0,
+       0
+      ],
+      "0.96": [
+       159.747,
+       0,
+       0
+      ],
+      "0.98": [
+       159.229,
+       0,
+       0
+      ],
+      "1.00": [
+       158.333,
+       0,
+       0
+      ],
+      "1.02": [
+       157.022,
+       0,
+       0
+      ],
+      "1.04": [
+       155.297,
+       0,
+       0
+      ],
+      "1.06": [
+       153.16,
+       0,
+       0
+      ],
+      "1.08": [
+       150.627,
+       0,
+       0
+      ],
+      "1.10": [
+       147.745,
+       0,
+       0
+      ],
+      "1.12": [
+       144.608,
+       0,
+       0
+      ],
+      "1.14": [
+       141.376,
+       0,
+       0
+      ],
+      "1.16": [
+       138.28,
+       0,
+       0
+      ],
+      "1.18": [
+       135.624,
+       0,
+       0
+      ],
+      "1.20": [
+       133.752,
+       0,
+       0
+      ],
+      "1.22": [
+       131.117,
+       0,
+       0
+      ],
+      "1.24": [
+       131.558,
+       0,
+       0
+      ],
+      "1.26": [
+       133.723,
+       0,
+       0
+      ],
+      "1.28": [
+       136.11,
+       0,
+       0
+      ],
+      "1.30": [
+       138.129,
+       0,
+       0
+      ],
+      "1.32": [
+       140.436,
+       0,
+       0
+      ],
+      "1.34": [
+       142.804,
+       0,
+       0
+      ],
+      "1.36": [
+       145.041,
+       0,
+       0
+      ],
+      "1.38": [
+       147.002,
+       0,
+       0
+      ],
+      "1.40": [
+       148.576,
+       0,
+       0
+      ],
+      "1.42": [
+       149.679,
+       0,
+       0
+      ],
+      "1.44": [
+       151.22,
+       0,
+       0
+      ],
+      "1.46": [
+       152.442,
+       0,
+       0
+      ],
+      "1.48": [
+       153.058,
+       0,
+       0
+      ],
+      "1.50": [
+       152.784,
+       0,
+       0
+      ],
+      "1.52": [
+       151.213,
+       0,
+       0
+      ],
+      "1.54": [
+       150.105,
+       0,
+       0
+      ],
+      "1.56": [
+       148.513,
+       0,
+       0
+      ],
+      "1.58": [
+       146.417,
+       0,
+       0
+      ],
+      "1.60": [
+       143.786,
+       0,
+       0
+      ],
+      "1.62": [
+       140.592,
+       0,
+       0
+      ],
+      "1.64": [
+       136.818,
+       0,
+       0
+      ],
+      "1.66": [
+       132.477,
+       0,
+       0
+      ],
+      "1.68": [
+       127.628,
+       0,
+       0
+      ],
+      "1.70": [
+       122.402,
+       0,
+       0
+      ],
+      "1.72": [
+       116.999,
+       0,
+       0
+      ],
+      "1.74": [
+       111.681,
+       0,
+       0
+      ],
+      "1.76": [
+       106.741,
+       0,
+       0
+      ],
+      "1.78": [
+       102.461,
+       0,
+       0
+      ],
+      "1.80": [
+       99.092,
+       0,
+       0
+      ],
+      "1.82": [
+       92.168,
+       0,
+       0
+      ],
+      "1.84": [
+       94.079,
+       0,
+       0
+      ],
+      "1.86": [
+       97.892,
+       0,
+       0
+      ],
+      "1.88": [
+       100.439,
+       0,
+       0
+      ],
+      "1.90": [
+       104.163,
+       0,
+       0
+      ],
+      "1.92": [
+       108.029,
+       0,
+       0
+      ],
+      "1.94": [
+       110.853,
+       0,
+       0
+      ],
+      "1.96": [
+       111.531,
+       0,
+       0
+      ],
+      "1.98": [
+       113.358,
+       0,
+       0
+      ],
+      "2.00": [
+       113.4,
+       0,
+       0
+      ],
+      "2.02": [
+       106.24,
+       0,
+       0
+      ],
+      "2.04": [
+       102.67,
+       0,
+       0
+      ],
+      "2.06": [
+       98.488,
+       0,
+       0
+      ],
+      "2.08": [
+       93.882,
+       0,
+       0
+      ],
+      "2.10": [
+       89.064,
+       0,
+       0
+      ],
+      "2.12": [
+       84.243,
+       0,
+       0
+      ],
+      "2.14": [
+       79.602,
+       0,
+       0
+      ],
+      "2.16": [
+       75.276,
+       0,
+       0
+      ],
+      "2.18": [
+       71.35,
+       0,
+       0
+      ],
+      "2.20": [
+       67.858,
+       0,
+       0
+      ],
+      "2.22": [
+       64.072,
+       0,
+       0
+      ],
+      "2.24": [
+       59.482,
+       0,
+       0
+      ],
+      "2.26": [
+       54.356,
+       0,
+       0
+      ],
+      "2.28": [
+       48.894,
+       0,
+       0
+      ],
+      "2.30": [
+       43.252,
+       0,
+       0
+      ],
+      "2.32": [
+       37.559,
+       0,
+       0
+      ],
+      "2.34": [
+       31.922,
+       0,
+       0
+      ],
+      "2.36": [
+       26.443,
+       0,
+       0
+      ],
+      "2.38": [
+       21.216,
+       0,
+       0
+      ],
+      "2.40": [
+       15.975,
+       0,
+       0
+      ],
+      "2.42": [
+       11.504,
+       0,
+       0
+      ],
+      "2.44": [
+       7.722,
+       0,
+       0
+      ],
+      "2.46": [
+       4.597,
+       0,
+       0
+      ],
+      "2.48": [
+       2.157,
+       0,
+       0
+      ],
+      "2.50": [
+       0.564,
+       0,
+       0
+      ],
+      "2.52": [
+       0.0,
+       0,
+       0
+      ],
+      "2.54": [
+       0.0,
+       0,
+       0
+      ],
+      "2.56": [
+       0.0,
+       0,
+       0
+      ],
+      "2.58": [
+       0.0,
+       0,
+       0
+      ],
+      "2.60": [
+       0.0,
+       0,
+       0
+      ],
+      "2.62": [
+       0.0,
+       0,
+       0
+      ],
+      "2.64": [
+       0.0,
+       0,
+       0
+      ],
+      "2.66": [
+       0.0,
+       0,
+       0
+      ],
+      "2.68": [
+       0.0,
+       0,
+       0
+      ],
+      "2.70": [
+       0.0,
+       0,
+       0
+      ],
+      "2.72": [
+       0.0,
+       0,
+       0
+      ],
+      "2.74": [
+       0.0,
+       0,
+       0
+      ],
+      "2.76": [
+       0.0,
+       0,
+       0
+      ],
+      "2.78": [
+       0.0,
+       0,
+       0
+      ],
+      "2.80": [
+       0.0,
+       0,
+       0
+      ],
+      "2.82": [
+       0.0,
+       0,
+       0
+      ],
+      "2.84": [
+       0.0,
+       0,
+       0
+      ],
+      "2.86": [
+       0.0,
+       0,
+       0
+      ],
+      "2.88": [
+       0.0,
+       0,
+       0
+      ],
+      "2.90": [
+       0.0,
+       0,
+       0
+      ],
+      "2.92": [
+       0.0,
+       0,
+       0
+      ],
+      "2.94": [
+       0.0,
+       0,
+       0
+      ]
+     },
+     "position": {
+      "0.00": [
+       0,
+       0.0,
+       0
+      ],
+      "0.02": [
+       0,
+       0.0,
+       0
+      ],
+      "0.04": [
+       0,
+       0.0,
+       0
+      ],
+      "0.06": [
+       0,
+       0.0,
+       0
+      ],
+      "0.08": [
+       0,
+       0.0,
+       0
+      ],
+      "0.10": [
+       0,
+       0.0,
+       0
+      ],
+      "0.12": [
+       0,
+       0.0,
+       0
+      ],
+      "0.14": [
+       0,
+       0.0,
+       0
+      ],
+      "0.16": [
+       0,
+       0.0,
+       0
+      ],
+      "0.18": [
+       0,
+       0.0,
+       0
+      ],
+      "0.20": [
+       0,
+       0.0,
+       0
+      ],
+      "0.22": [
+       0,
+       0.0,
+       0
+      ],
+      "0.24": [
+       0,
+       0.0,
+       0
+      ],
+      "0.26": [
+       0,
+       0.0,
+       0
+      ],
+      "0.28": [
+       0,
+       0.0,
+       0
+      ],
+      "0.30": [
+       0,
+       -0.122,
+       0
+      ],
+      "0.32": [
+       0,
+       -1.101,
+       0
+      ],
+      "0.34": [
+       0,
+       -3.093,
+       0
+      ],
+      "0.36": [
+       0,
+       -6.142,
+       0
+      ],
+      "0.38": [
+       0,
+       -10.278,
+       0
+      ],
+      "0.40": [
+       0,
+       -15.474,
+       0
+      ],
+      "0.42": [
+       0,
+       -21.611,
+       0
+      ],
+      "0.44": [
+       0,
+       -21.612,
+       0
+      ],
+      "0.46": [
+       0,
+       -21.584,
+       0
+      ],
+      "0.48": [
+       0,
+       -21.506,
+       0
+      ],
+      "0.50": [
+       0,
+       -21.362,
+       0
+      ],
+      "0.52": [
+       0,
+       -21.132,
+       0
+      ],
+      "0.54": [
+       0,
+       -20.798,
+       0
+      ],
+      "0.56": [
+       0,
+       -20.342,
+       0
+      ],
+      "0.58": [
+       0,
+       -19.602,
+       0
+      ],
+      "0.60": [
+       0,
+       -18.622,
+       0
+      ],
+      "0.62": [
+       0,
+       -17.556,
+       0
+      ],
+      "0.64": [
+       0,
+       -16.555,
+       0
+      ],
+      "0.66": [
+       0,
+       -15.76,
+       0
+      ],
+      "0.68": [
+       0,
+       -15.306,
+       0
+      ],
+      "0.70": [
+       0,
+       -15.213,
+       0
+      ],
+      "0.72": [
+       0,
+       -15.358,
+       0
+      ],
+      "0.74": [
+       0,
+       -15.692,
+       0
+      ],
+      "0.76": [
+       0,
+       -16.162,
+       0
+      ],
+      "0.78": [
+       0,
+       -16.713,
+       0
+      ],
+      "0.80": [
+       0,
+       -17.281,
+       0
+      ],
+      "0.82": [
+       0,
+       -17.797,
+       0
+      ],
+      "0.84": [
+       0,
+       -18.186,
+       0
+      ],
+      "0.86": [
+       0,
+       -18.706,
+       0
+      ],
+      "0.88": [
+       0,
+       -19.391,
+       0
+      ],
+      "0.90": [
+       0,
+       -20.051,
+       0
+      ],
+      "0.92": [
+       0,
+       -20.489,
+       0
+      ],
+      "0.94": [
+       0,
+       -20.502,
+       0
+      ],
+      "0.96": [
+       0,
+       -19.89,
+       0
+      ],
+      "0.98": [
+       0,
+       -19.242,
+       0
+      ],
+      "1.00": [
+       0,
+       -18.31,
+       0
+      ],
+      "1.02": [
+       0,
+       -17.148,
+       0
+      ],
+      "1.04": [
+       0,
+       -15.828,
+       0
+      ],
+      "1.06": [
+       0,
+       -14.425,
+       0
+      ],
+      "1.08": [
+       0,
+       -13.007,
+       0
+      ],
+      "1.10": [
+       0,
+       -11.641,
+       0
+      ],
+      "1.12": [
+       0,
+       -10.383,
+       0
+      ],
+      "1.14": [
+       0,
+       -9.278,
+       0
+      ],
+      "1.16": [
+       0,
+       -8.357,
+       0
+      ],
+      "1.18": [
+       0,
+       -7.637,
+       0
+      ],
+      "1.20": [
+       0,
+       -7.123,
+       0
+      ],
+      "1.22": [
+       0,
+       -6.363,
+       0
+      ],
+      "1.24": [
+       0,
+       -6.288,
+       0
+      ],
+      "1.26": [
+       0,
+       -6.572,
+       0
+      ],
+      "1.28": [
+       0,
+       -6.909,
+       0
+      ],
+      "1.30": [
+       0,
+       -7.147,
+       0
+      ],
+      "1.32": [
+       0,
+       -7.508,
+       0
+      ],
+      "1.34": [
+       0,
+       -7.961,
+       0
+      ],
+      "1.36": [
+       0,
+       -8.464,
+       0
+      ],
+      "1.38": [
+       0,
+       -8.967,
+       0
+      ],
+      "1.40": [
+       0,
+       -9.411,
+       0
+      ],
+      "1.42": [
+       0,
+       -9.734,
+       0
+      ],
+      "1.44": [
+       0,
+       -10.172,
+       0
+      ],
+      "1.46": [
+       0,
+       -10.579,
+       0
+      ],
+      "1.48": [
+       0,
+       -10.753,
+       0
+      ],
+      "1.50": [
+       0,
+       -10.49,
+       0
+      ],
+      "1.52": [
+       0,
+       -9.605,
+       0
+      ],
+      "1.54": [
+       0,
+       -9.076,
+       0
+      ],
+      "1.56": [
+       0,
+       -8.403,
+       0
+      ],
+      "1.58": [
+       0,
+       -7.625,
+       0
+      ],
+      "1.60": [
+       0,
+       -6.78,
+       0
+      ],
+      "1.62": [
+       0,
+       -5.909,
+       0
+      ],
+      "1.64": [
+       0,
+       -5.053,
+       0
+      ],
+      "1.66": [
+       0,
+       -4.249,
+       0
+      ],
+      "1.68": [
+       0,
+       -3.532,
+       0
+      ],
+      "1.70": [
+       0,
+       -2.927,
+       0
+      ],
+      "1.72": [
+       0,
+       -2.448,
+       0
+      ],
+      "1.74": [
+       0,
+       -2.095,
+       0
+      ],
+      "1.76": [
+       0,
+       -1.851,
+       0
+      ],
+      "1.78": [
+       0,
+       -1.688,
+       0
+      ],
+      "1.80": [
+       0,
+       -1.572,
+       0
+      ],
+      "1.82": [
+       0,
+       -1.3,
+       0
+      ],
+      "1.84": [
+       0,
+       -1.008,
+       0
+      ],
+      "1.86": [
+       0,
+       -0.671,
+       0
+      ],
+      "1.88": [
+       0,
+       -0.309,
+       0
+      ],
+      "1.90": [
+       0,
+       -0.049,
+       0
+      ],
+      "1.92": [
+       0,
+       0.072,
+       0
+      ],
+      "1.94": [
+       0,
+       0.067,
+       0
+      ],
+      "1.96": [
+       0,
+       -0.023,
+       0
+      ],
+      "1.98": [
+       0,
+       -0.235,
+       0
+      ],
+      "2.00": [
+       0,
+       -0.372,
+       0
+      ],
+      "2.02": [
+       0,
+       -0.117,
+       0
+      ],
+      "2.04": [
+       0,
+       -0.171,
+       0
+      ],
+      "2.06": [
+       0,
+       -0.277,
+       0
+      ],
+      "2.08": [
+       0,
+       -0.457,
+       0
+      ],
+      "2.10": [
+       0,
+       -0.724,
+       0
+      ],
+      "2.12": [
+       0,
+       -1.087,
+       0
+      ],
+      "2.14": [
+       0,
+       -1.543,
+       0
+      ],
+      "2.16": [
+       0,
+       -2.082,
+       0
+      ],
+      "2.18": [
+       0,
+       -2.691,
+       0
+      ],
+      "2.20": [
+       0,
+       -3.349,
+       0
+      ],
+      "2.22": [
+       0,
+       -3.993,
+       0
+      ],
+      "2.24": [
+       0,
+       -4.533,
+       0
+      ],
+      "2.26": [
+       0,
+       -4.925,
+       0
+      ],
+      "2.28": [
+       0,
+       -5.137,
+       0
+      ],
+      "2.30": [
+       0,
+       -5.151,
+       0
+      ],
+      "2.32": [
+       0,
+       -4.965,
+       0
+      ],
+      "2.34": [
+       0,
+       -4.596,
+       0
+      ],
+      "2.36": [
+       0,
+       -4.071,
+       0
+      ],
+      "2.38": [
+       0,
+       -3.432,
+       0
+      ],
+      "2.40": [
+       0,
+       -2.764,
+       0
+      ],
+      "2.42": [
+       0,
+       -1.882,
+       0
+      ],
+      "2.44": [
+       0,
+       -1.093,
+       0
+      ],
+      "2.46": [
+       0,
+       -0.539,
+       0
+      ],
+      "2.48": [
+       0,
+       -0.223,
+       0
+      ],
+      "2.50": [
+       0,
+       -0.058,
+       0
+      ],
+      "2.52": [
+       0,
+       0.0,
+       0
+      ],
+      "2.54": [
+       0,
+       0.0,
+       0
+      ],
+      "2.56": [
+       0,
+       0.0,
+       0
+      ],
+      "2.58": [
+       0,
+       0.0,
+       0
+      ],
+      "2.60": [
+       0,
+       0.0,
+       0
+      ],
+      "2.62": [
+       0,
+       0.0,
+       0
+      ],
+      "2.64": [
+       0,
+       0.0,
+       0
+      ],
+      "2.66": [
+       0,
+       0.0,
+       0
+      ],
+      "2.68": [
+       0,
+       0.0,
+       0
+      ],
+      "2.70": [
+       0,
+       0.0,
+       0
+      ],
+      "2.72": [
+       0,
+       0.0,
+       0
+      ],
+      "2.74": [
+       0,
+       0.0,
+       0
+      ],
+      "2.76": [
+       0,
+       0.0,
+       0
+      ],
+      "2.78": [
+       0,
+       0.0,
+       0
+      ],
+      "2.80": [
+       0,
+       0.0,
+       0
+      ],
+      "2.82": [
+       0,
+       0.0,
+       0
+      ],
+      "2.84": [
+       0,
+       0.0,
+       0
+      ],
+      "2.86": [
+       0,
+       0.0,
+       0
+      ],
+      "2.88": [
+       0,
+       0.0,
+       0
+      ],
+      "2.90": [
+       0,
+       0.0,
+       0
+      ],
+      "2.92": [
+       0,
+       0.0,
+       0
+      ],
+      "2.94": [
+       0,
+       0.0,
+       0
+      ]
+     }
+    },
+    "leg_l": {
+     "position": {
+      "0.00": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.02": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.04": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.06": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.08": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.10": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.12": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.14": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.16": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.18": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.20": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.22": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.24": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.26": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.28": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.30": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.32": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.34": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.36": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.38": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.40": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.42": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.44": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.46": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.48": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.50": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.52": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.54": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.56": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.58": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.60": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.62": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.64": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.66": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.68": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.70": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.72": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.74": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.76": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.78": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.80": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.82": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.84": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.86": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.88": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.90": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.92": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.94": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.96": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.98": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.00": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.02": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.04": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.06": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.08": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.10": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.12": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.14": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.16": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.18": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.20": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.22": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.24": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.26": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.28": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.30": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.32": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.34": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.36": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.38": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.40": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.42": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.44": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.46": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.48": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.50": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.52": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.54": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.56": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.58": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.60": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.62": [
+       0,
+       3.074,
+       -0.625
+      ],
+      "1.64": [
+       0,
+       5.73,
+       -1.25
+      ],
+      "1.66": [
+       0,
+       7.877,
+       -1.875
+      ],
+      "1.68": [
+       0,
+       9.464,
+       -2.5
+      ],
+      "1.70": [
+       0,
+       10.492,
+       -3.125
+      ],
+      "1.72": [
+       0,
+       11.017,
+       -3.75
+      ],
+      "1.74": [
+       0,
+       11.143,
+       -4.375
+      ],
+      "1.76": [
+       0,
+       11.017,
+       -5.0
+      ],
+      "1.78": [
+       0,
+       10.162,
+       -5.0
+      ],
+      "1.80": [
+       0,
+       9.5,
+       -5.0
+      ],
+      "1.82": [
+       0,
+       8.167,
+       -5.0
+      ],
+      "1.84": [
+       0,
+       8.444,
+       -5.0
+      ],
+      "1.86": [
+       0,
+       9.0,
+       -5.0
+      ],
+      "1.88": [
+       0,
+       9.278,
+       -5.0
+      ],
+      "1.90": [
+       0,
+       9.735,
+       -5.0
+      ],
+      "1.92": [
+       0,
+       10.253,
+       -5.0
+      ],
+      "1.94": [
+       0,
+       10.714,
+       -5.0
+      ],
+      "1.96": [
+       0,
+       11.0,
+       -5.0
+      ],
+      "1.98": [
+       0,
+       11.456,
+       -5.0
+      ],
+      "2.00": [
+       0,
+       11.644,
+       -5.0
+      ],
+      "2.02": [
+       0,
+       10.6,
+       -5.0
+      ],
+      "2.04": [
+       0,
+       10.218,
+       -5.0
+      ],
+      "2.06": [
+       0,
+       9.741,
+       -5.0
+      ],
+      "2.08": [
+       0,
+       9.182,
+       -5.0
+      ],
+      "2.10": [
+       0,
+       8.552,
+       -5.0
+      ],
+      "2.12": [
+       0,
+       7.864,
+       -5.0
+      ],
+      "2.14": [
+       0,
+       7.13,
+       -5.0
+      ],
+      "2.16": [
+       0,
+       6.361,
+       -5.0
+      ],
+      "2.18": [
+       0,
+       5.57,
+       -5.0
+      ],
+      "2.20": [
+       0,
+       4.769,
+       -5.0
+      ],
+      "2.22": [
+       0,
+       3.97,
+       -5.0
+      ],
+      "2.24": [
+       0,
+       3.185,
+       -5.0
+      ],
+      "2.26": [
+       0,
+       2.426,
+       -5.0
+      ],
+      "2.28": [
+       0,
+       1.705,
+       -5.0
+      ],
+      "2.30": [
+       0,
+       1.035,
+       -5.0
+      ],
+      "2.32": [
+       0,
+       0.428,
+       -5.0
+      ],
+      "2.34": [
+       0,
+       -0.106,
+       -5.0
+      ],
+      "2.36": [
+       0,
+       -0.552,
+       -5.0
+      ],
+      "2.38": [
+       0,
+       -0.9,
+       -5.0
+      ],
+      "2.40": [
+       0,
+       -1.499,
+       -4.286
+      ],
+      "2.42": [
+       0,
+       -1.39,
+       -3.571
+      ],
+      "2.44": [
+       0,
+       -0.89,
+       -2.857
+      ],
+      "2.46": [
+       0,
+       -0.321,
+       -2.143
+      ],
+      "2.48": [
+       0,
+       0.0,
+       -1.429
+      ],
+      "2.50": [
+       0,
+       0.0,
+       -0.714
+      ],
+      "2.52": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "2.54": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "2.56": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "2.58": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "2.60": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "2.62": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "2.64": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "2.66": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "2.68": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "2.70": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "2.72": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "2.74": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "2.76": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "2.78": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "2.80": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "2.82": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "2.84": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "2.86": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "2.88": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "2.90": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "2.92": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "2.94": [
+       0,
+       0.0,
+       -0.0
+      ]
+     }
+    },
+    "leg_r": {
+     "position": {
+      "0.00": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.02": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.04": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.06": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.08": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.10": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.12": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.14": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.16": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.18": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.20": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.22": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.24": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.26": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.28": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.30": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.32": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.34": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.36": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.38": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.40": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.42": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.44": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.46": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.48": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.50": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.52": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.54": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.56": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.58": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.60": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.62": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.64": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.66": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.68": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.70": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.72": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.74": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.76": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.78": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.80": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.82": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.84": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.86": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.88": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.90": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.92": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.94": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.96": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "0.98": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.00": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.02": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.04": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.06": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.08": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.10": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.12": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.14": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.16": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.18": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.20": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.22": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.24": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.26": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.28": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.30": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.32": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.34": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.36": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.38": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.40": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.42": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.44": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.46": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.48": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.50": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.52": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.54": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.56": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.58": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.60": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.62": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.64": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.66": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.68": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.70": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.72": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.74": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.76": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.78": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.80": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.82": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.84": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.86": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.88": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.90": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.92": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.94": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.96": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "1.98": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "2.00": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "2.02": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "2.04": [
+       0,
+       1.89,
+       -0.125
+      ],
+      "2.06": [
+       0,
+       3.567,
+       -0.25
+      ],
+      "2.08": [
+       0,
+       4.922,
+       -0.375
+      ],
+      "2.10": [
+       0,
+       5.876,
+       -0.5
+      ],
+      "2.12": [
+       0,
+       6.393,
+       -0.625
+      ],
+      "2.14": [
+       0,
+       6.479,
+       -0.75
+      ],
+      "2.16": [
+       0,
+       6.178,
+       -0.875
+      ],
+      "2.18": [
+       0,
+       5.57,
+       -1.0
+      ],
+      "2.20": [
+       0,
+       4.769,
+       -1.0
+      ],
+      "2.22": [
+       0,
+       3.97,
+       -1.0
+      ],
+      "2.24": [
+       0,
+       3.185,
+       -1.0
+      ],
+      "2.26": [
+       0,
+       2.426,
+       -1.0
+      ],
+      "2.28": [
+       0,
+       1.705,
+       -1.0
+      ],
+      "2.30": [
+       0,
+       1.035,
+       -1.0
+      ],
+      "2.32": [
+       0,
+       0.428,
+       -1.0
+      ],
+      "2.34": [
+       0,
+       -0.106,
+       -1.0
+      ],
+      "2.36": [
+       0,
+       -0.552,
+       -1.0
+      ],
+      "2.38": [
+       0,
+       -0.9,
+       -1.0
+      ],
+      "2.40": [
+       0,
+       -1.499,
+       -0.857
+      ],
+      "2.42": [
+       0,
+       -1.39,
+       -0.714
+      ],
+      "2.44": [
+       0,
+       -0.89,
+       -0.571
+      ],
+      "2.46": [
+       0,
+       -0.321,
+       -0.429
+      ],
+      "2.48": [
+       0,
+       0.0,
+       -0.286
+      ],
+      "2.50": [
+       0,
+       0.0,
+       -0.143
+      ],
+      "2.52": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "2.54": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "2.56": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "2.58": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "2.60": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "2.62": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "2.64": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "2.66": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "2.68": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "2.70": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "2.72": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "2.74": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "2.76": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "2.78": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "2.80": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "2.82": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "2.84": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "2.86": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "2.88": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "2.90": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "2.92": [
+       0,
+       0.0,
+       -0.0
+      ],
+      "2.94": [
+       0,
+       0.0,
+       -0.0
+      ]
+     }
+    },
+    "hips": {
+     "position": {
+      "0.00": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "2.42": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "2.51": {
+       "post": [
+        0,
+        -2,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "2.58": {
+       "post": [
+        0,
+        -0.7,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "2.64": {
+       "post": [
+        0,
+        -1.8,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "2.72": {
+       "post": [
+        0,
+        -0.5,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "2.78": {
+       "post": [
+        0,
+        -1.4,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "2.94": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      }
+     }
+    },
+    "head": {
+     "rotation": {
+      "0.00": {
+       "post": [
+        20,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.84": {
+       "post": [
+        16,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.02": {
+       "post": [
+        10,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.20": {
+       "post": [
+        -20,
+        6,
+        8
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.42": {
+       "post": [
+        12,
+        0,
+        4
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.52": {
+       "post": [
+        12,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.80": {
+       "post": [
+        -26,
+        -6,
+        -8
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.96": {
+       "post": [
+        2,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "2.35": {
+       "post": [
+        -14,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "2.52": {
+       "post": [
+        14,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "2.70": {
+       "post": [
+        4,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "2.94": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      }
+     }
+    },
+    "jaw": {
+     "rotation": {
+      "0.00": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.00": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.18": {
+       "post": [
+        20,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.30": {
+       "post": [
+        22,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.44": {
+       "post": [
+        3,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.55": {
+       "post": [
+        3,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.80": {
+       "post": [
+        28,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.96": {
+       "post": [
+        6,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "2.35": {
+       "post": [
+        20,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "2.52": {
+       "post": [
+        4,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "2.64": {
+       "post": [
+        12,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "2.94": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      }
+     }
+    },
+    "brow": {
+     "position": {
+      "0.00": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.20": {
+       "post": [
+        0,
+        -0.6,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.44": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.76": {
+       "post": [
+        0,
+        -0.7,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "2.15": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "2.94": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      }
+     }
+    },
+    "eyes": {
+     "scale": {
+      "0.00": {
+       "post": [
+        1,
+        0.05,
+        1
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.98": {
+       "post": [
+        1,
+        0.05,
+        1
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.10": {
+       "post": [
+        1,
+        1.25,
+        1
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.20": {
+       "post": [
+        1,
+        1,
+        1
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "2.94": {
+       "post": [
+        1,
+        1,
+        1
+       ],
+       "lerp_mode": "catmullrom"
+      }
+     }
+    },
+    "rune": {
+     "scale": {
+      "0.00": {
+       "post": [
+        0.3,
+        0.3,
+        0.3
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.00": {
+       "post": [
+        0.4,
+        0.4,
+        0.4
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.22": {
+       "post": [
+        1.35,
+        1.35,
+        1.35
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.45": {
+       "post": [
+        0.7,
+        0.7,
+        0.7
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.80": {
+       "post": [
+        1.45,
+        1.45,
+        1.45
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.98": {
+       "post": [
+        0.8,
+        0.8,
+        0.8
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "2.50": {
+       "post": [
+        1.6,
+        1.6,
+        1.6
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "2.94": {
+       "post": [
+        1,
+        1,
+        1
+       ],
+       "lerp_mode": "catmullrom"
+      }
+     }
+    },
+    "shoulder_l": {
+     "rotation": {
+      "0.00": {
+       "post": [
+        0,
+        0,
+        -150
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.93": {
+       "post": [
+        0,
+        0,
+        -150
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "2.49": {
+       "post": [
+        0,
+        0,
+        -10
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "2.60": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "2.94": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      }
+     },
+     "position": {
+      "0.00": {
+       "post": [
+        7,
+        -30,
+        -3
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.94": {
+       "post": [
+        7,
+        -30,
+        -3
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "2.40": {
+       "post": [
+        4.5,
+        12,
+        -1
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "2.49": {
+       "post": [
+        3,
+        12.6,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "2.60": {
+       "post": [
+        0,
+        -1.6,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "2.70": {
+       "post": [
+        0,
+        1.1,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "2.79": {
+       "post": [
+        0,
+        -0.3,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "3.14": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      }
+     }
+    },
+    "shoulder_r": {
+     "rotation": {
+      "0.00": {
+       "post": [
+        0,
+        0,
+        165
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "2.10": {
+       "post": [
+        0,
+        0,
+        165
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "2.63": {
+       "post": [
+        0,
+        0,
+        10
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "2.74": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "2.94": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      }
+     },
+     "position": {
+      "0.00": {
+       "post": [
+        -7,
+        -30,
+        -3
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "2.12": {
+       "post": [
+        -7,
+        -30,
+        -3
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "2.54": {
+       "post": [
+        -4.5,
+        12,
+        -1
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "2.63": {
+       "post": [
+        -3,
+        12.6,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "2.74": {
+       "post": [
+        0,
+        -1.6,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "2.84": {
+       "post": [
+        0,
+        1.1,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "2.93": {
+       "post": [
+        0,
+        -0.3,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "3.14": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      }
+     }
+    },
+    "fern": {
+     "rotation": {
+      "0.00": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.20": {
+       "post": [
+        20,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.44": {
+       "post": [
+        -12,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.76": {
+       "post": [
+        24,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "2.38": {
+       "post": [
+        12,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "2.52": {
+       "post": [
+        -24,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "2.70": {
+       "post": [
+        10,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "2.94": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      }
+     }
+    },
+    "stone_a": {
+     "position": {
+      "0.00": {
+       "post": [
+        0,
+        -14,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "2.40": {
+       "post": [
+        0,
+        -14,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "2.54": {
+       "post": [
+        0,
+        1.8,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "2.64": {
+       "post": [
+        0,
+        -0.4,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "3.14": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      }
+     }
+    },
+    "stone_b": {
+     "position": {
+      "0.00": {
+       "post": [
+        0,
+        -14,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "2.46": {
+       "post": [
+        0,
+        -14,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "2.60": {
+       "post": [
+        0,
+        1.8,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "2.70": {
+       "post": [
+        0,
+        -0.4,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "3.14": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      }
+     }
+    },
+    "stone_c": {
+     "position": {
+      "0.00": {
+       "post": [
+        0,
+        -14,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "2.52": {
+       "post": [
+        0,
+        -14,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "2.66": {
+       "post": [
+        0,
+        1.8,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "2.76": {
+       "post": [
+        0,
+        -0.4,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "3.14": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      }
+     }
+    }
+   },
+   "particle_effects": {
+    "0.14": [
+     {
+      "effect": "dust",
+      "locator": "ground"
+     }
+    ],
+    "0.42": [
+     {
+      "effect": "dust",
+      "locator": "fist_r"
+     }
+    ],
+    "0.58": [
+     {
+      "effect": "dust",
+      "locator": "ground"
+     }
+    ],
+    "0.84": [
+     {
+      "effect": "dust",
+      "locator": "fist_l"
+     }
+    ],
+    "1.10": [
+     {
+      "effect": "dust",
+      "locator": "ground"
+     }
+    ],
+    "1.62": [
+     {
+      "effect": "dust",
+      "locator": "ground"
+     }
+    ],
+    "2.48": [
+     {
+      "effect": "dust",
+      "locator": "ground"
+     },
+     {
+      "effect": "dust",
+      "locator": "slam"
+     },
+     {
+      "effect": "embers",
+      "locator": "ground"
+     }
+    ]
+   }
+  },
+  "animation.mcrpg.stone_golem.hurt": {
+   "loop": true,
+   "bones": {
+    "torso": {
+     "rotation": [
+      -7,
+      5,
+      4
+     ],
+     "position": [
+      0,
+      0,
+      1
+     ]
+    },
+    "head": {
+     "rotation": [
+      -10,
+      12,
+      8
+     ]
+    },
+    "jaw": {
+     "rotation": [
+      14,
+      0,
+      0
+     ]
+    },
+    "arm_l": {
+     "rotation": [
+      8,
+      0,
+      -8
+     ]
+    },
+    "arm_r": {
+     "rotation": [
+      -8,
+      0,
+      10
+     ]
+    },
+    "shoulder_l": {
+     "position": [
+      1.4,
+      1.8,
+      0
+     ]
+    },
+    "shoulder_r": {
+     "position": [
+      -1.6,
+      1.4,
+      0
+     ]
+    },
+    "stone_b": {
+     "rotation": [
+      0,
+      0,
+      -9
+     ]
+    },
+    "stone_c": {
+     "rotation": [
+      0,
+      0,
+      9
+     ]
+    },
+    "rune": {
+     "scale": 0.75
+    }
+   }
+  },
+  "animation.mcrpg.stone_golem.die": {
+   "loop": true,
+   "bones": {
+    "torso": {
+     "rotation": [
+      16,
+      0,
+      5
+     ]
+    },
+    "head": {
+     "rotation": [
+      24,
+      0,
+      8
+     ]
+    },
+    "jaw": {
+     "rotation": [
+      14,
+      0,
+      0
+     ]
+    },
+    "brow": {
+     "position": [
+      0,
+      -0.8,
+      0
+     ]
+    },
+    "arm_l": {
+     "rotation": [
+      -22,
+      0,
+      8
+     ]
+    },
+    "arm_r": {
+     "rotation": [
+      -14,
+      0,
+      -8
+     ]
+    },
+    "fist_l": {
+     "position": [
+      0,
+      -2.6,
+      0
+     ],
+     "rotation": [
+      10,
+      14,
+      0
+     ]
+    },
+    "fist_r": {
+     "position": [
+      0,
+      -2.2,
+      0
+     ],
+     "rotation": [
+      6,
+      -16,
+      0
+     ]
+    },
+    "eyes": {
+     "scale": [
+      1,
+      0.02,
+      1
+     ]
+    },
+    "rune": {
+     "scale": 0.15,
+     "position": [
+      0,
+      -3,
+      0
+     ]
+    },
+    "shoulder_l": {
+     "position": [
+      2.4,
+      -3,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      26
+     ]
+    },
+    "shoulder_r": {
+     "position": [
+      -2.4,
+      -3,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      -26
+     ]
+    },
+    "stone_a": {
+     "rotation": [
+      -14,
+      0,
+      0
+     ]
+    },
+    "stone_b": {
+     "rotation": [
+      -10,
+      0,
+      -24
+     ]
+    },
+    "stone_c": {
+     "rotation": [
+      -10,
+      0,
+      24
+     ]
+    }
+   }
+  }
+ }
+}
