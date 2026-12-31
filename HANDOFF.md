@@ -1,0 +1,117 @@
+# Runebound: start here
+
+This is the one page to read before you change anything, for any AI or person. You need nothing but this repo.
+
+**Version in this repo: 0.70.0** (last release, December 30, 2026). Page checked against the repo on December 31, 2026.
+
+> **Keep this page true.** Whoever changes Runebound updates this page **in the same commit** as the work: the version above, "Right now", and any rule that changed. Rewrite the lines, don't add a history: history goes in `docs/notes/<version>.md`. `sh tools/runall.sh` fails when the version above isn't the one in the manifest, but only you can keep the rest right.
+
+## What it is
+
+CometGames: Runebound is a class RPG add-on for Minecraft Bedrock: a behavior pack and a resource pack, plain JavaScript, namespace `mcrpg`. It belongs to John, who decides everything and is the one who tries it in the game.
+
+- **Ten classes**, each with its own bar and weapon: Mage, Fighter, Vanguard, Barbarian, Ranger, Rogue, Cleric, Bard, Summoner, Necromancer. What each does, in player words: `behavior_pack/scripts/engine/class_guide.js`.
+- **319 scrolls** hold skills. You put them on weapons and armor at the Arcane Table. Four kinds: Active (a button), Strike (every few hits), Guard (armor), Hybrid (button or armor).
+- **60 runes** change a skill, **41 seals** add a power to gear, **15 trinkets** have charges and are found in chests.
+- **Levels** stop at 10, 20, 30, 40 and 50 until you beat a boss for its sigil (`engine/levels.js`).
+- Also: summons, a tameable hawk, the mini boss Old Strawjack, side skills, 49 meals with crops and a Butcher Table, a Grimoire (the in-game book).
+- **Needs Minecraft 26.70**, @minecraft/server 2.5.0 and server-ui 2.0.0. No beta APIs.
+
+## Right now (December 31, 2026)
+
+Main holds release 0.70.0 **plus** new flying, landing and walking for the seven flyers (`docs/notes/0.71.0.md`). That part isn't in a release yet.
+
+| Work in progress | Where | State |
+| --- | --- | --- |
+| **Next release** | A work folder outside GitHub. **You can't see it, so don't build these again:** taunt turns monsters round, a summon costs the mana it locks, Refined Amethyst (rechargeable fuel), 20 RunePunk particles | Tests pass. John plays a taunt test first, then it's zipped and pushed |
+| **Rune Plane and Rune Airship** | Branch `claude/exciting-johnson-he9pln`. Read `docs/notes/rune-ships.md` there | John likes the look. He has the third test build and hasn't said if they fly now. He wants another AI to fix the plane's legs in flight ("ill have another ai fix it later"): the front shins cut into the middle hips (`TUCK` in `tools/ships/legs.py`) |
+| **New 3D models for what scrolls cast** | Outside GitHub | Drafts of 13. John picks a look for Arcane Bolt first |
+| **Lute in place of the Guitar** | Outside GitHub | Approved, not in the add-on. The item id stays `mcrpg:guitar` |
+
+- **The next release needs a number above 0.71.2.** The ships' test builds used 0.71.0 to 0.71.2, and Minecraft keeps an older pack when the number doesn't go up. The notes for it are still called 0.71.0: rename them with the release.
+- **Most things since 0.27.0 were never confirmed in Minecraft.** What John did see: `docs/ps5-test-dec30.md`. What he still has to try: "Built, to try in game" in `BACKLOG.md`.
+- When you merge the ships branch, its changes to `docs/HANDOFF.md` belong in this page. That file is gone.
+- Other branches: `audit2-fixes`, `mine-and-log-fixes`, `smooth-wings` and `claude/brave-ritchie-xjceew` are fully in main. `flying-review` is an old draft, not to merge. Delete none without John's yes.
+
+## John's rules
+
+They come from what he said, and the quotes are his exact words. They stand until he changes them.
+
+1. **He decides what gets built.** An idea or a question from him isn't an order: answer, offer, wait for his yes. The row in `BACKLOG.md` says what's decided.
+2. **Pictures before a zip.** "dont rebuilt the whole addon until I approve": for anything you can see (models, icons, screens, animations), send renders or a GIF first. Shape first, then texture, then details. When he's lukewarm, show three or four clearly different versions, not small changes.
+3. **Zips:** "just give me a zip with the bp and rp directly inside it". A `.zip` with `behavior_pack/` and `resource_pack/` at the top, never `.mcaddon`.
+4. **His own art is never changed by a script.** Whatever he drew stays as it is unless he asks.
+5. **PS5 on a TV and a phone with touch.** Every screen must work and be readable on both. Say "use", not "right-click", in texts for players.
+6. **No error texts on screen.** "WE NEED TO REMOVE ALL OF THEM": use a sound, a puff or a glowing bar (`engine/refuse.js`).
+7. **Don't limit the player.** Skills go off even with no mob there.
+8. **Crafting screens look like vanilla**, with little text (Kitchen Counter, Scribing Desk). The Arcane Table keeps the Runebound book look.
+9. **Every rune must do something you can see.** Trinkets are found, not crafted. New summons beat a normal zombie with about half their health left, then grow with the enemies.
+10. **Held items** are real 3D models like the scythe and the wands, and not too big in the hand.
+11. **Spells can hit players.** "Party: on/off" in the Grimoire decides it (`engine/party.js`). Real parties come later.
+12. **Bosses after level 50 are his friend's.** Ours are mini bosses, on hold until he brings them up.
+13. **Particles aren't always on:** only near a player and few at a time.
+
+**The style is RunePunk:** a medieval world where a carved, glowing rune does what steam or electricity does elsewhere. Read `docs/plans/runepunk.md` before you draw or design anything new. The word stays out of the add-on's name.
+
+**Talking to him:** short messages in plain words, the result first, one question at a time with your own pick. Never say something works in Minecraft when only the tests passed.
+
+## Where things are
+
+| Path | What |
+| --- | --- |
+| `BACKLOG.md` | The only backlog: what waits on John, what's next, what he still has to try |
+| `behavior_pack/scripts/` | The code. `main.js` starts things, `events/` is what the game tells us, `engine/` is classes, casting, hits, screens and summons, `content/` has one file per scroll, rune and seal, then `food/`, `mobs/`, `skills/` (side skills) |
+| `resource_pack/` | Models, textures, animations, particles, screens (`ui/`) |
+| `docs/README.md` | **Which note to open for what you want to change.** Start there for any task |
+| `docs/notes/` | One file per version: how it works and why. A "> Newer" line at the top says what changed later |
+| `docs/plans/` | Design documents. In `scroll-rework.md`, [John] is decided and [idea] isn't |
+| `tools/` | Tests, checks and build scripts |
+| `test_pack/` | Source of the pack John plays to test one thing at a time, and how to read its results |
+| `art_scripts/` | The scripts that drew the art. Many need files that aren't here |
+
+Not in the repo: old zips, renders, John's original art, Minecraft's own files. Notes were written in a work folder: read `src/` as the root of the repo, and "HANDOFF.md, 0.45.0" or "README.md, 0.45.0" as `docs/notes/0.45.0.md`. "../HANDOFF.md" in a note is this page.
+
+## How to work
+
+1. **Pull first**, and look at the branches. More than one AI works here, and two builds once got the same number.
+2. Take what John asked you for, or a row from `BACKLOG.md` that he said yes to. Today the one open piece is the plane's legs, above. Otherwise ask him which comes next. Don't pick from "Waits on John", "On hold" or "Later", and don't take what "Right now" says somebody else has.
+3. Open the notes that `docs/README.md` names for it, then only the code you need.
+4. Make the change, with a test in `tools/t_*.mjs` when it changes how the game plays.
+5. **Test:** `sh tools/runall.sh` (one to two minutes; Node and Python 3, nothing to install). It prints only what failed, and must end without a FAILED line. One file: `sh tools/run_node.sh t_rb.mjs`. For a change that shouldn't alter play, compare with `tools/replay.sh` (`docs/notes/0.23.1.md`).
+6. **In the same commit:** the work, its note in `docs/notes/<version>.md` (what changed, how it works, what wasn't tried in Minecraft, what to ask John), its line in `docs/README.md`, the row in `BACKLOG.md`, and this page.
+7. Push small commits. Never force-push. Bigger or unapproved work goes on a branch, and "Right now" says so. Can't push? Give John the changed files and the new text for this page.
+
+**Zip, only after his OK:** set `old` in `tools/pack.py` to the version the manifests have now (it's `[0,70,0]`, right for the next one). Then `python3 tools/pack.py <version>` (needs Pillow). It runs every test, sets the version and writes `/tmp/w/Runebound-<version>.zip`. Then set `old` and this page to the new version. Don't commit zips.
+
+The tests play a mock of Minecraft. They catch broken code, not how something looks, feels or loads. Only John can check that, so end each piece of work with the few things he should try.
+
+## Never do this
+
+**Never run these over the packs.** They're older than the files here and would undo later work or John's art. They stay because other scripts use parts of them. Need something from one? Run it into a copy and compare.
+
+- In `tools/`: `make_content.py`, `make_recipes_js.py`, `make_items_phase5.py`, `make_minions.py`, `make_risen.py`, `make_hawk.py`, `make_beasts.py`, `risen_champion.py` (its numbers), `install_armor.py`, `install_origami.py`, `install_john_rp.py`, `john_art.py`, `scythe_attachable.py`, `bigger.py`, `nav015.py`, `new_runes.py`, `skills/install_desk.py`
+- In `art_scripts/`: `strawjack/crow/build.py` (the crow's animations were changed by hand since)
+
+**Never edit these by hand.** Change what makes them, then run it:
+
+| File | Made by |
+| --- | --- |
+| `resource_pack/ui/spellbook_form.json` | `sh build_ui.sh`, from inside `tools/` |
+| `resource_pack/ui/hud_screen.json` | `tools/hud/hud_card.py` |
+| `resource_pack/ui/kitchen.json`, `scribing_desk.json`, `arcane_table.json` | Their own `*_ui.py` in `tools/food`, `tools/skills`, `tools/arcane` |
+| `resource_pack/ui/data_driven_container_screen.json` | Shared by those three. Add lines only with `hook()` in `tools/food/kitchen_ui.py` |
+| `behavior_pack/scripts/content/index.js` | `tools/make_index.py` |
+| `behavior_pack/scripts/engine/hud_icons.js` | `tools/hud/row_art.py` |
+
+**Never commit** passwords, keys, emails or anything private: this repo is public.
+
+## Traps in Bedrock that already cost us time
+
+- A text that our screens compare (form title, button, HUD title, slot name) must **never start with a digit**: on John's PS5 every screen then showed at once (`test_pack/form_fix/`).
+- A crafting recipe without `unlock` is thrown away without a word (0.66.0).
+- Some `ui` conditions load fine and still leave the screen empty in the game (0.67.0, `tools/check_conditions.py`). Also no variable inside a size or offset list (0.27.1).
+- An entity file with a field its `format_version` doesn't know doesn't load, so the mob never spawns (0.48.1).
+- Weapon swings are formulas, never keyframes: keyframed ones looked like 2 frames a second (0.58.0). Keyframes with the wrong shape make a model jump (0.66.0, `tools/check_smooth_keys.py`).
+- An item that doesn't stack fills a whole bundle unless it has `minecraft:storage_weight_modifier` (0.69.0).
+- Scripts can't read or set a mob's target without beta APIs.
+- The Kitchen Counter, Scribing Desk and Arcane Table change `resource_pack/ui/data_driven_container_screen.json`, which Mojang asks creators not to do. Check all three after each Minecraft update.

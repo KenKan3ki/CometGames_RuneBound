@@ -24,3 +24,4 @@ with zipfile.ZipFile(z,'w',zipfile.ZIP_DEFLATED) as Z:
     for f in sorted(D.rglob('*')):
         if f.is_file():Z.write(f,f.relative_to(D))
 Z=zipfile.ZipFile(z);assert Z.testzip() is None;print(z,z.stat().st_size,len(Z.namelist()),{n.split('/')[0] for n in Z.namelist()})
+print('Now update HANDOFF.md and `old` in this file to',v+': runall.sh fails until the page says so')
