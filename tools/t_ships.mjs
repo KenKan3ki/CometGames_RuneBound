@@ -14,24 +14,34 @@ for (const id of SHIPS) {
   const same = ["physics", "is_tamed", "movement.fly", "can_fly", "navigation.fly", "jump.static", "behavior.player_ride_tamed", "body_rotation_always_follows_head"], all = { ...manta.components, ...manta.component_groups["mcrpg:bound"] };
   ok(same.every((k) => c[`minecraft:${k}`] && JSON.stringify(c[`minecraft:${k}`]) === JSON.stringify(all[`minecraft:${k}`])) && c["minecraft:free_camera_controlled"] && c["minecraft:vertical_movement_action"], `${n}: built to be flown like the Sky Manta, which flies on John's PS5`);
   ok(c["minecraft:flying_speed"].value > 0 && c["minecraft:movement"].value > 0 && !JSON.stringify(g).includes("physics"), `${n}: no gravity and its full speed from the start, nothing to switch on`);
-  const v = "minecraft:vertical_movement_action", s = (x) => JSON.stringify([x["minecraft:movement"], x["minecraft:flying_speed"], x[v]]), ev = e.events;
-  ok(s(g["mcrpg:fuelled"]) === s(c) && g["mcrpg:dry"]["minecraft:flying_speed"].value === 0 && g["mcrpg:dry"]["minecraft:movement"].value === 0 && g["mcrpg:dry"][v].vertical_velocity === 0
+  const raft = n === "rune_raft", v = "minecraft:vertical_movement_action", s = (x) => JSON.stringify([x["minecraft:movement"], x["minecraft:flying_speed"], x[v]]), ev = e.events;
+  if (raft) ok(!g["mcrpg:dry"] && !ev["mcrpg:dry"] && !e.description.properties["mcrpg:fuel"], `${n}: burns nothing, and can't run dry`);
+  else ok(s(g["mcrpg:fuelled"]) === s(c) && g["mcrpg:dry"]["minecraft:flying_speed"].value === 0 && g["mcrpg:dry"]["minecraft:movement"].value === 0 && g["mcrpg:dry"][v].vertical_velocity === 0
     && ev["mcrpg:dry"].add.component_groups[0] === "mcrpg:dry" && ev["mcrpg:dry"].remove.component_groups[0] === "mcrpg:fuelled" && ev["mcrpg:fuelled"].add.component_groups[0] === "mcrpg:fuelled" && ev["mcrpg:fuelled"].remove.component_groups[0] === "mcrpg:dry", `${n}: out of fuel it stands still, and gets the same speed back`);
   ok(c["minecraft:rideable"].seat_count === c["minecraft:rideable"].seats.length, `${n}: a place for each of its ${c["minecraft:rideable"].seat_count} seats`);
   const item = read(`${BP}/items/${n}.json`)["minecraft:item"], drops = read(`${BP}/loot_tables/entities/${n}.json`).pools[0].entries[0].name;
   ok(item.components["minecraft:entity_placer"].entity === id && drops === item.description.identifier, `${n}: the item places it, and packing it up gives the item back`);
+  if (!raft) {
   const slot = c["minecraft:equippable"].slots, crystals = ["", "_used", "_empty"].map((x) => `mcrpg:refined_amethyst${x}`), box = c["minecraft:inventory"];
   ok(slot.length === 1 && slot[0].slot === 0 && slot[0].accepted_items.join() === crystals.join() && crystals.every((x) => existsSync(`${BP}/items/${x.split(":")[1]}.json`)) && box.container_type === "horse", `${n}: a slot in the horse's screen, for crystals only`);
   ok(n === "rune_airship" ? box.inventory_size === 16 && c["minecraft:is_chested"] : !box.inventory_size && !c["minecraft:is_chested"], `${n}: ${n === "rune_airship" ? "a chest of 15 behind it, as a donkey's" : "and no chest, as a camel's"}`);
   ok(!c["minecraft:interact"] && c["minecraft:rideable"].crouching_skip_interact && !box.private, `${n}: nothing else answers a crouched press, and everything falls out if it's ever destroyed`);
+  }
   const d = read(`${RP}/entity/${n}.entity.json`)["minecraft:client_entity"].description, bones = read(`${RP}/models/entity/${n}.geo.json`)["minecraft:geometry"][0].bones.map((b) => b.name), moved = Object.keys(read(`${RP}/animations/${n}.animation.json`).animations[d.animations.fly].bones);
-  ok(Object.values(d.textures).every((t) => existsSync(`${RP}/${t}.png`)) && moved.every((b) => bones.includes(b)) && /is_in_ui \? 0\.\d+ : 1/.test(d.scripts.scale), `${n}: its textures are there and every bone that moves exists`);
+  ok(Object.values(d.textures).every((t) => existsSync(`${RP}/${t}.png`)) && moved.every((b) => bones.includes(b)) && (raft ? !JSON.stringify(d).includes("mcrpg:fuel") : /is_in_ui \? 0\.\d+ : 1/.test(d.scripts.scale)), `${n}: its textures are there and every bone that moves exists`);
 }
 
 { // the Rune Sling stands on the ground and steers nothing; what it does is tried in t_hook.mjs
   const e = read(`${BP}/entities/rune_sling.json`)["minecraft:entity"], c = e.components, d = read(`${RP}/entity/rune_sling.entity.json`)["minecraft:client_entity"].description;
   ok(!c["minecraft:can_fly"] && !c["minecraft:free_camera_controlled"] && c["minecraft:rideable"].seats.length === 1 && e.description.properties["mcrpg:throw"] && !JSON.stringify(d).includes("mcrpg:height"), "rune_sling: one seat, stands on the ground, and only asks for what it has");
   ok(Object.values(d.textures).every((t) => existsSync(`${RP}/${t}.png`)) && read(`${BP}/items/rune_sling.json`)["minecraft:item"].components["minecraft:entity_placer"].entity === "mcrpg:rune_sling", "rune_sling: its textures are there and the item places it");
+}
+{ // the Rune Raft: a deck to stand on. Whether that feels solid can only be tried in the game
+  const c = read(`${BP}/entities/rune_raft.json`)["minecraft:entity"].components, box = c["minecraft:collision_box"], all = c["minecraft:interact"].interactions[0].on_interact.filters.all_of;
+  const bones = read(`${RP}/models/entity/rune_raft.geo.json`)["minecraft:geometry"][0].bones, deck = bones.flatMap((b) => b.cubes ?? []).filter((q) => q.size[0] === 32 && q.size[2] === 16);
+  ok(c["minecraft:is_collidable"] && !c["minecraft:pushable_by_entity"] && c["minecraft:rideable"].dismount_mode === "on_top_center", "rune_raft: solid, nobody shoves it by walking on it, and you get off on top");
+  ok(deck.length === 8 && deck.every((q) => Math.abs(q.origin[1] + q.size[1] - box.height * 16) < 0.2) && box.width === 4 && Math.min(...deck.map((q) => q.origin[0])) === -32 && Math.max(...deck.map((q) => q.origin[2] + q.size[2])) === 32, "rune_raft: the solid box is the deck you see");
+  ok(all.some((f) => f.test === "int_property" && f.domain === "mcrpg:height" && f.value === 0), "rune_raft: never packed up from under you in the air");
 }
 const w = newWorld(); await run(1); const p = addPlayer("ann"), q = addPlayer("bob"); w.players = [p, q];
 const ship = { typeId: "mcrpg:rune_airship", getProperty: () => 2, getComponent: () => ({ getRiders: () => [p, q] }) };
@@ -51,6 +61,13 @@ falls = []; tickShips(p); ok(!falls.length, "who isn't aboard is left alone");
   ok(parked.prop === 0 && !parked.down && hover.prop === 0, "on the ground: it stands, with or without somebody aboard");
   ok(left.prop === 2 && left.down < 0 && low.prop === 1 && low.down < 0, "left in the air it sinks, and knows when the ground is close");
   ok(flown.prop === 2 && !flown.down && !hover.down, "with somebody aboard nothing pushes it down");
+}
+{ // an empty raft stays up and turns square to the blocks; with a pilot it turns with him
+  const mk = (yaw, riders = []) => ({ typeId: "mcrpg:rune_raft", location: { x: 0, y: 90, z: 0 }, isOnGround: false, prop: 0, down: 0, yaw, dimension: { getBlockFromRay: () => undefined }, getProperty(k) { if (k !== "mcrpg:height") throw new Error(`the raft has no ${k}`); return this.prop; }, setProperty(_k, v) { this.prop = v; },
+    getComponent: () => ({ getRiders: () => riders }), applyImpulse(v) { this.down += v.y; }, getRotation() { return { x: 0, y: this.yaw }; }, setRotation(r) { this.yaw = r.y; } });
+  const left = [130, -47, 178, 2].map((y) => mk(y)), flown = mk(33, [p]), get = world.getDimension; world.getDimension = (d) => ({ getEntities: () => (d === "overworld" ? [...left, flown] : []) });
+  findShips(); for (let i = 0; i < 12; i++) tickFleet(); world.getDimension = get; findShips();
+  ok(left.every((r) => !r.down && r.prop === 2 && Math.abs(((r.yaw % 90) + 90) % 90) < 0.6) && left[1].yaw === -90, `an empty raft hovers, square to the blocks (${left.map((r) => r.yaw)})`); ok(flown.yaw === 33, "with a pilot nothing turns it");
 }
 const anims = read(`${RP}/animations/rune_plane.animation.json`).animations, pg = read(`${RP}/models/entity/rune_plane.geo.json`)["minecraft:geometry"][0].bones;
 const legsOk = ["f", "m", "h"].every((p) => ["l", "r"].every((q) => { const k = `${p}_${q}`, up = (n) => pg.find((b) => b.name === n)?.parent;

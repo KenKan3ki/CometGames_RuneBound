@@ -1,0 +1,207 @@
+{
+  "format_version": "1.26.30",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "mcrpg:rune_raft",
+      "is_spawnable": false,
+      "is_summonable": true,
+      "properties": {
+        "mcrpg:height": {
+          "type": "int",
+          "range": [
+            0,
+            2
+          ],
+          "default": 0,
+          "client_sync": true
+        }
+      }
+    },
+    "component_groups": {
+      "mcrpg:packed": {
+        "minecraft:instant_despawn": {}
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "inanimate",
+          "rune_ship"
+        ]
+      },
+      "minecraft:health": {
+        "value": 40,
+        "max": 40
+      },
+      "minecraft:collision_box": {
+        "width": 4.0,
+        "height": 0.69
+      },
+      "minecraft:movement": {
+        "value": 0.026
+      },
+      "minecraft:flying_speed": {
+        "value": 0.026
+      },
+      "minecraft:vertical_movement_action": {
+        "vertical_velocity": 0.3
+      },
+      "minecraft:jump.static": {},
+      "minecraft:physics": {
+        "has_gravity": false
+      },
+      "minecraft:pushable_by_block": {},
+      "minecraft:behavior.float": {
+        "priority": 0
+      },
+      "minecraft:fire_immune": {},
+      "minecraft:knockback_resistance": {
+        "value": 1.0
+      },
+      "minecraft:breathable": {
+        "total_supply": 15,
+        "suffocate_time": 0,
+        "breathes_water": true
+      },
+      "minecraft:conditional_bandwidth_optimization": {},
+      "minecraft:loot": {
+        "table": "loot_tables/entities/rune_raft.json"
+      },
+      "minecraft:damage_sensor": {
+        "triggers": [
+          {
+            "cause": "void",
+            "deals_damage": "yes"
+          },
+          {
+            "cause": "all",
+            "deals_damage": "no"
+          }
+        ]
+      },
+      "minecraft:is_tamed": {},
+      "minecraft:movement.fly": {},
+      "minecraft:can_fly": {},
+      "minecraft:navigation.fly": {
+        "can_path_from_air": true,
+        "can_path_over_water": true
+      },
+      "minecraft:rideable": {
+        "seat_count": 5,
+        "controlling_seat": 0,
+        "crouching_skip_interact": true,
+        "family_types": [
+          "player"
+        ],
+        "interact_text": "action.interact.mcrpg_board",
+        "seats": [
+          {
+            "position": [
+              0.0,
+              0.43,
+              1.1875
+            ],
+            "third_person_camera_radius": 10
+          },
+          {
+            "position": [
+              -1.5,
+              0.43,
+              0.0
+            ],
+            "third_person_camera_radius": 10
+          },
+          {
+            "position": [
+              1.5,
+              0.43,
+              0.0
+            ],
+            "third_person_camera_radius": 10
+          },
+          {
+            "position": [
+              -1.25,
+              0.43,
+              -1.375
+            ],
+            "third_person_camera_radius": 10
+          },
+          {
+            "position": [
+              1.25,
+              0.43,
+              -1.375
+            ],
+            "third_person_camera_radius": 10
+          }
+        ],
+        "dismount_mode": "on_top_center"
+      },
+      "minecraft:free_camera_controlled": {
+        "strafe_speed_modifier": 0.8,
+        "backwards_movement_modifier": 0.8
+      },
+      "minecraft:behavior.player_ride_tamed": {
+        "priority": 0
+      },
+      "minecraft:body_rotation_always_follows_head": {},
+      "minecraft:interact": {
+        "interactions": [
+          {
+            "on_interact": {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "player"
+                  },
+                  {
+                    "test": "is_sneaking",
+                    "subject": "other",
+                    "value": true
+                  },
+                  {
+                    "test": "all_slots_empty",
+                    "subject": "other",
+                    "value": "main_hand"
+                  },
+                  {
+                    "test": "rider_count",
+                    "subject": "self",
+                    "operator": "==",
+                    "value": 0
+                  },
+                  {
+                    "test": "int_property",
+                    "subject": "self",
+                    "domain": "mcrpg:height",
+                    "value": 0
+                  }
+                ]
+              },
+              "event": "mcrpg:pack_up",
+              "target": "self"
+            },
+            "spawn_items": {
+              "table": "loot_tables/entities/rune_raft.json"
+            },
+            "interact_text": "action.interact.mcrpg_pack_up",
+            "swing": true
+          }
+        ]
+      },
+      "minecraft:is_collidable": {}
+    },
+    "events": {
+      "mcrpg:pack_up": {
+        "add": {
+          "component_groups": [
+            "mcrpg:packed"
+          ]
+        }
+      }
+    }
+  }
+}

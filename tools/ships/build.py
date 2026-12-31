@@ -1,10 +1,10 @@
-"""python3 tools/ships/build.py: writes every file of the Rune Plane, the Rune Airship and the Rune Sling into the two packs. Safe to run again.
+"""python3 tools/ships/build.py: writes every file of the Rune Plane, the Rune Airship, the Rune Sling and the Rune Raft into the two packs. Safe to run again.
 Shapes and paint: model.py. The soft landing the sinking and the two hints: behavior_pack/scripts/engine/ships.js. How they fly: docs/notes/rune-ships.md. What the sling does: behavior_pack/scripts/engine/sling.js."""
 import json
 from pathlib import Path
 from PIL import Image
 import legs
-from model import COLD, LIT, R, SHIPS, WOKEN, cloth, rgb, shader
+from model import COLD, CUSHIONS, LIT, R, SHIPS, WOKEN, cloth, rgb, shader
 
 ROOT = Path(__file__).resolve().parents[2]; BP, RP = ROOT / "behavior_pack", ROOT / "resource_pack"
 def dump(p, o): p.parent.mkdir(parents=True, exist_ok=True); p.write_text(json.dumps(o, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -18,6 +18,9 @@ KIND = {
         pattern=["WWW", "CHC", "PPP"], key={"W": "minecraft:white_wool", "C": "mcrpg:mana_crystal", "H": "minecraft:chest"}),
     "rune_sling": dict(title="Rune Sling", box=(2.2, 1.6), cam=8, seats=[(0, .28, -1.44)],
         pattern=["LIL", "SCS", "PPP"], key={"L": "minecraft:leather", "I": "minecraft:iron_ingot", "S": "minecraft:cobblestone", "C": "mcrpg:mana_crystal"}),
+    # the box is the deck: 4 by 4 blocks, up to the planks. It is solid, so you can stand on it
+    "rune_raft": dict(title="Rune Raft", speed=.026, up=.3, box=(4.0, .69), strafe=.8, back=.8, cam=10, seats=[(-x / 16, .43, -z / 16) for x, z in CUSHIONS],
+        pattern=["PPP", "SCS", "LLL"], key={"L": {"tag": "minecraft:logs"}, "S": "minecraft:cobblestone", "C": "mcrpg:mana_crystal"}),
 }
 
 def riders(op, n): return {"test": "rider_count", "subject": "self", "operator": op, "value": n}
@@ -59,6 +62,14 @@ def sling_entity(name, k):
     for x in FLIES: del c[f"minecraft:{x}"]
     for x in ("dry", "fuelled"): del m["component_groups"][f"mcrpg:{x}"], m["events"][f"mcrpg:{x}"]
     c["minecraft:physics"] = {}; c["minecraft:type_family"]["family"] = ["inanimate", "rune_sling"]; del c["minecraft:rideable"]["controlling_seat"]; return e
+
+def raft_entity(name, k):
+    """A ship you can stand on. minecraft:is_collidable makes its box solid, as on a boat; Mojang calls that unreliable while the mob moves, so you sit while it flies and stand when it hovers.
+    It gets no shoves from who walks on it, puts you on top when you get off, and is packed up only on the ground, never from under your feet in the air. engine/ships.js keeps an empty one up and turns it square to the blocks, because the box never turns."""
+    e = entity(name, k); m = e["minecraft:entity"]; c = m["components"]; del m["description"]["properties"]["mcrpg:fuel"], c["minecraft:pushable_by_entity"]   # it burns nothing
+    for x in ("dry", "fuelled"): del m["component_groups"][f"mcrpg:{x}"], m["events"][f"mcrpg:{x}"]
+    c["minecraft:is_collidable"] = {}; c["minecraft:rideable"]["dismount_mode"] = "on_top_center"
+    c["minecraft:interact"]["interactions"][0]["on_interact"]["filters"]["all_of"].append({"test": "int_property", "subject": "self", "domain": "mcrpg:height", "value": 0}); return e
 
 # ---- Motion. awake: seconds since somebody got on. The signs light first and the body follows half a second later: ride, 0 parked, 1 flying. go: how fast.
 # height: 0 on the ground, 1 within four blocks of it, 2 higher (engine/ships.js). query.is_on_ground can't be trusted on something without gravity.
@@ -102,6 +113,9 @@ SLING = {"pre": [
     " : (variable.shot < 0.16 ? 126.0 * math.pow(variable.shot / 0.16, 2.0) : (118.0 + 8.0 * math.cos((variable.shot - 0.16) * 1000.0) * variable.r * variable.r) * (1.0 - variable.k));",
     # the empty seat flops after the arm
     "variable.swing = variable.shot < 0.16 ? 0.0 : math.sin((variable.shot - 0.16) * 620.0) * 38.0 * variable.r * variable.r;"], "vars": ("hold", "shot", "k", "r", "arm", "swing")}
+# The raft leans a little into a turn and a climb, and only while somebody steers: when it hovers it lies dead still, or your feet would sink into the planks.
+MOVES["rune_raft"] = {"body": {"rotation": [f"(variable.tilt * 0.5 + {sin(45)} * 0.5) * {RIDE} * variable.air", 0, f"({B} * 0.45 + {sin(37, 50)} * 0.6) * {RIDE} * variable.air"]}, "stick": {"rotation": ["variable.go * 9.0 + variable.tilt", 0, f"{B} * 1.6"]}}
+RAFT = {"pre": [f"variable.air = variable.air + (({HEIGHT} < 1.0 ? 0.0 : 1.0) - variable.air) * math.min(1.0, query.delta_time * 2.0);"], "vars": ()}
 def sling_client(name):
     return {"format_version": "1.10.0", "minecraft:client_entity": {"description": {"identifier": f"mcrpg:{name}", "materials": {"default": "entity_emissive_alpha"}, "textures": {t: f"textures/entity/{name}_{t}" for t in ("cold", "woken")},
         "geometry": {"default": f"geometry.mcrpg.{name}"}, "animations": {"fly": f"animation.mcrpg.{name}.fly"}, "scripts": {"initialize": [f"variable.{v} = 0.0;" for v in SLING["vars"]], "pre_animation": SLING["pre"], "animate": ["fly"]},
@@ -130,19 +144,20 @@ AIRSHIP = {"pre": [   # row: how many degrees a stroke takes. Small on the groun
     "variable.lid = math.clamp(variable.lid + (query.property('mcrpg:chest') > 0.0 ? 2.2 : -2.8) * query.delta_time, 0.0, 1.0);",
     "variable.row = variable.ride * variable.power * (6.0 + variable.air * (16.0 + math.clamp(variable.tilt, -10.0, 0.0) * -1.0 - math.clamp(variable.tilt, 0.0, 10.0) * 2.0));"], "vars": ("row", "power", "lid")}
 def client(name):
-    plane = name == "rune_plane"; own = PLANE if plane else AIRSHIP
+    plane = name == "rune_plane"; own = PLANE if plane else RAFT if name == "rune_raft" else AIRSHIP
+    awake = "query.has_rider" if name == "rune_raft" else f"(query.has_rider && {FUEL} > 0.0)" if plane else f"(query.has_rider && ({FUEL} > 0.0 || {HEIGHT} > 0.0))"
     return {"format_version": "1.10.0", "minecraft:client_entity": {"description": {"identifier": f"mcrpg:{name}", "materials": {"default": "entity_emissive_alpha"},
         "textures": {t: f"textures/entity/{name}_{t}" for t in GLOWS}, "geometry": {"default": f"geometry.mcrpg.{name}"}, "animations": {"fly": f"animation.mcrpg.{name}.fly", **({c: f"animation.mcrpg.{name}.{c}" for c in LEGS} if plane else {})},
         # small in the slot's own screen, which draws the ship as it draws a horse
-        "scripts": {"scale": f"query.is_in_ui ? {KIND[name]['ui']} : 1.0", "initialize": [f"variable.{v} = 0.0;" for v in ("awake", "ride", "go", "bank", "tilt", "beat", "air", *own["vars"])], "pre_animation": [
-            f"variable.awake = math.clamp(variable.awake + ((query.has_rider && {f'{FUEL} > 0.0' if plane else f'({FUEL} > 0.0 || {HEIGHT} > 0.0)'}) ? 1.0 : -1.0) * query.delta_time, 0.0, 1.7);",
+        "scripts": {**({"scale": f"query.is_in_ui ? {KIND[name]['ui']} : 1.0"} if KIND[name].get("ui") else {}), "initialize": [f"variable.{v} = 0.0;" for v in ("awake", "ride", "go", "bank", "tilt", "beat", "air", *own["vars"])], "pre_animation": [
+            f"variable.awake = math.clamp(variable.awake + ({awake} ? 1.0 : -1.0) * query.delta_time, 0.0, 1.7);",
             "variable.ride = math.clamp((variable.awake - 0.5) / 1.2, 0.0, 1.0); variable.ride = variable.ride * variable.ride * (3.0 - 2.0 * variable.ride);",
             "variable.go = variable.go + (math.min(1.0, query.modified_move_speed) * variable.ride - variable.go) * math.min(1.0, query.delta_time * 2.0);",
             "variable.bank = variable.bank + (math.clamp(query.yaw_speed * -4.0, -14.0, 14.0) * variable.ride - variable.bank) * math.min(1.0, query.delta_time * 3.0);",
             "variable.tilt = variable.tilt + (math.clamp(query.vertical_speed * -2.0, -10.0, 10.0) * variable.ride - variable.tilt) * math.min(1.0, query.delta_time * 3.0);",
             "variable.beat = math.mod(variable.beat + query.delta_time * variable.ride * (" + ("900.0 + 500.0 * variable.go" if plane else "130.0 + 50.0 * variable.go - 10.0 * math.clamp(variable.tilt, -10.0, 0.0)") + "), 720.0);", *own["pre"]],
             "animate": ["fly", *(PLANE["animate"] if plane else ())]},
-        "render_controllers": ["controller.render.mcrpg.rune_ship"]}}}
+        "render_controllers": ["controller.render.mcrpg." + ("rune_raft" if name == "rune_raft" else "rune_ship")]}}}
 GLOWS = {"cold": COLD, "woken": WOKEN, "lit": LIT}
 
 ICONS = {   # one letter a pixel: ramp and step
@@ -197,6 +212,23 @@ sSSSswwW........
 ....w..vV..w....
 .WWWWWWWWWWWWWW.
 .OOOOOOOOOOOOOO.""",
+    "rune_raft": """
+................
+.......v........
+......vVv.......
+......vVv.......
+......iii.......
+....WWWWWWWW....
+...WWwwwwwwWW...
+..WWwwSSSSwwWW..
+.WWwwSSvvSSwwWW.
+WWwwSSvSSvSSwwWW
+WwwwSvSVVSvSwwwW
+OOOOOOOOOOOOOOOO
+bwwbwwwbbwwwbwwb
+bOObOOObbOOObOOb
+..SSSS....SSSS..
+...vv......vv...""",
 }
 INK = {"O": ("wood", 1), "w": ("wood", 3), "W": ("wood", 4), "i": ("iron", 3), "s": ("stone", 3), "S": ("stone", 1), "b": ("brass", 2), "B": ("brass", 1), "c": ("cloth", 3), "C": ("cloth", 1), "v": ("crystal", 3), "V": ("crystal", 4)}
 def icon(rows):
@@ -214,15 +246,17 @@ def main():
         icon(ICONS[name]).save(RP / f"textures/items/mcrpg_{name}.png"); dump(RP / f"entity/{name}.entity.json", (sling_client if sling else client)(name))
         dump(RP / f"animations/{name}.animation.json", {"format_version": "1.8.0", "animations": {f"animation.mcrpg.{name}.fly": {"loop": True, "bones": MOVES[name]},
             **({f"animation.mcrpg.{name}.{c}": make() for c, make in LEGS.items()} if name == "rune_plane" else {})}})
-        dump(BP / f"entities/{name}.json", (sling_entity if sling else entity)(name, k)); dump(BP / f"loot_tables/entities/{name}.json", {"pools": [{"rolls": 1, "entries": [{"type": "item", "name": f"mcrpg:{name}", "weight": 1}]}]})
+        dump(BP / f"entities/{name}.json", {"rune_sling": sling_entity, "rune_raft": raft_entity}.get(name, entity)(name, k)); dump(BP / f"loot_tables/entities/{name}.json", {"pools": [{"rolls": 1, "entries": [{"type": "item", "name": f"mcrpg:{name}", "weight": 1}]}]})
         dump(BP / f"items/{name}.json", {"format_version": "1.21.60", "minecraft:item": {"description": {"identifier": f"mcrpg:{name}", "menu_category": {"category": "equipment", "group": GROUP}}, "components": {
             "minecraft:icon": {"textures": {"default": f"mcrpg_{name}"}}, "minecraft:display_name": {"value": k["title"]}, "minecraft:max_stack_size": 1, "minecraft:entity_placer": {"entity": f"mcrpg:{name}"}}}})
         dump(BP / f"recipes/{name}.json", {"format_version": "1.20.10", "minecraft:recipe_shaped": {"description": {"identifier": f"mcrpg:recipe_{name}"}, "tags": ["crafting_table"], "pattern": k["pattern"],
-            "key": {**{c: {"item": i} for c, i in k["key"].items()}, "P": {"tag": "minecraft:planks"}}, "unlock": {"context": "AlwaysUnlocked"}, "result": {"item": f"mcrpg:{name}"}}})
+            "key": {**{c: i if isinstance(i, dict) else {"item": i} for c, i in k["key"].items()}, "P": {"tag": "minecraft:planks"}}, "unlock": {"context": "AlwaysUnlocked"}, "result": {"item": f"mcrpg:{name}"}}})
         LINES[f"entity.mcrpg:{name}.name"] = k["title"]
     blink = f"({FUEL} < 2.0 && (math.mod({T}, 1.6) < 0.12 || (math.mod({T}, 1.6) > 0.26 && math.mod({T}, 1.6) < 0.38)))"   # the last minute: the light flickers, twice every second and a half
     dump(RP / "render_controllers/rune_ship.render_controllers.json", {"format_version": "1.8.0", "render_controllers": {"controller.render.mcrpg.rune_ship": {   # the Push rune wakes when somebody gets on, the Lift runes when it leaves the ground
         "arrays": {"textures": {"Array.runes": ["Texture.cold", "Texture.woken", "Texture.lit"]}}, "geometry": "Geometry.default", "materials": [{"*": "Material.default"}], "textures": [f"Array.runes[(query.has_rider && {FUEL} > 0.0 && !{blink}) ? ({HEIGHT} < 1.0 ? 1.0 : 2.0) : 0.0]"]},
+        # the raft's Lift runes burn as long as it's in the air, also with nobody aboard: that's what holds you up
+        "controller.render.mcrpg.rune_raft": {"arrays": {"textures": {"Array.runes": ["Texture.cold", "Texture.woken", "Texture.lit"]}}, "geometry": "Geometry.default", "materials": [{"*": "Material.default"}], "textures": [f"Array.runes[{HEIGHT} < 1.0 ? (query.has_rider ? 1.0 : 0.0) : 2.0]"]},
         "controller.render.mcrpg.rune_sling": {"arrays": {"textures": {"Array.runes": ["Texture.cold", "Texture.woken"]}}, "geometry": "Geometry.default", "materials": [{"*": "Material.default"}], "textures": ["Array.runes[(query.has_rider || (variable.shot > 0.0 && variable.shot < 1.3)) ? 1.0 : 0.0]"]}}})
     p = RP / "textures/item_texture.json"; d = load(p); d["texture_data"].update({f"mcrpg_{n}": {"textures": f"textures/items/mcrpg_{n}"} for n in KIND}); dump(p, d)
     p = BP / "item_catalog/crafting_item_catalog.json"; d = load(p); groups = d["minecraft:crafting_items_catalog"]["categories"][0]["groups"]

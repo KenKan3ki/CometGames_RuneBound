@@ -14,25 +14,25 @@ CometGames: Runebound is a class RPG add-on for Minecraft Bedrock: a behavior pa
 - **319 scrolls** hold skills. You put them on weapons and armor at the Arcane Table. Four kinds: Active (a button), Strike (every few hits), Guard (armor), Hybrid (button or armor).
 - **60 runes** change a skill, **41 seals** add a power to gear, **15 trinkets** have charges and are found in chests.
 - **Levels** stop at 10, 20, 30, 40 and 50 until you beat a boss for its sigil (`engine/levels.js`).
-- **Machines:** the Rune Plane and the Rune Airship fly (`engine/ships.js`), the Rune Sling throws you (`engine/sling.js`). The ships burn Refined Amethyst out of their own slot (`engine/fuel.js`), and the pilot can't cast (`engine/helm.js`).
+- **Machines:** the Rune Plane and the Rune Airship fly (`engine/ships.js`), the Rune Raft flies and you can stand on it (same file), the Rune Sling throws you (`engine/sling.js`). The plane and the airship burn Refined Amethyst out of their own slot (`engine/fuel.js`), and their pilot can't cast (`engine/helm.js`).
 - Also: summons, a tameable hawk, the mini boss Old Strawjack, side skills, 49 meals with crops and a Butcher Table, a Grimoire (the in-game book).
 - **Needs Minecraft 26.70**, @minecraft/server 2.5.0 and server-ui 2.0.0. No beta APIs.
 
 ## Right now (December 31, 2026)
 
-This is release 0.74.0: the Rune Plane and the Rune Airship burn Refined Amethyst from a slot of their own, the airship has a chest that opens, and the pilot can't cast (`docs/notes/0.74.0.md`). It also has the Rune Sling's longer throw, about 90 blocks (`docs/notes/0.72.3.md`), which 0.73.0 didn't have. In 0.73.0 (`docs/notes/0.73.0.md`): skills hit harder with your level, high level scrolls start stronger, and the Warden has up to 2,500 health. In 0.72.0 (`docs/notes/0.72.0.md`): taunt that turns monsters round, summons that cost the mana they lock, Refined Amethyst, 20 RunePunk particles, the Lute, 13 new spell models, the Grapple with a launch, the Rune Plane, the Rune Airship, and flyers that land and walk. The numbers 0.71.0 to 0.71.6 were only test zips.
+This is release 0.74.0: the Rune Plane and the Rune Airship burn Refined Amethyst from a slot of their own, the airship has a chest that opens, and the pilot can't cast (`docs/notes/0.74.0.md`). In 0.73.1 (`docs/notes/0.73.1.md`): the Rune Raft, a flying deck to stand on, and the Rune Sling throws about 90 blocks instead of 20 (`docs/notes/0.72.3.md`). In 0.73.0 (`docs/notes/0.73.0.md`): skills hit harder with your level, high level scrolls start stronger, and the Warden has up to 2,500 health. In 0.72.0 (`docs/notes/0.72.0.md`): taunt that turns monsters round, summons that cost the mana they lock, Refined Amethyst, 20 RunePunk particles, the Lute, 13 new spell models, the Grapple with a launch, the Rune Plane, the Rune Airship, and flyers that land and walk. The numbers 0.71.0 to 0.71.6 were only test zips.
 
 | Work in progress | Where | State |
 | --- | --- | --- |
 | **The class fixes** | Not started | He took taunt first, and it works on his PS5. He hasn't picked any of the other seven, so build none (`BACKLOG.md`, Next) |
-| **The Rune Raft** | `claude/exciting-johnson-he9pln` | John's ships session built it, he sees the pictures first. In no release. Joining it with 0.74.0: decide with him if it burns fuel and has a slot (`SHIPS` in `engine/helm.js`, `entity()` in `tools/ships/build.py`) |
+| **Joining `main`** | `ship-extras` | 0.74.0 is there, with 0.73.1 in it. The ships session asked John if 0.73.1 goes on `main` before he has tried the raft. Whoever gets his yes brings `ship-extras` to `main` (it goes straight on, no merge needed) and takes this row out |
 | **The rest of RunePunk** | Not started | Settled with John, see `docs/plans/runepunk.md`: ten meal names, new looks for the Washi, Atlas and Castle armor (he sees pictures first), the 12 paper tools out. Ask him before you take one |
 
 Also good to know:
 
-- **Seen on John's PS5 on December 31** (test pack 1.1.6): taunt works, and both ships fly smoothly. The plane is faster since. He couldn't get onto a tower with the Grapple, so 0.72.0 has a launch: that one still has to be tried, and so do the Rune Sling's longer throw (0.72.3; in 0.72.2 it threw him about 20 blocks) and everything new on the ships (0.74.0).
+- **Seen on John's PS5 on December 31** (test pack 1.1.6): taunt works, and both ships fly smoothly. The plane is faster since. He couldn't get onto a tower with the Grapple, so 0.72.0 has a launch: that one still has to be tried, and so do the Rune Raft (0.73.1), the Rune Sling's longer throw (0.72.3; in 0.72.2 it threw him about 20 blocks) and everything new on the ships (0.74.0).
 - **Most things since 0.27.0 were never confirmed in Minecraft.** What John did see: `docs/ps5-test-dec30.md`. What he still has to try: "Built, to try in game" in `BACKLOG.md`.
-- Other branches: `audit2-fixes`, `mine-and-log-fixes`, `smooth-wings` and `claude/brave-ritchie-xjceew` are fully in main. `claude/exciting-johnson-he9pln` has the Rune Raft, the rest of it is in main. `flying-review` is an old draft, not to merge. Delete none without John's yes.
+- Other branches: `audit2-fixes`, `mine-and-log-fixes`, `smooth-wings` and `claude/brave-ritchie-xjceew` are fully in main. `claude/exciting-johnson-he9pln` has 0.73.1. `ship-extras` has 0.74.0 with all of that in it: check that main has it. `flying-review` is an old draft, not to merge. Delete none without John's yes.
 
 ## John's rules
 

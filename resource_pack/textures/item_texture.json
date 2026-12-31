@@ -2404,6 +2404,9 @@
     },
     "mcrpg_rune_sling": {
       "textures": "textures/items/mcrpg_rune_sling"
+    },
+    "mcrpg_rune_raft": {
+      "textures": "textures/items/mcrpg_rune_raft"
     }
   }
 }

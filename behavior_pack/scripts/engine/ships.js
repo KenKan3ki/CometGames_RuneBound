@@ -1,6 +1,7 @@
-// The Rune Plane and the Rune Airship. The game flies them (entities/rune_plane.json, rune_airship.json, made by tools/ships/build.py); this looks after
+// The Rune Plane, the Rune Airship and the Rune Raft. The game flies them (entities/rune_plane.json, rune_airship.json, made by tools/ships/build.py); this looks after
 //   who is aboard   a hint, and slow falling until you land when you get off in the air. The ships have no gravity, as the Sky Manta and the Happy Ghast
-//                   don't, so an empty one is brought down here
+//                   don't, so an empty one is brought down here. Not the raft: it stays where you leave it, and you can stand on it
+//                   (minecraft:is_collidable). It has no slot and burns nothing
 //   the fuel        Refined Amethyst in the ship's own slot (fuel.js), while it flies. Empty, the next one comes out of the bags of the people aboard.
 //                   Without any the ship floats down, with everybody in it
 //   the slot        and the airship's chest. The game opens them, as a horse's; here is the chest's lid, and packing up, which takes the same press
@@ -10,7 +11,7 @@ import { giveItem } from "./book.js";
 import * as FX from "./fx.js";
 import { goOut, wake } from "./fx_rune.js";
 import { burnSlot, fuelIn, fuelOf, give, takeCrystal, tendSlot } from "./fuel.js";
-import { SHIPS, seatsOf, shipOf, steers } from "./helm.js";
+import { RAFT, SHIPS, seatsOf, shipOf } from "./helm.js";
 import { notify } from "./notify.js";
 import { isPlayer } from "./player.js";
 import { refuse } from "./refuse.js";
@@ -40,15 +41,15 @@ export function tickShips(player) {
     const left = aboard.get(player.id);
     if (!aboard.delete(player.id)) return;
     soft(player);
-    notify(player, left === AIRSHIP ? "§bCrouch and use it to open its slot and chest. §7With the chest and your hand empty, aim at the hull to pack it up." : "§bCrouch and use its crystal to open the slot. §7Use the hull with an empty hand to pack it up.");
+    notify(player, left === RAFT ? "§bIt stays here, and you can stand on it. §7Land it to pack it up." : left === AIRSHIP ? "§bCrouch and use it to open its slot and chest. §7With the chest and your hand empty, aim at the hull to pack it up." : "§bCrouch and use its crystal to open the slot. §7Use the hull with an empty hand to pack it up.");
     return;
   }
   slow(player);   // so the second before we see that you got off is soft too
   if (aboard.has(player.id)) return;
   aboard.set(player.id, ship.typeId);
-  if (!steers(player)) return;
-  notify(player, "§bLook where you want to fly. §7Jump takes you up. It burns Refined Amethyst from its slot, then from your bag.");
-  if (ship.getProperty(FUEL) === 0) refuse(player);
+  if (seatsOf(ship)[0]?.id !== player.id) return;
+  notify(player, "§bLook where you want to fly. §7Jump takes you up." + (BURNS[ship.typeId] ? " It burns Refined Amethyst from its slot, then from your bag." : ""));
+  if (BURNS[ship.typeId] && ship.getProperty(FUEL) === 0) refuse(player);
 }
 
 /** Every machine of a family in the loaded world. */
@@ -78,6 +79,7 @@ function sipFrom(box, crew, sip) {
 }
 /** A second of fuel. In creative it's free. */
 function feed(ship) {
+  if (!BURNS[ship.typeId]) return;   // the raft
   const box = boxOf(ship); tendSlot(box, SLOT);
   const crew = seatsOf(ship).filter(isPlayer), was = ship.getProperty(FUEL), sip = BURNS[ship.typeId];
   const trip = trips.get(ship.id) ?? { paid: 0, at: ship.location }, flies = ship.getProperty(HEIGHT) > 0 || V.dist(trip.at, ship.location) > 0.5;
@@ -110,6 +112,11 @@ export function tickFleet() {
     const { x, y, z } = ship.location, hit = ship.dimension.getBlockFromRay({ x, y: y + 0.1, z }, { x: 0, y: -1, z: 0 }, { includePassableBlocks: false, includeLiquidBlocks: true, maxDistance: NEAR });
     const gap = hit ? y - hit.block.location.y - hit.faceLocation.y : Infinity, height = ship.isOnGround || gap < 0.35 ? 0 : hit ? 1 : 2;
     if (ship.getProperty(HEIGHT) !== height) ship.setProperty(HEIGHT, height);
+    if (ship.typeId === RAFT) {   // its solid box never turns, so an empty one turns square to the blocks
+      const yaw = ship.getRotation().y, by = Math.round(yaw / 90) * 90 - yaw;
+      if (!seatsOf(ship).length && Math.abs(by) > 0.5) ship.setRotation({ x: 0, y: yaw + Math.max(-8, Math.min(8, by)) });
+      continue;
+    }
     if (ship.isOnGround || gap <= 0.05 || y < ship.dimension.heightRange.min + VOID) continue;
     if (!seatsOf(ship).length) ship.applyImpulse({ x: 0, y: -0.04, z: 0 });
     else if (ship.getProperty(FUEL) === 0) ship.applyImpulse({ x: 0, y: -0.03, z: 0 });
@@ -145,7 +152,7 @@ const clear = (ship) => { const box = boxOf(ship); for (let i = 1; i < box.size;
 /** world.beforeEvents.playerInteractWithEntity. Crouching at a ship: the game opens its slot and chest. Only with an empty hand, away from the crystal and the chest, and with nothing in the chest is it packed up instead, so nothing can be lost. */
 export function onShip(ev) {
   const { player, target: ship } = ev;
-  if (!SHIPS.has(ship?.typeId) || !player.isSneaking) return false;
+  if (!BURNS[ship?.typeId] || !player.isSneaking) return false;   // the raft has no slot: its own file packs it up
   const s = st(player), again = system.currentTick - (s.sentAwayAt ?? -99) <= 8;   // holding the button repeats it
   s.sentAwayAt = system.currentTick;   // this press doesn't cast (send_away.js)
   let pack = false; try { pack = !ev.itemStack && clear(ship) && !atSlot(player, ship); } catch { /* unloaded */ }
