@@ -105,7 +105,7 @@ def cloth(mat, key, x, y, w, h):
 def plane():
     b = [("root", None, (0, 0, 0), None), ("body", "root", (0, 16, 8), None), ("stick", "body", (0, 16, -1), None), ("tail1", "body", (0, 17, 24), None), ("tail2", "tail1", (0, 17, 36), None), ("tail3", "tail2", (0, 17.5, 48), None)]
     for q, k in (("l", 1), ("r", -1)):
-        b += [("fore_" + q, "body", (6 * k, 25.5, -14), (0, 13 * k, 0)), ("hind_" + q, "body", (6 * k, 24.9, -5), (0, -10 * k, 0))] + [(f"leg{i}_{q}", "body", (5 * k, 14, z), None) for i, z in enumerate((-15, -4, 14))]
+        b += [("fore_" + q, "body", (6 * k, 25.5, -14), (0, 13 * k, 0)), ("hind_" + q, "body", (6 * k, 24.9, -5), (0, -10 * k, 0))] + [(f"leg{i}_{q}", "body", (5 * k, 14, z), None) for i, z in enumerate((-15, -4, 14))] + [(f"shin{i}_{q}", f"leg{i}_{q}", (14 * k, 16.5, z + d), None) for i, (z, d) in enumerate(((-15, -4), (-4, 0), (14, 5)))]
     m = Ship("rune_plane", (256, 128), b, {"visible_bounds_width": 9, "visible_bounds_height": 5, "visible_bounds_offset": [0, 1.5, 0]})
     # head and chest
     m.box("body", (-5, 13, -19), (10, 9, 19), "wood"); m.box("body", (-4, 13, -26), (8, 8, 7), "wood"); m.box("body", (-3, 14, -29), (6, 5, 3), "wood"); m.box("body", (-5.5, 12.5, -20.5), (11, 10, 2), "brass"); m.pair("body", (3.4, 15, -27), (4, 6, 6), "iron"); m.pair("body", (2.8, 16, -28), (4, 4, 8), "iron")
@@ -124,9 +124,9 @@ def plane():
     # tail, thinner with every joint
     m.box("tail1", (-3.5, 13.5, 21.5), (7, 6, 14), "wood"); m.box("tail2", (-2.5, 14.5, 36), (5, 5, 12), "wood"); m.box("tail3", (-2, 15.5, 48), (4, 4, 11), "wood"); m.box("tail2", (-3, 14, 35), (6, 6, 2), "brass"); m.box("tail3", (-2.5, 15, 47), (5, 5, 2), "brass")
     for q, k in (("l", 1), ("r", -1)): m.sheet("tail_" + q, "tail3", (1 if k > 0 else -15, 17.6, 52), (14, 0, 10), "tail" + q, rot=(0, -28 * k, 0), pivot=(0, 17.6, 54))
-    # six legs
+    # six legs: thigh (leg) and shin, with a knee, so they can fold up in the air
     for q, k in (("l", 1), ("r", -1)):
-        for i, z in enumerate((-15, -4, 14)): d = (-4, 0, 5)[i]; m.rope(f"leg{i}_{q}", (5 * k, 14, z), (14 * k, 16, z + d), "wood", 2); m.rope(f"leg{i}_{q}", (14 * k, 16.5, z + d), (17 * k, 6, z + 1.6 * d), "iron", 2); m.box(f"leg{i}_{q}", (17 * k - 1.5, 5, z + 1.6 * d - 1.5), (3, 1, 3), "iron", **({"like": "foot"} if (i, k) != (0, 1) else {"key": "foot"}))
+        for i, z in enumerate((-15, -4, 14)): d = (-4, 0, 5)[i]; m.rope(f"leg{i}_{q}", (5 * k, 14, z), (14 * k, 16, z + d), "wood", 2); m.rope(f"shin{i}_{q}", (14 * k, 16.5, z + d), (17 * k, 6, z + 1.6 * d), "iron", 2); m.box(f"shin{i}_{q}", (17 * k - 1.5, 5, z + 1.6 * d - 1.5), (3, 1, 3), "iron", **({"like": "foot"} if (i, k) != (0, 1) else {"key": "foot"}))
     return lower(m, 5)
 
 def airship():

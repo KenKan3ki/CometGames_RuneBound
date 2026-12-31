@@ -3,15 +3,17 @@
 import { existsSync, readFileSync } from "node:fs";
 import { addPlayer, newWorld, run } from "./runesim.mjs";
 await import("./s/main.js");
-const { SHIPS, tickShips } = await import("./s/engine/ships.js");
+const { SHIPS, tickShips, settleShip } = await import("./s/engine/ships.js");
 let bad = 0; const ok = (c, m) => { if (!c) bad++; console.log(c ? "ok  " : "FAIL", m); };
 const BP = process.env.RB_ITEMS + "/..", RP = BP + "/../resource_pack", read = (f) => JSON.parse(readFileSync(f, "utf8"));
 
 for (const id of SHIPS) {
   const n = id.replace("mcrpg:", ""), e = read(`${BP}/entities/${n}.json`)["minecraft:entity"], c = e.components, g = e.component_groups;
   ok(e.description.identifier === id && e.description.is_summonable, `${n}: can be placed`);
-  const after = (from, riders) => { const [t] = g[from]["minecraft:environment_sensor"].triggers, f = t.filters; if (!(f.operator === ">" ? riders > f.value : riders === f.value)) return from; const ev = e.events[t.event]; return ev.remove.component_groups[0] === from ? ev.add.component_groups[0] : "stuck"; };
-  ok(after("mcrpg:parked", 0) === "mcrpg:parked" && after("mcrpg:parked", 1) === "mcrpg:flying" && after("mcrpg:flying", 1) === "mcrpg:flying" && after("mcrpg:flying", 0) === "mcrpg:parked", `${n}: flies while somebody is aboard, comes down when nobody is`);
+  const r = c["minecraft:rideable"], on = e.events[r.on_rider_enter_event], off = e.events[r.on_rider_exit_event].sequence[0], park = e.events["mcrpg:park"];
+  ok(on.remove.component_groups[0] === "mcrpg:parked" && on.add.component_groups[0] === "mcrpg:flying", `${n}: getting on makes it fly, as on the Sky Manta`);
+  ok(off.filters.test === "rider_count" && off.filters.value === 0 && off.add.component_groups[0] === "mcrpg:parked" && park.add.component_groups[0] === "mcrpg:parked", `${n}: getting off parks it, once nobody is left`);
+  ok(Object.values(g).every((x) => !x["minecraft:environment_sensor"]), `${n}: no environment_sensor on the riders (it never took off on John's PS5)`);
   ok(!g["mcrpg:flying"]["minecraft:physics"].has_gravity && g["mcrpg:parked"]["minecraft:physics"].has_gravity && g["mcrpg:flying"]["minecraft:flying_speed"].value > 0, `${n}: gravity only when parked`);
   ok(c["minecraft:rideable"].seat_count === c["minecraft:rideable"].seats.length, `${n}: a place for each of its ${c["minecraft:rideable"].seat_count} seats`);
   const item = read(`${BP}/items/${n}.json`)["minecraft:item"], table = c["minecraft:interact"].interactions[0].spawn_items.table, drops = read(`${BP}/${table}`).pools[0].entries[0].name;
@@ -30,5 +32,15 @@ seated.delete(p); falls = []; tickShips(p); ok(falls.includes(p.id), "off in the
 falls = []; await run(400); ok(falls.filter((i) => i === p.id).length >= 19, "and still 20 seconds later, on a long way down");
 p.isOnGround = true; await run(25); falls = []; await run(60); ok(!falls.includes(p.id), "on the ground it ends");
 falls = []; tickShips(p); ok(!falls.length, "who isn't aboard is left alone");
+{ // settleShip: one event each time the riders change, from the script
+  const tags = new Set(), sent = []; let riders = [];
+  const fake = { getComponent: () => ({ getRiders: () => riders }), hasTag: (t) => tags.has(t), addTag: (t) => tags.add(t), removeTag: (t) => tags.delete(t), triggerEvent: (ev) => sent.push(ev) };
+  settleShip(fake); settleShip(fake); ok(sent.join() === "mcrpg:park", "a ship nobody is on gets parked once");
+  riders = [p]; settleShip(fake); settleShip(fake); ok(sent.join() === "mcrpg:park,mcrpg:take_off", "somebody gets on: it takes off once");
+  riders = [p, q]; settleShip(fake); riders = [q]; settleShip(fake); ok(sent.length === 2, "a passenger coming or going changes nothing");
+  riders = []; settleShip(fake); ok(sent.at(-1) === "mcrpg:park" && sent.length === 3, "the last one off: it parks");
+}
+const plane = read(`${RP}/animations/rune_plane.animation.json`).animations["animation.mcrpg.rune_plane.fly"].bones, pg = read(`${RP}/models/entity/rune_plane.geo.json`)["minecraft:geometry"][0].bones;
+ok([0, 1, 2].every((i) => ["l", "r"].every((q) => pg.find((b) => b.name === `shin${i}_${q}`)?.parent === `leg${i}_${q}` && String(plane[`shin${i}_${q}`].rotation[2]).includes("variable.air"))), "the plane's six legs have a knee and fold in the air, not when somebody gets on");
 const api = readFileSync("./s/engine/api.js", "utf8").match(/const NOT_TARGETS = \[[^\]]*\]/)[0]; ok([...SHIPS].every((id) => api.includes(id)), "a spell cast from your seat doesn't hit your own ship");
 console.log(bad ? `${bad} FAILED` : "all fine"); process.exit(bad ? 1 : 0);

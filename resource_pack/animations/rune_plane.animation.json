@@ -74,44 +74,86 @@
         },
         "leg0_l": {
           "rotation": [
-            "-14.0 * variable.ride",
             0,
-            "30.0 * variable.ride"
+            0,
+            "10.0 * variable.air"
           ]
         },
         "leg0_r": {
           "rotation": [
-            "-14.0 * variable.ride",
             0,
-            "-(30.0 * variable.ride)"
+            0,
+            "-(10.0 * variable.air)"
           ]
         },
         "leg1_l": {
           "rotation": [
-            "4.0 * variable.ride",
             0,
-            "30.0 * variable.ride"
+            0,
+            "10.0 * variable.air"
           ]
         },
         "leg1_r": {
           "rotation": [
-            "4.0 * variable.ride",
             0,
-            "-(30.0 * variable.ride)"
+            0,
+            "-(10.0 * variable.air)"
           ]
         },
         "leg2_l": {
           "rotation": [
-            "22.0 * variable.ride",
             0,
-            "30.0 * variable.ride"
+            0,
+            "10.0 * variable.air"
           ]
         },
         "leg2_r": {
           "rotation": [
-            "22.0 * variable.ride",
             0,
-            "-(30.0 * variable.ride)"
+            0,
+            "-(10.0 * variable.air)"
+          ]
+        },
+        "shin0_l": {
+          "rotation": [
+            0,
+            0,
+            "110.0 * variable.air"
+          ]
+        },
+        "shin0_r": {
+          "rotation": [
+            0,
+            0,
+            "-(110.0 * variable.air)"
+          ]
+        },
+        "shin1_l": {
+          "rotation": [
+            0,
+            0,
+            "110.0 * variable.air"
+          ]
+        },
+        "shin1_r": {
+          "rotation": [
+            0,
+            0,
+            "-(110.0 * variable.air)"
+          ]
+        },
+        "shin2_l": {
+          "rotation": [
+            0,
+            0,
+            "110.0 * variable.air"
+          ]
+        },
+        "shin2_r": {
+          "rotation": [
+            0,
+            0,
+            "-(110.0 * variable.air)"
           ]
         }
       }

@@ -24,11 +24,12 @@ def entity(name, k):
                                "event": "mcrpg:pack_up", "target": "self"}, "spawn_items": {"table": f"loot_tables/entities/{name}.json"}, "interact_text": "action.interact.mcrpg_pack_up", "swing": True}
     return {"format_version": "1.26.30", "minecraft:entity": {
         "description": {"identifier": f"mcrpg:{name}", "is_spawnable": False, "is_summonable": True},
-        # parked it obeys gravity, so one you left in the air comes down to you. The sensor looks at the riders, so it can't miss one who gets on, leaves the game or dies.
+        # parked it obeys gravity, so one you left in the air comes down to you. Getting on starts it, as on the Sky Manta (on_rider_enter_event); getting off parks it once
+        # nobody is left. engine/ships.js checks the riders every second too, so it can't miss one who leaves the game or dies. Before the test build of Dec 31 an
+        # environment_sensor on rider_count did the switching, and on John's PS5 neither ship ever took off.
         "component_groups": {
-            "mcrpg:parked": {**still, "minecraft:physics": {"has_gravity": True}, "minecraft:environment_sensor": {"triggers": [{"filters": riders(">", 0), "event": "mcrpg:take_off", "target": "self"}]}},
-            "mcrpg:flying": {"minecraft:movement": {"value": k["speed"]}, "minecraft:flying_speed": {"value": k["speed"]}, "minecraft:physics": {"has_gravity": False},
-                             "minecraft:environment_sensor": {"triggers": [{"filters": riders("==", 0), "event": "mcrpg:park", "target": "self"}]}},
+            "mcrpg:parked": {**still, "minecraft:physics": {"has_gravity": True}},
+            "mcrpg:flying": {"minecraft:movement": {"value": k["speed"]}, "minecraft:flying_speed": {"value": k["speed"]}, "minecraft:physics": {"has_gravity": False}},
             "mcrpg:packed": {"minecraft:instant_despawn": {}}},
         "components": {
             "minecraft:type_family": {"family": ["inanimate", "rune_ship"]}, "minecraft:health": {"value": 40, "max": 40}, "minecraft:collision_box": {"width": k["box"][0], "height": k["box"][1]},
@@ -36,13 +37,14 @@ def entity(name, k):
             "minecraft:breathable": {"total_supply": 15, "suffocate_time": 0, "breathes_water": True}, "minecraft:conditional_bandwidth_optimization": {}, "minecraft:loot": {"table": f"loot_tables/entities/{name}.json"},
             "minecraft:damage_sensor": {"triggers": [{"cause": "void", "deals_damage": "yes"}, {"cause": "all", "deals_damage": "no"}]},
             "minecraft:is_tamed": {}, "minecraft:movement.fly": {}, "minecraft:can_fly": {}, "minecraft:navigation.fly": {"can_path_from_air": True, "can_path_over_water": True},
-            "minecraft:rideable": {"seat_count": len(k["seats"]), "controlling_seat": 0, "crouching_skip_interact": True, "family_types": ["player"], "interact_text": "action.interact.mcrpg_board",
+            "minecraft:rideable": {"seat_count": len(k["seats"]), "controlling_seat": 0, "crouching_skip_interact": True, "family_types": ["player"], "interact_text": "action.interact.mcrpg_board", "on_rider_enter_event": "mcrpg:take_off", "on_rider_exit_event": "mcrpg:park_if_empty",
                                    "seats": [{"position": list(s), "third_person_camera_radius": k["cam"]} for s in k["seats"]]},
             "minecraft:free_camera_controlled": {"strafe_speed_modifier": k["strafe"], "backwards_movement_modifier": k["back"]}, "minecraft:vertical_movement_action": {"vertical_velocity": k["up"]},
             "minecraft:behavior.player_ride_tamed": {"priority": 0}, "minecraft:body_rotation_always_follows_head": {}, "minecraft:interact": {"interactions": [pack_up]}},
         "events": {"minecraft:entity_spawned": {"add": {"component_groups": ["mcrpg:parked"]}}, "mcrpg:pack_up": {"add": {"component_groups": ["mcrpg:packed"]}},
                    "mcrpg:take_off": {"remove": {"component_groups": ["mcrpg:parked"]}, "add": {"component_groups": ["mcrpg:flying"]}},
-                   "mcrpg:park": {"remove": {"component_groups": ["mcrpg:flying"]}, "add": {"component_groups": ["mcrpg:parked"]}}}}}
+                   "mcrpg:park": {"remove": {"component_groups": ["mcrpg:flying"]}, "add": {"component_groups": ["mcrpg:parked"]}},
+                   "mcrpg:park_if_empty": {"sequence": [{"filters": riders("==", 0), "remove": {"component_groups": ["mcrpg:flying"]}, "add": {"component_groups": ["mcrpg:parked"]}}]}}}}
 
 # ---- Motion. awake: seconds since somebody got on. The signs light first and the body follows half a second later: ride, 0 parked, 1 flying. go: how fast.
 # tilt and bank follow the climb and the turn, late, so it has weight. Stones and crystals never move by themselves.
@@ -59,7 +61,7 @@ MOVES = {
     "rune_plane": {
         "body": {"rotation": [f"variable.tilt * 1.0 + {sin(70)} * 1.2 * {RIDE}", 0, f"{B} * 1.0 + {sin(50, 40)} * 1.5 * {RIDE}"], "position": [0, f"math.sin(variable.beat * 0.5) * 0.4 * {RIDE}", 0]}, "stick": {"rotation": ["variable.tilt * -1.2", 0, f"{B} * 0.9"]},
         **{f"tail{i}": {"rotation": [f"variable.tilt * -0.4 + {sin(95, -50 * i)} * 1.5 * {RIDE}", f"{B} * -0.45", 0]} for i in (1, 2, 3)},
-        **mirrored({"fore_l": {"rotation": beat(0, 19.0)}, "hind_l": {"rotation": beat(120, 17.0)}, **{f"leg{i}_l": {"rotation": [f"{(-14, 4, 22)[i]}.0 * {RIDE}", 0, f"30.0 * {RIDE}"]} for i in range(3)}})},
+        **mirrored({"fore_l": {"rotation": beat(0, 19.0)}, "hind_l": {"rotation": beat(120, 17.0)}, **{f"leg{i}_l": {"rotation": [0, 0, "10.0 * variable.air"]} for i in range(3)}, **{f"shin{i}_l": {"rotation": [0, 0, "110.0 * variable.air"]} for i in range(3)}})},
     "rune_airship": {
         "root": {"position": [0, f"{sin(45)} * 0.5 * {RIDE}", 0]}, "hull": {"rotation": [f"variable.tilt * 0.3 + 0.5 * {sin(38)} * {RIDE}", 0, f"{B} * 0.3 + 0.7 * {sin(31, 50)} * {RIDE}"]},
         "helm": {"rotation": [0, 0, f"{B} * 9.0"]}, "rudder": {"rotation": [0, f"{B} * -1.8", 0]},
@@ -68,12 +70,13 @@ MOVES = {
 def client(name):
     return {"format_version": "1.10.0", "minecraft:client_entity": {"description": {"identifier": f"mcrpg:{name}", "materials": {"default": "entity_emissive_alpha"},
         "textures": {t: f"textures/entity/{name}_{t}" for t in GLOWS}, "geometry": {"default": f"geometry.mcrpg.{name}"}, "animations": {"fly": f"animation.mcrpg.{name}.fly"},
-        "scripts": {"initialize": [f"variable.{v} = 0.0;" for v in ("awake", "ride", "go", "bank", "tilt", "beat")], "pre_animation": [
+        "scripts": {"initialize": [f"variable.{v} = 0.0;" for v in ("awake", "ride", "go", "bank", "tilt", "beat", "air")], "pre_animation": [
             "variable.awake = math.clamp(variable.awake + (query.has_rider ? 1.0 : -1.0) * query.delta_time, 0.0, 1.7);",
             "variable.ride = math.clamp((variable.awake - 0.5) / 1.2, 0.0, 1.0); variable.ride = variable.ride * variable.ride * (3.0 - 2.0 * variable.ride);",
             "variable.go = variable.go + (math.min(1.0, query.modified_move_speed) * variable.ride - variable.go) * math.min(1.0, query.delta_time * 2.0);",
             "variable.bank = variable.bank + (math.clamp(query.yaw_speed * -4.0, -14.0, 14.0) * variable.ride - variable.bank) * math.min(1.0, query.delta_time * 3.0);",
             "variable.tilt = variable.tilt + (math.clamp(query.vertical_speed * -2.0, -10.0, 10.0) * variable.ride - variable.tilt) * math.min(1.0, query.delta_time * 3.0);",
+            "variable.air = math.clamp(variable.air + (query.is_on_ground ? -2.5 : 2.5) * query.delta_time, 0.0, 1.0);",   # 0 standing, 1 in the air: the plane's legs fold at the knee
             "variable.beat = math.mod(variable.beat + query.delta_time * variable.ride * (900.0 + 500.0 * variable.go), 720.0);"], "animate": ["fly"]},
         "render_controllers": ["controller.render.mcrpg.rune_ship"]}}}
 GLOWS = {"cold": COLD, "woken": WOKEN, "lit": LIT}

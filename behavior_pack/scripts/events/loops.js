@@ -22,7 +22,7 @@ import { fizz } from "../engine/refuse.js";
 import { tickTrinkets } from "../engine/relics.js";
 import { FALL_FROM } from "../engine/seal_hooks.js";
 import { sealsAnswer } from "../engine/seals.js";
-import { tickShips } from "../engine/ships.js";
+import { tickShips, tickShipsWorld } from "../engine/ships.js";
 import { tickSongs } from "../engine/songs.js";
 import { st } from "../engine/state.js";
 import { minionsOf, tickSummons } from "../engine/summons.js";
@@ -126,6 +126,7 @@ export function everySecond() {
     watchFights(watchHelpers(player));   // 0.66.0: who they fight, how they fly, swing and shoot
   }
   tickArrows();               // forget skill arrows that never hit anything
+  attempt("ships", tickShipsWorld);   // a Rune Plane or Rune Airship flies while somebody is aboard and parks when nobody is
 }
 
 /** 0.64.0: the Vanguard's Resolve fills while a hostile mob is close (John: "passively regen some when being close"). That counts as a fight, so it doesn't fade either. */

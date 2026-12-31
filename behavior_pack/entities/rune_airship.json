@@ -16,20 +16,6 @@
         },
         "minecraft:physics": {
           "has_gravity": true
-        },
-        "minecraft:environment_sensor": {
-          "triggers": [
-            {
-              "filters": {
-                "test": "rider_count",
-                "subject": "self",
-                "operator": ">",
-                "value": 0
-              },
-              "event": "mcrpg:take_off",
-              "target": "self"
-            }
-          ]
         }
       },
       "mcrpg:flying": {
@@ -41,20 +27,6 @@
         },
         "minecraft:physics": {
           "has_gravity": false
-        },
-        "minecraft:environment_sensor": {
-          "triggers": [
-            {
-              "filters": {
-                "test": "rider_count",
-                "subject": "self",
-                "operator": "==",
-                "value": 0
-              },
-              "event": "mcrpg:park",
-              "target": "self"
-            }
-          ]
         }
       },
       "mcrpg:packed": {
@@ -126,6 +98,8 @@
           "player"
         ],
         "interact_text": "action.interact.mcrpg_board",
+        "on_rider_enter_event": "mcrpg:take_off",
+        "on_rider_exit_event": "mcrpg:park_if_empty",
         "seats": [
           {
             "position": [
@@ -251,6 +225,28 @@
             "mcrpg:parked"
           ]
         }
+      },
+      "mcrpg:park_if_empty": {
+        "sequence": [
+          {
+            "filters": {
+              "test": "rider_count",
+              "subject": "self",
+              "operator": "==",
+              "value": 0
+            },
+            "remove": {
+              "component_groups": [
+                "mcrpg:flying"
+              ]
+            },
+            "add": {
+              "component_groups": [
+                "mcrpg:parked"
+              ]
+            }
+          }
+        ]
       }
     }
   }
