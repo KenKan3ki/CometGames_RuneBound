@@ -10,6 +10,7 @@ import { giveItem } from "./book.js";
 import * as FX from "./fx.js";
 import { goOut, wake } from "./fx_rune.js";
 import { burnSlot, fuelIn, fuelOf, give, takeCrystal, tendSlot } from "./fuel.js";
+import { SHIPS, seatsOf, shipOf, steers } from "./helm.js";
 import { notify } from "./notify.js";
 import { isPlayer } from "./player.js";
 import { refuse } from "./refuse.js";
@@ -17,7 +18,7 @@ import { st } from "./state.js";
 import * as V from "./vec.js";
 
 const PLANE = "mcrpg:rune_plane", AIRSHIP = "mcrpg:rune_airship";
-export const SHIPS = new Set([PLANE, AIRSHIP]);
+export { SHIPS };
 /** What each one burns every SIP seconds it flies, of the 100 in a crystal. With the little that comes back by itself on the way, one lasts 5 minutes in the plane (about 3,900 blocks) and 10 in the airship (about 3,500). */
 export const BURNS = { [PLANE]: 2.25, [AIRSHIP]: 1.25 }, SIP = 6;
 const LAST = 10;     // sips left when the light starts to flicker: the last minute
@@ -30,8 +31,6 @@ const aboard = new Map();   // player id -> the kind of ship
 const trips = new Map();    // ship id -> { paid: seconds of flight that are paid for, at: where it was a second ago }
 const lids = new Map();     // ship id -> { ship, player, at, look, since }: who opened the chest, and how they stood
 let fleet = [];
-const seatsOf = (ship) => ship.getComponent("minecraft:rideable")?.getRiders() ?? [];
-const shipOf = (player) => { try { const e = player.getComponent("minecraft:riding")?.entityRidingOn; return SHIPS.has(e?.typeId) ? e : undefined; } catch { return undefined; } };
 const creative = (player) => { try { return /creative/i.test(String(player.getGameMode())); } catch { return false; } };
 
 /** Every second, for each player. */
@@ -47,7 +46,7 @@ export function tickShips(player) {
   slow(player);   // so the second before we see that you got off is soft too
   if (aboard.has(player.id)) return;
   aboard.set(player.id, ship.typeId);
-  if (seatsOf(ship)[0]?.id !== player.id) return;
+  if (!steers(player)) return;
   notify(player, "§bLook where you want to fly. §7Jump takes you up. It burns Refined Amethyst from its slot, then from your bag.");
   if (ship.getProperty(FUEL) === 0) refuse(player);
 }

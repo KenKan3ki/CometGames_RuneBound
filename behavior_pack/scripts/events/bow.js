@@ -9,6 +9,7 @@ import { heldShot } from "../engine/sleep.js";
 import { classOf, gainRes, resOf } from "../engine/classes.js";
 import { barGain } from "../food/meal_effect.js";
 import { isBound } from "../engine/gear.js";
+import { steers } from "../engine/helm.js";
 import { noteHit } from "../engine/hits.js";
 import { hostile, jobXp } from "../engine/levels.js";
 import { aim } from "../engine/notify.js";
@@ -23,7 +24,7 @@ let drawSeq = 0;
 export function startDraw(player) {
   const s = st(player), id = ++drawSeq;
   s.draw = { start: system.currentTick, id, ready: false };
-  if (classOf(player) !== "ranger" || !(isBound(player, "draw") || isBound(player, "draw_sneak"))) return;
+  if (classOf(player) !== "ranger" || !(isBound(player, "draw") || isBound(player, "draw_sneak")) || steers(player)) return;
   system.runTimeout(() => {
     if (!player.isValid || s.draw?.id !== id) return;
     s.draw.ready = true;
@@ -53,7 +54,7 @@ export function endLoad(player) {
   if (!x) return;
   s.xload = null;
   if (system.currentTick - x.start < 10) return;                  // let go before it loaded
-  if (!x.sneak || classOf(player) !== "ranger" || !isBound(player, "bolt")) return;
+  if (!x.sneak || classOf(player) !== "ranger" || !isBound(player, "bolt") || steers(player)) return;
   s.specialBolt = true;
   aim(player, "§aSpecial bolt loaded", 40);
   try { player.playSound("chime.amethyst_block", { pitch: 0.9 }); } catch { /* left */ }

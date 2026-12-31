@@ -19,6 +19,7 @@ import * as FX from "./fx.js";
 import { CLASS_GLOW, guard } from "./fx_rune.js";
 import { attempt } from "./attempt.js";
 import { makeCtx } from "./api.js";
+import { steers } from "./helm.js";
 import { notify } from "./notify.js";
 import { glow, refuse } from "./refuse.js";
 import { isHeld } from "./sleep.js";
@@ -86,6 +87,7 @@ export function castAction(player, action, { again = false, event, amount = 1 } 
       return true;
     }
   }
+  if (isHand && steers(player)) { if (pressed) refuse(player); return true; }   // 0.74.0: at the helm of a ship. Armor still answers by itself (chargeUp)
   const seals = sealsOf(gear);
   const now = system.currentTick, s = st(player);
   // A short pause between hand casts (shorter with Haste), so mashing can't outrun the spells' effects.
@@ -113,11 +115,12 @@ const REST = { kill: ["killCastAt", KILL_TRIGGER_COOLDOWN], hurt: ["lastHurtTrig
 function chargeUp(player, sources, seals, held, isHand, cls, { action, event, amount }) {
   const s = st(player), now = system.currentTick;
   if (isHand) { if (now - (s.hitCounted ?? -99) < HIT_GAP) return; s.hitCounted = now; }
-  const [field, ticks] = (!event?.starts && REST[action]) || [], may = !field || now - s[field] >= ticks;
+  const [field, ticks] = (!event?.starts && REST[action]) || [], may = !field || now - s[field] >= ticks, helm = steers(player);
   for (const g of sources) groupsOf(g.data.binds[action].filter(Boolean)).forEach((group, k) => {
     if (group.parts[0].def.starts !== event?.starts) return;   // 0.55.0: catching fire only sets off the scroll made for it, and nothing else does
     const key = `${g.id ?? g.part} ${action} ${k} ${group.steps}`;
     if (!charge(player, key, needOf(group, action, player), action, amount) || !may) return;
+    if (helm && group.steps.some((id) => get(id)?.shapes?.includes("move"))) return;   // a step or a blink would throw the pilot out of the seat: it stays full
     if (!castSteps(player, group.steps, seals, held, isHand, cls, { charged: true, action, event })) return;
     spent(player, key);
     if (field) s[field] = now;

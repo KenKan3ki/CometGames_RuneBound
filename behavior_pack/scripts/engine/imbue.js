@@ -22,8 +22,9 @@ import { get } from "./registry.js";
 import { gearAt } from "./gear.js";
 import { MAX_LEVEL, hostile } from "./levels.js";
 import { sealProduct } from "./mana.js";
+import { steers } from "./helm.js";
 import { notify } from "./notify.js";
-import { fizz } from "./refuse.js";
+import { fizz, refuse } from "./refuse.js";
 import { isPlayer } from "./player.js";
 import { st } from "./state.js";
 import * as FX from "./fx.js";
@@ -90,6 +91,7 @@ const another = (mix, last) => { const l = mix.filter((id) => id !== last); retu
 export function tryImbue(player, quiet = false) {
   const h = heldSeal(player), now = system.currentTick;
   if (activeImbue(player)) return true;
+  if (steers(player)) { if (!quiet) refuse(player); return true; }
   const c = h ? chargeOf(player, h.gid, h.fill) : 0;
   if (c < 100) { if (!quiet) fizz(player, h ? Math.floor(c / 20) : 0, h?.def.imbue, 0.8 + c / 100); return true; }
   const { def, gid, more } = h, ticks = IMBUE_TICKS + more, as = def.mix ? another(def.mix) : def.id;

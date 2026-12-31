@@ -9,6 +9,7 @@ import { equippedGear, gearAt, isBound, sealsOf } from "../engine/gear.js";
 import { tryImbue } from "../engine/imbue.js";
 import { SIGILS, useSigil } from "../engine/levels.js";
 import { bonusMana, getMana, maxMana, sealProduct, setBonusMana, setMana } from "../engine/mana.js";
+import { steers } from "../engine/helm.js";
 import { notify } from "../engine/notify.js";
 import { fizz, refuse } from "../engine/refuse.js";
 import { heldType, isPlayer, takeHeld } from "../engine/player.js";
@@ -94,6 +95,11 @@ world.afterEvents.itemStartUse.subscribe(({ source: player, itemStack }) => {
   if (isPlayer(player) && isCrossbow(itemStack?.typeId)) return startLoad(player);
   if (!isPlayer(player) || !canHold(itemStack?.typeId)) return;
   const s = st(player), now = system.currentTick;
+  if (steers(player)) {   // no bar that fills for nothing
+    refuse(player); s.tapPending = null;
+    s.hold = { start: now, typeId: itemStack.typeId, slowed: false, plain: true, done: true };
+    return;
+  }
   if (!isBound(player, "hold") || lookingUp(player)) {
     // No Hold skill (or looking up: the imbue seal): a plain click. Cast now unless the itemUse event already did.
     const imbue = lookingUp(player);

@@ -17,7 +17,12 @@
 - **Ships already standing in a world** get an empty slot and chest; nothing has to be packed up again.
 - Tests: tools/t_ship_fuel.mjs, all of it through the game loop.
 - **Ask John after he plays:** does crouch + use open the slot and the chest, on the PS5 and with touch, and does your own bag still open afterwards (MCPE-115861: a horse's screen without a slot once locked it)? Do only crystals fit? Is the ship drawn at a good size in it? Does an empty one float down, and fly again with a new crystal? Is 5 and 10 minutes right? Does the chest creak twice?
-- Settled in his guide and still not built: no skills while you steer.
+
+## The pilot can't cast (Dec 31). Not tried in Minecraft
+- John, 18:12, on whether the pilot can cast while flying: "Zip it, no casting". Only in the pilot's seat of the two ships, also while it stands on the ground. Passengers cast, and so does anybody on the Sky Manta or in the Rune Sling.
+- **Off:** every button (use, crouch + use, Hold, overdraw, special bolt), Strike skills on your hits and arrows, and the imbue seal. A press gives the dull knock and grey puff of refuse.js, no text and no cost; hits stay quiet. A held button starts no channel, and the bow doesn't say a skill shot is ready. Plain hits and arrows still work.
+- **Still on, our choice:** armor. A Guard skill goes off by itself when you're hit, so the pilot isn't helpless. Only the ones that move you (Blink, Tumble, Escape Artist and the like) wait, fully charged, because they'd take you out of the seat. Also still on: trinkets, food, the Grimoire, learning a Worn Scroll, songs and summons that were there before.
+- `steers` in engine/helm.js; asked in castAction and chargeUp (cast.js), tryImbue, itemStartUse (right_click.js) and bow.js. Tests: tools/t_helm.mjs.
 
 ## Seventh test build (Dec 31): Runebound-0.71.6-ships-test7.zip, with the Rune Sling
 - John saw the pictures: "Zip the Rune Sling". The ships are the same as in the sixth. Not a release. Then "Push everything in main": all of this is on main since December 31, still in no release.
