@@ -13,7 +13,7 @@ import { system, world } from "@minecraft/server";
 import * as V from "./vec.js";
 import { alive, bodyOf, isFriend, playerOf } from "./helper_aim.js";
 import { BOLTS, lineTo, shoot } from "./helper_bolts.js";
-import { escort, fight, held, wing } from "./helper_fly.js";
+import { escort, fight, held, perch, wing } from "./helper_fly.js";
 import { riderOf } from "./beasts.js";
 import { HAWK } from "./hawk.js";
 import { __test as rest, enemyInReach, foeOf, foesNear, land, modeOf, wants } from "./helper_hits.js";
@@ -26,7 +26,8 @@ const melee = (id, reach, hit, every, more) => ({ damage: HELPERS[id].hit, reach
 const shot = (bolt, charge, every, more) => ({ bolt, charge, every, sees: BOLTS[bolt].range - 2, ...more });
 /** reach: blocks between the two bodies; hit: ticks from the start of the swing to the blow in its clip; every: ticks from one attack to the next (longer than the clip);
  *  charge: ticks before a shot leaves; sees: how far it looks for an enemy; fly: blocks a tick, and for those that keep their distance how far (hold) and how high above it (up);
- *  dive: how high above its enemy it goes first. */
+ *  dive: how high above its enemy it goes first; they all come down beside you. walks: it walks there; floats: it has no legs and rests just above the ground
+ *  (walk: blocks a tick; leap: ticks it crouches before it jumps into the air; flap: that sound, its volume and pitch). */
 export const KINDS = {
   "mcrpg:spirit_wolf": melee("mcrpg:spirit_wolf", 1.2, 4, 20),
   "mcrpg:stone_golem": melee("mcrpg:stone_golem", 2, 12, 26),
@@ -34,14 +35,14 @@ export const KINDS = {
   "mcrpg:spindle_spider": melee("mcrpg:spindle_spider", 1.8, 9, 26),
   "mcrpg:crystal_beetle": melee("mcrpg:crystal_beetle", 1.8, 10, 22),
   "mcrpg:frost_mammoth": melee("mcrpg:frost_mammoth", 2, 18, 34),
-  "mcrpg:storm_raven": melee("mcrpg:storm_raven", 1.6, 12, 27, { fly: { speed: 0.42 } }),
-  [HAWK]: melee(HAWK, 1.7, 8, 18, { fly: { speed: 0.5, dive: 4 }, sees: 20 }),
-  "mcrpg:wisp": shot("mcrpg:wisp_bolt", 14, 30, { fly: { speed: 0.3, hold: 5, up: 1.2 } }),
-  "mcrpg:frost_sprite": shot("mcrpg:frost_shard", 14, 46, { fly: { speed: 0.3, hold: 5, up: 1.2 } }),
+  "mcrpg:storm_raven": melee("mcrpg:storm_raven", 1.6, 12, 27, { fly: { speed: 0.42, walks: true, walk: 0.055, leap: 5, flap: ["mob.phantom.flap", 0.5, 1.5] } }),
+  [HAWK]: melee(HAWK, 1.7, 8, 18, { fly: { speed: 0.5, dive: 4, walks: true, walk: 0.06, leap: 5, flap: ["mob.phantom.flap", 0.5, 1.3] }, sees: 20 }),
+  "mcrpg:wisp": shot("mcrpg:wisp_bolt", 14, 30, { fly: { speed: 0.3, hold: 5, up: 1.2, floats: true, walk: 0.08, leap: 6, flap: ["mob.allay.idle", 0.6, 1.2] } }),
+  "mcrpg:frost_sprite": shot("mcrpg:frost_shard", 14, 46, { fly: { speed: 0.3, hold: 5, up: 1.2, floats: true, walk: 0.1, leap: 5, flap: ["mob.phantom.flap", 0.3, 2.0] } }),
   "mcrpg:ember_imp": shot("mcrpg:ember_bolt", 18, 42),
   "mcrpg:rune_sentinel": shot("mcrpg:rune_bolt", 15, 54),
-  "mcrpg:spirit_dragon": { sees: 14, fly: { speed: 0.34, hold: 3.5, up: 0.8 } },   // its breath: beasts.js
-  "mcrpg:sky_manta": { sees: 0, fly: { speed: 0.34 } },   // fights nobody
+  "mcrpg:spirit_dragon": { sees: 14, fly: { speed: 0.34, hold: 3.5, up: 0.8, walks: true, walk: 0.07, leap: 9, flap: ["mob.enderdragon.flap", 0.35, 1.3] } },   // its breath: beasts.js
+  "mcrpg:sky_manta": { sees: 0, fly: { speed: 0.34, floats: true, walk: 0.13, leap: 7, flap: ["mob.enderdragon.flap", 0.3, 1.6] } },   // fights nobody
 };
 const RISEN = { sees: 16, risen: true };
 export const PREY = "mcrpg_prey";
@@ -86,7 +87,7 @@ function engage(f, foe) {
   f.foe = foe; tag(foe, true);
   if (f.on) return;
   f.on = true;
-  if (f.e.typeId === HAWK) wing(f, true); else tell(f.e, "mcrpg:engage");
+  if (f.kind.fly) wing(f, true); if (f.e.typeId !== HAWK) tell(f.e, "mcrpg:engage");
   if (!f.kind.risen) show(f.e, "hunt", true);
 }
 /** Nobody left: it lets go at once. */
@@ -159,8 +160,9 @@ function tick() {
       if (f.foe && !fair(f.e, f.foe)) cease(f);
       if ((now + i) % LOOK === 0) { const foe = !f.kind.sees || now < (f.blind ?? 0) || (f.e.typeId === HAWK && held(f.e)) ? undefined : pick(f, now); if (foe) engage(f, foe); else cease(f); }
       if (f.kind.fly && f.on !== undefined) {   // once it has looked round for the first time
-        if (modeOf(f.e) === "standby" || (!f.kind.sees && riderOf(f.e))) f.v = undefined;
-        else if (f.foe) fight(f, now); else escort(f, now);
+        if (!f.kind.sees && riderOf(f.e)) { wing(f, true); f.v = undefined; }
+        else if (modeOf(f.e) === "standby") { if (!perch(f, f.wait ??= { ...f.e.location }, now, true)) f.v = undefined; }
+        else { f.wait = undefined; if (f.foe) fight(f, now); else escort(f, now); }
       }
       if (!f.foe || f.kind.risen) continue;
       if (f.kind.bolt) fire(f, now); else if (f.kind.hit) strike(f, now);

@@ -25,7 +25,15 @@
     "spawn": "animation.mcrpg.spirit_dragon.spawn",
     "hurt": "animation.mcrpg.spirit_dragon.hurt",
     "die": "animation.mcrpg.spirit_dragon.die",
-    "notice_controller": "controller.animation.mcrpg.spirit_dragon.notice"
+    "notice_controller": "controller.animation.mcrpg.spirit_dragon.notice",
+    "stand": "animation.mcrpg.spirit_dragon.stand",
+    "fold": "animation.mcrpg.spirit_dragon.fold",
+    "walk": "animation.mcrpg.spirit_dragon.walk",
+    "flare": "animation.mcrpg.spirit_dragon.flare",
+    "leap": "animation.mcrpg.spirit_dragon.leap",
+    "wings": "animation.mcrpg.spirit_dragon.wings",
+    "glow": "animation.mcrpg.spirit_dragon.glow",
+    "leap_controller": "controller.animation.mcrpg.spirit_dragon.leap"
    },
    "scripts": {
     "initialize": [
@@ -33,21 +41,60 @@
      "variable.heat_e = 0.0;",
      "variable.cue = 0.0;",
      "variable.fade = 0.0;",
+     "variable.glide = 0.0;",
      "variable.amp = 0.0;",
      "variable.flap = 0.0;",
-     "variable.bank = 0.0;"
+     "variable.ground = 0.0;",
+     "variable.ground_e = 0.0;",
+     "variable.shut = 0.0;",
+     "variable.shut_e = 0.0;",
+     "variable.flare = 0.0;",
+     "variable.flare_e = 0.0;",
+     "variable.pace = 0.0;",
+     "variable.step = 0.0;",
+     "variable.bank = 0.0;",
+     "variable.yaw = query.body_y_rotation;"
     ],
     "pre_animation": [
+     "variable.ground = math.clamp(variable.ground + ((query.property('mcrpg:pose') >= 2 && query.is_alive) ? 5.0 : -6.0) * query.delta_time, 0.0, 1.0);",
+     "variable.ground_e = variable.ground * variable.ground * (3.0 - 2.0 * variable.ground);",
+     "variable.shut = math.clamp(variable.shut + ((query.property('mcrpg:pose') == 2 && query.is_alive) ? 1.7 : -5.0) * query.delta_time, 0.0, 1.0);",
+     "variable.shut_e = variable.shut * variable.shut * (3.0 - 2.0 * variable.shut);",
+     "variable.flare = math.clamp(variable.flare + ((query.property('mcrpg:pose') == 1 && query.is_alive) ? 2.5 : -5.0) * query.delta_time, 0.0, 1.0);",
+     "variable.flare_e = variable.flare * variable.flare * (3.0 - 2.0 * variable.flare);",
+     "variable.pace = variable.ground_e * math.clamp(query.modified_move_speed * 6.0 - 0.2, 0.0, 1.0);",
+     "variable.step = math.mod(query.modified_distance_moved * 90.0, 360.0);",
+     "variable.bank = math.lerp(variable.bank, math.clamp(math.min_angle(query.body_y_rotation - variable.yaw) / math.max(query.delta_time, 0.001) * -0.22, -28.0, 28.0), math.min(1.0, query.delta_time * 3.5));",
+     "variable.yaw = query.body_y_rotation;",
      "variable.fade = math.clamp(variable.fade + ((query.is_charged && query.is_alive) ? 9.0 : -3.6) * query.delta_time, 0.0, 1.0);",
      "variable.cue = query.is_charged ? math.min(1.0, variable.cue + 1.6 * query.delta_time) : (variable.fade > 0.0 ? variable.cue : 0.0);",
      "variable.heat = variable.cue * variable.fade;",
      "variable.heat_e = variable.heat * variable.heat * (3.0 - 2.0 * variable.heat);",
-     "variable.amp = math.clamp(0.62 + math.sin(query.life_time * 36.0 + 40.0) * 0.7 + query.vertical_speed * 0.5, 0.18, 1.0) * (1.0 - 0.45 * variable.heat_e) * math.clamp((query.life_time - 1.7) * 2.0, 0.0, 1.0);",
-     "variable.flap = math.mod(variable.flap + query.delta_time * (210.0 + 150.0 * variable.amp), 360.0);",
-     "variable.bank = math.clamp(variable.bank + (math.clamp(query.yaw_speed * -4.0, -26.0, 26.0) - variable.bank) * math.min(1.0, query.delta_time * 4.0), -26.0, 26.0);"
+     "variable.glide = variable.glide + (math.clamp((query.modified_move_speed - 0.6) * 4.0, 0.0, 1.0) * ((math.sin(query.life_time * 36.0 + 40.0) > 0.6 && query.vertical_speed < 0.3) ? 1.0 : 0.0) - variable.glide) * math.min(1.0, query.delta_time * 3.0);",
+     "variable.amp = (1.0 - 0.8 * variable.glide) * (1.0 - 0.45 * variable.heat_e) * math.clamp((query.life_time - 1.7) * 2.0, 0.0, 1.0) * (1.0 + 0.25 * variable.flare_e) * (1.0 - 0.75 * variable.ground_e);",
+     "variable.flap = math.mod(variable.flap + query.delta_time * (210.0 + 150.0 * variable.amp) * (1.0 - 0.3 * math.cos(variable.flap)), 360.0);"
     ],
     "animate": [
-     "fly",
+     {
+      "fly": "1.0 - variable.ground_e"
+     },
+     {
+      "wings": "1.0 - variable.shut_e"
+     },
+     "glow",
+     {
+      "stand": "variable.ground_e"
+     },
+     {
+      "fold": "variable.shut_e"
+     },
+     {
+      "walk": "variable.pace"
+     },
+     {
+      "flare": "variable.flare_e * (1.0 - variable.ground_e)"
+     },
+     "leap_controller",
      {
       "look": "query.life_time > 2.4"
      },

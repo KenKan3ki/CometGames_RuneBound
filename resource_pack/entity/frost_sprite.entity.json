@@ -21,7 +21,12 @@
     "spawn": "animation.mcrpg.frost_sprite.spawn",
     "hurt": "animation.mcrpg.frost_sprite.hurt",
     "die": "animation.mcrpg.frost_sprite.die",
-    "notice_controller": "controller.animation.mcrpg.frost_sprite.notice"
+    "notice_controller": "controller.animation.mcrpg.frost_sprite.notice",
+    "rest": "animation.mcrpg.frost_sprite.rest",
+    "flare": "animation.mcrpg.frost_sprite.flare",
+    "leap": "animation.mcrpg.frost_sprite.leap",
+    "leap_controller": "controller.animation.mcrpg.frost_sprite.leap",
+    "skim": "animation.mcrpg.frost_sprite.skim"
    },
    "scripts": {
     "initialize": [
@@ -31,9 +36,19 @@
      "variable.kick = 0.0;",
      "variable.thrust = 0.0;",
      "variable.recoil = 0.0;",
-     "variable.flap = 0.0;"
+     "variable.flap = 0.0;",
+     "variable.sits = 0.0;",
+     "variable.sits_e = 0.0;",
+     "variable.flare = 0.0;",
+     "variable.flare_e = 0.0;",
+     "variable.low = 0.0;"
     ],
     "pre_animation": [
+     "variable.sits = math.clamp(variable.sits + ((query.property('mcrpg:pose') >= 2 && query.is_alive && query.modified_move_speed < 0.12) ? 2.6 : -6.0) * query.delta_time, 0.0, 1.0);",
+     "variable.sits_e = variable.sits * variable.sits * (3.0 - 2.0 * variable.sits);",
+     "variable.flare = math.clamp(variable.flare + ((query.property('mcrpg:pose') == 1 && query.is_alive) ? 3.0 : -3.5) * query.delta_time, 0.0, 1.0);",
+     "variable.flare_e = variable.flare * variable.flare * (3.0 - 2.0 * variable.flare);",
+     "variable.low = math.clamp(variable.low + ((query.property('mcrpg:pose') >= 1 && query.is_alive) ? 3.0 : -2.0) * query.delta_time, 0.0, 1.0);",
      "variable.kick = (variable.was > 0.5 && !query.property('mcrpg:strike') && variable.heat > 0.5) ? 1.0 : math.max(0.0, variable.kick - query.delta_time * 1.4);",
      "variable.heat = math.clamp(variable.heat + ((query.property('mcrpg:strike')) ? 1.6 : -4.5) * query.delta_time, 0.0, 1.0);",
      "variable.was = query.property('mcrpg:strike') ? 1.0 : 0.0;",
@@ -44,10 +59,10 @@
     ],
     "animate": [
      {
-      "idle": "math.clamp((query.life_time - 1.7) * 3.3, 0.0, 1.0) * (1.0 - 0.8 * variable.heat_e)"
+      "idle": "(math.clamp((query.life_time - 1.7) * 3.3, 0.0, 1.0) * (1.0 - 0.8 * variable.heat_e)) * (1.0 - variable.sits_e)"
      },
      {
-      "fly": "query.life_time > 2.0 ? math.min(1.0, query.modified_move_speed) * (1.0 - 0.7 * variable.heat_e) : 0.0"
+      "fly": "(query.life_time > 2.0 ? math.min(1.0, query.modified_move_speed) * (1.0 - 0.7 * variable.heat_e) : 0.0) * (1.0 - variable.sits_e)"
      },
      {
       "look": "query.life_time > 2.0"
@@ -62,7 +77,17 @@
      },
      {
       "die": "query.is_alive ? 0.0 : math.min(1.0, query.death_ticks * 0.1)"
-     }
+     },
+     {
+      "rest": "variable.sits_e"
+     },
+     {
+      "flare": "variable.flare_e"
+     },
+     {
+      "skim": "variable.low * (1.0 - variable.sits_e)"
+     },
+     "leap_controller"
     ]
    },
    "render_controllers": [

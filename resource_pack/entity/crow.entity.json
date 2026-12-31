@@ -48,6 +48,7 @@
      "variable.sink = 0.0;",
      "variable.bank = 0.0;",
      "variable.sleep = 0.0;",
+     "variable.glide = 0.0;",
      "variable.flap = 1.0;",
      "variable.own = math.random(0.0, 360.0);",
      "variable.yaw = query.body_y_rotation;"
@@ -58,8 +59,9 @@
      "variable.sink = math.lerp(variable.sink, math.clamp(query.vertical_speed * -0.3, 0.0, 1.0), math.min(1.0, query.delta_time * 6.0));",
      "variable.bank = math.lerp(variable.bank, math.clamp(math.min_angle(query.body_y_rotation - variable.yaw) / math.max(query.delta_time, 0.001) * -0.22, -38.0, 38.0), math.min(1.0, query.delta_time * 5.0));",
      "variable.yaw = query.body_y_rotation;",
-     "variable.flap = math.clamp(variable.flap + ((variable.climb < 0.2 && (variable.sink > 0.35 || math.sin(query.life_time * 70.0 + variable.own) > 0.55)) ? -4.0 : 5.0) * query.delta_time, 0.0, 1.0);",
-     "variable.beat = math.mod(variable.beat + query.delta_time * (500.0 + 700.0 * variable.flap + 300.0 * variable.climb), 360.0);",
+     "variable.glide = variable.glide + (math.clamp((query.modified_move_speed - 0.6) * 4.0, 0.0, 1.0) * ((math.sin(query.life_time * 70.0 + variable.own) > 0.6 && query.vertical_speed < 0.3) ? 1.0 : 0.0) - variable.glide) * math.min(1.0, query.delta_time * 3.0);",
+     "variable.flap = 1.0 - variable.glide;",
+     "variable.beat = math.mod(variable.beat + query.delta_time * (500.0 + 700.0 * variable.flap + 300.0 * variable.climb) * (1.0 + 0.3 * math.cos(variable.beat)), 360.0);",
      "variable.sleep = math.clamp(variable.sleep + (((query.time_of_day > 0.79 || query.time_of_day < 0.21) && query.is_on_ground && query.is_alive && query.modified_move_speed < 0.05 && query.hurt_time <= 0.0 && math.abs(query.target_y_rotation) < 8.0) ? 0.5 : -4.0) * query.delta_time, 0.0, 1.0);"
     ],
     "animate": [
