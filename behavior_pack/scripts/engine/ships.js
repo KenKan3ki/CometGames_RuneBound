@@ -1,4 +1,4 @@
-// 0.71.0 The Rune Plane and the Rune Airship. The game flies them (entities/rune_plane.json, rune_airship.json, made by tools/ships/build.py);
+// The Rune Plane and the Rune Airship. The game flies them (entities/rune_plane.json, rune_airship.json, made by tools/ships/build.py);
 // this only looks after who is aboard: a hint, and slow falling until you land when you get off in the air.
 import { slow, soft } from "./beasts.js";
 import { notify } from "./notify.js";

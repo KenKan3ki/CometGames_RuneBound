@@ -71,7 +71,7 @@ def shader(m, glow):
             return pick(R["wood"], t)
         if mat == "crystal":
             t = .30 + .20 * (((x * 2 + y) // 3) % 3) + .20 * noise(x, y, 3, key) + L * .6 + (.18 if x == 0 or y == 0 else 0)
-            return pick(R["crystal"], t if glow else t - .25) + ((GLOW,) if glow else ())
+            return pick(R["crystal"][2:] if glow else R["crystal"], t if glow else t - .25) + ((GLOW,) if glow else ())
         if ":" in mat:                                                  # a carved stone. "lift:down" has its sign on that face, "push2:south" twice as big
             name, face = mat.split(":"); size = 2 if name[-1] == "2" else 1; sign = SIGNS[name[:4]]
             if f == face or face == "out" and f in ("east", "west"):

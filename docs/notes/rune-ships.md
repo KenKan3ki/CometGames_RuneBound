@@ -1,5 +1,5 @@
-# Runebound notes: 0.71.0
-Not zipped yet, and not tried in Minecraft.
+# Runebound notes: the Rune Plane and the Rune Airship
+No version number yet: 0.71.0 is taken by other work. When this is zipped, rename this file to that version. Not tried in Minecraft.
 
 ## The Rune Plane and the Rune Airship (Dec 31)
 - John: "make a RunePunk type airship and airplane that could work in minecraft bedrock". He asked to change the first look (a balloon, a propeller, cyan runes) and said "look at the document": his RunePunk style guide, a Claude Doc.

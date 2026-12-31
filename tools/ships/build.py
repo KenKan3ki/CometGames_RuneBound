@@ -1,5 +1,5 @@
 """python3 tools/ships/build.py: writes every file of the Rune Plane and the Rune Airship into the two packs. Safe to run again.
-Shapes and paint: model.py. The soft landing and the two hints: behavior_pack/scripts/engine/ships.js. How they fly: docs/notes/0.71.0.md."""
+Shapes and paint: model.py. The soft landing and the two hints: behavior_pack/scripts/engine/ships.js. How they fly: docs/notes/rune-ships.md."""
 import json
 from pathlib import Path
 from PIL import Image

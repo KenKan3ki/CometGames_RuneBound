@@ -1,4 +1,4 @@
-// 0.71.0 The Rune Plane and the Rune Airship: their files, the soft landing (engine/ships.js), and spells cast from the seat.
+// The Rune Plane and the Rune Airship: their files, the soft landing (engine/ships.js), and spells cast from the seat.
 // How they steer can only be tried in the game. Run: sh run_node.sh t_ships.mjs
 import { existsSync, readFileSync } from "node:fs";
 import { addPlayer, newWorld, run } from "./runesim.mjs";
