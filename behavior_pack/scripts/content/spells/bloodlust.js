@@ -20,8 +20,8 @@ export default {
       text: "For 8 seconds, you're healed for 10% of the damage you deal, with your axe and with your skills.",
       cast(ctx) {
         const { v } = ctx, end = ctx.lasts(160), red = [0.85, 0.06, 0.08], p = ctx.player;
-        ctx.onDealt("bloodlust", end, (mob, damage, c) => {
-          c.heal(p, damage * 0.1);
+        ctx.onDealt("bloodlust", end, (mob, damage, c, plain) => {
+          c.heal(p, plain * 0.1);
           if (mob?.isValid) ctx.streak(v.up(mob.location, 1), v.up(p.location, 1), "fire", { step: 0.4, size: 0.12, color: red });
         });
         for (let t = 0; t < end; t += 14) ctx.later(t + 1, () => ctx.rise(p.location, "fire", { count: 4, radius: 0.5, size: 0.13, life: 0.6, color: red }));

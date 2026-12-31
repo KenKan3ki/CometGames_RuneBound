@@ -25,7 +25,7 @@ export default {
             ctx.sure().apply(m, { damage: 6 + more * 2, knock: 0.4 }, dir, "steel");
             for (const s of [-1, 1]) for (let k = 0; k < 5; k++) ctx.glow(v.add(at, { x: s * (0.08 + Math.sin(k * 0.7) * 0.32), y: 0.35 - k * 0.16, z: 0 }), "fire", { size: 0.16, life: 0.6, color: [0.95, 0.12, 0.2] });   // a heart
             ctx.sound("random.orb", at, { volume: 0.6, pitch: 0.6 });
-            if (more) ctx.notify(`§cHeartseeker: §7+${more} heart${more > 1 ? "s" : ""} for the distance`, 30);
+            if (more) ctx.notify(`§cHeartseeker: §7+${Math.round(more * (ctx.grow ?? 1))} hearts for the distance`, 30);
             l.land(ctx.hitEntity(m));
           },
           onBlock() { l.done(); } });

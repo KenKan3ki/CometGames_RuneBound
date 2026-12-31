@@ -18,6 +18,7 @@ import { FASTER, sourceOf } from "./charges.js";
 import { plainTrinket } from "./compass.js";
 import { ELEMENT_NAME } from "./codex.js";
 import { aboutText, factsOf } from "./facts.js";
+import { atLevel, growthLine, shownLevel } from "./growth_text.js";
 import { MAX_LEVEL, SIGILS } from "./levels.js";
 import { TRINKETS } from "./relics.js";
 import { get, idOfType, isBookType } from "./registry.js";
@@ -62,8 +63,10 @@ function contentLore(def) {
   const head = def.type === "spell" ? say("d", `${cls?.name ?? "Any class"} ${KIND_NAME[def.kind]} skill${def.element ? ` · ${ELEMENT_NAME[def.element]}` : ""}`)
     : def.type === "rune" ? say("d", def.cls ? `${cls.name} rune` : def.casters ? "Rune · caster classes" : "Rune · any class")
     : say("6", def.imbue ? "Imbue seal · any class" : "Seal · any class");
-  const out = [...head, ...facts(def), GAP, ...say("7", aboutText(def))];
+  const lvl = shownLevel(def), out = [...head, ...facts(atLevel(def, lvl)), GAP, ...say("7", aboutText(def))];
   if (def.type === "spell" && out.length < 14) out.splice(out.indexOf(GAP), 0, ...fact("Right-click", "learn it, and keep it"));
+  const grows = growthLine(def, lvl), line = grows ? say("8", grows) : [];
+  if (out.length + line.length <= 14) out.splice(out.indexOf(GAP), 0, ...line);
   return out;
 }
 

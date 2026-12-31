@@ -2,7 +2,7 @@
 
 This is the one page to read before you change anything, for any AI or person. You need nothing but this repo.
 
-**Version in this repo: 0.72.3** (last release, December 31, 2026). Page last updated on December 31, 2026.
+**Version in this repo: 0.73.1** (last release, December 31, 2026). Page last updated on December 31, 2026.
 
 > **Keep this page true.** Whoever changes Runebound updates this page **in the same commit** as the work: the version above, "Right now", and any rule that changed. Rewrite the lines, don't add a history: history goes in `docs/notes/<version>.md`. `sh tools/runall.sh` fails when the version above isn't the one in the manifest, but only you can keep the rest right.
 
@@ -14,25 +14,24 @@ CometGames: Runebound is a class RPG add-on for Minecraft Bedrock: a behavior pa
 - **319 scrolls** hold skills. You put them on weapons and armor at the Arcane Table. Four kinds: Active (a button), Strike (every few hits), Guard (armor), Hybrid (button or armor).
 - **60 runes** change a skill, **41 seals** add a power to gear, **15 trinkets** have charges and are found in chests.
 - **Levels** stop at 10, 20, 30, 40 and 50 until you beat a boss for its sigil (`engine/levels.js`).
-- **Machines:** the Rune Plane and the Rune Airship fly (`engine/ships.js`), the Rune Sling throws you (`engine/sling.js`). Refined Amethyst is there as fuel, and nothing burns it yet.
+- **Machines:** the Rune Plane and the Rune Airship fly (`engine/ships.js`), the Rune Raft flies and you can stand on it (`engine/ships.js`), the Rune Sling throws you (`engine/sling.js`). Refined Amethyst is there as fuel, and nothing burns it yet.
 - Also: summons, a tameable hawk, the mini boss Old Strawjack, side skills, 49 meals with crops and a Butcher Table, a Grimoire (the in-game book).
 - **Needs Minecraft 26.70**, @minecraft/server 2.5.0 and server-ui 2.0.0. No beta APIs.
 
 ## Right now (December 31, 2026)
 
-This is release 0.72.3: the Rune Sling throws about 90 blocks instead of 20 (`docs/notes/0.72.3.md`). It was new in 0.72.1 and did nothing until 0.72.2 (`docs/notes/0.72.1.md`, `0.72.2.md`). In 0.72.0 (`docs/notes/0.72.0.md`): taunt that turns monsters round, summons that cost the mana they lock, Refined Amethyst, 20 RunePunk particles, the Lute, 13 new spell models, the Grapple with a launch, the Rune Plane, the Rune Airship, and flyers that land and walk. The numbers 0.71.0 to 0.71.6 were only test zips.
+This is release 0.73.1: the Rune Raft, a flying deck to stand on (`docs/notes/0.73.1.md`), and the Rune Sling throws about 90 blocks instead of 20 (`docs/notes/0.72.3.md`, first made on 0.72.2). In 0.73.0: skills hit harder with your level, high level scrolls start stronger, and the Warden has up to 2,500 health (`docs/notes/0.73.0.md`). In 0.72.2 the Rune Sling was mended: it did nothing when he sat down (`docs/notes/0.72.2.md`). It was new in 0.72.1 (`docs/notes/0.72.1.md`). In 0.72.0 (`docs/notes/0.72.0.md`): taunt that turns monsters round, summons that cost the mana they lock, Refined Amethyst, 20 RunePunk particles, the Lute, 13 new spell models, the Grapple with a launch, the Rune Plane, the Rune Airship, and flyers that land and walk. The numbers 0.71.0 to 0.71.6 were only test zips.
 
 | Work in progress | Where | State |
 | --- | --- | --- |
-| **The Rune Raft** | `claude/exciting-johnson-he9pln` | Built, not in a release: he said "you can make the Rune Raft" and sees the pictures first. `docs/notes/rune-raft.md` |
 | **The class fixes** | Not started | He took taunt first, and it works on his PS5. He hasn't picked any of the other seven, so build none (`BACKLOG.md`, Next) |
 | **The rest of RunePunk** | Not started | Settled with John, see `docs/plans/runepunk.md`: ten meal names, new looks for the Washi, Atlas and Castle armor (he sees pictures first), the 12 paper tools out. Ask him before you take one |
 
 Also good to know:
 
-- **Seen on John's PS5 on December 31** (test pack 1.1.6): taunt works, and both ships fly smoothly. The plane is faster since. He couldn't get onto a tower with the Grapple, so 0.72.0 has a launch: that one still has to be tried, and so does the Rune Sling's longer throw (0.72.3). In 0.72.2 it did throw him, about 20 blocks.
+- **Seen on John's PS5 on December 31** (test pack 1.1.6): taunt works, and both ships fly smoothly. The plane is faster since. He couldn't get onto a tower with the Grapple, so 0.72.0 has a launch: that one still has to be tried, and so does the Rune Sling's longer throw (0.72.3) and the Rune Raft (0.73.1). In 0.72.2 it did throw him, about 20 blocks.
 - **Most things since 0.27.0 were never confirmed in Minecraft.** What John did see: `docs/ps5-test-dec30.md`. What he still has to try: "Built, to try in game" in `BACKLOG.md`.
-- Other branches: `audit2-fixes`, `mine-and-log-fixes`, `smooth-wings`, and `claude/brave-ritchie-xjceew` are fully in main. `claude/exciting-johnson-he9pln` has 0.72.3 and the Rune Raft: check what main has. `flying-review` is an old draft, not to merge. Delete none without John's yes.
+- Other branches: `audit2-fixes`, `mine-and-log-fixes`, `smooth-wings`, and `claude/brave-ritchie-xjceew` are fully in main. `claude/exciting-johnson-he9pln` has 0.73.1: check that main has it. `flying-review` is an old draft, not to merge. Delete none without John's yes.
 
 ## John's rules
 
@@ -77,12 +76,12 @@ Not in the repo: old zips, renders, John's original art, Minecraft's own files. 
 1. **Pull first**, and look at the branches. More than one AI works here, and two builds once got the same number.
 2. Take what John asked you for, or a row from `BACKLOG.md` that he said yes to. If there's none, ask him which comes next. Don't pick from "Waits on John", "On hold" or "Later", and don't take what "Right now" says somebody else has.
 3. Open the notes that `docs/README.md` names for it, then only the code you need.
-4. Make the change, with a test in `tools/t_*.mjs` when it changes how the game plays.
+4. Make the change, with a test in `tools/t_*.mjs` when it changes how the game plays. A skill file's damage is what it does up to level 10; `engine/growth.js` does the rest (0.73.0).
 5. **Test:** `sh tools/runall.sh` (one to two minutes; Node and Python 3, nothing to install). It prints only what failed, and must end without a FAILED line. One file: `sh tools/run_node.sh t_rb.mjs`. For a change that shouldn't alter play, compare with `tools/replay.sh` (`docs/notes/0.23.1.md`).
 6. **In the same commit:** the work, its note in `docs/notes/<version>.md` (what changed, how it works, what wasn't tried in Minecraft, what to ask John), its line in `docs/README.md`, the row in `BACKLOG.md`, and this page.
 7. Push small commits. Never force-push. Bigger or unapproved work goes on a branch, and "Right now" says so. Can't push? Give John the changed files and the new text for this page.
 
-**Zip, only after his OK:** set `old` in `tools/pack.py` to the version the manifests have now (it's `[0,72,3]`, right for the next one). Then `python3 tools/pack.py <version>` (needs Pillow). It runs every test, sets the version and writes `/tmp/w/Runebound-<version>.zip`. Then set `old` and this page to the new version. Don't commit zips.
+**Zip, only after his OK:** set `old` in `tools/pack.py` to the version the manifests have now (it's `[0,73,1]`, right for the next one). Then `python3 tools/pack.py <version>` (needs Pillow). It runs every test, sets the version and writes `/tmp/w/Runebound-<version>.zip`. Then set `old` and this page to the new version. Don't commit zips.
 
 The tests play a mock of Minecraft. They catch broken code, not how something looks, feels or loads. Only John can check that, so end each piece of work with the few things he should try.
 
@@ -116,5 +115,6 @@ The tests play a mock of Minecraft. They catch broken code, not how something lo
 - An item that doesn't stack fills a whole bundle unless it has `minecraft:storage_weight_modifier` (0.69.0).
 - Scripts can't read or set a mob's target without beta APIs. A hit from a script does turn it (0.72.0, taunt).
 - Something a player rides through the air must never have gravity or change its speed when he gets on: then it didn't fly (rune-ships).
+- Health Boost stops at about 1,000 health in all. For more on a mob that isn't ours: `engine/tough.js` (0.73.0).
 - Pushes to a player arrive a few ticks late. Test movement with a delay (`LAG` in `tools/t_hook.mjs`), or he drifts off where you put him (0.72.0).
 - The Kitchen Counter, Scribing Desk and Arcane Table change `resource_pack/ui/data_driven_container_screen.json`, which Mojang asks creators not to do. Check all three after each Minecraft update.

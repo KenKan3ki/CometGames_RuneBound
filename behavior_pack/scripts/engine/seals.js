@@ -19,12 +19,13 @@ export function sealsAnswer(player, hook, ...args) {
 }
 
 /** This player's weapon or arrow hurt a mob: what their seals add to it (a skill's own damage has it already, api.js hurt). */
-export function weaponHurt(player, mob, damage, cause = "entityAttack") {
+/** `dealt`: with what a skill arrow's level and runes added. */
+export function weaponHurt(player, mob, damage, cause = "entityAttack", dealt = damage) {
   if (!mob?.isValid || !(damage > 0)) return;
   let h; try { h = mob.getComponent("minecraft:health"); } catch { return; }
   if (!h || !(h.currentValue > 0)) return;
   const max = h.effectiveMax || 20, hp = Math.min(max, h.currentValue + damage + takenNow(mob));
-  const more = sealDamage(player, () => makeCtx(player, "other", { cls: classOf(player) }).sure(), mob, { damage, hp, max });
+  const more = sealDamage(player, () => makeCtx(player, "other", { cls: classOf(player) }).sure(), mob, { damage: dealt, hp, max });
   takeHealth(mob, more, { quiet: true, cause, damagingEntity: player });
 }
 

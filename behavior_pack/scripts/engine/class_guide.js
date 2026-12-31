@@ -12,7 +12,7 @@ const GUIDE = {
   mage: ["Throw spells from far away and mix elements for bigger hits.", {
     "Mana": `refills ${R.mana.perSec} a second. Each Mage level adds ${MANA_PER_LEVEL} to the most you hold, each Mana Crystal ${MANA_CRYSTAL_BONUS}.`,
     "Overcharge": "short on mana, a spell still goes off, but you lose 1 heart for every 10 mana missing.",
-    "Reactions": "an element marks a mob for 6 seconds, and a second one sets the mark off. Water then frost freezes it. Water then storm stuns it. Frost then fire deals at least 3 more hearts. Fire then wind spreads the fire.",
+    "Reactions": "an element marks a mob for 6 seconds, and a second one sets the mark off. Water then frost freezes it. Water then storm stuns it. Frost then fire deals at least 3 more hearts, and more as you level up. Fire then wind spreads the fire.",
     "Easy to miss": "keeping the button down never costs hearts. Only a new press does.",
   }],
   fighter: ["Swing often and use short sword skills between your swings.", {
@@ -29,7 +29,7 @@ const GUIDE = {
   }],
   barbarian: ["Hit hard to fill your Rage, then go wild when it's full.", {
     "Rage": `starts empty. Each heart of damage you deal gives ${R.rage.perDamageDealt * 2}. It fades when you stop fighting.`,
-    "Frenzy": `starts by itself when Rage is full. For ${FRENZY_TICKS / 20} seconds you're stronger and faster, every skill is free, and each hit heals you half a heart. The bar shows the time left.`,
+    "Frenzy": `starts by itself when Rage is full. For ${FRENZY_TICKS / 20} seconds you're stronger and faster, skills are free, one a second, and each hit heals you half a heart. The bar shows the time left.`,
     "Easy to miss": "a skill you pay for takes Rage away, so Frenzy comes later.",
   }],
   ranger: ["Stay far away, land your arrows, and hold the draw a little longer for a skill.", {
@@ -41,8 +41,8 @@ const GUIDE = {
   rogue: ["Get behind a mob, build up combo points, then spend them on one finisher.", {
     "Energy": `pays for your skills and refills ${R.energy.perSec} a second.`,
     "Combo points": `the ${MAX_COMBO} pips beside the class name. Each dagger hit gives 1, and some skills give more. You keep them when you switch to another mob. They're gone after 10 seconds without a fight.`,
-    "Finishers": "Eviscerate, Low Blow, Quickening, Toxic Bloom, Assassinate and Perfect Poison use up all your points. More points make them stronger: Eviscerate deals 2.5 hearts with 1 point and 8.5 with 5.",
-    "Backstab": "a dagger hit from behind deals 1.5 more hearts. The first one out of Vanish deals 3 more.",
+    "Finishers": "Eviscerate, Low Blow, Quickening, Toxic Bloom, Assassinate and Perfect Poison use up all your points. More points make them stronger: Eviscerate deals over 3 times as much with 5 points as with 1.",
+    "Backstab": "a dagger hit from behind deals 1.5 more hearts. The first one out of Vanish deals 3 more, and that grows with your level.",
     "Easy to miss": "a finisher that hits nobody keeps your points, but the Energy is gone.",
   }],
   cleric: ["Keep yourself and your party alive, and burn the undead.", {

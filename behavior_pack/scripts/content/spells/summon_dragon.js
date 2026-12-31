@@ -15,11 +15,11 @@ export default {
   cost: 80,
   icon: { art16: true, glyph: [], colors: ["#d8d0b0", "#a2f2ea"] },   // drawn with the bedrock-mob skill (scroll_icons_batch7)
   recipe: ["minecraft:paper", "minecraft:bone_block", "minecraft:ender_pearl", "minecraft:glowstone_dust"],
-  stats: [{ icon: "heal", value: "60 hearts", caption: "health" }, { icon: "damage", value: "4 hearts", caption: "a second" }, { icon: "time", value: "3 sec", caption: "a breath" }, { icon: "reach", value: "8 blocks", caption: "reach" }],
+  stats: [{ icon: "heal", value: "60 hearts", caption: "health" }, { icon: "damage", value: "10 hearts", caption: "a second" }, { icon: "time", value: "3 sec", caption: "a breath" }, { icon: "reach", value: "8 blocks", caption: "reach" }],
   minion: "mcrpg:spirit_dragon",   // cost = what it locks: `bound` in MINIONS, engine/summons.js
   tools: {
     staff: {
-      text: "The dragon starts with 60 hearts, flies and can't be knocked back. Every 5 seconds it breathes soul fire for 3 seconds: everything in a line of 8 blocks takes 4 hearts a second. It grows stronger as you level up. The 80 mana it costs stays locked while it lives, so it comes alone.",
+      text: "The dragon starts with 60 hearts, flies and can't be knocked back. Every 5 seconds it breathes soul fire for 3 seconds: everything in a line of 8 blocks takes 10 hearts a second. It grows stronger as you level up. The 80 mana it costs stays locked while it lives, so it comes alone.",
       cast(ctx) {
         const e = ctx.summon("mcrpg:spirit_dragon", spotNear(ctx.player, 4));
         if (!e) return;

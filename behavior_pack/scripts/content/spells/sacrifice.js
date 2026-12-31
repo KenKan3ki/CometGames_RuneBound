@@ -22,7 +22,7 @@ export default {
       cast(ctx) {
         const { v } = ctx, m = ctx.nearestMinion(32);
         if (!m) return undefined;
-        const at = v.up(m.entity.location, 0.5), r = ctx.area(4), left = m.entity.getComponent("minecraft:health")?.currentValue ?? 0, damage = Math.min(24, 6 + left / 2), big = damage / 24;
+        const at = v.up(m.entity.location, 0.5), r = ctx.area(4), left = m.entity.getComponent("minecraft:health")?.currentValue ?? 0, damage = Math.min(24, 6 + left / 2 / (ctx.grow ?? 1)), big = damage / 24;
         ctx.letGo(m);
         ctx.streak(ctx.origin, at, "nature", { step: 0.6, size: 0.12 });
         for (let k = 0; k < 2; k++) ctx.later(k * 2, () => ctx.wave(at, "nature", { radius: 0.4, count: 40, speed: r * 2.3, size: 0.2 + big * 0.12, life: 0.45 }));

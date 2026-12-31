@@ -59,12 +59,12 @@ export function onBeat(player) {
 // ---- 0.28.0: more of the same
 /** Each time this player deals damage to a mob, with a weapon or a skill, for `ticks`: fn(mob, damage, ctx) (Bloodlust). */
 export function onDealt(player, key, ticks, fn, ctx) { (st(player).onDealt ??= {})[key] = { until: system.currentTick + ticks, fn, ctx }; }
-export function dealtNow(player, mob, damage) {
+export function dealtNow(player, mob, damage, plain = damage) {
   const all = st(player).onDealt;
   if (!all) return;
   for (const [key, w] of Object.entries(all)) {
     if (w.until < system.currentTick) { delete all[key]; continue; }
-    attempt("dealt", () => w.fn(mob, damage, w.ctx));
+    attempt("dealt", () => w.fn(mob, damage, w.ctx, plain));
   }
 }
 

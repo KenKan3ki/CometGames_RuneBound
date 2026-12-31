@@ -34,7 +34,7 @@ import { hostile, jobXp, masteryOf } from "./levels.js";
 import { hitWithElement } from "./elements.js";
 import { imbueHit } from "./imbue.js";
 import { runHook, runeBoost } from "./runes.js";
-import { noteHit, signal, skillHurt, struckBy, takeHealth, took, wasJustHit } from "./hits.js";
+import { noteGrown, noteHit, signal, skillHurt, struckBy, takeHealth, took, wasJustHit } from "./hits.js";
 import { kit } from "./skill_kit.js";
 
 /** What the runes on a summoning skill give the minion or risen it calls (Empower, Pack, Lasting, Lifebond, Second Life). */
@@ -185,9 +185,11 @@ const Ctx = {
     let mult = this.power * (this.dmgMult ?? 1) * (this.elemMult?.[elName] ?? 1);
     const health = e.getComponent?.("minecraft:health");
     const before = health?.currentValue ?? 0;
+    const grow = this.grow ?? 1;
+    if (isPlayer(e)) mult /= grow;   // players don't grow like mobs do (growth.js)
     if (this.isMarked(e)) mult *= 1.25;
     mult *= runeBoost(this, e, { hp: before, max: health?.effectiveMax || 20 });
-    if (m.payback && !(m.memo.paid ??= new Set()).has(e.id)) { m.memo.paid.add(e.id); amount += m.payback; }   // once per mob
+    if (m.payback && !(m.memo.paid ??= new Set()).has(e.id)) { m.memo.paid.add(e.id); amount += m.payback / grow; }   // once per mob
     if (m.lucky && Math.random() < 0.25) { mult *= 3; FX.burst(this.dim, V.up(e.location, 1.2), FX.elementOf("gold"), { count: 16, speed: 4, size: 0.16, life: 0.5 }); }
     if (this.lowHpMult && this.lowHpMult !== 1) {
       const ph = this.player.getComponent("minecraft:health");
@@ -199,16 +201,17 @@ const Ctx = {
     if (this.cls === "rogue" && isTaunted(e)) mult *= 1.3;
     if (cursedBy(e) === this.player.id) mult *= CURSE_MULT;   // 0.13.0: the Necromancer's Curse   // phase 5: Rogues hit mobs a Vanguard taunted harder
     const holy = this.cls === "cleric" && elName === "holy";
-    if (holy && !m.holyBane && isUndead(e)) mult *= this.undeadMult ?? 2;   // the Bone Sceptre makes it 3   // phase 5: the Cleric's holy attacks hurt undead twice as much
+    const twice = holy && !m.holyBane && isUndead(e) ? this.undeadMult ?? 2 : 1;
+    mult *= twice;   // the Bone Sceptre makes it 3   // phase 5: the Cleric's holy attacks hurt undead twice as much
     let raw = amount * mult;
     if (!this.chained) raw += sealDamage(this.player, this, e, { damage: raw, hp: before, max: health?.effectiveMax || 20 });   // Momentum, First Blood, Pin, Huntsman
-    const guarded = wasJustHit(e);
+    const guarded = wasJustHit(e), plain = isPlayer(e) ? 1 : grow;   // plain: what comes back from damage goes by the damage without growth
     // a player protected by an earlier hit: this one waits for the protection to end, so armor and extra hearts count (hits.js)
     const waits = !!m.sure && guarded && isPlayer(e);
     try { if (waits) takeHealth(e, raw, { cause, damagingEntity: this.player }, () => this.onKill(e)); else e.applyDamage(raw, { cause, damagingEntity: this.player }); } catch { return 0; }
     let after = e.isValid ? (health?.currentValue ?? before) : 0;
     let dealt = health ? Math.max(0, before - after) || raw : raw;
-    if (!waits && before - after > 0) { skillHurt(e, cause); took(e, before - after); }
+    if (!waits && before - after > 0) { skillHurt(e, cause); if (plain !== 1) noteGrown(e, cause, plain); took(e, before - after); }
     const full = guarded && !waits && !!health && before - after >= raw - 0.01;   // 0.39.0: the protection had just run out, and this hit starts it again
     // a copy made by a rune (Twin, Split, Fork...) lands in full, even on a mob that was just hit (engine/hits.js)
     if (m.sure && guarded && !waits && health && e.isValid && after > 0 && before - after < raw - 0.01) {
@@ -217,17 +220,17 @@ const Ctx = {
     }
     noteHit(e, full);
     const leech = (m.leech ?? 0) + (this.leech ?? 0);
-    if (leech > 0) this.heal(this.player, dealt * leech);
+    if (leech > 0) this.heal(this.player, dealt / plain * leech);
     const siphon = (m.siphon ?? 0) + (this.siphon ?? 0);
-    if (siphon > 0) { const max = maxMana(this.seals ?? [], this.player); setMana(this.player, getMana(this.player) + dealt * siphon, max); }
+    if (siphon > 0) { const max = maxMana(this.seals ?? [], this.player); setMana(this.player, getMana(this.player) + dealt / plain * siphon, max); }
     runHook(this, "onDamage", e, dealt);
     if (!e.isValid || after <= 0) this.onKill(e);
     // Runebound: a Mage's spell hitting a mob is the Mage's job in a fight (1 XP a hit, paid out each second).
     // 0.2.1: hostile mobs only, so hitting sheep or cows gives nothing.
     if (this.cls === "mage" && dealt > 0 && !this.chained && hostile(e)) jobXp(this.player, 1);
-    if (holy && dealt > 0) gainRes(this.player, dealt * (resOf("cleric").perHolyDamage ?? 0) * barGain(this.player), "cleric");
-    if (holy && dealt > 0 && (st(this.player).avenge ?? 0) > system.currentTick) this.avenge(e, dealt);   // Avenging Light
-    if (!this.ult) addUlt(this.player, ULT_PER_HIT + dealt * ULT_PER_DAMAGE);   // ultimates don't charge the meter
+    if (holy && dealt > 0) gainRes(this.player, dealt / plain / twice * (resOf("cleric").perHolyDamage ?? 0) * barGain(this.player), "cleric");
+    if (holy && dealt > 0 && (st(this.player).avenge ?? 0) > system.currentTick) this.avenge(e, dealt / plain);   // Avenging Light
+    if (!this.ult) addUlt(this.player, ULT_PER_HIT + dealt / plain * ULT_PER_DAMAGE);   // ultimates don't charge the meter
     if (this.trigger && dealt > 0) imbueHit(this.player, e, () => makeCtx(this.player, "other", { cls: this.cls }).sure());   // 0.60.0: a skill's hit (a seal or a trinket has no trigger)
     return dealt;
   },

@@ -18,7 +18,7 @@ export default {
   stats: [{ icon: "damage", value: "1 heart", caption: "each cut" }, { icon: "damage", value: "3 hearts", caption: "the slam" }, { icon: "reach", value: "5 blocks", caption: "reach" }],
   tools: {
     sword: {
-      text: "The mob you look at, up to 5 blocks away, is thrown about 6 blocks up and you go with it. Four cuts take 1 heart each, then you slam it down for 3 hearts, about 7 in all. The fall doesn't hurt you.",
+      text: "The mob you look at, up to 5 blocks away, is thrown about 6 blocks up and you go with it. Four cuts take 1 heart each, then you slam it down for 3 hearts, about 7 hearts in all. The fall doesn't hurt you.",
       cast(ctx) {
         const { v } = ctx, p = ctx.player, e = ctx.target(ctx.reach(5), 0.5), hit = ctx.ticking(), last = ctx.sure(), l = ctx.landLater(), dir = ctx.flatDir;
         if (e.nobody) Object.defineProperty(e, "location", { get: () => v.add(p.location, v.scale(dir, 1.5)) });   // you cut the air in front of you all the way up

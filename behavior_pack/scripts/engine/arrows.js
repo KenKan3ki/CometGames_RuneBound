@@ -5,6 +5,7 @@
 // Runes work on it too: Homing steers it, Pierce, Fork and Ricochet send new arrows on from where it hit, and the ones
 // that change damage or do something to a mob run when the arrow's own damage lands (skillArrowHurt).
 import { system } from "@minecraft/server";
+import { isPlayer } from "./player.js";
 import * as V from "./vec.js";
 import { runHook, runeBoost } from "./runes.js";
 import { giveBack, noteHit, takeHealth, wasJustHit } from "./hits.js";
@@ -97,15 +98,20 @@ export function skillArrowHurt(projectile, mob, damage) {
   noteHit(mob);
   let h; try { h = mob.getComponent("minecraft:health"); } catch { return; }
   const max = h?.effectiveMax || 20, before = Math.min(max, (h?.currentValue ?? 0) + damage);
-  const mult = (ctx.mod.powerRatio ?? 1) * (marked ? 1.25 : 1) * runeBoost(ctx, mob, { hp: before, max });
+  const grow = isPlayer(mob) ? 1 : ctx.grow ?? 1;
+  const mult = (ctx.mod.powerRatio ?? 1) / (isPlayer(mob) ? ctx.grow ?? 1 : 1) * (marked ? 1.25 : 1) * runeBoost(ctx, mob, { hp: before, max });
   let dealt = damage;
   if (mult > 1) dealt += takeHealth(mob, damage * (mult - 1), { cause: "projectile", damagingEntity: ctx.player }, () => ctx.onKill(mob));
   else if (mult < 1) { giveBack(mob, damage * (1 - mult)); dealt = damage * mult; }
+  a.dealt = dealt;
   const leech = ctx.mod.leech ?? 0;
-  if (leech > 0) ctx.heal(ctx.player, dealt * leech);
+  if (leech > 0) ctx.heal(ctx.player, dealt / grow * leech);
   runHook(ctx, "onDamage", mob, dealt);
   if (!mob.isValid || (h?.currentValue ?? 1) <= 0) ctx.onKill(mob);
 }
+
+/** What an arrow took in all, for the seals that add a share of it (Pin). */
+export const arrowDealt = (projectile, damage) => live.get(projectile?.id)?.dealt ?? damage;
 
 const NORMALS = { Up: { x: 0, y: 1, z: 0 }, Down: { x: 0, y: -1, z: 0 }, North: { x: 0, y: 0, z: -1 }, South: { x: 0, y: 0, z: 1 }, East: { x: 1, y: 0, z: 0 }, West: { x: -1, y: 0, z: 0 } };
 /** A skill arrow hit a block: it bounces (Ricochet), or does its effect; then it's removed so it can't be picked up. */
