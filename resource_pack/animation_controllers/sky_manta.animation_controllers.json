@@ -31,6 +31,29 @@
      ]
     }
    }
+  },
+  "controller.animation.mcrpg.sky_manta.leap": {
+   "initial_state": "no",
+   "states": {
+    "no": {
+     "transitions": [
+      {
+       "up": "query.property('mcrpg:pose') == 3"
+      }
+     ]
+    },
+    "up": {
+     "animations": [
+      "leap"
+     ],
+     "transitions": [
+      {
+       "no": "query.all_animations_finished && query.property('mcrpg:pose') != 3"
+      }
+     ],
+     "blend_transition": 0.1
+    }
+   }
   }
  }
 }

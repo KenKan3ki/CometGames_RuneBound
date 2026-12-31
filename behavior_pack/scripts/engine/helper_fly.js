@@ -5,7 +5,7 @@
 // The speed never changes suddenly, and neither does the way they face.
 //   fight   toward the enemy (the hawk goes up first and drops on it), and up again after a blow; those that shoot or breathe circle it slowly instead
 //   escort  a spot of its own near you, never in front of your eyes, or over the spot it guards
-//   perch   (lands) it comes down beside you once you stay somewhere, and takes off when you leave; (walks) down there it strolls about
+//   perch   (lands) it comes down beside you once you stay somewhere, and takes off when you leave; (walks) down there it strolls about, or (floats) rests just above the ground and has no legs
 // Standby: one that lands comes down where it is and waits. The others, and one with a rider (Sky Manta): it does nothing.
 import { system } from "@minecraft/server";
 import * as V from "./vec.js";
@@ -148,10 +148,10 @@ function come(f, at) {
 // ---- coming down, on the ground, and up again ----
 const tell = (e, event) => { try { e.triggerEvent(event); } catch { /* gone */ } };
 /** Up or down (its two component groups: no gravity, or the game's). */
-export function wing(f, up) { if (f.up !== up) { f.up = up; f.v = f.land = f.leap = f.stroll = undefined; tell(f.e, up ? "mcrpg:take_off" : "mcrpg:land"); } pose(f, up ? POSE.air : POSE.ground); }
-/** What its clips go by (the property mcrpg:pose of those that walk). */
+export function wing(f, up) { if (f.up !== up) { f.up = up; f.v = f.land = f.leap = f.stroll = undefined; if (!f.kind.fly.floats) tell(f.e, up ? "mcrpg:take_off" : "mcrpg:land"); } pose(f, up ? POSE.air : POSE.ground); }
+/** What its clips go by (the property mcrpg:pose). */
 const POSE = { air: 0, landing: 1, ground: 2, leap: 3 };
-function pose(f, n) { if (f.kind.fly.walks && f.pose !== n) { f.pose = n; f.e.setProperty("mcrpg:pose", n); } }
+function pose(f, n) { if (f.pose !== n) { f.pose = n; f.e.setProperty("mcrpg:pose", n); } }
 /** You told it to sit, it's on a lead or in a boat: it stays down. */
 export const held = (e) => !!e.getProperty("mcrpg:sits") || !!e.getComponent("minecraft:leashable")?.isLeashed || !!e.getComponent("minecraft:riding");
 /** True: it's down or on its way down, and flying is over for this tick. stay: on standby. */
@@ -159,14 +159,11 @@ export function perch(f, home, now, stay = false) {
   const { e, kind: { fly: k } } = f, l = e.location, near = FLY.perch + wide(e), sit = stay || held(e), away = Math.hypot(l.x - home.x, l.z - home.z), high = Math.abs(l.y - home.y);
   if (f.up === undefined) wing(f, !e.isOnGround);
   if (!f.up) {
-    if (sit || (away < near && high < 5 && !f.leap)) { if (k.walks && !sit) stroll(f, home, now); return true; }
-    if (k.walks) {   // a crouch, and then a jump into the air
-      if (!f.leap) { f.leap = now + k.leap; pose(f, POSE.leap); }
-      if (now < f.leap) return true;
-      try { e.dimension.playSound(k.flap[0], l, { volume: k.flap[1], pitch: k.flap[2] }); } catch { /* unloaded */ }
-      wing(f, true); e.applyImpulse({ x: 0, y: 0.3, z: 0 }); return true;
-    }
-    wing(f, true);
+    if (sit || (away < near && high < 5 && !f.leap)) { if (k.floats) hover(f, home, now, sit); else if (!sit) stroll(f, home, now); return true; }
+    if (!f.leap) { f.leap = now + k.leap; pose(f, POSE.leap); }   // a crouch, and then a jump into the air
+    if (now < f.leap) return true;
+    try { e.dimension.playSound(k.flap[0], l, { volume: k.flap[1], pitch: k.flap[2] }); } catch { /* unloaded */ }
+    wing(f, true); e.applyImpulse({ x: 0, y: 0.3, z: 0 }); return true;
   }
   const you = f.home && V.dist(f.home, home) > 1.5; if (!f.home || you) { f.home = { ...home }; f.quiet = now; }
   if (!sit && (away > near || now - f.quiet < 40)) { f.land = undefined; pose(f, POSE.air); return false; }   // you're on the move
@@ -190,6 +187,14 @@ function floorAt(dimension, x, y, z, far) {
 }
 /** How much more room than the raven it needs from you. */
 const wide = (e) => Math.max(0, bodyOf(e).extent.x - 0.4) * 3;
+/** One without legs, at rest: a hand above the ground (or where it is, over water). When you're too far it comes after you, just as low. */
+function hover(f, home, now, stay) {
+  const { e } = f, { center: c, extent } = bodyOf(e), away = Math.hypot(home.x - c.x, home.z - c.z), more = wide(e);
+  if (!f.stroll || now % 10 === 0) f.stroll = { ...f.stroll, y: (floorAt(e.dimension, c.x, c.y + 0.3, c.z, 4)?.y ?? c.y - extent.y - 0.1) + extent.y + 0.1 };
+  const s = f.stroll, go = !stay && away > (s.go ? 2.2 : 3.2) + more; if (!go && (s.go || !s.x)) Object.assign(s, { x: c.x, z: c.z }); s.go = go;
+  glide(f, { x: go ? home.x : s.x, y: s.y, z: go ? home.z : s.z }, f.kind.fly.walk, now, 0.1);
+  if (go) turnTo(f, deg(V.sub(home, c)), 5);
+}
 /** On the ground beside you: it stands and looks about, and every few seconds walks a bit. When you're farther than 3 blocks it comes after you (a big one: 4). */
 function stroll(f, home, now) {
   const { e } = f, l = e.location, s = (f.stroll ??= { at: now + 40 }), v = e.getVelocity(), more = wide(e), far = Math.hypot(home.x - l.x, home.z - l.z) > 3.2 + more;

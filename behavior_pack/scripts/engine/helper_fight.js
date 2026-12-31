@@ -26,7 +26,7 @@ const melee = (id, reach, hit, every, more) => ({ damage: HELPERS[id].hit, reach
 const shot = (bolt, charge, every, more) => ({ bolt, charge, every, sees: BOLTS[bolt].range - 2, ...more });
 /** reach: blocks between the two bodies; hit: ticks from the start of the swing to the blow in its clip; every: ticks from one attack to the next (longer than the clip);
  *  charge: ticks before a shot leaves; sees: how far it looks for an enemy; fly: blocks a tick, and for those that keep their distance how far (hold) and how high above it (up);
- *  dive: how high above its enemy it goes first; lands: it comes down beside you; walks: it walks there, and has the clips for all of that
+ *  dive: how high above its enemy it goes first; lands: it comes down beside you; walks: it walks there; floats: it has no legs and rests just above the ground
  *  (walk: blocks a tick; leap: ticks it crouches before it jumps into the air; flap: that sound, its volume and pitch). */
 export const KINDS = {
   "mcrpg:spirit_wolf": melee("mcrpg:spirit_wolf", 1.2, 4, 20),
@@ -42,7 +42,7 @@ export const KINDS = {
   "mcrpg:ember_imp": shot("mcrpg:ember_bolt", 18, 42),
   "mcrpg:rune_sentinel": shot("mcrpg:rune_bolt", 15, 54),
   "mcrpg:spirit_dragon": { sees: 14, fly: { speed: 0.34, hold: 3.5, up: 0.8, lands: true, walks: true, walk: 0.07, leap: 9, flap: ["mob.enderdragon.flap", 0.35, 1.3] } },   // its breath: beasts.js
-  "mcrpg:sky_manta": { sees: 0, fly: { speed: 0.34 } },   // fights nobody
+  "mcrpg:sky_manta": { sees: 0, fly: { speed: 0.34, lands: true, floats: true, walk: 0.13, leap: 7, flap: ["mob.enderdragon.flap", 0.3, 1.6] } },   // fights nobody
 };
 const RISEN = { sees: 16, risen: true };
 export const PREY = "mcrpg_prey";
@@ -160,7 +160,8 @@ function tick() {
       if (f.foe && !fair(f.e, f.foe)) cease(f);
       if ((now + i) % LOOK === 0) { const foe = !f.kind.sees || now < (f.blind ?? 0) || (f.e.typeId === HAWK && held(f.e)) ? undefined : pick(f, now); if (foe) engage(f, foe); else cease(f); }
       if (f.kind.fly && f.on !== undefined) {   // once it has looked round for the first time
-        if (modeOf(f.e) === "standby" || (!f.kind.sees && riderOf(f.e))) { if (!f.kind.fly.walks || !perch(f, f.wait ??= { ...f.e.location }, now, true)) f.v = undefined; }
+        if (!f.kind.sees && riderOf(f.e)) { wing(f, true); f.v = undefined; }
+        else if (modeOf(f.e) === "standby") { if (!f.kind.fly.lands || !perch(f, f.wait ??= { ...f.e.location }, now, true)) f.v = undefined; }
         else { f.wait = undefined; if (f.foe) fight(f, now); else escort(f, now); }
       }
       if (!f.foe || f.kind.risen) continue;

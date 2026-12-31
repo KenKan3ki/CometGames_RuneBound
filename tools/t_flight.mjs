@@ -48,7 +48,7 @@ for (const id of FLYERS) {
   await scene(); { const e = flyer(id); await run(70, () => carry(e)); e.jerk = e.spin = 0; let most = 0; const walk = async (v, t) => run(t, () => { p.location = { ...p.location, z: p.location.z + v }; carry(e); most = Math.max(most, away(e)); });
     await walk(0.216, 160); ok(most < 9 && !e.tpd, `${n} keeps up while you walk (${most.toFixed(1)} blocks behind at most)`); await walk(0.28, 200); ok(most < 12, `${n} keeps up while you run (${most.toFixed(1)})`);
     await walk(0, 160); ok(away(e) < 5, `${n} is with you when you stop (${away(e).toFixed(1)})`); const l = { ...e.location }; let far = 0; await run(100, () => { carry(e); far = Math.max(far, len(sub(e.location, l))); });
-    ok(far < (KINDS[id].fly.walks ? 6 : 0.8), `${n} stays calm while you stand (${far.toFixed(2)})`); if (KINDS[id].fly.lands) ok(e.isOnGround && !e.up, `${n} has come down beside you`); else ok(e.location.y > 65 && e.location.y < 67.5, `${n} hangs in the air at ${(e.location.y - 64).toFixed(1)}`);
+    ok(far < (KINDS[id].fly.walks ? 6 : 0.8), `${n} stays calm while you stand (${far.toFixed(2)})`); if (KINDS[id].fly.lands) ok(KINDS[id].fly.floats ? e.getProperty("mcrpg:pose") === 2 && e.location.y < 64.3 : e.isOnGround && !e.up, `${n} has come down beside you`); else ok(e.location.y > 65 && e.location.y < 67.5, `${n} hangs in the air at ${(e.location.y - 64).toFixed(1)}`);
     ok(e.jerk < (KINDS[id].fly.walks ? 0.31 : 0.14) && e.spin <= FLY.turn + 0.01, `${n}: no jerk and no sudden turn (${e.jerk.toFixed(3)}, ${e.spin.toFixed(0)})`);
     if (!KINDS[id].fly.lands) { p.getRotation = () => ({ x: 0, y: 77 }); await run(120, () => carry(e)); const to = Math.atan2(-(e.location.x - p.location.x), e.location.z - p.location.z) * 180 / Math.PI, off = Math.abs(((to - 77 + 540) % 360 + 360) % 360 - 180); ok(off > 40, `${n} keeps out of your eyes (${off.toFixed(0)} degrees beside where you look)`); }
     p.location = { x: 60, y: 64, z: 0 }; await run(3, () => carry(e)); ok(away(e) < 6, `${n} comes along when you're suddenly far away (${away(e).toFixed(1)})`);
@@ -116,5 +116,11 @@ for (const id of FLYERS.filter((x) => KINDS[x].fly.walks)) { const n = short(id)
   if (id === HAWK) continue;
   O.setOrder(p, "standby", [e]); await watch(160); const l = { ...e.location }; ok(e.isOnGround && seen.at(-1) === 2, `${n} comes down on standby`); p.location = { ...p.location, z: p.location.z + 15 }; await watch(200); ok(len(sub(e.location, l)) < 0.1, `${n} waits there`);
   O.setOrder(p, "sight", [e]); await watch(200); ok(away(e) < 5, `${n} comes when you call it back (${away(e).toFixed(1)})`); }
+// the manta has no legs: it rests low, follows you as low, takes off when you leave, and nobody pushes it while you ride
+await scene(); { const e = flyer(MANTA), seen = []; let low = 0; const watch = (t, step) => run(t, (i) => { step?.(i); carry(e); const s = e.getProperty("mcrpg:pose") ?? 0; if (seen.at(-1) !== s) seen.push(s); if (s === 2) low = Math.max(low, e.location.y - 64); });
+  await watch(250); const at = { ...e.location }; low = 0; await watch(150); ok(seen.join() === "0,1,2" && low < 0.3 && len(sub(e.location, at)) < 0.1, `sky_manta rests just above the ground (${seen}, ${low.toFixed(2)})`);
+  await watch(200, (i) => { if (i < 33) p.location = { ...p.location, z: p.location.z + 0.15 }; }); ok(seen.length === 3 && low < 0.3 && away(e) < 5, `sky_manta comes after you as low (${away(e).toFixed(1)}, ${low.toFixed(2)})`);
+  await watch(80, () => { p.location = { ...p.location, z: p.location.z + 0.28 }; }); ok(seen.join() === "0,1,2,3,0" && e.location.y > 65, `sky_manta takes off when you leave (${seen})`);
+  await watch(200); const riders = [p], c = e.getComponent.bind(e); e.getComponent = (n) => (n === "minecraft:rideable" ? { getRiders: () => riders } : c(n)); await watch(2); const n = e.pushed; await watch(60); ok(e.pushed === n && seen.at(-1) === 0, "you get on while it rests: it's yours, and nobody pushes it"); }
 const l = problems(); ok(!l.length, `nothing here that Minecraft would refuse: ${l.slice(0, 5).join(" | ")}`);
 console.log(`${good} checks passed, ${bad} FAILED`); process.exit(bad ? 1 : 0);

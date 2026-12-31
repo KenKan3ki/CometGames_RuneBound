@@ -21,7 +21,11 @@
     "spawn": "animation.mcrpg.sky_manta.spawn",
     "hurt": "animation.mcrpg.sky_manta.hurt",
     "die": "animation.mcrpg.sky_manta.die",
-    "notice_controller": "controller.animation.mcrpg.sky_manta.notice"
+    "notice_controller": "controller.animation.mcrpg.sky_manta.notice",
+    "rest": "animation.mcrpg.sky_manta.rest",
+    "flare": "animation.mcrpg.sky_manta.flare",
+    "leap": "animation.mcrpg.sky_manta.leap",
+    "leap_controller": "controller.animation.mcrpg.sky_manta.leap"
    },
    "scripts": {
     "initialize": [
@@ -29,14 +33,24 @@
      "variable.ride_e = 0.0;",
      "variable.amp = 0.0;",
      "variable.flap = 0.0;",
-     "variable.bank = 0.0;"
+     "variable.ground = 0.0;",
+     "variable.ground_e = 0.0;",
+     "variable.flare = 0.0;",
+     "variable.flare_e = 0.0;",
+     "variable.bank = 0.0;",
+     "variable.yaw = query.body_y_rotation;"
     ],
     "pre_animation": [
+     "variable.ground = math.clamp(variable.ground + ((query.property('mcrpg:pose') == 2 && query.is_alive) ? 1.6 : -4.0) * query.delta_time, 0.0, 1.0);",
+     "variable.ground_e = variable.ground * variable.ground * (3.0 - 2.0 * variable.ground);",
+     "variable.flare = math.clamp(variable.flare + ((query.property('mcrpg:pose') == 1 && query.is_alive) ? 2.5 : -2.5) * query.delta_time, 0.0, 1.0);",
+     "variable.flare_e = variable.flare * variable.flare * (3.0 - 2.0 * variable.flare);",
+     "variable.bank = math.lerp(variable.bank, math.clamp(math.min_angle(query.body_y_rotation - variable.yaw) / math.max(query.delta_time, 0.001) * -0.22, -26.0, 26.0), math.min(1.0, query.delta_time * 3.0));",
+     "variable.yaw = query.body_y_rotation;",
      "variable.ride = math.clamp(variable.ride + ((query.has_rider) ? 1.6 : -1.6) * query.delta_time, 0.0, 1.0);",
      "variable.ride_e = variable.ride * variable.ride * (3.0 - 2.0 * variable.ride);",
-     "variable.amp = math.clamp(0.85 + 0.15 * math.min(1.0, query.modified_move_speed * 1.5) + query.vertical_speed * 0.5, 0.35, 1.25) * math.clamp((query.life_time - 1.5) * 2.0, 0.0, 1.0);",
-     "variable.flap = math.mod(variable.flap + query.delta_time * (110.0 + 130.0 * math.min(1.0, query.modified_move_speed) + 60.0 * math.max(0.0, query.vertical_speed)), 720.0);",
-     "variable.bank = math.clamp(variable.bank + (math.clamp(query.yaw_speed * -4.0, -24.0, 24.0) - variable.bank) * math.min(1.0, query.delta_time * 4.0), -24.0, 24.0);"
+     "variable.amp = math.clamp(0.85 + 0.15 * math.min(1.0, query.modified_move_speed * 1.5) + query.vertical_speed * 0.5, 0.35, 1.25) * math.clamp((query.life_time - 1.5) * 2.0, 0.0, 1.0) * (1.0 - 0.7 * variable.ground_e);",
+     "variable.flap = math.mod(variable.flap + query.delta_time * (110.0 + 130.0 * math.min(1.0, query.modified_move_speed) + 60.0 * math.max(0.0, query.vertical_speed)), 720.0);"
     ],
     "animate": [
      "fly",
@@ -52,7 +66,14 @@
      },
      {
       "die": "query.is_alive ? 0.0 : math.min(1.0, query.death_ticks * 0.1)"
-     }
+     },
+     {
+      "rest": "variable.ground_e * (1.0 - variable.ride_e)"
+     },
+     {
+      "flare": "variable.flare_e * (1.0 - variable.ride_e)"
+     },
+     "leap_controller"
     ]
    },
    "render_controllers": [

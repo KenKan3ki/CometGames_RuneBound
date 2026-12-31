@@ -47,7 +47,7 @@ for p in sorted(glob.glob(f"{SRC}/behavior_pack/entities/*.json")):
         ev["mcrpg:take_off"], ev["mcrpg:land"] = swap(["mcrpg:hawk_down"], ["mcrpg:hawk_up"]), swap(["mcrpg:hawk_up"], ["mcrpg:hawk_down"])
     elif id == MANTA:   # with a rider the game flies it, as before; without one the script does
         for k in LOOKS: c.pop(k, None); g["mcrpg:bound"].pop(k, None)
-        g["mcrpg:moving"] = {**STILL, "minecraft:flying_speed": {"value": 0}}
+        g["mcrpg:moving"] = {**STILL, "minecraft:flying_speed": {"value": 0}}; d.setdefault("properties", {})["mcrpg:pose"] = POSE
     elif "mcrpg:bound" in g:
         mine, fly, f = "mcrpg:risen_" not in id, id in FLY, g["mcrpg:fighting"]
         for o in [k for k in g if k.startswith("mcrpg:o_")]:
