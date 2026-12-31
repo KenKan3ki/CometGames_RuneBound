@@ -1,6 +1,13 @@
 # Runebound notes: the Rune Plane and the Rune Airship
 No release yet. On Dec 31 John said "Looks good" to renders of both and asked for a build to test: Runebound-0.71.0-ships-test.zip, made from this branch, so it also holds the 0.71.0 flyers from main. The manifests in that zip say 0.71.0, but it isn't a release and nothing was merged into main. When the ships go into a real version, move these notes into that version's file.
 
+## Fifth test build (Dec 31): Runebound-0.71.4-ships-test5.zip
+- John, before he said how the fourth one flew: "could you make the wings do something on the airship. And we cant really see where we're going either", then "the wings block the view too".
+- **Airship wings:** the sails are on hinges outside the rails now (x 18, was 15). Parked they stand folded upright. When somebody gets on they open to just under level and row, tips late: small on the ground, slow in cruise, wide and quick while it climbs, held still to glide while it sinks, and the outer one harder in a turn (`variable.row`). Only looks: they don't change how it flies.
+- **View:** nothing crosses the pilot's eye level but the passengers' heads. Airship: wings below the eyes, the crystal and its cage 10 px lower. Plane: the wings never rise more than 8 degrees, and the Push stone lies flatter and lower. t_ships.mjs checks both ships' wings against the seat.
+- The eye height in the preview (about 1.75 blocks above the seat position) is worked out, not measured in the game.
+- Flying itself is unchanged since the fourth build. Not a release, not tried in Minecraft.
+
 ## Fourth test build (Dec 31): Runebound-0.71.3-ships-test4.zip
 - John, after the builds before it: "they both dont fly well and the airplane doesnt fly at all and needs fixing for its legs animation".
 - **Flying, the likely cause (not proven, there is no Minecraft here):** the ships turned gravity off and their speed on when somebody got on. The Sky Manta, which flew on his PS5, and Mojang's Happy Ghast never have gravity. Now the ships don't either, and their speed is always on: no component groups, events or tags to switch, so take_off, park and settleShip are gone. The plane has exactly the manta's speed, climb and steering numbers (it was faster, .06). t_ships.mjs compares both with sky_manta.json.

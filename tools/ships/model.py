@@ -111,8 +111,8 @@ def plane():
     m = Ship("rune_plane", (256, 128), b, {"visible_bounds_width": 9, "visible_bounds_height": 5, "visible_bounds_offset": [0, 1.5, 0]})
     # head and chest
     m.box("body", (-5, 13, -19), (10, 9, 19), "wood"); m.box("body", (-4, 13, -26), (8, 8, 7), "wood"); m.box("body", (-3, 14, -29), (6, 5, 3), "wood"); m.box("body", (-5.5, 12.5, -20.5), (11, 10, 2), "brass"); m.pair("body", (3.4, 15, -27), (4, 6, 6), "iron"); m.pair("body", (2.8, 16, -28), (4, 4, 8), "iron")
-    # the Push rune, tilted back to where you see it from your seat, and the four wings that beat on it
-    m.box("body", (-6, 21, -18), (12, 3, 17), "iron"); m.box("body", (-5, 18.2, -16), (10, 9, 13), "push:up", rot=(-24, 0, 0), pivot=(0, 23, -4))
+    # the Push rune, tilted back a little: you see it from your seat and still see over it, and the four wings that beat on it
+    m.box("body", (-6, 21, -18), (12, 3, 17), "iron"); m.box("body", (-5, 17, -16), (10, 9, 13), "push:up", rot=(-10, 0, 0), pivot=(0, 23, -4))
     for q, k in (("l", 1), ("r", -1)):
         o = lambda a, n: a if k > 0 else -a - n
         for name, y, z, n, d in (("fore", 25.5, -17, 42, 10), ("hind", 24.9, -7, 38, 12)):
@@ -138,7 +138,7 @@ def plane():
 
 def airship():
     b = [("root", None, (0, 0, 0), None), ("hull", "root", (0, 16, 0), None), ("helm", "hull", (0, 30, 21), None), ("rudder", "hull", (0, 8, 46), None)]
-    for q, k in (("l", 1), ("r", -1)): b += [("sail_" + q, "hull", (15 * k, 24, 2), (0, 0, 40 * k)), ("top_" + q, "sail_" + q, (15 * k, 56, 2), (0, 0, -14 * k))]
+    for q, k in (("l", 1), ("r", -1)): b += [("sail_" + q, "hull", (18 * k, 24, 2), (0, 0, 40 * k)), ("top_" + q, "sail_" + q, (18 * k, 56, 2), (0, 0, -14 * k))]
     m = Ship("rune_airship", (512, 256), b, {"visible_bounds_width": 10, "visible_bounds_height": 7, "visible_bounds_offset": [0, 2.5, 0]})
     # hull, on a keel with four carved stones
     m.halves("hull", (-2, 0, -40), (4, 5, 84), "wood"); m.halves("hull", (-9, 4, -36), (18, 6, 76), "wood"); m.halves("hull", (-14, 10, -38), (28, 6, 80), "wood"); m.halves("hull", (13, 14, -38), (3, 10, 80), "wood", True)
@@ -155,13 +155,13 @@ def airship():
     # benches for three, and a chest
     m.box("hull", (-13, 16, -13), (26, 3, 6), "wood"); m.pair("hull", (3, 18.8, -13), (9, 1, 6), "leather", key="seat"); m.box("hull", (-13, 16, -27), (13, 3, 6), "wood"); m.box("hull", (-12, 18.8, -27), (9, 1, 6), "leather", like="seat")
     m.box("hull", (1, 16, -31), (12, 7, 11), "wood"); m.box("hull", (.7, 22.6, -31.3), (12, 4, 11), "wood", inf=.2); m.box("hull", (6, 20.5, -20.4), (2, 4, 1), "brass"); m.box("hull", (2.5, 16, -31.6), (1, 11, 12), "iron"); m.box("hull", (10.5, 16, -31.6), (1, 11, 12), "iron")
-    # the source: a crystal in a cage in the middle of the deck
-    m.box("hull", (-7, 15.5, -3), (14, 3, 14), "iron"); m.box("hull", (-7, 38, -3), (14, 2, 14), "iron"); m.box("hull", (-3.5, 18, .5), (7, 13, 7), "crystal", rot=(0, 45, 0), pivot=(0, 18, 4)); m.box("hull", (-2, 30.5, 2), (4, 6, 4), "crystal", rot=(0, 45, 0), pivot=(0, 18, 4)); m.box("hull", (2, 18, 7), (3, 7, 3), "crystal", rot=(-12, 20, 14), pivot=(3, 18, 8)); m.box("hull", (-5, 18, -2), (3, 8, 3), "crystal", rot=(10, 30, -12), pivot=(-3, 18, 0))
-    [m.box("hull", (x, 18, z), (1, 20, 1), "iron", inf=.2, **({"like": "bar"} if (x, z) != (-6.5, -2.5) else {"key": "bar"})) for x in (-6.5, 5.5) for z in (-2.5, 9.5)]; [m.box("hull", (x, 37.2, z), (3, 3, 3), "brass", **({"like": "knob"} if (x, z) != (-7.6, -3.6) else {"key": "knob"})) for x in (-7.6, 4.6) for z in (-3.6, 8.6)]
-    # two sails, leaning out from the rails so the helmsman sees ahead
+    # the source: a crystal in a cage in the middle of the deck, low so the helmsman sees over it
+    m.box("hull", (-7, 15.5, -3), (14, 3, 14), "iron"); m.box("hull", (-7, 28, -3), (14, 2, 14), "iron"); m.box("hull", (-3.5, 18, .5), (7, 7, 7), "crystal", rot=(0, 45, 0), pivot=(0, 18, 4)); m.box("hull", (-2, 24.5, 2), (4, 3, 4), "crystal", rot=(0, 45, 0), pivot=(0, 18, 4)); m.box("hull", (2, 18, 7), (3, 5, 3), "crystal", rot=(-12, 20, 14), pivot=(3, 18, 8)); m.box("hull", (-5, 18, -2), (3, 6, 3), "crystal", rot=(10, 30, -12), pivot=(-3, 18, 0))
+    [m.box("hull", (x, 18, z), (1, 10, 1), "iron", inf=.2, **({"like": "bar"} if (x, z) != (-6.5, -2.5) else {"key": "bar"})) for x in (-6.5, 5.5) for z in (-2.5, 9.5)]; [m.box("hull", (x, 27.2, z), (3, 3, 3), "brass", **({"like": "knob"} if (x, z) != (-7.6, -3.6) else {"key": "knob"})) for x in (-7.6, 4.6) for z in (-3.6, 8.6)]
+    # two sails on hinges outside the rails: folded upright when parked, they open below the helmsman's eyes and row (build.py)
     for q, k in (("l", 1), ("r", -1)):
         like = lambda n: {"key": n} if k > 0 else {"like": n}
-        m.sheet("sail_" + q, "sail_" + q, (15 * k, 26, -20), (0, 30, 50), "sail"); m.sheet("top_" + q, "top_" + q, (15 * k, 56, -20), (0, 30, 50), "sail"); m.box("sail_" + q, (15 * k - 1.5, 20, -19), (3, 36, 3), "wood", **like("mast")); m.box("top_" + q, (15 * k - 1, 55, -18), (2, 28, 2), "wood", rot=(-8, 0, 0), pivot=(15 * k, 56, -17), **like("topmast"))
-        m.box("sail_" + q, (15 * k - 1, 25, -20), (2, 1, 42), "wood", **like("boom")); m.box("sail_" + q, (15 * k - 2, 54, -19.5), (4, 3, 4), "brass", **like("joint")); m.box("sail_" + q, (15 * k - 2.5, 21, -20), (5, 3, 5), "iron", **like("foot"))
+        m.sheet("sail_" + q, "sail_" + q, (18 * k, 26, -20), (0, 30, 50), "sail"); m.sheet("top_" + q, "top_" + q, (18 * k, 56, -20), (0, 30, 50), "sail"); m.box("sail_" + q, (18 * k - 1.5, 20, -19), (3, 36, 3), "wood", **like("mast")); m.box("top_" + q, (18 * k - 1, 55, -18), (2, 28, 2), "wood", rot=(-8, 0, 0), pivot=(18 * k, 56, -17), **like("topmast"))
+        m.box("sail_" + q, (18 * k - 1, 25, -20), (2, 1, 42), "wood", **like("boom")); m.box("sail_" + q, (18 * k - 2, 54, -19.5), (4, 3, 4), "brass", **like("joint")); m.box("sail_" + q, (18 * k - 2.5, 21, -20), (5, 3, 5), "iron", **like("foot"))
     return m
 SHIPS = {"rune_plane": lambda: settle(plane()), "rune_airship": lambda: settle(airship())}

@@ -49,21 +49,26 @@ def mirrored(bones):                                       # what the left side 
     out = {}
     for b, c in bones.items():
         out[b] = c
-        if b.endswith("_l"): out[b[:-1] + "r"] = {"rotation": [c["rotation"][0], *(0 if v == 0 else f"-({v})" for v in c["rotation"][1:])]}
+        if b.endswith("_l"): out[b[:-1] + "r"] = {"rotation": [c["rotation"][0], *(0 if v == 0 else f"-({v})".replace(B, f"(-{B})") for v in c["rotation"][1:])]}
     return out
-def beat(late, wide): return [f"math.cos(variable.beat - {late}) * 9.0 * {RIDE}", 0, f"5.0 - 7.0 * {RIDE} - math.sin(variable.beat - {late}) * ({wide} - 5.0 * {G}) * {RIDE}"]
+# The plane's wings never rise more than 8 degrees, or they cross the pilot's view; on the ground they beat small, clear of it.
+def beat(late, wide): return [f"math.cos(variable.beat - {late}) * 9.0 * {RIDE}", 0, f"5.0 + ((9.0 + ({wide} - 9.0) * variable.air) * (1.0 + math.sin(variable.beat - {late})) - 13.0) * {RIDE}"]
+# The airship's wings: they open to just under level, then row down and back up. The tips follow late, so they bend up on the way down.
+# open: degrees from folded; down: 0 at the top of the stroke, 1 at the bottom. In a turn the outer wing rows harder.
+STROKE = f"variable.row * (1.0 - {B} * 0.025)"
+def down(late): return f"(0.5 - 0.5 * math.cos(variable.beat - {late}))"
 MOVES = {
     "rune_plane": {
         # the body only sways in the air: on the ground it stands on its feet, and legs.py moves it
         "body": {"rotation": [f"(variable.tilt * 1.0 + {sin(70)} * 1.2 * {RIDE}) * {UP}", 0, f"({B} * 1.0 + {sin(50, 40)} * 1.5 * {RIDE}) * {UP}"], "position": [0, f"math.sin(variable.beat * 0.5) * 0.4 * {RIDE} * {UP}", 0]}, "stick": {"rotation": ["variable.tilt * -1.2", 0, f"{B} * 0.9"]},
         **{f"tail{i}": {"rotation": [f"variable.tilt * -0.4 + {sin(95, -50 * i)} * 1.5 * {RIDE}", f"{B} * -0.45", 0]} for i in (1, 2, 3)},
-        **mirrored({"fore_l": {"rotation": beat(0, 19.0)}, "hind_l": {"rotation": beat(120, 17.0)}, 
+        **mirrored({"fore_l": {"rotation": beat(0, 16.0)}, "hind_l": {"rotation": beat(120, 14.0)}, 
                     # tucked legs in flight: the shins tremble a little with every beat, the hind pair last (the fold itself is in legs.py)
                     **{f"shin_{p}_l": {"rotation": [0, 0, f"math.sin(variable.beat * 0.5 - {40 * i}) * 2.0 * variable.air * {RIDE}"]} for i, p in enumerate("fmh")}})},
     "rune_airship": {
-        "root": {"position": [0, f"{sin(45)} * 0.5 * {RIDE}", 0]}, "hull": {"rotation": [f"variable.tilt * 0.3 + 0.5 * {sin(38)} * {RIDE}", 0, f"{B} * 0.3 + 0.7 * {sin(31, 50)} * {RIDE}"]},
+        "root": {"position": [0, f"math.sin(variable.beat) * 0.03 * variable.row", 0]}, "hull": {"rotation": [f"variable.tilt * 0.3 + 0.5 * {sin(38)} * {RIDE}", 0, f"{B} * 0.3 + 0.7 * {sin(31, 50)} * {RIDE}"]},
         "helm": {"rotation": [0, 0, f"{B} * 9.0"]}, "rudder": {"rotation": [0, f"{B} * -1.8", 0]},
-        **mirrored({"sail_l": {"rotation": [0, f"{G} * -5.0 + {sin(52, 30)} * 1.5", f"26.0 * {RIDE} - 26.0 + {sin(60)} * (1.0 + 1.5 * {G})"]}, "top_l": {"rotation": [0, 0, f"10.0 - 10.0 * {RIDE} + {sin(60, -60)} * (1.5 + 2.5 * {G})"]}})},
+        **mirrored({"sail_l": {"rotation": [0, f"math.sin(variable.beat) * -0.25 * {STROKE}", f"-26.0 + 72.0 * {RIDE} + {down(0)} * {STROKE}"]}, "top_l": {"rotation": [0, 0, f"10.0 + 6.0 * {RIDE} + {down(70)} * 0.7 * {STROKE} - 0.25 * {STROKE}"]}})},
 }
 LEGS = {"stance": legs.stance, "fold": legs.fold, "walk": legs.walk, "shuffle": legs.shuffle}       # the plane's own clips; see legs.py
 WALKING = "math.min(1.0, query.modified_move_speed * 2.5)"
@@ -83,17 +88,20 @@ PLANE = {   # what the plane's legs need to know, after the lines both ships sha
         " + ((variable.thud <= 0.0) ? 0.0 : ((variable.k < 0.12) ? variable.k / 0.12 * 0.75 : 0.75 * math.cos((variable.k - 0.12) / 0.88 * 270.0) * math.pow(1.0 - (variable.k - 0.12) / 0.88, 1.5)));"],
     "animate": [{"stance": "variable.g"}, "fold", {"walk": f"variable.g * variable.ride * {WALKING}"}, {"shuffle": f"variable.g * variable.ride * (1.0 - {WALKING}) * (1.0 - variable.thud)"}],
     "vars": ("g", "up_t", "thud", "drop", "stand", "k", "air_to")}
+AIRSHIP = {"pre": [   # row: how many degrees a stroke takes. Small on the ground, widest while it climbs, held out still to glide while it sinks
+    f"variable.air = variable.air + (({HEIGHT} < 1.0 ? 0.0 : 1.0) - variable.air) * math.min(1.0, query.delta_time * 2.0);",
+    "variable.row = variable.ride * (6.0 + variable.air * (16.0 + math.clamp(variable.tilt, -10.0, 0.0) * -1.0 - math.clamp(variable.tilt, 0.0, 10.0) * 2.0));"], "vars": ("row",)}
 def client(name):
-    plane = name == "rune_plane"
+    plane = name == "rune_plane"; own = PLANE if plane else AIRSHIP
     return {"format_version": "1.10.0", "minecraft:client_entity": {"description": {"identifier": f"mcrpg:{name}", "materials": {"default": "entity_emissive_alpha"},
         "textures": {t: f"textures/entity/{name}_{t}" for t in GLOWS}, "geometry": {"default": f"geometry.mcrpg.{name}"}, "animations": {"fly": f"animation.mcrpg.{name}.fly", **({c: f"animation.mcrpg.{name}.{c}" for c in LEGS} if plane else {})},
-        "scripts": {"initialize": [f"variable.{v} = 0.0;" for v in ("awake", "ride", "go", "bank", "tilt", "beat", "air", *(PLANE["vars"] if plane else ()))], "pre_animation": [
+        "scripts": {"initialize": [f"variable.{v} = 0.0;" for v in ("awake", "ride", "go", "bank", "tilt", "beat", "air", *own["vars"])], "pre_animation": [
             "variable.awake = math.clamp(variable.awake + (query.has_rider ? 1.0 : -1.0) * query.delta_time, 0.0, 1.7);",
             "variable.ride = math.clamp((variable.awake - 0.5) / 1.2, 0.0, 1.0); variable.ride = variable.ride * variable.ride * (3.0 - 2.0 * variable.ride);",
             "variable.go = variable.go + (math.min(1.0, query.modified_move_speed) * variable.ride - variable.go) * math.min(1.0, query.delta_time * 2.0);",
             "variable.bank = variable.bank + (math.clamp(query.yaw_speed * -4.0, -14.0, 14.0) * variable.ride - variable.bank) * math.min(1.0, query.delta_time * 3.0);",
             "variable.tilt = variable.tilt + (math.clamp(query.vertical_speed * -2.0, -10.0, 10.0) * variable.ride - variable.tilt) * math.min(1.0, query.delta_time * 3.0);",
-            "variable.beat = math.mod(variable.beat + query.delta_time * variable.ride * (900.0 + 500.0 * variable.go), 720.0);", *(PLANE["pre"] if plane else ())],
+            "variable.beat = math.mod(variable.beat + query.delta_time * variable.ride * (" + ("900.0 + 500.0 * variable.go" if plane else "130.0 + 50.0 * variable.go - 10.0 * math.clamp(variable.tilt, -10.0, 0.0)") + "), 720.0);", *own["pre"]],
             "animate": ["fly", *(PLANE["animate"] if plane else ())]},
         "render_controllers": ["controller.render.mcrpg.rune_ship"]}}}
 GLOWS = {"cold": COLD, "woken": WOKEN, "lit": LIT}

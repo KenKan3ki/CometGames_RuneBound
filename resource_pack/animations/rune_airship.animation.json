@@ -7,7 +7,7 @@
         "root": {
           "position": [
             0,
-            "math.sin(query.life_time * 45 + 0) * 0.5 * variable.ride",
+            "math.sin(variable.beat) * 0.03 * variable.row",
             0
           ]
         },
@@ -35,29 +35,29 @@
         "sail_l": {
           "rotation": [
             0,
-            "variable.go * -5.0 + math.sin(query.life_time * 52 + 30) * 1.5",
-            "26.0 * variable.ride - 26.0 + math.sin(query.life_time * 60 + 0) * (1.0 + 1.5 * variable.go)"
+            "math.sin(variable.beat) * -0.25 * variable.row * (1.0 - variable.bank * 0.025)",
+            "-26.0 + 72.0 * variable.ride + (0.5 - 0.5 * math.cos(variable.beat - 0)) * variable.row * (1.0 - variable.bank * 0.025)"
           ]
         },
         "sail_r": {
           "rotation": [
             0,
-            "-(variable.go * -5.0 + math.sin(query.life_time * 52 + 30) * 1.5)",
-            "-(26.0 * variable.ride - 26.0 + math.sin(query.life_time * 60 + 0) * (1.0 + 1.5 * variable.go))"
+            "-(math.sin(variable.beat) * -0.25 * variable.row * (1.0 - (-variable.bank) * 0.025))",
+            "-(-26.0 + 72.0 * variable.ride + (0.5 - 0.5 * math.cos(variable.beat - 0)) * variable.row * (1.0 - (-variable.bank) * 0.025))"
           ]
         },
         "top_l": {
           "rotation": [
             0,
             0,
-            "10.0 - 10.0 * variable.ride + math.sin(query.life_time * 60 + -60) * (1.5 + 2.5 * variable.go)"
+            "10.0 + 6.0 * variable.ride + (0.5 - 0.5 * math.cos(variable.beat - 70)) * 0.7 * variable.row * (1.0 - variable.bank * 0.025) - 0.25 * variable.row * (1.0 - variable.bank * 0.025)"
           ]
         },
         "top_r": {
           "rotation": [
             0,
             0,
-            "-(10.0 - 10.0 * variable.ride + math.sin(query.life_time * 60 + -60) * (1.5 + 2.5 * variable.go))"
+            "-(10.0 + 6.0 * variable.ride + (0.5 - 0.5 * math.cos(variable.beat - 70)) * 0.7 * variable.row * (1.0 - (-variable.bank) * 0.025) - 0.25 * variable.row * (1.0 - (-variable.bank) * 0.025))"
           ]
         }
       }

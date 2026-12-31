@@ -25,7 +25,8 @@
           "variable.bank = 0.0;",
           "variable.tilt = 0.0;",
           "variable.beat = 0.0;",
-          "variable.air = 0.0;"
+          "variable.air = 0.0;",
+          "variable.row = 0.0;"
         ],
         "pre_animation": [
           "variable.awake = math.clamp(variable.awake + (query.has_rider ? 1.0 : -1.0) * query.delta_time, 0.0, 1.7);",
@@ -33,7 +34,9 @@
           "variable.go = variable.go + (math.min(1.0, query.modified_move_speed) * variable.ride - variable.go) * math.min(1.0, query.delta_time * 2.0);",
           "variable.bank = variable.bank + (math.clamp(query.yaw_speed * -4.0, -14.0, 14.0) * variable.ride - variable.bank) * math.min(1.0, query.delta_time * 3.0);",
           "variable.tilt = variable.tilt + (math.clamp(query.vertical_speed * -2.0, -10.0, 10.0) * variable.ride - variable.tilt) * math.min(1.0, query.delta_time * 3.0);",
-          "variable.beat = math.mod(variable.beat + query.delta_time * variable.ride * (900.0 + 500.0 * variable.go), 720.0);"
+          "variable.beat = math.mod(variable.beat + query.delta_time * variable.ride * (130.0 + 50.0 * variable.go - 10.0 * math.clamp(variable.tilt, -10.0, 0.0)), 720.0);",
+          "variable.air = variable.air + ((query.property('mcrpg:height') < 1.0 ? 0.0 : 1.0) - variable.air) * math.min(1.0, query.delta_time * 2.0);",
+          "variable.row = variable.ride * (6.0 + variable.air * (16.0 + math.clamp(variable.tilt, -10.0, 0.0) * -1.0 - math.clamp(variable.tilt, 0.0, 10.0) * 2.0));"
         ],
         "animate": [
           "fly"

@@ -48,5 +48,14 @@ const pc = read(`${RP}/entity/rune_plane.entity.json`)["minecraft:client_entity"
 ok(legsOk && anims["animation.mcrpg.rune_plane.fold"].anim_time_update === "variable.air" && anims["animation.mcrpg.rune_plane.stance"].anim_time_update.includes("variable.drop")
   && JSON.stringify(pc.scripts.animate).includes('"stance":"variable.g"') && pc.scripts.pre_animation.some((l) => l.includes("mcrpg:height")),
   "the plane's six legs have hip, knee and foot, stand on solved feet on the ground and fold only in the air");
+{ // the wings stay out of the pilot's view: seen from the seat (eyes about 1.75 blocks above the seat's own height) no wing tip rises to eye level, whatever the ship does
+  const js = (e) => new Function("v", "t", `const S=(d)=>Math.sin(d*Math.PI/180),C=(d)=>Math.cos(d*Math.PI/180);return ${String(e).replace(/math\.sin/g, "S").replace(/math\.cos/g, "C").replace(/variable\./g, "v.").replace(/query\.life_time/g, "t")}`);
+  const top = (n, bone, low, high, rest) => { const f = js(read(`${RP}/animations/${n}.animation.json`).animations[`animation.mcrpg.${n}.fly`].bones[bone].rotation[2]); let m = -Infinity;   // degrees above level
+    for (let beat = 0; beat < 720; beat += 10) for (const bank of [-14, 0, 14]) for (const x of [low, high]) m = Math.max(m, rest - (bone.endsWith("_r") ? -1 : 1) * f({ ride: 1, go: 0, bank, beat, ...x }, beat / 90)); return m; };
+  for (const [n, bones, low, high, rest] of [["rune_plane", ["fore_l", "fore_r", "hind_l", "hind_r"], { air: 0 }, { air: 1 }, 0], ["rune_airship", ["sail_l", "sail_r"], { row: 0 }, { row: 32 }, 50]]) {
+    const seat = read(`${BP}/entities/${n}.json`)["minecraft:entity"].components["minecraft:rideable"].seats[0].position, g = read(`${RP}/models/entity/${n}.geo.json`)["minecraft:geometry"][0].bones, long = n === "rune_plane" ? 43 : 62;
+    ok(bones.every((b) => g.find((x) => x.name === b).pivot[1] + long * Math.sin(top(n, b, low, high, rest) * Math.PI / 180) < seat[1] * 16 + 24), `${n}: its wings never rise into the pilot's view`);
+  }
+}
 const api = readFileSync("./s/engine/api.js", "utf8").match(/const NOT_TARGETS = \[[^\]]*\]/)[0]; ok([...SHIPS].every((id) => api.includes(id)), "a spell cast from your seat doesn't hit your own ship");
 console.log(bad ? `${bad} FAILED` : "all fine"); process.exit(bad ? 1 : 0);
