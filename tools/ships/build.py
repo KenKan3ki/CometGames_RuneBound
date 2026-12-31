@@ -10,9 +10,9 @@ ROOT = Path(__file__).resolve().parents[2]; BP, RP = ROOT / "behavior_pack", ROO
 def dump(p, o): p.parent.mkdir(parents=True, exist_ok=True); p.write_text(json.dumps(o, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 def load(p): return json.loads(p.read_text(encoding="utf-8"))
 
-# speed: a ridden flyer counts differently (Happy Ghast 0.016, Sky Manta 0.036 = about 8 blocks a second). The plane has the manta's numbers, which flew on John's PS5. Seats are in blocks, +z is the front, the pilot comes first.
+# speed: a ridden flyer counts differently (Happy Ghast 0.016, Sky Manta 0.036 = about 8 blocks a second). The plane had the manta's .036 in test build 5 and flew on John's PS5; he asked for faster. Seats are in blocks, +z is the front, the pilot comes first.
 KIND = {
-    "rune_plane": dict(title="Rune Plane", speed=.036, up=.4, box=(1.8, 1.4), strafe=.7, back=.5, cam=9, seats=[(0, .31, -.5)],
+    "rune_plane": dict(title="Rune Plane", speed=.06, up=.4, box=(1.8, 1.4), strafe=.7, back=.5, cam=9, seats=[(0, .31, -.5)],
         pattern=["WWW", "ICI", "PPP"], key={"W": "minecraft:white_wool", "I": "minecraft:iron_ingot", "C": "mcrpg:mana_crystal"}),
     "rune_airship": dict(title="Rune Airship", speed=.026, up=.3, box=(3.4, 2.6), strafe=.6, back=.6, cam=15, seats=[(0, 1.16, -2.15), (.47, .87, .62), (-.47, .87, .62), (-.47, .87, 1.5)],
         pattern=["WWW", "CHC", "PPP"], key={"W": "minecraft:white_wool", "C": "mcrpg:mana_crystal", "H": "minecraft:chest"}),

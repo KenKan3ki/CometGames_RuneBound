@@ -38,10 +38,10 @@
         "height": 1.4
       },
       "minecraft:movement": {
-        "value": 0.036
+        "value": 0.06
       },
       "minecraft:flying_speed": {
-        "value": 0.036
+        "value": 0.06
       },
       "minecraft:jump.static": {},
       "minecraft:physics": {

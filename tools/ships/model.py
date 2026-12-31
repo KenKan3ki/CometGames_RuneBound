@@ -73,12 +73,12 @@ def shader(m, glow):
         if mat == "crystal":
             t = .30 + .20 * (((x * 2 + y) // 3) % 3) + .20 * noise(x, y, 3, key) + L * .6 + (.18 if x == 0 or y == 0 else 0)
             return pick(R["crystal"][2:] if glow else R["crystal"], t if glow else t - .25) + ((GLOW,) if glow else ())
-        if ":" in mat:                                                  # a carved stone. "lift:down" has its sign on that face, "push2:south" twice as big
+        if ":" in mat:                                                  # a carved stone, an odd number of pixels wide and high where it shows, so the 7 pixel sign sits in the middle. "lift:down" has its sign on that face, "push2:south" twice as big
             name, face = mat.split(":"); size = 2 if name[-1] == "2" else 1; sign = SIGNS[name[:4]]
             if f == face or face == "out" and f in ("east", "west"):
                 a, b, W, H = (y, x, h, w) if f == "up" else (x, h - 1 - y, w, h) if f == "down" else (x, y, w, h)              # up: the sign points to the front
                 at = lambda a, b: (lambda q, r: sign[r][q] if 0 <= q < 7 and 0 <= r < 7 else ".")((a - (W - 7 * size) // 2) // size, (b - (H - 7 * size) // 2) // size)
-                ink, lit = at(a, b), glow == LIT or glow == WOKEN and name[:4] == "push"
+                assert (W - 7 * size) % 2 == (H - 7 * size) % 2 == 0, (key, W, H); ink, lit = at(a, b), glow == LIT or glow == WOKEN and name[:4] == "push"
                 if ink != ".": return rgb(INKS[ink]) + (GLOW,) if lit else rgb("#26282b")
                 if at(a, b + 1) != ".": return pick(R["stone"], .05)      # carved, not painted: dark above the groove, light under it
                 if at(a, b - 1) != ".": return pick(R["stone"], 1)
@@ -112,13 +112,13 @@ def plane():
     # head and chest
     m.box("body", (-5, 13, -19), (10, 9, 19), "wood"); m.box("body", (-4, 13, -26), (8, 8, 7), "wood"); m.box("body", (-3, 14, -29), (6, 5, 3), "wood"); m.box("body", (-5.5, 12.5, -20.5), (11, 10, 2), "brass"); m.pair("body", (3.4, 15, -27), (4, 6, 6), "iron"); m.pair("body", (2.8, 16, -28), (4, 4, 8), "iron")
     # the Push rune, tilted back a little: you see it from your seat and still see over it, and the four wings that beat on it
-    m.box("body", (-6, 21, -18), (12, 3, 17), "iron"); m.box("body", (-5, 17, -16), (10, 9, 13), "push:up", rot=(-10, 0, 0), pivot=(0, 23, -4))
+    m.box("body", (-6, 21, -18), (12, 3, 17), "iron"); m.box("body", (-5.5, 17, -16), (11, 9, 13), "push:up", rot=(-10, 0, 0), pivot=(0, 23, -4))
     for q, k in (("l", 1), ("r", -1)):
         o = lambda a, n: a if k > 0 else -a - n
         for name, y, z, n, d in (("fore", 25.5, -17, 42, 10), ("hind", 24.9, -7, 38, 12)):
             m.sheet(f"{name}_{q}", f"{name}_{q}", (o(7, n), y, z), (n, 0, d), "wing" + q); m.box(f"{name}_{q}", (o(4, 34), y - .5, z - .4), (34, 1, 1), "wood", inf=.15, **({"like": name} if k < 0 else {"key": name})); m.box(f"{name}_{q}", (o(5.2, 4), y - 1.5, z), (4, 3, 5), "brass", **({"like": "hinge"} if (name, k) != ("fore", 1) else {"key": "hinge"}))
     # where you sit: on the stone with the Lift rune
-    m.box("body", (-5, 9, 1), (10, 4, 11), "lift:down"); m.box("body", (-3, 12.6, -1), (6, 2, 25), "wood"); m.box("body", (-4, 14, 3), (8, 2, 9), "leather"); m.pair("body", (6, 15, -3), (2, 2, 25), "wood"); m.pair("body", (5, 9.5, 2), (1, 7, 2), "iron"); m.pair("body", (5, 9.5, 9), (1, 7, 2), "iron")
+    m.box("body", (-5.5, 9, 1), (11, 4, 11), "lift:down"); m.box("body", (-3, 12.6, -1), (6, 2, 25), "wood"); m.box("body", (-4, 14, 3), (8, 2, 9), "leather"); m.pair("body", (6, 15, -3), (2, 2, 25), "wood"); m.pair("body", (5, 9.5, 2), (1, 7, 2), "iron"); m.pair("body", (5, 9.5, 9), (1, 7, 2), "iron")
     m.box("stick", (-.5, 15, -1), (1, 8, 1), "wood"); m.box("stick", (-3, 22.4, -1.1), (6, 1, 1), "leather")
     # the source: one amethyst crystal in an iron cradle
     m.box("body", (-4, 14, 14), (8, 3, 8), "iron"); m.box("body", (-2.5, 16.5, 15.5), (5, 10, 5), "crystal", rot=(-8, 45, 0), pivot=(0, 17, 18)); m.box("body", (-1.5, 26, 16.5), (3, 4, 3), "crystal", rot=(-8, 45, 0), pivot=(0, 17, 18))
@@ -143,7 +143,7 @@ def airship():
     # hull, on a keel with four carved stones
     m.halves("hull", (-2, 0, -40), (4, 5, 84), "wood"); m.halves("hull", (-9, 4, -36), (18, 6, 76), "wood"); m.halves("hull", (-14, 10, -38), (28, 6, 80), "wood"); m.halves("hull", (13, 14, -38), (3, 10, 80), "wood", True)
     m.halves("hull", (15.5, 18, -38), (1, 2, 80), "wood", True); m.halves("hull", (13.4, 12, -37), (1, 2, 78), "wood", True); m.box("hull", (-11, 9, -47), (22, 15, 10), "wood"); m.box("hull", (-6, 6, -54), (12, 18, 8), "wood"); m.box("hull", (-7, 3, -44), (14, 7, 9), "wood"); m.halves("hull", (12.6, 23.6, -39), (4, 2, 82), "wood", True); m.box("hull", (-11.6, 23.4, -47.6), (23, 2, 9), "wood"); m.box("hull", (-6.6, 23.3, -54.6), (13, 4, 8), "wood"); m.pair("hull", (12.7, 25.4, 27), (3, 5, 2), "wood"); m.pair("hull", (12.7, 25.4, 40), (3, 5, 2), "wood"); m.pair("hull", (12.5, 29.6, 26), (3, 2, 18), "wood")
-    for z in (-24, 12): m.pair("hull", (5, 1.5, z), (6, 10, 12), "lift:out", **({"key": "stone"} if z < 0 else {"like": "stone"}))
+    for z in (-23.5, 12.5): m.pair("hull", (5, 1, z), (6, 9, 11), "lift:out", **({"key": "stone"} if z < 0 else {"like": "stone"}))
     # iron ribs, bolted from the keel up to the rail
     for z in (-33, -8, 28): m.pair("hull", (15.2, 9, z), (2, 16, 3), "iron", **({"key": "rib"} if z == -33 else {"like": "rib"})); m.pair("hull", (8, 3.4, z), (7, 7, 3), "iron", **({"key": "rib2"} if z == -33 else {"like": "rib2"})); m.pair("hull", (12.2, 24.6, z - .5), (5, 2, 4), "brass", **({"key": "cap"} if z == -33 else {"like": "cap"}))
     # bow
