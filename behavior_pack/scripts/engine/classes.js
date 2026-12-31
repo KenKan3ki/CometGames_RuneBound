@@ -19,39 +19,30 @@ import { barGain, mealHealth, moreToBind, songGain, trickle } from "../food/meal
 /**
  * The ten classes from the design doc. ready = playable in this build; the rest show as "coming later".
  * weapon: the item kind that holds this class's skills (only that weapon takes them).
+ * short: the class in one line, at the Class Table; how to play it is in class_guide.js.
  * layer: colour of the bar on touch screens (1 blue, 2 gold, 3 green, 4 rose; see hud.js).
  */
 export const CLASSES = [
   { id: "mage", name: "Mage", ready: true, res: "mana", weapon: "wand", weaponName: "Wand", layer: 1, caster: true,
-    icon: "textures/items/mcrpg_wand", basic: "arcane_bolt", short: "Spells and elements, big mana pool",
-    blurb: "Spells and elements. The biggest pool, steady regen. Max mana grows with Mage level." },
+    icon: "textures/items/mcrpg_wand", basic: "arcane_bolt", short: "Spells and elements, big mana pool" },
   { id: "fighter", name: "Fighter", ready: true, res: "actions", weapon: "sword", weaponName: "Sword", layer: 2,
-    icon: "textures/items/iron_sword", basic: "lunge", short: "Sword combos, 4 actions",
-    blurb: "Sword techniques and combos. 4 actions, one back every 3 seconds. Plain sword hits are free." },
+    icon: "textures/items/iron_sword", basic: "lunge", short: "Sword combos, 4 actions" },
   { id: "vanguard", name: "Vanguard", ready: true, res: "resolve", weapon: "mace", weaponName: "Hammer", layer: 3, icon: "textures/items/mcrpg_iron_hammer",
-    basic: "engage_leap", short: "Tank: Resolve near mobs, +4 hearts",
-    blurb: "A fast tank with a hammer (the mace works too). Resolve fills while mobs are close and faster when they hit you, and you have 4 extra hearts while you're a Vanguard." },
+    basic: "engage_leap", short: "Tank: Resolve near mobs, +4 hearts" },
   { id: "barbarian", name: "Barbarian", ready: true, res: "rage", weapon: "axe", weaponName: "Axe", layer: 4, icon: "textures/items/iron_axe",
-    basic: "leap_slam", short: "Rage from damage, then Frenzy",
-    blurb: "Rage fills as you deal damage. Full rage: an 8 second Frenzy, stronger and faster, every skill free." },
+    basic: "leap_slam", short: "Rage from damage, then Frenzy" },
   { id: "ranger", name: "Ranger", ready: true, res: "focus", weapon: "bow", weaponName: "Bow", layer: 3, icon: "textures/items/bow_standby",
-    basic: "power_shot", short: "Overdrawn skill shots, Focus from hits",
-    blurb: "Hold a full draw a second longer to fire a skill shot. Focus refills over time and from arrow hits, more for long shots. The crossbow is a side arm with one special bolt." },
+    basic: "power_shot", short: "Overdrawn skill shots, Focus from hits" },
   { id: "rogue", name: "Rogue", ready: true, res: "energy", weapon: "dagger", weaponName: "Dagger", layer: 2, icon: "textures/items/mcrpg_dagger",
-    basic: "shadow_strike", short: "Energy, combo points, backstabs",
-    blurb: "Fast energy. Dagger hits build combo points for finishers; hits from behind and from stealth hurt more." },
+    basic: "shadow_strike", short: "Energy, combo points, backstabs" },
   { id: "cleric", name: "Cleric", ready: true, res: "faith", weapon: "sceptre", weaponName: "Sceptre", layer: 2, caster: true,
-    icon: "textures/items/mcrpg_sceptre", basic: "smite", short: "Heals, shields, holy zones",
-    blurb: "Heals, shields and holy zones. Faith fills as your heals land and your holy attacks hit, and holy attacks hurt undead twice as much." },
+    icon: "textures/items/mcrpg_sceptre", basic: "smite", short: "Heals, shields, holy zones" },
   { id: "bard", name: "Bard", ready: true, res: "inspiration", weapon: "instrument", weaponName: "Instrument", layer: 4, caster: true,
-    icon: "textures/items/mcrpg_guitar", basic: "song_of_valor", short: "Songs that help everyone near",
-    blurb: "Songs play on their own once you start them (two at a time) and help you and your party near you. Inspiration fills as anyone near you fights. Save up for a Finale." },
+    icon: "textures/items/mcrpg_guitar", basic: "song_of_valor", short: "Songs that help everyone near" },
   { id: "summoner", name: "Summoner", ready: true, res: "bound", weapon: "staff", weaponName: "Staff", layer: 1, caster: true,
-    icon: "textures/items/mcrpg_summoning_staff", basic: "summon_wolf", short: "Minions that fight for you",
-    blurb: "Minions follow you, guard you and fight on their own. Each living minion binds part of your mana until it falls or you send it away (touch it with an empty hand). Crouch and tap one to switch their mode. Save up for a Stone Golem." },
+    icon: "textures/items/mcrpg_summoning_staff", basic: "summon_wolf", short: "Minions that fight for you" },
   { id: "necromancer", name: "Necromancer", ready: true, res: "souls", weapon: "scythe", weaponName: "Scythe", layer: 3, caster: true,
-    icon: "textures/items/mcrpg_scythe", basic: "soul_siphon", short: "Souls from kills raise the dead",
-    blurb: "Every mob that dies near you gives you souls. Spend them to drain life, curse mobs and raise the dead you killed to fight for you. Crouch and tap a risen to switch their mode, or touch it with an empty hand to send it back. Save up for an Army of the Dead." },
+    icon: "textures/items/mcrpg_scythe", basic: "soul_siphon", short: "Souls from kills raise the dead" },
 ];
 export const CLASS = Object.fromEntries(CLASSES.map((c) => [c.id, c]));
 export const READY = CLASSES.filter((c) => c.ready);

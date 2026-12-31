@@ -306,10 +306,10 @@ export const BOOK_UI = {
   newFlag: "§n",                 // 0.16.0: an item cell with a small NEW badge (found but not opened yet)
   state: { normal: "§i", valid: "§j", dim: "§h", selected: "§p" },
   // cls = the Class Table, grim = the Grimoire, stats = your stats
-  cls: { tiles: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], head: 10, detail: 11, rows: [12, 13, 14, 15], desc: 16, open: 17, icon: 18, stats: 19, count: 20 },
+  cls: { tiles: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], head: 10, detail: 11, rows: [12, 13, 14, 15], guide: 16, open: 17, icon: 18, stats: 19, count: 20 },
   grim: { cats: [0, 1, 2, 3, 4], head: 5, detail: 6, tools: [7, 8, 9, 10, 11], stats: [12, 13, 14], toList: 15, info: 16, bar: 17,
     tiles: Array.from({ length: 20 }, (_, i) => 18 + i), prev: 38, pageNo: 39, next: 40, hint: 41, back: 42, icon: 43, yourStats: 44,
-    stats2: [45, 46, 47], turn: 48, party: 49, orders: 50, count: 51 },
+    stats2: [45, 46, 47], turn: 48, party: 49, orders: 50, classes: 51, count: 52 },
   // 0.23.0: your stats. Indices come from tools/stats_screen.py (--print).
   stats: { tabs2: [0, 1], tabs3: [2, 3, 4], tiles: [5, 6, 7, 8, 9, 10, 11, 12, 13, 14], bars: [15, 16, 17, 18, 19, 20, 21, 22, 23, 24],
     list: [25, 26, 27, 28, 29, 30], listBars: [31, 32, 33, 34, 35, 36], detail: 37, xp: 38, small: [39, 40, 41, 42, 43, 44], wide: [45, 46, 47],

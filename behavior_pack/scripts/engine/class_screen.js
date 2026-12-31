@@ -2,6 +2,7 @@
 // tools/nav015.py), CubeCraft-style: every class in one 2 x 5 grid, the picked one written up on the right:
 //   tiles     the classes (playable ones first, then any still to come, greyed out)
 //   detail    the picked class with its level         rows   resource, weapon, first skill, progress
+//   guide     "How to play": the class's page in the Grimoire (class_guide.js)
 //   open      the big button: "Start as Mage" (first start) or "Become a Mage" (the Class Table)
 // openFirstStart() shows it on a player's first join; openClassTable() when they use a Class Table.
 import { system } from "@minecraft/server";
@@ -14,7 +15,7 @@ import { RECIPES } from "./recipes.js";
 import { giveItem } from "./book.js";
 import { learned, teach } from "../skills/learn.js";
 import { notify } from "./notify.js";
-import { openStatsScreen } from "./book_screen.js";
+import { openClassGuide, openStatsScreen } from "./book_screen.js";
 import { GATES, levelCap, openGates, xpLine } from "./levels.js";
 
 const U = BOOK_UI, S = U.cls;
@@ -55,7 +56,7 @@ function render(player, st, first) {
   st.pick ??= current ?? every[0].id;
   const c = CLASS[st.pick], ready = !!c.ready;
   cells[S.icon] = { icon: TABLE_ICON };
-  cells[S.head] = { text: first ? "§5Pick your first class" : "§5Pick a class" };
+  cells[S.head] = { text: first ? "§5Pick your first class" : "§5Pick a class§8 · each keeps its level" };
   every.forEach((x, i) => {
     const lvl = levelOf(player, x.id);
     cells[S.tiles[i]] = {
@@ -67,7 +68,7 @@ function render(player, st, first) {
   const r = resOf(c.id), basic = get(c.basic);
   cells[S.detail] = { icon: c.icon, text: `${c.name}${c.id === current ? " §8· yours" : ""}\n§8${ready ? xpLine(player, c.id) : "Coming in a later build"}` };
   const rows = [
-    { icon: "textures/spellbook/ui/act_use", text: `${r.name}\n§8${ready ? `max ${Math.floor(resMax(player, c.id))}` : "not built yet"}` },
+    { icon: "textures/spellbook/ui/act_use", text: `${r.name}: ${Math.floor(resMax(player, c.id))}\n§8${c.short}` },
     { icon: c.icon, text: `Weapon: ${c.weaponName}\n§8only it holds ${c.name} skills` },
     { icon: basic ? iconPath(basic.id) : BLANK, text: basic ? `${firstSkills(c).map((d) => d.name).join(", ")}\n§8${firstSkills(c).length > 1 ? "your first skills, scrolls included" : "your first skill, scroll included"}` : "First skill\n§8not built yet" },
   ];
@@ -76,8 +77,7 @@ function render(player, st, first) {
   rows.push(gate ? { icon: "textures/items/mcrpg_" + gate.sigil, text: `Next gate: level ${gate.lvl}\n§8${gate.how}` }
     : { icon: "textures/items/mcrpg_warden_sigil", text: "Every gate is open\n§8Level 50, then mastery" });
   rows.forEach((row, k) => { cells[S.rows[k]] = row; });
-  cells[S.desc] = { text: st.msg || (first ? "§8Pick one. You get its first scrolls." : current && c.id !== current
-    ? "§8Swapping keeps every class's progress." : `§8${c.short ?? ""}`) };
+  cells[S.guide] = { text: `How to play a ${c.name}`, on: () => "guide" };
   if (ready && (first || c.id !== current)) {
     cells[S.open] = { text: first ? `Start as a ${c.name}` : `Become a ${c.name}`, on: () => choose(player, c.id) };
   }
@@ -103,20 +103,21 @@ function choose(player, id) {
     notify(player, `§dYou're a ${c.name} now (level ${levelOf(player, id)}).`, 80);
     if (got.length) player.sendMessage(`§dYou learned ${got.map((d) => d.name).join(", ")}.§r A scroll of each is in your bag.`);
   }
+  if (before !== id && (id === "cleric" || id === "bard")) player.sendMessage(`§7Your ${id === "bard" ? "songs" : "heals"} reach other players only while §bParty§7 is on in the Grimoire.`);
   try { player.playSound("random.levelup", { pitch: 1.2 }); } catch { /* left */ }
   return "close";
 }
 
 /** Draw and answer the screen until the player picks a class or closes it. */
 async function loop(player, first) {
-  const st = { pick: undefined, msg: "" };
+  const st = { pick: undefined };
   for (let guard = 0; guard < 200; guard++) {
     const { form, cells } = render(player, st, first);
     const r = await show(player, form);
     if (r.canceled || !player.isValid) return false;
-    st.msg = "";
     const res = cells[r.selection]?.on?.();
     if (res === "close") return true;
+    if (res === "guide") await openClassGuide(player, st.pick);   // closing the book comes back here too, so a new player isn't left without a class
     if (res === "stats" && await openStatsScreen(player, { back: true }) !== "back") return false;
   }
   return false;
