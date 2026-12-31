@@ -5,8 +5,8 @@
 // The speed never changes suddenly, and neither does the way they face.
 //   fight   toward the enemy (the hawk goes up first and drops on it), and up again after a blow; those that shoot or breathe circle it slowly instead
 //   escort  a spot of its own near you, never in front of your eyes, or over the spot it guards
-//   perch   (lands) it comes down beside you once you stay somewhere, and takes off when you leave; (walks) down there it strolls about, or (floats) rests just above the ground and has no legs
-// Standby: one that lands comes down where it is and waits. The others, and one with a rider (Sky Manta): it does nothing.
+//   perch   it comes down beside you once you stay somewhere, and takes off when you leave; (walks) down there it strolls about, or (floats) rests just above the ground and has no legs
+// Standby: it comes down where it is and waits. With a rider (Sky Manta): it does nothing.
 import { system } from "@minecraft/server";
 import * as V from "./vec.js";
 import { bodyOf, playerOf } from "./helper_aim.js";
@@ -121,7 +121,7 @@ export function escort(f, now) {
     }
   }
   if (p && f.via && f.up !== false) { glide(f, f.via, k.speed * FLY.hurry, now, 0.2); if (Math.hypot(f.v.x, f.v.z) > 0.08) turnTo(f, deg(f.v), FLY.curve); return; }
-  if (k.lands && perch(f, home, now)) return;
+  if (perch(f, home, now)) return;
   const goal = V.up(spot(...f.fit), Math.sin((now + f.slot) * 0.06) * 0.15), far = V.dist(me.center, goal), n = glide(f, goal, k.speed * (far > 6 ? FLY.hurry : 1), now, 0.09);
   if (n > 1 && Math.hypot(f.v.x, f.v.z) > 0.08) { f.turning = false; turnTo(f, deg(f.v), FLY.curve); return; }
   // beside you it looks where you look, but not at every move of your eyes
@@ -141,7 +141,7 @@ function room(e, head, me, spot, r) {
 }
 /** To you at once. */
 function come(f, at) {
-  if (f.kind.fly.lands) wing(f, true);
+  wing(f, true);
   f.e.teleport(V.up(at, -bodyOf(f.e).extent.y)); f.v = f.wall = f.land = f.via = undefined; f.hid = 0; f.trail = [];
 }
 
@@ -156,17 +156,17 @@ function pose(f, n) { if (f.pose !== n) { f.pose = n; f.e.setProperty("mcrpg:pos
 export const held = (e) => !!e.getProperty("mcrpg:sits") || !!e.getComponent("minecraft:leashable")?.isLeashed || !!e.getComponent("minecraft:riding");
 /** True: it's down or on its way down, and flying is over for this tick. stay: on standby. */
 export function perch(f, home, now, stay = false) {
-  const { e, kind: { fly: k } } = f, l = e.location, near = FLY.perch + wide(e), sit = stay || held(e), away = Math.hypot(l.x - home.x, l.z - home.z), high = Math.abs(l.y - home.y);
+  const { e, kind: { fly: k } } = f, l = e.location, near = FLY.perch + wide(e), sit = stay || held(e), hidden = f.hid > 20, away = Math.hypot(l.x - home.x, l.z - home.z), high = Math.abs(l.y - home.y);
   if (f.up === undefined) wing(f, !e.isOnGround);
   if (!f.up) {
-    if (sit || (away < near && high < 5 && !f.leap)) { if (k.floats) hover(f, home, now, sit); else if (!sit) stroll(f, home, now); return true; }
+    if (sit || (away < near && high < 5 && !f.leap && !hidden)) { if (k.floats) hover(f, home, now, sit); else if (!sit) stroll(f, home, now); return true; }
     if (!f.leap) { f.leap = now + k.leap; pose(f, POSE.leap); }   // a crouch, and then a jump into the air
     if (now < f.leap) return true;
     try { e.dimension.playSound(k.flap[0], l, { volume: k.flap[1], pitch: k.flap[2] }); } catch { /* unloaded */ }
     wing(f, true); e.applyImpulse({ x: 0, y: 0.3, z: 0 }); return true;
   }
   const you = f.home && V.dist(f.home, home) > 1.5; if (!f.home || you) { f.home = { ...home }; f.quiet = now; }
-  if (!sit && (away > near || now - f.quiet < 40)) { f.land = undefined; pose(f, POSE.air); return false; }   // you're on the move
+  if (!sit && (away > near || now - f.quiet < 40 || hidden)) { f.land = undefined; pose(f, POSE.air); return false; }   // you're on the move, or you went into a house
   if (e.isOnGround) { wing(f, false); return true; }
   if (!f.land || now % 20 === 0) {
     const a = (f.slot ?? 0) * Math.PI / 180, r = Math.min(1.8 + wide(e), f.fit?.[0] ?? 0), beside = { x: home.x - Math.sin(a) * r, y: home.y + 0.8, z: home.z + Math.cos(a) * r };
