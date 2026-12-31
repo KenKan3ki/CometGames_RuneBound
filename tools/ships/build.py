@@ -19,7 +19,7 @@ KIND = {
     "rune_sling": dict(title="Rune Sling", box=(2.2, 1.6), cam=8, seats=[(0, .28, -1.44)],
         pattern=["LIL", "SCS", "PPP"], key={"L": "minecraft:leather", "I": "minecraft:iron_ingot", "S": "minecraft:cobblestone", "C": "mcrpg:mana_crystal"}),
     # the box is the deck: 4 by 4 blocks, up to the planks. It is solid, so you can stand on it
-    "rune_raft": dict(title="Rune Raft", speed=.026, up=.3, box=(4.0, .69), strafe=.8, back=.8, cam=10, seats=[(-x / 16, .43, -z / 16) for x, z in CUSHIONS],
+    "rune_raft": dict(title="Rune Raft", ui=.35, speed=.026, up=.3, box=(4.0, .69), strafe=.8, back=.8, cam=10, seats=[(-x / 16, .43, -z / 16) for x, z in CUSHIONS],
         pattern=["PPP", "SCS", "LLL"], key={"L": {"tag": "minecraft:logs"}, "S": "minecraft:cobblestone", "C": "mcrpg:mana_crystal"}),
 }
 
@@ -65,11 +65,9 @@ def sling_entity(name, k):
 
 def raft_entity(name, k):
     """A ship you can stand on. minecraft:is_collidable makes its box solid, as on a boat; Mojang calls that unreliable while the mob moves, so you sit while it flies and stand when it hovers.
-    It gets no shoves from who walks on it, puts you on top when you get off, and is packed up only on the ground, never from under your feet in the air. engine/ships.js keeps an empty one up and turns it square to the blocks, because the box never turns."""
-    e = entity(name, k); m = e["minecraft:entity"]; c = m["components"]; del m["description"]["properties"]["mcrpg:fuel"], c["minecraft:pushable_by_entity"]   # it burns nothing
-    for x in ("dry", "fuelled"): del m["component_groups"][f"mcrpg:{x}"], m["events"][f"mcrpg:{x}"]
-    c["minecraft:is_collidable"] = {}; c["minecraft:rideable"]["dismount_mode"] = "on_top_center"
-    c["minecraft:interact"]["interactions"][0]["on_interact"]["filters"]["all_of"].append({"test": "int_property", "subject": "self", "domain": "mcrpg:height", "value": 0}); return e
+    It gets no shoves from who walks on it, puts you on top when you get off. engine/ships.js holds it still while somebody stands on it, turns it square to the blocks, because the box never turns, and packs it up only on the ground."""
+    e = entity(name, k); c = e["minecraft:entity"]["components"]; del c["minecraft:pushable_by_entity"]
+    c["minecraft:is_collidable"] = {}; c["minecraft:rideable"]["dismount_mode"] = "on_top_center"; return e
 
 # ---- Motion. awake: seconds since somebody got on. The signs light first and the body follows half a second later: ride, 0 parked, 1 flying. go: how fast.
 # height: 0 on the ground, 1 within four blocks of it, 2 higher (engine/ships.js). query.is_on_ground can't be trusted on something without gravity.
@@ -145,7 +143,7 @@ AIRSHIP = {"pre": [   # row: how many degrees a stroke takes. Small on the groun
     "variable.row = variable.ride * variable.power * (6.0 + variable.air * (16.0 + math.clamp(variable.tilt, -10.0, 0.0) * -1.0 - math.clamp(variable.tilt, 0.0, 10.0) * 2.0));"], "vars": ("row", "power", "lid")}
 def client(name):
     plane = name == "rune_plane"; own = PLANE if plane else RAFT if name == "rune_raft" else AIRSHIP
-    awake = "query.has_rider" if name == "rune_raft" else f"(query.has_rider && {FUEL} > 0.0)" if plane else f"(query.has_rider && ({FUEL} > 0.0 || {HEIGHT} > 0.0))"
+    awake = f"(query.has_rider && {FUEL} > 0.0)" if plane else f"(query.has_rider && ({FUEL} > 0.0 || {HEIGHT} > 0.0))"
     return {"format_version": "1.10.0", "minecraft:client_entity": {"description": {"identifier": f"mcrpg:{name}", "materials": {"default": "entity_emissive_alpha"},
         "textures": {t: f"textures/entity/{name}_{t}" for t in GLOWS}, "geometry": {"default": f"geometry.mcrpg.{name}"}, "animations": {"fly": f"animation.mcrpg.{name}.fly", **({c: f"animation.mcrpg.{name}.{c}" for c in LEGS} if plane else {})},
         # small in the slot's own screen, which draws the ship as it draws a horse
@@ -256,7 +254,7 @@ def main():
     dump(RP / "render_controllers/rune_ship.render_controllers.json", {"format_version": "1.8.0", "render_controllers": {"controller.render.mcrpg.rune_ship": {   # the Push rune wakes when somebody gets on, the Lift runes when it leaves the ground
         "arrays": {"textures": {"Array.runes": ["Texture.cold", "Texture.woken", "Texture.lit"]}}, "geometry": "Geometry.default", "materials": [{"*": "Material.default"}], "textures": [f"Array.runes[(query.has_rider && {FUEL} > 0.0 && !{blink}) ? ({HEIGHT} < 1.0 ? 1.0 : 2.0) : 0.0]"]},
         # the raft's Lift runes burn as long as it's in the air, also with nobody aboard: that's what holds you up
-        "controller.render.mcrpg.rune_raft": {"arrays": {"textures": {"Array.runes": ["Texture.cold", "Texture.woken", "Texture.lit"]}}, "geometry": "Geometry.default", "materials": [{"*": "Material.default"}], "textures": [f"Array.runes[{HEIGHT} < 1.0 ? (query.has_rider ? 1.0 : 0.0) : 2.0]"]},
+        "controller.render.mcrpg.rune_raft": {"arrays": {"textures": {"Array.runes": ["Texture.cold", "Texture.woken", "Texture.lit"]}}, "geometry": "Geometry.default", "materials": [{"*": "Material.default"}], "textures": [f"Array.runes[({FUEL} > 0.0 && !{blink}) ? ({HEIGHT} < 1.0 ? (query.has_rider ? 1.0 : 0.0) : 2.0) : 0.0]"]},
         "controller.render.mcrpg.rune_sling": {"arrays": {"textures": {"Array.runes": ["Texture.cold", "Texture.woken"]}}, "geometry": "Geometry.default", "materials": [{"*": "Material.default"}], "textures": ["Array.runes[(query.has_rider || (variable.shot > 0.0 && variable.shot < 1.3)) ? 1.0 : 0.0]"]}}})
     p = RP / "textures/item_texture.json"; d = load(p); d["texture_data"].update({f"mcrpg_{n}": {"textures": f"textures/items/mcrpg_{n}"} for n in KIND}); dump(p, d)
     p = BP / "item_catalog/crafting_item_catalog.json"; d = load(p); groups = d["minecraft:crafting_items_catalog"]["categories"][0]["groups"]

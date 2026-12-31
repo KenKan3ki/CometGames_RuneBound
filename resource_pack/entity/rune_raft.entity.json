@@ -18,6 +18,7 @@
         "fly": "animation.mcrpg.rune_raft.fly"
       },
       "scripts": {
+        "scale": "query.is_in_ui ? 0.35 : 1.0",
         "initialize": [
           "variable.awake = 0.0;",
           "variable.ride = 0.0;",
@@ -28,7 +29,7 @@
           "variable.air = 0.0;"
         ],
         "pre_animation": [
-          "variable.awake = math.clamp(variable.awake + (query.has_rider ? 1.0 : -1.0) * query.delta_time, 0.0, 1.7);",
+          "variable.awake = math.clamp(variable.awake + ((query.has_rider && (query.property('mcrpg:fuel') > 0.0 || query.property('mcrpg:height') > 0.0)) ? 1.0 : -1.0) * query.delta_time, 0.0, 1.7);",
           "variable.ride = math.clamp((variable.awake - 0.5) / 1.2, 0.0, 1.0); variable.ride = variable.ride * variable.ride * (3.0 - 2.0 * variable.ride);",
           "variable.go = variable.go + (math.min(1.0, query.modified_move_speed) * variable.ride - variable.go) * math.min(1.0, query.delta_time * 2.0);",
           "variable.bank = variable.bank + (math.clamp(query.yaw_speed * -4.0, -14.0, 14.0) * variable.ride - variable.bank) * math.min(1.0, query.delta_time * 3.0);",
