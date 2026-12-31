@@ -25,14 +25,13 @@ This is release 0.74.0: the Rune Plane and the Rune Airship burn Refined Amethys
 | Work in progress | Where | State |
 | --- | --- | --- |
 | **The class fixes** | Not started | He took taunt first, and it works on his PS5. He hasn't picked any of the other seven, so build none (`BACKLOG.md`, Next) |
-| **Joining `main`** | `ship-extras` | 0.74.0 is there, with 0.73.1 in it. The ships session asked John if 0.73.1 goes on `main` before he has tried the raft. Whoever gets his yes brings `ship-extras` to `main` (it goes straight on, no merge needed) and takes this row out |
 | **The rest of RunePunk** | Not started | Settled with John, see `docs/plans/runepunk.md`: ten meal names, new looks for the Washi, Atlas and Castle armor (he sees pictures first), the 12 paper tools out. Ask him before you take one |
 
 Also good to know:
 
 - **Seen on John's PS5 on December 31** (test pack 1.1.6): taunt works, and both ships fly smoothly. The plane is faster since. He couldn't get onto a tower with the Grapple, so 0.72.0 has a launch: that one still has to be tried, and so do the Rune Raft (0.73.1), the Rune Sling's longer throw (0.72.3; in 0.72.2 it threw him about 20 blocks) and everything new on the ships (0.74.0).
 - **Most things since 0.27.0 were never confirmed in Minecraft.** What John did see: `docs/ps5-test-dec30.md`. What he still has to try: "Built, to try in game" in `BACKLOG.md`.
-- Other branches: `audit2-fixes`, `mine-and-log-fixes`, `smooth-wings` and `claude/brave-ritchie-xjceew` are fully in main. `claude/exciting-johnson-he9pln` has 0.73.1. `ship-extras` has 0.74.0 with all of that in it: check that main has it. `flying-review` is an old draft, not to merge. Delete none without John's yes.
+- Other branches: `audit2-fixes`, `mine-and-log-fixes`, `smooth-wings` and `claude/brave-ritchie-xjceew` are fully in main. `claude/exciting-johnson-he9pln` (0.73.1) and `ship-extras` (0.74.0) are fully in main too. `flying-review` is an old draft, not to merge. Delete none without John's yes.
 
 ## John's rules
 
