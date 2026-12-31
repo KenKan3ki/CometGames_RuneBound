@@ -49,9 +49,20 @@ function claw(player, h) {
 }
 /** Thrown without a rope (the Rune Sling): from here with this speed, a tick at a time, and the same soft landing. Look to steer a little, crouch to come down. */
 export function hurl(ctx, player, v) {
-  const p = body(player), h = st(player).hook = { ctx, mode: "glide", p, v, last: p, path: [{ p, v }], set: -99, sets: 0, jumped: true, walked: true };
+  const p = body(player), h = st(player).hook = { ctx, mode: "glide", thrown: true, p, v, last: p, path: [{ p, v }], set: -99, sets: 0, jumped: true, walked: true };
   try { player.removeEffect("slow_falling"); } catch { /* none */ }
   fly(player, h, 1);
+}
+/** Off the path of a throw (the seat put you down somewhere else, a push got lost, a slow connection): the path moves to where you are and the throw goes on, with a whole push.
+ *  Only when you really hang still is it over. Before 0.72.3 it gave up here, and only the first push was left: about 20 blocks. */
+function rethrow(h, real, o, seen, k) {
+  h.stuck = k > 20 && Math.hypot(seen.x, seen.z) < 0.1 ? (h.stuck ?? 0) + 1 : 0;
+  if (o.d <= 1.5 || h.stuck > 10) return o;
+  if (k - h.set > 8) {
+    const by = mul(o.by, -1);
+    h.p = add(h.p, by); h.path = h.path.map((q) => ({ p: add(q.p, by), v: q.v })); h.sent = undefined;
+  }
+  return { ...o, d: 0, by: STILL };
 }
 /** On from another place: the rope is as long as it has to be, and reels in again. */
 const from = (h, p, v) => Object.assign(h, { p, v, rope: Math.max(h.rope, len(sub(p, h.a))) });
@@ -120,8 +131,9 @@ function fly(player, h, k) {
     if ((there && !h.ledge) || h.stuck > 10) return letGo(player, h, !ground);
     Object.assign(h, pull(h, to, k - (h.pulled ?? 0)));
   } else Object.assign(h, slide(was, step(h, player.getViewDirection(), h.walked ? 0 : climb), ray));
-  h.path.push({ p: h.p, v: h.v }); if (h.path.length > 10) h.path.shift();
+  h.path.push({ p: h.p, v: h.v }); if (h.path.length > (h.thrown ? 20 : 10)) h.path.shift();
   let o = off(h.path, real), go = sub(h.p, was);
+  if (h.thrown) o = rethrow(h, real, o, seen, k);
   if (o.d > 1.5) {   // a wall, the ground or a hit: on from where you really are
     if (!h.a) return letGo(player, h);
     from(h, real, mine); h.path = [{ p: real, v: mine }]; o = { d: 0, by: STILL, v: mine }; go = mine; h.sent = undefined;

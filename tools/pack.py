@@ -1,6 +1,6 @@
 """python3 pack.py version: run every test, bump, copy the packs, drop extra PNG chunks (pixels untouched), zip, verify."""
 import os,sys,re,json,struct,shutil,zipfile,collections;from pathlib import Path;from PIL import Image
-R=Path(os.environ.get('RB_ROOT',Path(__file__).resolve().parent.parent));v=sys.argv[1];n=[int(x) for x in v.split('.')];old=[0,72,2]
+R=Path(os.environ.get('RB_ROOT',Path(__file__).resolve().parent.parent));v=sys.argv[1];n=[int(x) for x in v.split('.')];old=[0,72,3]
 import subprocess
 if subprocess.run(['sh',str(R/'tools/runall.sh')]).returncode:sys.exit('NOT PACKED: a test failed (see above). Nothing was changed.')   # checks the screens' $variables too
 KEEP={b'IHDR',b'PLTE',b'tRNS',b'IDAT',b'IEND',b'gAMA',b'sRGB',b'cHRM',b'sBIT',b'bKGD',b'pHYs'}

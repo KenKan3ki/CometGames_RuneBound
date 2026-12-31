@@ -17,7 +17,7 @@ main.js only starts things. events/ = what the game tells us. engine/ = classes,
 - **A block with slots:** 0.31.0, 0.43.1, 0.45.0 and crafting-screens.md. **A book screen:** 0.23.0. **A HUD part or message:** 0.63.0 (when something doesn't work: refuse.js, never a text), 0.24.0, 0.25.2, 0.27.1 (no variable inside a size or offset list).
 
 ## By subject, oldest first (the last one is the newest)
-- **Machines:** 0.72.0 Refined Amethyst, the fuel (engine/fuel.js `burn`); the Rune Plane and the Rune Airship: notes/rune-ships.md (engine/ships.js, tools/ships/); 0.72.1 the Rune Sling (mended in 0.72.2), same note (engine/sling.js, `hurl` in vine_hook.js)
+- **Machines:** 0.72.0 Refined Amethyst, the fuel (engine/fuel.js `burn`); the Rune Plane and the Rune Airship: notes/rune-ships.md (engine/ships.js, tools/ships/); 0.72.1 the Rune Sling (mended in 0.72.2, throws much further since 0.72.3), same note (engine/sling.js, `hurl` in vine_hook.js)
 - **3D models for what scrolls cast** (mcrpg:fx_model, tools/props/): 0.72.0 (13 new, how to add one); who could use one: scroll_lists/models.md
 - **RunePunk particles** (engine/fx_rune.js): 0.72.0
 - **Base and first classes** (Mage, Fighter, Barbarian, Vanguard, Rogue, before 0.8.0): basics
