@@ -5,7 +5,8 @@ import { makeCtx } from "../engine/api.js";
 import { attempt } from "../engine/attempt.js";
 import { castAction } from "../engine/cast.js";
 import { bonusOf } from "../engine/armor_sets.js";
-import { addCombo, classOf, comboText, onHitMob } from "../engine/classes.js";
+import { addCombo, classOf, comboText, levelOf, onHitMob } from "../engine/classes.js";
+import { grownAt } from "../engine/growth.js";
 import { noteHit } from "../engine/hits.js";
 import { hitNow } from "../engine/moments.js";
 import { imbueHit, imbueTrail } from "../engine/imbue.js";
@@ -98,7 +99,7 @@ export function rogueHit(player, mob) {
   if (s.deathMark?.id === mob.id && s.deathMark.until > now) behind = true;   // Marked for Death
   if (behind) { extra += 3; what = "§6Backstab! "; }
   if ((s.vanishUntil ?? 0) > now) {   // the first hit out of Vanish
-    extra += 6; what = "§5From the shadows! ";
+    extra += 6 * (isPlayer(mob) ? 1 : grownAt(levelOf(player, "rogue"))); what = "§5From the shadows! ";
     s.vanishUntil = 0;
     c = addCombo(player, bonusOf(player, "rogue", "ambush", 0));   // the Washi set: 2 more
     try { player.removeEffect("invisibility"); } catch { /* ignore */ }

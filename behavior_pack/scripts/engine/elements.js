@@ -14,6 +14,7 @@
 import { system } from "@minecraft/server";
 import * as FX from "./fx.js";
 import { notify } from "./notify.js";
+import { isPlayer } from "./player.js";
 import { answerNow } from "./seal_hooks.js";
 import { st } from "./state.js";
 import * as V from "./vec.js";
@@ -58,7 +59,7 @@ const stun = (ctx, e, ticks) => { ctx.effect(e, "slowness", ticks, 255); ctx.eff
 export function hitWithElement(ctx, e, el, dealt = 0, heavy = false) {
   if (!e?.isValid || ctx.chained) return undefined;
   const now = system.currentTick;
-  const have = marksOf(e);
+  const have = marksOf(e), plain = dealt / (isPlayer(e) ? 1 : ctx.grow ?? 1);   // without growth: hurt() adds it to the reaction
   let reaction;
   const twice = ctx.mod?.catalyst ? 2 : 1;   // the Mage's Catalyst rune: a reaction deals, stuns and burns double
   const surge = (st(ctx.player).surge ?? 0) > now;   // Elemental Surge
@@ -74,7 +75,7 @@ export function hitWithElement(ctx, e, el, dealt = 0, heavy = false) {
       const sub = more();
       for (const o of ctx.mobsNear(e.location, 6)) {
         if (o.id === e.id || !marksOf(o).has("wet")) continue;
-        sub.hurt(o, Math.max(3, dealt * 0.6), "lightning", "storm"); stun(ctx, o, 20 * twice); clearMark(o, "wet");
+        sub.hurt(o, Math.max(3, plain * 0.6), "lightning", "storm"); stun(ctx, o, 20 * twice); clearMark(o, "wet");
         ctx.streak?.(V.up(e.location, 1), V.up(o.location, 1), "storm", { step: 0.3, size: 0.12 });
       }
       stun(ctx, e, 20 * twice);
@@ -85,7 +86,7 @@ export function hitWithElement(ctx, e, el, dealt = 0, heavy = false) {
       show(ctx, e, reaction, "frost", "random.glass");
     } else if (have.has("chilled") && el === "fire") {
       clearMark(e, "chilled"); reaction = "Melt";
-      more().hurt(e, Math.max(6, dealt), "fire", "fire");
+      more().hurt(e, Math.max(6, plain), "fire", "fire");
       show(ctx, e, reaction, "fire", "random.fizz");
     } else if (have.has("burning") && el === "wind") {
       reaction = "Firestorm";

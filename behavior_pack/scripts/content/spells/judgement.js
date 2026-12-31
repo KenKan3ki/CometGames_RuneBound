@@ -30,7 +30,7 @@ export default {
           ctx.wave(v.up(e.location, 0.15), "gold", { radius: 0.4, count: 24, speed: 4, size: 0.18, life: 0.4 });
           ctx.sound("random.anvil_land", at, { volume: 0.6, pitch: 0.7 }); ctx.sound("beacon.power", at, { volume: 0.8, pitch: 1.2 });
           ctx.apply(e, { damage: 6 + n * 2 }, ctx.dir, "holy");
-          if (n) ctx.notify(`§6Judgement: §7+${n} heart${n > 1 ? "s" : ""}`, 30);
+          if (n) ctx.notify(`§6Judgement: §7${n} bad effect${n > 1 ? "s" : ""} on it`, 30);
           l.land(ctx.hitEntity(e)); l.done();
         });
         return l.promise;

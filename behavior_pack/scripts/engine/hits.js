@@ -37,6 +37,20 @@ export function wasSkill(e) {
   return true;
 }
 
+/** How much of a skill's hit is growth (growth.js), for what counts damage in the hurt event: your bar, healing, XP. Each one counts once. */
+const grownHits = new Map();   // mob id -> [{ cause, times, tick }]
+export function noteGrown(e, cause, times) {
+  const now = system.currentTick, list = (grownHits.get(e.id) ?? []).filter((x) => now - x.tick <= 2);
+  list.push({ cause, times, tick: now });
+  grownHits.set(e.id, list);
+  if (grownHits.size > 200) for (const [id, l] of grownHits) if (!(now - l.at(-1)?.tick <= 2)) grownHits.delete(id);
+}
+/** This hurt event's damage without the growth. */
+export function ungrown(e, damage, cause) {
+  const list = grownHits.get(e?.id), i = list ? list.findIndex((x) => x.cause === cause && system.currentTick - x.tick <= 2) : -1;
+  return i < 0 ? damage : damage / list.splice(i, 1)[0].times;
+}
+
 /** Health a mob lost to skills and seals on this tick. A swing's hurt event comes after them, so the health it had before the swing is what's left + the swing + this. */
 const taken = new Map();   // mob id -> { tick, n }
 export function took(e, n) {

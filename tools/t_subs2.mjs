@@ -88,16 +88,17 @@ ok(!price.length, `it costs half, or a slower return for a Fighter ${price.join(
     if (how === "fire") { const { struckBy } = await import("./s/engine/hits.js"); struckBy(far, r.p); } far.location = { x: 0, y: 64, z: 6 }; far.fx = {}; far.applyDamage(5000, how === "fire" ? { cause: "fireTick" } : { cause: "entityAttack", damagingEntity: r.p }); await run(6); return C.getRes(r.p, "necromancer"); };
   const plain = await souls(["bone_spear"]), fire = await souls(["bone_spear"], "fire"), one = await souls(["curse"]), sub = await souls(["bone_spear", "curse"]), both = await souls(["curse", "curse", "curse", "curse"]), lit = await souls(["bone_spear", "curse"], "fire");
   ok(plain === 2 && fire === 2 && one === 5 && sub === 3.5 && lit === 3.5 && both === 5, `souls for a death: plain ${plain}, by fire ${fire}, cursed ${one}, cursed by a sub ${sub} (by fire ${lit}), four Curses ${both}`); }
+const GROWN = (await import("./s/engine/growth.js")).grownAt(50);   // these players are level 50
 // ---- songs
 { const r = await play("bard", ["song_of_valor", "shatter_pitch", "song_of_stone", "power_chord"], 13, { set: (p) => { st(p).songs = []; } });
-  ok(r.far === 8 + 3 && r.s.songs.map((x) => x.id).join() === "song_of_valor,song_of_stone", `songs play whole beside a main scroll and its sub (${r.far}, ${r.s.songs?.map((x) => x.id)})`); }
+  ok(Math.abs(r.far / GROWN - 8 - 3) < 0.1 && r.s.songs.map((x) => x.id).join() === "song_of_valor,song_of_stone", `songs play whole beside a main scroll and its sub (${r.far}, ${r.s.songs?.map((x) => x.id)})`); }
 // ---- summons
 { const r = await play("summoner", ["thorn_leash", "stone_golem"], 14, { set: (p) => { p.dp["mcrpg:minions"] = "[]"; } });
   ok(r.log.some((x) => x[1].startsWith("stone_golem") && x[2] === "spawn" && Math.abs(x[4] - 12.5) < 0.6) && JSON.parse(r.p.dp["mcrpg:minions"]).some((m) => m[1] === "mcrpg:stone_golem" && m[2] === 25), "a golem as a sub comes up beside the mob, and locks 25 mana in place of 50"); }
 // ---- a Fighter, John's rule: "All good" to a slower refill in place of an action
 { const r = await play("fighter", ["lunge", "cleave", "low_sweep", "guard_stance"], 3); ok(r.paid === 1 && r.slow === 2, `four scrolls for 1 action, the bar waits for 2 more (${r.paid}, ${r.slow})`); }
 // ---- a scroll for a friend far off has no place of its own: its subs go off from you
-{ const r = await play("cleric", ["blessing", "turn_undead"], 5); ok(r.near === 4 && r.far === 4, `Turn Undead behind Blessing goes off around you (${r.near}, ${r.far})`); }
+{ const r = await play("cleric", ["blessing", "turn_undead"], 5); ok(Math.abs(r.near / GROWN - 4) < 0.1 && Math.abs(r.far / GROWN - 4) < 0.1, `Turn Undead behind Blessing goes off around you (${r.near}, ${r.far})`); }
 // ---- any four scrolls together, with runes: nothing throws
 { const pick = (list) => list[Math.floor(Math.random() * list.length)], runes = all().filter((d) => d.type === "rune"); let chains = 0;
   for (const cls of Object.keys(MAIN)) { const own = all().filter((d) => d.type === "spell" && d.cls === cls && ["active", "hybrid"].includes(d.kind)), fit = runes.filter((r) => R.runeForClass(r, cls));

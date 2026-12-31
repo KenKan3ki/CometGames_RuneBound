@@ -3,10 +3,11 @@
 // A page shows its numbers on cards (up to six, two rows), then its text; "Page 1 of 2 ›" turns to the rest. The numbers and facts
 // are the ones in the item's lore (facts.js). Cell places: tools/grimoire_pages.py.
 import { guideOf } from "./class_guide.js";
-import { CLASS, READY, classOf, resMax, resOf } from "./classes.js";
+import { CLASS, READY, classOf, levelOf, resMax, resOf } from "./classes.js";
 import { ELEMENT_NAME, elementOf, progressBar, rarityOf } from "./codex.js";
 import { BOOK_UI } from "./config.js";
 import { cardsOf } from "./facts.js";
+import { atLevel, growthLine, shownLevel } from "./growth_text.js";
 import { blank, buildForm, placeFocus } from "./forms.js";
 import { loadSeen, markSeen, noteFound } from "./found.js";
 import { PART_NAME, actionsOf, equippedGear, gearName, hasMagic } from "./gear.js";
@@ -128,9 +129,10 @@ function writeUp(cells, st, key, { icon, title, sub }, text, rows = ROWS[0]) {
   if (pg.turn) cells[G.turn] = pg.turn;
   return pg.lines;
 }
-function skillPage(cells, player, st, def) {
+function skillPage(cells, player, st, plain) {
+  const lvl = shownLevel(plain, levelOf(player, plain.cls)), def = atLevel(plain, lvl), grows = growthLine(def, lvl);
   const { tool, rows } = skillCards(cells, st, def, ULTIMATES[def.id]?.home ?? "wand"), r = rarityOf(def), level = levelLine(player, def), now = helperLine(player, def);
-  const text = [...(level ? [level] : []), ...(now ? [now] : []), ...factLines(def), "", ...spellBody(def, tool), ...sourceLines(def)];
+  const text = [...(level ? [level] : []), ...(now ? [now] : []), ...(grows ? [`§8${grows}§r`] : []), ...factLines(def), "", ...spellBody(def, tool), ...sourceLines(def)];
   const sub = `${r.color}${r.name}§8 · ${ELEMENT_NAME[elementOf(def.id)] ?? CLASS[def.cls]?.name ?? "Every class"}`;
   return writeUp(cells, st, `g:${def.id}:${tool}`, { icon: pic(def.id), title: def.name, sub }, text, ROWS[rows]);
 }

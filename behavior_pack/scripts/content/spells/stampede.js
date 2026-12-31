@@ -17,7 +17,7 @@ export default {
   stats: [{ icon: "damage", value: "3.5 hearts", caption: "damage" }, { icon: "damage", value: "+3 hearts", caption: "at a wall" }, { icon: "reach", value: "12 blocks", caption: "far" }],
   tools: {
     mace: {
-      text: "You charge 12 blocks and carry along every mob you run into: 3.5 hearts, and 3 more if they end up against a wall.",
+      text: "You charge 12 blocks and carry along every mob you run into: 3.5 hearts, and 3 hearts more if they end up against a wall.",
       cast(ctx) {
         const { v } = ctx, p = ctx.player, dir = ctx.flatDir, met = new Map(), sure = ctx.sure(), l = ctx.landLater(), far = 12 * (ctx.mod.rangeMult ?? 1), start = { ...p.location }, ticks = 14;
         ctx.sound("mob.goat.prepare_ram", start, { volume: 1, pitch: 0.8 }); ctx.sound("mob.hoglin.angry", start, { volume: 0.7, pitch: 0.7 });

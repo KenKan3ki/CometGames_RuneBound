@@ -27,6 +27,9 @@ const { ICON_CODE } = await import("./s/engine/hud_icons.js"), H = await import(
 const WEAPON = { mage: "mcrpg:wand", fighter: "minecraft:iron_sword", vanguard: "minecraft:mace", barbarian: "minecraft:iron_axe", ranger: "minecraft:bow", rogue: "mcrpg:dagger", cleric: "mcrpg:sceptre", bard: "mcrpg:guitar", summoner: "mcrpg:summoning_staff", necromancer: "mcrpg:scythe" };
 const only = process.argv[2], all = reg.all().filter((d) => d.type === "spell" && (!only || d.id === only));
 const LV = Object.fromEntries(reg.all().map((d) => [d.id, d.level])); for (const d of reg.all()) d.level = 1;
+// The checks below read the numbers in the files. What a level does to them (engine/growth.js) is its own check: "grown".
+const GR = await import("./s/engine/growth.js"), START = { ...GR.START }; for (const k in START) delete GR.START[k];
+let lvl = 1;
 const fails = []; let checks = 0; const ok = (c, id, m) => { checks++; if (!c) fails.push(`${id}: ${m}`); if (only) console.log(c ? "ok" : "FAIL", m); };
 
 // ---- What each page promises. spell | health points a mob in front of you loses in all (2 = one heart; + = or more, your arrow hits too) | effect/ticks/level on you (me), the mob (a) or a helper
@@ -358,7 +361,7 @@ async function scene(id, act, { wall = 40, hp = 20, bare = false, party = true }
   const d = cur = reg.get(id), cls = d.cls; if (w) w.dim.getEntities = () => [];   // a trap still waiting in the last world finds nobody in this one
   w = newWorld({ wall }); await run(1); p = addPlayer("me"); w.players = [p]; forget("me"); forget("friend");
   p.dp["mcrpg:party"] = party || undefined;
-  p.dp["mcrpg:class"] = cls; p.dp["mcrpg:prog"] = JSON.stringify({ [cls]: { lvl: 1, xp: 0 } }); p.dp["mcrpg:started"] = true; p.hp = hp; p.inv[0] = new ItemStack(WEAPON[cls]); p.getVelocity = () => ({ x: 0, y: 0, z: 0 });
+  p.dp["mcrpg:class"] = cls; p.dp["mcrpg:prog"] = JSON.stringify({ [cls]: { lvl, xp: 0 } }); p.dp["mcrpg:started"] = true; p.hp = hp; p.inv[0] = new ItemStack(WEAPON[cls]); p.getVelocity = () => ({ x: 0, y: 0, z: 0 });
   s = st(p); s.lastCast = s.lastTech = -999; full(cls);
   if (act.startsWith("armor:")) { p.eq.Chest = new ItemStack("minecraft:iron_chestplate"); const g = G.gearAt(p, "chest"); g.data.binds[act.slice(6)] = [anywhere(id, act.slice(6))]; G.saveGear(p, { part: "chest", typeId: "minecraft:iron_chestplate" }, g.data); }
   else bind(act, id);
@@ -654,6 +657,14 @@ for (const d of all) { await scene(d.id, main(d)); const a = mobAt(d, "a", 0, 2.
 // every sound named anywhere in the scripts is one Minecraft has
 const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((f) => (f.isDirectory() ? walk(`${dir}/${f.name}`) : [`${dir}/${f.name}`]));
 if (!only) for (const f of walk("./s")) for (const m of readFileSync(f, "utf8").matchAll(/(?:playSound|\.sound|\bsound)\((?:[\w.]+, )?"([a-z][\w]*\.[\w.]+)"/g)) ok(hasSound(m[1]), f.replace("./s/", ""), `strict: Minecraft has no sound "${m[1]}"`);
+
+// ---- At level 50, with its higher start (last_word: you have two more actions there)
+for (const d of all) {
+  const page = PAGE[d.id]; if (!page?.dmg || page.more || d.minion || d.id === "last_word") continue;
+  const low = await shot(d); lvl = 50; if (START[d.id]) GR.START[d.id] = START[d.id];
+  const want = GR.timesAt(d, 50) * low.lost, high = await shot(d); lvl = 1; delete GR.START[d.id];
+  ok(Math.abs(high.lost - want) <= 0.03 * want + 0.4, d.id, `grown: at level 50 a mob should lose ${(want / 2).toFixed(1)} hearts, it loses ${(high.lost / 2).toFixed(1)}`); quiet(d, "grown");
+}
 
 for (const id of Object.keys(PAGE)) if (!only && !reg.get(id)) fails.push(`${id}: in PAGE but not in the game`);
 console.log(fails.map((f) => "FAIL " + f).join("\n")); const bad = new Set(fails.map((f) => f.split(":")[0]));

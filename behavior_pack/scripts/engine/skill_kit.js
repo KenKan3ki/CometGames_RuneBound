@@ -186,7 +186,7 @@ export const kit = {
   running(key) { return Math.max(0, (st(this.player).during?.[key]?.until ?? 0) - this.now); },
   /** Damage that comes again and again from one skill: always counts, sets off no reactions. */
   ticking() { return this.sure().with({ chained: true }); },
-  /** fn(mob, damage, ctx) each time you hurt a mob. */
+  /** fn(mob, damage, ctx, plain) each time you hurt a mob. plain: without a skill's growth. */
   onDealt(key, ticks, fn) { onDealt(this.player, key, ticks, fn, this); },
   /** It takes `more` (0.25 = 25%) extra damage from everyone. */
   expose(e, ticks, more) { expose(e, this.lasts(ticks), more); },
