@@ -2,7 +2,7 @@
 
 This is the one page to read before you change anything, for any AI or person. You need nothing but this repo.
 
-**Version in this repo: 0.72.2** (last release, December 31, 2026). Page last updated on December 31, 2026.
+**Version in this repo: 0.73.0** (last release, December 31, 2026). Page last updated on December 31, 2026.
 
 > **Keep this page true.** Whoever changes Runebound updates this page **in the same commit** as the work: the version above, "Right now", and any rule that changed. Rewrite the lines, don't add a history: history goes in `docs/notes/<version>.md`. `sh tools/runall.sh` fails when the version above isn't the one in the manifest, but only you can keep the rest right.
 
@@ -20,7 +20,7 @@ CometGames: Runebound is a class RPG add-on for Minecraft Bedrock: a behavior pa
 
 ## Right now (December 31, 2026)
 
-This is release 0.72.2: the Rune Sling did nothing when he sat down in 0.72.1, and that is mended (`docs/notes/0.72.2.md`). It was new in 0.72.1 (`docs/notes/0.72.1.md`). In 0.72.0 (`docs/notes/0.72.0.md`): taunt that turns monsters round, summons that cost the mana they lock, Refined Amethyst, 20 RunePunk particles, the Lute, 13 new spell models, the Grapple with a launch, the Rune Plane, the Rune Airship, and flyers that land and walk. The numbers 0.71.0 to 0.71.6 were only test zips.
+This is release 0.73.0: skills hit harder with your level, high level scrolls start stronger, and the Warden has up to 2,500 health (`docs/notes/0.73.0.md`). In 0.72.2 the Rune Sling was mended: it did nothing when he sat down (`docs/notes/0.72.2.md`). It was new in 0.72.1 (`docs/notes/0.72.1.md`). In 0.72.0 (`docs/notes/0.72.0.md`): taunt that turns monsters round, summons that cost the mana they lock, Refined Amethyst, 20 RunePunk particles, the Lute, 13 new spell models, the Grapple with a launch, the Rune Plane, the Rune Airship, and flyers that land and walk. The numbers 0.71.0 to 0.71.6 were only test zips.
 
 | Work in progress | Where | State |
 | --- | --- | --- |
@@ -76,12 +76,12 @@ Not in the repo: old zips, renders, John's original art, Minecraft's own files. 
 1. **Pull first**, and look at the branches. More than one AI works here, and two builds once got the same number.
 2. Take what John asked you for, or a row from `BACKLOG.md` that he said yes to. If there's none, ask him which comes next. Don't pick from "Waits on John", "On hold" or "Later", and don't take what "Right now" says somebody else has.
 3. Open the notes that `docs/README.md` names for it, then only the code you need.
-4. Make the change, with a test in `tools/t_*.mjs` when it changes how the game plays.
+4. Make the change, with a test in `tools/t_*.mjs` when it changes how the game plays. A skill file's damage is what it does up to level 10; `engine/growth.js` does the rest (0.73.0).
 5. **Test:** `sh tools/runall.sh` (one to two minutes; Node and Python 3, nothing to install). It prints only what failed, and must end without a FAILED line. One file: `sh tools/run_node.sh t_rb.mjs`. For a change that shouldn't alter play, compare with `tools/replay.sh` (`docs/notes/0.23.1.md`).
 6. **In the same commit:** the work, its note in `docs/notes/<version>.md` (what changed, how it works, what wasn't tried in Minecraft, what to ask John), its line in `docs/README.md`, the row in `BACKLOG.md`, and this page.
 7. Push small commits. Never force-push. Bigger or unapproved work goes on a branch, and "Right now" says so. Can't push? Give John the changed files and the new text for this page.
 
-**Zip, only after his OK:** set `old` in `tools/pack.py` to the version the manifests have now (it's `[0,72,2]`, right for the next one). Then `python3 tools/pack.py <version>` (needs Pillow). It runs every test, sets the version and writes `/tmp/w/Runebound-<version>.zip`. Then set `old` and this page to the new version. Don't commit zips.
+**Zip, only after his OK:** set `old` in `tools/pack.py` to the version the manifests have now (it's `[0,73,0]`, right for the next one). Then `python3 tools/pack.py <version>` (needs Pillow). It runs every test, sets the version and writes `/tmp/w/Runebound-<version>.zip`. Then set `old` and this page to the new version. Don't commit zips.
 
 The tests play a mock of Minecraft. They catch broken code, not how something looks, feels or loads. Only John can check that, so end each piece of work with the few things he should try.
 
@@ -115,5 +115,6 @@ The tests play a mock of Minecraft. They catch broken code, not how something lo
 - An item that doesn't stack fills a whole bundle unless it has `minecraft:storage_weight_modifier` (0.69.0).
 - Scripts can't read or set a mob's target without beta APIs. A hit from a script does turn it (0.72.0, taunt).
 - Something a player rides through the air must never have gravity or change its speed when he gets on: then it didn't fly (rune-ships).
+- Health Boost stops at about 1,000 health in all. For more on a mob that isn't ours: `engine/tough.js` (0.73.0).
 - Pushes to a player arrive a few ticks late. Test movement with a delay (`LAG` in `tools/t_hook.mjs`), or he drifts off where you put him (0.72.0).
 - The Kitchen Counter, Scribing Desk and Arcane Table change `resource_pack/ui/data_driven_container_screen.json`, which Mojang asks creators not to do. Check all three after each Minecraft update.

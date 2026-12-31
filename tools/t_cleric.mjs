@@ -56,7 +56,7 @@ bind("hit_mob", ["smite"]); C.setRes(p, "cleric", 50);
 let k0 = log.dmg.length; swing(z); await tick(20);
 const onZombie = dmgOn("z", k0);
 ok(onZombie >= 9.9, `Smite hits the zombie (undead) for double: ${onZombie}`);
-ok(Math.abs(faith() - (50 + onZombie * 0.8)) < 0.01, `costs no Faith and gives 0.8 per point dealt (${faith().toFixed(2)})`);
+ok(Math.abs(faith() - (50 + onZombie / 2 * 0.8)) < 0.01, `costs no Faith and gives 0.8 per point dealt, not counting the double for undead (${faith().toFixed(2)})`);
 z.isValid = false; cow.isValid = true; await tick(25); k0 = log.dmg.length; C.setRes(p, "cleric", 50); swing(cow); await tick(20);
 const onCow = dmgOn("cow", k0);
 ok(onCow > 4.9 && onCow < 5.1, `a mob that isn't undead takes the normal 5 (${onCow})`);

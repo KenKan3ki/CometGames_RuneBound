@@ -10,6 +10,7 @@ const mage = all().filter((d) => d.type === "spell" && d.cls === "mage");
 let w, p, near, far, n = 0;
 const raw = (type, binds) => { const it = new ItemStack(type); it.setDynamicProperty("mcrpg:gear", JSON.stringify({ v: 1, binds, seals: [] })); it.setDynamicProperty("mcrpg:gear_id", `g${++n}`); return it; };
 /** A Mage with these scrolls on right-click: one mob beside them, one 14 blocks away in front. */
+const GROWN = (await import("./s/engine/growth.js")).grownAt(50);   // these players are level 50: a hit is this many times the number in its file
 async function scene(use, { armor = {}, lvl = 50, res = 200, cls = "mage", wand = "mcrpg:wand", mobs = true, dist = 14 } = {}) {
   w = newWorld(); await run(1); p = addPlayer("me"); w.players = [p]; forget("me");
   p.dp["mcrpg:class"] = cls; p.dp["mcrpg:prog"] = JSON.stringify({ [cls]: { lvl, xp: 0 } }); p.dp["mcrpg:started"] = true;
@@ -34,7 +35,7 @@ await scene(his, { wand: "mcrpg:wand_amethyst" }); { const m = mana(); castActio
 // ---- where they go off, and how strong
 await scene(["arcane_bolt", "frost_nova"]); { await use(60); ok(lost(near) === 0 && lost(far) > 0, `Frost Nova as a sub goes off at the far mob, not around you (near ${lost(near)}, far ${lost(far)})`); }
 await scene(["arcane_bolt"]); await use(60); const bolt = lost(far);
-await scene(["arcane_bolt", "frost_nova"]); await use(60); ok(Math.abs(lost(far) - bolt - 2) < 0.6, `...for half its 4 damage (${lost(far) - bolt})`);
+await scene(["arcane_bolt", "frost_nova"]); await use(60); ok(Math.abs((lost(far) - bolt) / GROWN - 2) < 0.6, `...for half its 4 damage (${lost(far) - bolt})`);
 { const off = []; let shown = 0;
   for (const d of mage.filter((x) => x.does?.includes("damage") && x.kind !== "guard" && x.kind !== "strike" && x.id !== "frozen_tomb")) {   // the tomb hurts only when it's broken
     const hurt = async (list, o) => { await scene(list, { dist: 4, ...o }); near.location = { x: 40, y: 0, z: 0 }; await use(260); return lost(far); };
@@ -51,7 +52,7 @@ await scene(["arcane_bolt", "arcane_shield"]); castAction(p, "use"); await run(3
 await scene(["frost_nova", "blink"]); { const z0 = p.location.z; await use(40); const sub = p.location.z - z0; await scene(["blink"], { mobs: false }); const z1 = p.location.z; await use(20); ok(sub > 0 && Math.abs(sub * 2 - (p.location.z - z1)) <= 1, `Blink as a sub: ${sub} blocks in place of ${p.location.z - z1}`); }
 
 // ---- On Hit and On Kill
-await scene(["arcane_bolt", "on_hit", "frost_nova"]); { const m = mana(); castAction(p, "use"); const paid = m - mana(); await run(80); ok(Math.abs(lost(far) - bolt - 4) < 0.9 && paid === wandCost(18), `On Hit: the next sub is at full strength (${lost(far) - bolt}) for its half price (${paid})`); }
+await scene(["arcane_bolt", "on_hit", "frost_nova"]); { const m = mana(); castAction(p, "use"); const paid = m - mana(); await run(80); ok(Math.abs((lost(far) - bolt) / GROWN - 4) < 0.9 && paid === wandCost(18), `On Hit: the next sub is at full strength (${lost(far) - bolt}) for its half price (${paid})`); }
 await scene(["arcane_bolt", "on_hit", "arcane_shield"], { mobs: false }); { await use(120); ok(!p.getEffect("absorption"), "...and doesn't go off when the main one misses"); }
 await scene(["arcane_bolt", "on_kill", "frost_nova"]); { await use(120); const no = lost(far) - bolt; await scene(["arcane_bolt", "on_kill", "arcane_shield"]); far.hp = 1; await use(80); ok(Math.abs(no) < 0.6 && p.getEffect("absorption"), "On Kill: only when the main one kills"); }
 

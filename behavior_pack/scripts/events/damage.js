@@ -2,7 +2,7 @@
 // Three listeners for the same event, in this order; a mistake in one doesn't stop the others.
 import { system, world } from "@minecraft/server";
 import { LOW_HEALTH, isHelper } from "../engine/config.js";
-import { isSkillArrow, skillArrowHurt } from "../engine/arrows.js";
+import { arrowDealt, isSkillArrow, skillArrowHurt } from "../engine/arrows.js";
 import { makeCtx } from "../engine/api.js";
 import { attempt } from "../engine/attempt.js";
 import { castAction } from "../engine/cast.js";
@@ -11,7 +11,7 @@ import { HAWK, hawkHit } from "../engine/hawk.js";
 import { isFriend } from "../engine/helper_aim.js";
 import { plainArrowHurt, tippedHurt } from "../engine/hunter.js";
 import { wake } from "../engine/sleep.js";
-import { helperHit, noteHit, sawHit, stillBurning, struckBy } from "../engine/hits.js";
+import { helperHit, noteHit, sawHit, stillBurning, struckBy, ungrown } from "../engine/hits.js";
 import { imbueHit } from "../engine/imbue.js";
 import { hostile, jobXp } from "../engine/levels.js";
 import { CREEPER, creeperBang, creeperLit, onHit as necroHit, risenOf } from "../engine/necro.js";
@@ -30,22 +30,23 @@ import { jab, oddJab } from "../mobs/pitchfork.js";
 import { isMinion, minionHit, minionsOf, shareHurt } from "../engine/summons.js";
 
 // ---- What you deal (Rage and Frenzy, a Bard's Inspiration) ----
-setFrenzyNotice((p) => notify(p, "§cFrenzy! §7Every skill is free for 8 seconds", 60));
+setFrenzyNotice((p) => notify(p, "§cFrenzy! §7Skills are free for 8 seconds, one a second", 60));
 world.afterEvents.entityHurt.subscribe(({ hurtEntity, damage, damageSource }) => {
   const player = damageSource?.damagingEntity;
   if (!isPlayer(player) || hurtEntity?.id === player.id || isHelper(hurtEntity?.typeId) || !(damage > 0) || isNudge(hurtEntity, player)) return;
   if (isPlayer(hurtEntity) && !mayHit(player, hurtEntity)) return;
   const frenzy = inFrenzy(player);
-  onDealDamage(player, damage);
-  onNearbyDamage(player, damage);   // phase 5: Bards near the fight gain Inspiration
-  dealtNow(player, hurtEntity, damage);   // Bloodlust
+  const plain = ungrown(hurtEntity, damage, damageSource.cause);   // bars, healing and XP don't grow with a skill's damage (growth.js)
+  onDealDamage(player, plain);
+  onNearbyDamage(player, plain);   // phase 5: Bards near the fight gain Inspiration
+  dealtNow(player, hurtEntity, damage, plain);   // Bloodlust
   const swung = swungNow(player, hurtEntity, damage, damageSource.cause);   // Blood Oath, Twin Shadow
   if (swung) attempt("seal damage", () => weaponHurt(player, hurtEntity, damage));   // Momentum, First Blood, Pin, Huntsman
   if (swung) attempt("breach", () => breachHurt(player, hurtEntity, damage));
   if (swung || oddJab(damageSource.cause)) attempt("pitchfork", () => jab(player, hurtEntity));
   if (classOf(player) !== "barbarian") return;
   // the Barbarian's class job: damage dealt in Frenzy (or with Rage half full or more), on hostile mobs
-  if (hostile(hurtEntity) && (frenzy || getRes(player, "barbarian") >= 50)) jobXp(player, damage * 0.5);
+  if (hostile(hurtEntity) && (frenzy || getRes(player, "barbarian") >= 50)) jobXp(player, plain * 0.5);
   if (frenzy && damageSource.cause === "entityAttack") {
     try { const h = player.getComponent("minecraft:health"); h.setCurrentValue(Math.min(h.effectiveMax, h.currentValue + 1)); } catch { /* ignore */ }
   }
@@ -77,7 +78,7 @@ world.afterEvents.entityHurt.subscribe(({ hurtEntity, damage, damageSource }) =>
   });
   if (isPlayer(d) && damageSource.cause === "projectile" && damageSource.damagingProjectile && !isHelper(hurtEntity?.typeId) && (!isPlayer(hurtEntity) || mayHit(d, hurtEntity)))
   {
-    attempt("seal damage", () => weaponHurt(d, hurtEntity, damage, "projectile"));   // arrows, a skill's too
+    attempt("seal damage", () => weaponHurt(d, hurtEntity, damage, "projectile", arrowDealt(damageSource.damagingProjectile, damage)));   // arrows, a skill's too
     attempt("imbue seal", () => imbued(d, hurtEntity));
   }
   attempt("necro hit", () => necroHit(hurtEntity, damage, damageSource));   // the Curse's bonus, and hits by risen

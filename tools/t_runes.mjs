@@ -9,6 +9,7 @@ const { castAction } = await import("./s/engine/cast.js"), { st, forget } = awai
 const { boundCap, summon } = await import("./s/engine/summons.js"), { raise } = await import("./s/engine/necro.js");
 const only = process.argv[2];
 let bad = 0, errors = 0; const warn = console.warn; console.warn = (...a) => { errors++; if (errors < 25) warn("WARN", ...a); };
+{ const { START } = await import("./s/engine/growth.js"); for (const k in START) delete START[k]; }   // t_spells.mjs checks what levels do to damage; here a mob has to live to show a rune's part
 const LV = Object.fromEntries(reg.all().map((d) => [d.id, d.level]));   // the strongest skills are played with the bigger bar of a high level
 for (const d of reg.all()) d.level = 1;
 const WEAPON = { mage: "mcrpg:wand", fighter: "minecraft:iron_sword", vanguard: "minecraft:mace", barbarian: "minecraft:iron_axe", ranger: "minecraft:bow", rogue: "mcrpg:dagger", cleric: "mcrpg:sceptre", bard: "mcrpg:guitar", summoner: "mcrpg:summoning_staff", necromancer: "mcrpg:scythe" };
@@ -95,7 +96,7 @@ async function play(skill, runes, scene, { ticks = 170, before, chain } = {}) {
   await run(20 - (system.currentTick % 20));   // the same moment of the second each time: songs and refills pulse once a second
   const p = addPlayer("me"); w.players = [p]; forget("me"); forget("friend");
   p.dp["mcrpg:party"] = true;   // party.js: the friends in here are in your party
-  p.dp["mcrpg:class"] = cls; p.dp["mcrpg:prog"] = JSON.stringify({ [cls]: { lvl: LV[skill.id] > 25 ? 45 : 1, xp: 0 } }); p.dp["mcrpg:started"] = true;
+  p.dp["mcrpg:class"] = cls; p.dp["mcrpg:prog"] = JSON.stringify({ [cls]: { lvl: LV[skill.id] > 25 ? 10 : 1, xp: 0 } }); p.dp["mcrpg:started"] = true;
   p.inv[0] = new ItemStack(WEAPON[cls]);
   marks.not = { fire: "x", frost: "burning" }[skill.element];
   sc.set(w, p, cls);

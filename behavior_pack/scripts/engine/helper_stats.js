@@ -18,8 +18,8 @@ export const HELPERS = {
   "mcrpg:spindle_spider": { health: 32, hit: 6, script: true },
   "mcrpg:storm_raven": { health: 28, hit: 8, script: true },
   "mcrpg:crystal_beetle": { health: 44, hit: 5, script: true },
-  "mcrpg:frost_mammoth": { health: 90, hit: 10, script: true },
-  "mcrpg:spirit_dragon": { health: 120, hit: 4, script: true },
+  "mcrpg:frost_mammoth": { health: 90, hit: 20, script: true },
+  "mcrpg:spirit_dragon": { health: 120, hit: 10, script: true },
   "mcrpg:sky_manta": { health: 40, hit: 0 },
   // 0.52.0. The Ranger's hawk once it's tamed (its hawk_tame group); a wild one keeps 10 and 3
   "mcrpg:hawk": { health: 28, hit: 5, script: true },

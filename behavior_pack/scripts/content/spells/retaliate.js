@@ -19,14 +19,14 @@ export default {
       text: "Mobs within 4 blocks take half of what you lost in the last 5 seconds, at least 2 hearts and at most 8 hearts.",
       cast(ctx) {
         const { v } = ctx, me = ctx.here, r = ctx.area(4), lost = (ctx.state().taken ?? []).filter((t) => ctx.now - t.at <= 100).reduce((t, x) => t + x.n, 0);
-        const damage = Math.min(16, Math.max(4, lost / 2)), big = (damage - 4) / 12, red = [0.95, 0.2, 0.12];
+        const damage = Math.min(16, Math.max(4, lost / 2 / (ctx.grow ?? 1))), big = (damage - 4) / 12, red = [0.95, 0.2, 0.12];
         for (let k = 0; k < 3; k++) ctx.later(k * 2, () => ctx.wave(v.up(me, 0.5 + k * 0.3), "gold", { radius: 0.5, count: 30, speed: r * (1.6 + k * 0.4), size: 0.16 + big * 0.12, life: 0.45, color: red }));
         ctx.sound("item.shield.block", me, { volume: 1, pitch: 0.6 });
         ctx.sound("random.explode", me, { volume: 0.3 + big * 0.6, pitch: 1.4 - big * 0.5 });
         ctx.shake(0.1 + big * 0.2, 0.2);
         let first;
         for (const e of ctx.mobsNear(me, r)) { ctx.apply(e, { damage, knock: 0.5 + big * 0.5, up: 0.15 }, v.sub(e.location, me), "steel"); first ??= e; }
-        ctx.notify(`§cRetaliate: §7${Math.round(damage) / 2} hearts`, 30);
+        ctx.notify(`§cRetaliate: §7${Math.round(damage * (ctx.grow ?? 1)) / 2} hearts`, 30);
         return ctx.hitEntity(first) ?? { point: v.up(me, 1) };
       },
     },

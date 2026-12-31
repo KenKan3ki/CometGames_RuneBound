@@ -12,6 +12,7 @@ import { imbuedElement } from "./imbue.js";
 import { get, variantOf } from "./registry.js";
 import { openClassTable } from "./class_screen.js";
 import { equippedGear, sealsOf } from "./gear.js";
+import { timesOf } from "./growth.js";
 import { getMana, maxMana, sealProduct, setMana } from "./mana.js";
 import { chainPrice, isSub, joins, runHook, runeFits } from "./runes.js";
 import { groundAt } from "./models.js";
@@ -31,6 +32,8 @@ import * as V from "./vec.js";
 /** @param {import("@minecraft/server").Player} player */
 const mainhand = (player) => player.getComponent("minecraft:equippable")?.getEquipment(EquipmentSlot.Mainhand);
 
+/** Barbarian: ticks between two skills in Frenzy, where they're free: only this keeps fast presses from beating every other class. */
+const FRENZY_PAUSE = 20;
 /** Fighter: a technique paid for within this many ticks of the last one costs 1 less (never below 1). */
 export const TECH_CHAIN = 30;
 const HANDS = [...HAND_ACTIONS, HOLD_ACTION, ...BOW_ACTIONS, ...CROSSBOW_ACTIONS];
@@ -94,7 +97,7 @@ export function castAction(player, action, { again = false, event, amount = 1 } 
   if (isHand && isHeld(player)) { if (pressed) refuse(player); return true; }   // 0.42.0: by another player's skill
   if (CHARGES[action]) { chargeUp(player, sources, seals, held, isHand, cls, { action, event, amount }); return true; }
   if (isHand) {
-    const pause = Math.round(CAST_PAUSE * sealProduct(seals, "castPauseMult"));
+    const pause = inFrenzy(player) ? FRENZY_PAUSE : Math.round(CAST_PAUSE * sealProduct(seals, "castPauseMult"));
     if (now - s.lastCast < pause) return true;
   }
   for (const g of sources) castSteps(player, g.data.binds[action].filter(Boolean), seals, held, isHand, cls, { again, action, event });
@@ -347,6 +350,8 @@ function castSpell(def, ctx, mods, seals, echo, sub = false) {
   if (sub || held) ctx = ctx.with({ power: ctx.power * (sub ? 0.5 : 1) * (held ? HOLD_POWER : 1) });
   const why = blocked(def, ctx);
   if (why) return undefined;
+  const grow = timesOf(ctx.player, def);   // growth.js: your level, and a high level scroll's higher start
+  ctx = ctx.with({ power: ctx.power * grow, grow });
   const variant = variantOf(def, ctx.tool);
   // `cast` is what modifier runes change. Runes that change how the spell behaves (Pierce, Widen,
   // Ignite...) set fields on cast.mod, which the spell's ctx carries (see api.js and projectile.js).

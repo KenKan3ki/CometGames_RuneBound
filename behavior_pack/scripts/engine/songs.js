@@ -8,6 +8,7 @@ import { system } from "@minecraft/server";
 import { classOf, gainRes, getRes, resOf, setRes } from "./classes.js";
 import { barGain } from "../food/meal_effect.js";
 import { INSTRUMENTS } from "./config.js";
+import { timesOf } from "./growth.js";
 import { get } from "./registry.js";
 import { st } from "./state.js";
 import { notify } from "./notify.js";
@@ -64,6 +65,7 @@ function pulse(player, song) {
   const swell = !!song.mod?.swell && system.currentTick - song.since >= SWELL_TICKS;
   const up = (swell ? 1 : 0) + ((st(player).tempoUp ?? 0) > system.currentTick ? 1 : 0);   // Quick Tempo: one more
   const ctx = makeCtx(player, "instrument", { cls: "bard", wand: INSTRUMENTS[song.inst], mod: { ...song.mod, songUp: up } });
+  ctx.grow = timesOf(player, def); ctx.power *= ctx.grow;
   if (swell && !song.swelled) {
     song.swelled = true;
     notify(player, `§6♪ ${def.name} swells`, 40);

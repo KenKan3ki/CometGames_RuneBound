@@ -57,7 +57,7 @@ function skillFacts(def) {
   if (locks) out.push({ label: "Cost", value: `${costLabel(def)}, locked while it lives`, color: "b", cards: [{ icon: "mana", value: costLabel(def), caption: "locked" }] });
   else if (def.cost != null || def.costText || def.song) out.push({ label: "Cost", value: def.song ? `${costLabel(def).replace(" to start", "")}, then ${def.song.drain} a second` : costLabel(def), color: "b", cards: costCards(def) });
   if (def.charge) out.push({ label: def.kind === "hybrid" ? "On armor" : "Goes off", value: chargeLine(def), color: "b", ...(def.kind === "hybrid" ? {} : { cards: chargeCards(def) }) });
-  for (const s of def.stats ?? []) out.push({ label: statLabel(s), value: s.value, color: STAT_COLOR[s.icon], cards: [s] });
+  for (const s of def.stats ?? []) out.push({ label: statLabel(s), value: s.words ?? s.value, color: STAT_COLOR[s.icon], cards: [s] });
   const weapon = cls?.weaponName ?? TOOLS[def.only]?.name ?? "any weapon";
   out.push({ label: "Goes on", value: { active: `${weapon}: a button`, strike: `${weapon}: ${def.only === "bow" ? "Arrow hits" : "Hit a mob"}`, guard: def.goes ? `armor: ${actionLabel(def.goes)}` : "armor", hybrid: `${weapon}: a button, or armor` }[def.kind] });
   return out;
