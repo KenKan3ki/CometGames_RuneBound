@@ -37,7 +37,7 @@ export const KINDS = {
   "mcrpg:frost_mammoth": melee("mcrpg:frost_mammoth", 2, 18, 34),
   "mcrpg:storm_raven": melee("mcrpg:storm_raven", 1.6, 12, 27, { fly: { speed: 0.42, lands: true, walks: true, walk: 0.055, leap: 5, flap: ["mob.phantom.flap", 0.5, 1.5] } }),
   [HAWK]: melee(HAWK, 1.7, 8, 18, { fly: { speed: 0.5, dive: 4, lands: true, walks: true, walk: 0.06, leap: 5, flap: ["mob.phantom.flap", 0.5, 1.3] }, sees: 20 }),
-  "mcrpg:wisp": shot("mcrpg:wisp_bolt", 14, 30, { fly: { speed: 0.3, hold: 5, up: 1.2 } }),
+  "mcrpg:wisp": shot("mcrpg:wisp_bolt", 14, 30, { fly: { speed: 0.3, hold: 5, up: 1.2, lands: true, floats: true, walk: 0.08, leap: 6, flap: ["mob.allay.idle", 0.6, 1.2] } }),
   "mcrpg:frost_sprite": shot("mcrpg:frost_shard", 14, 46, { fly: { speed: 0.3, hold: 5, up: 1.2 } }),
   "mcrpg:ember_imp": shot("mcrpg:ember_bolt", 18, 42),
   "mcrpg:rune_sentinel": shot("mcrpg:rune_bolt", 15, 54),

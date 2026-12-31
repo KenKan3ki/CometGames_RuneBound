@@ -7,6 +7,7 @@ import glob, json, re, sys
 SRC = sys.argv[1]
 B = "minecraft:behavior."; NEAR = B + "nearest_attackable_target"; PREY = "mcrpg_prey"
 FLY = {"mcrpg:storm_raven", "mcrpg:wisp", "mcrpg:frost_sprite", "mcrpg:spirit_dragon", "mcrpg:hawk"}; MANTA = "mcrpg:sky_manta"
+FLOATS = {"mcrpg:wisp"}   # comes down too, but has no legs: no gravity
 LANDS = {"mcrpg:storm_raven", "mcrpg:spirit_dragon"}   # 0.70.0: comes down, walks and takes off (helper_fly.js perch); its clips: art_scripts/flying
 WALK = {"mcrpg:spirit_wolf", "mcrpg:stone_golem", "mcrpg:thorn_guardian", "mcrpg:spindle_spider", "mcrpg:crystal_beetle", "mcrpg:frost_mammoth"}
 BOLTS = {"mcrpg:wisp_bolt", "mcrpg:ember_bolt", "mcrpg:frost_shard", "mcrpg:rune_bolt"}
@@ -68,6 +69,7 @@ for p in sorted(glob.glob(f"{SRC}/behavior_pack/entities/*.json")):
         if fly:
             for k in WINGS + LOOKS: c.pop(k, None); g["mcrpg:bound"].pop(k, None); g["mcrpg:arriving"].pop(k, None); g["mcrpg:waiting"].pop(k, None)
             c.update({**STILL, **LEGS}); g["mcrpg:moving"] = STILL
+        if id in FLOATS: d["properties"]["mcrpg:pose"] = POSE
         if id in LANDS:   # gravity comes and goes with a group, as with the hawk
             d["properties"]["mcrpg:pose"] = POSE
             c.pop("minecraft:physics", None); g["mcrpg:up"], g["mcrpg:down"] = {"minecraft:physics": {"has_gravity": False}}, {"minecraft:physics": {}}
