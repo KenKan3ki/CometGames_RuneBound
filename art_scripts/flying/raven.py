@@ -1,4 +1,4 @@
-"""0.70.0: the Storm Raven on the ground: stand, walk, land, take off. Safe to run again. Usage: python3 art_scripts/flying/raven.py <repo>"""
+"""0.71.0: the Storm Raven on the ground: stand, walk, land, take off. Safe to run again. Usage: python3 art_scripts/flying/raven.py <repo>"""
 from kit import *
 # ---- standing: body up, feet flat, wings away. PREEN: every 14 seconds it puts its beak in its wing; SHAKE: and once in a while it shakes its feathers right
 BREATH = f"math.sin({LIFE} * 120.0) * 0.9"; REST = "(1.0 - variable.pace)"

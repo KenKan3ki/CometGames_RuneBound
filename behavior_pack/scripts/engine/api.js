@@ -473,6 +473,12 @@ const Ctx = {
   },
   /** @this {SpellCtx & Record<string, any>} */
   teleport(loc, opts = {}) { try { this.player.teleport(loc, { dimension: this.dim, ...opts }); return true; } catch { return false; } },
+  /** Teleport there turned towards `at`, looking as far up or down as before. (facingLocation tips your view up at the mob.) */
+  /** @this {SpellCtx & Record<string, any>} */
+  teleportTurned(loc, at) {
+    const r = this.player.getRotation(), x = at.x - loc.x, z = at.z - loc.z;
+    return this.teleport(loc, { rotation: { x: r.x, y: Math.hypot(x, z) < 0.1 ? r.y : Math.atan2(-x, z) * 180 / Math.PI } });   // no room behind it: you stand in the mob
+  },
   /** Teleport forward up to maxDist blocks without ending up inside a wall. Returns where they landed. */
   /** @this {SpellCtx & Record<string, any>} */
   walk(maxDist, dir = this.dir) {

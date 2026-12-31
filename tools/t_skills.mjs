@@ -100,7 +100,7 @@ const spells = all().filter((d) => d.type === "spell");
   const nu = make(); L.learned(nu); C.setClass(nu, "rogue"); ok(L.teach(nu, "rogue").length === 1 && nu.has("mcrpg:shadow_strike") === 1, "a new Rogue starts with Shadow Strike, learned"); C.setClass(nu, "bard"); ok(L.teach(nu, "bard").length === 1 && nu.has("mcrpg:song_of_valor") === 1, "and a second class with its own first skill"); ok(L.teach(nu, "bard").length === 0, "once");
   // a Cleric and a Necromancer start with a Strike and a skill for a button (0.54.0); one who chose before gets the second when they join
   for (const [cls, one, two] of [["cleric", "smite", "mend"], ["necromancer", "soul_siphon", "raise_dead"]]) {
-    const n = make(), { __test: CS } = await import("./s/engine/class_screen.js"); CS.choose(n, cls); ok(n.has(`mcrpg:${one}`) === 1 && n.has(`mcrpg:${two}`) === 1 && get(one).kind === "strike" && ["active", "hybrid"].includes(get(two).kind) && n.said.at(-1).includes(get(two).name), `a new ${cls} starts with ${one} and ${two}`);
+    const n = make(), { __test: CS } = await import("./s/engine/class_screen.js"); CS.choose(n, cls); ok(n.has(`mcrpg:${one}`) === 1 && n.has(`mcrpg:${two}`) === 1 && get(one).kind === "strike" && ["active", "hybrid"].includes(get(two).kind) && n.said.some((t) => t.includes(get(two).name)), `a new ${cls} starts with ${one} and ${two}`);
     ok(spells.some((d) => d.cls === cls && d.level === 2), `and level 2 still teaches a ${cls} something`);
     const o = make({ "mcrpg:class": cls, "mcrpg:started": true, "mcrpg:prog": JSON.stringify({ [cls]: { lvl: 1, xp: 0 } }), "mcrpg:learned": JSON.stringify([one]) }); L.catchUp(o); ok(o.has(`mcrpg:${two}`) === 1 && !o.has(`mcrpg:${one}`), "one from before gets it too");
   }

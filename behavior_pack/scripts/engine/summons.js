@@ -31,7 +31,7 @@ export const MINIONS = {
   "mcrpg:spindle_spider": { name: "Spindle Spider", bound: 25 },
   "mcrpg:storm_raven":    { name: "Storm Raven", bound: 25 },
   "mcrpg:crystal_beetle": { name: "Crystal Beetle", bound: 35 },
-  "mcrpg:sky_manta":      { name: "Sky Manta", bound: 60 },   // a mount, for a minute
+  "mcrpg:sky_manta":      { name: "Sky Manta", bound: 60 },   // a mount
   "mcrpg:frost_mammoth":  { name: "Frost Mammoth", bound: 70 },
   "mcrpg:spirit_dragon":  { name: "Spirit Dragon", bound: 80 },
 };

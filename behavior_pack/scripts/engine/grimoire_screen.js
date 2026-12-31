@@ -2,7 +2,8 @@
 // Categories on the left, or the picked page written up; 20 pages to a grid on the right with < > under it.
 // A page shows its numbers on cards (up to six, two rows), then its text; "Page 1 of 2 ›" turns to the rest. The numbers and facts
 // are the ones in the item's lore (facts.js). Cell places: tools/grimoire_pages.py.
-import { CLASS, classOf, resMax, resOf } from "./classes.js";
+import { guideOf } from "./class_guide.js";
+import { CLASS, READY, classOf, resMax, resOf } from "./classes.js";
 import { ELEMENT_NAME, elementOf, progressBar, rarityOf } from "./codex.js";
 import { BOOK_UI } from "./config.js";
 import { cardsOf } from "./facts.js";
@@ -25,6 +26,9 @@ const KIND = { spell: "Spell scroll", rune: "Rune", seal: "Seal" };
 const FILTERS = [["all", "All", "textures/items/mcrpg_book_apprentice"], ["spell", "Scrolls", "textures/items/mcrpg_firebolt"],
   ["rune", "Runes", "textures/items/mcrpg_empower"], ["seal", "Seals", "textures/items/mcrpg_fire_seal"]];
 const GEAR_PAGE = "@gear";   // st.gsel: "Your gear" instead of a scroll, rune or seal
+/** st.gsel of a class's page ("How to play"), and the class it's about. */
+export const classPageId = (id) => `@class:${id}`;
+const classIn = (gsel) => (gsel?.startsWith("@class:") ? CLASS[gsel.slice(7)] : undefined);
 const ORDER = { spell: 0, rune: 1, seal: 2 };
 let sorted;   // every page in book order: skills, runes, seals, each by name
 const everyPage = () => (sorted ??= all().sort((x, y) => ORDER[x.type] - ORDER[y.type] || x.name.localeCompare(y.name)));
@@ -34,16 +38,16 @@ const inFilter = (d, filter) => filter === "all" || d.type === filter;
 export function renderGrimoire(player, st) {
   const cells = blank(G.count), found = noteFound(player);
   cells[G.icon] = { icon: "textures/items/mcrpg_book_apprentice" };
-  grid(cells, player, st, found);
+  if (st.gfilter === "class") classGrid(cells, st); else grid(cells, player, st, found);
   header(cells, player, st);
   if (!st.gsel) {
     categories(cells, player, st, found);
-    placeFocus(cells, st, G.cats[FILTERS.findIndex(([f]) => f === st.gfilter)]);
+    placeFocus(cells, st, st.gfilter === "class" ? G.classes : G.cats[FILTERS.findIndex(([f]) => f === st.gfilter)]);
     return { form: buildForm(U.flags.grimoire, "Grimoire", "", cells), cells };
   }
-  cells[G.toList] = { text: "‹ All pages", key: "toList", on: () => { st.gsel = null; st.gfrom = null; } };
-  const def = get(st.gsel), known = !!def && found.has(def.id);
-  const lines = st.gsel === GEAR_PAGE ? gearPage(cells, player, st) : known && def.type === "spell" ? skillPage(cells, player, st, def) : known ? itemPage(cells, st, def) : def ? unknownPage(cells, player, def) : [];
+  if (st.gfrom !== "caller") cells[G.toList] = { text: "‹ All pages", key: "toList", on: () => { st.gsel = null; st.gfrom = null; } };
+  const def = get(st.gsel), cls = classIn(st.gsel), known = !!def && found.has(def.id);
+  const lines = cls ? writeUp(cells, st, st.gsel, { icon: cls.icon, title: cls.name, sub: "§8How to play" }, guideOf(cls.id)) : st.gsel === GEAR_PAGE ? gearPage(cells, player, st) : known && def.type === "spell" ? skillPage(cells, player, st, def) : known ? itemPage(cells, st, def) : def ? unknownPage(cells, player, def) : [];
   placeFocus(cells, st, G.tiles.find((k) => cells[k].key === `g:${st.gsel}`) ?? G.toList);
   return { form: buildForm(U.flags.grimoire, "Grimoire", lines.join("\n"), cells, [G.stats, G.stats2].reduce((mark, row, k) => (cells[row[0]].hidden ? mark : [U.flags.cards1, U.flags.cards2][k]), "")), cells };
 }
@@ -71,10 +75,22 @@ function grid(cells, player, st, found) {
   st.partySaid = undefined;
 }
 
+/** Right page of "Classes": all ten, a press shows how to play that one. */
+function classGrid(cells, st) {
+  cells[G.info] = { icon: "textures/blocks/mcrpg_class_table_top", text: "Classes\n§8How to play each" };
+  READY.forEach((c, k) => {
+    const id = classPageId(c.id);
+    cells[G.tiles[k]] = { state: st.gsel === id ? "selected" : "normal", icon: c.icon, text: `${U.tip}§6${c.name}\n§7${c.short}\n `, key: `g:${id}`, alt: `tile:${k}`, on: () => { st.gsel = id; } };
+  });
+  cells[G.hint] = { text: st.partySaid ?? "§8Pick a class to read its page." };
+  st.partySaid = undefined;
+}
+
 /** Back (from a page to the list or to your stats), the party switch and Your stats. */
 function header(cells, player, st) {
   const back = (on) => { cells[G.back] = { text: "Back", key: "back", on }; };
-  if (st.gsel && st.gfrom === "stats") back(() => { const id = st.gsel; Object.assign(st, { gsel: null, gfrom: null, view: "stats", focus: { key: `k:${id}` } }); });
+  if (st.gfrom === "caller") back(() => "back");
+  else if (st.gsel && st.gfrom === "stats") back(() => { const id = st.gsel; Object.assign(st, { gsel: null, gfrom: null, view: "stats", focus: { key: `k:${id}` } }); });
   else if (st.gsel) back(() => { st.gsel = null; });
   cells[G.yourStats] = { text: "Your stats", key: "stats", on: () => { Object.assign(st, { view: "stats", sback: "grimoire", gsel: null, gfrom: null, focus: null }); } };
   const cls = classOf(player);
@@ -97,6 +113,8 @@ function categories(cells, player, st, found) {
   const held = equippedGear(player).find((x) => hasMagic(x.data));
   cells[G.cats[FILTERS.length]] = { icon: held ? itemIcon(held.stack.typeId) : "textures/items/mcrpg_wand", text: "Your gear\n§8What it casts", key: `c:${GEAR_PAGE}`,
     on: () => { st.gsel = GEAR_PAGE; } };
+  const own = classOf(player) ?? READY[0].id;
+  cells[G.classes] = { state: st.gfilter === "class" ? "selected" : "normal", icon: CLASS[own].icon, text: "Classes\n§8How to play", key: "c:class", on: () => { st.gfilter = "class"; st.gsel = classPageId(own); } };
 }
 
 // ---------------------------------------------------------------- left page: the picked page written up. Each returns its lines.

@@ -966,7 +966,7 @@ The Summoner already has nine scrolls, so this adds 21. Only six call a new mini
 | Summon Crystal Beetle | 28 | 25, locks 35 | Right-click | Summon | 22 hearts. It taunts mobs, and its shell gives back 1 heart a hit. **Model** |
 | Pack Howl | 31 | 35 | Crouch | Aid | For 10 seconds your minions get Speed II, and you and players near you get Strength I |
 | Last Guardian | 33 | 40 | **Low health** | Summon | A Stone Golem rises for 10 seconds and locks nothing |
-| Summon Sky Manta | 35 | 35, locks 60 | Hold | Summon | A flying mount for a minute. **Model**, **Hard:** steering something that flies needs its own test first |
+| Summon Sky Manta | 35 | 35, locks 60 | Hold | Summon | A flying mount that stays until you send it away (for a minute before 0.70.0). **Model**, **Hard:** steering something that flies needs its own test first |
 | Overbind | 38 | 30 | Crouch | Aid | For 20 seconds you can lock 40 more mana. When it ends, the extra minions leave |
 | Summon Frost Mammoth (was the Ancient Treant until 0.68.0) | 41 | 45, locks 70 | Hold | Summon | 45 hearts. Its stomp freezes mobs within 4 blocks to the spot for 2 seconds. **Model** |
 | Convergence | 45 | 50 | Crouch | Summon, Area | All your minions rush the mob you look at and strike together: 3 hearts for each, and none of them is hurt |

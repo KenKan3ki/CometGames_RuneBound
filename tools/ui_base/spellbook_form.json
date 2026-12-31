@@ -3534,7 +3534,7 @@
                {
                 "c4@spellbook_form.tile_cell": {
                  "size": [
-                  148,
+                  73,
                   31
                  ],
                  "offset": [
@@ -3588,7 +3588,7 @@
                {
                 "c4@spellbook_form.tile_cell": {
                  "size": [
-                  148,
+                  73,
                   31
                  ],
                  "offset": [
@@ -7504,117 +7504,6 @@
           }
          },
          {
-          "stats_ciw44_1": {
-           "type": "stack_panel",
-           "size": [
-            "100%",
-            0
-           ],
-           "anchor_from": "top_left",
-           "anchor_to": "top_left",
-           "collection_name": "form_buttons",
-           "controls": [
-            {
-             "slot44": {
-              "type": "panel",
-              "size": [
-               "100%",
-               0
-              ],
-              "collection_index": 44,
-              "anchor_from": "top_left",
-              "anchor_to": "top_left",
-              "controls": [
-               {
-                "c44@spellbook_form.plain_cell": {
-                 "size": [
-                  56,
-                  14
-                 ],
-                 "offset": [
-                  235,
-                  3
-                 ],
-                 "anchor_from": "top_left",
-                 "anchor_to": "top_left",
-                 "layer": 4
-                }
-               }
-              ],
-              "bindings": [
-               {
-                "binding_type": "collection",
-                "binding_collection_name": "form_buttons",
-                "binding_name": "#form_button_text"
-               },
-               {
-                "binding_type": "view",
-                "source_property_name": "((#form_button_text - '§z') = #form_button_text)",
-                "target_property_name": "#visible"
-               }
-              ]
-             }
-            }
-           ]
-          }
-         },
-         {
-          "stats_ciw44f_2": {
-           "type": "stack_panel",
-           "size": [
-            "100%",
-            0
-           ],
-           "anchor_from": "top_left",
-           "anchor_to": "top_left",
-           "collection_name": "form_buttons",
-           "controls": [
-            {
-             "slot44f": {
-              "type": "panel",
-              "size": [
-               "100%",
-               0
-              ],
-              "collection_index": 44,
-              "anchor_from": "top_left",
-              "anchor_to": "top_left",
-              "controls": [
-               {
-                "c44@spellbook_form.plain_cell": {
-                 "size": [
-                  56,
-                  14
-                 ],
-                 "offset": [
-                  235,
-                  3
-                 ],
-                 "anchor_from": "top_left",
-                 "anchor_to": "top_left",
-                 "layer": 4,
-                 "$fp": 100
-                }
-               }
-              ],
-              "bindings": [
-               {
-                "binding_type": "collection",
-                "binding_collection_name": "form_buttons",
-                "binding_name": "#form_button_text"
-               },
-               {
-                "binding_type": "view",
-                "source_property_name": "(not ((#form_button_text - '§z') = #form_button_text))",
-                "target_property_name": "#visible"
-               }
-              ]
-             }
-            }
-           ]
-          }
-         },
-         {
           "ciw50_29": {
            "type": "stack_panel",
            "size": [
@@ -7705,6 +7594,226 @@
                  "anchor_to": "top_left",
                  "$fp": 100,
                  "layer": 4
+                }
+               }
+              ],
+              "bindings": [
+               {
+                "binding_type": "collection",
+                "binding_collection_name": "form_buttons",
+                "binding_name": "#form_button_text"
+               },
+               {
+                "binding_type": "view",
+                "source_property_name": "(not ((#form_button_text - '§z') = #form_button_text))",
+                "target_property_name": "#visible"
+               }
+              ]
+             }
+            }
+           ]
+          }
+         },
+         {
+          "ciw51_12": {
+           "type": "stack_panel",
+           "size": [
+            "100%",
+            0
+           ],
+           "anchor_from": "top_left",
+           "anchor_to": "top_left",
+           "collection_name": "form_buttons",
+           "controls": [
+            {
+             "slot51": {
+              "type": "panel",
+              "size": [
+               "100%",
+               0
+              ],
+              "collection_index": 51,
+              "anchor_from": "top_left",
+              "anchor_to": "top_left",
+              "controls": [
+               {
+                "c51@spellbook_form.tile_cell": {
+                 "size": [
+                  73,
+                  31
+                 ],
+                 "offset": [
+                  89,
+                  177
+                 ],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left"
+                }
+               }
+              ],
+              "bindings": [
+               {
+                "binding_type": "collection",
+                "binding_collection_name": "form_buttons",
+                "binding_name": "#form_button_text"
+               },
+               {
+                "binding_type": "view",
+                "source_property_name": "((#form_button_text - '§z') = #form_button_text)",
+                "target_property_name": "#visible"
+               }
+              ]
+             }
+            }
+           ]
+          }
+         },
+         {
+          "ciw51f_13": {
+           "type": "stack_panel",
+           "size": [
+            "100%",
+            0
+           ],
+           "anchor_from": "top_left",
+           "anchor_to": "top_left",
+           "collection_name": "form_buttons",
+           "controls": [
+            {
+             "slot51f": {
+              "type": "panel",
+              "size": [
+               "100%",
+               0
+              ],
+              "collection_index": 51,
+              "anchor_from": "top_left",
+              "anchor_to": "top_left",
+              "controls": [
+               {
+                "c51@spellbook_form.tile_cell": {
+                 "size": [
+                  73,
+                  31
+                 ],
+                 "offset": [
+                  89,
+                  177
+                 ],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "$fp": 100
+                }
+               }
+              ],
+              "bindings": [
+               {
+                "binding_type": "collection",
+                "binding_collection_name": "form_buttons",
+                "binding_name": "#form_button_text"
+               },
+               {
+                "binding_type": "view",
+                "source_property_name": "(not ((#form_button_text - '§z') = #form_button_text))",
+                "target_property_name": "#visible"
+               }
+              ]
+             }
+            }
+           ]
+          }
+         },
+         {
+          "stats_ciw44_1": {
+           "type": "stack_panel",
+           "size": [
+            "100%",
+            0
+           ],
+           "anchor_from": "top_left",
+           "anchor_to": "top_left",
+           "collection_name": "form_buttons",
+           "controls": [
+            {
+             "slot44": {
+              "type": "panel",
+              "size": [
+               "100%",
+               0
+              ],
+              "collection_index": 44,
+              "anchor_from": "top_left",
+              "anchor_to": "top_left",
+              "controls": [
+               {
+                "c44@spellbook_form.plain_cell": {
+                 "size": [
+                  56,
+                  14
+                 ],
+                 "offset": [
+                  235,
+                  3
+                 ],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "layer": 4
+                }
+               }
+              ],
+              "bindings": [
+               {
+                "binding_type": "collection",
+                "binding_collection_name": "form_buttons",
+                "binding_name": "#form_button_text"
+               },
+               {
+                "binding_type": "view",
+                "source_property_name": "((#form_button_text - '§z') = #form_button_text)",
+                "target_property_name": "#visible"
+               }
+              ]
+             }
+            }
+           ]
+          }
+         },
+         {
+          "stats_ciw44f_2": {
+           "type": "stack_panel",
+           "size": [
+            "100%",
+            0
+           ],
+           "anchor_from": "top_left",
+           "anchor_to": "top_left",
+           "collection_name": "form_buttons",
+           "controls": [
+            {
+             "slot44f": {
+              "type": "panel",
+              "size": [
+               "100%",
+               0
+              ],
+              "collection_index": 44,
+              "anchor_from": "top_left",
+              "anchor_to": "top_left",
+              "controls": [
+               {
+                "c44@spellbook_form.plain_cell": {
+                 "size": [
+                  56,
+                  14
+                 ],
+                 "offset": [
+                  235,
+                  3
+                 ],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "layer": 4,
+                 "$fp": 100
                 }
                }
               ],
@@ -10355,48 +10464,6 @@
           }
          },
          {
-          "ciw16_28": {
-           "type": "stack_panel",
-           "size": [
-            "100%",
-            0
-           ],
-           "anchor_from": "top_left",
-           "anchor_to": "top_left",
-           "collection_name": "form_buttons",
-           "controls": [
-            {
-             "slot16": {
-              "type": "panel",
-              "size": [
-               "100%",
-               0
-              ],
-              "collection_index": 16,
-              "anchor_from": "top_left",
-              "anchor_to": "top_left",
-              "controls": [
-               {
-                "c16@spellbook_form.text_cell": {
-                 "size": [
-                  148,
-                  8
-                 ],
-                 "offset": [
-                  178,
-                  166
-                 ],
-                 "anchor_from": "top_left",
-                 "anchor_to": "top_left"
-                }
-               }
-              ]
-             }
-            }
-           ]
-          }
-         },
-         {
           "ciw17_29": {
            "type": "stack_panel",
            "size": [
@@ -10481,6 +10548,115 @@
                  "offset": [
                   178,
                   182
+                 ],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "$fp": 100
+                }
+               }
+              ],
+              "bindings": [
+               {
+                "binding_type": "collection",
+                "binding_collection_name": "form_buttons",
+                "binding_name": "#form_button_text"
+               },
+               {
+                "binding_type": "view",
+                "source_property_name": "(not ((#form_button_text - '§z') = #form_button_text))",
+                "target_property_name": "#visible"
+               }
+              ]
+             }
+            }
+           ]
+          }
+         },
+         {
+          "ciw16_29": {
+           "type": "stack_panel",
+           "size": [
+            "100%",
+            0
+           ],
+           "anchor_from": "top_left",
+           "anchor_to": "top_left",
+           "collection_name": "form_buttons",
+           "controls": [
+            {
+             "slot16": {
+              "type": "panel",
+              "size": [
+               "100%",
+               0
+              ],
+              "collection_index": 16,
+              "anchor_from": "top_left",
+              "anchor_to": "top_left",
+              "controls": [
+               {
+                "c16@spellbook_form.plain_cell": {
+                 "size": [
+                  148,
+                  15
+                 ],
+                 "offset": [
+                  178,
+                  163
+                 ],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left"
+                }
+               }
+              ],
+              "bindings": [
+               {
+                "binding_type": "collection",
+                "binding_collection_name": "form_buttons",
+                "binding_name": "#form_button_text"
+               },
+               {
+                "binding_type": "view",
+                "source_property_name": "((#form_button_text - '§z') = #form_button_text)",
+                "target_property_name": "#visible"
+               }
+              ]
+             }
+            }
+           ]
+          }
+         },
+         {
+          "ciw16f_30": {
+           "type": "stack_panel",
+           "size": [
+            "100%",
+            0
+           ],
+           "anchor_from": "top_left",
+           "anchor_to": "top_left",
+           "collection_name": "form_buttons",
+           "controls": [
+            {
+             "slot16f": {
+              "type": "panel",
+              "size": [
+               "100%",
+               0
+              ],
+              "collection_index": 16,
+              "anchor_from": "top_left",
+              "anchor_to": "top_left",
+              "controls": [
+               {
+                "c16@spellbook_form.plain_cell": {
+                 "size": [
+                  148,
+                  15
+                 ],
+                 "offset": [
+                  178,
+                  163
                  ],
                  "anchor_from": "top_left",
                  "anchor_to": "top_left",
@@ -15390,6 +15566,401 @@
          }
         ]
        }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "trig_content": {
+  "type": "panel",
+  "size": [
+   "100%",
+   "100%"
+  ],
+  "controls": [
+   {
+    "well": {
+     "type": "image",
+     "texture": "textures/spellbook/book/icon_well",
+     "size": [
+      18,
+      18
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      3,
+      3
+     ]
+    }
+   },
+   {
+    "icon": {
+     "type": "image",
+     "size": [
+      16,
+      16
+     ],
+     "bindings": [
+      {
+       "binding_type": "collection",
+       "binding_collection_name": "form_buttons",
+       "binding_name": "#form_button_texture",
+       "binding_name_override": "#texture"
+      },
+      {
+       "binding_type": "collection",
+       "binding_collection_name": "form_buttons",
+       "binding_name": "#form_button_texture_file_system",
+       "binding_name_override": "#texture_file_system"
+      }
+     ],
+     "layer": 4,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      4,
+      4
+     ]
+    }
+   },
+   {
+    "text": {
+     "type": "label",
+     "text": "#form_button_text",
+     "color": [
+      0.23,
+      0.15,
+      0.08
+     ],
+     "font_scale_factor": 0.7,
+     "shadow": false,
+     "size": [
+      118,
+      8
+     ],
+     "bindings": [
+      {
+       "binding_type": "collection",
+       "binding_collection_name": "form_buttons",
+       "binding_name": "#form_button_text"
+      }
+     ],
+     "layer": 4,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      28,
+      4
+     ]
+    }
+   }
+  ]
+ },
+ "trig_cell": {
+  "type": "panel",
+  "bindings": [
+   {
+    "binding_type": "collection",
+    "binding_collection_name": "form_buttons",
+    "binding_name": "#form_button_text"
+   },
+   {
+    "binding_type": "view",
+    "source_property_name": "((#form_button_text - '§q') = #form_button_text)",
+    "target_property_name": "#visible"
+   }
+  ],
+  "controls": [
+   {
+    "live": {
+     "type": "panel",
+     "size": [
+      "100%",
+      "100%"
+     ],
+     "bindings": [
+      {
+       "binding_type": "collection",
+       "binding_collection_name": "form_buttons",
+       "binding_name": "#form_button_text"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "((#form_button_text - '§w') = #form_button_text)",
+       "target_property_name": "#visible"
+      }
+     ],
+     "controls": [
+      {
+       "button@common.button": {
+        "$pressed_button_name": "button.form_button_click",
+        "size": [
+         "100%",
+         "100%"
+        ],
+        "layer": 10,
+        "controls": [
+         {
+          "default": {
+           "type": "panel",
+           "size": [
+            "100%",
+            "100%"
+           ],
+           "controls": [
+            {
+             "bg": {
+              "type": "image",
+              "texture": "textures/spellbook/book/entry",
+              "size": [
+               "100%",
+               "100%"
+              ]
+             }
+            },
+            {
+             "c": {
+              "type": "panel",
+              "size": [
+               "100%",
+               "100%"
+              ],
+              "offset": [
+               0,
+               0
+              ],
+              "layer": 2,
+              "controls": [
+               {
+                "inner@spellbook_form.trig_content": {}
+               }
+              ]
+             }
+            }
+           ]
+          }
+         },
+         {
+          "hover": {
+           "type": "panel",
+           "size": [
+            "100%",
+            "100%"
+           ],
+           "controls": [
+            {
+             "bg": {
+              "type": "image",
+              "texture": "textures/spellbook/book/entry_hover",
+              "size": [
+               "100%",
+               "100%"
+              ]
+             }
+            },
+            {
+             "c": {
+              "type": "panel",
+              "size": [
+               "100%",
+               "100%"
+              ],
+              "offset": [
+               0,
+               0
+              ],
+              "layer": 2,
+              "controls": [
+               {
+                "inner@spellbook_form.trig_content": {}
+               }
+              ]
+             }
+            }
+           ]
+          }
+         },
+         {
+          "pressed": {
+           "type": "panel",
+           "size": [
+            "100%",
+            "100%"
+           ],
+           "controls": [
+            {
+             "bg": {
+              "type": "image",
+              "texture": "textures/spellbook/book/entry_pressed",
+              "size": [
+               "100%",
+               "100%"
+              ]
+             }
+            },
+            {
+             "c": {
+              "type": "panel",
+              "size": [
+               "100%",
+               "100%"
+              ],
+              "offset": [
+               0,
+               1
+              ],
+              "layer": 2,
+              "controls": [
+               {
+                "inner@spellbook_form.trig_content": {}
+               }
+              ]
+             }
+            }
+           ]
+          }
+         }
+        ],
+        "bindings": [
+         {
+          "binding_type": "collection_details",
+          "binding_collection_name": "form_buttons"
+         }
+        ],
+        "default_focus_precedence": "$fp"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "still": {
+     "type": "panel",
+     "size": [
+      "100%",
+      "100%"
+     ],
+     "layer": 10,
+     "bindings": [
+      {
+       "binding_type": "collection",
+       "binding_collection_name": "form_buttons",
+       "binding_name": "#form_button_text"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#form_button_text - '§w') = #form_button_text))",
+       "target_property_name": "#visible"
+      }
+     ],
+     "controls": [
+      {
+       "bg": {
+        "type": "image",
+        "texture": "textures/spellbook/book/entry",
+        "size": [
+         "100%",
+         "100%"
+        ]
+       }
+      },
+      {
+       "c": {
+        "type": "panel",
+        "size": [
+         "100%",
+         "100%"
+        ],
+        "offset": [
+         0,
+         0
+        ],
+        "layer": 2,
+        "controls": [
+         {
+          "inner@spellbook_form.trig_content": {}
+         }
+        ]
+       }
+      }
+     ]
+    }
+   },
+   {
+    "sel": {
+     "type": "image",
+     "size": [
+      "100%",
+      "100%"
+     ],
+     "texture": "textures/spellbook/book/sel_frame",
+     "layer": 12,
+     "bindings": [
+      {
+       "binding_type": "collection",
+       "binding_collection_name": "form_buttons",
+       "binding_name": "#form_button_text"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#form_button_text - '§p') = #form_button_text))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   }
+  ],
+  "$fp|default": 0
+ },
+ "bead_cell": {
+  "type": "panel",
+  "bindings": [
+   {
+    "binding_type": "collection",
+    "binding_collection_name": "form_buttons",
+    "binding_name": "#form_button_text"
+   },
+   {
+    "binding_type": "view",
+    "source_property_name": "((#form_button_text - '§q') = #form_button_text)",
+    "target_property_name": "#visible"
+   }
+  ],
+  "controls": [
+   {
+    "frame": {
+     "type": "image",
+     "texture": "textures/spellbook/book/bead",
+     "size": [
+      "100%",
+      "100%"
+     ],
+     "layer": 4
+    }
+   },
+   {
+    "icon": {
+     "type": "image",
+     "size": [
+      "82%",
+      "82%"
+     ],
+     "layer": 5,
+     "bindings": [
+      {
+       "binding_type": "collection",
+       "binding_collection_name": "form_buttons",
+       "binding_name": "#form_button_texture",
+       "binding_name_override": "#texture"
+      },
+      {
+       "binding_type": "collection",
+       "binding_collection_name": "form_buttons",
+       "binding_name": "#form_button_texture_file_system",
+       "binding_name_override": "#texture_file_system"
       }
      ]
     }

@@ -1,4 +1,5 @@
-"""python3 build.py <src folder>: the turning Star Compass (needs 0.49.0 or later; not on 0.69.0 or later, where it would import plainTrinket twice). John's own picture stays the one in the creative menu."""
+"""python3 build.py <src folder>: the turning Star Compass (needs 0.49.0 or later). John's own picture stays the one in the creative menu."""
+raise SystemExit("Do not run on 0.69.0 or newer: it would import plainTrinket twice in relics.js, and the scripts would not load.")
 import json, sys, re
 from pathlib import Path
 from needle import frame

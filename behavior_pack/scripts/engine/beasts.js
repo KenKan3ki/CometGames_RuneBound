@@ -4,7 +4,7 @@
 //   Crystal Beetle  opens its shell every 8 seconds and the monsters around it turn on it; what hits it is hurt by the crystals
 //   Frost Mammoth   its stomp hits everything within 4 blocks and freezes it to the spot
 //   Spirit Dragon   breathes soul fire along a line for 3 seconds, every 5 seconds
-//   Sky Manta       carries you for a minute, and never drops you
+//   Sky Manta       carries you until you send it away (0.70.0), and never drops you
 // Who they may go for, their mode, your party: wants() in helper_hits.js, as for all of them. Every hit grows with your level by itself (hits.js helperMult).
 // Looked at once a second (events/loops.js); a timer runs only while one of them is in the middle of something.
 import { system, world } from "@minecraft/server";
@@ -19,12 +19,11 @@ import { hostile } from "./levels.js";
 import { notify } from "./notify.js";
 import { mayHit } from "./party.js";
 import { isPlayer } from "./player.js";
-import { minionHits, minionLeaves, ownerOf, release } from "./summons.js";
+import { minionHits, minionLeaves, ownerOf } from "./summons.js";
 import * as V from "./vec.js";
 
 export const THREAD = { from: 3, to: 8, every: 80 }, FLARE = { radius: 8, every: 160, open: 30 }, SHELL = 2, STOMP = 4;
 export const BREATH = { range: 8, wide: 1, every: 100, wait: 10, ticks: 60, pulse: 10 };
-export const RIDE = 60;   // seconds
 const THORNS = /** @type {import("@minecraft/server").EntityDamageCause} */ ("thorns");
 const SETTLE = 60;        // a summon that just came is still busy with its entrance
 const state = new Map();  // summon id -> { since, next, rider }
@@ -131,9 +130,6 @@ function breathe(e, s) {
 }
 
 // ---- Sky Manta ----
-const LEFT = "mcrpg:left";   // on the manta: seconds it still stays
-/** A manta called by a sub stays half as long. */
-export const halfRide = (e) => { try { e.setDynamicProperty(LEFT, RIDE / 2); } catch { /* gone */ } };
 const slow = (p) => { try { p.addEffect("slow_falling", 60, { showParticles: false }); return true; } catch { return false; } };
 const floating = new Set();
 /** Slow falling until you land, from any height. (A fixed time ran out on a long way down: John fell to his death, 0.65.1.) */
@@ -147,18 +143,12 @@ function soft(p) {
 }
 export const riderOf = (e) => { try { return e.getComponent("minecraft:rideable")?.getRiders()?.find(isPlayer); } catch { return undefined; } };
 function carry(e, s, owner) {
-  let left = RIDE; try { left = Number(e.getDynamicProperty(LEFT) ?? RIDE) - 1; e.setDynamicProperty(LEFT, left); } catch { return; }
   let rider = riderOf(e);
   if (rider && rider.id !== owner.id && mayHit(owner, rider)) { try { e.getComponent("minecraft:rideable").ejectRider(rider); soft(rider); } catch { /* gone */ } rider = undefined; }   // no rival flies off on it
   if (rider && s.rider?.id !== rider.id) notify(rider, "§bLook where you want to fly. §7Jump takes you up.");
   if (!rider && s.rider) soft(s.rider);   // you got off in the air
   s.rider = rider;
   if (rider) slow(rider);   // so the second before we see that you got off is soft too
-  if (left === 10 && rider) notify(rider, "§bYour Sky Manta leaves in 10 seconds");
-  if (left > 0) return;
-  soft(rider);
-  if (rider && !rider.isOnGround) notify(rider, "§bYour Sky Manta is gone. §7You float down."); else notify(owner, "§7Your Sky Manta flies off");
-  release(owner, e.id);
 }
 /** Your manta is gone (sent away, or it died) while you were on it. */
 const dropped = (id) => { const s = state.get(id); if (s?.rider) { soft(s.rider); s.rider = undefined; } };

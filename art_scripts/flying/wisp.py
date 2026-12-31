@@ -1,4 +1,4 @@
-"""0.70.0: the Wisp comes to rest just above the floor. Safe to run again. Usage: python3 art_scripts/flying/wisp.py <repo>"""
+"""0.71.0: the Wisp comes to rest just above the floor. Safe to run again. Usage: python3 art_scripts/flying/wisp.py <repo>"""
 from kit import *
 N = "wisp"; A = f"animation.mcrpg.{N}."
 DOWN, FLOOR = -2.4, -7.0   # pixels: the body, and the stones on top of that

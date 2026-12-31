@@ -1,5 +1,46 @@
 {
  "namespace": "spellbook_form",
+ "image_cell__0": {
+  "type": "panel",
+  "bindings": [
+   {
+    "binding_type": "collection",
+    "binding_collection_name": "form_buttons",
+    "binding_name": "#form_button_text"
+   },
+   {
+    "binding_type": "view",
+    "source_property_name": "((#form_button_text - '§q') = #form_button_text)",
+    "target_property_name": "#visible"
+   }
+  ],
+  "controls": [
+   {
+    "icon": {
+     "type": "image",
+     "size": [
+      "114.2857%",
+      "114.2857%"
+     ],
+     "bindings": [
+      {
+       "binding_type": "collection",
+       "binding_collection_name": "form_buttons",
+       "binding_name": "#form_button_texture",
+       "binding_name_override": "#texture"
+      },
+      {
+       "binding_type": "collection",
+       "binding_collection_name": "form_buttons",
+       "binding_name": "#form_button_texture_file_system",
+       "binding_name_override": "#texture_file_system"
+      }
+     ],
+     "layer": 4
+    }
+   }
+  ]
+ },
  "close_clasp__0": {
   "type": "panel",
   "controls": [
@@ -137,25 +178,6 @@
     }
    }
   ]
- },
- "ink_text__0": {
-  "type": "label",
-  "text": "#form_button_text",
-  "color": [
-   0.23,
-   0.15,
-   0.08
-  ],
-  "font_scale_factor": 0.75,
-  "shadow": false,
-  "bindings": [
-   {
-    "binding_type": "collection",
-    "binding_collection_name": "form_buttons",
-    "binding_name": "#form_button_text"
-   }
-  ],
-  "layer": 3
  },
  "back_cell__0": {
   "type": "panel",
@@ -314,48 +336,7 @@
   ],
   "$fp|default": 0
  },
- "image_cell__1": {
-  "type": "panel",
-  "bindings": [
-   {
-    "binding_type": "collection",
-    "binding_collection_name": "form_buttons",
-    "binding_name": "#form_button_text"
-   },
-   {
-    "binding_type": "view",
-    "source_property_name": "((#form_button_text - '§q') = #form_button_text)",
-    "target_property_name": "#visible"
-   }
-  ],
-  "controls": [
-   {
-    "icon": {
-     "type": "image",
-     "size": [
-      "114.2857%",
-      "114.2857%"
-     ],
-     "bindings": [
-      {
-       "binding_type": "collection",
-       "binding_collection_name": "form_buttons",
-       "binding_name": "#form_button_texture",
-       "binding_name_override": "#texture"
-      },
-      {
-       "binding_type": "collection",
-       "binding_collection_name": "form_buttons",
-       "binding_name": "#form_button_texture_file_system",
-       "binding_name_override": "#texture_file_system"
-      }
-     ],
-     "layer": 4
-    }
-   }
-  ]
- },
- "text_cell__3": {
+ "text_cell__0": {
   "type": "panel",
   "bindings": [
    {
@@ -403,7 +384,7 @@
    }
   ]
  },
- "tile_content__2": {
+ "tile_content__0": {
   "type": "panel",
   "controls": [
    {
@@ -486,7 +467,7 @@
    }
   ]
  },
- "tile_cell__2": {
+ "tile_cell__0": {
   "type": "panel",
   "bindings": [
    {
@@ -562,7 +543,7 @@
               "layer": 2,
               "controls": [
                {
-                "inner@spellbook_form.tile_content__2": {
+                "inner@spellbook_form.tile_content__0": {
                  "size": [
                   "100%",
                   "100%"
@@ -607,7 +588,7 @@
               "layer": 2,
               "controls": [
                {
-                "inner@spellbook_form.tile_content__2": {
+                "inner@spellbook_form.tile_content__0": {
                  "size": [
                   "100%",
                   "100%"
@@ -652,7 +633,7 @@
               "layer": 2,
               "controls": [
                {
-                "inner@spellbook_form.tile_content__2": {
+                "inner@spellbook_form.tile_content__0": {
                  "size": [
                   "100%",
                   "100%"
@@ -723,7 +704,7 @@
         "layer": 2,
         "controls": [
          {
-          "inner@spellbook_form.tile_content__2": {
+          "inner@spellbook_form.tile_content__0": {
            "size": [
             "100%",
             "100%"
@@ -762,7 +743,366 @@
   ],
   "$fp|default": 0
  },
- "detail_cell__1": {
+ "tile_content__1": {
+  "type": "panel",
+  "controls": [
+   {
+    "well": {
+     "type": "image",
+     "texture": "textures/spellbook/book/icon_well",
+     "size": [
+      "24.6575%",
+      "58.0645%"
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      "4.1096%",
+      "9.6774%"
+     ]
+    }
+   },
+   {
+    "icon": {
+     "type": "image",
+     "size": [
+      "21.9178%",
+      "51.6129%"
+     ],
+     "bindings": [
+      {
+       "binding_type": "collection",
+       "binding_collection_name": "form_buttons",
+       "binding_name": "#form_button_texture",
+       "binding_name_override": "#texture"
+      },
+      {
+       "binding_type": "collection",
+       "binding_collection_name": "form_buttons",
+       "binding_name": "#form_button_texture_file_system",
+       "binding_name_override": "#texture_file_system"
+      }
+     ],
+     "layer": 4,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      "5.4795%",
+      "12.9032%"
+     ]
+    }
+   },
+   {
+    "text": {
+     "type": "label",
+     "text": "#form_button_text",
+     "color": [
+      0.23,
+      0.15,
+      0.08
+     ],
+     "font_scale_factor": 0.7,
+     "shadow": false,
+     "size": [
+      "90.411%",
+      "25.8065%"
+     ],
+     "bindings": [
+      {
+       "binding_type": "collection",
+       "binding_collection_name": "form_buttons",
+       "binding_name": "#form_button_text"
+      }
+     ],
+     "layer": 4,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      "32.8767%",
+      "16.129%"
+     ]
+    }
+   }
+  ]
+ },
+ "tile_cell__1": {
+  "type": "panel",
+  "bindings": [
+   {
+    "binding_type": "collection",
+    "binding_collection_name": "form_buttons",
+    "binding_name": "#form_button_text"
+   },
+   {
+    "binding_type": "view",
+    "source_property_name": "((#form_button_text - '§q') = #form_button_text)",
+    "target_property_name": "#visible"
+   }
+  ],
+  "controls": [
+   {
+    "live": {
+     "type": "panel",
+     "size": [
+      "100%",
+      "100%"
+     ],
+     "bindings": [
+      {
+       "binding_type": "collection",
+       "binding_collection_name": "form_buttons",
+       "binding_name": "#form_button_text"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "((#form_button_text - '§w') = #form_button_text)",
+       "target_property_name": "#visible"
+      }
+     ],
+     "controls": [
+      {
+       "button@common.button": {
+        "$pressed_button_name": "button.form_button_click",
+        "size": [
+         "100%",
+         "100%"
+        ],
+        "layer": 10,
+        "controls": [
+         {
+          "default": {
+           "type": "panel",
+           "size": [
+            "100%",
+            "100%"
+           ],
+           "controls": [
+            {
+             "bg": {
+              "type": "image",
+              "texture": "textures/spellbook/book/entry",
+              "size": [
+               "100%",
+               "100%"
+              ]
+             }
+            },
+            {
+             "c": {
+              "type": "panel",
+              "size": [
+               "100%",
+               "100%"
+              ],
+              "offset": [
+               0,
+               0
+              ],
+              "layer": 2,
+              "controls": [
+               {
+                "inner@spellbook_form.tile_content__1": {
+                 "size": [
+                  "100%",
+                  "100%"
+                 ]
+                }
+               }
+              ]
+             }
+            }
+           ]
+          }
+         },
+         {
+          "hover": {
+           "type": "panel",
+           "size": [
+            "100%",
+            "100%"
+           ],
+           "controls": [
+            {
+             "bg": {
+              "type": "image",
+              "texture": "textures/spellbook/book/entry_hover",
+              "size": [
+               "100%",
+               "100%"
+              ]
+             }
+            },
+            {
+             "c": {
+              "type": "panel",
+              "size": [
+               "100%",
+               "100%"
+              ],
+              "offset": [
+               0,
+               0
+              ],
+              "layer": 2,
+              "controls": [
+               {
+                "inner@spellbook_form.tile_content__1": {
+                 "size": [
+                  "100%",
+                  "100%"
+                 ]
+                }
+               }
+              ]
+             }
+            }
+           ]
+          }
+         },
+         {
+          "pressed": {
+           "type": "panel",
+           "size": [
+            "100%",
+            "100%"
+           ],
+           "controls": [
+            {
+             "bg": {
+              "type": "image",
+              "texture": "textures/spellbook/book/entry_pressed",
+              "size": [
+               "100%",
+               "100%"
+              ]
+             }
+            },
+            {
+             "c": {
+              "type": "panel",
+              "size": [
+               "100%",
+               "100%"
+              ],
+              "offset": [
+               0,
+               "3.2258%"
+              ],
+              "layer": 2,
+              "controls": [
+               {
+                "inner@spellbook_form.tile_content__1": {
+                 "size": [
+                  "100%",
+                  "100%"
+                 ]
+                }
+               }
+              ]
+             }
+            }
+           ]
+          }
+         }
+        ],
+        "bindings": [
+         {
+          "binding_type": "collection_details",
+          "binding_collection_name": "form_buttons"
+         }
+        ],
+        "default_focus_precedence": "$fp"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "still": {
+     "type": "panel",
+     "size": [
+      "100%",
+      "100%"
+     ],
+     "layer": 10,
+     "bindings": [
+      {
+       "binding_type": "collection",
+       "binding_collection_name": "form_buttons",
+       "binding_name": "#form_button_text"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#form_button_text - '§w') = #form_button_text))",
+       "target_property_name": "#visible"
+      }
+     ],
+     "controls": [
+      {
+       "bg": {
+        "type": "image",
+        "texture": "textures/spellbook/book/entry",
+        "size": [
+         "100%",
+         "100%"
+        ]
+       }
+      },
+      {
+       "c": {
+        "type": "panel",
+        "size": [
+         "100%",
+         "100%"
+        ],
+        "offset": [
+         0,
+         0
+        ],
+        "layer": 2,
+        "controls": [
+         {
+          "inner@spellbook_form.tile_content__1": {
+           "size": [
+            "100%",
+            "100%"
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   },
+   {
+    "sel": {
+     "type": "image",
+     "size": [
+      "100%",
+      "100%"
+     ],
+     "texture": "textures/spellbook/book/sel_frame",
+     "layer": 12,
+     "bindings": [
+      {
+       "binding_type": "collection",
+       "binding_collection_name": "form_buttons",
+       "binding_name": "#form_button_text"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#form_button_text - '§p') = #form_button_text))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   }
+  ],
+  "$fp|default": 0
+ },
+ "detail_cell__0": {
   "type": "panel",
   "bindings": [
    {
@@ -977,7 +1317,7 @@
   ],
   "$fp|default": 0
  },
- "tool_cell__1": {
+ "tool_cell__0": {
   "type": "panel",
   "bindings": [
    {
@@ -1514,7 +1854,7 @@
   ],
   "$fp|default": 0
  },
- "stat_cell__1": {
+ "stat_cell__0": {
   "type": "panel",
   "bindings": [
    {
@@ -1602,7 +1942,26 @@
    }
   ]
  },
- "plain_cell__5": {
+ "ink_text__0": {
+  "type": "label",
+  "text": "#form_button_text",
+  "color": [
+   0.23,
+   0.15,
+   0.08
+  ],
+  "font_scale_factor": 0.75,
+  "shadow": false,
+  "bindings": [
+   {
+    "binding_type": "collection",
+    "binding_collection_name": "form_buttons",
+    "binding_name": "#form_button_text"
+   }
+  ],
+  "layer": 3
+ },
+ "plain_cell__0": {
   "type": "panel",
   "bindings": [
    {
@@ -1855,7 +2214,7 @@
   ],
   "$fp|default": 0
  },
- "detail_cell__2": {
+ "detail_cell__1": {
   "type": "panel",
   "bindings": [
    {
@@ -2070,7 +2429,7 @@
   ],
   "$fp|default": 0
  },
- "pic_cell__2": {
+ "pic_cell__0": {
   "type": "panel",
   "bindings": [
    {
@@ -2111,7 +2470,7 @@
    }
   ]
  },
- "item_cell__1": {
+ "item_cell__0": {
   "type": "panel",
   "bindings": [
    {
@@ -2537,7 +2896,7 @@
   ],
   "$fp|default": 0
  },
- "plain_cell__6": {
+ "plain_cell__1": {
   "type": "panel",
   "bindings": [
    {
@@ -2790,7 +3149,7 @@
   ],
   "$fp|default": 0
  },
- "text_cell__4": {
+ "text_cell__1": {
   "type": "panel",
   "bindings": [
    {
@@ -2838,7 +3197,7 @@
    }
   ]
  },
- "plain_cell__7": {
+ "plain_cell__2": {
   "type": "panel",
   "bindings": [
    {
@@ -3091,7 +3450,7 @@
   ],
   "$fp|default": 0
  },
- "plain_cell__8": {
+ "plain_cell__3": {
   "type": "panel",
   "bindings": [
    {
@@ -3455,7 +3814,7 @@
            "layer": 3,
            "controls": [
             {
-             "c43@spellbook_form.image_cell__1": {
+             "c43@spellbook_form.image_cell__0": {
               "collection_index": 43,
               "size": [
                "100%y",
@@ -3823,7 +4182,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c5@spellbook_form.text_cell__3": {
+                      "c5@spellbook_form.text_cell__0": {
                        "size": [
                         "43.5294%",
                         "3.6036%"
@@ -3873,7 +4232,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c0@spellbook_form.tile_cell__2": {
+                      "c0@spellbook_form.tile_cell__0": {
                        "size": [
                         "43.5294%",
                         "13.964%"
@@ -3935,7 +4294,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c0@spellbook_form.tile_cell__2": {
+                      "c0@spellbook_form.tile_cell__0": {
                        "size": [
                         "43.5294%",
                         "13.964%"
@@ -3998,7 +4357,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c1@spellbook_form.tile_cell__2": {
+                      "c1@spellbook_form.tile_cell__0": {
                        "size": [
                         "43.5294%",
                         "13.964%"
@@ -4060,7 +4419,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c1@spellbook_form.tile_cell__2": {
+                      "c1@spellbook_form.tile_cell__0": {
                        "size": [
                         "43.5294%",
                         "13.964%"
@@ -4123,7 +4482,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c2@spellbook_form.tile_cell__2": {
+                      "c2@spellbook_form.tile_cell__0": {
                        "size": [
                         "43.5294%",
                         "13.964%"
@@ -4185,7 +4544,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c2@spellbook_form.tile_cell__2": {
+                      "c2@spellbook_form.tile_cell__0": {
                        "size": [
                         "43.5294%",
                         "13.964%"
@@ -4248,7 +4607,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c3@spellbook_form.tile_cell__2": {
+                      "c3@spellbook_form.tile_cell__0": {
                        "size": [
                         "43.5294%",
                         "13.964%"
@@ -4310,7 +4669,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c3@spellbook_form.tile_cell__2": {
+                      "c3@spellbook_form.tile_cell__0": {
                        "size": [
                         "43.5294%",
                         "13.964%"
@@ -4373,9 +4732,9 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c4@spellbook_form.tile_cell__2": {
+                      "c4@spellbook_form.tile_cell__1": {
                        "size": [
-                        "43.5294%",
+                        "21.4706%",
                         "13.964%"
                        ],
                        "offset": [
@@ -4435,9 +4794,9 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c4@spellbook_form.tile_cell__2": {
+                      "c4@spellbook_form.tile_cell__1": {
                        "size": [
-                        "43.5294%",
+                        "21.4706%",
                         "13.964%"
                        ],
                        "offset": [
@@ -4498,7 +4857,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c6@spellbook_form.detail_cell__1": {
+                      "c6@spellbook_form.detail_cell__0": {
                        "size": [
                         "43.5294%",
                         "16.2162%"
@@ -4560,7 +4919,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c6@spellbook_form.detail_cell__1": {
+                      "c6@spellbook_form.detail_cell__0": {
                        "size": [
                         "43.5294%",
                         "16.2162%"
@@ -4623,7 +4982,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c7@spellbook_form.tool_cell__1": {
+                      "c7@spellbook_form.tool_cell__0": {
                        "size": [
                         "8.2353%",
                         "8.1081%"
@@ -4686,7 +5045,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c7@spellbook_form.tool_cell__1": {
+                      "c7@spellbook_form.tool_cell__0": {
                        "size": [
                         "8.2353%",
                         "8.1081%"
@@ -4750,7 +5109,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c8@spellbook_form.tool_cell__1": {
+                      "c8@spellbook_form.tool_cell__0": {
                        "size": [
                         "8.2353%",
                         "8.1081%"
@@ -4813,7 +5172,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c8@spellbook_form.tool_cell__1": {
+                      "c8@spellbook_form.tool_cell__0": {
                        "size": [
                         "8.2353%",
                         "8.1081%"
@@ -4877,7 +5236,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c9@spellbook_form.tool_cell__1": {
+                      "c9@spellbook_form.tool_cell__0": {
                        "size": [
                         "8.2353%",
                         "8.1081%"
@@ -4940,7 +5299,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c9@spellbook_form.tool_cell__1": {
+                      "c9@spellbook_form.tool_cell__0": {
                        "size": [
                         "8.2353%",
                         "8.1081%"
@@ -5004,7 +5363,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c10@spellbook_form.tool_cell__1": {
+                      "c10@spellbook_form.tool_cell__0": {
                        "size": [
                         "8.2353%",
                         "8.1081%"
@@ -5067,7 +5426,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c10@spellbook_form.tool_cell__1": {
+                      "c10@spellbook_form.tool_cell__0": {
                        "size": [
                         "8.2353%",
                         "8.1081%"
@@ -5131,7 +5490,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c11@spellbook_form.tool_cell__1": {
+                      "c11@spellbook_form.tool_cell__0": {
                        "size": [
                         "8.2353%",
                         "8.1081%"
@@ -5194,7 +5553,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c11@spellbook_form.tool_cell__1": {
+                      "c11@spellbook_form.tool_cell__0": {
                        "size": [
                         "8.2353%",
                         "8.1081%"
@@ -5258,7 +5617,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c12@spellbook_form.stat_cell__1": {
+                      "c12@spellbook_form.stat_cell__0": {
                        "size": [
                         "14.1176%",
                         "10.8108%"
@@ -5309,7 +5668,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c13@spellbook_form.stat_cell__1": {
+                      "c13@spellbook_form.stat_cell__0": {
                        "size": [
                         "14.1176%",
                         "10.8108%"
@@ -5360,7 +5719,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c14@spellbook_form.stat_cell__1": {
+                      "c14@spellbook_form.stat_cell__0": {
                        "size": [
                         "14.1176%",
                         "10.8108%"
@@ -5411,7 +5770,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c15@spellbook_form.plain_cell__5": {
+                      "c15@spellbook_form.plain_cell__0": {
                        "size": [
                         "20.5882%",
                         "6.7568%"
@@ -5473,7 +5832,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c15@spellbook_form.plain_cell__5": {
+                      "c15@spellbook_form.plain_cell__0": {
                        "size": [
                         "20.5882%",
                         "6.7568%"
@@ -5536,7 +5895,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c16@spellbook_form.detail_cell__2": {
+                      "c16@spellbook_form.detail_cell__1": {
                        "size": [
                         "43.5294%",
                         "12.6126%"
@@ -5598,7 +5957,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c16@spellbook_form.detail_cell__2": {
+                      "c16@spellbook_form.detail_cell__1": {
                        "size": [
                         "43.5294%",
                         "12.6126%"
@@ -5661,7 +6020,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c17@spellbook_form.pic_cell__2": {
+                      "c17@spellbook_form.pic_cell__0": {
                        "size": [
                         "42.3529%",
                         "1.8018%"
@@ -5712,7 +6071,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c18@spellbook_form.item_cell__1": {
+                      "c18@spellbook_form.item_cell__0": {
                        "size": [
                         "7.0588%",
                         "10.8108%"
@@ -5774,7 +6133,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c18@spellbook_form.item_cell__1": {
+                      "c18@spellbook_form.item_cell__0": {
                        "size": [
                         "7.0588%",
                         "10.8108%"
@@ -5837,7 +6196,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c19@spellbook_form.item_cell__1": {
+                      "c19@spellbook_form.item_cell__0": {
                        "size": [
                         "7.0588%",
                         "10.8108%"
@@ -5899,7 +6258,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c19@spellbook_form.item_cell__1": {
+                      "c19@spellbook_form.item_cell__0": {
                        "size": [
                         "7.0588%",
                         "10.8108%"
@@ -5962,7 +6321,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c20@spellbook_form.item_cell__1": {
+                      "c20@spellbook_form.item_cell__0": {
                        "size": [
                         "7.0588%",
                         "10.8108%"
@@ -6024,7 +6383,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c20@spellbook_form.item_cell__1": {
+                      "c20@spellbook_form.item_cell__0": {
                        "size": [
                         "7.0588%",
                         "10.8108%"
@@ -6087,7 +6446,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c21@spellbook_form.item_cell__1": {
+                      "c21@spellbook_form.item_cell__0": {
                        "size": [
                         "7.0588%",
                         "10.8108%"
@@ -6149,7 +6508,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c21@spellbook_form.item_cell__1": {
+                      "c21@spellbook_form.item_cell__0": {
                        "size": [
                         "7.0588%",
                         "10.8108%"
@@ -6212,7 +6571,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c22@spellbook_form.item_cell__1": {
+                      "c22@spellbook_form.item_cell__0": {
                        "size": [
                         "7.0588%",
                         "10.8108%"
@@ -6274,7 +6633,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c22@spellbook_form.item_cell__1": {
+                      "c22@spellbook_form.item_cell__0": {
                        "size": [
                         "7.0588%",
                         "10.8108%"
@@ -6337,7 +6696,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c23@spellbook_form.item_cell__1": {
+                      "c23@spellbook_form.item_cell__0": {
                        "size": [
                         "7.0588%",
                         "10.8108%"
@@ -6399,7 +6758,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c23@spellbook_form.item_cell__1": {
+                      "c23@spellbook_form.item_cell__0": {
                        "size": [
                         "7.0588%",
                         "10.8108%"
@@ -6462,7 +6821,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c24@spellbook_form.item_cell__1": {
+                      "c24@spellbook_form.item_cell__0": {
                        "size": [
                         "7.0588%",
                         "10.8108%"
@@ -6524,7 +6883,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c24@spellbook_form.item_cell__1": {
+                      "c24@spellbook_form.item_cell__0": {
                        "size": [
                         "7.0588%",
                         "10.8108%"
@@ -6587,7 +6946,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c25@spellbook_form.item_cell__1": {
+                      "c25@spellbook_form.item_cell__0": {
                        "size": [
                         "7.0588%",
                         "10.8108%"
@@ -6649,7 +7008,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c25@spellbook_form.item_cell__1": {
+                      "c25@spellbook_form.item_cell__0": {
                        "size": [
                         "7.0588%",
                         "10.8108%"
@@ -6712,7 +7071,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c26@spellbook_form.item_cell__1": {
+                      "c26@spellbook_form.item_cell__0": {
                        "size": [
                         "7.0588%",
                         "10.8108%"
@@ -6774,7 +7133,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c26@spellbook_form.item_cell__1": {
+                      "c26@spellbook_form.item_cell__0": {
                        "size": [
                         "7.0588%",
                         "10.8108%"
@@ -6837,7 +7196,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c27@spellbook_form.item_cell__1": {
+                      "c27@spellbook_form.item_cell__0": {
                        "size": [
                         "7.0588%",
                         "10.8108%"
@@ -6899,7 +7258,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c27@spellbook_form.item_cell__1": {
+                      "c27@spellbook_form.item_cell__0": {
                        "size": [
                         "7.0588%",
                         "10.8108%"
@@ -6962,7 +7321,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c28@spellbook_form.item_cell__1": {
+                      "c28@spellbook_form.item_cell__0": {
                        "size": [
                         "7.0588%",
                         "10.8108%"
@@ -7024,7 +7383,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c28@spellbook_form.item_cell__1": {
+                      "c28@spellbook_form.item_cell__0": {
                        "size": [
                         "7.0588%",
                         "10.8108%"
@@ -7087,7 +7446,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c29@spellbook_form.item_cell__1": {
+                      "c29@spellbook_form.item_cell__0": {
                        "size": [
                         "7.0588%",
                         "10.8108%"
@@ -7149,7 +7508,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c29@spellbook_form.item_cell__1": {
+                      "c29@spellbook_form.item_cell__0": {
                        "size": [
                         "7.0588%",
                         "10.8108%"
@@ -7212,7 +7571,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c30@spellbook_form.item_cell__1": {
+                      "c30@spellbook_form.item_cell__0": {
                        "size": [
                         "7.0588%",
                         "10.8108%"
@@ -7274,7 +7633,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c30@spellbook_form.item_cell__1": {
+                      "c30@spellbook_form.item_cell__0": {
                        "size": [
                         "7.0588%",
                         "10.8108%"
@@ -7337,7 +7696,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c31@spellbook_form.item_cell__1": {
+                      "c31@spellbook_form.item_cell__0": {
                        "size": [
                         "7.0588%",
                         "10.8108%"
@@ -7399,7 +7758,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c31@spellbook_form.item_cell__1": {
+                      "c31@spellbook_form.item_cell__0": {
                        "size": [
                         "7.0588%",
                         "10.8108%"
@@ -7462,7 +7821,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c32@spellbook_form.item_cell__1": {
+                      "c32@spellbook_form.item_cell__0": {
                        "size": [
                         "7.0588%",
                         "10.8108%"
@@ -7524,7 +7883,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c32@spellbook_form.item_cell__1": {
+                      "c32@spellbook_form.item_cell__0": {
                        "size": [
                         "7.0588%",
                         "10.8108%"
@@ -7587,7 +7946,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c33@spellbook_form.item_cell__1": {
+                      "c33@spellbook_form.item_cell__0": {
                        "size": [
                         "7.0588%",
                         "10.8108%"
@@ -7649,7 +8008,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c33@spellbook_form.item_cell__1": {
+                      "c33@spellbook_form.item_cell__0": {
                        "size": [
                         "7.0588%",
                         "10.8108%"
@@ -7712,7 +8071,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c34@spellbook_form.item_cell__1": {
+                      "c34@spellbook_form.item_cell__0": {
                        "size": [
                         "7.0588%",
                         "10.8108%"
@@ -7774,7 +8133,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c34@spellbook_form.item_cell__1": {
+                      "c34@spellbook_form.item_cell__0": {
                        "size": [
                         "7.0588%",
                         "10.8108%"
@@ -7837,7 +8196,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c35@spellbook_form.item_cell__1": {
+                      "c35@spellbook_form.item_cell__0": {
                        "size": [
                         "7.0588%",
                         "10.8108%"
@@ -7899,7 +8258,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c35@spellbook_form.item_cell__1": {
+                      "c35@spellbook_form.item_cell__0": {
                        "size": [
                         "7.0588%",
                         "10.8108%"
@@ -7962,7 +8321,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c36@spellbook_form.item_cell__1": {
+                      "c36@spellbook_form.item_cell__0": {
                        "size": [
                         "7.0588%",
                         "10.8108%"
@@ -8024,7 +8383,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c36@spellbook_form.item_cell__1": {
+                      "c36@spellbook_form.item_cell__0": {
                        "size": [
                         "7.0588%",
                         "10.8108%"
@@ -8087,7 +8446,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c37@spellbook_form.item_cell__1": {
+                      "c37@spellbook_form.item_cell__0": {
                        "size": [
                         "7.0588%",
                         "10.8108%"
@@ -8149,7 +8508,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c37@spellbook_form.item_cell__1": {
+                      "c37@spellbook_form.item_cell__0": {
                        "size": [
                         "7.0588%",
                         "10.8108%"
@@ -8212,7 +8571,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c38@spellbook_form.plain_cell__6": {
+                      "c38@spellbook_form.plain_cell__1": {
                        "size": [
                         "10.5882%",
                         "7.6577%"
@@ -8274,7 +8633,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c38@spellbook_form.plain_cell__6": {
+                      "c38@spellbook_form.plain_cell__1": {
                        "size": [
                         "10.5882%",
                         "7.6577%"
@@ -8337,7 +8696,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c39@spellbook_form.text_cell__4": {
+                      "c39@spellbook_form.text_cell__1": {
                        "size": [
                         "17.6471%",
                         "3.6036%"
@@ -8387,7 +8746,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c40@spellbook_form.plain_cell__6": {
+                      "c40@spellbook_form.plain_cell__1": {
                        "size": [
                         "10.5882%",
                         "7.6577%"
@@ -8449,7 +8808,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c40@spellbook_form.plain_cell__6": {
+                      "c40@spellbook_form.plain_cell__1": {
                        "size": [
                         "10.5882%",
                         "7.6577%"
@@ -8512,7 +8871,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c41@spellbook_form.text_cell__3": {
+                      "c41@spellbook_form.text_cell__0": {
                        "size": [
                         "43.5294%",
                         "3.6036%"
@@ -8562,7 +8921,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c45@spellbook_form.stat_cell__1": {
+                      "c45@spellbook_form.stat_cell__0": {
                        "size": [
                         "14.1176%",
                         "10.8108%"
@@ -8613,7 +8972,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c46@spellbook_form.stat_cell__1": {
+                      "c46@spellbook_form.stat_cell__0": {
                        "size": [
                         "14.1176%",
                         "10.8108%"
@@ -8664,7 +9023,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c47@spellbook_form.stat_cell__1": {
+                      "c47@spellbook_form.stat_cell__0": {
                        "size": [
                         "14.1176%",
                         "10.8108%"
@@ -8715,7 +9074,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c48@spellbook_form.plain_cell__5": {
+                      "c48@spellbook_form.plain_cell__0": {
                        "size": [
                         "20.5882%",
                         "6.7568%"
@@ -8777,7 +9136,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c48@spellbook_form.plain_cell__5": {
+                      "c48@spellbook_form.plain_cell__0": {
                        "size": [
                         "20.5882%",
                         "6.7568%"
@@ -8840,7 +9199,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c49@spellbook_form.plain_cell__7": {
+                      "c49@spellbook_form.plain_cell__2": {
                        "size": [
                         "16.4706%",
                         "6.3063%"
@@ -8903,7 +9262,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c49@spellbook_form.plain_cell__7": {
+                      "c49@spellbook_form.plain_cell__2": {
                        "size": [
                         "16.4706%",
                         "6.3063%"
@@ -8916,133 +9275,6 @@
                        "anchor_to": "top_left",
                        "$fp": 100,
                        "layer": 4
-                      }
-                     }
-                    ],
-                    "bindings": [
-                     {
-                      "binding_type": "collection",
-                      "binding_collection_name": "form_buttons",
-                      "binding_name": "#form_button_text"
-                     },
-                     {
-                      "binding_type": "view",
-                      "source_property_name": "(not ((#form_button_text - '§z') = #form_button_text))",
-                      "target_property_name": "#visible"
-                     }
-                    ],
-                    "offset": [
-                     0,
-                     0
-                    ]
-                   }
-                  }
-                 ],
-                 "offset": [
-                  0,
-                  0
-                 ]
-                }
-               },
-               {
-                "stats_ciw44_1": {
-                 "type": "stack_panel",
-                 "size": [
-                  "100%",
-                  "100%"
-                 ],
-                 "anchor_from": "top_left",
-                 "anchor_to": "top_left",
-                 "collection_name": "form_buttons",
-                 "controls": [
-                  {
-                   "slot44": {
-                    "type": "panel",
-                    "size": [
-                     "100%",
-                     "100%"
-                    ],
-                    "collection_index": 44,
-                    "anchor_from": "top_left",
-                    "anchor_to": "top_left",
-                    "controls": [
-                     {
-                      "c44@spellbook_form.plain_cell__7": {
-                       "size": [
-                        "16.4706%",
-                        "6.3063%"
-                       ],
-                       "offset": [
-                        "69.1176%",
-                        "1.3514%"
-                       ],
-                       "anchor_from": "top_left",
-                       "anchor_to": "top_left",
-                       "layer": 4
-                      }
-                     }
-                    ],
-                    "bindings": [
-                     {
-                      "binding_type": "collection",
-                      "binding_collection_name": "form_buttons",
-                      "binding_name": "#form_button_text"
-                     },
-                     {
-                      "binding_type": "view",
-                      "source_property_name": "((#form_button_text - '§z') = #form_button_text)",
-                      "target_property_name": "#visible"
-                     }
-                    ],
-                    "offset": [
-                     0,
-                     0
-                    ]
-                   }
-                  }
-                 ],
-                 "offset": [
-                  0,
-                  0
-                 ]
-                }
-               },
-               {
-                "stats_ciw44f_2": {
-                 "type": "stack_panel",
-                 "size": [
-                  "100%",
-                  "100%"
-                 ],
-                 "anchor_from": "top_left",
-                 "anchor_to": "top_left",
-                 "collection_name": "form_buttons",
-                 "controls": [
-                  {
-                   "slot44f": {
-                    "type": "panel",
-                    "size": [
-                     "100%",
-                     "100%"
-                    ],
-                    "collection_index": 44,
-                    "anchor_from": "top_left",
-                    "anchor_to": "top_left",
-                    "controls": [
-                     {
-                      "c44@spellbook_form.plain_cell__7": {
-                       "size": [
-                        "16.4706%",
-                        "6.3063%"
-                       ],
-                       "offset": [
-                        "69.1176%",
-                        "1.3514%"
-                       ],
-                       "anchor_from": "top_left",
-                       "anchor_to": "top_left",
-                       "layer": 4,
-                       "$fp": 100
                       }
                      }
                     ],
@@ -9094,7 +9326,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c50@spellbook_form.plain_cell__8": {
+                      "c50@spellbook_form.plain_cell__3": {
                        "size": [
                         "27.0588%",
                         "6.3063%"
@@ -9157,7 +9389,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c50@spellbook_form.plain_cell__8": {
+                      "c50@spellbook_form.plain_cell__3": {
                        "size": [
                         "27.0588%",
                         "6.3063%"
@@ -9170,6 +9402,258 @@
                        "anchor_to": "top_left",
                        "$fp": 100,
                        "layer": 4
+                      }
+                     }
+                    ],
+                    "bindings": [
+                     {
+                      "binding_type": "collection",
+                      "binding_collection_name": "form_buttons",
+                      "binding_name": "#form_button_text"
+                     },
+                     {
+                      "binding_type": "view",
+                      "source_property_name": "(not ((#form_button_text - '§z') = #form_button_text))",
+                      "target_property_name": "#visible"
+                     }
+                    ],
+                    "offset": [
+                     0,
+                     0
+                    ]
+                   }
+                  }
+                 ],
+                 "offset": [
+                  0,
+                  0
+                 ]
+                }
+               },
+               {
+                "ciw51_12": {
+                 "type": "stack_panel",
+                 "size": [
+                  "100%",
+                  "100%"
+                 ],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "form_buttons",
+                 "controls": [
+                  {
+                   "slot51": {
+                    "type": "panel",
+                    "size": [
+                     "100%",
+                     "100%"
+                    ],
+                    "collection_index": 51,
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "controls": [
+                     {
+                      "c51@spellbook_form.tile_cell__1": {
+                       "size": [
+                        "21.4706%",
+                        "13.964%"
+                       ],
+                       "offset": [
+                        "26.1765%",
+                        "79.7297%"
+                       ],
+                       "anchor_from": "top_left",
+                       "anchor_to": "top_left"
+                      }
+                     }
+                    ],
+                    "bindings": [
+                     {
+                      "binding_type": "collection",
+                      "binding_collection_name": "form_buttons",
+                      "binding_name": "#form_button_text"
+                     },
+                     {
+                      "binding_type": "view",
+                      "source_property_name": "((#form_button_text - '§z') = #form_button_text)",
+                      "target_property_name": "#visible"
+                     }
+                    ],
+                    "offset": [
+                     0,
+                     0
+                    ]
+                   }
+                  }
+                 ],
+                 "offset": [
+                  0,
+                  0
+                 ]
+                }
+               },
+               {
+                "ciw51f_13": {
+                 "type": "stack_panel",
+                 "size": [
+                  "100%",
+                  "100%"
+                 ],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "form_buttons",
+                 "controls": [
+                  {
+                   "slot51f": {
+                    "type": "panel",
+                    "size": [
+                     "100%",
+                     "100%"
+                    ],
+                    "collection_index": 51,
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "controls": [
+                     {
+                      "c51@spellbook_form.tile_cell__1": {
+                       "size": [
+                        "21.4706%",
+                        "13.964%"
+                       ],
+                       "offset": [
+                        "26.1765%",
+                        "79.7297%"
+                       ],
+                       "anchor_from": "top_left",
+                       "anchor_to": "top_left",
+                       "$fp": 100
+                      }
+                     }
+                    ],
+                    "bindings": [
+                     {
+                      "binding_type": "collection",
+                      "binding_collection_name": "form_buttons",
+                      "binding_name": "#form_button_text"
+                     },
+                     {
+                      "binding_type": "view",
+                      "source_property_name": "(not ((#form_button_text - '§z') = #form_button_text))",
+                      "target_property_name": "#visible"
+                     }
+                    ],
+                    "offset": [
+                     0,
+                     0
+                    ]
+                   }
+                  }
+                 ],
+                 "offset": [
+                  0,
+                  0
+                 ]
+                }
+               },
+               {
+                "stats_ciw44_1": {
+                 "type": "stack_panel",
+                 "size": [
+                  "100%",
+                  "100%"
+                 ],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "form_buttons",
+                 "controls": [
+                  {
+                   "slot44": {
+                    "type": "panel",
+                    "size": [
+                     "100%",
+                     "100%"
+                    ],
+                    "collection_index": 44,
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "controls": [
+                     {
+                      "c44@spellbook_form.plain_cell__2": {
+                       "size": [
+                        "16.4706%",
+                        "6.3063%"
+                       ],
+                       "offset": [
+                        "69.1176%",
+                        "1.3514%"
+                       ],
+                       "anchor_from": "top_left",
+                       "anchor_to": "top_left",
+                       "layer": 4
+                      }
+                     }
+                    ],
+                    "bindings": [
+                     {
+                      "binding_type": "collection",
+                      "binding_collection_name": "form_buttons",
+                      "binding_name": "#form_button_text"
+                     },
+                     {
+                      "binding_type": "view",
+                      "source_property_name": "((#form_button_text - '§z') = #form_button_text)",
+                      "target_property_name": "#visible"
+                     }
+                    ],
+                    "offset": [
+                     0,
+                     0
+                    ]
+                   }
+                  }
+                 ],
+                 "offset": [
+                  0,
+                  0
+                 ]
+                }
+               },
+               {
+                "stats_ciw44f_2": {
+                 "type": "stack_panel",
+                 "size": [
+                  "100%",
+                  "100%"
+                 ],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "form_buttons",
+                 "controls": [
+                  {
+                   "slot44f": {
+                    "type": "panel",
+                    "size": [
+                     "100%",
+                     "100%"
+                    ],
+                    "collection_index": 44,
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "controls": [
+                     {
+                      "c44@spellbook_form.plain_cell__2": {
+                       "size": [
+                        "16.4706%",
+                        "6.3063%"
+                       ],
+                       "offset": [
+                        "69.1176%",
+                        "1.3514%"
+                       ],
+                       "anchor_from": "top_left",
+                       "anchor_to": "top_left",
+                       "layer": 4,
+                       "$fp": 100
                       }
                      }
                     ],
@@ -9212,7 +9696,7 @@
    }
   ]
  },
- "tile_content__3": {
+ "tile_content__2": {
   "type": "panel",
   "controls": [
    {
@@ -9295,7 +9779,7 @@
    }
   ]
  },
- "tile_cell__3": {
+ "tile_cell__2": {
   "type": "panel",
   "bindings": [
    {
@@ -9371,7 +9855,7 @@
               "layer": 2,
               "controls": [
                {
-                "inner@spellbook_form.tile_content__3": {
+                "inner@spellbook_form.tile_content__2": {
                  "size": [
                   "100%",
                   "100%"
@@ -9416,7 +9900,7 @@
               "layer": 2,
               "controls": [
                {
-                "inner@spellbook_form.tile_content__3": {
+                "inner@spellbook_form.tile_content__2": {
                  "size": [
                   "100%",
                   "100%"
@@ -9461,7 +9945,7 @@
               "layer": 2,
               "controls": [
                {
-                "inner@spellbook_form.tile_content__3": {
+                "inner@spellbook_form.tile_content__2": {
                  "size": [
                   "100%",
                   "100%"
@@ -9532,7 +10016,7 @@
         "layer": 2,
         "controls": [
          {
-          "inner@spellbook_form.tile_content__3": {
+          "inner@spellbook_form.tile_content__2": {
            "size": [
             "100%",
             "100%"
@@ -9571,7 +10055,7 @@
   ],
   "$fp|default": 0
  },
- "row_cell__1": {
+ "row_cell__0": {
   "type": "panel",
   "bindings": [
    {
@@ -9676,7 +10160,7 @@
    }
   ]
  },
- "gilt_cell__3": {
+ "gilt_cell__0": {
   "type": "panel",
   "bindings": [
    {
@@ -9929,6 +10413,259 @@
   ],
   "$fp|default": 0
  },
+ "plain_cell__4": {
+  "type": "panel",
+  "bindings": [
+   {
+    "binding_type": "collection",
+    "binding_collection_name": "form_buttons",
+    "binding_name": "#form_button_text"
+   },
+   {
+    "binding_type": "view",
+    "source_property_name": "((#form_button_text - '§q') = #form_button_text)",
+    "target_property_name": "#visible"
+   }
+  ],
+  "controls": [
+   {
+    "live": {
+     "type": "panel",
+     "size": [
+      "100%",
+      "100%"
+     ],
+     "bindings": [
+      {
+       "binding_type": "collection",
+       "binding_collection_name": "form_buttons",
+       "binding_name": "#form_button_text"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "((#form_button_text - '§w') = #form_button_text)",
+       "target_property_name": "#visible"
+      }
+     ],
+     "controls": [
+      {
+       "button@common.button": {
+        "$pressed_button_name": "button.form_button_click",
+        "size": [
+         "100%",
+         "100%"
+        ],
+        "layer": 10,
+        "controls": [
+         {
+          "default": {
+           "type": "panel",
+           "size": [
+            "100%",
+            "100%"
+           ],
+           "controls": [
+            {
+             "bg": {
+              "type": "image",
+              "texture": "textures/spellbook/book/pill",
+              "size": [
+               "100%",
+               "100%"
+              ]
+             }
+            },
+            {
+             "c": {
+              "type": "panel",
+              "size": [
+               "100%",
+               "100%"
+              ],
+              "offset": [
+               0,
+               0
+              ],
+              "layer": 2,
+              "controls": [
+               {
+                "inner@spellbook_form.ink_text__0": {
+                 "size": [
+                  "default",
+                  "default"
+                 ]
+                }
+               }
+              ]
+             }
+            }
+           ]
+          }
+         },
+         {
+          "hover": {
+           "type": "panel",
+           "size": [
+            "100%",
+            "100%"
+           ],
+           "controls": [
+            {
+             "bg": {
+              "type": "image",
+              "texture": "textures/spellbook/book/pill_hover",
+              "size": [
+               "100%",
+               "100%"
+              ]
+             }
+            },
+            {
+             "c": {
+              "type": "panel",
+              "size": [
+               "100%",
+               "100%"
+              ],
+              "offset": [
+               0,
+               0
+              ],
+              "layer": 2,
+              "controls": [
+               {
+                "inner@spellbook_form.ink_text__0": {
+                 "size": [
+                  "default",
+                  "default"
+                 ]
+                }
+               }
+              ]
+             }
+            }
+           ]
+          }
+         },
+         {
+          "pressed": {
+           "type": "panel",
+           "size": [
+            "100%",
+            "100%"
+           ],
+           "controls": [
+            {
+             "bg": {
+              "type": "image",
+              "texture": "textures/spellbook/book/pill_pressed",
+              "size": [
+               "100%",
+               "100%"
+              ]
+             }
+            },
+            {
+             "c": {
+              "type": "panel",
+              "size": [
+               "100%",
+               "100%"
+              ],
+              "offset": [
+               0,
+               "6.6667%"
+              ],
+              "layer": 2,
+              "controls": [
+               {
+                "inner@spellbook_form.ink_text__0": {
+                 "size": [
+                  "default",
+                  "default"
+                 ]
+                }
+               }
+              ]
+             }
+            }
+           ]
+          }
+         }
+        ],
+        "bindings": [
+         {
+          "binding_type": "collection_details",
+          "binding_collection_name": "form_buttons"
+         }
+        ],
+        "default_focus_precedence": "$fp"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "still": {
+     "type": "panel",
+     "size": [
+      "100%",
+      "100%"
+     ],
+     "layer": 10,
+     "bindings": [
+      {
+       "binding_type": "collection",
+       "binding_collection_name": "form_buttons",
+       "binding_name": "#form_button_text"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#form_button_text - '§w') = #form_button_text))",
+       "target_property_name": "#visible"
+      }
+     ],
+     "controls": [
+      {
+       "bg": {
+        "type": "image",
+        "texture": "textures/spellbook/book/pill",
+        "size": [
+         "100%",
+         "100%"
+        ]
+       }
+      },
+      {
+       "c": {
+        "type": "panel",
+        "size": [
+         "100%",
+         "100%"
+        ],
+        "offset": [
+         0,
+         0
+        ],
+        "layer": 2,
+        "controls": [
+         {
+          "inner@spellbook_form.ink_text__0": {
+           "size": [
+            "default",
+            "default"
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "$fp|default": 0
+ },
  "class_screen": {
   "type": "panel",
   "size": [
@@ -10040,7 +10777,7 @@
            "layer": 3,
            "controls": [
             {
-             "c18@spellbook_form.image_cell__1": {
+             "c18@spellbook_form.image_cell__0": {
               "collection_index": 18,
               "size": [
                "100%y",
@@ -10158,7 +10895,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c10@spellbook_form.text_cell__3": {
+                      "c10@spellbook_form.text_cell__0": {
                        "size": [
                         "43.5294%",
                         "3.6036%"
@@ -10208,7 +10945,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c0@spellbook_form.tile_cell__3": {
+                      "c0@spellbook_form.tile_cell__2": {
                        "size": [
                         "20.8824%",
                         "13.964%"
@@ -10270,7 +11007,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c0@spellbook_form.tile_cell__3": {
+                      "c0@spellbook_form.tile_cell__2": {
                        "size": [
                         "20.8824%",
                         "13.964%"
@@ -10333,7 +11070,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c1@spellbook_form.tile_cell__3": {
+                      "c1@spellbook_form.tile_cell__2": {
                        "size": [
                         "20.8824%",
                         "13.964%"
@@ -10395,7 +11132,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c1@spellbook_form.tile_cell__3": {
+                      "c1@spellbook_form.tile_cell__2": {
                        "size": [
                         "20.8824%",
                         "13.964%"
@@ -10458,7 +11195,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c2@spellbook_form.tile_cell__3": {
+                      "c2@spellbook_form.tile_cell__2": {
                        "size": [
                         "20.8824%",
                         "13.964%"
@@ -10520,7 +11257,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c2@spellbook_form.tile_cell__3": {
+                      "c2@spellbook_form.tile_cell__2": {
                        "size": [
                         "20.8824%",
                         "13.964%"
@@ -10583,7 +11320,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c3@spellbook_form.tile_cell__3": {
+                      "c3@spellbook_form.tile_cell__2": {
                        "size": [
                         "20.8824%",
                         "13.964%"
@@ -10645,7 +11382,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c3@spellbook_form.tile_cell__3": {
+                      "c3@spellbook_form.tile_cell__2": {
                        "size": [
                         "20.8824%",
                         "13.964%"
@@ -10708,7 +11445,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c4@spellbook_form.tile_cell__3": {
+                      "c4@spellbook_form.tile_cell__2": {
                        "size": [
                         "20.8824%",
                         "13.964%"
@@ -10770,7 +11507,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c4@spellbook_form.tile_cell__3": {
+                      "c4@spellbook_form.tile_cell__2": {
                        "size": [
                         "20.8824%",
                         "13.964%"
@@ -10833,7 +11570,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c5@spellbook_form.tile_cell__3": {
+                      "c5@spellbook_form.tile_cell__2": {
                        "size": [
                         "20.8824%",
                         "13.964%"
@@ -10895,7 +11632,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c5@spellbook_form.tile_cell__3": {
+                      "c5@spellbook_form.tile_cell__2": {
                        "size": [
                         "20.8824%",
                         "13.964%"
@@ -10958,7 +11695,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c6@spellbook_form.tile_cell__3": {
+                      "c6@spellbook_form.tile_cell__2": {
                        "size": [
                         "20.8824%",
                         "13.964%"
@@ -11020,7 +11757,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c6@spellbook_form.tile_cell__3": {
+                      "c6@spellbook_form.tile_cell__2": {
                        "size": [
                         "20.8824%",
                         "13.964%"
@@ -11083,7 +11820,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c7@spellbook_form.tile_cell__3": {
+                      "c7@spellbook_form.tile_cell__2": {
                        "size": [
                         "20.8824%",
                         "13.964%"
@@ -11145,7 +11882,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c7@spellbook_form.tile_cell__3": {
+                      "c7@spellbook_form.tile_cell__2": {
                        "size": [
                         "20.8824%",
                         "13.964%"
@@ -11208,7 +11945,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c8@spellbook_form.tile_cell__3": {
+                      "c8@spellbook_form.tile_cell__2": {
                        "size": [
                         "20.8824%",
                         "13.964%"
@@ -11270,7 +12007,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c8@spellbook_form.tile_cell__3": {
+                      "c8@spellbook_form.tile_cell__2": {
                        "size": [
                         "20.8824%",
                         "13.964%"
@@ -11333,7 +12070,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c9@spellbook_form.tile_cell__3": {
+                      "c9@spellbook_form.tile_cell__2": {
                        "size": [
                         "20.8824%",
                         "13.964%"
@@ -11395,7 +12132,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c9@spellbook_form.tile_cell__3": {
+                      "c9@spellbook_form.tile_cell__2": {
                        "size": [
                         "20.8824%",
                         "13.964%"
@@ -11458,7 +12195,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c11@spellbook_form.detail_cell__1": {
+                      "c11@spellbook_form.detail_cell__0": {
                        "size": [
                         "43.5294%",
                         "16.2162%"
@@ -11520,7 +12257,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c11@spellbook_form.detail_cell__1": {
+                      "c11@spellbook_form.detail_cell__0": {
                        "size": [
                         "43.5294%",
                         "16.2162%"
@@ -11583,7 +12320,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c12@spellbook_form.row_cell__1": {
+                      "c12@spellbook_form.row_cell__0": {
                        "size": [
                         "43.5294%",
                         "9.9099%"
@@ -11633,7 +12370,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c13@spellbook_form.row_cell__1": {
+                      "c13@spellbook_form.row_cell__0": {
                        "size": [
                         "43.5294%",
                         "9.9099%"
@@ -11683,7 +12420,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c14@spellbook_form.row_cell__1": {
+                      "c14@spellbook_form.row_cell__0": {
                        "size": [
                         "43.5294%",
                         "9.9099%"
@@ -11733,7 +12470,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c15@spellbook_form.row_cell__1": {
+                      "c15@spellbook_form.row_cell__0": {
                        "size": [
                         "43.5294%",
                         "9.9099%"
@@ -11741,56 +12478,6 @@
                        "offset": [
                         "52.3529%",
                         "62.1622%"
-                       ],
-                       "anchor_from": "top_left",
-                       "anchor_to": "top_left"
-                      }
-                     }
-                    ],
-                    "offset": [
-                     0,
-                     0
-                    ]
-                   }
-                  }
-                 ],
-                 "offset": [
-                  0,
-                  0
-                 ]
-                }
-               },
-               {
-                "ciw16_28": {
-                 "type": "stack_panel",
-                 "size": [
-                  "100%",
-                  "100%"
-                 ],
-                 "anchor_from": "top_left",
-                 "anchor_to": "top_left",
-                 "collection_name": "form_buttons",
-                 "controls": [
-                  {
-                   "slot16": {
-                    "type": "panel",
-                    "size": [
-                     "100%",
-                     "100%"
-                    ],
-                    "collection_index": 16,
-                    "anchor_from": "top_left",
-                    "anchor_to": "top_left",
-                    "controls": [
-                     {
-                      "c16@spellbook_form.text_cell__3": {
-                       "size": [
-                        "43.5294%",
-                        "3.6036%"
-                       ],
-                       "offset": [
-                        "52.3529%",
-                        "74.7748%"
                        ],
                        "anchor_from": "top_left",
                        "anchor_to": "top_left"
@@ -11833,7 +12520,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c17@spellbook_form.gilt_cell__3": {
+                      "c17@spellbook_form.gilt_cell__0": {
                        "size": [
                         "43.5294%",
                         "10.8108%"
@@ -11895,7 +12582,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c17@spellbook_form.gilt_cell__3": {
+                      "c17@spellbook_form.gilt_cell__0": {
                        "size": [
                         "43.5294%",
                         "10.8108%"
@@ -11903,6 +12590,131 @@
                        "offset": [
                         "52.3529%",
                         "81.982%"
+                       ],
+                       "anchor_from": "top_left",
+                       "anchor_to": "top_left",
+                       "$fp": 100
+                      }
+                     }
+                    ],
+                    "bindings": [
+                     {
+                      "binding_type": "collection",
+                      "binding_collection_name": "form_buttons",
+                      "binding_name": "#form_button_text"
+                     },
+                     {
+                      "binding_type": "view",
+                      "source_property_name": "(not ((#form_button_text - '§z') = #form_button_text))",
+                      "target_property_name": "#visible"
+                     }
+                    ],
+                    "offset": [
+                     0,
+                     0
+                    ]
+                   }
+                  }
+                 ],
+                 "offset": [
+                  0,
+                  0
+                 ]
+                }
+               },
+               {
+                "ciw16_29": {
+                 "type": "stack_panel",
+                 "size": [
+                  "100%",
+                  "100%"
+                 ],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "form_buttons",
+                 "controls": [
+                  {
+                   "slot16": {
+                    "type": "panel",
+                    "size": [
+                     "100%",
+                     "100%"
+                    ],
+                    "collection_index": 16,
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "controls": [
+                     {
+                      "c16@spellbook_form.plain_cell__4": {
+                       "size": [
+                        "43.5294%",
+                        "6.7568%"
+                       ],
+                       "offset": [
+                        "52.3529%",
+                        "73.4234%"
+                       ],
+                       "anchor_from": "top_left",
+                       "anchor_to": "top_left"
+                      }
+                     }
+                    ],
+                    "bindings": [
+                     {
+                      "binding_type": "collection",
+                      "binding_collection_name": "form_buttons",
+                      "binding_name": "#form_button_text"
+                     },
+                     {
+                      "binding_type": "view",
+                      "source_property_name": "((#form_button_text - '§z') = #form_button_text)",
+                      "target_property_name": "#visible"
+                     }
+                    ],
+                    "offset": [
+                     0,
+                     0
+                    ]
+                   }
+                  }
+                 ],
+                 "offset": [
+                  0,
+                  0
+                 ]
+                }
+               },
+               {
+                "ciw16f_30": {
+                 "type": "stack_panel",
+                 "size": [
+                  "100%",
+                  "100%"
+                 ],
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "collection_name": "form_buttons",
+                 "controls": [
+                  {
+                   "slot16f": {
+                    "type": "panel",
+                    "size": [
+                     "100%",
+                     "100%"
+                    ],
+                    "collection_index": 16,
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "controls": [
+                     {
+                      "c16@spellbook_form.plain_cell__4": {
+                       "size": [
+                        "43.5294%",
+                        "6.7568%"
+                       ],
+                       "offset": [
+                        "52.3529%",
+                        "73.4234%"
                        ],
                        "anchor_from": "top_left",
                        "anchor_to": "top_left",
@@ -11958,7 +12770,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c19@spellbook_form.plain_cell__7": {
+                      "c19@spellbook_form.plain_cell__2": {
                        "size": [
                         "16.4706%",
                         "6.3063%"
@@ -12021,7 +12833,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c19@spellbook_form.plain_cell__7": {
+                      "c19@spellbook_form.plain_cell__2": {
                        "size": [
                         "16.4706%",
                         "6.3063%"
@@ -12733,366 +13545,7 @@
   ],
   "$fp|default": 0
  },
- "tile_content__4": {
-  "type": "panel",
-  "controls": [
-   {
-    "well": {
-     "type": "image",
-     "texture": "textures/spellbook/book/icon_well",
-     "size": [
-      "24.6575%",
-      "58.0645%"
-     ],
-     "layer": 3,
-     "anchor_from": "top_left",
-     "anchor_to": "top_left",
-     "offset": [
-      "4.1096%",
-      "9.6774%"
-     ]
-    }
-   },
-   {
-    "icon": {
-     "type": "image",
-     "size": [
-      "21.9178%",
-      "51.6129%"
-     ],
-     "bindings": [
-      {
-       "binding_type": "collection",
-       "binding_collection_name": "form_buttons",
-       "binding_name": "#form_button_texture",
-       "binding_name_override": "#texture"
-      },
-      {
-       "binding_type": "collection",
-       "binding_collection_name": "form_buttons",
-       "binding_name": "#form_button_texture_file_system",
-       "binding_name_override": "#texture_file_system"
-      }
-     ],
-     "layer": 4,
-     "anchor_from": "top_left",
-     "anchor_to": "top_left",
-     "offset": [
-      "5.4795%",
-      "12.9032%"
-     ]
-    }
-   },
-   {
-    "text": {
-     "type": "label",
-     "text": "#form_button_text",
-     "color": [
-      0.23,
-      0.15,
-      0.08
-     ],
-     "font_scale_factor": 0.7,
-     "shadow": false,
-     "size": [
-      "90.411%",
-      "25.8065%"
-     ],
-     "bindings": [
-      {
-       "binding_type": "collection",
-       "binding_collection_name": "form_buttons",
-       "binding_name": "#form_button_text"
-      }
-     ],
-     "layer": 4,
-     "anchor_from": "top_left",
-     "anchor_to": "top_left",
-     "offset": [
-      "32.8767%",
-      "16.129%"
-     ]
-    }
-   }
-  ]
- },
- "tile_cell__4": {
-  "type": "panel",
-  "bindings": [
-   {
-    "binding_type": "collection",
-    "binding_collection_name": "form_buttons",
-    "binding_name": "#form_button_text"
-   },
-   {
-    "binding_type": "view",
-    "source_property_name": "((#form_button_text - '§q') = #form_button_text)",
-    "target_property_name": "#visible"
-   }
-  ],
-  "controls": [
-   {
-    "live": {
-     "type": "panel",
-     "size": [
-      "100%",
-      "100%"
-     ],
-     "bindings": [
-      {
-       "binding_type": "collection",
-       "binding_collection_name": "form_buttons",
-       "binding_name": "#form_button_text"
-      },
-      {
-       "binding_type": "view",
-       "source_property_name": "((#form_button_text - '§w') = #form_button_text)",
-       "target_property_name": "#visible"
-      }
-     ],
-     "controls": [
-      {
-       "button@common.button": {
-        "$pressed_button_name": "button.form_button_click",
-        "size": [
-         "100%",
-         "100%"
-        ],
-        "layer": 10,
-        "controls": [
-         {
-          "default": {
-           "type": "panel",
-           "size": [
-            "100%",
-            "100%"
-           ],
-           "controls": [
-            {
-             "bg": {
-              "type": "image",
-              "texture": "textures/spellbook/book/entry",
-              "size": [
-               "100%",
-               "100%"
-              ]
-             }
-            },
-            {
-             "c": {
-              "type": "panel",
-              "size": [
-               "100%",
-               "100%"
-              ],
-              "offset": [
-               0,
-               0
-              ],
-              "layer": 2,
-              "controls": [
-               {
-                "inner@spellbook_form.tile_content__4": {
-                 "size": [
-                  "100%",
-                  "100%"
-                 ]
-                }
-               }
-              ]
-             }
-            }
-           ]
-          }
-         },
-         {
-          "hover": {
-           "type": "panel",
-           "size": [
-            "100%",
-            "100%"
-           ],
-           "controls": [
-            {
-             "bg": {
-              "type": "image",
-              "texture": "textures/spellbook/book/entry_hover",
-              "size": [
-               "100%",
-               "100%"
-              ]
-             }
-            },
-            {
-             "c": {
-              "type": "panel",
-              "size": [
-               "100%",
-               "100%"
-              ],
-              "offset": [
-               0,
-               0
-              ],
-              "layer": 2,
-              "controls": [
-               {
-                "inner@spellbook_form.tile_content__4": {
-                 "size": [
-                  "100%",
-                  "100%"
-                 ]
-                }
-               }
-              ]
-             }
-            }
-           ]
-          }
-         },
-         {
-          "pressed": {
-           "type": "panel",
-           "size": [
-            "100%",
-            "100%"
-           ],
-           "controls": [
-            {
-             "bg": {
-              "type": "image",
-              "texture": "textures/spellbook/book/entry_pressed",
-              "size": [
-               "100%",
-               "100%"
-              ]
-             }
-            },
-            {
-             "c": {
-              "type": "panel",
-              "size": [
-               "100%",
-               "100%"
-              ],
-              "offset": [
-               0,
-               "3.2258%"
-              ],
-              "layer": 2,
-              "controls": [
-               {
-                "inner@spellbook_form.tile_content__4": {
-                 "size": [
-                  "100%",
-                  "100%"
-                 ]
-                }
-               }
-              ]
-             }
-            }
-           ]
-          }
-         }
-        ],
-        "bindings": [
-         {
-          "binding_type": "collection_details",
-          "binding_collection_name": "form_buttons"
-         }
-        ],
-        "default_focus_precedence": "$fp"
-       }
-      }
-     ]
-    }
-   },
-   {
-    "still": {
-     "type": "panel",
-     "size": [
-      "100%",
-      "100%"
-     ],
-     "layer": 10,
-     "bindings": [
-      {
-       "binding_type": "collection",
-       "binding_collection_name": "form_buttons",
-       "binding_name": "#form_button_text"
-      },
-      {
-       "binding_type": "view",
-       "source_property_name": "(not ((#form_button_text - '§w') = #form_button_text))",
-       "target_property_name": "#visible"
-      }
-     ],
-     "controls": [
-      {
-       "bg": {
-        "type": "image",
-        "texture": "textures/spellbook/book/entry",
-        "size": [
-         "100%",
-         "100%"
-        ]
-       }
-      },
-      {
-       "c": {
-        "type": "panel",
-        "size": [
-         "100%",
-         "100%"
-        ],
-        "offset": [
-         0,
-         0
-        ],
-        "layer": 2,
-        "controls": [
-         {
-          "inner@spellbook_form.tile_content__4": {
-           "size": [
-            "100%",
-            "100%"
-           ]
-          }
-         }
-        ]
-       }
-      }
-     ]
-    }
-   },
-   {
-    "sel": {
-     "type": "image",
-     "size": [
-      "100%",
-      "100%"
-     ],
-     "texture": "textures/spellbook/book/sel_frame",
-     "layer": 12,
-     "bindings": [
-      {
-       "binding_type": "collection",
-       "binding_collection_name": "form_buttons",
-       "binding_name": "#form_button_text"
-      },
-      {
-       "binding_type": "view",
-       "source_property_name": "(not ((#form_button_text - '§p') = #form_button_text))",
-       "target_property_name": "#visible"
-      }
-     ]
-    }
-   }
-  ],
-  "$fp|default": 0
- },
- "pic_cell__5": {
+ "pic_cell__1": {
   "type": "panel",
   "bindings": [
    {
@@ -13492,7 +13945,7 @@
   ],
   "$fp|default": 0
  },
- "pic_cell__6": {
+ "pic_cell__2": {
   "type": "panel",
   "bindings": [
    {
@@ -13533,7 +13986,7 @@
    }
   ]
  },
- "plain_cell__12": {
+ "plain_cell__5": {
   "type": "panel",
   "bindings": [
    {
@@ -13897,7 +14350,7 @@
            "layer": 3,
            "controls": [
             {
-             "c52@spellbook_form.image_cell__1": {
+             "c52@spellbook_form.image_cell__0": {
               "collection_index": 52,
               "size": [
                "100%y",
@@ -14142,7 +14595,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c37@spellbook_form.detail_cell__1": {
+                      "c37@spellbook_form.detail_cell__0": {
                        "size": [
                         "43.5294%",
                         "16.2162%"
@@ -14204,7 +14657,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c37@spellbook_form.detail_cell__1": {
+                      "c37@spellbook_form.detail_cell__0": {
                        "size": [
                         "43.5294%",
                         "16.2162%"
@@ -14267,7 +14720,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c38@spellbook_form.pic_cell__2": {
+                      "c38@spellbook_form.pic_cell__0": {
                        "size": [
                         "42.3529%",
                         "1.8018%"
@@ -14618,7 +15071,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c45@spellbook_form.row_cell__1": {
+                      "c45@spellbook_form.row_cell__0": {
                        "size": [
                         "43.5294%",
                         "9.9099%"
@@ -14668,7 +15121,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c46@spellbook_form.row_cell__1": {
+                      "c46@spellbook_form.row_cell__0": {
                        "size": [
                         "43.5294%",
                         "9.9099%"
@@ -14718,7 +15171,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c47@spellbook_form.row_cell__1": {
+                      "c47@spellbook_form.row_cell__0": {
                        "size": [
                         "43.5294%",
                         "9.9099%"
@@ -15393,7 +15846,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c5@spellbook_form.tile_cell__4": {
+                      "c5@spellbook_form.tile_cell__1": {
                        "size": [
                         "21.4706%",
                         "13.964%"
@@ -15455,7 +15908,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c5@spellbook_form.tile_cell__4": {
+                      "c5@spellbook_form.tile_cell__1": {
                        "size": [
                         "21.4706%",
                         "13.964%"
@@ -15518,7 +15971,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c15@spellbook_form.pic_cell__5": {
+                      "c15@spellbook_form.pic_cell__1": {
                        "size": [
                         "18.5294%",
                         "1.3514%"
@@ -15569,7 +16022,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c6@spellbook_form.tile_cell__4": {
+                      "c6@spellbook_form.tile_cell__1": {
                        "size": [
                         "21.4706%",
                         "13.964%"
@@ -15631,7 +16084,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c6@spellbook_form.tile_cell__4": {
+                      "c6@spellbook_form.tile_cell__1": {
                        "size": [
                         "21.4706%",
                         "13.964%"
@@ -15694,7 +16147,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c16@spellbook_form.pic_cell__5": {
+                      "c16@spellbook_form.pic_cell__1": {
                        "size": [
                         "18.5294%",
                         "1.3514%"
@@ -15745,7 +16198,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c7@spellbook_form.tile_cell__4": {
+                      "c7@spellbook_form.tile_cell__1": {
                        "size": [
                         "21.4706%",
                         "13.964%"
@@ -15807,7 +16260,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c7@spellbook_form.tile_cell__4": {
+                      "c7@spellbook_form.tile_cell__1": {
                        "size": [
                         "21.4706%",
                         "13.964%"
@@ -15870,7 +16323,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c17@spellbook_form.pic_cell__5": {
+                      "c17@spellbook_form.pic_cell__1": {
                        "size": [
                         "18.5294%",
                         "1.3514%"
@@ -15921,7 +16374,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c8@spellbook_form.tile_cell__4": {
+                      "c8@spellbook_form.tile_cell__1": {
                        "size": [
                         "21.4706%",
                         "13.964%"
@@ -15983,7 +16436,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c8@spellbook_form.tile_cell__4": {
+                      "c8@spellbook_form.tile_cell__1": {
                        "size": [
                         "21.4706%",
                         "13.964%"
@@ -16046,7 +16499,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c18@spellbook_form.pic_cell__5": {
+                      "c18@spellbook_form.pic_cell__1": {
                        "size": [
                         "18.5294%",
                         "1.3514%"
@@ -16097,7 +16550,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c9@spellbook_form.tile_cell__4": {
+                      "c9@spellbook_form.tile_cell__1": {
                        "size": [
                         "21.4706%",
                         "13.964%"
@@ -16159,7 +16612,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c9@spellbook_form.tile_cell__4": {
+                      "c9@spellbook_form.tile_cell__1": {
                        "size": [
                         "21.4706%",
                         "13.964%"
@@ -16222,7 +16675,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c19@spellbook_form.pic_cell__5": {
+                      "c19@spellbook_form.pic_cell__1": {
                        "size": [
                         "18.5294%",
                         "1.3514%"
@@ -16273,7 +16726,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c10@spellbook_form.tile_cell__4": {
+                      "c10@spellbook_form.tile_cell__1": {
                        "size": [
                         "21.4706%",
                         "13.964%"
@@ -16335,7 +16788,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c10@spellbook_form.tile_cell__4": {
+                      "c10@spellbook_form.tile_cell__1": {
                        "size": [
                         "21.4706%",
                         "13.964%"
@@ -16398,7 +16851,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c20@spellbook_form.pic_cell__5": {
+                      "c20@spellbook_form.pic_cell__1": {
                        "size": [
                         "18.5294%",
                         "1.3514%"
@@ -16449,7 +16902,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c11@spellbook_form.tile_cell__4": {
+                      "c11@spellbook_form.tile_cell__1": {
                        "size": [
                         "21.4706%",
                         "13.964%"
@@ -16511,7 +16964,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c11@spellbook_form.tile_cell__4": {
+                      "c11@spellbook_form.tile_cell__1": {
                        "size": [
                         "21.4706%",
                         "13.964%"
@@ -16574,7 +17027,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c21@spellbook_form.pic_cell__5": {
+                      "c21@spellbook_form.pic_cell__1": {
                        "size": [
                         "18.5294%",
                         "1.3514%"
@@ -16625,7 +17078,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c12@spellbook_form.tile_cell__4": {
+                      "c12@spellbook_form.tile_cell__1": {
                        "size": [
                         "21.4706%",
                         "13.964%"
@@ -16687,7 +17140,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c12@spellbook_form.tile_cell__4": {
+                      "c12@spellbook_form.tile_cell__1": {
                        "size": [
                         "21.4706%",
                         "13.964%"
@@ -16750,7 +17203,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c22@spellbook_form.pic_cell__5": {
+                      "c22@spellbook_form.pic_cell__1": {
                        "size": [
                         "18.5294%",
                         "1.3514%"
@@ -16801,7 +17254,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c13@spellbook_form.tile_cell__4": {
+                      "c13@spellbook_form.tile_cell__1": {
                        "size": [
                         "21.4706%",
                         "13.964%"
@@ -16863,7 +17316,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c13@spellbook_form.tile_cell__4": {
+                      "c13@spellbook_form.tile_cell__1": {
                        "size": [
                         "21.4706%",
                         "13.964%"
@@ -16926,7 +17379,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c23@spellbook_form.pic_cell__5": {
+                      "c23@spellbook_form.pic_cell__1": {
                        "size": [
                         "18.5294%",
                         "1.3514%"
@@ -16977,7 +17430,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c14@spellbook_form.tile_cell__4": {
+                      "c14@spellbook_form.tile_cell__1": {
                        "size": [
                         "21.4706%",
                         "13.964%"
@@ -17039,7 +17492,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c14@spellbook_form.tile_cell__4": {
+                      "c14@spellbook_form.tile_cell__1": {
                        "size": [
                         "21.4706%",
                         "13.964%"
@@ -17102,7 +17555,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c24@spellbook_form.pic_cell__5": {
+                      "c24@spellbook_form.pic_cell__1": {
                        "size": [
                         "18.5294%",
                         "1.3514%"
@@ -17278,7 +17731,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c31@spellbook_form.pic_cell__6": {
+                      "c31@spellbook_form.pic_cell__2": {
                        "size": [
                         "14.1176%",
                         "1.3514%"
@@ -17454,7 +17907,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c32@spellbook_form.pic_cell__6": {
+                      "c32@spellbook_form.pic_cell__2": {
                        "size": [
                         "14.1176%",
                         "1.3514%"
@@ -17630,7 +18083,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c33@spellbook_form.pic_cell__6": {
+                      "c33@spellbook_form.pic_cell__2": {
                        "size": [
                         "14.1176%",
                         "1.3514%"
@@ -17806,7 +18259,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c34@spellbook_form.pic_cell__6": {
+                      "c34@spellbook_form.pic_cell__2": {
                        "size": [
                         "14.1176%",
                         "1.3514%"
@@ -17982,7 +18435,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c35@spellbook_form.pic_cell__6": {
+                      "c35@spellbook_form.pic_cell__2": {
                        "size": [
                         "14.1176%",
                         "1.3514%"
@@ -18158,7 +18611,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c36@spellbook_form.pic_cell__6": {
+                      "c36@spellbook_form.pic_cell__2": {
                        "size": [
                         "14.1176%",
                         "1.3514%"
@@ -18209,7 +18662,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c48@spellbook_form.plain_cell__12": {
+                      "c48@spellbook_form.plain_cell__5": {
                        "size": [
                         "10.5882%",
                         "6.3063%"
@@ -18271,7 +18724,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c48@spellbook_form.plain_cell__12": {
+                      "c48@spellbook_form.plain_cell__5": {
                        "size": [
                         "10.5882%",
                         "6.3063%"
@@ -18334,7 +18787,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c49@spellbook_form.text_cell__4": {
+                      "c49@spellbook_form.text_cell__1": {
                        "size": [
                         "17.6471%",
                         "3.6036%"
@@ -18384,7 +18837,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c50@spellbook_form.plain_cell__12": {
+                      "c50@spellbook_form.plain_cell__5": {
                        "size": [
                         "10.5882%",
                         "6.3063%"
@@ -18446,7 +18899,7 @@
                     "anchor_to": "top_left",
                     "controls": [
                      {
-                      "c50@spellbook_form.plain_cell__12": {
+                      "c50@spellbook_form.plain_cell__5": {
                        "size": [
                         "10.5882%",
                         "6.3063%"
@@ -19513,6 +19966,401 @@
      "anchor_from": "top_left",
      "anchor_to": "top_left",
      "layer": 3
+    }
+   }
+  ]
+ },
+ "trig_content": {
+  "type": "panel",
+  "size": [
+   "100%",
+   "100%"
+  ],
+  "controls": [
+   {
+    "well": {
+     "type": "image",
+     "texture": "textures/spellbook/book/icon_well",
+     "size": [
+      18,
+      18
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      3,
+      3
+     ]
+    }
+   },
+   {
+    "icon": {
+     "type": "image",
+     "size": [
+      16,
+      16
+     ],
+     "bindings": [
+      {
+       "binding_type": "collection",
+       "binding_collection_name": "form_buttons",
+       "binding_name": "#form_button_texture",
+       "binding_name_override": "#texture"
+      },
+      {
+       "binding_type": "collection",
+       "binding_collection_name": "form_buttons",
+       "binding_name": "#form_button_texture_file_system",
+       "binding_name_override": "#texture_file_system"
+      }
+     ],
+     "layer": 4,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      4,
+      4
+     ]
+    }
+   },
+   {
+    "text": {
+     "type": "label",
+     "text": "#form_button_text",
+     "color": [
+      0.23,
+      0.15,
+      0.08
+     ],
+     "font_scale_factor": 0.7,
+     "shadow": false,
+     "size": [
+      118,
+      8
+     ],
+     "bindings": [
+      {
+       "binding_type": "collection",
+       "binding_collection_name": "form_buttons",
+       "binding_name": "#form_button_text"
+      }
+     ],
+     "layer": 4,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      28,
+      4
+     ]
+    }
+   }
+  ]
+ },
+ "trig_cell": {
+  "type": "panel",
+  "bindings": [
+   {
+    "binding_type": "collection",
+    "binding_collection_name": "form_buttons",
+    "binding_name": "#form_button_text"
+   },
+   {
+    "binding_type": "view",
+    "source_property_name": "((#form_button_text - '§q') = #form_button_text)",
+    "target_property_name": "#visible"
+   }
+  ],
+  "controls": [
+   {
+    "live": {
+     "type": "panel",
+     "size": [
+      "100%",
+      "100%"
+     ],
+     "bindings": [
+      {
+       "binding_type": "collection",
+       "binding_collection_name": "form_buttons",
+       "binding_name": "#form_button_text"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "((#form_button_text - '§w') = #form_button_text)",
+       "target_property_name": "#visible"
+      }
+     ],
+     "controls": [
+      {
+       "button@common.button": {
+        "$pressed_button_name": "button.form_button_click",
+        "size": [
+         "100%",
+         "100%"
+        ],
+        "layer": 10,
+        "controls": [
+         {
+          "default": {
+           "type": "panel",
+           "size": [
+            "100%",
+            "100%"
+           ],
+           "controls": [
+            {
+             "bg": {
+              "type": "image",
+              "texture": "textures/spellbook/book/entry",
+              "size": [
+               "100%",
+               "100%"
+              ]
+             }
+            },
+            {
+             "c": {
+              "type": "panel",
+              "size": [
+               "100%",
+               "100%"
+              ],
+              "offset": [
+               0,
+               0
+              ],
+              "layer": 2,
+              "controls": [
+               {
+                "inner@spellbook_form.trig_content": {}
+               }
+              ]
+             }
+            }
+           ]
+          }
+         },
+         {
+          "hover": {
+           "type": "panel",
+           "size": [
+            "100%",
+            "100%"
+           ],
+           "controls": [
+            {
+             "bg": {
+              "type": "image",
+              "texture": "textures/spellbook/book/entry_hover",
+              "size": [
+               "100%",
+               "100%"
+              ]
+             }
+            },
+            {
+             "c": {
+              "type": "panel",
+              "size": [
+               "100%",
+               "100%"
+              ],
+              "offset": [
+               0,
+               0
+              ],
+              "layer": 2,
+              "controls": [
+               {
+                "inner@spellbook_form.trig_content": {}
+               }
+              ]
+             }
+            }
+           ]
+          }
+         },
+         {
+          "pressed": {
+           "type": "panel",
+           "size": [
+            "100%",
+            "100%"
+           ],
+           "controls": [
+            {
+             "bg": {
+              "type": "image",
+              "texture": "textures/spellbook/book/entry_pressed",
+              "size": [
+               "100%",
+               "100%"
+              ]
+             }
+            },
+            {
+             "c": {
+              "type": "panel",
+              "size": [
+               "100%",
+               "100%"
+              ],
+              "offset": [
+               0,
+               1
+              ],
+              "layer": 2,
+              "controls": [
+               {
+                "inner@spellbook_form.trig_content": {}
+               }
+              ]
+             }
+            }
+           ]
+          }
+         }
+        ],
+        "bindings": [
+         {
+          "binding_type": "collection_details",
+          "binding_collection_name": "form_buttons"
+         }
+        ],
+        "default_focus_precedence": "$fp"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "still": {
+     "type": "panel",
+     "size": [
+      "100%",
+      "100%"
+     ],
+     "layer": 10,
+     "bindings": [
+      {
+       "binding_type": "collection",
+       "binding_collection_name": "form_buttons",
+       "binding_name": "#form_button_text"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#form_button_text - '§w') = #form_button_text))",
+       "target_property_name": "#visible"
+      }
+     ],
+     "controls": [
+      {
+       "bg": {
+        "type": "image",
+        "texture": "textures/spellbook/book/entry",
+        "size": [
+         "100%",
+         "100%"
+        ]
+       }
+      },
+      {
+       "c": {
+        "type": "panel",
+        "size": [
+         "100%",
+         "100%"
+        ],
+        "offset": [
+         0,
+         0
+        ],
+        "layer": 2,
+        "controls": [
+         {
+          "inner@spellbook_form.trig_content": {}
+         }
+        ]
+       }
+      }
+     ]
+    }
+   },
+   {
+    "sel": {
+     "type": "image",
+     "size": [
+      "100%",
+      "100%"
+     ],
+     "texture": "textures/spellbook/book/sel_frame",
+     "layer": 12,
+     "bindings": [
+      {
+       "binding_type": "collection",
+       "binding_collection_name": "form_buttons",
+       "binding_name": "#form_button_text"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#form_button_text - '§p') = #form_button_text))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   }
+  ],
+  "$fp|default": 0
+ },
+ "bead_cell": {
+  "type": "panel",
+  "bindings": [
+   {
+    "binding_type": "collection",
+    "binding_collection_name": "form_buttons",
+    "binding_name": "#form_button_text"
+   },
+   {
+    "binding_type": "view",
+    "source_property_name": "((#form_button_text - '§q') = #form_button_text)",
+    "target_property_name": "#visible"
+   }
+  ],
+  "controls": [
+   {
+    "frame": {
+     "type": "image",
+     "texture": "textures/spellbook/book/bead",
+     "size": [
+      "100%",
+      "100%"
+     ],
+     "layer": 4
+    }
+   },
+   {
+    "icon": {
+     "type": "image",
+     "size": [
+      "82%",
+      "82%"
+     ],
+     "layer": 5,
+     "bindings": [
+      {
+       "binding_type": "collection",
+       "binding_collection_name": "form_buttons",
+       "binding_name": "#form_button_texture",
+       "binding_name_override": "#texture"
+      },
+      {
+       "binding_type": "collection",
+       "binding_collection_name": "form_buttons",
+       "binding_name": "#form_button_texture_file_system",
+       "binding_name_override": "#texture_file_system"
+      }
+     ]
     }
    }
   ]

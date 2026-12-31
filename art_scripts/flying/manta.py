@@ -1,4 +1,4 @@
-"""0.70.0: the Sky Manta rests low over the ground, comes down and takes off. It has no legs. Safe to run again. Usage: python3 art_scripts/flying/manta.py <repo>"""
+"""0.71.0: the Sky Manta rests low over the ground, comes down and takes off. It has no legs. Safe to run again. Usage: python3 art_scripts/flying/manta.py <repo>"""
 from kit import *
 N = "sky_manta"; A = f"animation.mcrpg.{N}."
 def wave(n, x, much, late): return {n: {"rotation": [f"{x} + math.sin({LIFE} * 40.0 - {late}) * 1.5", f"math.sin({LIFE} * 26.0 - {late}) * {much}", 0]}}

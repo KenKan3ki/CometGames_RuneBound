@@ -142,4 +142,6 @@ for (const id of NEW) {
 }
 ok(!silent.length, `${runs} casts on every trigger, with and without a mob: each one shows something ${silent}`);
 if (warns) { ok(false, `${warns} warnings`); }
+// the two that put you behind a mob keep how far up or down you look (John, Dec 30: Shadow Strike "makes you look up after the tp")
+for (const id of ["shadow_chain", "shadow_strike"]) { await scene(id); a = addMob("a", 0, 6); look(a); p.rot = { x: 9, y: 0 }; await go("use", 30); const to = p.location, l = p.look; ok(to.z > 6.5 && p.rot.x === 9 && l.z < -0.9 && Math.abs(l.x) < 0.05, `${id}: behind the mob, turned to it, looking as far down as before (${p.rot.x}, ${p.rot.y.toFixed(0)})`); }
 console.log(bad ? `${bad} FAILED` : "all passed"); process.exit(bad ? 1 : 0);

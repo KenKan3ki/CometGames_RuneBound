@@ -1,4 +1,4 @@
-"""0.70.0: the Frost Sprite lands like a butterfly. Safe to run again. Usage: python3 art_scripts/flying/sprite.py <repo>
+"""0.71.0: the Frost Sprite lands like a butterfly. Safe to run again. Usage: python3 art_scripts/flying/sprite.py <repo>
 The script holds it 1.6 pixels above the floor (hover() in helper_fly.js), so its feet stand that much lower than its own zero."""
 from kit import *
 N = "frost_sprite"; A = f"animation.mcrpg.{N}."

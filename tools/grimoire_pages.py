@@ -1,5 +1,5 @@
 """Runebound 0.24.1: the Grimoire's left page. Two rows of number cards (three each) under the heading, the text under
-the rows there are, and a "Page 1 of 2 >" button beside "All pages".
+the rows there are, and a "Page 1 of 2 >" button beside "All pages". 0.70.0: also "Classes" beside "Your gear", and "How to play" at the Class Table.
 
     python3 grimoire_pages.py UI_BASE_JSON     (changes it in place; running it again changes nothing more)
 
@@ -12,7 +12,7 @@ P = sys.argv[1]
 UI = json.load(open(P))
 L, PW = 14, 148
 ROW, CARD_H = [63, 88], 24
-STATS, STATS2, TO_LIST, TURN, PARTY, ORDERS = [12, 13, 14], [45, 46, 47], 15, 48, 49, 50
+STATS, STATS2, TO_LIST, TURN, PARTY, ORDERS, GEAR, CLASSES = [12, 13, 14], [45, 46, 47], 15, 48, 49, 50, 4, 51
 MARKS = {"text_s": "§v§v", "text_1": "§v§u"}   # config.js flags.cards2, cards1
 TEXT = {"text_p": 66, "text_1": 89, "text_s": 114}
 BOTTOM = 192
@@ -60,6 +60,22 @@ for row, idxs in zip(ROW, (STATS, STATS2)):
 clone(gs, TO_LIST, TURN, {"offset": [L + PW - 70, 194]})
 clone(gs, TO_LIST, PARTY, {"size": [56, 14], "offset": [176, 3], "layer": 4})   # 0.42.0: the party switch, left of "Your stats"
 clone(gs, TO_LIST, ORDERS, {"size": [92, 14], "offset": [81, 3], "layer": 4})   # 0.43.0: the summons' mode, only for the two classes that have any
+
+clone(gs, GEAR, CLASSES, {"size": [73, 31], "offset": [L + 75, 177]})   # 0.70.0: "Classes" shares the last row with "Your gear"
+for c in cell(gs, GEAR):
+    for v in c.values():
+        v["size"] = [73, 31]
+
+# 0.70.0: the Class Table's "How to play" button, where a line of text was (BOOK_UI.cls.guide)
+CS_GUIDE, CS_OPEN = 16, 17
+cs = UI["class_screen"]
+if any("text_cell" in k for c in cell(cs, CS_GUIDE) for k in c):
+    for lst, i in find(cs, f"ciw{CS_GUIDE}_", []):
+        del lst[i]
+    clone(cs, CS_OPEN, CS_GUIDE, {"size": [148, 15], "offset": [178, 163]})
+    for lst, i in find(cs, f"c{CS_GUIDE}@", []):
+        (k, v), = lst[i].items()
+        lst[i] = {k.replace("gilt_cell", "plain_cell"): v}
 
 # a card's words may run up to its picture: at 36 wide, "25 energy" broke in two on small screens
 for c in UI["stat_cell"]["controls"]:

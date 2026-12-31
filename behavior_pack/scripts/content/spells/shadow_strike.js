@@ -25,7 +25,7 @@ export default {
         const to = v.add(target.location, v.scale(back, 1.2));
         ctx.smoke(v.up(from, 0.8), "shadow", { count: 10, speed: 1.2, size: 0.22, radius: 0.5, color: [0.18, 0.12, 0.25] });
         ctx.sound("mob.endermen.portal", from, { volume: 0.5, pitch: 1.6 });
-        ctx.teleport(to, { facingLocation: v.up(target.location, 1) });
+        ctx.teleportTurned(to, target.location);
         ctx.later(1, () => {
           if (!target.isValid) return;
           ctx.smoke(v.up(ctx.player.location, 0.8), "shadow", { count: 8, speed: 1, size: 0.2, radius: 0.4, color: [0.18, 0.12, 0.25] });

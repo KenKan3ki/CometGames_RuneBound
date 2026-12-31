@@ -30,7 +30,7 @@ export default {
           const at = { ...e.location }, away = v.norm(v.flat(v.sub(at, from))), to = [1.2, 0.8, 0].map((d) => ctx.standAt(v.add(at, v.scale(away, d)))).find((p) => ctx.roomAt(p)) ?? at;
           ctx.smoke(v.up(from, 0.8), "shadow", { count: 9, speed: 1, size: 0.26, radius: 0.4, color: dark });
           ctx.streak(v.up(from, 1), v.up(to, 1), "shadow", { step: 0.35, size: 0.14 });
-          ctx.teleport(to, { facingLocation: v.up(at, 1) });
+          ctx.teleportTurned(to, at);
           ctx.sound("mob.endermen.portal", to, { volume: 0.5, pitch: 1.5 + (3 - left) * 0.2 });
           ctx.later(1, () => { if (e.isValid) { (left < 3 ? sure : ctx).apply(e, { damage: 4 }, away, "steel"); ctx.burst(v.up(at, 1.1), "shadow", { count: 10, speed: 3, size: 0.15, color: dark }); ctx.slash("steel", "thrust", 2); ctx.addCombo(1); l.land(ctx.hitEntity(e)); } });
           next = left > 1 ? ctx.mobsNear(at, 8).filter((o) => !seen.has(o.id)).sort((a, b) => v.dist(a.location, at) - v.dist(b.location, at))[0] : undefined;
