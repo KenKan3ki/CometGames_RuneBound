@@ -1,4 +1,4 @@
-"""The Rune Plane and the Rune Airship: shapes and paint. build.py writes the files.
+"""The Rune Plane, the Rune Airship and the Rune Sling: shapes and paint. build.py writes the files.
 The look follows John's RunePunk style guide: a dark wood body somebody made by hand, an amethyst crystal as the source, and carved runes that say what it does.
 No engine, propeller, balloon or lamps; brass only at the joints; violet glow only on the runes and the crystal.
 x is left/right, the front is -z, 16 = one block, y = 0 is the ground."""
@@ -164,4 +164,23 @@ def airship():
         m.sheet("sail_" + q, "sail_" + q, (18 * k, 26, -20), (0, 30, 50), "sail"); m.sheet("top_" + q, "top_" + q, (18 * k, 56, -20), (0, 30, 50), "sail"); m.box("sail_" + q, (18 * k - 1.5, 20, -19), (3, 36, 3), "wood", **like("mast")); m.box("top_" + q, (18 * k - 1, 55, -18), (2, 28, 2), "wood", rot=(-8, 0, 0), pivot=(18 * k, 56, -17), **like("topmast"))
         m.box("sail_" + q, (18 * k - 1, 25, -20), (2, 1, 42), "wood", **like("boom")); m.box("sail_" + q, (18 * k - 2, 54, -19.5), (4, 3, 4), "brass", **like("joint")); m.box("sail_" + q, (18 * k - 2.5, 21, -20), (5, 3, 5), "iron", **like("foot"))
     return m
-SHIPS = {"rune_plane": lambda: settle(plane()), "rune_airship": lambda: settle(airship())}
+def sling():
+    """A catapult for a person: two arms on one axle, a carved Push stone on the short end of each, and a leather seat on the long end, held down by a latch.
+    The arms are modelled level; the bones' rest rotation (ARM) is the cocked position, and the seat hangs level from them. Nothing is in front of the seat but the gap between the stones."""
+    b = [("root", None, (0, 0, 0), None), ("arm", "root", (0, 32, 0), (-ARM, 0, 0)), ("seat", "arm", (0, 32, 30), (ARM, 0, 0)), ("latch", "root", (0, 3, 33), None)]
+    m = Ship("rune_sling", (256, 128), b, {"visible_bounds_width": 7, "visible_bounds_height": 6, "visible_bounds_offset": [0, 2, 0]})
+    # the frame: two runners, three cross beams, an A on each side
+    m.halves("root", (15, 0, -20), (3, 4, 54), "wood", True); m.box("root", (-15.5, .5, -17), (31, 3, 4), "wood", key="cross"); [m.box("root", (-15.5, .5, z), (31, 3, 4), "wood", like="cross") for z in (12, 29.5)]
+    for k in (16.5, -16.5): m.rope("root", (k, 3, 15), (k, 32, 1), "wood", 3); m.rope("root", (k, 3, -15), (k, 32, -1), "wood", 3)
+    m.pair("root", (15.6, 13, -10), (2, 2, 20), "wood"); m.pair("root", (14.4, 29, -3), (4, 6, 6), "iron"); m.pair("root", (18, 30.5, -1.5), (2, 3, 3), "brass"); m.pair("root", (14.6, -.1, -20.6), (4, 5, 2), "iron"); m.pair("root", (14.6, -.1, 32.6), (4, 5, 2), "iron")
+    # the source: one amethyst crystal in an iron cradle, on a stone between the runners
+    m.box("root", (-10, 0, -9), (20, 3, 18), "stone"); m.box("root", (-4, 2.6, -4), (8, 3, 8), "iron"); m.box("root", (-2.5, 5, -2.5), (5, 9, 5), "crystal", rot=(-6, 45, 0), pivot=(0, 5, 0)); m.box("root", (-1.5, 13.5, -1.5), (3, 3, 3), "crystal", rot=(-6, 45, 0), pivot=(0, 5, 0)); m.box("root", (.5, 4.6, 2), (3, 5, 3), "crystal", rot=(16, 20, 8), pivot=(2, 5, 3))
+    # the arms, and the two stones that drive them down
+    m.halves("arm", (8.5, 30.5, -15), (3, 3, 48), "wood", True); m.pair("arm", (11, 30.8, -1.2), (4, 2, 2), "iron"); m.pair("arm", (8, 30, -3), (4, 4, 6), "brass"); m.pair("arm", (8, 30, 12), (4, 4, 2), "iron"); m.pair("arm", (8, 30, 28), (4, 4, 4), "brass")
+    m.pair("arm", (5.5, 27.5, -25), (9, 9, 11), "push:up"); m.pair("arm", (7.5, 29.5, -26.4), (5, 5, 2), "iron"); m.pair("arm", (7.5, 29.5, -14.6), (5, 5, 2), "iron")
+    # the seat: a plank and leather on two iron straps, with a tongue at the back for the latch
+    m.pair("seat", (6, 31, 29), (3, 2, 2), "iron"); m.pair("seat", (6, 26.6, 29), (1, 6, 2), "iron"); m.box("seat", (-6, 27, 24), (12, 2, 12), "wood"); m.box("seat", (-5, 28.8, 25), (10, 1, 10), "leather"); m.box("seat", (-5, 28.6, 35), (10, 7, 1), "leather", rot=(-12, 0, 0), pivot=(0, 28.6, 35.5)); m.box("seat", (-1, 27.3, 35.5), (2, 1, 4), "iron")
+    m.box("latch", (-1, 2, 32.6), (2, 8, 2), "iron"); m.box("latch", (-1.5, 9.2, 29.8), (3, 2, 5), "brass")
+    return m
+ARM = 40                                              # degrees the long end hangs down when the sling is ready
+SHIPS = {"rune_plane": lambda: settle(plane()), "rune_airship": lambda: settle(airship()), "rune_sling": lambda: settle(sling())}

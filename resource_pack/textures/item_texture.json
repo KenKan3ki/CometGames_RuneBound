@@ -2395,6 +2395,9 @@
     },
     "mcrpg_rune_airship": {
       "textures": "textures/items/mcrpg_rune_airship"
+    },
+    "mcrpg_rune_sling": {
+      "textures": "textures/items/mcrpg_rune_sling"
     }
   }
 }

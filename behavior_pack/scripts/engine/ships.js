@@ -26,10 +26,10 @@ export function tickShips(player) {
   if (ship.getComponent("minecraft:rideable")?.getRiders()[0]?.id === player.id) notify(player, "§bLook where you want to fly. §7Jump takes you up.");
 }
 
-/** Every second: every ship in the loaded world. */
-export function findShips() {
-  fleet = ["overworld", "nether", "the_end"].flatMap((d) => { try { return world.getDimension(d).getEntities({ families: ["rune_ship"] }); } catch { return []; } });
-}
+/** Every machine of a family in the loaded world. */
+export const loaded = (family) => ["overworld", "nether", "the_end"].flatMap((d) => { try { return world.getDimension(d).getEntities({ families: [family] }); } catch { return []; } });
+/** Every second. */
+export function findShips() { fleet = loaded("rune_ship"); }
 /** Every other tick: how high each one is, for its legs and Lift runes, and an empty one in the air sinks until it stands. */
 export function tickFleet() {
   for (const ship of fleet) try {

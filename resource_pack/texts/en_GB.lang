@@ -203,3 +203,4 @@ action.interact.mcrpg_board=Board
 action.interact.mcrpg_pack_up=Pack up
 entity.mcrpg:rune_plane.name=Rune Plane
 entity.mcrpg:rune_airship.name=Rune Airship
+entity.mcrpg:rune_sling.name=Rune Sling

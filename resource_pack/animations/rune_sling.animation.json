@@ -1,0 +1,31 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.mcrpg.rune_sling.fly": {
+      "loop": true,
+      "bones": {
+        "arm": {
+          "rotation": [
+            "variable.arm",
+            0,
+            0
+          ]
+        },
+        "seat": {
+          "rotation": [
+            "variable.arm * -0.55 + variable.swing",
+            0,
+            0
+          ]
+        },
+        "latch": {
+          "rotation": [
+            "((variable.shot > 0.0 && variable.shot < 3.3) ? 1.0 : 0.0) * -55.0 * math.min(1.0, variable.shot / 0.08) * (1.0 - math.clamp((variable.shot - 2.9) / 0.4, 0.0, 1.0))",
+            0,
+            0
+          ]
+        }
+      }
+    }
+  }
+}

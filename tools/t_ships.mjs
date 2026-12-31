@@ -22,6 +22,11 @@ for (const id of SHIPS) {
   ok(Object.values(d.textures).every((t) => existsSync(`${RP}/${t}.png`)) && moved.every((b) => bones.includes(b)), `${n}: its textures are there and every bone that moves exists`);
 }
 
+{ // the Rune Sling stands on the ground and steers nothing; what it does is tried in t_hook.mjs
+  const e = read(`${BP}/entities/rune_sling.json`)["minecraft:entity"], c = e.components, d = read(`${RP}/entity/rune_sling.entity.json`)["minecraft:client_entity"].description;
+  ok(!c["minecraft:can_fly"] && !c["minecraft:free_camera_controlled"] && c["minecraft:rideable"].seats.length === 1 && e.description.properties["mcrpg:throw"] && !JSON.stringify(d).includes("mcrpg:height"), "rune_sling: one seat, stands on the ground, and only asks for what it has");
+  ok(Object.values(d.textures).every((t) => existsSync(`${RP}/${t}.png`)) && read(`${BP}/items/rune_sling.json`)["minecraft:item"].components["minecraft:entity_placer"].entity === "mcrpg:rune_sling", "rune_sling: its textures are there and the item places it");
+}
 const w = newWorld(); await run(1); const p = addPlayer("ann"), q = addPlayer("bob"); w.players = [p, q];
 const ship = { typeId: "mcrpg:rune_airship", getComponent: () => ({ getRiders: () => [p, q] }) };
 let falls, seated = new Set([p, q]);

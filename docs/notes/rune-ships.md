@@ -1,12 +1,26 @@
-# Runebound notes: the Rune Plane and the Rune Airship
+# Runebound notes: the Rune Plane, the Rune Airship and the Rune Sling
 No release yet. On Dec 31 John said "Looks good" to renders of both and asked for a build to test: Runebound-0.71.0-ships-test.zip, made from this branch, so it also holds the 0.71.0 flyers from main. The manifests in that zip say 0.71.0, but it isn't a release and nothing was merged into main. When the ships go into a real version, move these notes into that version's file.
+
+## The Rune Sling (Dec 31): pictures sent, waiting for John's yes, in no zip yet
+- John: "can you make a new rune machine". He didn't say which. Our pick, from his guide: "Rune cannon: with a change. A carved sling throws you. No barrel and no powder", with the Push rune ("Airship, rail cart, launcher").
+- **What it does:** get on and look where you want to go. It turns to where you look, chimes three times, and after three seconds throws you there: about 50 blocks far and 14 high at 45 degrees in the test world, never flatter than 25 or steeper than 70 degrees. Look to steer a little, crouch to come down. You land unhurt. Getting off in time stops it. Four seconds later it's ready again. No fuel (Refined Amethyst isn't in this repo yet).
+- **Look:** two arms on one axle, a Push stone on the short end of each, a leather seat on the long end, held by a latch; the crystal on a stone in the middle. The gap between the stones is where you aim. The runes light when you get on, then the arms strain, tremble and swing over.
+- **Code:** engine/sling.js (waiting, turning, throwing; property `mcrpg:throw` 0 ready, 1 waiting, 2 thrown), `hurl` in engine/vine_hook.js (the Vine Hook's own flight without a rope, and its soft landing). Model `sling()` in tools/ships/model.py, the rest in build.py. Recipe: leather, iron ingot, leather / cobblestone, mana crystal, cobblestone / 3 planks.
+- **Careful when merging:** the next release turns the Vine Hook into the Grapple. If vine_hook.js changes there, `hurl` has to come along.
+- Tests: the end of tools/t_hook.mjs throws somebody in a small world with Minecraft's gravity. Not tried in Minecraft: whether the throw is as smooth and far, whether the sling turns well with somebody in it, and whether the seat fits.
+
+## Sixth test build (Dec 31): Runebound-0.71.5-ships-test6.zip
+- John about the fifth: "They both fly, but can you make the plane faster and can you center the runes im the stones on all the ships".
+- **Plane:** speed .06 (was .036, the manta's), worked out as about 13 blocks a second (was 8). Climb and steering unchanged.
+- **Runes:** a 7 pixel sign can't sit in the middle of an even face, and the hull hid the top of the airship's keel stones. The stones are 11 wide now (the airship's 11 by 9, all of it in view), and model.py stops when a stone's size doesn't fit its sign.
+- Not a release. The zip has no Rune Sling.
 
 ## Fifth test build (Dec 31): Runebound-0.71.4-ships-test5.zip
 - John, before he said how the fourth one flew: "could you make the wings do something on the airship. And we cant really see where we're going either", then "the wings block the view too".
 - **Airship wings:** the sails are on hinges outside the rails now (x 18, was 15). Parked they stand folded upright. When somebody gets on they open to just under level and row, tips late: small on the ground, slow in cruise, wide and quick while it climbs, held still to glide while it sinks, and the outer one harder in a turn (`variable.row`). Only looks: they don't change how it flies.
 - **View:** nothing crosses the pilot's eye level but the passengers' heads. Airship: wings below the eyes, the crystal and its cage 10 px lower. Plane: the wings never rise more than 8 degrees, and the Push stone lies flatter and lower. t_ships.mjs checks both ships' wings against the seat.
 - The eye height in the preview (about 1.75 blocks above the seat position) is worked out, not measured in the game.
-- Flying itself is unchanged since the fourth build. Not a release, not tried in Minecraft.
+- Flying itself is unchanged since the fourth build. **John on his PS5: "They both fly".** Not a release.
 
 ## Fourth test build (Dec 31): Runebound-0.71.3-ships-test4.zip
 - John, after the builds before it: "they both dont fly well and the airplane doesnt fly at all and needs fixing for its legs animation".

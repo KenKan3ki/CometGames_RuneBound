@@ -35,6 +35,12 @@ export function throwHook(ctx, player, range) {
   ctx.later(1, () => fly(player, h, 1));
   return true;
 }
+/** Thrown without a rope (the Rune Sling): from here with this speed, a tick at a time, and the same soft landing. Look to steer a little, crouch to come down. */
+export function hurl(ctx, player, v) {
+  const p = body(player), h = st(player).hook = { ctx, mode: "glide", p, v, last: p, path: [{ p, v }], set: -99, sets: 0, jumped: true, walked: true };
+  try { player.removeEffect("slow_falling"); } catch { /* none */ }
+  fly(player, h, 1);
+}
 /** On from another place: the rope is as long as it has to be, and reels in again. */
 const from = (h, p, v) => Object.assign(h, { p, v, rope: Math.max(h.rope, len(sub(p, h.a))) });
 function letGo(player, h, soft) {
