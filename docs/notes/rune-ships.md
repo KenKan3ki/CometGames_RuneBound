@@ -1,7 +1,8 @@
 # Runebound notes: the Rune Plane, the Rune Airship and the Rune Sling
 No release yet. On Dec 31 John said "Looks good" to renders of both and asked for a build to test: Runebound-0.71.0-ships-test.zip, made from this branch, so it also holds the 0.71.0 flyers from main. The manifests in that zip say 0.71.0, but it isn't a release and nothing was merged into main. When the ships go into a real version, move these notes into that version's file.
 
-## The Rune Sling (Dec 31): pictures sent, waiting for John's yes, in no zip yet
+## Seventh test build (Dec 31): Runebound-0.71.6-ships-test7.zip, with the Rune Sling
+- John saw the pictures: "Zip the Rune Sling". The ships are the same as in the sixth. Not a release.
 - John: "can you make a new rune machine". He didn't say which. Our pick, from his guide: "Rune cannon: with a change. A carved sling throws you. No barrel and no powder", with the Push rune ("Airship, rail cart, launcher").
 - **What it does:** get on and look where you want to go. It turns to where you look, chimes three times, and after three seconds throws you there: about 50 blocks far and 14 high at 45 degrees in the test world, never flatter than 25 or steeper than 70 degrees. Look to steer a little, crouch to come down. You land unhurt. Getting off in time stops it. Four seconds later it's ready again. No fuel (Refined Amethyst isn't in this repo yet).
 - **Look:** two arms on one axle, a Push stone on the short end of each, a leather seat on the long end, held by a latch; the crystal on a stone in the middle. The gap between the stones is where you aim. The runes light when you get on, then the arms strain, tremble and swing over.

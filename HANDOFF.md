@@ -25,7 +25,7 @@ Main holds release 0.70.0 **plus** new flying, landing and walking for the seven
 | --- | --- | --- |
 | **Next release** | A work folder outside GitHub, so **you can't see it. Don't build what's listed below again** | Built, tests pass. John plays a taunt test first, then it's zipped and pushed |
 | **Rune Plane and Rune Airship** | Branch `claude/exciting-johnson-he9pln`. Read `docs/notes/rune-ships.md` there | **Both fly on his PS5** (fifth test build: "They both fly"). A faster plane and centered runes are in the sixth, Runebound-0.71.5-ships-test6.zip. Not merged into main, not released |
-| **Rune Sling**, a new machine that throws you | The same branch and note | Built, tests pass. John has seen pictures only and hasn't said yes. Take it out of the branch, or wait for him, before a release |
+| **Rune Sling**, a new machine that throws you | The same branch and note | John saw the pictures and said "Zip the Rune Sling". It's in the seventh test build, Runebound-0.71.6-ships-test7.zip, with both ships. Not tried in Minecraft, not released |
 | **The rest of RunePunk** | Not started | Settled with John, see `docs/plans/runepunk.md`: ten meal names, new looks for the Washi, Atlas and Castle armor (he sees pictures first), the 12 paper tools out. Ask him before you take one |
 
 **What the next release holds:**
@@ -39,7 +39,7 @@ Main holds release 0.70.0 **plus** new flying, landing and walking for the seven
 
 Also good to know:
 
-- **The next release needs a number above 0.71.5.** The ships' test builds used 0.71.0 to 0.71.5, and Minecraft keeps an older pack when the number doesn't go up. Its notes are still called 0.71.0: rename them with the release.
+- **The next release needs a number above 0.71.6.** The ships' test builds used 0.71.0 to 0.71.6, and Minecraft keeps an older pack when the number doesn't go up. Its notes are still called 0.71.0: rename them with the release.
 - **Most things since 0.27.0 were never confirmed in Minecraft.** What John did see: `docs/ps5-test-dec30.md`. What he still has to try: "Built, to try in game" in `BACKLOG.md`.
 - When you merge the ships branch, its changes to `docs/HANDOFF.md` belong in this page. That file is gone.
 - Other branches: `audit2-fixes`, `mine-and-log-fixes`, `smooth-wings` and `claude/brave-ritchie-xjceew` are fully in main. `flying-review` is an old draft, not to merge. Delete none without John's yes.
