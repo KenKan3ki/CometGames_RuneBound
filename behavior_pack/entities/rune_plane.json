@@ -27,9 +27,6 @@
       }
     },
     "component_groups": {
-      "mcrpg:packed": {
-        "minecraft:instant_despawn": {}
-      },
       "mcrpg:dry": {
         "minecraft:movement": {
           "value": 0
@@ -145,55 +142,24 @@
         "priority": 0
       },
       "minecraft:body_rotation_always_follows_head": {},
-      "minecraft:interact": {
-        "interactions": [
+      "minecraft:equippable": {
+        "slots": [
           {
-            "on_interact": {
-              "filters": {
-                "all_of": [
-                  {
-                    "test": "is_family",
-                    "subject": "other",
-                    "value": "player"
-                  },
-                  {
-                    "test": "is_sneaking",
-                    "subject": "other",
-                    "value": true
-                  },
-                  {
-                    "test": "all_slots_empty",
-                    "subject": "other",
-                    "value": "main_hand"
-                  },
-                  {
-                    "test": "rider_count",
-                    "subject": "self",
-                    "operator": "==",
-                    "value": 0
-                  }
-                ]
-              },
-              "event": "mcrpg:pack_up",
-              "target": "self"
-            },
-            "spawn_items": {
-              "table": "loot_tables/entities/rune_plane.json"
-            },
-            "interact_text": "action.interact.mcrpg_pack_up",
-            "swing": true
+            "slot": 0,
+            "item": "mcrpg:refined_amethyst",
+            "accepted_items": [
+              "mcrpg:refined_amethyst",
+              "mcrpg:refined_amethyst_used",
+              "mcrpg:refined_amethyst_empty"
+            ]
           }
         ]
+      },
+      "minecraft:inventory": {
+        "container_type": "horse"
       }
     },
     "events": {
-      "mcrpg:pack_up": {
-        "add": {
-          "component_groups": [
-            "mcrpg:packed"
-          ]
-        }
-      },
       "mcrpg:dry": {
         "remove": {
           "component_groups": [

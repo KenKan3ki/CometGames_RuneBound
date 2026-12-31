@@ -26,7 +26,7 @@ function used(player) {
   return out;
 }
 /** Into the bag, onto the stack you have, or at your feet when it's full. */
-function give(player, stack) { const over = inventoryOf(player).addItem(stack); if (over) player.dimension.spawnItem(over, player.location); }
+export function give(player, stack) { const over = inventoryOf(player).addItem(stack); if (over) player.dimension.spawnItem(over, player.location); }
 /** The crystal that holds this much. @param {number} c */
 function crystal(c, name) {
   const stack = newItem(c < 1 ? EMPTY : USED);
@@ -37,7 +37,7 @@ function crystal(c, name) {
 const chime = (player, id, pitch) => { try { player.playSound(id, { volume: 0.6, pitch }); } catch { /* left */ } };
 
 /**
- * For machines: take `amount` (100 is a whole crystal) from the crystals this player carries. True if it was there; false, and nothing changes, if not: then the machine stops.
+ * For machines without a slot of their own: take `amount` (100 is a whole crystal) from the crystals this player carries. True if it was there; false, and nothing changes, if not: then the machine stops.
  * It finishes the one that's in use before it opens a full one. Call it with 1 or more every few seconds, not a little every tick: each call writes an item.
  */
 export function burn(player, amount) {
@@ -63,6 +63,38 @@ export function fuelOf(player, least = 1) {
   const inv = inventoryOf(player); let sum = used(player).reduce((n, k) => n + (k.c >= least ? k.c : 0), 0);
   for (let i = 0; i < (inv?.size ?? 0); i++) { const stack = inv.getItem(i); if (stack?.typeId === FULL) sum += FUEL.charges * stack.amount; }
   return sum;
+}
+
+// ---- for machines with a slot: place `i` of a container
+/** What's in this crystal now, with what came back since it was written. -1 when it's no crystal. */
+export const fuelIn = (stack) => (stack?.typeId === FULL ? FUEL.charges : stack?.typeId === USED || stack?.typeId === EMPTY ? Math.min(FUEL.charges, read(stack, FUEL)) : -1);
+/** Take `amount` out of the crystal in the slot. */
+export function burnSlot(box, i, amount) {
+  const stack = box.getItem(i), c = fuelIn(stack);
+  if (c < amount) return false;
+  box.setItem(i, crystal(c - amount, stack.nameTag));
+  return true;
+}
+/** Its bar follows what comes back by itself. */
+export function tendSlot(box, i) {
+  const stack = box.getItem(i), c = fuelIn(stack);
+  if (c < 0 || stack.typeId === FULL) return;
+  if (c < FUEL.charges) { if (Math.floor(c / STEP) > Math.floor(saved(stack).c / STEP)) box.setItem(i, crystal(c, stack.nameTag)); return; }
+  const full = newItem(FULL); if (stack.nameTag) full.nameTag = stack.nameTag;
+  box.setItem(i, full);
+}
+/** One crystal out of a player's bag with at least this much in it: the used one with the least, or else a full one. */
+export function takeCrystal(player, least) {
+  const inv = inventoryOf(player), open = used(player).filter((k) => k.c >= least).sort((a, b) => a.c - b.c)[0];
+  if (open) { inv.setItem(open.i, undefined); return crystal(open.c, open.stack.nameTag); }
+  for (let i = 0; i < (inv?.size ?? 0); i++) {
+    const stack = inv.getItem(i);
+    if (stack?.typeId !== FULL) continue;
+    const one = stack.clone(); one.amount = 1;
+    if (stack.amount > 1) { stack.amount--; inv.setItem(i, stack); } else inv.setItem(i, undefined);
+    return one;
+  }
+  return undefined;
 }
 
 /** Every second (events/loops.js): the crystals you carry fill, and a full one goes back on the stack. */

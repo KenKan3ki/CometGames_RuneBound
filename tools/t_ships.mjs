@@ -20,10 +20,12 @@ for (const id of SHIPS) {
   ok(c["minecraft:rideable"].seat_count === c["minecraft:rideable"].seats.length, `${n}: a place for each of its ${c["minecraft:rideable"].seat_count} seats`);
   const item = read(`${BP}/items/${n}.json`)["minecraft:item"], drops = read(`${BP}/loot_tables/entities/${n}.json`).pools[0].entries[0].name;
   ok(item.components["minecraft:entity_placer"].entity === id && drops === item.description.identifier, `${n}: the item places it, and packing it up gives the item back`);
-  if (n === "rune_airship") ok(c["minecraft:inventory"].container_type === "chest_boat" && c["minecraft:inventory"].inventory_size === 27 && !c["minecraft:inventory"].private && !c["minecraft:interact"] && c["minecraft:rideable"].crouching_skip_interact, "rune_airship: a chest like the chest boat's, nothing else answers a crouched press, and it falls out if the ship is ever destroyed");
-  else ok(c["minecraft:interact"].interactions[0].on_interact.filters.all_of.some((f) => f.test === "rider_count" && f.value === 0), `${n}: nobody packs it up under somebody`);
+  const slot = c["minecraft:equippable"].slots, crystals = ["", "_used", "_empty"].map((x) => `mcrpg:refined_amethyst${x}`), box = c["minecraft:inventory"];
+  ok(slot.length === 1 && slot[0].slot === 0 && slot[0].accepted_items.join() === crystals.join() && crystals.every((x) => existsSync(`${BP}/items/${x.split(":")[1]}.json`)) && box.container_type === "horse", `${n}: a slot in the horse's screen, for crystals only`);
+  ok(n === "rune_airship" ? box.inventory_size === 16 && c["minecraft:is_chested"] : !box.inventory_size && !c["minecraft:is_chested"], `${n}: ${n === "rune_airship" ? "a chest of 15 behind it, as a donkey's" : "and no chest, as a camel's"}`);
+  ok(!c["minecraft:interact"] && c["minecraft:rideable"].crouching_skip_interact && !box.private, `${n}: nothing else answers a crouched press, and everything falls out if it's ever destroyed`);
   const d = read(`${RP}/entity/${n}.entity.json`)["minecraft:client_entity"].description, bones = read(`${RP}/models/entity/${n}.geo.json`)["minecraft:geometry"][0].bones.map((b) => b.name), moved = Object.keys(read(`${RP}/animations/${n}.animation.json`).animations[d.animations.fly].bones);
-  ok(Object.values(d.textures).every((t) => existsSync(`${RP}/${t}.png`)) && moved.every((b) => bones.includes(b)), `${n}: its textures are there and every bone that moves exists`);
+  ok(Object.values(d.textures).every((t) => existsSync(`${RP}/${t}.png`)) && moved.every((b) => bones.includes(b)) && /is_in_ui \? 0\.\d+ : 1/.test(d.scripts.scale), `${n}: its textures are there and every bone that moves exists`);
 }
 
 { // the Rune Sling stands on the ground and steers nothing; what it does is tried in t_hook.mjs

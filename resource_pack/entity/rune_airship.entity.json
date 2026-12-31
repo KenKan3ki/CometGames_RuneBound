@@ -18,6 +18,7 @@
         "fly": "animation.mcrpg.rune_airship.fly"
       },
       "scripts": {
+        "scale": "query.is_in_ui ? 0.28 : 1.0",
         "initialize": [
           "variable.awake = 0.0;",
           "variable.ride = 0.0;",

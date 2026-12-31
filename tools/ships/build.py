@@ -12,9 +12,9 @@ def load(p): return json.loads(p.read_text(encoding="utf-8"))
 
 # speed: a ridden flyer counts differently (Happy Ghast 0.016, Sky Manta 0.036 = about 8 blocks a second). The plane had the manta's .036 in test build 5 and flew on John's PS5; he asked for faster. Seats are in blocks, +z is the front, the pilot comes first.
 KIND = {
-    "rune_plane": dict(title="Rune Plane", speed=.06, up=.4, box=(1.8, 1.4), strafe=.7, back=.5, cam=9, seats=[(0, .31, -.5)],
+    "rune_plane": dict(title="Rune Plane", ui=.4, speed=.06, up=.4, box=(1.8, 1.4), strafe=.7, back=.5, cam=9, seats=[(0, .31, -.5)],
         pattern=["WWW", "ICI", "PPP"], key={"W": "minecraft:white_wool", "I": "minecraft:iron_ingot", "C": "mcrpg:mana_crystal"}),
-    "rune_airship": dict(title="Rune Airship", chest=27, speed=.026, up=.3, box=(3.4, 2.6), strafe=.6, back=.6, cam=15, seats=[(0, 1.16, -2.15), (.47, .87, .62), (-.47, .87, .62), (-.47, .87, 1.5)],
+    "rune_airship": dict(title="Rune Airship", ui=.28, chest=15, speed=.026, up=.3, box=(3.4, 2.6), strafe=.6, back=.6, cam=15, seats=[(0, 1.16, -2.15), (.47, .87, .62), (-.47, .87, .62), (-.47, .87, 1.5)],
         pattern=["WWW", "CHC", "PPP"], key={"W": "minecraft:white_wool", "C": "mcrpg:mana_crystal", "H": "minecraft:chest"}),
     "rune_sling": dict(title="Rune Sling", box=(2.2, 1.6), cam=8, seats=[(0, .28, -1.44)],
         pattern=["LIL", "SCS", "PPP"], key={"L": "minecraft:leather", "I": "minecraft:iron_ingot", "S": "minecraft:cobblestone", "C": "mcrpg:mana_crystal"}),
@@ -44,14 +44,17 @@ def entity(name, k):
             "minecraft:free_camera_controlled": {"strafe_speed_modifier": k["strafe"], "backwards_movement_modifier": k["back"]},
             "minecraft:behavior.player_ride_tamed": {"priority": 0}, "minecraft:body_rotation_always_follows_head": {}, "minecraft:interact": {"interactions": [pack_up]}},
         "events": {"mcrpg:pack_up": {"add": {"component_groups": ["mcrpg:packed"]}}, "mcrpg:dry": {"remove": {"component_groups": ["mcrpg:fuelled"]}, "add": {"component_groups": ["mcrpg:dry"]}}, "mcrpg:fuelled": {"remove": {"component_groups": ["mcrpg:dry"]}, "add": {"component_groups": ["mcrpg:fuelled"]}}}}}
-    if k.get("chest"):   # as on Mojang's chest boat: crouch and use it, or open your bag while you're aboard. Packing it up takes the same press, so engine/ships.js decides which it is
-        m = e["minecraft:entity"]; m["components"]["minecraft:inventory"] = {"inventory_size": k["chest"], "container_type": "chest_boat", "can_be_siphoned_from": True}
-        del m["components"]["minecraft:interact"], m["component_groups"]["mcrpg:packed"], m["events"]["mcrpg:pack_up"]
+    if k.get("ui"):   # a crystal slot, and a chest on the airship: the horse's screen, as on Mojang's camel and donkey. Crouch and use it, or open your bag while you're aboard. Packing it up takes the same press, so engine/ships.js decides which it is
+        m = e["minecraft:entity"]; c = m["components"]; crystals = [f"mcrpg:refined_amethyst{x}" for x in ("", "_used", "_empty")]
+        c["minecraft:equippable"] = {"slots": [{"slot": 0, "item": crystals[0], "accepted_items": crystals}]}
+        c["minecraft:inventory"] = {"container_type": "horse", **({"inventory_size": k["chest"] + 1} if k.get("chest") else {})}
+        if k.get("chest"): c["minecraft:is_chested"] = {}
+        del c["minecraft:interact"], m["component_groups"]["mcrpg:packed"], m["events"]["mcrpg:pack_up"]
     return e
 FLIES = ["movement", "flying_speed", "jump.static", "pushable_by_entity", "behavior.float", "is_tamed", "movement.fly", "can_fly", "navigation.fly", "free_camera_controlled", "vertical_movement_action", "behavior.player_ride_tamed", "body_rotation_always_follows_head"]
 def sling_entity(name, k):
     """The same body as the ships without anything that flies or steers: it stands on the ground, and engine/sling.js turns it. mcrpg:throw: 0 ready, 1 somebody is about to be thrown, 2 thrown, the arm goes back."""
-    e = entity(name, {**k, "speed": 0, "strafe": 0, "back": 0, "up": 0}); m = e["minecraft:entity"]; c = m["components"]
+    e = entity(name, {**k, "ui": None, "speed": 0, "strafe": 0, "back": 0, "up": 0}); m = e["minecraft:entity"]; c = m["components"]
     m["description"]["properties"] = {"mcrpg:throw": {"type": "int", "range": [0, 2], "default": 0, "client_sync": True}}
     for x in FLIES: del c[f"minecraft:{x}"]
     for x in ("dry", "fuelled"): del m["component_groups"][f"mcrpg:{x}"], m["events"][f"mcrpg:{x}"]
@@ -130,7 +133,8 @@ def client(name):
     plane = name == "rune_plane"; own = PLANE if plane else AIRSHIP
     return {"format_version": "1.10.0", "minecraft:client_entity": {"description": {"identifier": f"mcrpg:{name}", "materials": {"default": "entity_emissive_alpha"},
         "textures": {t: f"textures/entity/{name}_{t}" for t in GLOWS}, "geometry": {"default": f"geometry.mcrpg.{name}"}, "animations": {"fly": f"animation.mcrpg.{name}.fly", **({c: f"animation.mcrpg.{name}.{c}" for c in LEGS} if plane else {})},
-        "scripts": {"initialize": [f"variable.{v} = 0.0;" for v in ("awake", "ride", "go", "bank", "tilt", "beat", "air", *own["vars"])], "pre_animation": [
+        # small in the slot's own screen, which draws the ship as it draws a horse
+        "scripts": {"scale": f"query.is_in_ui ? {KIND[name]['ui']} : 1.0", "initialize": [f"variable.{v} = 0.0;" for v in ("awake", "ride", "go", "bank", "tilt", "beat", "air", *own["vars"])], "pre_animation": [
             f"variable.awake = math.clamp(variable.awake + ((query.has_rider && {f'{FUEL} > 0.0' if plane else f'({FUEL} > 0.0 || {HEIGHT} > 0.0)'}) ? 1.0 : -1.0) * query.delta_time, 0.0, 1.7);",
             "variable.ride = math.clamp((variable.awake - 0.5) / 1.2, 0.0, 1.0); variable.ride = variable.ride * variable.ride * (3.0 - 2.0 * variable.ride);",
             "variable.go = variable.go + (math.min(1.0, query.modified_move_speed) * variable.ride - variable.go) * math.min(1.0, query.delta_time * 2.0);",

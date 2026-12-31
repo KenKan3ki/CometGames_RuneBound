@@ -1,8 +1,8 @@
 // 0.73.0 checks: the rune ships burn Refined Amethyst, a dry one floats down with everybody in it, and the airship's chest. All of it through the game loop, as in the game.
-// The chest itself is Minecraft's (container_type chest_boat) and can only be tried there. Run: sh run_node.sh t_ship_fuel.mjs
+// The screen itself is Minecraft's (container_type horse) and can only be tried there. Run: sh run_node.sh t_ship_fuel.mjs
 import { ItemStack, addPlayer, newWorld, problems, run, system, world } from "./strict.mjs";
 await import("./s/main.js");
-const { FULL, USED, EMPTY, fuelOf } = await import("./s/engine/fuel.js"), { atChest } = await import("./s/engine/ships.js"), { forget } = await import("./s/engine/state.js");
+const { FULL, USED, EMPTY, fuelIn, fuelOf } = await import("./s/engine/fuel.js"), { atSlot } = await import("./s/engine/ships.js"), { forget } = await import("./s/engine/state.js");
 let fails = 0; const ok = (c, m) => { console.log(c ? "ok  " : "FAIL", m); if (!c) fails++; };
 globalThis.__durable = { [USED]: 1000, [EMPTY]: 1000 };
 const T0 = 1.8e12; Date.now = () => T0 + system.currentTick * 50;
@@ -13,9 +13,9 @@ function scene(type, y, ...items) {
   w = newWorld({ wall: 1e6 }); w.dim.heightRange = { min: -64, max: 320 }; went = 0;
   crew = items.map((bag, i) => { forget(`p${i}`); const p = addPlayer(`p${i}`); p.dp["mcrpg:started"] = true; bag.forEach((it, k) => { p.inv[k] = it && new ItemStack(...it); }); return p; });
   w.players = [...crew]; const mob = w.dim.spawnEntity(type, { x: 0, y, z: 0 }); ship = mob; mob.families = ["rune_ship"];
-  const slots = Array(27).fill(undefined);
+  const slots = Array(type === AIRSHIP ? 16 : 5).fill(undefined);
   Object.assign(mob, { props: { "mcrpg:height": 0, "mcrpg:fuel": 2, "mcrpg:chest": 0 }, events: [], v: 0, aboard: [...crew], isOnGround: false, box: slots,
-    getComponent: (n) => (n === "minecraft:rideable" ? { getRiders: () => mob.aboard } : n === "minecraft:inventory" ? { container: { size: 27, get emptySlotsCount() { return slots.filter((x) => !x).length; } } } : undefined),
+    getComponent: (n) => (n === "minecraft:rideable" ? { getRiders: () => mob.aboard } : n === "minecraft:inventory" ? { container: { size: slots.length, getItem: (i) => slots[i]?.clone(), setItem: (i, x) => { slots[i] = x?.clone(); } } } : undefined),
     triggerEvent: (id) => mob.events.push(id), applyImpulse: (v) => { mob.v += v.y; } });
   for (const p of crew) { const get = p.getComponent.bind(p); p.getComponent = (n) => (n === "minecraft:riding" ? (mob.aboard.includes(p) ? { entityRidingOn: mob } : undefined) : get(n)); }
   world.getDimension = (d) => { if (d !== "overworld") throw new Error("unloaded"); return w.dim; };
@@ -28,7 +28,8 @@ const fly = (ticks, go = { x: 0, y: 0 }) => run(ticks, () => {
   ship.location = { x: l.x + (can ? go.x : 0), y, z: l.z }; ship.isOnGround = y === floor && floor === FLOOR;
   for (const p of ship.aboard) { p.location = { ...ship.location }; p.isOnGround = false; }
 });
-const fuel = () => ship.props["mcrpg:fuel"], bag = (p) => Math.round(fuelOf(p, 0));
+const fuel = () => ship.props["mcrpg:fuel"], bag = (p) => Math.round(fuelOf(p, 0)), slot = () => Math.round(fuelIn(ship.box[0]));
+const crystals = () => [ship.box[0], ...crew.flatMap((p) => p.inv)].reduce((n, x) => n + (/refined_amethyst/.test(x?.typeId) ? x.amount : 0), 0);
 
 // ---- how far a crystal goes
 for (const [type, speed, minutes, blocks] of [[PLANE, 13 / 20, 5, 3900], [AIRSHIP, 5.8 / 20, 10, 3480]]) {
@@ -42,7 +43,7 @@ for (const [type, speed, minutes, blocks] of [[PLANE, 13 / 20, 5, 3900], [AIRSHI
 }
 // ---- on the ground, and nobody aboard
 scene(PLANE, FLOOR, [[FULL, 1]]); await fly(1200); ok(bag(crew[0]) === 100 && fuel() === 2, "sitting in it on the ground costs nothing");
-await fly(200, { x: 0.3, y: 0 }); ok(bag(crew[0]) < 100, "running along the ground does");
+await fly(200, { x: 0.3, y: 0 }); ok(slot() > 0 && slot() < 100 && bag(crew[0]) === 0, "running along the ground does: the crystal went from the bag into the slot");
 scene(PLANE, 90, [[FULL, 1]]); ship.aboard = []; await fly(300); ok(bag(crew[0]) === 100 && ship.location.y < 90, "an empty one comes down and burns nothing");
 scene(PLANE, FLOOR, []); await fly(45, { x: 0, y: 0.4 }); ok(dry() && fuel() === 0 && ship.location.y < FLOOR + 14, "without a crystal it doesn't get off the ground, or only just");
 // ---- waking up again
@@ -50,30 +51,39 @@ crew[0].inv[3] = new ItemStack(FULL, 1); await fly(45); ok(!dry() && fuel() === 
 scene(AIRSHIP, 80, [[FULL, 1]]); await fly(20 * 640); const n = ship.events.length; await fly(20 * 120); ok(dry() && ship.events.length === n, `a drop that came back by itself doesn't make it hop (${ship.events.join(", ")})`);
 await fly(20 * 240); ok(!dry(), "with a tenth of a crystal it flies again");
 // ---- who pays
-scene(AIRSHIP, 100, [[FULL, 1]], [[FULL, 2]]); await fly(20 * 60, { x: 0.29, y: 0 }); ok(bag(crew[0]) < 95 && bag(crew[1]) === 200, "the pilot's crystals go first");
-scene(AIRSHIP, 100, [], [[FULL, 2]]); await fly(20 * 60, { x: 0.29, y: 0 }); ok(!dry() && bag(crew[1]) < 195, "then a friend's, before everybody has to come down");
+scene(AIRSHIP, 100, [[FULL, 1]], [[FULL, 2]]); await fly(20 * 60, { x: 0.29, y: 0 }); ok(slot() < 95 && bag(crew[0]) === 0 && bag(crew[1]) === 200, "the pilot's crystals go first");
+scene(AIRSHIP, 100, [], [[FULL, 2]]); await fly(20 * 60, { x: 0.29, y: 0 }); ok(!dry() && bag(crew[1]) === 100 && slot() < 95, "then a friend's, before everybody has to come down");
 scene(AIRSHIP, 100, []); crew[0].getGameMode = () => "Creative"; await fly(20 * 60, { x: 0.29, y: 0 }); ok(!dry() && fuel() === 2, "in creative it needs none");
+// ---- the slot
+scene(PLANE, 100, [[FULL, 1]]); ship.box[0] = new ItemStack(FULL, 1); await fly(20 * 200, { x: 0.6, y: 0 }); ok(slot() < 50 && bag(crew[0]) === 100, `what's in the slot goes first (${slot()}%, the one in the bag is whole)`);
+await fly(20 * 150, { x: 0.6, y: 0 }); ok(!dry() && slot() > 60 && crystals() === 2 && bag(crew[0]) < 10, `then the next one goes in by itself, and the empty one is in the bag (slot ${slot()}%)`);
+await fly(20 * 400, { x: 0.6, y: 0 }); ok(ship.events.includes("mcrpg:dry") && crystals() === 2, "until both are empty, and none is gone");
+scene(PLANE, FLOOR, [[FULL, 2]]); ship.box[0] = undefined; await fly(400); ok(!ship.box[0] && bag(crew[0]) === 200 && !dry(), "sitting on the ground you can take it out, and it stays out");
+scene(AIRSHIP, FLOOR, []); ship.box[0] = new ItemStack(FULL, 5); await fly(45); ok(ship.box[0].amount === 1 && bag(crew[0]) === 400, "a whole stack in the slot: one stays, the rest is in the pilot's bag");
+scene(PLANE, FLOOR, []); ship.box[0] = new ItemStack(EMPTY, 1); { const { write } = await import("./s/engine/charges.js"), { FUEL } = await import("./s/engine/fuel.js"); write(ship.box[0], FUEL, 0); } ship.aboard = []; await run(20 * 60 * 20); const half = slot(); await run(20 * 60 * 21); ok(Math.abs(half - 50) < 3 && ship.box[0].typeId === FULL, `an empty one fills in the slot too, 40 minutes with nobody near (${half}% after 20)`);
 // ---- over the void
 scene(AIRSHIP, 20, []); w.floor = -999; w.dim.heightRange = { min: 0, max: 256 }; w.dim.getBlockFromRay = () => undefined; await fly(1200); ok(ship.location.y > 0 && ship.location.y < 5, `over the void it stops above the bottom, and nobody and no chest is lost (y ${ship.location.y.toFixed(1)})`);
 
 // ---- the chest
 const press = async (p, item) => { const ev = { player: p, target: ship, itemStack: item, cancel: false }; world.__emit("before_playerInteractWithEntity", ev); await run(2); await run(2); return ev.cancel; };
 /** Somebody beside the ship who looks at a place on it: blocks to the left, up and forward from its middle. */
-function beside(yaw, from, [l, u, f]) {
-  scene(AIRSHIP, FLOOR, []); ship.aboard = []; ship.isOnGround = true; ship.rot = { x: 0, y: yaw }; const r = yaw * Math.PI / 180, put = (a, b, c) => ({ x: a * Math.cos(r) - c * Math.sin(r), y: FLOOR + b, z: a * Math.sin(r) + c * Math.cos(r) });
+function beside(yaw, from, [l, u, f], type = AIRSHIP) {
+  scene(type, FLOOR, []); ship.aboard = []; ship.isOnGround = true; ship.rot = { x: 0, y: yaw }; const r = yaw * Math.PI / 180, put = (a, b, c) => ({ x: a * Math.cos(r) - c * Math.sin(r), y: FLOOR + b, z: a * Math.sin(r) + c * Math.cos(r) });
   const p = crew[0], at = put(l, u, f); p.isSneaking = true; p.location = put(...from); const h = p.getHeadLocation(), d = { x: at.x - h.x, y: at.y - h.y, z: at.z - h.z }, len = Math.hypot(d.x, d.y, d.z); p.look = { x: d.x / len, y: d.y / len, z: d.z / len }; return p;
 }
 const CHEST = [0.44, 1.4, 1.6], STERN = [0, 1, -2.6], packed = (p) => p.inv.some((x) => x?.typeId === AIRSHIP);
-ok([0, 90, 200, -45].every((yaw) => [[3, 0, 1.6], [-3, 0, 1.6], [3, 0, 0], [0.4, 0, 5]].every((from) => atChest(beside(yaw, from, CHEST), ship))), "looking at the chest counts from every side, whichever way the ship stands");
-ok([0, 90, 200, -45].every((yaw) => !atChest(beside(yaw, [3, 0, -2.6], STERN), ship) && !atChest(beside(yaw, [-3, 0, 0], [-1.5, 0.5, 0.2]), ship) && !atChest(beside(yaw, [3, 0, 1.6], [6, 1, 1.6]), ship)), "the stern, the other side's hull and looking away don't");
+ok([0, 90, 200, -45].every((yaw) => [[3, 0, 1.6], [-3, 0, 1.6], [3, 0, 0], [0.4, 0, 5]].every((from) => atSlot(beside(yaw, from, CHEST), ship))), "looking at the chest counts from every side, whichever way the ship stands");
+ok([0, 90, 200, -45].every((yaw) => !atSlot(beside(yaw, [3, 0, -2.6], STERN), ship) && !atSlot(beside(yaw, [-3, 0, 0], [-1.5, 0.5, 0.2]), ship) && !atSlot(beside(yaw, [3, 0, 1.6], [6, 1, 1.6]), ship)), "the stern, the other side's hull and looking away don't");
 { const p = beside(90, [3, 0, 1.6], CHEST); ok(!(await press(p)) && ship.isValid && ship.props["mcrpg:chest"] === 1, "crouch and use the chest: the game opens it, the lid goes up"); await run(60); ok(ship.props["mcrpg:chest"] === 1, "it stays up while you stand still");
   p.rot = { x: 3, y: 20 }; await run(3); ok(ship.props["mcrpg:chest"] === 0, "and falls when you turn or walk away"); }
 { const p = beside(0, [3, 0, -2.6], STERN); p.isSneaking = false; ok(!(await press(p)) && ship.isValid && !ship.props["mcrpg:chest"], "without crouching you get on: nothing of ours happens"); }
 { const p = beside(0, [3, 0, -2.6], STERN); ship.box[5] = new ItemStack("minecraft:diamond", 3); ok(!(await press(p)) && ship.isValid && !packed(p) && ship.props["mcrpg:chest"] === 1, "with something in the chest it's never packed up: the chest opens instead"); }
 { const p = beside(0, [3, 0, -2.6], STERN); ok(!(await press(p, new ItemStack("minecraft:stick", 1))) && ship.isValid, "nor with something in your hand"); }
+{ const p = beside(0, [3, 0, -2.6], STERN); ship.box[0] = new ItemStack(FULL, 1); await press(p); ok(!ship.isValid && packed(p) && bag(p) === 100, "a crystal in the slot comes back to you with the ship"); }
+for (const yaw of [0, 130]) { const p = beside(yaw, [2.5, 0, -1], [0, 1.1, -1.1], PLANE); ok(!(await press(p)) && ship.isValid, "the plane: crouch and use its crystal, and the game opens the slot"); const q = beside(yaw, [1, 0, 4], [0, 0.6, 1.4], PLANE); ok((await press(q)) && !ship.isValid && q.inv.some((x) => x?.typeId === PLANE), "its nose: packed up"); }
 { const p = beside(0, [3, 0, -2.6], STERN); ship.aboard = [addPlayer("bob")]; ok(!(await press(p)) && ship.isValid, "nor under somebody"); }
 { const p = beside(0, [3, 0, -2.6], STERN); const c = await press(p); ok(c && !ship.isValid && packed(p), "empty hand, empty chest, the hull: packed up, and it's in your bag"); }
-{ const p = beside(0, [3, 0, -2.6], STERN); const ev = { player: p, target: ship, cancel: false }; world.__emit("before_playerInteractWithEntity", ev); const put = ship.box; const was = ship.getComponent; ship.getComponent = (n) => { if (n === "minecraft:inventory" && ev.cancel) put[0] = new ItemStack("minecraft:diamond", 1); return was(n); }; await run(4); ok(ship.isValid && put[0] && !packed(p), "somebody puts a diamond in at that very moment: it stays"); }
+{ const p = beside(0, [3, 0, -2.6], STERN); const ev = { player: p, target: ship, cancel: false }; world.__emit("before_playerInteractWithEntity", ev); const put = ship.box; const was = ship.getComponent; ship.getComponent = (n) => { if (n === "minecraft:inventory" && ev.cancel) put[3] = new ItemStack("minecraft:diamond", 1); return was(n); }; await run(4); ok(ship.isValid && put[3] && !packed(p), "somebody puts a diamond in at that very moment: it stays"); }
 { scene(AIRSHIP, FLOOR, []); ship.props["mcrpg:chest"] = 1; await run(25); ok(ship.props["mcrpg:chest"] === 0, "a lid left up when the world closed is shut again"); }
 const PROBS = [...problems()].filter((x) => !/loot|crystal/i.test(x)); ok(!PROBS.length, `nothing Minecraft would refuse ${PROBS.slice(0, 4).join(" | ")}`);
 console.log(fails ? `${fails} FAILED` : "all passed"); process.exit(fails ? 1 : 0);

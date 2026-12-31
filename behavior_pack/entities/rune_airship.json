@@ -175,11 +175,24 @@
         "priority": 0
       },
       "minecraft:body_rotation_always_follows_head": {},
+      "minecraft:equippable": {
+        "slots": [
+          {
+            "slot": 0,
+            "item": "mcrpg:refined_amethyst",
+            "accepted_items": [
+              "mcrpg:refined_amethyst",
+              "mcrpg:refined_amethyst_used",
+              "mcrpg:refined_amethyst_empty"
+            ]
+          }
+        ]
+      },
       "minecraft:inventory": {
-        "inventory_size": 27,
-        "container_type": "chest_boat",
-        "can_be_siphoned_from": true
-      }
+        "container_type": "horse",
+        "inventory_size": 16
+      },
+      "minecraft:is_chested": {}
     },
     "events": {
       "mcrpg:dry": {

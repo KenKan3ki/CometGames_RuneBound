@@ -1,14 +1,15 @@
 // The Rune Plane and the Rune Airship. The game flies them (entities/rune_plane.json, rune_airship.json, made by tools/ships/build.py); this looks after
 //   who is aboard   a hint, and slow falling until you land when you get off in the air. The ships have no gravity, as the Sky Manta and the Happy Ghast
 //                   don't, so an empty one is brought down here
-//   the fuel        Refined Amethyst from the bags of the people aboard (fuel.js), while it flies. Without it the ship floats down, with everybody in it
-//   the chest       the airship's. The game opens it, as a chest boat's; here is its lid, and packing the airship up, which takes the same press
+//   the fuel        Refined Amethyst in the ship's own slot (fuel.js), while it flies. Empty, the next one comes out of the bags of the people aboard.
+//                   Without any the ship floats down, with everybody in it
+//   the slot        and the airship's chest. The game opens them, as a horse's; here is the chest's lid, and packing up, which takes the same press
 import { system, world } from "@minecraft/server";
 import { slow, soft } from "./beasts.js";
-import { giveItem, inventoryOf } from "./book.js";
+import { giveItem } from "./book.js";
 import * as FX from "./fx.js";
 import { goOut, wake } from "./fx_rune.js";
-import { fuelOf, burn } from "./fuel.js";
+import { burnSlot, fuelIn, fuelOf, give, takeCrystal, tendSlot } from "./fuel.js";
 import { notify } from "./notify.js";
 import { isPlayer } from "./player.js";
 import { refuse } from "./refuse.js";
@@ -22,6 +23,7 @@ export const BURNS = { [PLANE]: 2.25, [AIRSHIP]: 1.25 }, SIP = 6;
 const LAST = 10;     // sips left when the light starts to flicker: the last minute
 const ENOUGH = 10;   // a dry one wakes with this much fuel, not with the first drop that comes back: it would hop
 const HEIGHT = "mcrpg:height", NEAR = 4;   // 0 on the ground, 1 less than NEAR blocks above it, 2 higher
+const SLOT = 0, boxOf = (ship) => ship.getComponent("minecraft:inventory").container;   // its first place is the crystal's (minecraft:equippable), the rest is the airship's chest
 const FUEL = "mcrpg:fuel", LID = "mcrpg:chest";   // 0 dry, 1 the last minute, 2 enough; 1 while the lid is up
 const VOID = 5;      // blocks above the bottom of the world: nothing sinks further, or the airship's chest would be lost with it
 const aboard = new Map();   // player id -> the kind of ship
@@ -39,14 +41,14 @@ export function tickShips(player) {
     const left = aboard.get(player.id);
     if (!aboard.delete(player.id)) return;
     soft(player);
-    notify(player, left === AIRSHIP ? "§bCrouch and use it to open the chest. §7With the chest and your hand empty, aim at the hull to pack it up." : "§7Crouch and use it with an empty hand to pack it up.");
+    notify(player, left === AIRSHIP ? "§bCrouch and use it to open its slot and chest. §7With the chest and your hand empty, aim at the hull to pack it up." : "§bCrouch and use its crystal to open the slot. §7Use the hull with an empty hand to pack it up.");
     return;
   }
   slow(player);   // so the second before we see that you got off is soft too
   if (aboard.has(player.id)) return;
   aboard.set(player.id, ship.typeId);
   if (seatsOf(ship)[0]?.id !== player.id) return;
-  notify(player, "§bLook where you want to fly. §7Jump takes you up. It burns Refined Amethyst from your bag.");
+  notify(player, "§bLook where you want to fly. §7Jump takes you up. It burns Refined Amethyst from its slot, then from your bag.");
   if (ship.getProperty(FUEL) === 0) refuse(player);
 }
 
@@ -63,16 +65,32 @@ export function findShips() {
   } catch { /* unloaded, or packed up */ }
 }
 
-/** A second of fuel. The pilot's crystals go first, then the others'. In creative it's free. */
+/** The next sip: from the slot, or the next crystal goes in, out of the pilot's bag first. The old one goes back there and fills again. */
+function sipFrom(box, crew, sip) {
+  if (burnSlot(box, SLOT, sip)) return true;
+  for (const least of [ENOUGH, sip]) for (const p of crew) {   // the nearly empty ones last
+    const next = takeCrystal(p, least), old = box.getItem(SLOT);
+    if (!next) continue;
+    box.setItem(SLOT, next); if (old) give(p, old);
+    FX.sound(p.dimension, "chime.amethyst_block", p.location, { pitch: 1.2 });
+    return burnSlot(box, SLOT, sip);
+  }
+  return false;
+}
+/** A second of fuel. In creative it's free. */
 function feed(ship) {
+  const box = boxOf(ship); tendSlot(box, SLOT);
   const crew = seatsOf(ship).filter(isPlayer), was = ship.getProperty(FUEL), sip = BURNS[ship.typeId];
   const trip = trips.get(ship.id) ?? { paid: 0, at: ship.location }, flies = ship.getProperty(HEIGHT) > 0 || V.dist(trip.at, ship.location) > 0.5;
   trips.set(ship.id, { paid: trip.paid, at: ship.location });
   if (!crew.length) return;
-  const free = crew.some(creative), left = () => (free ? Infinity : crew.reduce((n, p) => n + fuelOf(p, sip), 0));
+  const pile = box.getItem(SLOT);   // the slot holds one: any more go to the pilot's bag
+  if (pile?.amount > 1) { const more = pile.clone(); more.amount--; pile.amount = 1; box.setItem(SLOT, pile); give(crew[0], more); }
+  const inSlot = () => { const c = fuelIn(box.getItem(SLOT)); return c < sip ? 0 : c; };
+  const free = crew.some(creative), left = () => (free ? Infinity : crew.reduce((n, p) => n + fuelOf(p, sip), inSlot()));
   let paid = trip.paid, has = was === 0 ? left() >= ENOUGH : paid > 0 || left() >= sip;
   if (has && was && flies && !free) {
-    if (paid <= 0) { has = crew.some((p) => burn(p, sip)); paid = has ? SIP : 0; }
+    if (paid <= 0) { has = sipFrom(box, crew, sip); paid = has ? SIP : 0; }
     paid -= 1;
   }
   trips.get(ship.id).paid = Math.max(0, paid);
@@ -106,37 +124,41 @@ export function tickFleet() {
   }
 }
 
-// ---- the airship's chest
-/** The chest on the deck in blocks: to the left, up and forward from the middle of the ship (tools/ships/model.py), with room to miss it a little. */
-const BOX = { low: [0.06, 1, 1.25], high: [0.81, 1.68, 1.94], room: 0.4 };
-/** Does this player look at the chest? A line from the eyes against the box, turned with the ship. */
-export function atChest(player, ship) {
+// ---- the slot, the chest, and packing up
+/** The crystal and the airship's chest in blocks: to the left, up and forward from the middle of the ship (tools/ships/model.py), with ROOM to miss them a little. */
+const ROOM = 0.2, OPENS = { [PLANE]: [[[-0.25, 0.56, -1.38], [0.25, 1.56, -0.87]]], [AIRSHIP]: [[[0.06, 1, 1.25], [0.81, 1.68, 1.94]], [[-0.44, 0.97, -0.69], [0.44, 1.88, 0.19]]] };
+/** Does this player look at one of them? A line from the eyes against the boxes, turned with the ship. */
+export function atSlot(player, ship) {
   const yaw = ship.getRotation().y * Math.PI / 180, turned = ({ x, y, z }) => [x * Math.cos(yaw) + z * Math.sin(yaw), y, z * Math.cos(yaw) - x * Math.sin(yaw)];
-  const from = turned(V.sub(player.getHeadLocation(), ship.location)), dir = turned(player.getViewDirection()); let near = 0, far = 8;
-  for (let i = 0; i < 3; i++) {
-    const a = (BOX.low[i] - BOX.room - from[i]) / (dir[i] || 1e-9), b = (BOX.high[i] + BOX.room - from[i]) / (dir[i] || 1e-9);
-    near = Math.max(near, Math.min(a, b)); far = Math.min(far, Math.max(a, b));
-  }
-  return near <= far;
+  const from = turned(V.sub(player.getHeadLocation(), ship.location)), dir = turned(player.getViewDirection());
+  return OPENS[ship.typeId].some(([low, high]) => {
+    let near = 0, far = 8;
+    for (let i = 0; i < 3; i++) {
+      const a = (low[i] - ROOM - from[i]) / (dir[i] || 1e-9), b = (high[i] + ROOM - from[i]) / (dir[i] || 1e-9);
+      near = Math.max(near, Math.min(a, b)); far = Math.min(far, Math.max(a, b));
+    }
+    return near <= far;
+  });
 }
-const chestOf = (ship) => ship.getComponent("minecraft:inventory").container;
-const clear = (ship) => { const c = chestOf(ship); return c.emptySlotsCount === c.size && !seatsOf(ship).length; };
+/** Nobody aboard and nothing in the chest. The crystal doesn't count: it comes back to you. */
+const clear = (ship) => { const box = boxOf(ship); for (let i = 1; i < box.size; i++) if (box.getItem(i)) return false; return !seatsOf(ship).length; };
 
-/** world.beforeEvents.playerInteractWithEntity. Crouching at an airship: the game opens its chest. Only with an empty hand, away from the chest, and with nothing in it is the airship packed up, so nothing can be lost. */
-export function onAirship(ev) {
+/** world.beforeEvents.playerInteractWithEntity. Crouching at a ship: the game opens its slot and chest. Only with an empty hand, away from the crystal and the chest, and with nothing in the chest is it packed up instead, so nothing can be lost. */
+export function onShip(ev) {
   const { player, target: ship } = ev;
-  if (ship?.typeId !== AIRSHIP || !player.isSneaking) return false;
+  if (!SHIPS.has(ship?.typeId) || !player.isSneaking) return false;
   const s = st(player), again = system.currentTick - (s.sentAwayAt ?? -99) <= 8;   // holding the button repeats it
   s.sentAwayAt = system.currentTick;   // this press doesn't cast (send_away.js)
-  let pack = false; try { pack = !ev.itemStack && clear(ship) && !atChest(player, ship); } catch { /* unloaded */ }
+  let pack = false; try { pack = !ev.itemStack && clear(ship) && !atSlot(player, ship); } catch { /* unloaded */ }
   if (pack) ev.cancel = true;
-  if (!again) system.run(() => { try { (pack ? packUp : lift)(player, ship); } catch { /* left, or unloaded */ } });
+  if (!again && (pack || ship.typeId === AIRSHIP)) system.run(() => { try { (pack ? packUp : lift)(player, ship); } catch { /* left, or unloaded */ } });
   return true;
 }
 function packUp(player, ship) {
   if (!ship.isValid || !player.isValid || !clear(ship)) return;   // somebody was quicker
+  const crystal = boxOf(ship).getItem(SLOT), kind = ship.typeId.split(":")[1];
   FX.sound(ship.dimension, "random.pop", ship.location, { pitch: 0.8 });
-  giveItem(player, "rune_airship"); ship.remove();
+  ship.remove(); giveItem(player, kind); if (crystal) give(player, crystal);
 }
 function lift(player, ship) {
   if (!lids.has(ship.id)) FX.sound(ship.dimension, "random.chestopen", ship.location, { volume: 0.5 });

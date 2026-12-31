@@ -22,6 +22,7 @@
         "shuffle": "animation.mcrpg.rune_plane.shuffle"
       },
       "scripts": {
+        "scale": "query.is_in_ui ? 0.4 : 1.0",
         "initialize": [
           "variable.awake = 0.0;",
           "variable.ride = 0.0;",
