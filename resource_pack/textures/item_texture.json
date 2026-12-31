@@ -2389,6 +2389,12 @@
     },
     "mcrpg_star_compass_15": {
       "textures": "textures/items/mcrpg_star_compass_15"
+    },
+    "mcrpg_rune_plane": {
+      "textures": "textures/items/mcrpg_rune_plane"
+    },
+    "mcrpg_rune_airship": {
+      "textures": "textures/items/mcrpg_rune_airship"
     }
   }
 }

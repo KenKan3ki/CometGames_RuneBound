@@ -130,10 +130,10 @@ function breathe(e, s) {
 }
 
 // ---- Sky Manta ----
-const slow = (p) => { try { p.addEffect("slow_falling", 60, { showParticles: false }); return true; } catch { return false; } };
+export const slow = (p) => { try { p.addEffect("slow_falling", 60, { showParticles: false }); return true; } catch { return false; } };
 const floating = new Set();
 /** Slow falling until you land, from any height. (A fixed time ran out on a long way down: John fell to his death, 0.65.1.) */
-function soft(p) {
+export function soft(p) {
   if (!p?.isValid || floating.has(p.id) || !slow(p)) return;
   const { id } = p; floating.add(id);
   const run = system.runInterval(() => {

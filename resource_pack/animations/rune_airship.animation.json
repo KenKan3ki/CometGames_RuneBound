@@ -1,0 +1,122 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.mcrpg.rune_airship.fly": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "position": [
+            0,
+            "math.sin(query.life_time * 45 + 0) * 0.5 * variable.ride",
+            0
+          ]
+        },
+        "hull": {
+          "rotation": [
+            "variable.tilt * 0.2",
+            0,
+            "variable.bank * 0.15"
+          ]
+        },
+        "sky": {
+          "rotation": [
+            "variable.tilt * 0.2 - 1.2 * variable.go + 0.5 * math.sin(query.life_time * 38 + 0)",
+            0,
+            "variable.bank * 0.22 + 0.6 * math.sin(query.life_time * 31 + 50)"
+          ]
+        },
+        "core": {
+          "position": [
+            0,
+            "(1.6 + 0.7 * math.sin(query.life_time * 80 + 0)) * variable.ride",
+            0
+          ]
+        },
+        "helm": {
+          "rotation": [
+            0,
+            0,
+            "variable.bank * 9.0"
+          ]
+        },
+        "wheel": {
+          "rotation": [
+            0,
+            0,
+            "variable.spin * 1.0"
+          ]
+        },
+        "rudder": {
+          "rotation": [
+            0,
+            "variable.bank * -1.8",
+            0
+          ]
+        },
+        "lamp_f": {
+          "rotation": [
+            "math.sin(query.life_time * 75 + 0) * 4.0 - 8.0 * variable.go",
+            0,
+            "math.sin(query.life_time * 58 + 0) * 5.0"
+          ]
+        },
+        "oar1_l": {
+          "rotation": [
+            "math.cos(variable.row + 0) * -10.0 * variable.go",
+            "math.sin(variable.row + 0) * 13.0 * variable.go",
+            "math.cos(variable.row + 0) * -12.0 * variable.go + 6.0 - 6.0 * variable.ride"
+          ]
+        },
+        "oar1_r": {
+          "rotation": [
+            "math.cos(variable.row + 0) * -10.0 * variable.go",
+            "-(math.sin(variable.row + 0) * 13.0 * variable.go)",
+            "-(math.cos(variable.row + 0) * -12.0 * variable.go + 6.0 - 6.0 * variable.ride)"
+          ]
+        },
+        "oar2_l": {
+          "rotation": [
+            "math.cos(variable.row + -40) * -10.0 * variable.go",
+            "math.sin(variable.row + -40) * 13.0 * variable.go",
+            "math.cos(variable.row + -40) * -12.0 * variable.go + 6.0 - 6.0 * variable.ride"
+          ]
+        },
+        "oar2_r": {
+          "rotation": [
+            "math.cos(variable.row + -40) * -10.0 * variable.go",
+            "-(math.sin(variable.row + -40) * 13.0 * variable.go)",
+            "-(math.cos(variable.row + -40) * -12.0 * variable.go + 6.0 - 6.0 * variable.ride)"
+          ]
+        },
+        "lamp_l": {
+          "rotation": [
+            "math.sin(query.life_time * 75 + 90) * 5.0 - 6.0 * variable.go",
+            0,
+            0
+          ]
+        },
+        "lamp_r": {
+          "rotation": [
+            "math.sin(query.life_time * 75 + 90) * 5.0 - 6.0 * variable.go",
+            0,
+            0
+          ]
+        },
+        "p0": {
+          "rotation": [
+            0,
+            "math.sin(query.life_time * 200 + 0) * (5.0 + 9.0 * variable.go)",
+            0
+          ]
+        },
+        "p1": {
+          "rotation": [
+            0,
+            "math.sin(query.life_time * 200 + -70) * (8.0 + 14.0 * variable.go)",
+            0
+          ]
+        }
+      }
+    }
+  }
+}

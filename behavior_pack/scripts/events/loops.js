@@ -22,6 +22,7 @@ import { fizz } from "../engine/refuse.js";
 import { tickTrinkets } from "../engine/relics.js";
 import { FALL_FROM } from "../engine/seal_hooks.js";
 import { sealsAnswer } from "../engine/seals.js";
+import { tickShips } from "../engine/ships.js";
 import { tickSongs } from "../engine/songs.js";
 import { st } from "../engine/state.js";
 import { minionsOf, tickSummons } from "../engine/summons.js";
@@ -111,6 +112,7 @@ export function everySecond() {
     attempt("compass", () => findCompasses(player));
     attempt("trinkets", () => tickTrinkets(player));   // 0.49.0: charges come back
     if (system.currentTick % 100 < 20) { try { checkExplore(player); } catch { /* ignore */ } }   // every 5 seconds: a new biome or structure
+    attempt("ships", () => tickShips(player));   // 0.71.0: nobody falls to their death off a Rune Plane or a Rune Airship
     tickNear(player);
     tickResource(player, s.seals, classOf(player) === "mage" ? sealProduct(s.seals, "regenMult") : 1);
     sealsAnswer(player, "onTick");

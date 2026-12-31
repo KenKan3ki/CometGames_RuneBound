@@ -1,0 +1,26 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "mcrpg:rune_plane",
+      "menu_category": {
+        "category": "equipment",
+        "group": "mcrpg:itemGroup.name.rune_machines"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "mcrpg_rune_plane"
+        }
+      },
+      "minecraft:display_name": {
+        "value": "Rune Plane"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:entity_placer": {
+        "entity": "mcrpg:rune_plane"
+      }
+    }
+  }
+}

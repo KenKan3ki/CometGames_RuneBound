@@ -22,6 +22,16 @@
           },
           {
             "group_identifier": {
+              "icon": "mcrpg:rune_plane",
+              "name": "mcrpg:itemGroup.name.rune_machines"
+            },
+            "items": [
+              "mcrpg:rune_plane",
+              "mcrpg:rune_airship"
+            ]
+          },
+          {
+            "group_identifier": {
               "icon": "mcrpg:duelist_chestplate",
               "name": "mcrpg:itemGroup.name.class_armor"
             },

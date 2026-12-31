@@ -1,0 +1,233 @@
+{
+  "format_version": "1.26.30",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "mcrpg:rune_plane",
+      "is_spawnable": false,
+      "is_summonable": true
+    },
+    "component_groups": {
+      "mcrpg:parked": {
+        "minecraft:movement": {
+          "value": 0
+        },
+        "minecraft:flying_speed": {
+          "value": 0
+        },
+        "minecraft:physics": {
+          "has_gravity": true
+        },
+        "minecraft:environment_sensor": {
+          "triggers": [
+            {
+              "filters": {
+                "test": "rider_count",
+                "subject": "self",
+                "operator": ">",
+                "value": 0
+              },
+              "event": "mcrpg:take_off",
+              "target": "self"
+            }
+          ]
+        }
+      },
+      "mcrpg:flying": {
+        "minecraft:movement": {
+          "value": 0.06
+        },
+        "minecraft:flying_speed": {
+          "value": 0.06
+        },
+        "minecraft:physics": {
+          "has_gravity": false
+        },
+        "minecraft:environment_sensor": {
+          "triggers": [
+            {
+              "filters": {
+                "test": "rider_count",
+                "subject": "self",
+                "operator": "==",
+                "value": 0
+              },
+              "event": "mcrpg:park",
+              "target": "self"
+            }
+          ]
+        }
+      },
+      "mcrpg:packed": {
+        "minecraft:instant_despawn": {}
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "inanimate",
+          "rune_ship"
+        ]
+      },
+      "minecraft:health": {
+        "value": 40,
+        "max": 40
+      },
+      "minecraft:collision_box": {
+        "width": 1.8,
+        "height": 1.6
+      },
+      "minecraft:movement": {
+        "value": 0
+      },
+      "minecraft:flying_speed": {
+        "value": 0
+      },
+      "minecraft:jump.static": {},
+      "minecraft:physics": {},
+      "minecraft:pushable_by_block": {},
+      "minecraft:persistent": {},
+      "minecraft:fire_immune": {},
+      "minecraft:knockback_resistance": {
+        "value": 1.0
+      },
+      "minecraft:breathable": {
+        "total_supply": 15,
+        "suffocate_time": 0,
+        "breathes_water": true
+      },
+      "minecraft:conditional_bandwidth_optimization": {},
+      "minecraft:loot": {
+        "table": "loot_tables/entities/rune_plane.json"
+      },
+      "minecraft:damage_sensor": {
+        "triggers": [
+          {
+            "cause": "void",
+            "deals_damage": "yes"
+          },
+          {
+            "cause": "all",
+            "deals_damage": "no"
+          }
+        ]
+      },
+      "minecraft:is_tamed": {},
+      "minecraft:movement.fly": {},
+      "minecraft:can_fly": {},
+      "minecraft:navigation.fly": {
+        "can_path_from_air": true,
+        "can_path_over_water": true
+      },
+      "minecraft:rideable": {
+        "seat_count": 1,
+        "controlling_seat": 0,
+        "crouching_skip_interact": true,
+        "family_types": [
+          "player"
+        ],
+        "interact_text": "action.interact.mcrpg_board",
+        "seats": [
+          {
+            "position": [
+              0,
+              0.62,
+              -0.5
+            ],
+            "third_person_camera_radius": 9
+          }
+        ]
+      },
+      "minecraft:free_camera_controlled": {
+        "strafe_speed_modifier": 0.3,
+        "backwards_movement_modifier": 0.2
+      },
+      "minecraft:vertical_movement_action": {
+        "vertical_velocity": 0.5
+      },
+      "minecraft:behavior.player_ride_tamed": {
+        "priority": 0
+      },
+      "minecraft:body_rotation_always_follows_head": {},
+      "minecraft:interact": {
+        "interactions": [
+          {
+            "on_interact": {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "player"
+                  },
+                  {
+                    "test": "is_sneaking",
+                    "subject": "other",
+                    "value": true
+                  },
+                  {
+                    "test": "all_slots_empty",
+                    "subject": "other",
+                    "value": "main_hand"
+                  },
+                  {
+                    "test": "rider_count",
+                    "subject": "self",
+                    "operator": "==",
+                    "value": 0
+                  }
+                ]
+              },
+              "event": "mcrpg:pack_up",
+              "target": "self"
+            },
+            "spawn_items": {
+              "table": "loot_tables/entities/rune_plane.json"
+            },
+            "interact_text": "action.interact.mcrpg_pack_up",
+            "swing": true
+          }
+        ]
+      }
+    },
+    "events": {
+      "minecraft:entity_spawned": {
+        "add": {
+          "component_groups": [
+            "mcrpg:parked"
+          ]
+        }
+      },
+      "mcrpg:pack_up": {
+        "add": {
+          "component_groups": [
+            "mcrpg:packed"
+          ]
+        }
+      },
+      "mcrpg:take_off": {
+        "remove": {
+          "component_groups": [
+            "mcrpg:parked"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "mcrpg:flying"
+          ]
+        }
+      },
+      "mcrpg:park": {
+        "remove": {
+          "component_groups": [
+            "mcrpg:flying"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "mcrpg:parked"
+          ]
+        }
+      }
+    }
+  }
+}
