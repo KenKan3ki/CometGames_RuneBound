@@ -15,7 +15,11 @@
         "default": "geometry.mcrpg.rune_plane"
       },
       "animations": {
-        "fly": "animation.mcrpg.rune_plane.fly"
+        "fly": "animation.mcrpg.rune_plane.fly",
+        "stance": "animation.mcrpg.rune_plane.stance",
+        "fold": "animation.mcrpg.rune_plane.fold",
+        "walk": "animation.mcrpg.rune_plane.walk",
+        "shuffle": "animation.mcrpg.rune_plane.shuffle"
       },
       "scripts": {
         "initialize": [
@@ -25,7 +29,14 @@
           "variable.bank = 0.0;",
           "variable.tilt = 0.0;",
           "variable.beat = 0.0;",
-          "variable.air = 0.0;"
+          "variable.air = 0.0;",
+          "variable.g = 0.0;",
+          "variable.up_t = 0.0;",
+          "variable.thud = 0.0;",
+          "variable.drop = 0.0;",
+          "variable.stand = 0.0;",
+          "variable.k = 0.0;",
+          "variable.air_to = 0.0;"
         ],
         "pre_animation": [
           "variable.awake = math.clamp(variable.awake + (query.has_rider ? 1.0 : -1.0) * query.delta_time, 0.0, 1.7);",
@@ -33,11 +44,27 @@
           "variable.go = variable.go + (math.min(1.0, query.modified_move_speed) * variable.ride - variable.go) * math.min(1.0, query.delta_time * 2.0);",
           "variable.bank = variable.bank + (math.clamp(query.yaw_speed * -4.0, -14.0, 14.0) * variable.ride - variable.bank) * math.min(1.0, query.delta_time * 3.0);",
           "variable.tilt = variable.tilt + (math.clamp(query.vertical_speed * -2.0, -10.0, 10.0) * variable.ride - variable.tilt) * math.min(1.0, query.delta_time * 3.0);",
-          "variable.air = math.clamp(variable.air + (query.is_on_ground ? -2.5 : 2.5) * query.delta_time, 0.0, 1.0);",
-          "variable.beat = math.mod(variable.beat + query.delta_time * variable.ride * (900.0 + 500.0 * variable.go), 720.0);"
+          "variable.beat = math.mod(variable.beat + query.delta_time * variable.ride * (900.0 + 500.0 * variable.go), 720.0);",
+          "variable.air_to = query.is_on_ground ? 0.0 : (query.has_rider ? 1.0 - 0.9 * math.clamp((-query.vertical_speed - 0.3) / 1.2, 0.0, 1.0) : 0.1);",
+          "variable.air = variable.air + math.clamp(variable.air_to - variable.air, (query.is_on_ground ? -6.0 : -2.5) * query.delta_time, 1.6 * query.delta_time);",
+          "variable.g = math.clamp(variable.g + (query.is_on_ground ? 8.0 : -5.0) * query.delta_time, 0.0, 1.0);",
+          "variable.thud = (query.is_on_ground && variable.up_t > 0.35) ? 1.0 : math.max(0.0, variable.thud - query.delta_time * 1.5);",
+          "variable.up_t = query.is_on_ground ? 0.0 : variable.up_t + query.delta_time;",
+          "variable.stand = math.clamp((variable.awake - 0.3) / 0.9, 0.0, 1.0); variable.stand = variable.stand * variable.stand * (3.0 - 2.0 * variable.stand); variable.k = 1.0 - variable.thud;",
+          "variable.drop = (0.8 + 0.15 * math.sin(math.clamp(variable.awake / 0.6, 0.0, 1.0) * 180.0)) * (1.0 - variable.stand) + 0.05 * math.sin(query.life_time * 90.0) * variable.ride + ((variable.thud <= 0.0) ? 0.0 : ((variable.k < 0.12) ? variable.k / 0.12 * 0.75 : 0.75 * math.cos((variable.k - 0.12) / 0.88 * 270.0) * math.pow(1.0 - (variable.k - 0.12) / 0.88, 1.5)));"
         ],
         "animate": [
-          "fly"
+          "fly",
+          {
+            "stance": "variable.g"
+          },
+          "fold",
+          {
+            "walk": "variable.g * variable.ride * math.min(1.0, query.modified_move_speed * 2.5)"
+          },
+          {
+            "shuffle": "variable.g * variable.ride * (1.0 - math.min(1.0, query.modified_move_speed * 2.5)) * (1.0 - variable.thud)"
+          }
         ]
       },
       "render_controllers": [

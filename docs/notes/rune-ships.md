@@ -1,6 +1,13 @@
 # Runebound notes: the Rune Plane and the Rune Airship
 No release yet. On Dec 31 John said "Looks good" to renders of both and asked for a build to test: Runebound-0.71.0-ships-test.zip, made from this branch, so it also holds the 0.71.0 flyers from main. The manifests in that zip say 0.71.0, but it isn't a release and nothing was merged into main. When the ships go into a real version, move these notes into that version's file.
 
+## Third test build (Dec 31): Runebound-0.71.2-ships-test3.zip
+- John: "remake the leg animations", then about 0.71.1: "the legs clip inside it". Sent as it stands at his word ("just send it, ill have another ai fix it later").
+- **New legs** (tools/ships/legs.py, bones `hip_`, `leg_`, `shin_`, `foot_` + `f_l`, `m_r` and so on): an insect's leg with a brass hip, wooden thigh arching up, brass knee, iron shin and foot pad. The standing pose is the bones' rest rotation; every foot position is solved, so planted feet don't slide or sink. The middle and hind hips hang under the seat rails (x 8.3 and 9) so the thighs clear them.
+- **Clips** on `variable.drop`, `variable.air`, the distance moved and time: `stance` (empty it rests on its belly; when you get on it sinks under you, then stands up; a slow breath while it waits; a landing squashes it and it springs back), `fold` (push off, legs trail back, then the flight pose; reaching down while it sinks), `walk` (tripod gait when steered on the ground), `shuffle` (a foot taps every 9 seconds while it waits).
+- **Still to do, John will have another AI do it:** the flight pose. `legs.TUCK` was found with the bedrock-mob skill's posefind for the old hip positions; since the hips moved, the front shins pass about 1.4 px into the middle hip caps in flight, and the fold isn't the final design. Checked clear of the hull on the ground, while walking, boarding and falling empty (anim_tool clash/sink, 0.4 px or more).
+- Manifests in the zip say 0.71.2. Not a release, not tried in Minecraft.
+
 ## Second test build (Dec 31): Runebound-0.71.1-ships-test2.zip
 - John played the first one: "they both dont fly and the animation for the legs for the airplane dont work".
 - **Why they didn't fly:** an `environment_sensor` on `rider_count` was meant to switch a ship from `mcrpg:parked` (no speed, gravity) to `mcrpg:flying` when somebody got on. It never did, so both stayed parked. Now getting on fires `on_rider_enter_event`, the way the Sky Manta has done since 0.48.0, and getting off fires `mcrpg:park_if_empty`, which parks it only once nobody is left. On top of that, `settleShip` in engine/ships.js looks at every ship's riders once a second and sends take_off or park if it's in the wrong state (tags `mcrpg_aloft` and `mcrpg_landed`).

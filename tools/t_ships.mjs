@@ -40,7 +40,12 @@ falls = []; tickShips(p); ok(!falls.length, "who isn't aboard is left alone");
   riders = [p, q]; settleShip(fake); riders = [q]; settleShip(fake); ok(sent.length === 2, "a passenger coming or going changes nothing");
   riders = []; settleShip(fake); ok(sent.at(-1) === "mcrpg:park" && sent.length === 3, "the last one off: it parks");
 }
-const plane = read(`${RP}/animations/rune_plane.animation.json`).animations["animation.mcrpg.rune_plane.fly"].bones, pg = read(`${RP}/models/entity/rune_plane.geo.json`)["minecraft:geometry"][0].bones;
-ok([0, 1, 2].every((i) => ["l", "r"].every((q) => pg.find((b) => b.name === `shin${i}_${q}`)?.parent === `leg${i}_${q}` && String(plane[`shin${i}_${q}`].rotation[2]).includes("variable.air"))), "the plane's six legs have a knee and fold in the air, not when somebody gets on");
+const anims = read(`${RP}/animations/rune_plane.animation.json`).animations, pg = read(`${RP}/models/entity/rune_plane.geo.json`)["minecraft:geometry"][0].bones;
+const legsOk = ["f", "m", "h"].every((p) => ["l", "r"].every((q) => { const k = `${p}_${q}`, up = (n) => pg.find((b) => b.name === n)?.parent;
+  return up(`leg_${k}`) === `hip_${k}` && up(`shin_${k}`) === `leg_${k}` && up(`foot_${k}`) === `shin_${k}` && ["stance", "fold", "walk"].every((c) => anims[`animation.mcrpg.rune_plane.${c}`].bones[`shin_${k}`]); }));
+const pc = read(`${RP}/entity/rune_plane.entity.json`)["minecraft:client_entity"].description;
+ok(legsOk && anims["animation.mcrpg.rune_plane.fold"].anim_time_update === "variable.air" && anims["animation.mcrpg.rune_plane.stance"].anim_time_update.includes("variable.drop")
+  && JSON.stringify(pc.scripts.animate).includes('"stance":"variable.g"') && pc.scripts.pre_animation.some((l) => l.includes("query.is_on_ground ? 0.0")),
+  "the plane's six legs have hip, knee and foot, stand on solved feet on the ground and fold only in the air");
 const api = readFileSync("./s/engine/api.js", "utf8").match(/const NOT_TARGETS = \[[^\]]*\]/)[0]; ok([...SHIPS].every((id) => api.includes(id)), "a spell cast from your seat doesn't hit your own ship");
 console.log(bad ? `${bad} FAILED` : "all fine"); process.exit(bad ? 1 : 0);

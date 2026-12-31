@@ -6,6 +6,7 @@ import math, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "props"))
 from kit import GLOW, LIGHT, Model, Prop, noise, pick, rgb
+import legs
 
 R = {"wood": ["#1f150b", "#341f14", "#45291c", "#5c3a22", "#74502f"], "iron": ["#17191f", "#2a2d36", "#3d4049", "#55575f", "#7f828b"], "brass": ["#5a3410", "#966822", "#d4a23e", "#ffe282"], "stone": ["#383b3d", "#4a4d4e", "#5c5f5f", "#707370", "#858881"],
      "cloth": ["#96703f", "#c39a5e", "#dbb87c", "#ecd3a0", "#f8e8c4"], "leather": ["#2e1a12", "#4a2a1c", "#663a25", "#7f4d31"], "crystal": ["#4b2a86", "#6b3bb0", "#8a4fd0", "#b17df0", "#d7b2ff", "#f7ecff"]}
@@ -105,7 +106,8 @@ def cloth(mat, key, x, y, w, h):
 def plane():
     b = [("root", None, (0, 0, 0), None), ("body", "root", (0, 16, 8), None), ("stick", "body", (0, 16, -1), None), ("tail1", "body", (0, 17, 24), None), ("tail2", "tail1", (0, 17, 36), None), ("tail3", "tail2", (0, 17.5, 48), None)]
     for q, k in (("l", 1), ("r", -1)):
-        b += [("fore_" + q, "body", (6 * k, 25.5, -14), (0, 13 * k, 0)), ("hind_" + q, "body", (6 * k, 24.9, -5), (0, -10 * k, 0))] + [(f"leg{i}_{q}", "body", (5 * k, 14, z), None) for i, z in enumerate((-15, -4, 14))] + [(f"shin{i}_{q}", f"leg{i}_{q}", (14 * k, 16.5, z + d), None) for i, (z, d) in enumerate(((-15, -4), (-4, 0), (14, 5)))]
+        b += [("fore_" + q, "body", (6 * k, 25.5, -14), (0, 13 * k, 0)), ("hind_" + q, "body", (6 * k, 24.9, -5), (0, -10 * k, 0))]
+    b += legs.bones("body", lift=5)
     m = Ship("rune_plane", (256, 128), b, {"visible_bounds_width": 9, "visible_bounds_height": 5, "visible_bounds_offset": [0, 1.5, 0]})
     # head and chest
     m.box("body", (-5, 13, -19), (10, 9, 19), "wood"); m.box("body", (-4, 13, -26), (8, 8, 7), "wood"); m.box("body", (-3, 14, -29), (6, 5, 3), "wood"); m.box("body", (-5.5, 12.5, -20.5), (11, 10, 2), "brass"); m.pair("body", (3.4, 15, -27), (4, 6, 6), "iron"); m.pair("body", (2.8, 16, -28), (4, 4, 8), "iron")
@@ -124,9 +126,14 @@ def plane():
     # tail, thinner with every joint
     m.box("tail1", (-3.5, 13.5, 21.5), (7, 6, 14), "wood"); m.box("tail2", (-2.5, 14.5, 36), (5, 5, 12), "wood"); m.box("tail3", (-2, 15.5, 48), (4, 4, 11), "wood"); m.box("tail2", (-3, 14, 35), (6, 6, 2), "brass"); m.box("tail3", (-2.5, 15, 47), (5, 5, 2), "brass")
     for q, k in (("l", 1), ("r", -1)): m.sheet("tail_" + q, "tail3", (1 if k > 0 else -15, 17.6, 52), (14, 0, 10), "tail" + q, rot=(0, -28 * k, 0), pivot=(0, 17.6, 54))
-    # six legs: thigh (leg) and shin, with a knee, so they can fold up in the air
-    for q, k in (("l", 1), ("r", -1)):
-        for i, z in enumerate((-15, -4, 14)): d = (-4, 0, 5)[i]; m.rope(f"leg{i}_{q}", (5 * k, 14, z), (14 * k, 16, z + d), "wood", 2); m.rope(f"shin{i}_{q}", (14 * k, 16.5, z + d), (17 * k, 6, z + 1.6 * d), "iron", 2); m.box(f"shin{i}_{q}", (17 * k - 1.5, 5, z + 1.6 * d - 1.5), (3, 1, 3), "iron", **({"like": "foot"} if (i, k) != (0, 1) else {"key": "foot"}))
+    # six legs, an insect's: brass hip, wooden thigh arching out, brass knee, iron shin that thins to a point, iron foot pad. Hung unbent (thigh out along x, shin
+    # straight down) on bones whose rest rotation is the standing pose, so the clips in legs.py only say how they change.
+    for n, k in enumerate(legs.SPEC):
+        j = {a: (v[0], v[1] + 5, v[2]) for a, v in legs.joint(k).items() if a != "side"}; s = legs.joint(k)["side"]; (hx, hy, hz), (kx, ky, kz), (ax, ay, az) = j["hip"], j["knee"], j["ankle"]
+        like = lambda name: {"key": name} if n == 0 else {"like": name}
+        m.box(f"hip_{k}", (hx - 1.5, hy - 1.5, hz - 1.5), (3, 3, 3), "brass", **like("hipcap")); m.box(f"leg_{k}", (min(hx, kx) + (1 if s > 0 else 0), hy - 1, hz - 1), (9, 2, 2), "wood", **like("thigh"))
+        m.box(f"shin_{k}", (kx - 1.5, ky - 1.5, kz - 1.5), (3, 3, 3), "brass", **like("knee")); m.box(f"shin_{k}", (kx - 1, ky - 7.5, kz - 1), (2, 6, 2), "iron", **like("shin"))
+        m.box(f"shin_{k}", (ax - .5, ay, az - .5), (1, 6, 1), "iron", **like("spike")); m.box(f"foot_{k}", (ax - 1.5, ay - 1, az - 1.5), (3, 1, 3), "iron", **like("foot"))
     return lower(m, 5)
 
 def airship():
