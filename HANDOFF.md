@@ -31,7 +31,7 @@ Also good to know:
 
 - **Seen on John's PS5 on December 31** (test pack 1.1.6): taunt works, and both ships fly smoothly. The plane is faster since. He couldn't get onto a tower with the Grapple, so 0.72.0 has a launch: that one still has to be tried, and so does the mended Rune Sling (0.72.2).
 - **Most things since 0.27.0 were never confirmed in Minecraft.** What John did see: `docs/ps5-test-dec30.md`. What he still has to try: "Built, to try in game" in `BACKLOG.md`.
-- Other branches: `audit2-fixes`, `mine-and-log-fixes`, `smooth-wings`, and `claude/brave-ritchie-xjceew` are fully in main. `claude/exciting-johnson-he9pln` holds 0.72.2: check that main has it. `flying-review` is an old draft, not to merge. Delete none without John's yes.
+- Other branches: `audit2-fixes`, `mine-and-log-fixes`, `smooth-wings`, `claude/brave-ritchie-xjceew` and `claude/exciting-johnson-he9pln` are fully in main. `flying-review` is an old draft, not to merge. Delete none without John's yes.
 
 ## John's rules
 
