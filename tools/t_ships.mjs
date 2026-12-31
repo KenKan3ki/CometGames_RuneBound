@@ -1,20 +1,19 @@
 // The Rune Plane and the Rune Airship: their files, the soft landing (engine/ships.js), and spells cast from the seat.
 // How they steer can only be tried in the game. Run: sh run_node.sh t_ships.mjs
 import { existsSync, readFileSync } from "node:fs";
-import { addPlayer, newWorld, run } from "./runesim.mjs";
+import { addPlayer, newWorld, run, world } from "./runesim.mjs";
 await import("./s/main.js");
-const { SHIPS, tickShips, settleShip } = await import("./s/engine/ships.js");
+const { SHIPS, findShips, tickFleet, tickShips } = await import("./s/engine/ships.js");
 let bad = 0; const ok = (c, m) => { if (!c) bad++; console.log(c ? "ok  " : "FAIL", m); };
 const BP = process.env.RB_ITEMS + "/..", RP = BP + "/../resource_pack", read = (f) => JSON.parse(readFileSync(f, "utf8"));
 
+const manta = read(`${BP}/entities/sky_manta.json`)["minecraft:entity"];
 for (const id of SHIPS) {
   const n = id.replace("mcrpg:", ""), e = read(`${BP}/entities/${n}.json`)["minecraft:entity"], c = e.components, g = e.component_groups;
   ok(e.description.identifier === id && e.description.is_summonable, `${n}: can be placed`);
-  const r = c["minecraft:rideable"], on = e.events[r.on_rider_enter_event], off = e.events[r.on_rider_exit_event].sequence[0], park = e.events["mcrpg:park"];
-  ok(on.remove.component_groups[0] === "mcrpg:parked" && on.add.component_groups[0] === "mcrpg:flying", `${n}: getting on makes it fly, as on the Sky Manta`);
-  ok(off.filters.test === "rider_count" && off.filters.value === 0 && off.add.component_groups[0] === "mcrpg:parked" && park.add.component_groups[0] === "mcrpg:parked", `${n}: getting off parks it, once nobody is left`);
-  ok(Object.values(g).every((x) => !x["minecraft:environment_sensor"]), `${n}: no environment_sensor on the riders (it never took off on John's PS5)`);
-  ok(!g["mcrpg:flying"]["minecraft:physics"].has_gravity && g["mcrpg:parked"]["minecraft:physics"].has_gravity && g["mcrpg:flying"]["minecraft:flying_speed"].value > 0, `${n}: gravity only when parked`);
+  const same = ["physics", "is_tamed", "movement.fly", "can_fly", "navigation.fly", "jump.static", "behavior.player_ride_tamed", "body_rotation_always_follows_head"], all = { ...manta.components, ...manta.component_groups["mcrpg:bound"] };
+  ok(same.every((k) => c[`minecraft:${k}`] && JSON.stringify(c[`minecraft:${k}`]) === JSON.stringify(all[`minecraft:${k}`])) && c["minecraft:free_camera_controlled"] && c["minecraft:vertical_movement_action"], `${n}: built to be flown like the Sky Manta, which flies on John's PS5`);
+  ok(c["minecraft:flying_speed"].value > 0 && c["minecraft:movement"].value > 0 && !JSON.stringify(g).match(/physics|speed|movement/), `${n}: no gravity and its full speed at all times, nothing to switch on`);
   ok(c["minecraft:rideable"].seat_count === c["minecraft:rideable"].seats.length, `${n}: a place for each of its ${c["minecraft:rideable"].seat_count} seats`);
   const item = read(`${BP}/items/${n}.json`)["minecraft:item"], table = c["minecraft:interact"].interactions[0].spawn_items.table, drops = read(`${BP}/${table}`).pools[0].entries[0].name;
   ok(item.components["minecraft:entity_placer"].entity === id && drops === item.description.identifier, `${n}: the item places it, and packing it up gives the item back`);
@@ -32,20 +31,22 @@ seated.delete(p); falls = []; tickShips(p); ok(falls.includes(p.id), "off in the
 falls = []; await run(400); ok(falls.filter((i) => i === p.id).length >= 19, "and still 20 seconds later, on a long way down");
 p.isOnGround = true; await run(25); falls = []; await run(60); ok(!falls.includes(p.id), "on the ground it ends");
 falls = []; tickShips(p); ok(!falls.length, "who isn't aboard is left alone");
-{ // settleShip: one event each time the riders change, from the script
-  const tags = new Set(), sent = []; let riders = [];
-  const fake = { getComponent: () => ({ getRiders: () => riders }), hasTag: (t) => tags.has(t), addTag: (t) => tags.add(t), removeTag: (t) => tags.delete(t), triggerEvent: (ev) => sent.push(ev) };
-  settleShip(fake); settleShip(fake); ok(sent.join() === "mcrpg:park", "a ship nobody is on gets parked once");
-  riders = [p]; settleShip(fake); settleShip(fake); ok(sent.join() === "mcrpg:park,mcrpg:take_off", "somebody gets on: it takes off once");
-  riders = [p, q]; settleShip(fake); riders = [q]; settleShip(fake); ok(sent.length === 2, "a passenger coming or going changes nothing");
-  riders = []; settleShip(fake); ok(sent.at(-1) === "mcrpg:park" && sent.length === 3, "the last one off: it parks");
+{ // tickFleet, over a floor at y 64
+  const mk = (y, riders = []) => ({ location: { x: 0, y, z: 0 }, isOnGround: false, prop: 0, down: 0, dimension: { getBlockFromRay: (o, _d, { maxDistance }) => (o.y - 64 <= maxDistance ? { block: { location: { x: 0, y: 63, z: 0 } }, faceLocation: { x: 0.5, y: 1, z: 0.5 } } : undefined) },
+    getProperty() { return this.prop; }, setProperty(_k, v) { this.prop = v; }, getComponent: () => ({ getRiders: () => riders }), applyImpulse(v) { this.down += v.y; } });
+  const parked = mk(64), left = mk(90), low = mk(66), flown = mk(90, [p]), hover = mk(64.2, [p]), gone = { get location() { throw new Error("InvalidEntityError"); } };
+  const get = world.getDimension; world.getDimension = (d) => (d === "overworld" ? { getEntities: () => [gone, parked, left, low, flown, hover] } : { getEntities: () => { throw new Error("unloaded"); } });
+  findShips(); tickFleet(); world.getDimension = get;
+  ok(parked.prop === 0 && !parked.down && hover.prop === 0, "on the ground: it stands, with or without somebody aboard");
+  ok(left.prop === 2 && left.down < 0 && low.prop === 1 && low.down < 0, "left in the air it sinks, and knows when the ground is close");
+  ok(flown.prop === 2 && !flown.down && !hover.down, "with somebody aboard nothing pushes it down");
 }
 const anims = read(`${RP}/animations/rune_plane.animation.json`).animations, pg = read(`${RP}/models/entity/rune_plane.geo.json`)["minecraft:geometry"][0].bones;
 const legsOk = ["f", "m", "h"].every((p) => ["l", "r"].every((q) => { const k = `${p}_${q}`, up = (n) => pg.find((b) => b.name === n)?.parent;
   return up(`leg_${k}`) === `hip_${k}` && up(`shin_${k}`) === `leg_${k}` && up(`foot_${k}`) === `shin_${k}` && ["stance", "fold", "walk"].every((c) => anims[`animation.mcrpg.rune_plane.${c}`].bones[`shin_${k}`]); }));
 const pc = read(`${RP}/entity/rune_plane.entity.json`)["minecraft:client_entity"].description;
 ok(legsOk && anims["animation.mcrpg.rune_plane.fold"].anim_time_update === "variable.air" && anims["animation.mcrpg.rune_plane.stance"].anim_time_update.includes("variable.drop")
-  && JSON.stringify(pc.scripts.animate).includes('"stance":"variable.g"') && pc.scripts.pre_animation.some((l) => l.includes("query.is_on_ground ? 0.0")),
+  && JSON.stringify(pc.scripts.animate).includes('"stance":"variable.g"') && pc.scripts.pre_animation.some((l) => l.includes("mcrpg:height")),
   "the plane's six legs have hip, knee and foot, stand on solved feet on the ground and fold only in the air");
 const api = readFileSync("./s/engine/api.js", "utf8").match(/const NOT_TARGETS = \[[^\]]*\]/)[0]; ok([...SHIPS].every((id) => api.includes(id)), "a spell cast from your seat doesn't hit your own ship");
 console.log(bad ? `${bad} FAILED` : "all fine"); process.exit(bad ? 1 : 0);

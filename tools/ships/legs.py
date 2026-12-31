@@ -64,12 +64,9 @@ def stance():
     clip["body"] = {"position": {f"{u * (hi - lo):.4g}" if u else "0.0": [0, round(-DROP * (lo + (hi - lo) * u), 3), 0] for u in times}}
     return {"loop": "hold_on_last_frame", "animation_length": hi - lo, "anim_time_update": f"math.clamp(variable.drop - ({lo}), 0.0, {hi - lo})", "bones": clip}
 
-TUCK = {"f": (-70.5, 0.0, -90.0, 3.8), "m": (-77.3, 30.1, -114.4, -86.9), "h": (-83.7, 19.5, -93.5, -90.8)}   # hip turn, thigh, shin, foot of the left leg
 def tucked(k):
-    """In flight the legs trail straight back like a dragonfly's: the front pair along the flanks, the other two under the tail.
-    Found with the skill's posefind (tools: see docs/notes/rune-ships.md): each part at least 0.4 px clear of the hull, the wings and the other legs, also halfway there."""
-    m = 1 if SPEC[k]["hip"][0] > 0 else -1; y, l, sh, f = TUCK[k[0]]
-    return {"hip": (0, y * m, 0), "leg": (0, 0, l * m), "shin": (0, 0, sh * m), "foot": (0, 0, f * m)}
+    """In flight each leg shuts like a pocket knife: the thigh lies back along the flank and the shin comes forward under it, so the foot ends just below its own hip."""
+    x, y, z = SPEC[k]["hip"]; return solve(k, (x + math.copysign(.6, x), y - 5, z + 2.5))
 def pushed(k):
     """Pushing off: the leg straightens and the sole stays down while the body rises away from the ground."""
     x, _, z = SPEC[k]["foot"]; return solve(k, (x * .9, -3.5, z))

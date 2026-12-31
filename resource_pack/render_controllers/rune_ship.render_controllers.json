@@ -18,7 +18,7 @@
         }
       ],
       "textures": [
-        "Array.runes[query.has_rider ? (query.is_on_ground ? 1.0 : 2.0) : 0.0]"
+        "Array.runes[query.has_rider ? (query.property('mcrpg:height') < 1.0 ? 1.0 : 2.0) : 0.0]"
       ]
     }
   }

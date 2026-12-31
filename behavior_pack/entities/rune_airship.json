@@ -4,31 +4,20 @@
     "description": {
       "identifier": "mcrpg:rune_airship",
       "is_spawnable": false,
-      "is_summonable": true
+      "is_summonable": true,
+      "properties": {
+        "mcrpg:height": {
+          "type": "int",
+          "range": [
+            0,
+            2
+          ],
+          "default": 0,
+          "client_sync": true
+        }
+      }
     },
     "component_groups": {
-      "mcrpg:parked": {
-        "minecraft:movement": {
-          "value": 0
-        },
-        "minecraft:flying_speed": {
-          "value": 0
-        },
-        "minecraft:physics": {
-          "has_gravity": true
-        }
-      },
-      "mcrpg:flying": {
-        "minecraft:movement": {
-          "value": 0.026
-        },
-        "minecraft:flying_speed": {
-          "value": 0.026
-        },
-        "minecraft:physics": {
-          "has_gravity": false
-        }
-      },
       "mcrpg:packed": {
         "minecraft:instant_despawn": {}
       }
@@ -49,15 +38,20 @@
         "height": 2.6
       },
       "minecraft:movement": {
-        "value": 0
+        "value": 0.026
       },
       "minecraft:flying_speed": {
-        "value": 0
+        "value": 0.026
       },
       "minecraft:jump.static": {},
-      "minecraft:physics": {},
+      "minecraft:physics": {
+        "has_gravity": false
+      },
       "minecraft:pushable_by_block": {},
-      "minecraft:persistent": {},
+      "minecraft:pushable_by_entity": {},
+      "minecraft:behavior.float": {
+        "priority": 0
+      },
       "minecraft:fire_immune": {},
       "minecraft:knockback_resistance": {
         "value": 1.0
@@ -98,8 +92,6 @@
           "player"
         ],
         "interact_text": "action.interact.mcrpg_board",
-        "on_rider_enter_event": "mcrpg:take_off",
-        "on_rider_exit_event": "mcrpg:park_if_empty",
         "seats": [
           {
             "position": [
@@ -188,65 +180,12 @@
       }
     },
     "events": {
-      "minecraft:entity_spawned": {
-        "add": {
-          "component_groups": [
-            "mcrpg:parked"
-          ]
-        }
-      },
       "mcrpg:pack_up": {
         "add": {
           "component_groups": [
             "mcrpg:packed"
           ]
         }
-      },
-      "mcrpg:take_off": {
-        "remove": {
-          "component_groups": [
-            "mcrpg:parked"
-          ]
-        },
-        "add": {
-          "component_groups": [
-            "mcrpg:flying"
-          ]
-        }
-      },
-      "mcrpg:park": {
-        "remove": {
-          "component_groups": [
-            "mcrpg:flying"
-          ]
-        },
-        "add": {
-          "component_groups": [
-            "mcrpg:parked"
-          ]
-        }
-      },
-      "mcrpg:park_if_empty": {
-        "sequence": [
-          {
-            "filters": {
-              "test": "rider_count",
-              "subject": "self",
-              "operator": "==",
-              "value": 0
-            },
-            "remove": {
-              "component_groups": [
-                "mcrpg:flying"
-              ]
-            },
-            "add": {
-              "component_groups": [
-                "mcrpg:parked"
-              ]
-            }
-          }
-        ]
       }
     }
   }

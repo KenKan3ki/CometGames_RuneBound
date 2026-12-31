@@ -1,11 +1,18 @@
 # Runebound notes: the Rune Plane and the Rune Airship
 No release yet. On Dec 31 John said "Looks good" to renders of both and asked for a build to test: Runebound-0.71.0-ships-test.zip, made from this branch, so it also holds the 0.71.0 flyers from main. The manifests in that zip say 0.71.0, but it isn't a release and nothing was merged into main. When the ships go into a real version, move these notes into that version's file.
 
+## Fourth test build (Dec 31): Runebound-0.71.3-ships-test4.zip
+- John, after the builds before it: "they both dont fly well and the airplane doesnt fly at all and needs fixing for its legs animation".
+- **Flying, the likely cause (not proven, there is no Minecraft here):** the ships turned gravity off and their speed on when somebody got on. The Sky Manta, which flew on his PS5, and Mojang's Happy Ghast never have gravity. Now the ships don't either, and their speed is always on: no component groups, events or tags to switch, so take_off, park and settleShip are gone. The plane has exactly the manta's speed, climb and steering numbers (it was faster, .06). t_ships.mjs compares both with sky_manta.json.
+- **Empty ships:** engine/ships.js pushes one down gently every other tick until it stands (`tickFleet`), as helper_fly.js moves the summons.
+- **Legs:** they went by `query.is_on_ground`, which something without gravity may not report. The script now measures the height and sets `mcrpg:height` (0 ground, 1 under 4 blocks, 2 higher); the legs, the landing and the Lift runes use that. In a dive they stay folded until the ground is close. New flight pose (`tucked` in legs.py): each leg shuts like a pocket knife along the flank. No leg touches the hull, the wings or another leg in a whole trip.
+- Pack up ships from an older test build and place them again. Not a release, not tried in Minecraft.
+
 ## Third test build (Dec 31): Runebound-0.71.2-ships-test3.zip
 - John: "remake the leg animations", then about 0.71.1: "the legs clip inside it". Sent as it stands at his word ("just send it, ill have another ai fix it later").
 - **New legs** (tools/ships/legs.py, bones `hip_`, `leg_`, `shin_`, `foot_` + `f_l`, `m_r` and so on): an insect's leg with a brass hip, wooden thigh arching up, brass knee, iron shin and foot pad. The standing pose is the bones' rest rotation; every foot position is solved, so planted feet don't slide or sink. The middle and hind hips hang under the seat rails (x 8.3 and 9) so the thighs clear them.
 - **Clips** on `variable.drop`, `variable.air`, the distance moved and time: `stance` (empty it rests on its belly; when you get on it sinks under you, then stands up; a slow breath while it waits; a landing squashes it and it springs back), `fold` (push off, legs trail back, then the flight pose; reaching down while it sinks), `walk` (tripod gait when steered on the ground), `shuffle` (a foot taps every 9 seconds while it waits).
-- **Still to do, John will have another AI do it:** the flight pose. `legs.TUCK` was found with the bedrock-mob skill's posefind for the old hip positions; since the hips moved, the front shins pass about 1.4 px into the middle hip caps in flight, and the fold isn't the final design. Checked clear of the hull on the ground, while walking, boarding and falling empty (anim_tool clash/sink, 0.4 px or more).
+- **Done in the fourth build:** the flight pose. `legs.TUCK` was found with the bedrock-mob skill's posefind for the old hip positions; since the hips moved, the front shins pass about 1.4 px into the middle hip caps in flight, and the fold isn't the final design. Checked clear of the hull on the ground, while walking, boarding and falling empty (anim_tool clash/sink, 0.4 px or more).
 - Manifests in the zip say 0.71.2. Not a release, not tried in Minecraft.
 
 ## Second test build (Dec 31): Runebound-0.71.1-ships-test2.zip
@@ -21,9 +28,9 @@ No release yet. On Dec 31 John said "Looks good" to renders of both and asked fo
 - **From the guide:** dark wood, dark iron ribs, brass only at the joints, parchment cloth, its colors and its Lift and Push signs. Violet glow only on the runes and the crystal. No engine, balloon, lamps or dials.
 - **Rune Plane:** a dragonfly, one seat, fast. Four cloth wings beat on one Push rune, the Lift rune is under the seat, the crystal behind it. 3 white wool / iron ingot, mana crystal, iron ingot / 3 planks.
 - **Rune Airship:** four seats, slow, the first one on flies it. Four Lift stones along the keel, two sails, a big Push rune at the back, a caged crystal in the middle of the deck. The chest is only drawn. 3 white wool / mana crystal, chest, mana crystal / 3 planks. Recipes and speeds are our choice.
-- **Waking up:** the crystal and the Push rune light when somebody gets on, the body moves half a second later, and the Lift runes light when it leaves the ground (three textures: cold, woken, lit; `query.is_on_ground`).
+- **Waking up:** the crystal and the Push rune light when somebody gets on, the body moves half a second later, and the Lift runes light when it leaves the ground (three textures: cold, woken, lit; `mcrpg:height`).
 - **Use:** the item puts it on the ground. Look where you want to fly, jump goes up. Crouch + use with an empty hand packs it up, only when nobody is aboard. Anybody can fly or pack up anybody's.
-- **How it flies:** the same riding components as the Sky Manta, which worked on his PS5 (0.48.0). `mcrpg:flying` has the speed and no gravity, `mcrpg:parked` has gravity, so one you leave in the air comes down. Getting on and off switches between them (see the second test build below; an environment_sensor on `rider_count` did it in the first and never fired).
+- **How it flies:** the same riding components as the Sky Manta, which worked on his PS5 (0.48.0). No gravity and one speed at all times; a script brings an empty one down (see the fourth test build).
 - Nothing hurts them but the void. engine/api.js `NOT_TARGETS` has both, or a spell cast from the seat would hit your own ship.
 - engine/ships.js, once a second: a hint when you get on and off, and slow falling until you land (`soft` from beasts.js), for passengers too.
 - **Files:** `python3 tools/ships/build.py` writes all of them and is safe to run again: shapes and paint in model.py, speeds, seats, recipes, motion and icons in build.py. Don't edit its output by hand.
