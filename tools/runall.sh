@@ -11,5 +11,7 @@ python3 -I check_smooth_keys.py ../resource_pack > /tmp/bt/check_smooth.log 2>&1
 python3 check_conditions.py ../resource_pack > /tmp/bt/check_conditions.log 2>&1 || { echo "FAILED check_conditions.py (/tmp/bt/check_conditions.log)"; touch /tmp/bt/failed.6; } &
 python3 check_recipes.py ../behavior_pack > /tmp/bt/check_recipes.log 2>&1 || { echo "FAILED check_recipes.py (/tmp/bt/check_recipes.log)"; touch /tmp/bt/failed.7; } &
 wait; ls /tmp/bt/failed.* > /dev/null 2>&1 && r=1
+v=$(python3 -c "import json; print(*json.load(open('../behavior_pack/manifest.json'))['header']['version'], sep='.')")
+grep -qF "**Version in this repo: $v**" ../HANDOFF.md || { echo "FAILED HANDOFF.md must say \"**Version in this repo: $v**\". Update the whole page, not only the number"; r=1; }
 n=$(ls t_*.mjs | wc -l); [ "$n" -gt 0 ] || { echo "FAILED no test files found"; r=1; }
 echo "$n test files run"; exit $r
