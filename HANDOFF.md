@@ -2,7 +2,7 @@
 
 This is the one page to read before you change anything, for any AI or person. You need nothing but this repo.
 
-**Version in this repo: 0.70.0** (last release, December 30, 2026). Page checked against the repo on December 31, 2026.
+**Version in this repo: 0.70.0** (last release, December 30, 2026). Page last updated on December 31, 2026.
 
 > **Keep this page true.** Whoever changes Runebound updates this page **in the same commit** as the work: the version above, "Right now", and any rule that changed. Rewrite the lines, don't add a history: history goes in `docs/notes/<version>.md`. `sh tools/runall.sh` fails when the version above isn't the one in the manifest, but only you can keep the rest right.
 
@@ -23,12 +23,22 @@ Main holds release 0.70.0 **plus** new flying, landing and walking for the seven
 
 | Work in progress | Where | State |
 | --- | --- | --- |
-| **Next release** | A work folder outside GitHub. **You can't see it, so don't build these again:** taunt turns monsters round, a summon costs the mana it locks, Refined Amethyst (rechargeable fuel), 20 RunePunk particles | Tests pass. John plays a taunt test first, then it's zipped and pushed |
-| **Rune Plane and Rune Airship** | Branch `claude/exciting-johnson-he9pln`. Read `docs/notes/rune-ships.md` there | John likes the look. He has the third test build and hasn't said if they fly now. He wants another AI to fix the plane's legs in flight ("ill have another ai fix it later"): the front shins cut into the middle hips (`TUCK` in `tools/ships/legs.py`) |
-| **New 3D models for what scrolls cast** | Outside GitHub | Drafts of 13. John picks a look for Arcane Bolt first |
-| **Lute in place of the Guitar** | Outside GitHub | Approved, not in the add-on. The item id stays `mcrpg:guitar` |
+| **Next release** | A work folder outside GitHub, so **you can't see it. Don't build what's listed below again** | Built, tests pass. John plays a taunt test first, then it's zipped and pushed |
+| **Rune Plane and Rune Airship** | Branch `claude/exciting-johnson-he9pln`. Read `docs/notes/rune-ships.md` there | John likes the look. In the earlier test builds they didn't fly well. Flying and the plane's legs are redone in the fourth, Runebound-0.71.3-ships-test4.zip, and he hasn't said yet how it goes |
+| **The rest of RunePunk** | Not started | Settled with John, see `docs/plans/runepunk.md`: ten meal names, new looks for the Washi, Atlas and Castle armor (he sees pictures first), the 12 paper tools out. Ask him before you take one |
 
-- **The next release needs a number above 0.71.2.** The ships' test builds used 0.71.0 to 0.71.2, and Minecraft keeps an older pack when the number doesn't go up. The notes for it are still called 0.71.0: rename them with the release.
+**What the next release holds:**
+
+- A taunt turns monsters round, and a summon costs the mana it locks.
+- Refined Amethyst: fuel for machines, with a bar, it refills by itself. Nothing burns it yet.
+- 20 RunePunk particles. Five show already, the others wait for machines.
+- The Guitar is a Lute (the id stays `mcrpg:guitar`), also on the Power Chord scroll, and six more pictures fit RunePunk: Pin, Gleaner, Quick Tempo, Spicy Wings, Strawberry Ice Cream and Lamb Wrap.
+- 13 new 3D models, worn by 17 skills. Arcane Bolt is an amethyst shard.
+- The Vine Hook is now the Grapple, with an iron claw and chain. The id stays `mcrpg:vine_hook`.
+
+Also good to know:
+
+- **The next release needs a number above 0.71.3.** The ships' test builds used 0.71.0 to 0.71.3, and Minecraft keeps an older pack when the number doesn't go up. Its notes are still called 0.71.0: rename them with the release.
 - **Most things since 0.27.0 were never confirmed in Minecraft.** What John did see: `docs/ps5-test-dec30.md`. What he still has to try: "Built, to try in game" in `BACKLOG.md`.
 - When you merge the ships branch, its changes to `docs/HANDOFF.md` belong in this page. That file is gone.
 - Other branches: `audit2-fixes`, `mine-and-log-fixes`, `smooth-wings` and `claude/brave-ritchie-xjceew` are fully in main. `flying-review` is an old draft, not to merge. Delete none without John's yes.
@@ -74,7 +84,7 @@ Not in the repo: old zips, renders, John's original art, Minecraft's own files. 
 ## How to work
 
 1. **Pull first**, and look at the branches. More than one AI works here, and two builds once got the same number.
-2. Take what John asked you for, or a row from `BACKLOG.md` that he said yes to. Today the one open piece is the plane's legs, above. Otherwise ask him which comes next. Don't pick from "Waits on John", "On hold" or "Later", and don't take what "Right now" says somebody else has.
+2. Take what John asked you for, or a row from `BACKLOG.md` that he said yes to. If there's none, ask him which comes next. Don't pick from "Waits on John", "On hold" or "Later", and don't take what "Right now" says somebody else has.
 3. Open the notes that `docs/README.md` names for it, then only the code you need.
 4. Make the change, with a test in `tools/t_*.mjs` when it changes how the game plays.
 5. **Test:** `sh tools/runall.sh` (one to two minutes; Node and Python 3, nothing to install). It prints only what failed, and must end without a FAILED line. One file: `sh tools/run_node.sh t_rb.mjs`. For a change that shouldn't alter play, compare with `tools/replay.sh` (`docs/notes/0.23.1.md`).

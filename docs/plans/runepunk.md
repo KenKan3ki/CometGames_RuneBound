@@ -33,7 +33,7 @@ The world is medieval, and runes do what steam does elsewhere. Anyone with a chi
 - **Washi, Atlas and Castle armor get a new look** [John]. Names, recipes and bonuses stay, and his originals are kept. Castle keeps its stone and gate and loses the towers, flag and moat. [idea] Washi becomes dark leather with strips of inked parchment, Atlas a cloak made of one old map.
 - **The 12 paper tools go** [John]. They have no recipe today.
 - **Ten meals get new names** [John], same recipes: BLT is Bacon Bread. Goat, Steak and Camel Burger are Goat, Steak and Camel Bun. Beef and Tongue Taco are Beef and Tongue Flatbread. Spicy Wings is Ember Wings. Fish and Chips is Fried Fish and Potatoes. Horse Steak and Fries is Horse Steak and Potatoes. Strawberry Ice Cream is Strawberry Snow. The poutine stays.
-- **New pictures, John sees them first:** the seals Pin (an iron nail, not a pushpin) and Gleaner (a lodestone or hook, not a toy magnet), the scrolls Quick Tempo (no stopwatch) and Power Chord (a lute), and the meals Ember Wings, Strawberry Snow and Lamb Wrap (no tub, glass or foil).
+- **Seven new pictures** [John], drawn and approved, in the next release: Pin is an iron nail, Gleaner a leather bag, Quick Tempo an hourglass, Power Chord a lute. Spicy Wings and Strawberry Ice Cream come in wooden bowls, and the Lamb Wrap has no foil.
 - **The name:** RunePunk is also a published game's trademarked name. Use it as our word for the style, never in the add-on's title or in anything sold or advertised.
 
 ## What fits and what doesn't
