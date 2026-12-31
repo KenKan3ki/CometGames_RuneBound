@@ -21,6 +21,26 @@
         "Array.runes[query.has_rider ? (query.property('mcrpg:height') < 1.0 ? 1.0 : 2.0) : 0.0]"
       ]
     },
+    "controller.render.mcrpg.rune_raft": {
+      "arrays": {
+        "textures": {
+          "Array.runes": [
+            "Texture.cold",
+            "Texture.woken",
+            "Texture.lit"
+          ]
+        }
+      },
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Array.runes[query.property('mcrpg:height') < 1.0 ? (query.has_rider ? 1.0 : 0.0) : 2.0]"
+      ]
+    },
     "controller.render.mcrpg.rune_sling": {
       "arrays": {
         "textures": {

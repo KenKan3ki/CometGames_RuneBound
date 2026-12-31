@@ -1,4 +1,4 @@
-"""The Rune Plane, the Rune Airship and the Rune Sling: shapes and paint. build.py writes the files.
+"""The Rune Plane, the Rune Airship, the Rune Sling and the Rune Raft: shapes and paint. build.py writes the files.
 The look follows John's RunePunk style guide: a dark wood body somebody made by hand, an amethyst crystal as the source, and carved runes that say what it does.
 No engine, propeller, balloon or lamps; brass only at the joints; violet glow only on the runes and the crystal.
 x is left/right, the front is -z, 16 = one block, y = 0 is the ground."""
@@ -76,7 +76,7 @@ def shader(m, glow):
         if ":" in mat:                                                  # a carved stone, an odd number of pixels wide and high where it shows, so the 7 pixel sign sits in the middle. "lift:down" has its sign on that face, "push2:south" twice as big
             name, face = mat.split(":"); size = 2 if name[-1] == "2" else 1; sign = SIGNS[name[:4]]
             if f == face or face == "out" and f in ("east", "west"):
-                a, b, W, H = (y, x, h, w) if f == "up" else (x, h - 1 - y, w, h) if f == "down" else (x, y, w, h)              # up: the sign points to the front
+                a, b, W, H = (x, h - 1 - y, w, h) if f == "up" and name[:4] == "lift" else (y, x, h, w) if f == "up" else (x, h - 1 - y, w, h) if f == "down" else (x, y, w, h)              # up: the sign points to the front
                 at = lambda a, b: (lambda q, r: sign[r][q] if 0 <= q < 7 and 0 <= r < 7 else ".")((a - (W - 7 * size) // 2) // size, (b - (H - 7 * size) // 2) // size)
                 assert (W - 7 * size) % 2 == (H - 7 * size) % 2 == 0, (key, W, H); ink, lit = at(a, b), glow == LIT or glow == WOKEN and name[:4] == "push"
                 if ink != ".": return rgb(INKS[ink]) + (GLOW,) if lit else rgb("#26282b")
@@ -182,5 +182,32 @@ def sling():
     m.pair("seat", (6, 31, 29), (3, 2, 2), "iron"); m.pair("seat", (6, 26.6, 29), (1, 6, 2), "iron"); m.box("seat", (-6, 27, 24), (12, 2, 12), "wood"); m.box("seat", (-5, 28.8, 25), (10, 1, 10), "leather"); m.box("seat", (-5, 28.6, 35), (10, 7, 1), "leather", rot=(-12, 0, 0), pivot=(0, 28.6, 35.5)); m.box("seat", (-1, 27.3, 35.5), (2, 1, 4), "iron")
     m.box("latch", (-1, 2, 32.6), (2, 8, 2), "iron"); m.box("latch", (-1.5, 9.2, 29.8), (3, 2, 5), "brass")
     return m
+def raft():
+    """A floor that flies: five logs lashed under a square deck of 4 by 4 blocks, flat and free to walk on, because Minecraft makes its box solid (build.py). Whatever rises above the deck stands at the edge.
+    A big Lift rune lies in the middle of the deck and four carved stones under it, which are also its feet; the Push rune hangs at the back, under the crystal."""
+    b = [("root", None, (0, 0, 0), None), ("body", "root", (0, 6, 0), None), ("stick", "body", (0, 11, -28), None)]
+    m = Ship("rune_raft", (256, 256), b, {"visible_bounds_width": 8, "visible_bounds_height": 4, "visible_bounds_offset": [0, 1, 0]})
+    # what it stands on
+    for i, (x, z) in enumerate([(-24, -24), (8, -24), (-24, 8), (8, 8)]): m.box("body", (x, 0, z), (16, 4, 16), "lift2:down", **({"key": "foot"} if not i else {"like": "foot"}))
+    # the logs, none cut to the same length, and the lashings that hold them
+    for i, (x, a, e) in enumerate([(-31, 33, 34), (-17, 35, 33), (-3.5, 34, 35), (10, 33, 35), (24, 35, 34)]):
+        like = lambda n: {"key": n} if not i else {"like": n}
+        m.box("body", (x, 1.6, -a), (7, 7, 34), "wood", **like("log")); m.box("body", (x, 1.6, e - 34), (7, 7, 34), "wood", inf=-.04, **like("log2"))
+        for z in (-30, 27): m.box("body", (x - .5, 1.1, z), (8, 8, 3), "leather", inf=.1, **({"key": "lash"} if (i, z) == (0, -30) else {"like": "lash"}))
+    # the deck: planks from side to side, with the great Lift rune let into the middle
+    for i, z in enumerate((-32, -16, 0, 16)):
+        for k, x in enumerate((-32, 0)): m.box("body", (x, 8, z), (32, 3, 16), "wood", **({"key": f"deck{k}"} if not i else {"like": f"deck{(i + k) % 2}"}))
+    m.box("body", (-10, 7.5, -10), (20, 3, 20), "iron", inf=.62); m.box("body", (-9, 7, -9), (18, 4, 18), "lift2:up", inf=.3)
+    # iron corners
+    for i, (x, z) in enumerate([(-33, -33), (27, -33), (-33, 27), (27, 27)]): m.box("body", (x, 7, z), (6, 5, 6), "iron", inf=-.3, **({"key": "corner"} if not i else {"like": "corner"})); m.box("body", (x + 1.5, 11, z + 1.5), (3, 1, 3), "brass", **({"key": "bolt"} if not i else {"like": "bolt"}))
+    # five cushions: the pilot in front in the middle, two at the sides, two at the back
+    for i, (x, z) in enumerate(CUSHIONS): m.box("body", (x - 5, 11, z - 5), (10, 2, 10), "leather", inf=.05, **({"key": "cushion"} if not i else {"like": "cushion"}))
+    # the pilot's bar
+    m.box("body", (-3, 10.5, -31), (6, 2, 5), "iron"); m.box("stick", (-1, 12, -29.5), (2, 9, 2), "wood"); m.box("stick", (-6, 20.6, -29.5), (12, 2, 2), "wood"); m.box("stick", (-1.5, 20.1, -30), (3, 3, 3), "brass"); m.pair("stick", (4, 20.1, -30), (3, 3, 3), "leather")
+    # the source at the back edge: a crystal in an iron cradle, and the Push rune below it
+    m.box("body", (-6, 10.6, 22), (12, 2, 10), "iron"); m.box("body", (-2.5, 12, 24), (5, 9, 5), "crystal", rot=(-6, 45, 0), pivot=(0, 12, 26.5)); m.box("body", (-1.5, 20.5, 25), (3, 3, 3), "crystal", rot=(-6, 45, 0), pivot=(0, 12, 26.5)); m.box("body", (2, 11.6, 24.5), (3, 5, 3), "crystal", rot=(0, 20, -16), pivot=(3.5, 12, 26)); m.box("body", (-5, 11.6, 25), (3, 4, 3), "crystal", rot=(0, 10, 18), pivot=(-3.5, 12, 26))
+    m.box("body", (-7.5, -.2, 33.5), (15, 13, 3), "iron"); m.box("body", (-6.5, .8, 34), (13, 11, 4), "push:south")
+    return m
+CUSHIONS = [(0, -19), (24, 0), (-24, 0), (20, 22), (-20, 22)]   # -z is the front here
 ARM = 40                                              # degrees the long end hangs down when the sling is ready
-SHIPS = {"rune_plane": lambda: settle(plane()), "rune_airship": lambda: settle(airship()), "rune_sling": lambda: settle(sling())}
+SHIPS = {"rune_plane": lambda: settle(plane()), "rune_airship": lambda: settle(airship()), "rune_sling": lambda: settle(sling()), "rune_raft": lambda: settle(raft())}

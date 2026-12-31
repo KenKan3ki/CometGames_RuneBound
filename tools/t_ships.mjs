@@ -27,6 +27,13 @@ for (const id of SHIPS) {
   ok(!c["minecraft:can_fly"] && !c["minecraft:free_camera_controlled"] && c["minecraft:rideable"].seats.length === 1 && e.description.properties["mcrpg:throw"] && !JSON.stringify(d).includes("mcrpg:height"), "rune_sling: one seat, stands on the ground, and only asks for what it has");
   ok(Object.values(d.textures).every((t) => existsSync(`${RP}/${t}.png`)) && read(`${BP}/items/rune_sling.json`)["minecraft:item"].components["minecraft:entity_placer"].entity === "mcrpg:rune_sling", "rune_sling: its textures are there and the item places it");
 }
+{ // the Rune Raft: a deck to stand on. Whether that feels solid can only be tried in the game
+  const c = read(`${BP}/entities/rune_raft.json`)["minecraft:entity"].components, box = c["minecraft:collision_box"], all = c["minecraft:interact"].interactions[0].on_interact.filters.all_of;
+  const bones = read(`${RP}/models/entity/rune_raft.geo.json`)["minecraft:geometry"][0].bones, deck = bones.flatMap((b) => b.cubes ?? []).filter((q) => q.size[0] === 32 && q.size[2] === 16);
+  ok(c["minecraft:is_collidable"] && !c["minecraft:pushable_by_entity"] && c["minecraft:rideable"].dismount_mode === "on_top_center", "rune_raft: solid, nobody shoves it by walking on it, and you get off on top");
+  ok(deck.length === 8 && deck.every((q) => Math.abs(q.origin[1] + q.size[1] - box.height * 16) < 0.2) && box.width === 4 && Math.min(...deck.map((q) => q.origin[0])) === -32 && Math.max(...deck.map((q) => q.origin[2] + q.size[2])) === 32, "rune_raft: the solid box is the deck you see");
+  ok(all.some((f) => f.test === "int_property" && f.domain === "mcrpg:height" && f.value === 0), "rune_raft: never packed up from under you in the air");
+}
 const w = newWorld(); await run(1); const p = addPlayer("ann"), q = addPlayer("bob"); w.players = [p, q];
 const ship = { typeId: "mcrpg:rune_airship", getComponent: () => ({ getRiders: () => [p, q] }) };
 let falls, seated = new Set([p, q]);
@@ -45,6 +52,13 @@ falls = []; tickShips(p); ok(!falls.length, "who isn't aboard is left alone");
   ok(parked.prop === 0 && !parked.down && hover.prop === 0, "on the ground: it stands, with or without somebody aboard");
   ok(left.prop === 2 && left.down < 0 && low.prop === 1 && low.down < 0, "left in the air it sinks, and knows when the ground is close");
   ok(flown.prop === 2 && !flown.down && !hover.down, "with somebody aboard nothing pushes it down");
+}
+{ // an empty raft stays up and turns square to the blocks; with a pilot it turns with him
+  const mk = (yaw, riders = []) => ({ typeId: "mcrpg:rune_raft", location: { x: 0, y: 90, z: 0 }, isOnGround: false, prop: 0, down: 0, yaw, dimension: { getBlockFromRay: () => undefined }, getProperty() { return this.prop; }, setProperty(_k, v) { this.prop = v; },
+    getComponent: () => ({ getRiders: () => riders }), applyImpulse(v) { this.down += v.y; }, getRotation() { return { x: 0, y: this.yaw }; }, setRotation(r) { this.yaw = r.y; } });
+  const left = [130, -47, 178, 2].map((y) => mk(y)), flown = mk(33, [p]), get = world.getDimension; world.getDimension = (d) => ({ getEntities: () => (d === "overworld" ? [...left, flown] : []) });
+  findShips(); for (let i = 0; i < 12; i++) tickFleet(); world.getDimension = get; findShips();
+  ok(left.every((r) => !r.down && r.prop === 2 && Math.abs(((r.yaw % 90) + 90) % 90) < 0.6) && left[1].yaw === -90, `an empty raft hovers, square to the blocks (${left.map((r) => r.yaw)})`); ok(flown.yaw === 33, "with a pilot nothing turns it");
 }
 const anims = read(`${RP}/animations/rune_plane.animation.json`).animations, pg = read(`${RP}/models/entity/rune_plane.geo.json`)["minecraft:geometry"][0].bones;
 const legsOk = ["f", "m", "h"].every((p) => ["l", "r"].every((q) => { const k = `${p}_${q}`, up = (n) => pg.find((b) => b.name === n)?.parent;
