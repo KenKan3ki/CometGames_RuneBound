@@ -74,7 +74,7 @@
       },
       "minecraft:collision_box": {
         "width": 1.8,
-        "height": 1.6
+        "height": 1.4
       },
       "minecraft:movement": {
         "value": 0
@@ -130,7 +130,7 @@
           {
             "position": [
               0,
-              0.62,
+              0.31,
               -0.5
             ],
             "third_person_camera_radius": 9

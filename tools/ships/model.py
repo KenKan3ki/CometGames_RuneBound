@@ -1,17 +1,18 @@
 """The Rune Plane and the Rune Airship: shapes and paint. build.py writes the files.
-RunePunk: timber, canvas, rope and iron, and a carved rune stone does the work you would expect of an engine.
+The look follows John's RunePunk style guide: a dark wood body somebody made by hand, an amethyst crystal as the source, and carved runes that say what it does.
+No engine, propeller, balloon or lamps; brass only at the joints; violet glow only on the runes and the crystal.
 x is left/right, the front is -z, 16 = one block, y = 0 is the ground."""
 import math, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "props"))
-from kit import GLOW, LIGHT, Model, Prop, R, noise, pick, rgb
+from kit import GLOW, LIGHT, Model, Prop, noise, pick, rgb
 
-R = {**R, "canvas": ["#8d7a58", "#ab9871", "#c7b68e", "#dccfaa", "#ece2c4"], "dye": ["#1b2348", "#26356b", "#34498c", "#4a63a8", "#6c84c0"], "oak": ["#3a2718", "#543923", "#6f4d2f", "#8a633d", "#a57c50"],
-     "leather": ["#3b1816", "#5a2420", "#7a332a", "#964838"], "slate": ["#2f343c", "#434a53", "#5a626b", "#747c83", "#92999d"], "glow": ["#0c7f8c", "#17b3bb", "#4fe3e2", "#a8fbf4", "#e6fffb"], "lamp": ["#f59a2c", "#ffc24a", "#ffe184", "#fff6cf"]}
-CARVED = "#1c2530"                                   # a rune with nobody aboard: only a groove
-# made up for Runebound, no real alphabet
-GLYPHS = ["..#.. .#.#. #...# .#.#. ..#.. #.#.# .###.", "#...# ##.## ..#.. .###. ..#.. #.#.# .#.#.", ".###. #...# ..#.. .#.#. ..#.. #...# .###.", "..#.. .#.#. #.#.# .#.#. ..#.. .#.#. #...#"]
-CREST = [".....###.....", "....#.#.#....", "#..#..#..#..#", "##.#.###.#.##", ".#.##.#.##.#.", ".##..###..##.", "..#...#...#..", "..###.#.###..", "....#.#.#....", ".....###....."]
+R = {"wood": ["#1f150b", "#341f14", "#45291c", "#5c3a22", "#74502f"], "iron": ["#17191f", "#2a2d36", "#3d4049", "#55575f", "#7f828b"], "brass": ["#5a3410", "#966822", "#d4a23e", "#ffe282"], "stone": ["#383b3d", "#4a4d4e", "#5c5f5f", "#707370", "#858881"],
+     "cloth": ["#96703f", "#c39a5e", "#dbb87c", "#ecd3a0", "#f8e8c4"], "leather": ["#2e1a12", "#4a2a1c", "#663a25", "#7f4d31"], "crystal": ["#4b2a86", "#6b3bb0", "#8a4fd0", "#b17df0", "#d7b2ff", "#f7ecff"]}
+# the two signs, as they are drawn in the guide. a, b, c: dimmer at the ends of a line, brightest in one spot
+SIGNS = {"lift": "...b... ..b.b.. .b...b. a.....a ...a... ...c... .accca.".split(), "push": "a..a... b...b.. b....b. b.....c b....b. b...b.. a..a...".split()}
+INKS = {"a": "#b17df0", "b": "#d7b2ff", "c": "#f7ecff"}
+COLD, WOKEN, LIT = range(3)                          # nobody aboard; aboard and still on the ground: all but the Lift runes; in the air: all of them
 
 class Ship(Prop):
     def __init__(s, name, size, bones, bounds): Model.__init__(s, name, size, bones, bounds, "mcrpg"); s.n = 0
@@ -31,7 +32,7 @@ class Ship(Prop):
     def disc(s, bone, c, r, deep, mat):
         """A round wheel facing front and back, out of three boxes. Each is a hair deeper, so no faces share a plane."""
         for i, (w, h) in enumerate([(2 * r, r), (r, 2 * r), (r * 2 - 4, r * 2 - 4)] if r > 4 else [(2 * r, 2 * r - 2), (2 * r - 2, 2 * r)]):
-            s.box(bone, (c[0] - w / 2, c[1] - h / 2, c[2] - deep / 2), (w, h, deep), mat, inf=.04 * i, key=f"{mat}@{c[0]},{c[1]}#{s.n}")
+            s.box(bone, (c[0] - w / 2, c[1] - h / 2, c[2] - deep / 2), (w, h, deep), mat, inf=.04 * i)
 
 def settle(m):
     """No two faces in one plane, or they flicker: of two untilted boxes that share one, the later grows by a hair until they don't."""
@@ -46,6 +47,11 @@ def settle(m):
         if not moved: return m
     raise SystemExit(f"{m.name}: faces still share a plane")
 
+def lower(m, by):
+    down = lambda v: (v[0], v[1] - by, v[2])
+    for c in (*m.cubes.values(), *m.sheets.values()): c["o"] = down(c["o"]); c.update({"pivot": down(c["pivot"])} if c.get("pivot") else {})
+    m.bones = [(n, up, down(at) if up else at, turn) for n, up, at, turn in m.bones]; return m
+
 def place(c, f, x, y):
     """Where a pixel of a box sits in the model."""
     (ox, oy, oz), (w, h, d) = c["o"], c["s"]
@@ -53,160 +59,102 @@ def place(c, f, x, y):
             "up": (ox + x + .5, oy + h, oz + d - y - .5), "down": (ox + x + .5, oy, oz + d - y - .5)}[f]
 
 def edge(f, x, y, w, h): return (.10 * (x == 0 or y == 0) - .12 * (x == w - 1 or y == h - 1)) if w > 2 and h > 2 else 0
-def rune(lit, near): return rgb(R["glow"][3 if near else 2]) + (GLOW,) if lit else rgb(CARVED)
-def stamp(rows, x, y, w, h):
-    gx, gy = x - (w - len(rows[0])) // 2, y - (h - len(rows)) // 2
-    return 0 <= gy < len(rows) and 0 <= gx < len(rows[0]) and rows[gy][gx] == "#"
 
-def shader(m, lit, balloon=None):
+def shader(m, glow):
     def paint(mat, key, f, x, y, w, h):
         c = m.cubes[key]; X, Y, Z = place(c, f, x, y); L = LIGHT[f]
-        if mat in ("oak", "wood"):                                      # planks run along the longest side of the box
-            long = max(range(3), key=lambda i: c["s"][i]); P = (X, Y, Z); along = P[long]
-            across = {"up": (X, Z), "down": (X, Z), "north": (X, Y), "south": (X, Y), "east": (Z, Y), "west": (Z, Y)}[f]; across = across[0] if long == {"up": 2, "down": 2, "north": 1, "south": 1, "east": 1, "west": 1}[f] else across[1]
-            row = math.floor(across / 4); t = .36 + .26 * noise(along / 5, row * 3.1, 1.3, f"{mat}{row}") + .18 * noise(along, across, 2.2, mat) + L + edge(f, x, y, w, h)
-            if min(w, h) > 4 and math.floor(across) % 4 == 0: t -= .20
-            elif min(w, h) > 4 and math.floor(along + row * 11) % 26 == 0: t -= .16
-            return pick(R[mat], t)
-        if mat == "balloon":
-            (cy, rx, ry, rz) = balloon; d = (X / rx, (Y - cy) / ry, Z / rz); n = math.hypot(*d) or 1
-            t = .56 + .34 * d[1] / n - .05 * abs(d[2]) / n + .16 * (noise(X + Z, Y, 5, "sail") - .5); az, side = abs(Z), f in ("east", "west")
-            if math.floor(az) % 14 == 0: t -= .15                                                                     # seams of the gores
-            ramp = "dye" if az > 28 else "canvas"
-            if side and abs(Z) < 13 and abs(Y - cy) < 10:                                                              # the crest, twice as big as a rune, dyed into the cloth
-                gx, gy = math.floor((Z + 13) / 2), math.floor((cy + 10 - Y) / 2)
-                if CREST[gy][gx] == "#": ramp = "dye"
-            if (math.floor(Z), math.floor(Y / 6)) in ((17, 13), (18, 13), (19, 13), (20, 13)) and side: t += .16       # a newer patch
-            return pick(R[ramp], t)
-        if mat in ("wheel", "wheelb"):                                                                                # the rune wheel: a millstone with a ring of runes
-            cx, cy = (float(v) for v in key.split("@")[1].split("#")[0].split(",")); r = math.hypot(X - cx, Y - cy); big = m.wheel
-            t = .44 + .30 * noise(X, Y + Z, 2.4, "mill") + L
-            if f in ("north", "south"):
-                a = (math.degrees(math.atan2(Y - cy, X - cx)) + 360) % 60
-                if big * .52 < r < big * .80 and 13 < a < 47 and not (26 < a < 34 and r > big * .66): return rune(lit, r < big * .66)
-                if r > big * .84 or big * .36 < r < big * .5: t -= .14
-                if r <= big * .3: return pick(R["iron"], .45 + .3 * (Y > cy) + .1 * noise(X, Y, 2, "nail"))
-            return pick(R["slate"], t)
-        if mat == "rune":
-            t = .42 + .34 * noise(X, Y + Z, 3, key) + L + edge(f, x, y, w, h)
-            if f in ("north", "south", "east", "west") and min(w, h) >= 5:
-                if w >= 5 and h >= 9 and stamp(GLYPHS[(len(key) + ("north", "east", "south", "west").index(f)) % 4].split(), x, y, w, h): return rune(lit, True)
-                if w >= 8 and y in (1, h - 2) and x % 3 != 0: return rune(lit, False)
-            return pick(R["slate"], t)
-        if mat == "lamp": return rgb(R["lamp"][3 if .25 < (x + .5) / w < .75 and .25 < (y + .5) / h < .75 else 1]) + (GLOW,)
-        if mat == "rope": return pick(R["rope"], .45 + .25 * ((x + y) % 3 == 0) - .15 * ((x + y) % 3 == 1) + L)
-        if mat in ("shieldb", "shieldc"):
-            dy, dz = Y - m.shield_y, (Z - m.shield_z + 6) % 12 - 6
-            if f in ("east", "west"):
-                r = math.hypot(dy, dz)
-                if r < 1.6: return pick(R["gold"], .75 - .15 * (dy < 0))
-                if r > (4.1 if m.wheel > 8 else 3.2): return pick(R["iron"], .6 + .2 * (dy > 0))
-                return pick(R["dye" if (mat == "shieldb") == (dy * dz > 0) else "canvas"], .55 + .05 * dy)
-            return pick(R["iron"], .5 + L)
-        t = .44 + .26 * noise(x, y, 3, key) + L + edge(f, x, y, w, h) + (.16 if mat in ("gold", "iron") and (x + y) % 6 == 0 else 0)
+        if mat == "wood":                                               # planks run along the longest side of the box
+            long = max(range(3), key=lambda i: c["s"][i]); P = (X, Y, Z); flat = {"up": (0, 2), "down": (0, 2), "north": (0, 1), "south": (0, 1), "east": (2, 1), "west": (2, 1)}[f]
+            across = P[flat[0] if long == flat[1] else flat[1]]; along = P[long]; row = math.floor(across / 4)
+            t = .44 + .28 * noise(along / 5, row * 3.1, 1.3, f"wood{row}") + .16 * noise(along, across, 2.2, "wood") + L + edge(f, x, y, w, h)
+            if min(w, h) > 4 and (math.floor(across) % 4 == 0 or math.floor(along + row * 11) % 26 == 0): t -= .24
+            return pick(R["wood"], t)
+        if mat == "crystal":
+            t = .30 + .20 * (((x * 2 + y) // 3) % 3) + .20 * noise(x, y, 3, key) + L * .6 + (.18 if x == 0 or y == 0 else 0)
+            return pick(R["crystal"], t if glow else t - .25) + ((GLOW,) if glow else ())
+        if ":" in mat:                                                  # a carved stone. "lift:down" has its sign on that face, "push2:south" twice as big
+            name, face = mat.split(":"); size = 2 if name[-1] == "2" else 1; sign = SIGNS[name[:4]]
+            if f == face or face == "out" and f in ("east", "west"):
+                a, b, W, H = (y, x, h, w) if f == "up" else (x, h - 1 - y, w, h) if f == "down" else (x, y, w, h)              # up: the sign points to the front
+                at = lambda a, b: (lambda q, r: sign[r][q] if 0 <= q < 7 and 0 <= r < 7 else ".")((a - (W - 7 * size) // 2) // size, (b - (H - 7 * size) // 2) // size)
+                ink, lit = at(a, b), glow == LIT or glow == WOKEN and name[:4] == "push"
+                if ink != ".": return rgb(INKS[ink]) + (GLOW,) if lit else rgb("#26282b")
+                if at(a, b + 1) != ".": return pick(R["stone"], .05)      # carved, not painted: dark above the groove, light under it
+                if at(a, b - 1) != ".": return pick(R["stone"], 1)
+            return pick(R["stone"], .40 + .28 * noise(X / 2.2, Y + Z, 1.7, "stone") + L + edge(f, x, y, w, h))
+        t = .42 + .26 * noise(x, y, 3, key) + L + edge(f, x, y, w, h) * (1.6 if mat in ("iron", "brass") else 1)
         return pick(R[mat], t)
     return paint
 
 def cloth(mat, key, x, y, w, h):
-    """Canvas on ribs, like a bat's wing: "wing" grows out from the hull along x, "fin" stands up. One scallop between two ribs along the back edge."""
-    if mat in ("wingl", "wingr", "tailr", "taill"):
-        s, c = (x if mat[-1] == "l" else w - 1 - x), h - 1 - y                                                       # from the root out, from the front back
-        ribs = 3
-    elif mat == "fin": s, c, ribs = h - 1 - y, x, 3
-    elif mat == "pennant": return None if abs(y - (h - 1) / 2) > (h - 1) / 2 * (1 - x / w * .4 * (key == "p1")) else pick(R["dye"], .55 + .25 * noise(x, y, 3, key)- .12 * (y == h - 1))
-    span, chord = (h, w) if mat == "fin" else (w, h)
-    u = (s + .5) / span; bay = u * ribs; q = bay - math.floor(bay); back = chord * (1 - .30 * u ** 1.5) - 3.2 * math.sin(math.pi * q)
-    if c > back or key.startswith("wing_") and s < 3 and c > 14: return None                                       # room for the pilot's shoulders
-    if c > back - 1: return pick(R["rope"], .35)
-    if q < 1.01 / (span / ribs) and s: return pick(R["oak"], .55 - .2 * (c / chord))
-    t = .60 + .18 * noise(s, c, 4, key) + .14 * math.sin(math.pi * q) - .12 * c / chord
-    dyed = math.floor(bay) == ribs - 1 and not key.startswith("wing_")
-    return pick(R["dye" if dyed else "canvas"], t)
+    """Parchment on dark wood ribs: "wing" is a dragonfly's, along x from the body out; "sail" stands up from the rail, in two pieces."""
+    if mat[:4] == "wing" or mat[:4] == "tail":
+        s, c = (x if mat[-1] == "l" else w - 1 - x), h - 1 - y; u = (s + .5) / w; front = 0 if u < .9 else (u - .9) * 22; back = h * (.40 + .60 * math.sin(math.pi * (.10 + .74 * u))) - (max(0, u - .9) * 25)
+        if not front <= c < back: return None
+        vein = math.floor(h * .36)
+        if c >= back - 1 or c < front + 1 or c == vein or (s % 7 == 3 if c < vein else s % 5 == 2): return pick(R["wood"], .85 - .3 * u)
+        if mat[:4] == "wing" and .76 < u < .86 and c < vein: return pick(R["cloth"], 0)                                        # the dark cell every dragonfly has near the tip
+        return pick(R["cloth"], .72 + .2 * noise(s, c, 4, key) - .25 * c / h)
+    s, c = h - 1 - y + (h if key.startswith("top") else 0), x; u = (s + .5) / (2 * h); q = s / 10 - math.floor(s / 10)
+    lead = 8.4 * max(0, u - .5) + max(0, u - .92) * 90; back = w * (.74 + .26 * math.sin(math.pi * min(1, .12 + .80 * u)) - .34 * max(0, u - .55) ** 1.2) - max(0, u - .92) * 90 - 3 * math.sin(math.pi * q)
+    if not lead <= c < back: return None
+    if s % 10 == 0 or s == 2 * h - 1 or c >= back - 1 or c < lead + 1: return pick(R["wood"], .8)
+    if 21 < s < 28 and 24 < c < 31: return pick(R["cloth"], .40 + .1 * noise(s, c, 3, "patch"))
+    return pick(R["cloth"], .70 + .22 * noise(s / 2, c, 5, "sail") + .10 * math.sin(math.pi * q) - .22 * c / w)
 
 def plane():
-    b = [("root", None, (0, 0, 0), None), ("body", "root", (0, 18, 8), None), ("prop", "body", (0, 19, -34), None), ("tail", "body", (0, 20, 32), None), ("rudder", "tail", (0, 22, 40), None), ("p0", "rudder", (0, 42, 37.4), None), ("p1", "p0", (0, 42, 45.4), None),
-         ("stick", "body", (0, 17, -5), None)]
-    for q, k in (("l", 1), ("r", -1)): b += [("wing_" + q, "body", (7 * k, 22, -8), (0, 0, -5 * k)), ("out_" + q, "wing_" + q, (30 * k, 22, -8), (0, -6 * k, -7 * k)), ("elev_" + q, "tail", (3 * k, 21, 34), None)]
-    m = Ship("rune_plane", (256, 256), b, {"visible_bounds_width": 9, "visible_bounds_height": 5, "visible_bounds_offset": [0, 1.5, 0]}); m.wheel = 8; m.shield_y = 18; m.shield_z = 7
-    # hull: a skiff, open where you sit
-    m.box("body", (-5, 12, -21), (10, 3, 40), "oak"); m.pair("body", (5, 13, -21), (2, 8, 40), "oak"); m.halves("body", (6.4, 19.3, -22), (1, 2, 42), "gold", True); m.halves("body", (6.3, 13.5, -19), (1, 3, 36), "dye", True); m.pair("body", (6.8, 14, 4), (1, 8, 6), "shieldb"); m.pair("body", (6.85, 15, 3), (1, 6, 8), "shieldb")
-    m.box("body", (-5, 14, -20), (10, 6, 13), "oak"); m.box("body", (-5.5, 13, -28), (11, 9, 7), "oak"); m.box("body", (-4.5, 14, -31.5), (9, 9, 4), "iron")
-    m.box("body", (-5, 14, 18), (10, 7, 8), "oak"); m.box("tail", (-3.5, 16, 25), (7, 5, 9), "oak"); m.box("tail", (-2, 18, 33), (4, 3, 12), "wood"); m.box("body", (-6.6, 12.6, -24), (13, 9, 2), "iron", inf=.2); m.box("body", (-7, 12.4, 15.5), (14, 9, 2), "iron", inf=.1)
-    # the pilot's place
-    m.box("body", (-4, 15, 4), (8, 1, 9), "leather"); m.box("body", (-4.5, 15, 13), (9, 10, 2), "leather", rot=(-10, 0, 0), pivot=(0, 15, 13)); m.box("body", (-5, 19.5, -8), (10, 3, 3), "rune", rot=(20, 0, 0)); m.box("stick", (-.5, 15, -3), (1, 7, 1), "wood"); m.box("stick", (-2.5, 21.6, -3.1), (5, 1, 1), "rope")
-    # what pulls it: a rune wheel with four paddles
-    m.disc("prop", (0, 19, -34), 8, 4, "wheel"); first = None
-    for i in range(4): first = m.box("prop", (-2, 26, -34.5), (4, 9, 1), "oak", rot=(0, 24, 90 * i), pivot=(0, 19, -34), like=first) if first else m.box("prop", (-2, 26, -34.5), (4, 9, 1), "oak", rot=(0, 24, 0), pivot=(0, 19, -34))
-    m.box("prop", (-2, 17, -38), (4, 4, 3), "iron")
-    # wings: canvas on a spar, held up by a standing stone where the two halves meet
+    b = [("root", None, (0, 0, 0), None), ("body", "root", (0, 16, 8), None), ("stick", "body", (0, 16, -1), None), ("tail1", "body", (0, 17, 24), None), ("tail2", "tail1", (0, 17, 36), None), ("tail3", "tail2", (0, 17.5, 48), None)]
+    for q, k in (("l", 1), ("r", -1)):
+        b += [("fore_" + q, "body", (6 * k, 25.5, -14), (0, 13 * k, 0)), ("hind_" + q, "body", (6 * k, 24.9, -5), (0, -10 * k, 0))] + [(f"leg{i}_{q}", "body", (5 * k, 14, z), None) for i, z in enumerate((-15, -4, 14))]
+    m = Ship("rune_plane", (256, 128), b, {"visible_bounds_width": 9, "visible_bounds_height": 5, "visible_bounds_offset": [0, 1.5, 0]})
+    # head and chest
+    m.box("body", (-5, 13, -19), (10, 9, 19), "wood"); m.box("body", (-4, 13, -26), (8, 8, 7), "wood"); m.box("body", (-3, 14, -29), (6, 5, 3), "wood"); m.box("body", (-5.5, 12.5, -20.5), (11, 10, 2), "brass"); m.pair("body", (3.4, 15, -27), (4, 6, 6), "iron"); m.pair("body", (2.8, 16, -28), (4, 4, 8), "iron")
+    # the Push rune, tilted back to where you see it from your seat, and the four wings that beat on it
+    m.box("body", (-6, 21, -18), (12, 3, 17), "iron"); m.box("body", (-5, 18.2, -16), (10, 9, 13), "push:up", rot=(-24, 0, 0), pivot=(0, 23, -4))
     for q, k in (("l", 1), ("r", -1)):
         o = lambda a, n: a if k > 0 else -a - n
-        m.sheet("wing_" + q, "wing_" + q, (o(6, 25), 22.5, -13), (25, 0, 27), "wing" + q); m.sheet("out_" + q, "out_" + q, (o(30, 20), 22.5, -13), (20, 0, 22), "wing" + q); m.sheet("elev_" + q, "elev_" + q, (o(2, 17), 20.6, 33), (17, 0, 15), "tail" + q)
-    m.pair("wing_", (4, 21.5, -14), (27, 2, 2), "wood"); m.pair("out_", (30, 21.6, -13.8), (20, 1, 1), "wood", inf=.25); m.pair("wing_", (6, 21.4, 2), (25, 1, 1), "wood"); m.pair("out_", (30, 21.5, 1), (15, 1, 1), "wood")
-    m.pair("wing_", (26, 9, -15.5), (7, 16, 9), "rune"); m.pair("wing_", (27, 25, -14), (5, 2, 6), "slate"); m.pair("wing_", (28, 27, -13), (3, 1, 4), "slate"); m.pair("wing_", (27, 7, -14), (5, 2, 6), "slate"); m.pair("wing_", (25.5, 20.3, -16), (8, 3, 10), "iron", inf=-.2)
-    m.pair("elev_", (2, 20, 32.4), (17, 1, 1), "wood")
-    # tail
-    m.sheet("fin", "rudder", (0, 21, 37), (0, 18, 15), "fin"); m.box("rudder", (-.5, 20.5, 36.4), (1, 24, 1), "wood")
-    for i in range(2): m.sheet(f"p{i}", f"p{i}", (0, 40, 37.4 + 8 * i), (0, 4, 8), "pennant")
-    # skids, and the ropes that hold it all
-    m.pair("body", (9, 0, -20), (2, 2, 36), "wood"); m.pair("body", (9.1, .1, -25.5), (2, 2, 6), "wood", rot=(-32, 0, 0), pivot=(10, 1, -20), inf=-.1); m.box("body", (-.9, 0, 26), (2, 2, 5), "wood"); m.rope("body", (0, 1, 27), (0, 17, 26), "wood")
-    for z in (-15, 10):
-        for k in (1, -1): m.rope("body", (10 * k, 1.5, z), (5 * k, 13, z), "iron")
-    for k, q in ((1, "l"), (-1, "r")): m.rope("wing_" + q, (6 * k, 14, -13), (26 * k, 21, -13)); m.rope("wing_" + q, (6 * k, 14, 2), (26 * k, 21, 2))
-    return m
-
-CY = 88
-def airship():
-    b = [("root", None, (0, 0, 0), None), ("hull", "root", (0, 20, 0), None), ("core", "hull", (0, 34, 8), None), ("helm", "hull", (0, 28, 21), None), ("wheel", "hull", (0, 21, 58), None), ("rudder", "hull", (0, 10, 50), None),
-         ("sky", "root", (0, 62, 0), None), ("lamp_f", "hull", (0, 40, -63), None), ("p0", "sky", (0, 124.5, 33), None), ("p1", "p0", (0, 124.5, 41), None)]
-    for q, k in (("l", 1), ("r", -1)): b += [("oar1_" + q, "hull", (17 * k, 17, -16), (0, 0, 10 * k)), ("oar2_" + q, "hull", (17 * k, 17, 14), (0, 0, 10 * k)), ("lamp_" + q, "hull", (13 * k, 46, 46), None)]
-    m = Ship("rune_airship", (512, 512), b, {"visible_bounds_width": 11, "visible_bounds_height": 9, "visible_bounds_offset": [0, 3.5, 0]}); m.wheel = 12; m.shield_y = 21; m.shield_z = 6
-    # hull: a longship
-    m.halves("hull", (-2, 0, -38), (4, 4, 80), "wood"); m.box("hull", (-9, 3, -34), (18, 6, 72), "oak"); m.box("hull", (-14, 8, -38), (28, 7, 80), "oak"); m.pair("hull", (14, 13, -38), (3, 10, 80), "oak")
-    m.halves("hull", (16.4, 21.7, -40), (1, 2, 84), "gold", True); m.halves("hull", (16.3, 13.4, -39), (1, 3, 82), "dye", True); m.halves("hull", (13.3, 8.5, -36), (1, 2, 76), "wood", True)
-    m.box("hull", (-12, 9, -47), (24, 14, 10), "oak"); m.box("hull", (-7, 7, -54), (14, 17, 8), "oak"); m.box("hull", (-8, 4, -42), (16, 6, 9), "oak"); m.box("hull", (-12.6, 21.6, -47.6), (25, 2, 4), "wood")
-    # prow: it climbs, curls back over and carries the bow lamp
-    m.box("hull", (-2, 4, -58), (4, 22, 5), "wood"); m.box("hull", (-2, 24, -60), (4, 12, 4), "wood", rot=(12, 0, 0), pivot=(0, 24, -58), inf=-.1); m.box("hull", (-1.5, 34, -64), (3, 12, 3), "wood", rot=(-8, 0, 0), pivot=(0, 34, -62)); m.box("hull", (-1.5, 43, -68), (3, 3, 7), "wood", inf=-.1); m.box("hull", (-1.5, 39.5, -69), (3, 5, 3), "wood", inf=-.2)
-    # stern: a raised deck for the helm
-    m.box("hull", (-12, 7, 41), (24, 16, 8), "oak"); m.box("hull", (-13.9, 14, 26), (28, 6, 17), "oak"); m.box("hull", (-13, 23, 46), (26, 6, 2), "oak"); m.box("hull", (-14, 28.6, 45.5), (28, 2, 3), "wood"); m.pair("hull", (12, 23, 45), (2, 25, 2), "wood"); m.pair("hull", (14.5, 23, 28), (2, 6, 2), "wood"); m.pair("hull", (14.4, 28.6, 27), (2, 1, 20), "wood")
-    m.box("hull", (-5, 20, 32), (10, 5, 6), "wood"); m.box("hull", (-4, 25, 32), (8, 1, 6), "leather"); m.box("hull", (-1.5, 15, 22), (3, 12, 3), "wood")
-    m.disc("helm", (0, 28, 20.5), 4, 1, "gold"); [m.box("helm", (-.5, 31.5, 20), (1, 3, 1), "wood", rot=(0, 0, 45 * i), pivot=(0, 28, 20.5), like=None if not i else "spoke", key="spoke" if not i else None) for i in range(8)]
-    for z in (-12, -27): m.box("hull", (-13.8, 15, z), (27, 4, 6), "wood", like="bench" if z < -12 else None, key="bench" if z == -12 else None); m.pair("hull", (3.5, 19, z), (9, 1, 6), "leather", **({"key": "seat"} if z == -12 else {"like": "seat"}))
-    # shields along the side
-    for i, z in enumerate((-30, -18, 6, 18)):
-        mat = "shieldb" if i % 2 else "shieldc"; m.pair("hull", (17.2, 16, z - 3), (1, 10, 6), mat); m.pair("hull", (17.25, 18, z - 5), (1, 6, 10), mat)
-    # the heart: a standing stone that wants to go up, held down by iron
-    m.box("core", (-5, 24, 3), (10, 22, 10), "rune"); m.box("core", (-4, 46, 4), (8, 4, 8), "slate"); m.box("core", (-3, 49.5, 5), (5, 3, 5), "slate"); m.box("core", (-4, 20, 4), (8, 4, 8), "slate"); m.box("hull", (-8, 15, 0), (16, 2, 16), "iron")
-    for x in (-7.5, 5.5):
-        for z in (.5, 13.5): m.box("hull", (x, 17, z), (2, 14, 2), "iron", like="claw" if (x, z) != (-7.5, .5) else None, key="claw" if (x, z) == (-7.5, .5) else None)
-    for z in (.2, 13.8): m.box("hull", (-8, 30, z), (16, 2, 2), "iron", inf=.1)
-    m.pair("hull", (6, 29.8, 2), (2, 2, 12), "iron")
-    # what pushes it, and what steers
-    m.disc("wheel", (0, 21, 58), 12, 4, "wheel"); m.box("hull", (-2, 19, 48), (4, 4, 9), "iron"); first = None
-    for i in range(6): k = m.box("wheel", (-3, 31, 57.5), (6, 10, 1), "oak", rot=(0, 28, 60 * i), pivot=(0, 21, 58), like=first); first = first or k
-    m.box("rudder", (-1, 0, 49.5), (2, 9, 5), "oak")
-    # oars with canvas on them
+        for name, y, z, n, d in (("fore", 25.5, -17, 42, 10), ("hind", 24.9, -7, 38, 12)):
+            m.sheet(f"{name}_{q}", f"{name}_{q}", (o(7, n), y, z), (n, 0, d), "wing" + q); m.box(f"{name}_{q}", (o(4, 34), y - .5, z - .4), (34, 1, 1), "wood", inf=.15, **({"like": name} if k < 0 else {"key": name})); m.box(f"{name}_{q}", (o(5.2, 4), y - 1.5, z), (4, 3, 5), "brass", **({"like": "hinge"} if (name, k) != ("fore", 1) else {"key": "hinge"}))
+    # where you sit: on the stone with the Lift rune
+    m.box("body", (-5, 9, 1), (10, 4, 11), "lift:down"); m.box("body", (-3, 12.6, -1), (6, 2, 25), "wood"); m.box("body", (-4, 14, 3), (8, 2, 9), "leather"); m.pair("body", (6, 15, -3), (2, 2, 25), "wood"); m.pair("body", (5, 9.5, 2), (1, 7, 2), "iron"); m.pair("body", (5, 9.5, 9), (1, 7, 2), "iron")
+    m.box("stick", (-.5, 15, -1), (1, 8, 1), "wood"); m.box("stick", (-3, 22.4, -1.1), (6, 1, 1), "leather")
+    # the source: one amethyst crystal in an iron cradle
+    m.box("body", (-4, 14, 14), (8, 3, 8), "iron"); m.box("body", (-2.5, 16.5, 15.5), (5, 10, 5), "crystal", rot=(-8, 45, 0), pivot=(0, 17, 18)); m.box("body", (-1.5, 26, 16.5), (3, 4, 3), "crystal", rot=(-8, 45, 0), pivot=(0, 17, 18))
+    m.pair("body", (3, 16.5, 17), (1, 6, 2), "iron", rot=(0, 0, 10), pivot=(3.5, 16.5, 18)); m.box("body", (-1, 16.5, 21), (2, 6, 1), "iron", rot=(-8, 0, 0), pivot=(0, 16.5, 21))
+    # tail, thinner with every joint
+    m.box("tail1", (-3.5, 13.5, 21.5), (7, 6, 14), "wood"); m.box("tail2", (-2.5, 14.5, 36), (5, 5, 12), "wood"); m.box("tail3", (-2, 15.5, 48), (4, 4, 11), "wood"); m.box("tail2", (-3, 14, 35), (6, 6, 2), "brass"); m.box("tail3", (-2.5, 15, 47), (5, 5, 2), "brass")
+    for q, k in (("l", 1), ("r", -1)): m.sheet("tail_" + q, "tail3", (1 if k > 0 else -15, 17.6, 52), (14, 0, 10), "tail" + q, rot=(0, -28 * k, 0), pivot=(0, 17.6, 54))
+    # six legs
     for q, k in (("l", 1), ("r", -1)):
-        for n, z in ((1, -16), (2, 14)):
-            o = lambda a, w: a if k > 0 else -a - w
-            m.sheet(f"oar{n}_{q}", f"oar{n}_{q}", (o(18, 27), 17.6, z - 6), (27, 0, 21), "wing" + q); m.rope(f"oar{n}_{q}", (15 * k, 17.5, z - 6), (46 * k, 17.5, z - 6), "wood", 2)
-    # lamps
-    m.box("lamp_f", (-2.5, 31, -70), (5, 6, 5), "lamp", inf=-.4); m.box("lamp_f", (-3, 36.4, -70.5), (6, 1, 6), "iron"); m.box("lamp_f", (-3, 30.4, -70.5), (6, 1, 6), "iron"); m.rope("lamp_f", (0, 37, -67.5), (0, 40, -67.5), "iron")
-    m.pair("lamp_", (10.5, 38, 43.5), (5, 6, 5), "lamp", inf=-.4); m.pair("lamp_", (10, 43.4, 43), (6, 1, 6), "iron"); m.pair("lamp_", (10, 37.4, 43), (6, 1, 6), "iron"); m.pair("lamp_", (12.5, 44, 45.5), (1, 3, 1), "iron")
-    # the balloon: crossed boxes, painted as one round thing (shader "balloon")
-    def ring(rows, z, l, tag, mat="balloon", inf=0):
-        for i, (w, h) in enumerate(rows):
-            for side in ((-z - l, z) if z is not None else (-l / 2,)):
-                key = f"{tag}{i}"; m.box("sky", (-w / 2, CY - h / 2, side), (w, h, l), mat, inf=inf + .03 * i, **({"like": key} if key in m.cubes else {"key": key}))
-    ring([(52, 22), (42, 36), (28, 44)], None, 60, "mid"); ring([(44, 18), (34, 30), (22, 36)], 30, 10, "a"); ring([(34, 14), (26, 22), (16, 28)], 40, 7, "b"); ring([(22, 8), (16, 14), (8, 18)], 47, 5, "c"); ring([(8, 8)], 52, 3, "d", "gold")
-    ring([(52, 22), (42, 36), (28, 44)], 21, 2, "band", "rope", .6)
-    m.halves("sky", (-2, 62, -46), (4, 3, 92), "wood")
-    for z in (-26, 24):
-        m.box("sky", (-17, 62.4, z), (34, 2, 2), "wood", like="yard" if z > 0 else None, key="yard" if z < 0 else None)
-        for k in (1, -1): m.rope("sky", (15.5 * k, 23, z + (-6 if z < 0 else 8)), (16 * k, 63, z + 1)); m.rope("sky", (16.5 * k, 63, z + 1), (24 * k, 78, z + 1))
-    m.rope("sky", (0, 24, -56), (0, 63, -42)); [m.rope("sky", (12.8 * k, 48, 46), (2 * k, 63, 42)) for k in (1, -1)]
-    m.sheet("fin", "sky", (0, 98, 32), (0, 24, 24), "fin"); m.sheet("fin_l", "sky", (15, CY, 34), (22, 0, 20), "taill"); m.sheet("fin_r", "sky", (-37, CY, 34), (22, 0, 20), "tailr")
-    for i in range(2): m.sheet(f"p{i}", f"p{i}", (0, 122, 33 + 8 * i), (0, 5, 8), "pennant")
-    m.box("sky", (-.5, 98, 31.6), (1, 30, 1), "wood"); [m.box("sky", (15 if k > 0 else -37, CY - .5, 33.4), (22, 1, 1), "wood", like="finspar" if k < 0 else None, key="finspar" if k > 0 else None) for k in (1, -1)]
+        for i, z in enumerate((-15, -4, 14)): d = (-4, 0, 5)[i]; m.rope(f"leg{i}_{q}", (5 * k, 14, z), (14 * k, 16, z + d), "wood", 2); m.rope(f"leg{i}_{q}", (14 * k, 16.5, z + d), (17 * k, 6, z + 1.6 * d), "iron", 2); m.box(f"leg{i}_{q}", (17 * k - 1.5, 5, z + 1.6 * d - 1.5), (3, 1, 3), "iron", **({"like": "foot"} if (i, k) != (0, 1) else {"key": "foot"}))
+    return lower(m, 5)
+
+def airship():
+    b = [("root", None, (0, 0, 0), None), ("hull", "root", (0, 16, 0), None), ("helm", "hull", (0, 30, 21), None), ("rudder", "hull", (0, 8, 46), None)]
+    for q, k in (("l", 1), ("r", -1)): b += [("sail_" + q, "hull", (15 * k, 24, 2), (0, 0, 40 * k)), ("top_" + q, "sail_" + q, (15 * k, 56, 2), (0, 0, -14 * k))]
+    m = Ship("rune_airship", (512, 256), b, {"visible_bounds_width": 10, "visible_bounds_height": 7, "visible_bounds_offset": [0, 2.5, 0]})
+    # hull, on a keel with four carved stones
+    m.halves("hull", (-2, 0, -40), (4, 5, 84), "wood"); m.halves("hull", (-9, 4, -36), (18, 6, 76), "wood"); m.halves("hull", (-14, 10, -38), (28, 6, 80), "wood"); m.halves("hull", (13, 14, -38), (3, 10, 80), "wood", True)
+    m.halves("hull", (15.5, 18, -38), (1, 2, 80), "wood", True); m.halves("hull", (13.4, 12, -37), (1, 2, 78), "wood", True); m.box("hull", (-11, 9, -47), (22, 15, 10), "wood"); m.box("hull", (-6, 6, -54), (12, 18, 8), "wood"); m.box("hull", (-7, 3, -44), (14, 7, 9), "wood"); m.halves("hull", (12.6, 23.6, -39), (4, 2, 82), "wood", True); m.box("hull", (-11.6, 23.4, -47.6), (23, 2, 9), "wood"); m.box("hull", (-6.6, 23.3, -54.6), (13, 4, 8), "wood"); m.pair("hull", (12.7, 25.4, 27), (3, 5, 2), "wood"); m.pair("hull", (12.7, 25.4, 40), (3, 5, 2), "wood"); m.pair("hull", (12.5, 29.6, 26), (3, 2, 18), "wood")
+    for z in (-24, 12): m.pair("hull", (5, 1.5, z), (6, 10, 12), "lift:out", **({"key": "stone"} if z < 0 else {"like": "stone"}))
+    # iron ribs, bolted from the keel up to the rail
+    for z in (-33, -8, 28): m.pair("hull", (15.2, 9, z), (2, 16, 3), "iron", **({"key": "rib"} if z == -33 else {"like": "rib"})); m.pair("hull", (8, 3.4, z), (7, 7, 3), "iron", **({"key": "rib2"} if z == -33 else {"like": "rib2"})); m.pair("hull", (12.2, 24.6, z - .5), (5, 2, 4), "brass", **({"key": "cap"} if z == -33 else {"like": "cap"}))
+    # bow
+    m.box("hull", (-2, 3, -59), (4, 23, 6), "wood"); m.box("hull", (-1.5, 24, -61), (3, 13, 4), "wood", rot=(14, 0, 0), pivot=(0, 24, -58)); m.box("hull", (-2, 34.5, -65.5), (4, 4, 5), "brass"); m.box("hull", (-2.5, 9, -59.6), (5, 3, 7), "iron")
+    # stern: the helm, and the Push rune behind it
+    m.box("hull", (-11, 6, 41), (22, 19, 7), "wood"); m.box("hull", (-13.5, 15, 26), (27, 6, 16), "wood"); m.box("hull", (-13, 9, 47), (26, 26, 3), "iron"); m.box("hull", (-10, 12, 48), (20, 20, 4), "push2:south"); [m.box("hull", (x, y, 47.5), (4, 4, 4), "brass", **({"like": "corner"} if (x, y) != (-14, 8) else {"key": "corner"})) for x in (-14, 10) for y in (8, 32)]
+    m.box("hull", (-5, 20, 31), (10, 4, 7), "wood"); m.box("hull", (-4, 23.6, 31), (8, 1, 7), "leather"); m.box("hull", (-1.5, 15, 22), (3, 14, 3), "wood"); m.box("rudder", (-1, 0, 44.5), (2, 9, 11), "wood"); m.box("rudder", (-1.5, 2, 44), (3, 2, 8), "iron")
+    m.disc("helm", (0, 30, 20.6), 4, 1, "wood"); m.box("helm", (-1, 29, 19.6), (2, 2, 3), "brass"); [m.box("helm", (-.5, 33, 20.1), (1, 3, 1), "wood", rot=(0, 0, 45 * i), pivot=(0, 30, 20.6), like=None if not i else "spoke", key="spoke" if not i else None) for i in range(8)]
+    # benches for three, and a chest
+    m.box("hull", (-13, 16, -13), (26, 3, 6), "wood"); m.pair("hull", (3, 18.8, -13), (9, 1, 6), "leather", key="seat"); m.box("hull", (-13, 16, -27), (13, 3, 6), "wood"); m.box("hull", (-12, 18.8, -27), (9, 1, 6), "leather", like="seat")
+    m.box("hull", (1, 16, -31), (12, 7, 11), "wood"); m.box("hull", (.7, 22.6, -31.3), (12, 4, 11), "wood", inf=.2); m.box("hull", (6, 20.5, -20.4), (2, 4, 1), "brass"); m.box("hull", (2.5, 16, -31.6), (1, 11, 12), "iron"); m.box("hull", (10.5, 16, -31.6), (1, 11, 12), "iron")
+    # the source: a crystal in a cage in the middle of the deck
+    m.box("hull", (-7, 15.5, -3), (14, 3, 14), "iron"); m.box("hull", (-7, 38, -3), (14, 2, 14), "iron"); m.box("hull", (-3.5, 18, .5), (7, 13, 7), "crystal", rot=(0, 45, 0), pivot=(0, 18, 4)); m.box("hull", (-2, 30.5, 2), (4, 6, 4), "crystal", rot=(0, 45, 0), pivot=(0, 18, 4)); m.box("hull", (2, 18, 7), (3, 7, 3), "crystal", rot=(-12, 20, 14), pivot=(3, 18, 8)); m.box("hull", (-5, 18, -2), (3, 8, 3), "crystal", rot=(10, 30, -12), pivot=(-3, 18, 0))
+    [m.box("hull", (x, 18, z), (1, 20, 1), "iron", inf=.2, **({"like": "bar"} if (x, z) != (-6.5, -2.5) else {"key": "bar"})) for x in (-6.5, 5.5) for z in (-2.5, 9.5)]; [m.box("hull", (x, 37.2, z), (3, 3, 3), "brass", **({"like": "knob"} if (x, z) != (-7.6, -3.6) else {"key": "knob"})) for x in (-7.6, 4.6) for z in (-3.6, 8.6)]
+    # two sails, leaning out from the rails so the helmsman sees ahead
+    for q, k in (("l", 1), ("r", -1)):
+        like = lambda n: {"key": n} if k > 0 else {"like": n}
+        m.sheet("sail_" + q, "sail_" + q, (15 * k, 26, -20), (0, 30, 50), "sail"); m.sheet("top_" + q, "top_" + q, (15 * k, 56, -20), (0, 30, 50), "sail"); m.box("sail_" + q, (15 * k - 1.5, 20, -19), (3, 36, 3), "wood", **like("mast")); m.box("top_" + q, (15 * k - 1, 55, -18), (2, 28, 2), "wood", rot=(-8, 0, 0), pivot=(15 * k, 56, -17), **like("topmast"))
+        m.box("sail_" + q, (15 * k - 1, 25, -20), (2, 1, 42), "wood", **like("boom")); m.box("sail_" + q, (15 * k - 2, 54, -19.5), (4, 3, 4), "brass", **like("joint")); m.box("sail_" + q, (15 * k - 2.5, 21, -20), (5, 3, 5), "iron", **like("foot"))
     return m
-SHIPS = {"rune_plane": (lambda: settle(plane()), None), "rune_airship": (lambda: settle(airship()), (CY, 26, 22, 55))}
+SHIPS = {"rune_plane": lambda: settle(plane()), "rune_airship": lambda: settle(airship())}

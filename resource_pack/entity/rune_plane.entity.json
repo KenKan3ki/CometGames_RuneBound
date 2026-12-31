@@ -8,6 +8,7 @@
       },
       "textures": {
         "cold": "textures/entity/rune_plane_cold",
+        "woken": "textures/entity/rune_plane_woken",
         "lit": "textures/entity/rune_plane_lit"
       },
       "geometry": {
@@ -18,20 +19,20 @@
       },
       "scripts": {
         "initialize": [
+          "variable.awake = 0.0;",
           "variable.ride = 0.0;",
           "variable.go = 0.0;",
           "variable.bank = 0.0;",
           "variable.tilt = 0.0;",
-          "variable.spin = 0.0;",
-          "variable.row = 0.0;"
+          "variable.beat = 0.0;"
         ],
         "pre_animation": [
-          "variable.ride = math.clamp(variable.ride + (query.has_rider ? 0.9 : -0.6) * query.delta_time, 0.0, 1.0);",
+          "variable.awake = math.clamp(variable.awake + (query.has_rider ? 1.0 : -1.0) * query.delta_time, 0.0, 1.7);",
+          "variable.ride = math.clamp((variable.awake - 0.5) / 1.2, 0.0, 1.0); variable.ride = variable.ride * variable.ride * (3.0 - 2.0 * variable.ride);",
           "variable.go = variable.go + (math.min(1.0, query.modified_move_speed) * variable.ride - variable.go) * math.min(1.0, query.delta_time * 2.0);",
           "variable.bank = variable.bank + (math.clamp(query.yaw_speed * -4.0, -14.0, 14.0) * variable.ride - variable.bank) * math.min(1.0, query.delta_time * 3.0);",
           "variable.tilt = variable.tilt + (math.clamp(query.vertical_speed * -2.0, -10.0, 10.0) * variable.ride - variable.tilt) * math.min(1.0, query.delta_time * 3.0);",
-          "variable.spin = math.mod(variable.spin + query.delta_time * variable.ride * (360.0 + 540.0 * variable.go), 360.0);",
-          "variable.row = math.mod(variable.row + query.delta_time * 150.0 * variable.ride, 360.0);"
+          "variable.beat = math.mod(variable.beat + query.delta_time * variable.ride * (900.0 + 500.0 * variable.go), 720.0);"
         ],
         "animate": [
           "fly"

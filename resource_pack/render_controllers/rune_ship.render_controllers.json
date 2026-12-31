@@ -6,6 +6,7 @@
         "textures": {
           "Array.runes": [
             "Texture.cold",
+            "Texture.woken",
             "Texture.lit"
           ]
         }
@@ -17,7 +18,7 @@
         }
       ],
       "textures": [
-        "Array.runes[query.has_rider]"
+        "Array.runes[query.has_rider ? (query.is_on_ground ? 1.0 : 2.0) : 0.0]"
       ]
     }
   }

@@ -12,15 +12,8 @@
           ],
           "position": [
             0,
-            "math.sin(query.life_time * 90 + 0) * 0.7 * variable.ride",
+            "math.sin(variable.beat * 0.5) * 0.4 * variable.ride",
             0
-          ]
-        },
-        "prop": {
-          "rotation": [
-            0,
-            0,
-            "variable.spin * 1.0"
           ]
         },
         "stick": {
@@ -30,67 +23,95 @@
             "variable.bank * 0.9"
           ]
         },
-        "rudder": {
+        "tail1": {
           "rotation": [
-            0,
-            "variable.bank * -1.0",
+            "variable.tilt * -0.4 + math.sin(query.life_time * 95 + -50) * 1.5 * variable.ride",
+            "variable.bank * -0.45",
             0
           ]
         },
-        "wing_l": {
+        "tail2": {
           "rotation": [
-            0,
-            0,
-            "math.sin(query.life_time * 130 + 0) * -1.3 * variable.go"
-          ]
-        },
-        "wing_r": {
-          "rotation": [
-            0,
-            0,
-            "-(math.sin(query.life_time * 130 + 0) * -1.3 * variable.go)"
-          ]
-        },
-        "out_l": {
-          "rotation": [
-            0,
-            0,
-            "(math.sin(query.life_time * 130 + -60) * -3.0 - 2.0) * variable.go - 0.6 * math.sin(query.life_time * 60 + 0)"
-          ]
-        },
-        "out_r": {
-          "rotation": [
-            0,
-            0,
-            "-((math.sin(query.life_time * 130 + -60) * -3.0 - 2.0) * variable.go - 0.6 * math.sin(query.life_time * 60 + 0))"
-          ]
-        },
-        "elev_l": {
-          "rotation": [
-            "variable.tilt * 1.2",
-            0,
+            "variable.tilt * -0.4 + math.sin(query.life_time * 95 + -100) * 1.5 * variable.ride",
+            "variable.bank * -0.45",
             0
           ]
         },
-        "elev_r": {
+        "tail3": {
           "rotation": [
-            "variable.tilt * 1.2",
-            0,
+            "variable.tilt * -0.4 + math.sin(query.life_time * 95 + -150) * 1.5 * variable.ride",
+            "variable.bank * -0.45",
             0
           ]
         },
-        "p0": {
+        "fore_l": {
           "rotation": [
+            "math.cos(variable.beat - 0) * 9.0 * variable.ride",
             0,
-            "math.sin(query.life_time * 200 + 0) * (5.0 + 9.0 * variable.go)",
-            0
+            "5.0 - 7.0 * variable.ride - math.sin(variable.beat - 0) * (19.0 - 5.0 * variable.go) * variable.ride"
           ]
         },
-        "p1": {
+        "fore_r": {
           "rotation": [
+            "math.cos(variable.beat - 0) * 9.0 * variable.ride",
             0,
-            "math.sin(query.life_time * 200 + -70) * (8.0 + 14.0 * variable.go)",
-            0
+            "-(5.0 - 7.0 * variable.ride - math.sin(variable.beat - 0) * (19.0 - 5.0 * variable.go) * variable.ride)"
+          ]
+        },
+        "hind_l": {
+          "rotation": [
+            "math.cos(variable.beat - 120) * 9.0 * variable.ride",
+            0,
+            "5.0 - 7.0 * variable.ride - math.sin(variable.beat - 120) * (17.0 - 5.0 * variable.go) * variable.ride"
+          ]
+        },
+        "hind_r": {
+          "rotation": [
+            "math.cos(variable.beat - 120) * 9.0 * variable.ride",
+            0,
+            "-(5.0 - 7.0 * variable.ride - math.sin(variable.beat - 120) * (17.0 - 5.0 * variable.go) * variable.ride)"
+          ]
+        },
+        "leg0_l": {
+          "rotation": [
+            "-14.0 * variable.ride",
+            0,
+            "30.0 * variable.ride"
+          ]
+        },
+        "leg0_r": {
+          "rotation": [
+            "-14.0 * variable.ride",
+            0,
+            "-(30.0 * variable.ride)"
+          ]
+        },
+        "leg1_l": {
+          "rotation": [
+            "4.0 * variable.ride",
+            0,
+            "30.0 * variable.ride"
+          ]
+        },
+        "leg1_r": {
+          "rotation": [
+            "4.0 * variable.ride",
+            0,
+            "-(30.0 * variable.ride)"
+          ]
+        },
+        "leg2_l": {
+          "rotation": [
+            "22.0 * variable.ride",
+            0,
+            "30.0 * variable.ride"
+          ]
+        },
+        "leg2_r": {
+          "rotation": [
+            "22.0 * variable.ride",
+            0,
+            "-(30.0 * variable.ride)"
           ]
         }
       }
