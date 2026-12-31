@@ -78,7 +78,7 @@ ok(TRINKETS[HOOK].charges === 6 && /Charges: 6/.test(itemLore(HOOK).join(" ").re
   scene(slab); await go(5); look(0.5, 79, 11.5); await use(); await go(20); p.hp = 0; await go(2); ok(!h(), "you die: it stops"); await go(9); ok(!claws().length, "and no claw is left"); }
 ok(!w.errors, "no errors in the event handlers");
 { // the Rune Sling: it waits, turns to where you look, throws you there, and is ready again
-  const { aimOf, findSlings } = await import("./s/engine/sling.js");
+  const { aimOf } = await import("./s/engine/sling.js");
   const throwOf = async (deg, world_ = () => false) => { scene(world_); await go(5); hurl(p, deg); let top = 0, n = 0; while (n++ < 400 && (h() || n < 5)) { await go(1); top = Math.max(top, p.location.y - 64); } return { far: p.location.z, top, n }; };
   const hurl = (q, deg) => { q.look = unit(0, Math.sin(deg * rad), Math.cos(deg * rad)); H.hurl(makeCtx(q, "other", {}).sure(), q, aimOf({ x: -deg, y: 0 })); }, H = await import("./s/engine/vine_hook.js"), { makeCtx } = await import("./s/engine/api.js");
   const mid = await throwOf(45), flat = await throwOf(0), up = await throwOf(90);
@@ -86,7 +86,7 @@ ok(!w.errors, "no errors in the event handlers");
   ok(flat.far > 20 && up.far > 15 && up.top < 40, `looking level or straight up still throws you forward (${flat.far.toFixed(0)} and ${up.far.toFixed(0)} blocks)`);
   const wall = await throwOf(45, (x, y, z) => z >= 20 && z < 22 && y < 90); ok(wall.far < 20 && p.isOnGround && !hurt, "a wall in the way: you come down in front of it, unhurt");
   scene(() => false); await go(5); let riders = [], out = 0; const props = { "mcrpg:throw": 0 }, sling = { id: "sl", location: { ...p.location }, dimension: w.dim, yaw: 170, getComponent: () => ({ getRiders: () => riders, ejectRider() { out++; riders = []; } }), getProperty: (k) => props[k], setProperty: (k, x) => { props[k] = x; }, getRotation() { return { x: 0, y: this.yaw }; }, setRotation(r) { this.yaw = r.y; } };
-  const get = world.getDimension; world.getDimension = (d) => ({ getEntities: (o) => (o?.families?.[0] === "rune_sling" ? (d === "overworld" ? [sling] : []) : get.call(world, d).getEntities(o)) }); findSlings();   // the game loop ticks it from here
+  const get = world.getDimension; world.getDimension = (d) => ({ getEntities: (o) => (o?.families?.[0] === "rune_sling" ? (d === "overworld" ? [sling] : []) : get.call(world, d).getEntities(o)) }); await go(25);   // the game loop has to find it and run it by itself: 0.71.6 and 0.72.1 never looked, and nothing happened when John sat down
   p.getRotation = () => ({ x: -45, y: -170 }); const tick = async (n) => { await go(n); }, state = () => props["mcrpg:throw"];
   await tick(10); ok(state() === 0, "empty, it does nothing"); riders = [p]; await tick(30); ok(state() === 1 && !out, "somebody gets on: it wakes, and waits"); riders = []; await tick(4); ok(state() === 0, "you get off in time: nothing happens");
   riders = [p]; await tick(40); ok(Math.abs(((sling.yaw + 170 + 540) % 360) - 180) < 2 && !out, `it turned the short way to where you look (${sling.yaw})`); await tick(24); ok(out === 1 && state() === 2 && h()?.mode === "glide", "after three seconds it throws you");

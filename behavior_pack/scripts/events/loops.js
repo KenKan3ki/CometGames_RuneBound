@@ -131,6 +131,7 @@ export function everySecond() {
   }
   tickArrows();               // forget skill arrows that never hit anything
   attempt("ships", findShips);
+  attempt("slings", findSlings);
 }
 
 /** 0.64.0: the Vanguard's Resolve fills while a hostile mob is close (John: "passively regen some when being close"). That counts as a fight, so it doesn't fade either. */

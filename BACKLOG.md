@@ -1,6 +1,6 @@
 # Runebound backlog
 
-Up to date for version 0.72.1, checked on December 31, 2026. This is the only backlog: every session reads and changes it here.
+Up to date for version 0.72.2, checked on December 31, 2026. This is the only backlog: every session reads and changes it here.
 
 **How to update it:** pull first, then move or edit the row in the same commit as the work. John decides the order, and nothing gets built from here until he says so. New ideas from him go under Next. Numbers in brackets are the version's note in `docs/notes/`.
 
@@ -40,7 +40,7 @@ The tests pass for all of these, but only John can say if they work in Minecraft
 | Item | What John asked for | What to check |
 | --- | --- | --- |
 | Grapple: jumping off throws you up | "when you jump to exit it, it launches you up a bit or smt like that because it was hard to get on top of the tower", and on the climbing: "Only the edge" (0.72.0). About 4 blocks up, and onto the top of the wall when that's within 6 blocks above your feet. It's the Vine Hook with an iron claw and chain: "Rename it Grapple" | If a jump gets him onto a tower, if it's too strong in the open, and if he stays on top. Swinging, climbing, the pull, the chain and six hooks were good on his PS5 (test pack 1.1.6) |
-| Rune Sling | "can you make a new rune machine" (December 31). Our pick from his guide: a catapult with two Push stones that throws you where you look. He saw the pictures: "Zip the Rune Sling", then "Push everything in main and give me the zip" (0.72.1, [notes](docs/notes/rune-ships.md)). It was in his test build 0.71.6 first | If it throws him about 50 blocks and smoothly, if it turns with him in the seat, if he lands unhurt |
+| Rune Sling | "can you make a new rune machine" (December 31). Our pick from his guide: a catapult with two Push stones that throws you where you look. He saw the pictures: "Zip the Rune Sling", then "Push everything in main and give me the zip" (0.72.1, [notes](docs/notes/rune-ships.md)). It was in his test build 0.71.6 first, and did nothing: "Nothings is happening when i sit down". Mended in 0.72.2 ([note](docs/notes/0.72.2.md)) | If it chimes three times and throws him now. If it throws him about 50 blocks and smoothly, if it turns with him in the seat, if he lands unhurt |
 | Rune Plane and Rune Airship | "make a RunePunk type airship and airplane that could work in minecraft bedrock", then "They both fly, but can you make the plane faster and can you center the runes im the stones on all the ships" (0.72.0, [how they work](docs/notes/rune-ships.md)). Every class can craft them. They're in the creative menu under Equipment, Rune Machines | Both flew smoothly on his PS5, and looked right. New since: the plane's speed (about 13 blocks a second, worked out) and the centered runes. Also: if friends fit on the airship, and if crouch + use with an empty hand packs one up |
 | Taunt with friends | "Taunt first": the eight skills that taunt really turn monsters round, and so does the Provoke rune (0.72.0) | It works for him alone (PS5, test pack 1.1.6). With a friend: does a mob that is after the friend come to the Vanguard, and stay? |
 | A summon costs what it locks | "should the mana needed to summon a summon also be the amount of mana it locks?", then yes (0.72.0) | If summons feel too dear when he's low on mana |
