@@ -28,6 +28,7 @@ The world is medieval, and runes do what steam does elsewhere. Anyone with a chi
 - **A summon costs the mana it locks** [John]: one number.
 - **Metals** [John], for machines and trim only, never tools or armor: 4 iron ingots and 1 coal or charcoal make 4 dark iron, 3 copper ingots and 1 gold ingot make 4 brass.
 - **Whatever flies without its own wings uses the Lift rune** [John]. A pet has it on its saddle. The first flying pet after the airplane is the cloud ray.
+- **Flying rules** [John]: the ships run on Refined Amethyst from a slot of their own ("a slot on both ships would be nice") and the pilot can't cast ("no casting"). Our choice: they float down when empty. In since 0.74.0.
 - **Particles aren't always on** [John]: "particles shouldn't always be active, imagine if theres 100s of them near".
 - **The Guitar becomes a Lute** [John]: the classic one with a bent-back head, no rune on it. The item id stays `mcrpg:guitar`.
 - **Washi, Atlas and Castle armor get a new look** [John]. Names, recipes and bonuses stay, and his originals are kept. Castle keeps its stone and gate and loses the towers, flag and moat. [idea] Washi becomes dark leather with strips of inked parchment, Atlas a cloak made of one old map.
@@ -75,4 +76,3 @@ The world is medieval, and runes do what steam does elsewhere. Anyone with a chi
 - Lift as a skill rune, number 61. A lift platform, a hover boat, rune rails for his server.
 - Places: a rune lamp, a carver's workshop, a sleeping golem, a sky dock.
 - The background story: old masters carved five great runes to hold five beasts, which broke them. The pieces are the five sigils. John will rewrite it when he likes.
-- Flying rules: runs on Refined Amethyst, floats down when empty, no skills while you steer.

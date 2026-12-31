@@ -1,7 +1,7 @@
 # Runebound notes: the Rune Plane, the Rune Airship and the Rune Sling
 **Both ships are in since 0.72.0, the Rune Sling since 0.72.1** (Dec 31). The builds below are John's test zips. His PS5 results with the ships: 0.72.0.md.
 
-## Fuel, and the airship's chest opens (Dec 31). Not tried in Minecraft
+## Fuel, the slot and the chest (0.74.0, Dec 31). Not tried in Minecraft
 - John, 17:46: "start on : Ship extras: the plane and airship burn Refined Amethyst, and the airship gets a chest that opens." 18:06, about where the crystals go: "a slot on both ships would be nice". All numbers and the other choices below are ours.
 - **How far:** one full crystal lasts 5 minutes in the plane (about 3,900 blocks) and 10 in the airship (about 3,500), what comes back by itself on the way counted in. It takes 40 minutes to refill (10 near amethyst), so one crystal is a trip and a few keep you flying. `BURNS` and `SIP` in engine/ships.js: a sip every 6 seconds, because each one writes the item.
 - **Only while it flies** or runs along the ground. Sitting in it on the ground is free, and so is creative. The Rune Sling needs none.
@@ -18,7 +18,7 @@
 - Tests: tools/t_ship_fuel.mjs, all of it through the game loop.
 - **Ask John after he plays:** does crouch + use open the slot and the chest, on the PS5 and with touch, and does your own bag still open afterwards (MCPE-115861: a horse's screen without a slot once locked it)? Do only crystals fit? Is the ship drawn at a good size in it? Does an empty one float down, and fly again with a new crystal? Is 5 and 10 minutes right? Does the chest creak twice?
 
-## The pilot can't cast (Dec 31). Not tried in Minecraft
+## The pilot can't cast (0.74.0, Dec 31). Not tried in Minecraft
 - John, 18:12, on whether the pilot can cast while flying: "Zip it, no casting". Only in the pilot's seat of the two ships, also while it stands on the ground. Passengers cast, and so does anybody on the Sky Manta or in the Rune Sling.
 - **Off:** every button (use, crouch + use, Hold, overdraw, special bolt), Strike skills on your hits and arrows, and the imbue seal. A press gives the dull knock and grey puff of refuse.js, no text and no cost; hits stay quiet. A held button starts no channel, and the bow doesn't say a skill shot is ready. Plain hits and arrows still work.
 - **Still on, our choice:** armor. A Guard skill goes off by itself when you're hit, so the pilot isn't helpless. Only the ones that move you (Blink, Tumble, Escape Artist and the like) wait, fully charged, because they'd take you out of the seat. Also still on: trinkets, food, the Grimoire, learning a Worn Scroll, songs and summons that were there before.

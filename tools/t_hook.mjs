@@ -79,11 +79,14 @@ ok(TRINKETS[HOOK].charges === 6 && /Charges: 6/.test(itemLore(HOOK).join(" ").re
 ok(!w.errors, "no errors in the event handlers");
 { // the Rune Sling: it waits, turns to where you look, throws you there, and is ready again
   const { aimOf } = await import("./s/engine/sling.js");
-  const throwOf = async (deg, world_ = () => false) => { scene(world_); await go(5); hurl(p, deg); let top = 0, n = 0; while (n++ < 400 && (h() || n < 5)) { await go(1); top = Math.max(top, p.location.y - 64); } return { far: p.location.z, top, n }; };
+  const throwOf = async (deg, world_ = () => false, each) => { scene(world_); await go(5); hurl(p, deg); let top = 0, n = 0; while (n++ < 400 && (h() || n < 5)) { each?.(n); await go(1); top = Math.max(top, p.location.y - 64); } return { far: p.location.z, top, n }; };
   const hurl = (q, deg) => { q.look = unit(0, Math.sin(deg * rad), Math.cos(deg * rad)); H.hurl(makeCtx(q, "other", {}).sure(), q, aimOf({ x: -deg, y: 0 })); }, H = await import("./s/engine/vine_hook.js"), { makeCtx } = await import("./s/engine/api.js");
   const mid = await throwOf(45), flat = await throwOf(0), up = await throwOf(90);
-  ok(mid.far > 35 && mid.far < 60 && mid.top > 10 && p.isOnGround && !hurt, `45 degrees up: ${mid.far.toFixed(0)} blocks far, ${mid.top.toFixed(0)} high, ${(mid.n / 20).toFixed(1)} seconds, unhurt`);
-  ok(flat.far > 20 && up.far > 15 && up.top < 40, `looking level or straight up still throws you forward (${flat.far.toFixed(0)} and ${up.far.toFixed(0)} blocks)`);
+  ok(mid.far > 75 && mid.far < 115 && mid.top > 10 && p.isOnGround && !hurt, `45 degrees up: ${mid.far.toFixed(0)} blocks far, ${mid.top.toFixed(0)} high, ${(mid.n / 20).toFixed(1)} seconds, unhurt`);
+  ok(flat.far > 70 && up.far > 30 && up.top < 50, `looking level or straight up still throws you forward (${flat.far.toFixed(0)} and ${up.far.toFixed(0)} blocks)`);
+  // 0.72.3, John: "it barely launches the player 20 blocks". The seat puts you down a little beside where you sat, a push gets lost, the connection is slow: the throw goes on
+  for (const [what, each, lag] of [["put down 2 blocks aside", (n) => { if (n === 3) p.location = { ...p.location, x: p.location.x + 2 }; }, 0], ["the first push is lost", (n) => { if (n < 4) late.length = 0; }, 0], ["pushes 6 ticks late", undefined, 6], ["6 ticks late and put aside", (n) => { if (n === 8) p.location = { ...p.location, x: p.location.x - 2.5 }; }, 6]]) {
+    LAG = lag; const t = await throwOf(45, undefined, each); LAG = 0; ok(t.far > 75 && t.far < 130 && !hurt, `${what}: still ${t.far.toFixed(0)} blocks, unhurt`); }
   const wall = await throwOf(45, (x, y, z) => z >= 20 && z < 22 && y < 90); ok(wall.far < 20 && p.isOnGround && !hurt, "a wall in the way: you come down in front of it, unhurt");
   scene(() => false); await go(5); let riders = [], out = 0; const props = { "mcrpg:throw": 0 }, sling = { id: "sl", location: { ...p.location }, dimension: w.dim, yaw: 170, getComponent: () => ({ getRiders: () => riders, ejectRider() { out++; riders = []; } }), getProperty: (k) => props[k], setProperty: (k, x) => { props[k] = x; }, getRotation() { return { x: 0, y: this.yaw }; }, setRotation(r) { this.yaw = r.y; } };
   const get = world.getDimension; world.getDimension = (d) => ({ getEntities: (o) => (o?.families?.[0] === "rune_sling" ? (d === "overworld" ? [sling] : []) : get.call(world, d).getEntities(o)) }); await go(25);   // the game loop has to find it and run it by itself: 0.71.6 and 0.72.1 never looked, and nothing happened when John sat down
