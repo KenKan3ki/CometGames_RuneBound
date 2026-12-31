@@ -64,6 +64,9 @@ def edge(f, x, y, w, h): return (.10 * (x == 0 or y == 0) - .12 * (x == w - 1 or
 def shader(m, glow):
     def paint(mat, key, f, x, y, w, h):
         c = m.cubes[key]; X, Y, Z = place(c, f, x, y); L = LIGHT[f]
+        if mat == "chest":                                              # wood, and open at the top
+            if f == "up" and 0 < x < w - 1 and 0 < y < h - 1: return pick(R["wood"], .02 + .16 * (y == 1))
+            mat = "wood"
         if mat == "wood":                                               # planks run along the longest side of the box
             long = max(range(3), key=lambda i: c["s"][i]); P = (X, Y, Z); flat = {"up": (0, 2), "down": (0, 2), "north": (0, 1), "south": (0, 1), "east": (2, 1), "west": (2, 1)}[f]
             across = P[flat[0] if long == flat[1] else flat[1]]; along = P[long]; row = math.floor(across / 4)
@@ -137,7 +140,7 @@ def plane():
     return lower(m, 5)
 
 def airship():
-    b = [("root", None, (0, 0, 0), None), ("hull", "root", (0, 16, 0), None), ("helm", "hull", (0, 30, 21), None), ("rudder", "hull", (0, 8, 46), None)]
+    b = [("root", None, (0, 0, 0), None), ("hull", "root", (0, 16, 0), None), ("helm", "hull", (0, 30, 21), None), ("rudder", "hull", (0, 8, 46), None), ("lid", "hull", (7, 22.7, -31.2), None)]
     for q, k in (("l", 1), ("r", -1)): b += [("sail_" + q, "hull", (18 * k, 24, 2), (0, 0, 40 * k)), ("top_" + q, "sail_" + q, (18 * k, 56, 2), (0, 0, -14 * k))]
     m = Ship("rune_airship", (512, 256), b, {"visible_bounds_width": 10, "visible_bounds_height": 7, "visible_bounds_offset": [0, 2.5, 0]})
     # hull, on a keel with four carved stones
@@ -152,9 +155,10 @@ def airship():
     m.box("hull", (-11, 6, 41), (22, 19, 7), "wood"); m.box("hull", (-13.5, 15, 26), (27, 6, 16), "wood"); m.box("hull", (-13, 9, 47), (26, 26, 3), "iron"); m.box("hull", (-10, 12, 48), (20, 20, 4), "push2:south"); [m.box("hull", (x, y, 47.5), (4, 4, 4), "brass", **({"like": "corner"} if (x, y) != (-14, 8) else {"key": "corner"})) for x in (-14, 10) for y in (8, 32)]
     m.box("hull", (-5, 20, 31), (10, 4, 7), "wood"); m.box("hull", (-4, 23.6, 31), (8, 1, 7), "leather"); m.box("hull", (-1.5, 15, 22), (3, 14, 3), "wood"); m.box("rudder", (-1, 0, 44.5), (2, 9, 11), "wood"); m.box("rudder", (-1.5, 2, 44), (3, 2, 8), "iron")
     m.disc("helm", (0, 30, 20.6), 4, 1, "wood"); m.box("helm", (-1, 29, 19.6), (2, 2, 3), "brass"); [m.box("helm", (-.5, 33, 20.1), (1, 3, 1), "wood", rot=(0, 0, 45 * i), pivot=(0, 30, 20.6), like=None if not i else "spoke", key="spoke" if not i else None) for i in range(8)]
-    # benches for three, and a chest
+    # benches for three, and a chest whose lid opens
     m.box("hull", (-13, 16, -13), (26, 3, 6), "wood"); m.pair("hull", (3, 18.8, -13), (9, 1, 6), "leather", key="seat"); m.box("hull", (-13, 16, -27), (13, 3, 6), "wood"); m.box("hull", (-12, 18.8, -27), (9, 1, 6), "leather", like="seat")
-    m.box("hull", (1, 16, -31), (12, 7, 11), "wood"); m.box("hull", (.7, 22.6, -31.3), (12, 4, 11), "wood", inf=.2); m.box("hull", (6, 20.5, -20.4), (2, 4, 1), "brass"); m.box("hull", (2.5, 16, -31.6), (1, 11, 12), "iron"); m.box("hull", (10.5, 16, -31.6), (1, 11, 12), "iron")
+    m.box("hull", (1, 16, -31), (12, 7, 11), "chest"); m.box("lid", (.7, 22.6, -31.3), (12, 4, 11), "wood", inf=.2); m.box("lid", (6, 20.5, -20.4), (2, 4, 1), "brass")
+    for x in (2.5, 10.5): m.box("hull", (x, 16, -31.6), (1, 6, 12), "iron"); m.box("lid", (x, 23, -31.6), (1, 4, 12), "iron")
     # the source: a crystal in a cage in the middle of the deck, low so the helmsman sees over it
     m.box("hull", (-7, 15.5, -3), (14, 3, 14), "iron"); m.box("hull", (-7, 28, -3), (14, 2, 14), "iron"); m.box("hull", (-3.5, 18, .5), (7, 7, 7), "crystal", rot=(0, 45, 0), pivot=(0, 18, 4)); m.box("hull", (-2, 24.5, 2), (4, 3, 4), "crystal", rot=(0, 45, 0), pivot=(0, 18, 4)); m.box("hull", (2, 18, 7), (3, 5, 3), "crystal", rot=(-12, 20, 14), pivot=(3, 18, 8)); m.box("hull", (-5, 18, -2), (3, 6, 3), "crystal", rot=(10, 30, -12), pivot=(-3, 18, 0))
     [m.box("hull", (x, 18, z), (1, 10, 1), "iron", inf=.2, **({"like": "bar"} if (x, z) != (-6.5, -2.5) else {"key": "bar"})) for x in (-6.5, 5.5) for z in (-2.5, 9.5)]; [m.box("hull", (x, 27.2, z), (3, 3, 3), "brass", **({"like": "knob"} if (x, z) != (-7.6, -3.6) else {"key": "knob"})) for x in (-7.6, 4.6) for z in (-3.6, 8.6)]

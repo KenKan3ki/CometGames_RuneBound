@@ -58,6 +58,13 @@ export function burn(player, amount) {
   return false;
 }
 
+/** All the fuel a player carries, in crystals that hold at least `least` (burn takes from one at a time). */
+export function fuelOf(player, least = 1) {
+  const inv = inventoryOf(player); let sum = used(player).reduce((n, k) => n + (k.c >= least ? k.c : 0), 0);
+  for (let i = 0; i < (inv?.size ?? 0); i++) { const stack = inv.getItem(i); if (stack?.typeId === FULL) sum += FUEL.charges * stack.amount; }
+  return sum;
+}
+
 /** Every second (events/loops.js): the crystals you carry fill, and a full one goes back on the stack. */
 export function tickFuel(player) {
   const s = st(player), list = used(player), now = system.currentTick;

@@ -13,11 +13,15 @@ for (const id of SHIPS) {
   ok(e.description.identifier === id && e.description.is_summonable, `${n}: can be placed`);
   const same = ["physics", "is_tamed", "movement.fly", "can_fly", "navigation.fly", "jump.static", "behavior.player_ride_tamed", "body_rotation_always_follows_head"], all = { ...manta.components, ...manta.component_groups["mcrpg:bound"] };
   ok(same.every((k) => c[`minecraft:${k}`] && JSON.stringify(c[`minecraft:${k}`]) === JSON.stringify(all[`minecraft:${k}`])) && c["minecraft:free_camera_controlled"] && c["minecraft:vertical_movement_action"], `${n}: built to be flown like the Sky Manta, which flies on John's PS5`);
-  ok(c["minecraft:flying_speed"].value > 0 && c["minecraft:movement"].value > 0 && !JSON.stringify(g).match(/physics|speed|movement/), `${n}: no gravity and its full speed at all times, nothing to switch on`);
+  ok(c["minecraft:flying_speed"].value > 0 && c["minecraft:movement"].value > 0 && !JSON.stringify(g).includes("physics"), `${n}: no gravity and its full speed from the start, nothing to switch on`);
+  const v = "minecraft:vertical_movement_action", s = (x) => JSON.stringify([x["minecraft:movement"], x["minecraft:flying_speed"], x[v]]), ev = e.events;
+  ok(s(g["mcrpg:fuelled"]) === s(c) && g["mcrpg:dry"]["minecraft:flying_speed"].value === 0 && g["mcrpg:dry"]["minecraft:movement"].value === 0 && g["mcrpg:dry"][v].vertical_velocity === 0
+    && ev["mcrpg:dry"].add.component_groups[0] === "mcrpg:dry" && ev["mcrpg:dry"].remove.component_groups[0] === "mcrpg:fuelled" && ev["mcrpg:fuelled"].add.component_groups[0] === "mcrpg:fuelled" && ev["mcrpg:fuelled"].remove.component_groups[0] === "mcrpg:dry", `${n}: out of fuel it stands still, and gets the same speed back`);
   ok(c["minecraft:rideable"].seat_count === c["minecraft:rideable"].seats.length, `${n}: a place for each of its ${c["minecraft:rideable"].seat_count} seats`);
-  const item = read(`${BP}/items/${n}.json`)["minecraft:item"], table = c["minecraft:interact"].interactions[0].spawn_items.table, drops = read(`${BP}/${table}`).pools[0].entries[0].name;
+  const item = read(`${BP}/items/${n}.json`)["minecraft:item"], drops = read(`${BP}/loot_tables/entities/${n}.json`).pools[0].entries[0].name;
   ok(item.components["minecraft:entity_placer"].entity === id && drops === item.description.identifier, `${n}: the item places it, and packing it up gives the item back`);
-  ok(c["minecraft:interact"].interactions[0].on_interact.filters.all_of.some((f) => f.test === "rider_count" && f.value === 0), `${n}: nobody packs it up under somebody`);
+  if (n === "rune_airship") ok(c["minecraft:inventory"].container_type === "chest_boat" && c["minecraft:inventory"].inventory_size === 27 && !c["minecraft:inventory"].private && !c["minecraft:interact"] && c["minecraft:rideable"].crouching_skip_interact, "rune_airship: a chest like the chest boat's, nothing else answers a crouched press, and it falls out if the ship is ever destroyed");
+  else ok(c["minecraft:interact"].interactions[0].on_interact.filters.all_of.some((f) => f.test === "rider_count" && f.value === 0), `${n}: nobody packs it up under somebody`);
   const d = read(`${RP}/entity/${n}.entity.json`)["minecraft:client_entity"].description, bones = read(`${RP}/models/entity/${n}.geo.json`)["minecraft:geometry"][0].bones.map((b) => b.name), moved = Object.keys(read(`${RP}/animations/${n}.animation.json`).animations[d.animations.fly].bones);
   ok(Object.values(d.textures).every((t) => existsSync(`${RP}/${t}.png`)) && moved.every((b) => bones.includes(b)), `${n}: its textures are there and every bone that moves exists`);
 }
@@ -28,7 +32,7 @@ for (const id of SHIPS) {
   ok(Object.values(d.textures).every((t) => existsSync(`${RP}/${t}.png`)) && read(`${BP}/items/rune_sling.json`)["minecraft:item"].components["minecraft:entity_placer"].entity === "mcrpg:rune_sling", "rune_sling: its textures are there and the item places it");
 }
 const w = newWorld(); await run(1); const p = addPlayer("ann"), q = addPlayer("bob"); w.players = [p, q];
-const ship = { typeId: "mcrpg:rune_airship", getComponent: () => ({ getRiders: () => [p, q] }) };
+const ship = { typeId: "mcrpg:rune_airship", getProperty: () => 2, getComponent: () => ({ getRiders: () => [p, q] }) };
 let falls, seated = new Set([p, q]);
 for (const x of [p, q]) { const get = x.getComponent.bind(x); x.getComponent = (n) => (n === "minecraft:riding" ? (seated.has(x) ? { entityRidingOn: ship } : undefined) : get(n)); x.addEffect = (id) => { if (id === "slow_falling") falls.push(x.id); }; x.isOnGround = false; x.isInWater = false; }
 falls = []; tickShips(p); tickShips(q); ok(falls.length === 2, "aboard: slow falling, for a passenger too");
@@ -37,8 +41,8 @@ falls = []; await run(400); ok(falls.filter((i) => i === p.id).length >= 19, "an
 p.isOnGround = true; await run(25); falls = []; await run(60); ok(!falls.includes(p.id), "on the ground it ends");
 falls = []; tickShips(p); ok(!falls.length, "who isn't aboard is left alone");
 { // tickFleet, over a floor at y 64
-  const mk = (y, riders = []) => ({ location: { x: 0, y, z: 0 }, isOnGround: false, prop: 0, down: 0, dimension: { getBlockFromRay: (o, _d, { maxDistance }) => (o.y - 64 <= maxDistance ? { block: { location: { x: 0, y: 63, z: 0 } }, faceLocation: { x: 0.5, y: 1, z: 0.5 } } : undefined) },
-    getProperty() { return this.prop; }, setProperty(_k, v) { this.prop = v; }, getComponent: () => ({ getRiders: () => riders }), applyImpulse(v) { this.down += v.y; } });
+  const mk = (y, riders = []) => ({ location: { x: 0, y, z: 0 }, isOnGround: false, prop: 0, down: 0, dimension: { heightRange: { min: -64, max: 320 }, getBlockFromRay: (o, _d, { maxDistance }) => (o.y - 64 <= maxDistance ? { block: { location: { x: 0, y: 63, z: 0 } }, faceLocation: { x: 0.5, y: 1, z: 0.5 } } : undefined) },
+    getProperty(k) { return k === "mcrpg:height" ? this.prop : 2; }, setProperty(k, v) { if (k === "mcrpg:height") this.prop = v; }, id: `s${y}${riders.length}`, getComponent: () => ({ getRiders: () => riders }), applyImpulse(v) { this.down += v.y; } });
   const parked = mk(64), left = mk(90), low = mk(66), flown = mk(90, [p]), hover = mk(64.2, [p]), gone = { get location() { throw new Error("InvalidEntityError"); } };
   const get = world.getDimension; world.getDimension = (d) => (d === "overworld" ? { getEntities: () => [gone, parked, left, low, flown, hover] } : { getEntities: () => { throw new Error("unloaded"); } });
   findShips(); tickFleet(); world.getDimension = get;

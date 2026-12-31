@@ -32,6 +32,13 @@
             0
           ]
         },
+        "lid": {
+          "rotation": [
+            "math.pow(1.0 - variable.lid, 3.0) * 78.0 - 78.0",
+            0,
+            0
+          ]
+        },
         "sail_l": {
           "rotation": [
             0,

@@ -39,13 +39,13 @@
           "variable.air_to = 0.0;"
         ],
         "pre_animation": [
-          "variable.awake = math.clamp(variable.awake + (query.has_rider ? 1.0 : -1.0) * query.delta_time, 0.0, 1.7);",
+          "variable.awake = math.clamp(variable.awake + ((query.has_rider && query.property('mcrpg:fuel') > 0.0) ? 1.0 : -1.0) * query.delta_time, 0.0, 1.7);",
           "variable.ride = math.clamp((variable.awake - 0.5) / 1.2, 0.0, 1.0); variable.ride = variable.ride * variable.ride * (3.0 - 2.0 * variable.ride);",
           "variable.go = variable.go + (math.min(1.0, query.modified_move_speed) * variable.ride - variable.go) * math.min(1.0, query.delta_time * 2.0);",
           "variable.bank = variable.bank + (math.clamp(query.yaw_speed * -4.0, -14.0, 14.0) * variable.ride - variable.bank) * math.min(1.0, query.delta_time * 3.0);",
           "variable.tilt = variable.tilt + (math.clamp(query.vertical_speed * -2.0, -10.0, 10.0) * variable.ride - variable.tilt) * math.min(1.0, query.delta_time * 3.0);",
           "variable.beat = math.mod(variable.beat + query.delta_time * variable.ride * (900.0 + 500.0 * variable.go), 720.0);",
-          "variable.air_to = query.property('mcrpg:height') < 1.0 ? 0.0 : ((query.has_rider && (query.property('mcrpg:height') > 1.0 || query.vertical_speed > -0.3)) ? 1.0 : 0.1);",
+          "variable.air_to = query.property('mcrpg:height') < 1.0 ? 0.0 : ((query.has_rider && query.property('mcrpg:fuel') > 0.0 && (query.property('mcrpg:height') > 1.0 || query.vertical_speed > -0.3)) ? 1.0 : 0.1);",
           "variable.air = variable.air + math.clamp(variable.air_to - variable.air, (query.property('mcrpg:height') < 1.0 ? -6.0 : -2.5) * query.delta_time, 1.6 * query.delta_time);",
           "variable.g = math.clamp(variable.g + (query.property('mcrpg:height') < 1.0 ? 8.0 : -5.0) * query.delta_time, 0.0, 1.0);",
           "variable.thud = (query.property('mcrpg:height') < 1.0 && variable.up_t > 0.35) ? 1.0 : math.max(0.0, variable.thud - query.delta_time * 1.5);",

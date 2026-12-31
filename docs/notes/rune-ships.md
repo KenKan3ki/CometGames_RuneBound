@@ -1,6 +1,22 @@
 # Runebound notes: the Rune Plane, the Rune Airship and the Rune Sling
 **Both ships are in since 0.72.0, the Rune Sling since 0.72.1** (Dec 31). The builds below are John's test zips. His PS5 results with the ships: 0.72.0.md.
 
+## Fuel, and the airship's chest opens (Dec 31). Not tried in Minecraft
+- John, 17:46: "start on : Ship extras: the plane and airship burn Refined Amethyst, and the airship gets a chest that opens." All numbers and the choices below are ours.
+- **How far:** one full crystal lasts 5 minutes in the plane (about 3,900 blocks) and 10 in the airship (about 3,500), what comes back by itself on the way counted in. It takes 40 minutes to refill (10 near amethyst), so one crystal is a trip and a few keep you flying. `BURNS` and `SIP` in engine/ships.js: a sip every 6 seconds, because each one writes the item.
+- **Only while it flies** or runs along the ground. Sitting in it on the ground is free, and so is creative. The pilot's crystals go first, then the other riders'. The Rune Sling needs none.
+- **The last minute:** the runes and the crystal flicker and it chimes every 4 seconds. **Empty:** they go dark, a hum runs down, and the ship floats down at 3 blocks a second with everybody in it; the airship holds its wings out still. Nobody is thrown out or hurt. No text but the one line when you get on.
+- **It wakes** at 10 fuel (a new crystal, or 4 minutes of waiting), not at the first drop, or it would hop.
+- **How it stops:** the groups `mcrpg:dry` (speed 0) and `mcrpg:fuelled` (the same speed as in the base) take turns, as Mojang's Happy Ghast does with adult_mobile and adult_immobile. The way down is the push that already brings empty ships down.
+- **Over the void** nothing sinks lower than 5 blocks above the bottom of the world, empty ships too, so a chest can't be lost there.
+- **The chest:** 27 slots, `minecraft:inventory` with `container_type: chest_boat` as in Mojang's chest_boat.json. Crouch and use the airship, or open your bag while you're aboard (Mojang calls that intended, MCPE-153346). It's saved with the ship by the game. Hoppers can empty it, as a chest boat's.
+- **Packing up** takes the same press, so the airship's is decided in `onAirship` (engine/ships.js) and no longer in the entity file: only with an empty hand, an empty chest, nobody aboard, and looking at the hull, not at the chest (`atChest`: the box on the deck, 0.4 blocks of room). Anything else opens the chest. The plane packs up as before.
+- **The lid** (bone `lid`, property `mcrpg:chest`) goes up on that press. API 2.5.0 has no event for closing a chest, so it falls when you walk or look around, which you can't do while the chest is open. Opened from the seat, the lid stays shut.
+- **Airships already standing in a world** get an empty chest and a full glow; nothing has to be packed up again.
+- Tests: tools/t_ship_fuel.mjs, all of it through the game loop.
+- **Ask John after he plays:** does crouch + use open the chest, on the PS5 and with touch? Does an empty one float down, and fly again with a new crystal? Does the crystal bob in his hand while he flies? Is 5 and 10 minutes right? Does the chest creak twice?
+- Settled in his guide and still not built: no skills while you steer.
+
 ## Seventh test build (Dec 31): Runebound-0.71.6-ships-test7.zip, with the Rune Sling
 - John saw the pictures: "Zip the Rune Sling". The ships are the same as in the sixth. Not a release. Then "Push everything in main": all of this is on main since December 31, still in no release.
 - John: "can you make a new rune machine". He didn't say which. Our pick, from his guide: "Rune cannon: with a change. A carved sling throws you. No barrel and no powder", with the Push rune ("Airship, rail cart, launcher").
