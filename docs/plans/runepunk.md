@@ -33,7 +33,7 @@ The world is medieval, and runes do what steam does elsewhere. Anyone with a chi
 - **Washi, Atlas and Castle armor get a new look** [John]. Names, recipes and bonuses stay, and his originals are kept. Castle keeps its stone and gate and loses the towers, flag and moat. [idea] Washi becomes dark leather with strips of inked parchment, Atlas a cloak made of one old map.
 - **The 12 paper tools go** [John]. They have no recipe today.
 - **Ten meals get new names** [John], same recipes: BLT is Bacon Bread. Goat, Steak and Camel Burger are Goat, Steak and Camel Bun. Beef and Tongue Taco are Beef and Tongue Flatbread. Spicy Wings is Ember Wings. Fish and Chips is Fried Fish and Potatoes. Horse Steak and Fries is Horse Steak and Potatoes. Strawberry Ice Cream is Strawberry Snow. The poutine stays.
-- **Seven new pictures** [John], drawn and approved, in the next release: Pin is an iron nail, Gleaner a leather bag, Quick Tempo an hourglass, Power Chord a lute. Spicy Wings and Strawberry Ice Cream come in wooden bowls, and the Lamb Wrap has no foil.
+- **Seven new pictures** [John], drawn and approved, in since 0.72.0: Pin is an iron nail, Gleaner a leather bag, Quick Tempo an hourglass, Power Chord a lute. Spicy Wings and Strawberry Ice Cream come in wooden bowls, and the Lamb Wrap has no foil.
 - **The name:** RunePunk is also a published game's trademarked name. Use it as our word for the style, never in the add-on's title or in anything sold or advertised.
 
 ## What fits and what doesn't
@@ -71,7 +71,7 @@ The world is medieval, and runes do what steam does elsewhere. Anyone with a chi
 
 ## Not settled [idea]
 
-- Eight work runes for machines: Lift, Push, Turn, Heat, Light, Hold, Call and Guard. The plane and airship use Lift and Push.
+- Eight work runes for machines: Lift, Push, Turn, Heat, Light, Hold, Call and Guard. The plane and airship use Lift and Push (in since 0.72.0).
 - Lift as a skill rune, number 61. A lift platform, a hover boat, rune rails for his server.
 - Places: a rune lamp, a carver's workshop, a sleeping golem, a sky dock.
 - The background story: old masters carved five great runes to hold five beasts, which broke them. The pieces are the five sigils. John will rewrite it when he likes.

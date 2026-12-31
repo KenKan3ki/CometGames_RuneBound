@@ -16,7 +16,7 @@ export default {
   tools: {
     sceptre: {
       text: "Flies up to 24 blocks and bends toward mobs. Deals 2.5 hearts, or 5 hearts to undead like zombies and skeletons. The damage it deals fills your Faith.",
-      cast: (ctx) => ctx.bolt({ element: "holy", style: "spiral", speed: 1.5, size: 0.24, homing: 2, model: "dart", modelScale: 0.6,
+      cast: (ctx) => ctx.bolt({ element: "holy", style: "wake", mote: "star", tint: "gold", speed: 1.5, size: 0.22, homing: 2, model: "smite_sun", modelScale: 0.9,
         hits: { damage: 5, knock: 0.3 } }),
     },
   },

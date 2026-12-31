@@ -54,9 +54,9 @@ function skillFacts(def) {
   const out = [
     { label: "Needs", value: cls ? `${cls.name} level ${Math.max(1, def.level ?? 1)}` : `level ${Math.max(1, def.level ?? 1)}, any class`, color: "e", skipPage: true },
     { label: "Kind", value: KIND_NAME[def.kind], skipLore: true }];
-  if (def.cost != null || def.costText || def.song) out.push({ label: "Cost", value: def.song ? `${costLabel(def).replace(" to start", "")}, then ${def.song.drain} a second` : costLabel(def), color: "b", cards: costCards(def) });
+  if (locks) out.push({ label: "Cost", value: `${costLabel(def)}, locked while it lives`, color: "b", cards: [{ icon: "mana", value: costLabel(def), caption: "locked" }] });
+  else if (def.cost != null || def.costText || def.song) out.push({ label: "Cost", value: def.song ? `${costLabel(def).replace(" to start", "")}, then ${def.song.drain} a second` : costLabel(def), color: "b", cards: costCards(def) });
   if (def.charge) out.push({ label: def.kind === "hybrid" ? "On armor" : "Goes off", value: chargeLine(def), color: "b", ...(def.kind === "hybrid" ? {} : { cards: chargeCards(def) }) });
-  if (locks) out.push({ label: "Locks", value: `${locks} mana while it lives`, color: "b", cards: [{ icon: "mana", value: `${locks} mana`, caption: "locked" }] });
   for (const s of def.stats ?? []) out.push({ label: statLabel(s), value: s.value, color: STAT_COLOR[s.icon], cards: [s] });
   const weapon = cls?.weaponName ?? TOOLS[def.only]?.name ?? "any weapon";
   out.push({ label: "Goes on", value: { active: `${weapon}: a button`, strike: `${weapon}: ${def.only === "bow" ? "Arrow hits" : "Hit a mob"}`, guard: def.goes ? `armor: ${actionLabel(def.goes)}` : "armor", hybrid: `${weapon}: a button, or armor` }[def.kind] });

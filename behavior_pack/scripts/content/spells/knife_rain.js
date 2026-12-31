@@ -25,6 +25,7 @@ export default {
           const under = ctx.mobsNear(at, r), mark = k % 3 === 0 ? under[(k / 3) % (under.length || 1)] : undefined, a = k * 2.4, d = r * Math.sqrt((k + 0.5) / 15);
           const spot = mark ? { ...mark.location } : ctx.groundAt(v.add(at, { x: Math.cos(a) * d, y: 1, z: Math.sin(a) * d }));
           ctx.streak(v.up(spot, 5), v.up(spot, 0.4), "steel", { step: 0.35, size: 0.15, life: 0.2 });
+          if (!mark) ctx.model("throwing_knife", v.up(spot, 0.45), { dir: { x: 0.15, y: -1, z: 0.1 }, scale: 0.9, life: 0.9, ground: false });   // it sticks in the ground for a moment
           const got = mark?.isValid ? mark : ctx.mobsNear(spot, 0.8)[0];
           if (got) { hit.apply(got, { damage: 3 }, { x: 0, y: -1, z: 0 }, "steel"); ctx.burst(v.up(got.location, 1.2), "steel", { count: 7, speed: 3, size: 0.12 }); ctx.sound("item.trident.hit", spot, { volume: 0.5, pitch: 1.6 }); l.land(ctx.hitEntity(got)); }
           else { ctx.burst(v.up(spot, 0.1), "steel", { count: 4, speed: 2, size: 0.09 }); ctx.sound("random.bowhit", spot, { volume: 0.4, pitch: 1.7 }); }

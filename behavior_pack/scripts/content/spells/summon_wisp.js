@@ -11,14 +11,14 @@ export default {
   name: "Summon Wisp",
   description: "Calls a Wisp, a glowing seed in a cup of leaves. It floats near you and shoots green bolts at mobs.",
   level: 2,
-  cost: 15,
+  cost: 25,
   icon: { art16: true, glyph: [], colors: ["#4fae3a", "#c8ffe0"] },
   recipe: ["minecraft:paper", "minecraft:glow_berries"],
   stats: [{ icon: "heal", value: "14 hearts", caption: "health" }, { icon: "damage", value: "2.5 hearts", caption: "damage" }, { icon: "reach", value: "12 blocks", caption: "reach" }, { icon: "time", value: "1.5 sec", caption: "a shot" }],
-  minion: "mcrpg:wisp",   // how much mana it locks: MINIONS in engine/summons.js
+  minion: "mcrpg:wisp",   // cost = what it locks: `bound` in MINIONS, engine/summons.js
   tools: {
     staff: {
-      text: "The Wisp starts with 14 hearts and flies. Every 1.5 seconds it shoots a bolt at a mob up to 12 blocks away for 2.5 hearts. It grows stronger as you level up. While it lives, 25 of your mana stays locked.",
+      text: "The Wisp starts with 14 hearts and flies. Every 1.5 seconds it shoots a bolt at a mob up to 12 blocks away for 2.5 hearts. It grows stronger as you level up. The 25 mana it costs stays locked while it lives.",
       cast(ctx) {
         const at = ctx.v.up(ctx.mod.sub ? ctx.here : ctx.player.location, 1.5);
         const e = ctx.summon("mcrpg:wisp", at);

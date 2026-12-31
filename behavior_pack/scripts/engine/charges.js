@@ -9,12 +9,14 @@
 import { system, world } from "@minecraft/server";
 import { inventoryOf } from "./book.js";
 import { notify } from "./notify.js";
+import { full, inFront } from "./fx_rune.js";
 import { inside, refilled } from "./pouch.js";
 import { st } from "./state.js";
 
 const KEY = "mcrpg:charge";
 export const FASTER = 4;                 // times faster near the source
-const REACH = 4, LOOK_EVERY = 100;       // blocks around you, and ticks between two looks
+const REACH = 4;                         // blocks around you
+export const LOOK_EVERY = 100;           // ticks between two looks
 const EMPTY_BAR = 0.02;                  // an empty trinket still shows a sliver: a full bar of damage could break it
 
 /** Is it night, with nothing over your head? */
@@ -56,7 +58,7 @@ export const SOURCES = {
 export const sourceOf = (t) => SOURCES[t.mana] ?? {};
 
 /** Which of these sources you're at. Looks at 729 blocks at most, every 5 seconds, and only while something is filling. */
-function sourcesHere(player, wanted) {
+export function sourcesHere(player, wanted) {
   const found = new Set(), left = new Set();
   for (const k of wanted) {
     const s = SOURCES[k]; let yes = false;
@@ -72,12 +74,12 @@ function sourcesHere(player, wanted) {
   return found;
 }
 
-const ms = (t) => t.refill * FASTER * 1000;   // one charge, away from the source
-const saved = (stack) => { try { const v = JSON.parse(String(stack.getDynamicProperty(KEY) ?? "null")); return Number.isFinite(v?.c) ? v : undefined; } catch { return undefined; } };
+export const ms = (t) => t.refill * FASTER * 1000;   // one charge, away from the source
+export const saved = (stack) => { try { const v = JSON.parse(String(stack.getDynamicProperty(KEY) ?? "null")); return Number.isFinite(v?.c) ? v : undefined; } catch { return undefined; } };
 /** Charges on this item right now, with the part of the next one that's done. */
-function read(stack, t) { const v = saved(stack); return v ? Math.min(t.charges, v.c + (v.t ? Math.max(0, Date.now() - v.t) / ms(t) : 0)) : t.charges; }
+export function read(stack, t) { const v = saved(stack); return v ? Math.min(t.charges, v.c + (v.t ? Math.max(0, Date.now() - v.t) / ms(t) : 0)) : t.charges; }
 /** Save the charges on an item and draw its bar. wait: the clock stands still until you're on the ground (t: 0). */
-function write(stack, t, c, wait) {
+export function write(stack, t, c, wait) {
   stack.setDynamicProperty(KEY, c >= t.charges ? undefined : JSON.stringify({ c: +c.toFixed(4), t: wait ? 0 : Date.now() }));
   const bar = stack.getComponent("minecraft:durability");
   if (bar) bar.damage = barDamage(bar.maxDurability, t, c);
@@ -142,7 +144,7 @@ export function tickCharges(player, trinkets) {
     const wasUsed = k.slots.some(([, stack]) => saved(stack));
     delete bonus[id];
     save(player, k, c, waits && !landed);
-    if (wasUsed && whole >= k.t.charges && !k.t.quiet) notify(player, `§b${k.t.name} is full again`);
+    if (wasUsed && whole >= k.t.charges && !k.t.quiet) { notify(player, `§b${k.t.name} is full again`); full(player.dimension, inFront(player), { size: 0.5 }); }
   }
 }
 /** A mob died (events/life.js): the trinkets that live on that, for everyone within 16 blocks. */

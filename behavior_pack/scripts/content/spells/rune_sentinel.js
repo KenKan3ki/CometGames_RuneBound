@@ -12,14 +12,14 @@ export default {
   name: "Summon Rune Sentinel",
   description: "Raises a Rune Sentinel, a deepslate tower with a soul eye. It never moves and shoots bolts at mobs from far away.",
   level: 20,
-  cost: 25,
+  cost: 30,
   found: true,
   icon: { art16: true, glyph: [], colors: ["#423f4c", "#36dcd8"] },
   stats: [{ icon: "heal", value: "18 hearts", caption: "health" }, { icon: "damage", value: "3.5 hearts", caption: "damage" }, { icon: "reach", value: "16 blocks", caption: "reach" }, { icon: "time", value: "2.7 sec", caption: "a shot" }],
-  minion: "mcrpg:rune_sentinel",   // how much mana it locks: MINIONS in engine/summons.js
+  minion: "mcrpg:rune_sentinel",   // cost = what it locks: `bound` in MINIONS, engine/summons.js
   tools: {
     staff: {
-      text: "The sentinel starts with 18 hearts and never moves or gets knocked back. Every 2.7 seconds it shoots a bolt at a mob up to 16 blocks away for 3.5 hearts. It grows stronger as you level up. It fades if you go more than 32 blocks from it. While it lives, 30 of your mana stays locked.",
+      text: "The sentinel starts with 18 hearts and never moves or gets knocked back. Every 2.7 seconds it shoots a bolt at a mob up to 16 blocks away for 3.5 hearts. It grows stronger as you level up. It fades if you go more than 32 blocks from it. The 30 mana it costs stays locked while it lives.",
       cast(ctx) {
         const e = ctx.summon("mcrpg:rune_sentinel", spotNear(ctx.player, 3));
         if (!e) return;

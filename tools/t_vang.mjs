@@ -5,6 +5,7 @@ import { answers, shown } from "@minecraft/server-ui";
 import { mob, world, player, run, log } from "./sim.mjs";
 const reg = await import("./s/engine/registry.js");
 const C = await import("./s/engine/classes.js");
+const Taunt = await import("./s/engine/taunt.js");
 const G = await import("./s/engine/gear.js");
 const { anywhere } = await import("./anywhere.mjs");
 const { castAction } = await import("./s/engine/cast.js");
@@ -59,7 +60,7 @@ C.setRes(p, "vanguard", 0); msgs = []; await tick(30); castAction(p, "use");
 ok(!msgs.length && st(p).glow?.bar > system.currentTick, "no resolve: Engage Leap refused, the bar glows and there is no text");
 C.setRes(p, "vanguard", 10); z.location = { x: 0, y: 64, z: 2.5 };
 const h0 = log.dmg.length; await tick(30); castAction(p, "use"); await tick(30);
-ok(C.getRes(p) < 1e-6 && log.dmg.slice(h0).some((x) => x[0] === "z" && typeof x[1] === "number") && C.isTaunted(z), "Engage Leap spends 10 resolve, hits and taunts the mob");
+ok(C.getRes(p) < 1e-6 && log.dmg.slice(h0).some((x) => x[0] === "z" && typeof x[1] === "number") && Taunt.isTaunted(z), "Engage Leap spends 10 resolve, hits and taunts the mob");
 
 for (const d of skills.filter((x) => "engage_leap shield_wall ground_pound second_wind challenge".includes(x.id))) {   // the 0.26.0 skills: t_scrolls026.mjs
   C.setRes(p, "vanguard", 60); health.currentValue = 10; effects.length = 0;

@@ -5,7 +5,7 @@ import { makeCtx } from "../engine/api.js";
 import { attempt } from "../engine/attempt.js";
 import { castAction } from "../engine/cast.js";
 import { bonusOf } from "../engine/armor_sets.js";
-import { addCombo, classOf, comboText, isTaunted, onHitMob } from "../engine/classes.js";
+import { addCombo, classOf, comboText, onHitMob } from "../engine/classes.js";
 import { noteHit } from "../engine/hits.js";
 import { hitNow } from "../engine/moments.js";
 import { imbueHit, imbueTrail } from "../engine/imbue.js";
@@ -17,6 +17,7 @@ import { heldType, isPlayer } from "../engine/player.js";
 import { relicHit } from "../engine/relics.js";
 import { sealsAnswer } from "../engine/seals.js";
 import { st } from "../engine/state.js";
+import { isTaunted } from "../engine/taunt.js";
 
 /** Runebound: melee hits this many ticks apart or less count as one combo. */
 const COMBO_WINDOW = 40;

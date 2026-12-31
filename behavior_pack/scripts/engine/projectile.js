@@ -66,7 +66,7 @@ export function launch(ctx, o = {}) {
   };
   // Cast feedback: a puff at the hand and the element's cast sound.
   if (!o.child) {
-    FX.burst(ctx.dim, b.pos, el, { count: 6, speed: 1.5, size: 0.1, life: 0.25 });
+    FX.burst(ctx.dim, b.pos, el, style === "wake" ? { count: 3, speed: 1.5, size: 0.05, life: 0.2 } : { count: 6, speed: 1.5, size: 0.1, life: 0.25 });
     FX.sound(ctx.dim, o.castSound ?? el.cast, from);
   }
   if (o.model) b.model = spawnModel(ctx.dim, o.model, b.pos, { dir, scale: o.modelScale });

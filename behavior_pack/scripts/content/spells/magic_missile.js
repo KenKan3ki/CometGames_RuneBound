@@ -22,7 +22,7 @@ export default {
         let left = 3;
         [-24, 24, 0].forEach((deg, k) => ctx.later(k * 3 + 1, () => {
           const from = ctx.fromImpact ? ctx.origin : ctx.player.getHeadLocation();
-          all.bolt({ from, dir: v.norm(v.add(v.rotY(ctx.dir, deg), { x: 0, y: k === 2 ? 0.22 : 0.06, z: 0 })), element: "arcane", style: "dart", speed: 1.1, range: 20, homing: 11, size: 0.17, model: "crystal", modelScale: 0.5,
+          all.bolt({ from, dir: v.norm(v.add(v.rotY(ctx.dir, deg), { x: 0, y: k === 2 ? 0.22 : 0.06, z: 0 })), element: "arcane", style: "wake", mote: "twinkle", speed: 1.1, range: 20, homing: 11, size: 0.17, model: "bolt_shard", modelScale: 0.45,
             hits: { damage: 2 }, burstCount: 8 }).then((hit) => { l.land(hit); if (--left === 0) l.done(); });
         }));
         return l.promise;

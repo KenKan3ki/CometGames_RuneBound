@@ -64,7 +64,7 @@ let noManta = false;
 dim.spawnEntity = (id, l) => {
   if (noManta && id === "mcrpg:sky_manta") throw new Error("not a valid entity");
   const e = spawn0(id, l); e.dimension = dim; e.setProperty ??= () => {}; e.getProperty ??= () => 0; e.getVelocity ??= () => ({ x: 0, y: 0, z: 0 });
-  if (id === "rbtest:dummy") { e.max = e.hp = 10000; e.families = ["monster"]; } else if (/husk|sheep/.test(id)) { e.max = e.hp = 20; e.families = id.includes("husk") ? ["monster"] : ["mob"]; }
+  if (id === "rbtest:dummy") { e.max = e.hp = 10000; e.families = ["monster"]; } else if (/husk|sheep|pillager/.test(id)) { e.max = e.hp = 20; e.families = /husk|pillager/.test(id) ? ["monster"] : ["mob"]; }
   e.health.resetToMaxValue ??= () => { e.hp = e.max; };
   if (id === "mcrpg:hawk") { e.max = e.hp = 10; const g = e.getComponent.bind(e); e.getComponent = (n) => (n === "minecraft:is_tamed" ? (e.owner ? {} : undefined) : n === "minecraft:tameable" ? { tame(o) { e.owner = o.id; e.max = e.hp = 28; }, tamedToPlayerId: e.owner } : g(n)); }
   if (id === "mcrpg:sky_manta") { const g = e.getComponent.bind(e); e.riders = []; e.getComponent = (n) => (n === "minecraft:rideable" ? { getRiders: () => e.riders, ejectRider() { e.riders = []; } } : g(n)); }
@@ -216,7 +216,7 @@ const manta = () => by("mcrpg:sky_manta")[0];
 {
   const t = await start("manta"); await use(3); await step(10); ok(t.d.step === "ride", `the manta came (${t.d.step}) ${say()}`);
   const e = manta(); e.riders = [p]; await step(20); p.isOnGround = false; for (let i = 0; i < 40; i++) { p.location.y += 0.5; p.location.x += 1; await step(5); }
-  for (let i = 0; i < 400 && e.isValid; i++) await step(5); ok(!e.isValid, "it leaves after a minute"); p.vy = -0.15; await step(20); p.vy = 0; p.location.y = 64; p.isOnGround = true; await step(60);
+  for (let i = 0; i < 400 && e.isValid; i++) await step(5); ok(!e.isValid, "the test sends it away after 40 seconds"); p.vy = -0.15; await step(20); p.vy = 0; p.location.y = 64; p.isOnGround = true; await step(60);
   ok(t.d.step === "again", `again (${t.d.step})`); await use(3); await step(20); const m = manta(); ok(!!m && t.d.step === "away", `the second one (${t.d.step})`);
   p.isSneaking = true; p.selectedSlotIndex = 5; world.__emit("before_playerInteractWithEntity", { player: p, target: m, itemStack: undefined, cancel: false }); await step(30); p.isSneaking = false;
   await press(/^Yes/); await over("manta", "ok");
@@ -234,7 +234,7 @@ async function modes(obey) {
 await modes(true); await modes(false);
 // ---- 7. all summons, and the hawk
 async function watch(want, { wins = true, keeps = true, grows = true, picks } = {}) {
-  const t = await start("watch"); let falls = 0;
+  await step(7); const t = await start("watch"); let falls = 0;   // 7: so that Runebound's look every second doesn't fall right on the taming
   for (let i = 0; i < 900 && t.d.step !== "hawk"; i++) { await step(5); if (i % 4) continue; const foe = by("minecraft:husk")[0]; for (const m of S.minionsOf(p)) { if (foe) { foe.hp = 20; foe.applyDamage(1, { cause: "entityAttack", damagingEntity: m.entity }); } if (picks && m.type === "mcrpg:storm_raven" && !falls++) m.entity.applyDamage(3, { cause: "fall" }); } }
   ok(Object.keys(t.d.hits).length === 12, `12 summons (${Object.keys(t.d.hits)})`);
   const e = by("mcrpg:hawk").at(-1), add = e.addEffect; if (!grows) e.addEffect = () => {}; await step(62); e.addEffect = add;
@@ -344,6 +344,34 @@ async function grapple(want, { says = [/^Yes/, /^Yes/, /^Yes/, /^No/], skip } = 
 }
 const S0 = await import("./s/engine/state.js");
 await grapple("bad", { skip: /doesn't work/ }); await grapple("part", { skip: /Skip this/ }); await grapple("bad", { says: [/^No/, /^Yes/, /^Yes/, /^Yes/] }); await grapple("ok");
+// ---- taunt: each monster hits whoever hurt it last, as in the game. turns: false = a script's hit doesn't count
+async function taunt(want, { turns = true, says = [/^Yes/, /^Yes/], stuck } = {}) {
+  p.location = { x: 0.5, y: 64, z: 0.5 }; p.look = { x: 0, y: 0, z: 1 }; const t = await start("taunt"), g = t.golem, hp = p.max;
+  const fight = async (n) => { for (let i = 0; i < n; i++) { t.foes.forEach((e, k) => { if (i % 3 === k) { e.applyDamage(8, { cause: "entityAttack", damagingEntity: g }); } if (!turns) e.last = { damagingEntity: g }; if (i % 3 === k) return; const foe = e.last?.damagingEntity ?? g; foe.applyDamage(2, { cause: "entityAttack", damagingEntity: e }); if (foe === p) e.location = { x: 0.5, y: 64, z: 2 }; }); p.hp = hp; await step(12); } };
+  ok(t.foes.length === 3 && held()?.typeId === "mcrpg:iron_hammer", "a golem, three monsters, a hammer"); await fight(15); ok(t.d.step === "call" && t.d.golem0 > 3 && !t.d.me0, `they fight the golem (${t.d.step}, ${t.d.golem0})`);
+  if (stuck) { await book(); await press(/doesn't work/); return over("taunt", want); }
+  await use(); await step(10); ok(t.d.step === "after", `the taunt is seen (${t.d.step})`); await fight(18); for (const s of says) await press(s);
+  return over("taunt", want);
+}
+await taunt("bad", { turns: false, says: [/^No/, /^Yes/] }); await taunt("bad", { stuck: true }); await taunt("bad", { says: [/^Yes/, /^No/] }); await taunt("ok");
+// ---- the Rune Plane and the Rune Airship: a ship that goes where he looks at one speed, and the ways it can fail
+async function ship(id, want, { says = [/^Yes/, /^Yes/, /^Yes/], moves = true, rises = true, throws, sinks = true, low, noItem, sideways } = {}) {
+  p.location = { x: 0.5, y: 64, z: 0.5 }; p.look = { x: 0, y: 0, z: 1 }; const t = await start(id), type = `mcrpg:rune_${id}`, kept = { gc: p.getComponent, input: p.inputInfo.getMovementVector, button: p.inputInfo.getButtonState }; let on = false, m = { x: 0, y: 0 }, jump = false, e;
+  p.getComponent = (n) => (n === "minecraft:riding" ? (on ? { entityRidingOn: e } : undefined) : kept.gc(n)); Object.assign(p.inputInfo, { getMovementVector: () => m, getButtonState: () => (jump ? "Pressed" : "Released") });
+  ok(held()?.typeId === type, `${id}: in his hand (${held()?.typeId})`); if (noItem) { await book(); await press(/can't put/); } else { p.inv[p.selectedSlotIndex] = undefined; dim.spawnEntity(type, { x: 0.5, y: 64, z: 6.5 }); await step(6); }
+  e = by(type)[0]; ok(!!e && t.d.step === "ride", `${id}: it's there (${t.d.step})`); e.families = ["inanimate", "rune_ship"]; world.getDimension = (d) => { if (d !== "overworld") throw new Error("unloaded"); return dim; }; let pr = 0; e.getProperty = () => pr; e.setProperty = (_k, v) => { pr = v; }; e.applyImpulse = () => { if (sinks) e.location = { ...e.location, y: Math.max(64, e.location.y - 0.2) }; }; const g0 = e.getComponent.bind(e); e.getComponent = (n) => (n === "minecraft:rideable" ? { getRiders: () => (on ? [p] : []) } : g0(n));
+  const fly = async (n, stop) => { for (let i = 0; i < n && !stop?.(); i++) { const l = e.location, s = moves ? 0.35 : 0, side = sideways ? { x: -p.look.z, z: p.look.x } : p.look; if (on) { e.location = { x: l.x + side.x * m.y * s, y: Math.max(64, l.y + (rises && jump ? 0.25 : 0) + (m.y ? p.look.y * s : 0)), z: l.z + side.z * m.y * s }; p.location = { ...e.location, y: e.location.y + 0.3 }; } else if (p.location.y > 64) p.location = { ...p.location, y: Math.max(64, p.location.y - 0.3) }; e.isOnGround = e.location.y <= 64; p.isOnGround = !on && p.location.y <= 64; await step(); } };
+  on = true; await fly(6); ok(t.d.step === "fly", `${id}: on it (${t.d.step})`); jump = true; m = { x: 0, y: 1 }; await fly(110, () => t.d.step === "end"); jump = false;
+  if (throws) for (let k = 0; k < 2; k++) { on = false; await fly(60); ok(t.d.step === "ride", "thrown off: get on again"); on = true; await fly(8); }
+  await fly(100, () => t.d.step === "end"); p.look = { x: 0, y: 0, z: -1 }; await fly(40, () => t.d.step === "end");
+  if (["land", "off"].includes(t.d.step)) { p.look = V3({ x: 0, y: -1, z: -1 }); await fly(300, () => t.d.step === "off"); m = { x: 0, y: 0 }; p.look = { x: 0, y: 0, z: 1 }; if (low) { on = false; await fly(8); ok(t.d.step === "ride", `too low (${t.d.step})`); on = true; await fly(8); ok(t.d.step === "off", "and once more"); } jump = true; await fly(60); jump = false; on = false; await fly(700, () => t.d.step === "end"); }
+  m = { x: 0, y: 0 }; for (const s of says) if (screen || t.question) await press(s); await over(id, want); ok(!by(type).length, `${id}: it's gone`); p.getComponent = kept.gc; Object.assign(p.inputInfo, { getMovementVector: kept.input, getButtonState: kept.button }); Object.assign(p, { isOnGround: true, location: { x: 0, y: 64, z: 0 } });
+}
+if (OWN.has("mcrpg:rune_plane")) {
+  await ship("plane", "bad", { moves: false, rises: false }); ok(/FAILED move/.test(res("plane").n), "it says that it doesn't move"); await ship("plane", "bad", { rises: false }); ok(/FAILED rise/.test(res("plane").n), "or doesn't go up");
+  await ship("plane", "bad", { throws: true }); ok(/FAILED thrown .*thrown 2/.test(res("plane").n), "or throws him off"); await ship("airship", "bad", { sinks: false }); ok(/FAILED sink .*sank no/.test(res("airship").n), "or stays in the air"); await ship("airship", "bad", { noItem: true });
+  await ship("plane", "bad", { says: [/^No/, /^Yes/, /^Yes/] }); await ship("plane", "bad", { sideways: true }); ok(/FAILED steer .*off-look 90/.test(res("plane").n), "the line shows a ship that goes sideways"); await ship("plane", "ok", { low: true }); ok(/off-look [0-3] .*landed 1 hurt 0/.test(res("plane").n), "all measured"); await ship("airship", "ok");
+}
 // ---- 15. the Star Compass
 async function compass(want, { says = [/^Yes/, /^Yes/, /^No/, /^Yes/], leave, twice, only } = {}) {
   p.location = { x: 0.5, y: 64, z: 0.5 }; p.yaw = 0; const mine = p.bed = { x: 7, y: 70, z: -9, dimension: dim }, t = await start(only ? "arm" : "compass");

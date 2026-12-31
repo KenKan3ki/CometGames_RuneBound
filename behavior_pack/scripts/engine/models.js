@@ -12,7 +12,7 @@ import * as FX from "./fx.js";
 
 export const MODELS = ["none", "fire_charge", "meteor", "flask", "ice_lance", "dart", "crystal", "void_orb", "thorn", "axe", "blade", "tornado", "vines",
   // 0.46.0 (tools/props/install.py writes this list, the shapes, the textures and the clip)
-  "rally_banner", "stone_bastion", "straw_decoy", "caltrops", "net", "bear_trap", "holy_hammer", "beacon_of_hope", "frozen_tomb", "sword_wall", "boulder", "bone_prison", "bone_wall", "hunt_hound", "hunt_hawk"];
+  "rally_banner", "stone_bastion", "straw_decoy", "caltrops", "net", "bear_trap", "holy_hammer", "beacon_of_hope", "frozen_tomb", "sword_wall", "boulder", "bone_prison", "bone_wall", "hunt_hound", "hunt_hawk", "bolt_wheel", "bolt_shard", "bolt_star", "bolt_quill", "smite_sun", "sour_note", "bone_spear", "throwing_knife", "spirit_head", "iron_hook", "grave_hands", "snare_trap", "fence_arrow"];
 const ID = Object.fromEntries(MODELS.map((n, i) => [n, i]));
 const DEG = 180 / Math.PI;
 let live = 0;
@@ -48,6 +48,20 @@ const EXIT = {
   bone_prison: [["debris", "earth", { count: 14, speed: 3 }], ["smoke", "shadow", { count: 6, color: [0.5, 0.5, 0.44], speed: 0.8, radius: 1 }]],
   bone_wall: [["debris", "earth", { count: 24, speed: 3, radius: 3 }]],
   hunt_hound: [["smoke", "frost", { count: 10, color: [0.72, 0.95, 0.9], speed: 1.2, size: 0.34, radius: 0.6 }]],
+  // 0.72.0
+  bolt_wheel: [["debris", "earth", { count: 7, speed: 3, size: 0.07, color: [0.27, 0.24, 0.36] }], ["burst", "arcane", { count: 8, speed: 2.4, size: 0.12, life: 0.35 }]],
+  bolt_shard: [["shard", "arcane", { count: 9, speed: 3, size: 0.11 }]],
+  bolt_star: [["swirl", "arcane", { count: 8, radius: 0.4, size: 0.13, life: 0.45 }], ["glow", "arcane", { size: 0.34, life: 0.25 }]],
+  bolt_quill: [["burst", "arcane", { count: 10, speed: 1.8, size: 0.12, life: 0.5, shape: "leaf" }]],
+  smite_sun: [["burst", "gold", { count: 12, speed: 3, size: 0.14, life: 0.4 }]],
+  sour_note: [["debris", "shadow", { count: 7, speed: 3, size: 0.07, color: [0.3, 0.16, 0.38] }]],
+  bone_spear: [["debris", "earth", { count: 10, speed: 3.5, size: 0.08, color: [0.9, 0.87, 0.75] }]],
+  throwing_knife: [["burst", "steel", { count: 5, speed: 2, size: 0.09, life: 0.25 }]],
+  spirit_head: [["smoke", "frost", { count: 6, color: [0.31, 0.89, 0.88], speed: 1.4, size: 0.24, radius: 0.3 }]],
+  iron_hook: [["burst", "steel", { count: 5, speed: 2, size: 0.1, life: 0.25 }]],
+  grave_hands: [["debris", "earth", { count: 8, speed: 2.5, size: 0.07, radius: 0.5 }]],
+  snare_trap: [["debris", "nature", { count: 6, speed: 2, size: 0.07 }]],
+  fence_arrow: [["burst", "steel", { count: 3, speed: 1.5, size: 0.08, life: 0.25 }]],
   hunt_hawk: [["smoke", "frost", { count: 6, color: [0.72, 0.95, 0.9], speed: 1, size: 0.26, radius: 0.4 }]],
 };
 function exitPuff(dim, name, at, scale = 1) {
@@ -130,7 +144,7 @@ export function spawnModel(dim, name, at, o = {}) {
       try { if (e.isValid) e.teleport(pos); } catch { /* unloaded */ }
       if (dir) h.face(dir);
     },
-    /** 0.46.0: how far the Bear Trap is shut, 0 to 76. */
+    /** 0.46.0: how far the Bear Trap is shut, 0 to 76. 0.72.0: the Snare Trap too. */
     jaw(n) { set("pitch", n); },
     face(dir) { const r = rotOf(dir); set("pitch", r.pitch); set("yaw", r.yaw); },
     remove() {

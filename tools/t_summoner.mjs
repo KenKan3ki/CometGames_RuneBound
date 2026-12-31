@@ -58,12 +58,12 @@ ok(foundOnes.map((d) => d.id).sort().join() === "rune_sentinel,summon_imp,summon
 ok(C.CLASS.summoner.basic === "summon_wolf" && reg.get("summon_wolf").level === 1 && !reg.get("stone_golem").hold, "Summon Spirit Wolf is the first skill, Stone Golem isn't tied to Hold");
 C.RESOURCES.bound.perSec = 0;   // no regen, so every cost shows
 
-// Summon Spirit Wolf: costs 10, the wolf is tamed to you and remembers you, and binds 20 mana.
+// Summon Spirit Wolf: costs the 20 mana it locks; the wolf is tamed to you and remembers you.
 hold(STAFF, "use", ["summon_wolf"]);
 castAction(p, "use"); await tick(2);
 const w1 = spawned[0];
 ok(w1?.typeId === "mcrpg:spirit_wolf" && w1.tame.tamedToPlayerId === "P1" && w1.getDynamicProperty("mcrpg:owner") === "P1", "a Spirit Wolf appears, tamed to you");
-ok(max() === 80 && mana() === 80, `it binds 20 mana: max 80, and the 90 left is capped at 80 (${mana()} / ${max()})`);
+ok(max() === 80 && mana() === 80, `it binds 20 mana: max 80, and the 20 you paid is all that's gone (${mana()} / ${max()})`);
 ok(alive().join() === "spirit_wolf", "it's on your minion list");
 
 // Summon Wisp: binds 25 more.
@@ -77,12 +77,15 @@ C.setRes(p, "summoner", 35); await tick(25); castAction(p, "use"); await tick(2)
 ok(!w1.isValid && alive().join() === "wisp,spirit_wolf,spirit_wolf" && S.boundLocked(p) === 65, `a third wolf sends the oldest away (${alive().join()}, ${S.boundLocked(p)} bound)`);
 ok(msgs.some((m) => /sent away/.test(m)), "and tells you");
 
-// Stone Golem (Hold): costs 30, binds 50; the wisp and a wolf go to make room (20 + 50 = 70).
+// Stone Golem (Hold): costs the 50 it locks. With 65 locked there are only 35 left: nothing happens and nobody leaves. Send the wisp away and it fits after a wolf goes too (20 + 50 = 70).
 hold(STAFF, "hold", ["stone_golem"]); C.setRes(p, "summoner", 35);
+await tick(25); castAction(p, "hold"); await tick(6);
+ok(alive().length === 3 && mana() === 35, `no golem for 50 with 35 free, and it costs nothing (${mana()})`);
+S.release(p, S.minionsOf(p)[0].id); C.setRes(p, "summoner", 60);
 await tick(25); castAction(p, "hold"); await tick(6);
 const golem = spawned.find((e) => e.typeId === "mcrpg:stone_golem");
 ok(golem?.isValid && alive().join() === "spirit_wolf,stone_golem" && S.boundLocked(p) === 70 && max() === 30, `a Stone Golem: ${alive().join()}, ${S.boundLocked(p)} bound, max ${max()}`);
-ok(mana() <= 5.01, `it cost 30 (${mana()})`);
+ok(Math.abs(mana() - 10) < 0.01, `it cost 50 (${mana()})`);
 
 // A minion falls: its mana is free again within a second.
 const wolfNow = spawned.find((e) => e.typeId === "mcrpg:spirit_wolf" && e.isValid);
@@ -125,9 +128,9 @@ ok(xpNow() - x0 >= 1.99 && system.currentTick - st(p).lastCombat < 2, `a minion'
 ok(Object.keys(STAVES).length === 6 && Object.keys(STAVES).every((id) => C.weaponClassOf(id) === "summoner" && toolOf(id) === "staff"), "6 staves, all the Summoner's");
 const last = () => spawned[spawned.length - 1];
 hold("mcrpg:staff_amethyst", "use", ["summon_wolf"]); C.setRes(p, "summoner", 60); await tick(25); castAction(p, "use"); await tick(2);
-ok(S.boundLocked(p) === 40 && mana() === 52, `Amethyst Staff: the wolf costs 8, not 10 (${mana()})`);
-hold("mcrpg:staff_bone", "use", ["summon_wolf"]); await tick(25); castAction(p, "use"); await tick(2);
-ok(S.boundLocked(p) === 56, `Bone Staff: the wolf binds 16, not 20 (${S.boundLocked(p)} bound)`);
+ok(S.boundLocked(p) === 40 && mana() === 44, `Amethyst Staff: the wolf costs 16, not 20, and locks 20 (${mana()})`);
+hold("mcrpg:staff_bone", "use", ["summon_wolf"]); C.setRes(p, "summoner", 40); await tick(25); castAction(p, "use"); await tick(2);
+ok(S.boundLocked(p) === 56 && mana() === 24, `Bone Staff: the wolf costs and locks 16, not 20 (${S.boundLocked(p)} bound, ${mana()} left)`);
 hold("mcrpg:staff_blaze", "use", ["summon_wolf"]); C.setRes(p, "summoner", 20); await tick(25); castAction(p, "use"); await tick(2);
 k0 = log.dmg.length; S.minionHit(last(), z, 2);
 ok(last().getDynamicProperty("mcrpg:fire") === 3 && log.dmg.slice(k0).some((x) => x[0] === "z" && x[1] === "fire" && x[2] === 3), "Blaze Staff: its wolf's hits set mobs on fire for 3 seconds");
@@ -174,6 +177,23 @@ ok(!msgs.slice(said).some((m) => /^!:[^lh]/.test(m)) && st(p).refused?.no > 0, "
 S.dismissAll(p); await tick(2); hold(STAFF, "use", ["summon_manta"]); C.setRes(p, "summoner", 100); await tick(25); castAction(p, "use"); await tick(2);
 ok(last().typeId === "mcrpg:sky_manta" && alive().join() === "sky_manta" && mana() <= 40, `the Sky Manta comes, and is paid for (${mana()})`);
 S.dismissAll(p); hold(STAFF, "use", ["summon_wolf"]); C.setRes(p, "summoner", 100); await tick(25); castAction(p, "use"); await tick(2);
+
+// 0.72.0: one number. Every summon takes from the bar exactly what it locks, on every staff that has no discount, as a sub and with Empower too.
+for (const d of skills.filter((x) => x.minion)) for (const [staff, before] of [[STAFF, []], ["mcrpg:staff_bone", []], [STAFF, ["empower"]], ["mcrpg:staff_bone", ["empower"]]]) {
+  S.dismissAll(p); C.setRes(p, "summoner", 100); hold(staff, "use", [...before, d.id]); await tick(25); castAction(p, "use"); await tick(2);
+  const lock = S.boundLocked(p), paid = 100 - mana(), full = d.cost * (before.length ? 1.5 : 1) > 80;   // no more than 80 can be locked, and it never asks for more than a full bar
+  ok(alive().length === 1 && max() === 100 - lock && (full ? lock <= 80 && paid <= 100 : paid === lock), `${d.id}${before.length ? " + Empower" : ""}, ${staff.split(":")[1]}: pays ${paid}, locks ${lock}`);
+}
+S.dismissAll(p); C.setRes(p, "summoner", 100); hold(STAFF, "use", ["stone_golem", "summon_wisp"]); await tick(25); castAction(p, "use"); await tick(30);
+ok(alive().length === 2 && S.boundLocked(p) === 63 && mana() === 37, `a golem with a Wisp as its sub: 50 + 13, paid and locked (${S.boundLocked(p)}, ${mana()} left)`);
+S.dismissAll(p); C.setRes(p, "summoner", 100); hold(STAFF, "use", ["summon_wolf"]); await tick(25); castAction(p, "use"); await tick(2);
+hold(STAFF, "use", ["lifebond", "second_life", "summon_dragon"]); C.setRes(p, "summoner", 80); await tick(25); castAction(p, "use"); await tick(2);
+ok(alive().join() === "spirit_wolf" && mana() === 80, "a dragon with two runes asks for a full bar: not with a wolf out");
+S.dismissAll(p); C.setRes(p, "summoner", 100); await tick(25); castAction(p, "use"); await tick(25);
+ok(alive().join() === "spirit_dragon" && S.boundLocked(p) === 80 && mana() === 0, `with nobody out it comes (${alive()}, ${mana()} left)`);
+S.dismissAll(p);
+{ C.setRes(p, "summoner", 100); hold(STAFF, "use", ["empower", "summon_dragon"]); await tick(25); castAction(p, "use"); await tick(60); ok(alive().join() === "spirit_dragon", "a dragon with Empower stays (it used to lock 120 and be sent away within a second)"); }
+S.dismissAll(p); C.setRes(p, "summoner", 100); hold(STAFF, "use", ["summon_wolf"]); await tick(25); castAction(p, "use"); await tick(2);
 
 // Swapping class sends every minion away and frees the mana.
 C.setClass(p, "mage"); await tick(21);

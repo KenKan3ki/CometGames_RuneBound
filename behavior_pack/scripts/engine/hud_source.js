@@ -31,7 +31,7 @@ function weaponSpells(player, seals, cls, held) {
   if (!row.some((t) => t.spells.length)) return undefined;
   const active = held ?? readyAction(player, typeId), steps = (g.data.binds[active] ?? []).filter(Boolean), first = steps.find(isSpell);
   if (!first) return { row, active, cost: 0 };
-  const { res } = CLASS[cls], base = chainPrice(steps, { res, player }).cost;
+  const { res } = CLASS[cls], base = chainPrice(steps, { res, player, held: typeId }).cost;
   return { row, active, icon: first, name: get(first).name, cost: Math.round(base * sealProduct(seals, "manaCostMult") * heldCostMult(res === "mana", toolOf(typeId), typeId)) };
 }
 

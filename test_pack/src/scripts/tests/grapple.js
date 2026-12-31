@@ -1,19 +1,19 @@
-// The Vine Hook as it will be in Runebound (0.69.0, engine/vine_hook.js), with its own six hooks: swing and climb, a wall, and being pulled.
+// The Grapple (the Vine Hook until 0.72.0; same id) as it will be in Runebound (0.69.0, engine/vine_hook.js), with its own six hooks: swing and climb, a wall, and being pulled.
 import { st } from "../engine/state.js";
 import { useWord } from "./kit.js";
 
 const HOOK = "mcrpg:vine_hook", HIGH = 15, START = 7, TOWER = 12, yes = (v) => (v === undefined ? "?" : +v);
 const STEPS = ["swing", "wall", "pull"];
 const SAY = {
-  swing: (t) => `Look at some floating moss and ${useWord(t.p)}. Swing a little, then push ${stickWord(t.p)} forward to climb the rope, and back to go down. Jump lets go, crouch lets you down softly.`,
-  wall: () => "Go near the stone tower. Hook its side, close to the top, climb up the rope and onto the tower.",
+  swing: (t) => `Look at some floating moss and ${useWord(t.p)}. Swing a little, then push ${stickWord(t.p)} forward to climb the chain, and back to go down. Jump lets go, crouch lets you down softly.`,
+  wall: () => "Go near the stone tower. Hook its side, close to the top, climb up the chain and onto the tower.",
   pull: () => "From the top of the tower, hook the gold block on the ground. It should pull you there without hurting you.",
 };
 const stickWord = (p) => { try { return p.inputInfo.lastInputModeUsed === "Touch" ? "the arrows" : "the left stick"; } catch { return "the stick"; } };
 
 export const grapple = {
-  id: "grapple", name: "Vine Hook", where: "one", minutes: 4,
-  intro: "The new Vine Hook: a thicker rope, you can climb it, and it hooks any side of a block. It has six hooks. One comes back every 4 seconds while you're on the ground.",
+  id: "grapple", name: "Grapple", where: "one", minutes: 4,
+  intro: "The Grapple, which was the Vine Hook: a claw on a chain. It has a new look, you can climb it, and it hooks any side of a block. It has six hooks. One comes back every 4 seconds while you're on the ground.",
   start(t) {
     t.be("fighter");
     const base = t.ground(t.p.location), v = t.p.getViewDirection(), n = Math.abs(v.x) > Math.abs(v.z) ? { x: Math.sign(v.x), z: 0 } : { x: 0, z: Math.sign(v.z) || 1 };
@@ -45,7 +45,7 @@ function next(t) {
   t.sound("random.levelup");
   if (step) return go(t, step);
   t.late = true;
-  const q = [["rope", "Could you see the rope well?", "Yes", "No"], ["climb", "Did climbing up and down work well?", "Yes", "No"], ["smooth", "Did it move as smoothly as swing A did?", "Yes, smooth", "No, it stuttered"], ["enough", "Six hooks, and one back every 4 seconds on the ground: is that enough?", "Yes, enough", "No, I want more"]];
+  const q = [["rope", "Could you see the claw and the chain well?", "Yes", "No"], ["climb", "Did climbing up and down work well?", "Yes", "No"], ["smooth", "Did it move as smoothly as swing A did?", "Yes, smooth", "No, it stuttered"], ["enough", "Six hooks, and one back every 4 seconds on the ground: is that enough?", "Yes, enough", "No, I want more"]];
   const one = (i) => (i < q.length ? t.ask(q[i][1], q[i][2], q[i][3], (a) => { t.d[q[i][0]] = a; one(i + 1); }) : t.done());
   return one(0);
 }

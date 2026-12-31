@@ -150,7 +150,7 @@ export const isSceptre = (t) => !!SCEPTRES[t];
 /** 0.11.0: the Bard's instruments. Each plays every song and adds its own bonus.
  *  drainMult songs' Inspiration use, areaMult how far songs reach, healMult healing, power the damage of skills. */
 export const INSTRUMENTS = {
-  [`${NAMESPACE}:guitar`]: { name: "Guitar", gear: { slots: 4, seals: 1 }, rule: "The first instrument." },
+  [`${NAMESPACE}:guitar`]: { name: "Lute", gear: { slots: 4, seals: 1 }, rule: "The first instrument." },
   [`${NAMESPACE}:flute`]:  { name: "Flute", areaMult: 1.4, rule: "Songs reach 40% farther." },
   [`${NAMESPACE}:drum`]:   { name: "War Drum", drainMult: 0.7, rule: "Songs use 30% less Inspiration." },
   [`${NAMESPACE}:harp`]:   { name: "Harp", healMult: 1.5, rule: "Healing songs heal 50% more." },
@@ -159,12 +159,12 @@ export const INSTRUMENTS = {
 };
 export const isInstrument = (t) => !!INSTRUMENTS[t];
 /** 0.12.0: the Summoner's staves, kinds like the sceptre's. (Not to be mixed up with the Mage's Archmage Staff, a wand.)
- *  costMult skills' mana cost, boundMult the mana each new minion binds, fire: minions' hits set mobs on fire for that
+ *  costMult skills' mana cost, boundMult the mana each new minion costs and locks, fire: minions' hits set mobs on fire for that
  *  many seconds, hearts: extra hearts for each new minion. Minions keep the bonus of the staff that called them. */
 export const STAVES = {
   [`${NAMESPACE}:summoning_staff`]: { name: "Summoning Staff", gear: { slots: 4, seals: 1 }, rule: "The plain staff." },
   [`${NAMESPACE}:staff_amethyst`]:  { name: "Amethyst Staff", costMult: 0.8, rule: "Skills cost 20% less mana." },
-  [`${NAMESPACE}:staff_bone`]:      { name: "Bone Staff", boundMult: 0.8, rule: "Minions bind 20% less mana, so more fit." },
+  [`${NAMESPACE}:staff_bone`]:      { name: "Bone Staff", boundMult: 0.8, rule: "Minions cost and lock 20% less mana, so more fit." },
   [`${NAMESPACE}:staff_blaze`]:     { name: "Blaze Staff", fire: 3, rule: "Minions' hits set mobs on fire for 3 seconds." },
   [`${NAMESPACE}:evoker_grimoire`]: { name: "Archevoker's Grimoire", costMult: 0.9, hearts: 2, rule: "Skills cost 10% less mana and minions get 2 more hearts." },
   [`${NAMESPACE}:staff_golden`]:    { name: "Golden Staff", hearts: 4, rule: "Minions get 4 more hearts." },

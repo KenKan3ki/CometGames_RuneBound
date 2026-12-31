@@ -1,4 +1,4 @@
-"""0.71.0: the Spirit Dragon on the ground: stand, walk, land, take off. Safe to run again. Usage: python3 art_scripts/flying/dragon.py <repo>
+"""0.72.0: the Spirit Dragon on the ground: stand, walk, land, take off. Safe to run again. Usage: python3 art_scripts/flying/dragon.py <repo>
 The angles of the legs and the shut wings were solved: feet flat on the floor, elbows up, tips beside the tail."""
 from kit import *
 slow = lambda speed, at, sharp=2.5: f"math.clamp(math.sin({LIFE} * {speed} + {at}) * {sharp}, -1.0, 1.0)"   # big and calm: it looks somewhere, stays, and looks away

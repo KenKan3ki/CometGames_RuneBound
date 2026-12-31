@@ -11,14 +11,14 @@ export default {
   name: "Summon Frost Sprite",
   description: "Calls a Frost Sprite, an ice moth that hatches from a frozen cocoon. It flies near you and shoots ice shards that slow mobs.",
   level: 12,
-  cost: 15,
+  cost: 20,
   found: true,
   icon: { art16: true, glyph: [], colors: ["#5f93d8", "#c4e2ff"] },
   stats: [{ icon: "heal", value: "14 hearts", caption: "health" }, { icon: "damage", value: "3.5 hearts", caption: "damage" }, { icon: "reach", value: "12 blocks", caption: "reach" }, { icon: "time", value: "2.3 sec", caption: "a shot" }],
-  minion: "mcrpg:frost_sprite",   // how much mana it locks: MINIONS in engine/summons.js
+  minion: "mcrpg:frost_sprite",   // cost = what it locks: `bound` in MINIONS, engine/summons.js
   tools: {
     staff: {
-      text: "The sprite starts with 14 hearts and flies. Every 2.3 seconds it shoots an ice shard at a mob up to 12 blocks away: 3.5 hearts and Slowness II for 3 seconds. It grows stronger as you level up. While it lives, 20 of your mana stays locked.",
+      text: "The sprite starts with 14 hearts and flies. Every 2.3 seconds it shoots an ice shard at a mob up to 12 blocks away: 3.5 hearts and Slowness II for 3 seconds. It grows stronger as you level up. The 20 mana it costs stays locked while it lives.",
       cast(ctx) {
         const at = ctx.v.up(ctx.mod.sub ? ctx.here : ctx.player.location, 1.5);
         const e = ctx.summon("mcrpg:frost_sprite", at);

@@ -11,14 +11,14 @@ export default {
   name: "Summon Ember Imp",
   description: "Calls an Ember Imp out of a ring of fire. It runs after you and throws fireballs that set mobs on fire.",
   level: 10,
-  cost: 12,
+  cost: 15,
   found: true,
   icon: { art16: true, glyph: [], colors: ["#b8401a", "#ffd75a"] },   // drawn in tools/summoner_icons.py
   stats: [{ icon: "heal", value: "14 hearts", caption: "health" }, { icon: "damage", value: "3 hearts", caption: "damage" }, { icon: "reach", value: "10 blocks", caption: "reach" }, { icon: "time", value: "2 sec", caption: "a shot" }],
-  minion: "mcrpg:ember_imp",   // how much mana it locks: MINIONS in engine/summons.js
+  minion: "mcrpg:ember_imp",   // cost = what it locks: `bound` in MINIONS, engine/summons.js
   tools: {
     staff: {
-      text: "The imp starts with 14 hearts and never burns. Every 2 seconds it throws a fireball at a mob up to 10 blocks away: 3 hearts, and the mob catches fire. It grows stronger as you level up. While it lives, 15 of your mana stays locked.",
+      text: "The imp starts with 14 hearts and never burns. Every 2 seconds it throws a fireball at a mob up to 10 blocks away: 3 hearts, and the mob catches fire. It grows stronger as you level up. The 15 mana it costs stays locked while it lives.",
       cast(ctx) {
         const e = ctx.summon("mcrpg:ember_imp");
         if (!e) return;

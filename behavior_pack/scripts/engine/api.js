@@ -7,8 +7,9 @@ import { EquipmentSlot, system } from "@minecraft/server";
 import { shootArrow } from "./arrows.js";
 import { isPlaying, songsOf, spendAllInspiration, toggleSong } from "./songs.js";
 import { MINIONS, minionsOf, spotNear, summon as summonMinion } from "./summons.js";
+import { isTaunted, taunt as tauntMob } from "./taunt.js";
 import { CURSE_MULT, CURSE_SOULS, RISEN, RISEN_LIFE, crumbleIn, curse as curseMob, cursedBy, deathsNear, formOf, lastKillOf, raise as raiseRisen, risenOf, useDeath } from "./necro.js";
-import { addCombo, comboPoints, comboText, gainRes, inFrenzy, isTaunted, resOf, spendCombo, taunt as tauntMob } from "./classes.js";
+import { addCombo, comboPoints, comboText, gainRes, inFrenzy, resOf, spendCombo } from "./classes.js";
 import { barGain } from "../food/meal_effect.js";
 import { TOOLS } from "./config.js";
 import { onBeat } from "./moments.js";
@@ -23,6 +24,7 @@ import { inParty, inPartyId, mayHit, partyOn, partyPet } from "./party.js";
 import { isPlayer } from "./player.js";
 import * as V from "./vec.js";
 import * as FX from "./fx.js";
+import { hold as holdFx } from "./fx_rune.js";
 import { launch } from "./projectile.js";
 import { groundAt, isStep, open, roomIn, spawnModel } from "./models.js";
 import { slash as slashFx } from "./looks.js";
@@ -430,6 +432,12 @@ const Ctx = {
   // 0.21.1: effects a spell gives a player (Haste, Resistance...) show no swirl of particles around them;
   // mobs keep theirs, so you can still see which ones are slowed or poisoned.
   effect(e, name, ticks, amplifier = 0) { ticks = this.lasts(ticks); amplifier += this.mod?.songUp ?? 0; try { e.addEffect(name, ticks, { amplifier, showParticles: e.typeId !== "minecraft:player" }); } catch { /* immune */ } },
+  /** 0.72.0: corners snap shut round a mob that's held in place, on your side of it so that its body doesn't hide them. @this {SpellCtx & Record<string, any>} */
+  corners(e, color) {
+    if (!e?.isValid || e.nobody) return;
+    const tall = this.headOf(e), at = V.up(e.location, tall / 2), to = V.flat(V.sub(this.player.location, e.location));
+    holdFx(this.dim, V.add(at, V.scale(to, 0.6)), { color, size: Math.min(1.6, tall / 2) });
+  },
   /** @this {SpellCtx & Record<string, any>} */
   heal(e, hp) {
     const h = e?.getComponent("minecraft:health");
@@ -575,6 +583,19 @@ const Ctx = {
   shootArrow(o = {}) { return shootArrow(this, o); },
   /** 0.20.0: a 3D model (engine/models.js). o: { dir, yaw, scale, life }. With life it rises, holds and sinks by itself. */
   model(name, at, o = {}) { return spawnModel(this.dim, name, at, o); },
+  /** 0.72.0: throw a hook on a chain at a mob: there after `out` ticks, then it stays in it until the mob is next to you, `ticks` at most. Looks only: ctx.reel pulls. */
+  /** @this {SpellCtx & Record<string, any>} */
+  throwHook(e, ticks = 14, out = 3) {
+    let box, over = false;
+    for (let t = 1; t <= ticks; t++) system.runTimeout(() => {
+      if (over) return;
+      const p = this.player, live = p.isValid && e.isValid && t < ticks, a = live ? V.up(p.location, 1) : undefined, way = live ? V.sub(V.up(e.location, 0.9), a) : undefined;
+      if (!live || t > 4 && V.len(way) < 2) { over = true; box?.remove(); return; }
+      const at = V.add(a, V.scale(way, Math.min(1, t / out)));
+      if (t === 1) box = this.model("iron_hook", at, { dir: way, scale: 0.8 }); else box?.move(at, way);
+      FX.chain(this.dim, a, at);
+    }, t);
+  },
   /**
    * Apply a spell's effects to one mob: { damage, cause?, burn, slow: [ticks, level], knock, up,
    * effects: [[name, ticks, level]...], pull, vs(mob, ctx) }. damage is scaled like hurt(); vs gives a multiplier for one mob. knock pushes it along `dir`,
@@ -597,7 +618,7 @@ const Ctx = {
     if (m.frostbite) this.effect(e, "slowness", 80 + longer, 2);
     if (m.venom) this.effect(e, "poison", 100, 1);
     if (m.decay) this.effect(e, "wither", 100, 1);
-    for (const [fx, t, lvl] of hits.effects ?? []) this.effect(e, fx, t, lvl ?? 0);
+    for (const [fx, t, lvl] of hits.effects ?? []) { this.effect(e, fx, t, lvl ?? 0); if (fx === "slowness" && lvl >= 6) this.corners(e, name); }
     if (m.mark) this.mark(e);
     // Pull (rune): toward the middle of the skill (dir points away from it), in place of the skill's own knock
     if (m.pull) this.push(e, V.scale(V.norm(V.flat(dir)), -Math.min(1.4, 0.35 + Math.hypot(dir.x, dir.z) * 0.22)), 0.2);
@@ -759,11 +780,11 @@ const Ctx = {
   /** Runebound: XP for doing the class's job in a fight (levels.js). */
   /** @this {SpellCtx & Record<string, any>} */
   jobXp(n) { jobXp(this.player, n); },
-  /** Phase 5 (Vanguard): mark a mob as taunted for `ticks` (Rogues will hit taunted mobs harder). */
+  /** Phase 5 (Vanguard): taunt a mob for `ticks`: it goes for you (taunt.js), and Rogues hit it harder. */
   taunt(e, ticks = 200) {
     if (e.nobody) return;
     if (this.mod?.sub) ticks /= 2;
-    tauntMob(e, ticks);
+    tauntMob(e, ticks, this.player);
     if (isPlayer(e) || !bonusOf(this.player, "vanguard", "weaken", false)) return;
     topUp(e, "weakness", ticks, true);   // the Castle set, for as long as the taunt: looked at again in case a stun's stronger Weakness replaced it and ended
     for (let t = 40; t < ticks; t += 40) this.later(t, () => topUp(e, "weakness", ticks - t, true));

@@ -16,14 +16,14 @@ export default {
   element: "frost",
   name: "Summon Spirit Wolf",
   description: "Calls a Spirit Wolf made of blue fire. It follows you, guards you and bites the mobs near you.",
-  cost: 10,
+  cost: 20,
   icon: { art16: true, glyph: [], colors: ["#3f8fd0", "#bff4ff"] },   // drawn in tools/art_icons.py
   recipe: ["minecraft:paper", "minecraft:bone"],
   stats: [{ icon: "heal", value: "12 hearts", caption: "health" }, { icon: "damage", value: "3 hearts", caption: "damage" }],
-  minion: "mcrpg:spirit_wolf",   // how much mana it locks: MINIONS in engine/summons.js
+  minion: "mcrpg:spirit_wolf",   // cost = what it locks: `bound` in MINIONS, engine/summons.js
   tools: {
     staff: {
-      text: "The wolf starts with 12 hearts, runs fast and bites for 3 hearts. It grows stronger as you level up. While it lives, 20 of your mana stays locked. You can lock up to 80 mana in all; past that, your oldest minion fades.",
+      text: "The wolf starts with 12 hearts, runs fast and bites for 3 hearts. It grows stronger as you level up. The 20 mana it costs stays locked while it lives. You can lock up to 80 mana in all; past that, your oldest minion fades.",
       cast(ctx) {
         const e = ctx.summon("mcrpg:spirit_wolf");
         if (!e) return;

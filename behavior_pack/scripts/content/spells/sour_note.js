@@ -20,7 +20,7 @@ export default {
       cast(ctx) {
         const { v } = ctx;
         ctx.later(2, () => ctx.sound("note.bit", ctx.player.location, { volume: 0.8, pitch: 0.56 }));
-        return ctx.bolt({ element: "arcane", style: "wobble", speed: 1.2, size: 0.3, castSound: "note.didgeridoo", hitSound: "note.bass", hits: { damage: 4, knock: 0.2, effects: [["weakness", 60, 0]] },
+        return ctx.bolt({ element: "arcane", style: "wake", mote: "wisp", speed: 1.2, size: 0.22, model: "sour_note", castSound: "note.didgeridoo", hitSound: "note.bass", hits: { damage: 4, knock: 0.2, effects: [["weakness", 60, 0]] },
           onHit(hit) { for (let k = 0; k < 3; k++) ctx.later(k * 2, () => ctx.wave(v.up(hit.point, 0.2), "arcane", { radius: 0.2 + k * 0.35, count: 14, speed: 1.5, size: 0.13, life: 0.35 })); } });
       },
     },

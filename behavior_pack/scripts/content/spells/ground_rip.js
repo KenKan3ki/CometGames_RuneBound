@@ -30,7 +30,7 @@ export default {
           for (const e of ctx.mobsNear(at, r)) if (e.id !== hit?.id) ctx.apply(e, { damage: 6, knock: 0.6, up: 0.2 }, v.sub(e.location, at), "steel");
         };
         const dir = v.norm(v.add(ctx.aimed(ctx.reach(16)), { x: 0, y: 0.24, z: 0 }));   // a little up, so it lands about where you look
-        return ctx.bolt({ dir, element: "steel", style: "dart", speed: 1.15, gravity: 0.045, range: 26, size: 0.2, radius: 0.8, model: "meteor", modelScale: 0.7, castSound: "mob.irongolem.throw",
+        return ctx.bolt({ dir, element: "steel", style: "dart", speed: 1.15, gravity: 0.045, range: 26, size: 0.2, radius: 0.8, model: "boulder", modelScale: 0.8, castSound: "mob.irongolem.throw",
           hits: { damage: 6, knock: 0.6, up: 0.2 }, onHit(hit) { land(hit.point, hit.entity); }, onEnd(at) { land(at); } });
       },
     },

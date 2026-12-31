@@ -16,7 +16,7 @@ export default {
   tools: {
     wand: {
       text: "Flies up to 24 blocks and bends toward mobs on the way. Deals 2.5 hearts.",
-      cast: (ctx) => ctx.bolt({ element: "arcane", style: "spiral", speed: 1.7, size: 0.2, homing: 3, model: "dart", modelScale: 0.6, hits: { damage: 5, knock: 0.2 } }),
+      cast: (ctx) => ctx.bolt({ element: "arcane", style: "wake", mote: "twinkle", speed: 1.7, size: 0.2, homing: 3, model: "bolt_shard", modelScale: 0.65, hits: { damage: 5, knock: 0.2 } }),
     },
   },
 };

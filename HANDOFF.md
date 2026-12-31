@@ -2,7 +2,7 @@
 
 This is the one page to read before you change anything, for any AI or person. You need nothing but this repo.
 
-**Version in this repo: 0.70.0** (last release, December 30, 2026). Page last updated on December 31, 2026.
+**Version in this repo: 0.72.1** (last release, December 31, 2026). Page last updated on December 31, 2026.
 
 > **Keep this page true.** Whoever changes Runebound updates this page **in the same commit** as the work: the version above, "Right now", and any rule that changed. Rewrite the lines, don't add a history: history goes in `docs/notes/<version>.md`. `sh tools/runall.sh` fails when the version above isn't the one in the manifest, but only you can keep the rest right.
 
@@ -14,33 +14,23 @@ CometGames: Runebound is a class RPG add-on for Minecraft Bedrock: a behavior pa
 - **319 scrolls** hold skills. You put them on weapons and armor at the Arcane Table. Four kinds: Active (a button), Strike (every few hits), Guard (armor), Hybrid (button or armor).
 - **60 runes** change a skill, **41 seals** add a power to gear, **15 trinkets** have charges and are found in chests.
 - **Levels** stop at 10, 20, 30, 40 and 50 until you beat a boss for its sigil (`engine/levels.js`).
+- **Machines:** the Rune Plane and the Rune Airship fly (`engine/ships.js`), the Rune Sling throws you (`engine/sling.js`). Refined Amethyst is there as fuel, and nothing burns it yet.
 - Also: summons, a tameable hawk, the mini boss Old Strawjack, side skills, 49 meals with crops and a Butcher Table, a Grimoire (the in-game book).
 - **Needs Minecraft 26.70**, @minecraft/server 2.5.0 and server-ui 2.0.0. No beta APIs.
 
 ## Right now (December 31, 2026)
 
-Main holds release 0.70.0 **plus** new flying, landing and walking for the seven flyers (`docs/notes/0.71.0.md`), and three rune machines: the Rune Plane, the Rune Airship and the Rune Sling (`docs/notes/rune-ships.md`). Those parts aren't in a release yet.
+Main is release 0.72.1: 0.72.0 plus the Rune Sling (`docs/notes/0.72.1.md`). In 0.72.0 (`docs/notes/0.72.0.md`): taunt that turns monsters round, summons that cost the mana they lock, Refined Amethyst, 20 RunePunk particles, the Lute, 13 new spell models, the Grapple with a launch, the Rune Plane, the Rune Airship, and flyers that land and walk. The numbers 0.71.0 to 0.71.6 were only test zips.
 
 | Work in progress | Where | State |
 | --- | --- | --- |
-| **Next release** | A work folder outside GitHub, so **you can't see it. Don't build what's listed below again** | Built, tests pass. John plays a taunt test first, then it's zipped and pushed |
-| **Rune Plane, Rune Airship and Rune Sling** | On main since December 31 ("Push everything in main"). Read `docs/notes/rune-ships.md` | Both ships fly on his PS5 (fifth test build). He is trying the seventh, Runebound-0.71.6-ships-test7.zip: a faster plane, centered runes, and the Rune Sling, which nobody has tried in Minecraft yet |
+| **The class fixes** | Not started | He took taunt first, and it works on his PS5. He hasn't picked any of the other seven, so build none (`BACKLOG.md`, Next) |
 | **The rest of RunePunk** | Not started | Settled with John, see `docs/plans/runepunk.md`: ten meal names, new looks for the Washi, Atlas and Castle armor (he sees pictures first), the 12 paper tools out. Ask him before you take one |
-
-**What the next release holds:**
-
-- A taunt turns monsters round, and a summon costs the mana it locks.
-- Refined Amethyst: fuel for machines, with a bar, it refills by itself. Nothing burns it yet.
-- 20 RunePunk particles. Five show already, the others wait for machines.
-- The Guitar is a Lute (the id stays `mcrpg:guitar`), also on the Power Chord scroll, and six more pictures fit RunePunk: Pin, Gleaner, Quick Tempo, Spicy Wings, Strawberry Ice Cream and Lamb Wrap.
-- 13 new 3D models, worn by 17 skills. Arcane Bolt is an amethyst shard.
-- The Vine Hook is now the Grapple, with an iron claw and chain. The id stays `mcrpg:vine_hook`.
 
 Also good to know:
 
-- **The next release needs a number above 0.71.6.** The ships' test builds used 0.71.0 to 0.71.6, and Minecraft keeps an older pack when the number doesn't go up. Its notes are still called 0.71.0: rename them with the release.
+- **Seen on John's PS5 on December 31** (test pack 1.1.6): taunt works, and both ships fly smoothly. The plane is faster since. He couldn't get onto a tower with the Grapple, so 0.72.0 has a launch: that one still has to be tried, and so does the Rune Sling.
 - **Most things since 0.27.0 were never confirmed in Minecraft.** What John did see: `docs/ps5-test-dec30.md`. What he still has to try: "Built, to try in game" in `BACKLOG.md`.
-- **The release from the work folder has to be merged with main, not copied over it:** main has the rune machines now. The Rune Sling's `hurl` is in `engine/vine_hook.js`, which that release changes for the Grapple.
 - Other branches: `audit2-fixes`, `mine-and-log-fixes`, `smooth-wings`, `claude/brave-ritchie-xjceew` and `claude/exciting-johnson-he9pln` are fully in main. `flying-review` is an old draft, not to merge. Delete none without John's yes.
 
 ## John's rules
@@ -91,7 +81,7 @@ Not in the repo: old zips, renders, John's original art, Minecraft's own files. 
 6. **In the same commit:** the work, its note in `docs/notes/<version>.md` (what changed, how it works, what wasn't tried in Minecraft, what to ask John), its line in `docs/README.md`, the row in `BACKLOG.md`, and this page.
 7. Push small commits. Never force-push. Bigger or unapproved work goes on a branch, and "Right now" says so. Can't push? Give John the changed files and the new text for this page.
 
-**Zip, only after his OK:** set `old` in `tools/pack.py` to the version the manifests have now (it's `[0,70,0]`, right for the next one). Then `python3 tools/pack.py <version>` (needs Pillow). It runs every test, sets the version and writes `/tmp/w/Runebound-<version>.zip`. Then set `old` and this page to the new version. Don't commit zips.
+**Zip, only after his OK:** set `old` in `tools/pack.py` to the version the manifests have now (it's `[0,72,1]`, right for the next one). Then `python3 tools/pack.py <version>` (needs Pillow). It runs every test, sets the version and writes `/tmp/w/Runebound-<version>.zip`. Then set `old` and this page to the new version. Don't commit zips.
 
 The tests play a mock of Minecraft. They catch broken code, not how something looks, feels or loads. Only John can check that, so end each piece of work with the few things he should try.
 
@@ -123,5 +113,7 @@ The tests play a mock of Minecraft. They catch broken code, not how something lo
 - An entity file with a field its `format_version` doesn't know doesn't load, so the mob never spawns (0.48.1).
 - Weapon swings are formulas, never keyframes: keyframed ones looked like 2 frames a second (0.58.0). Keyframes with the wrong shape make a model jump (0.66.0, `tools/check_smooth_keys.py`).
 - An item that doesn't stack fills a whole bundle unless it has `minecraft:storage_weight_modifier` (0.69.0).
-- Scripts can't read or set a mob's target without beta APIs.
+- Scripts can't read or set a mob's target without beta APIs. A hit from a script does turn it (0.72.0, taunt).
+- Something a player rides through the air must never have gravity or change its speed when he gets on: then it didn't fly (rune-ships).
+- Pushes to a player arrive a few ticks late. Test movement with a delay (`LAG` in `tools/t_hook.mjs`), or he drifts off where you put him (0.72.0).
 - The Kitchen Counter, Scribing Desk and Arcane Table change `resource_pack/ui/data_driven_container_screen.json`, which Mojang asks creators not to do. Check all three after each Minecraft update.

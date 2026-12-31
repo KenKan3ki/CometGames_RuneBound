@@ -92,7 +92,7 @@ await scene(); { const e = flyer("mcrpg:wisp"), said = [], old = console.warn; a
   const was = z.hp; console.warn = (...a) => said.push(a.join(" ")); await run(35, () => carry(e)); console.warn = old; ok(!said.length && !f.blind && z.hp < was, `the mob a shot is charged at is gone: nothing is told and the shot goes to its enemy (${said[0] ?? "nothing"}, ${was - z.hp} damage)`); }
 { const j = FILES[HAWK], s = j.component_groups["mcrpg:hawk_tame"]["minecraft:environment_sensor"].triggers; ok(s.length === 2 && s.every((x) => j.events[x.event].set_property["mcrpg:sits"] === x.filters.all_of[0].value && j.description.properties["mcrpg:sits"]), "sitting down and standing up tell the script, a hawk that sat before too"); ok(j.component_groups["mcrpg:hawk_wild"]["minecraft:navigation.fly"] && j.component_groups["mcrpg:hawk_wild"]["minecraft:movement"].value > 0, "a wild hawk still flies the game's way"); }
 
-// the wings never stop while it hangs in the air: a glide only comes with speed (they stood still up to 4 seconds before 0.71.0)
+// the wings never stop while it hangs in the air: a glide only comes with speed (they stood still up to 4 seconds before 0.72.0)
 for (const n of ["storm_raven", "spirit_dragon", "hawk", "crow"]) { const pre = JSON.parse(readFileSync(`${DIR}/../../resource_pack/entity/${n}.entity.json`, "utf8").replace(/^\s*\/\/.*$/gm, ""))["minecraft:client_entity"].description.scripts.pre_animation, line = (v) => pre.find((l) => l.startsWith(`variable.${v} =`)) ?? "";
   ok(line("glide").includes("query.modified_move_speed") && !["beat", "amp", "flap"].some((v) => line(v).includes("math.sin(query.life_time")), `${n}: its wings rest only while it flies on`); }
 

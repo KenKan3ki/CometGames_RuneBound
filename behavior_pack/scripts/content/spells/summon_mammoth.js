@@ -12,14 +12,14 @@ export default {
   name: "Summon Frost Mammoth",
   description: "It wakes up in a block of ice and breaks out. Where it stomps, everything freezes to the spot. Good on Hold right-click.",
   level: 41,
-  cost: 45,
+  cost: 70,
   icon: { art16: true, glyph: [], colors: ["#69412d", "#a3d6f2"] },   // art_scripts/scroll_redesign/pictures/summoner.txt
   recipe: ["minecraft:paper", "minecraft:packed_ice", "minecraft:leather", "minecraft:bone"],
   stats: [{ icon: "heal", value: "45 hearts", caption: "health" }, { icon: "damage", value: "5 hearts", caption: "a stomp" }, { icon: "time", value: "2 sec", caption: "frozen" }, { icon: "area", value: "4 blocks", caption: "area" }],
-  minion: "mcrpg:frost_mammoth",   // how much mana it locks: MINIONS in engine/summons.js
+  minion: "mcrpg:frost_mammoth",   // cost = what it locks: `bound` in MINIONS, engine/summons.js
   tools: {
     staff: {
-      text: "The mammoth starts with 45 hearts and can't be knocked back. Its stomp takes 5 hearts from everything within 4 blocks of it and freezes it to the spot for 2 seconds. It grows stronger as you level up. While it lives, 70 of your mana stays locked.",
+      text: "The mammoth starts with 45 hearts and can't be knocked back. Its stomp takes 5 hearts from everything within 4 blocks of it and freezes it to the spot for 2 seconds. It grows stronger as you level up. The 70 mana it costs stays locked while it lives.",
       cast(ctx) {
         const e = ctx.summon("mcrpg:frost_mammoth", spotNear(ctx.player, 4));
         if (!e) return;

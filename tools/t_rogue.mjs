@@ -5,6 +5,7 @@ import { answers, shown } from "@minecraft/server-ui";
 import { mob, world, player, run, log } from "./sim.mjs";
 const reg = await import("./s/engine/registry.js");
 const C = await import("./s/engine/classes.js");
+const Taunt = await import("./s/engine/taunt.js");
 const G = await import("./s/engine/gear.js");
 const { anywhere } = await import("./anywhere.mjs");
 const { castAction } = await import("./s/engine/cast.js");
@@ -58,7 +59,7 @@ const d0 = dmgOn("z", k0);
 at(5); k0 = log.dmg.length; await tick(30); castAction(p, "use"); await tick(30);
 const d5 = dmgOn("z", k0); await tick(120);   // let the bleed finish
 ok(d5 > d0 * 4 && C.comboPoints(p) === 0, `Eviscerate spends 5 combo points for much more damage (${d0} vs ${d5.toFixed(1)}, with bleed)`);
-at(0); C.taunt(z, 200); k0 = log.dmg.length; await tick(30); castAction(p, "use"); await tick(30);
+at(0); Taunt.taunt(z, 200); k0 = log.dmg.length; await tick(30); castAction(p, "use"); await tick(30);
 ok(Math.abs(dmgOn("z", k0) - d0 * 1.3) < 0.01, "a taunted mob takes 30% more from Rogue skills");
 
 for (const d of skills.filter((x) => "shadow_strike venom_slash vanish eviscerate fan_of_knives".includes(x.id))) {   // the 0.26.0 skills: t_scrolls026.mjs

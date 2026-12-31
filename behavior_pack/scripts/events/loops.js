@@ -20,6 +20,7 @@ import { tickOrders } from "../engine/orders.js";
 import { notify } from "../engine/notify.js";
 import { fizz } from "../engine/refuse.js";
 import { tickTrinkets } from "../engine/relics.js";
+import { tickFuel } from "../engine/fuel.js";
 import { FALL_FROM } from "../engine/seal_hooks.js";
 import { sealsAnswer } from "../engine/seals.js";
 import { findShips, tickFleet, tickShips } from "../engine/ships.js";
@@ -113,6 +114,7 @@ export function everySecond() {
     tickImbue(player);
     attempt("compass", () => findCompasses(player));
     attempt("trinkets", () => tickTrinkets(player));   // 0.49.0: charges come back
+    attempt("fuel", () => tickFuel(player));   // 0.72.0: so does what a machine took from Refined Amethyst
     if (system.currentTick % 100 < 20) { try { checkExplore(player); } catch { /* ignore */ } }   // every 5 seconds: a new biome or structure
     attempt("ships", () => tickShips(player));   // nobody falls to their death off a Rune Plane or a Rune Airship
     tickNear(player);

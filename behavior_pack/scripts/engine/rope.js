@@ -6,7 +6,7 @@ export const len = (a) => Math.hypot(a.x, a.y, a.z);
 export const sub = (a, b) => add(a, b, -1);
 export const mul = (a, k) => ({ x: a.x * k, y: a.y * k, z: a.z * k });
 /** Blocks and ticks. 0.08, 0.98 and 0.91 are Minecraft's own gravity and air. */
-export const G = 0.08, TOP = 1.2, PUMP = 0.012, TURN = 0.07, REEL = 0.08, GLIDE = 0.985, LOOSE = 0.5, CLIMB = 0.2;
+export const G = 0.08, TOP = 1.2, PUMP = 0.012, TURN = 0.07, REEL = 0.08, GLIDE = 0.985, LOOSE = 0.5, CLIMB = 0.2, LAUNCH = 0.8;
 
 /** What Minecraft makes of a speed in one tick, in the air. */
 export const natural = (v) => ({ x: v.x * 0.91, y: (v.y - G) * 0.98, z: v.z * 0.91 });
@@ -15,7 +15,7 @@ export const natural = (v) => ({ x: v.x * 0.91, y: (v.y - G) * 0.98, z: v.z * 0.
  *  look: a unit vector. climb: 1 up the rope, -1 down. */
 export function step(s, look, climb = 0) {
   if (climb) s = { ...s, want: Math.max(s.least, Math.min(s.most, Math.min(s.rope, s.want) - climb * CLIMB)) };
-  let v = { ...s.v, y: s.v.y - G };
+  let v = { ...s.v, y: s.a ? s.v.y - G : natural(s.v).y };   // no rope: up and down go as Minecraft has them
   // toward where he looks: the flat part of the speed turns, and on the way down it gains
   const flat = Math.hypot(look.x, look.z), lx = look.x / (flat || 1), lz = look.z / (flat || 1), speed = Math.hypot(v.x, v.z);
   if (flat > 0.1) {
@@ -60,6 +60,11 @@ export function pull(s, to, k) {
   const d = sub(to, s.p), far = len(d), v = mul(d, Math.min(far, 0.8, 0.35 + k * 0.15, 0.3 + far * 0.2) / (far || 1));
   return { ...s, p: add(s.p, v), v };
 }
+
+/** A speed that was measured, no faster than the rope ever goes: his place can jump a few blocks in one tick, and that must not become a push. */
+export const sane = (v) => mul(v, Math.min(1, TOP / (len(v) || 1)));
+/** Jumping off: on with your speed, and up. rise: how high your middle must get at least (0.8 is about 4 blocks, 1.2 about 8). */
+export const launch = (v, rise = 0) => ({ x: v.x * 1.05, y: Math.min(TOP, Math.max(LAUNCH + Math.max(0, v.y) * 0.5, Math.sqrt(2 * G * Math.max(0, rise)) * 1.15)), z: v.z * 1.05 });
 
 /** How the player follows: `real` is where he is by now (a few ticks old), `path` the last places of the point. Off the path: back to it, softly. */
 export function off(path, real) {

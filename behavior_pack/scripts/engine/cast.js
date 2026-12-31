@@ -16,6 +16,8 @@ import { getMana, maxMana, sealProduct, setMana } from "./mana.js";
 import { chainPrice, isSub, joins, runHook, runeFits } from "./runes.js";
 import { groundAt } from "./models.js";
 import * as FX from "./fx.js";
+import { CLASS_GLOW, guard } from "./fx_rune.js";
+import { attempt } from "./attempt.js";
 import { makeCtx } from "./api.js";
 import { notify } from "./notify.js";
 import { glow, refuse } from "./refuse.js";
@@ -97,6 +99,14 @@ export function castAction(player, action, { again = false, event, amount = 1 } 
   return true;
 }
 
+/** 0.72.0: a Guard skill answers a hit: a plate between you and whoever hit you, low and half size, so that it doesn't fill the screen in first person. */
+function plate(player, ctx) {
+  const by = ctx.trigger === "hurt" && ctx.event?.by;
+  if (!by?.isValid) return;
+  const l = player.location, face = V.flat(V.sub(by.location, l));
+  if (V.len(face)) guard(player.dimension, V.add(V.up(l, 0.85), V.scale(face, 1)), { color: CLASS_GLOW[classOf(player)], face, size: 0.5 });
+}
+
 /** The least time between two times a trigger goes off, so a skill that kills a crowd can't set off a long string of casts: [state field, ticks]. */
 const REST = { kill: ["killCastAt", KILL_TRIGGER_COOLDOWN], hurt: ["lastHurtTrigger", HURT_TRIGGER_COOLDOWN] };
 /** Hits and armor: count this for every scroll on the trigger, and set off the full ones. One that can't go off now (its own condition) stays full. */
@@ -130,7 +140,7 @@ function castSteps(player, steps, seals, held, isHand, cls, { again = false, cha
     runnable++;
     return false;
   };
-  const price = chainPrice(steps, { skip, res: CLASS[cls].res, player, preview: charged }), base = price.cost;
+  const price = chainPrice(steps, { skip, res: CLASS[cls].res, player, preview: charged, held: held?.typeId }), base = price.cost;
   if (!runnable) { if (!charged && !firstProblem?.startsWith("~")) refuse(player, firstProblem?.startsWith("!") ? "who" : "no"); return false; }
   const s = st(player), now = system.currentTick;
   if (charged) { ctx.paid = 0; ctx.prices = price.parts.map((p) => ({ ...p, cost: 0, slow: 0 })); return run(); }
@@ -310,6 +320,7 @@ async function runChain(steps, startCtx, seals, echo, first) {
     if (sub && blocked(def, at)) { at.giveBack(); mods = []; full = false; continue; }   // nothing for it to do there: what it cost comes back
     impact = castSpell(def, sub ? subAim(at, def) : at, mods, seals, echo, sub && !full);
     if (sub) full = false; else if (!def.song) main = impact;
+    if (!sub && !echo && impact && def.kind === "guard") attempt("guard look", () => plate(player, at));
     last = { def, mods };
     mods = [];
     refresh();

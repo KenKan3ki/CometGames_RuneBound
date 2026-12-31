@@ -24,7 +24,7 @@ const GUIDE = {
   vanguard: ["Jump into the middle of the mobs and stay there. You want to be hit.", {
     "Resolve": `starts empty. You get ${R.resolve.near.perSec} a second while a monster is within ${R.resolve.near.blocks} blocks, and ${R.resolve.perDamageTaken * 2} for each heart a hit takes. It fades when you stop fighting.`,
     "Tough": "you have 4 extra hearts as a Vanguard. Our hammers hit harder the farther you fall.",
-    "Taunt": "a taunted mob takes more damage from Rogues. It turns on you once you hurt it.",
+    "Taunt": "skills like Challenge and Hook Chain make monsters leave your friends and come for you. Rogue skills also hurt them more.",
     "Easy to miss": "with an empty bar no skill goes off. Stand near a monster for a few seconds, or take a hit.",
   }],
   barbarian: ["Hit hard to fill your Rage, then go wild when it's full.", {
@@ -59,10 +59,10 @@ const GUIDE = {
     "Easy to miss": "songs keep playing when you hold another item.",
   }],
   summoner: ["Call minions that fight for you and choose who they go after.", {
-    "Mana": `refills ${R.bound.perSec} a second. Each minion locks a part of it while it lives: the padlocks on the bar. You can lock ${BOUND_CAP}. Past that, the oldest leaves.`,
+    "Mana": `refills ${R.bound.perSec} a second. The mana a minion costs stays locked while it lives: the padlocks on the bar. You can lock ${BOUND_CAP}. Past that, the oldest leaves.`,
     "Modes": "crouch and tap a minion with something in your hand to switch them all: attack on sight, attack what I hit, defend, or standby.",
     "Send away": "tap a minion with an empty hand. Its mana is unlocked and refills.",
-    "Easy to miss": "calling a minion also costs mana. With a lot locked there may not be enough left, so send one away first.",
+    "Easy to miss": "you call a minion with the mana that isn't locked. If that's too little, send one away and wait for the bar to refill.",
   }],
   necromancer: ["Let things die around you, take their souls, and raise the dead to fight for you.", {
     "Souls": `start empty. Every mob that dies within ${SOUL_RANGE} blocks gives ${SOULS_PER_DEATH}, whoever killed it. You also get 1 every ${1 / R.souls.perSec} seconds.`,

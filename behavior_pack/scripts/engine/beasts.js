@@ -9,7 +9,6 @@
 // Looked at once a second (events/loops.js); a timer runs only while one of them is in the middle of something.
 import { system, world } from "@minecraft/server";
 import { makeCtx } from "./api.js";
-import { taunt } from "./classes.js";
 import { hitWithElement } from "./elements.js";
 import * as FX from "./fx.js";
 import { alive, bodyOf, isFriend } from "./helper_aim.js";
@@ -20,6 +19,7 @@ import { notify } from "./notify.js";
 import { mayHit } from "./party.js";
 import { isPlayer } from "./player.js";
 import { minionHits, minionLeaves, ownerOf } from "./summons.js";
+import { taunt } from "./taunt.js";
 import * as V from "./vec.js";
 
 export const THREAD = { from: 3, to: 8, every: 80 }, FLARE = { radius: 8, every: 160, open: 30 }, SHELL = 2, STOMP = 4;
@@ -66,9 +66,8 @@ function flare(e, s) {
     FX.ring(e.dimension, V.up(e.location, 0.4), FX.elementOf("arcane"), { radius: 0.8, count: 40, speed: FLARE.radius * 2, size: 0.18, life: 0.5, ...purple });
     for (const m of list.slice(0, 10)) {
       if (!alive(m) || !wants(e, m)) continue;
-      taunt(m, 160);
-      // a mob goes for what hurt it last: that is what turns it round
-      try { m.applyDamage(1, { cause: THORNS, damagingEntity: e }); FX.burst(e.dimension, V.up(mid(m), 0.8), FX.elementOf("arcane"), { count: 5, speed: 1.5, size: 0.12, ...purple }); } catch { /* gone */ }
+      taunt(m, 160, e);
+      try { FX.burst(e.dimension, V.up(mid(m), 0.8), FX.elementOf("arcane"), { count: 5, speed: 1.5, size: 0.12, ...purple }); } catch { /* gone */ }
     }
   }, 6);
 }

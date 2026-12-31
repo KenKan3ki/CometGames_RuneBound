@@ -18,6 +18,7 @@ import { eager, enlist, obey } from "./orders.js";
 import { mayHit } from "./party.js";
 import { open, roomIn } from "./models.js";
 
+/** bound: the mana it locks, and what calling it costs: `cost` in its scroll's file is the same number (0.72.0, checked in t_grimoire.mjs). */
 export const MINIONS = {
   "mcrpg:spirit_wolf": { name: "Spirit Wolf", bound: 20 },
   "mcrpg:wisp":        { name: "Wisp", bound: 25 },
@@ -125,7 +126,7 @@ export function ownerOf(minion) {
  * Returns the entity, or undefined if it couldn't be placed.
  */
 export function summon(player, type, at, staff = {}, runes = {}) {
-  let bound = Math.round(MINIONS[type].bound * (staff.boundMult ?? 1) * (runes.boundMult ?? 1));
+  let bound = Math.min(Math.round(MINIONS[type].bound * (staff.boundMult ?? 1) * (runes.boundMult ?? 1)), boundCap(player));   // 0.72.0: a dragon with Empower would lock 120 and be sent away a second later
   if (runes.pack) bound = runes.second ? Math.floor(bound / 2) : Math.ceil(bound / 2);   // Pack: the pair locks what one would
   if (runes.bound != null) bound = runes.bound;
   const list = minionsOf(player);

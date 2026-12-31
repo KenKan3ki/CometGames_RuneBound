@@ -32,7 +32,7 @@ for (const d of all().filter((x) => x.type === "spell")) {
 }
 ok(true, "every scroll names its class, the level it needs and its cost");
 ok(plain("mcrpg:lunge").includes("Cost: 1 action ") && plain("mcrpg:headbutt").includes("10 rage") && plain("mcrpg:grave_chill").includes("1 soul "), "costs are in the class's own bar: action, rage, soul");
-ok(plain("mcrpg:summon_wolf").includes("Locks: 20 mana"), "a summon says how much mana it locks");
+ok(plain("mcrpg:summon_wolf").includes("Cost: 20 mana, locked while it lives") && !plain("mcrpg:summon_wolf").includes("Locks:"), "a summon has one number: what it costs is what it locks");
 ok(plain("mcrpg:empower").includes("Cost: +50% of the skill's cost") && plain("mcrpg:clean_cut").includes("actions return 30% slower"), "rune costs, and a Fighter rune's cost in time");
 ok(plain("mcrpg:runecaster_helmet").includes(`+${SET_BONUS.runecaster.mana} max mana`) && plain("mcrpg:storm_jar").includes("Charges: 6") && plain("mcrpg:storm_jar").includes("One comes back in: 1 min 20 s"), "armor sets and trinkets");
 ok(!itemLore("minecraft:iron_sword").length, "vanilla items get none");

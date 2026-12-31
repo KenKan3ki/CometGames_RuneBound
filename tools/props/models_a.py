@@ -386,3 +386,5 @@ def hunt_hawk():
         c = abs(x - 2.5); lim = 8 - .7 * c
         return None if y < h - 1 - lim else pick(EAR, .5) if y in (2, 3) else ghost(k, "up", x, y, w, h, -.1 * (x % 2))
     return m, m.paint(sh, fl)
+
+import models_b; P.update(models_b.P)      # 0.72.0

@@ -1,5 +1,20 @@
 # Runebound notes: the Rune Plane, the Rune Airship and the Rune Sling
-No release yet. On Dec 31 John said "Looks good" to renders of both and asked for a build to test: Runebound-0.71.0-ships-test.zip, made from this branch, so it also holds the 0.71.0 flyers from main. The manifests in that zip say 0.71.0, but it isn't a release and nothing was merged into main. When the ships go into a real version, move these notes into that version's file.
+**Both ships are in since 0.72.0, the Rune Sling since 0.72.1** (Dec 31). The builds below are John's test zips. His PS5 results with the ships: 0.72.0.md.
+
+## Seventh test build (Dec 31): Runebound-0.71.6-ships-test7.zip, with the Rune Sling
+- John saw the pictures: "Zip the Rune Sling". The ships are the same as in the sixth. Not a release. Then "Push everything in main": all of this is on main since December 31, still in no release.
+- John: "can you make a new rune machine". He didn't say which. Our pick, from his guide: "Rune cannon: with a change. A carved sling throws you. No barrel and no powder", with the Push rune ("Airship, rail cart, launcher").
+- **What it does:** get on and look where you want to go. It turns to where you look, chimes three times, and after three seconds throws you there: about 50 blocks far and 14 high at 45 degrees in the test world, never flatter than 25 or steeper than 70 degrees. Look to steer a little, crouch to come down. You land unhurt. Getting off in time stops it. Four seconds later it's ready again. No fuel (Refined Amethyst is in since 0.72.0, nothing burns it yet).
+- **Look:** two arms on one axle, a Push stone on the short end of each, a leather seat on the long end, held by a latch; the crystal on a stone in the middle. The gap between the stones is where you aim. The runes light when you get on, then the arms strain, tremble and swing over.
+- **Code:** engine/sling.js (waiting, turning, throwing; property `mcrpg:throw` 0 ready, 1 waiting, 2 thrown), `hurl` in engine/vine_hook.js (the Vine Hook's own flight without a rope, and its soft landing). Model `sling()` in tools/ships/model.py, the rest in build.py. Recipe: leather, iron ingot, leather / cobblestone, mana crystal, cobblestone / 3 planks.
+- **Since 0.72.1** the throw starts at 2.3 blocks a tick, not 2.2: a flight without a rope has Minecraft's own gravity since the Grapple's launch, and this gives the same 50 blocks or so (12 high).
+- Tests: the end of tools/t_hook.mjs throws somebody in a small world with Minecraft's gravity. Not tried in Minecraft: whether the throw is as smooth and far, whether the sling turns well with somebody in it, and whether the seat fits.
+
+## Sixth test build (Dec 31): Runebound-0.71.5-ships-test6.zip
+- John about the fifth: "They both fly, but can you make the plane faster and can you center the runes im the stones on all the ships".
+- **Plane:** speed .06 (was .036, the manta's), worked out as about 13 blocks a second (was 8). Climb and steering unchanged.
+- **Runes:** a 7 pixel sign can't sit in the middle of an even face, and the hull hid the top of the airship's keel stones. The stones are 11 wide now (the airship's 11 by 9, all of it in view), and model.py stops when a stone's size doesn't fit its sign.
+- Not a release. The zip has no Rune Sling.
 
 ## Seventh test build (Dec 31): Runebound-0.71.6-ships-test7.zip, with the Rune Sling
 - John saw the pictures: "Zip the Rune Sling". The ships are the same as in the sixth. Not a release. Then "Push everything in main": all of this is on main since December 31, still in no release.

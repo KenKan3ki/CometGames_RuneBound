@@ -25,7 +25,7 @@ export default {
           // up or down a slope: a knife flies at the nearest mob in its slice of the circle
           const e = ctx.mobsNear(from, 8.5).filter((m) => v.dot(v.norm(v.flat(v.sub(m.location, from))), flat) > 0.96).sort((p, q) => v.dist(p.location, from) - v.dist(q.location, from))[0];
           const dir = e ? v.norm({ ...v.scale(flat, Math.hypot(e.location.x - from.x, e.location.z - from.z)), y: e.location.y + 0.9 - from.y }) : flat;
-          ctx.bolt({ from, dir, range: 8, speed: 1.4, model: "dart", element: "steel", size: 0.12, skip: hit,   // one knife in each mob, also in one that stands where they start
+          ctx.bolt({ from, dir, range: 8, speed: 1.4, style: "wake", mote: "spark", model: "throwing_knife", modelScale: 0.8, element: "steel", size: 0.12, skip: hit,   // one knife in each mob, also in one that stands where they start
             hits: { damage: 4 },
             onHit(hitResult) {
               const e = hitResult?.entity;

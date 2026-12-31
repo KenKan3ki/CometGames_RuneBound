@@ -21,13 +21,12 @@ export default {
       text: "The hook flies up to 24 blocks and pulls you to the block or mob it hits. A fall right after it is healed back.",
       cast(ctx) {
         const { v } = ctx, me = () => v.up(ctx.player.location, 1), l = ctx.landLater(), far = ctx.reach(24);
-        const rope = (to) => { const d = v.sub(to, me()), n = Math.max(2, Math.round(v.len(d) / 0.7)); for (let k = 1; k <= n; k++) ctx.glow(v.add(me(), v.scale(d, k / n)), "earth", { size: 0.11, life: 0.16, color: [0.6, 0.45, 0.28] }); };
         const pull = (to) => {
           if (v.dist(to, me()) > far + 1) { ctx.refuse("no", to); return; }
           ctx.flyTo(to);
           ctx.sound("leashknot.place", to, { volume: 1, pitch: 0.8 });
           ctx.burst(to, "steel", { count: 10, speed: 3, size: 0.12 });
-          for (let t = 1; t < 30; t += 2) ctx.later(t, () => { if (v.dist(to, me()) > 2) rope(to); });
+          ctx.throwHook({ isValid: true, location: v.up(to, -0.9) }, 30, 1);
         };
         if (ctx.fromImpact) { pull(v.up(ctx.center, 0.5)); return ctx.hitEntity(ctx.nearest(3)) ?? { point: ctx.center }; }
         ctx.sound("random.bow", ctx.center, { volume: 1, pitch: 0.7 });

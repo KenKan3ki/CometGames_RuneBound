@@ -53,13 +53,15 @@ for s, p in (("l", 0), ("r", 38)):
 for s, k in (("l", -1), ("r", 1)): bone(f"hk_w{s}", rotation=[0, 0, f"{k} * (8.0 + 34.0 * {sin(620)})"]); bone("hk_wm" if s == "l" else "hk_wn", rotation=[0, 0, f"{k} * (26.0 * {sin(620, -70)})"])
 bone("hk", position=[0, f"-1.4 * {sin(620)}", 0], rotation=[f"3.0 * {sin(620, 40)}", 0, f"6.0 * {sin(110)}"]); bone("hk_tl", rotation=[f"8.0 * {sin(620, 90)}", 0, 0])
 
-SPIN = dict(holy_hammer=-900, boulder=860)                                            # degrees a second round x, on the "spin" bone
-SINK = ("stone_bastion", "sword_wall", "bone_prison", "bone_wall", "caltrops", "rally_banner")      # leave into the ground; the others shrink like the older models
+import anims_b; A.update(anims_b.A)                                                       # 0.72.0
+SPIN = dict(holy_hammer=-900, boulder=860, **anims_b.SPINX); SPINZ = anims_b.SPINZ                                            # degrees a second round x, on the "spin" bone
+FLY = ("bolt_wheel", "bolt_shard", "bolt_star", "bolt_quill", "smite_sun", "sour_note", "bone_spear", "throwing_knife", "spirit_head", "iron_hook")   # leave your hand: small and low right at first, full size after a tenth of a second
+SINK = ("stone_bastion", "sword_wall", "bone_prison", "bone_wall", "caltrops", "rally_banner", "grave_hands")      # leave into the ground; the others shrink like the older models
 def ev(x, t, **v):
     if not isinstance(x, str): return x
     x = x.replace("query.life_time", "T_").replace("variable.", "v_").replace("math.", "m_")
     return eval(x, {"T_": t, "m_sin": lambda a: math.sin(math.radians(a)), "m_cos": lambda a: math.cos(math.radians(a)), "m_pow": lambda a, b: a ** b if a >= 0 else 0, "m_clamp": lambda a, b, c: min(c, max(b, a)), "m_max": max, "m_min": min, **{"v_" + k: w for k, w in v.items()}})
 def pose(t, name="", **v):
     p = {b: {k: ([ev(q, t, **v) for q in e] if isinstance(e, list) else [ev(e, t, **v)] * 3) for k, e in c.items()} for b, c in A.items()}
-    if name in SPIN: p["spin"] = {"rotation": [SPIN[name] * t, 0, 0]}
+    if name in SPIN or name in SPINZ: p["spin"] = {"rotation": [SPIN.get(name, 0) * t, 0, SPINZ.get(name, 0) * t]}
     return p

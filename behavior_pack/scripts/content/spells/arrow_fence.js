@@ -23,11 +23,9 @@ export default {
         spots.forEach((s, k) => ctx.later(4 + Math.abs(k - 4), () => {
           ctx.streak(v.add(s, { x: 0, y: 4, z: 0 }), v.up(s, 0.3), "steel", { step: 0.5, size: 0.12 });
           ctx.sound("random.bowhit", s, { volume: 0.7, pitch: 1.1 });
-          const a = ctx.model("dart", v.up(s, 0.45), { dir: { x: 0.12, y: -1, z: 0.05 }, scale: 1.5 });
-          ctx.later(end, () => a?.remove());
+          ctx.model("fence_arrow", v.up(s, 0.5), { dir: { x: 0.12, y: -1, z: 0.05 }, life: end / 20, ground: false });
         }));
         for (let t = 6; t < end + 6; t += 4) ctx.later(t, () => {
-          if (t % 12 === 6) for (const s of spots) ctx.glow(v.up(s, 0.75), "steel", { size: 0.13, life: 0.65, color: [0.95, 0.95, 0.9] });   // the feathers
           for (const e of ctx.mobsNear(at, 5.2)) {
             const d = v.sub(e.location, at), f = ctx.flatDir;
             if (Math.abs(d.x * f.x + d.z * f.z) > 0.9 || Math.abs(d.y) > 2 || ctx.now - (last.get(e.id) ?? -99) < 20) continue;

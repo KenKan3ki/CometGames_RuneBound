@@ -1,0 +1,23 @@
+{
+  "format_version": "1.21.130",
+  "minecraft:item": {
+    "description": {
+      "identifier": "mcrpg:refined_amethyst",
+      "menu_category": {
+        "category": "items",
+        "group": "mcrpg:itemGroup.name.sigils"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "mcrpg_refined_amethyst"
+        }
+      },
+      "minecraft:display_name": {
+        "value": "Refined Amethyst"
+      },
+      "minecraft:max_stack_size": 16
+    }
+  }
+}

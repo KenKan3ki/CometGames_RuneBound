@@ -9,7 +9,7 @@
 //   rings    a ring of air every block         stream  a solid jet with droplets falling off it
 //   seeds    a tumbling seed, leaves behind it spark   a four-point star with a short tail
 //   beam     a long solid ray                  dart    a short quick streak
-//   wisp     a wavering strand with a pale core
+//   wisp     a wavering strand with a pale core   wake   0.72.0, for a bolt with a 3D model: a few motes well behind it, nothing on it
 //
 // Sword slashes: the sword version of a bolt or burst spell swings in one of these patterns
 // (fx: { slash: "x" }): sweep, diagonal, rising, chop, x, combo, thrust, crescent, spin, flurry, zed.
@@ -164,6 +164,19 @@ export function drawBolt(b, from, dir, reach, head) {
       if (head) g(head, { size: size * 0.8, life: 0.08 });
       break;
     }
+    case "wake": {
+      // The game shows a model gliding to where the script put it, so it is seen a little late: the motes go where the bolt was two ticks ago. You look
+      // at your own bolt from behind, through its trail, so they fly round it, wider than the model, and leave the middle open. None right in front of
+      // your eyes. o.mote: their shape. o.tint: another element's colours.
+      const { mote, tint } = b.o ?? {}, was = (b.was ??= []), e2 = tint && !b.ctx?.mod?.element ? FX.elementOf(tint) : el;
+      was.push({ from, dir, reach, t0, bs });
+      const s = was.length > 2 ? was.shift() : undefined;
+      if (s) for (let d = 0; d < s.reach; d += 0.85) {
+        const at = s.t0 + d;
+        if (at > 2.5) FX.glow(dim, around(V.add(s.from, V.scale(s.dir, d)), s.bs, at * 2.4, 0.5), e2, { which: "trail", size: size * 0.45, life: 0.25, ...(mote ? { shape: mote } : {}) });
+      }
+      break;
+    }
     case "wisp": {
       for (let d = 0; d < reach; d += 0.2) {
         const a = (t0 + d) * 2.4, w = 0.18 * Math.sin((t0 + d) * 1.3);
@@ -202,7 +215,7 @@ export function boltImpact(b, at, dir) {
     case "stream": FX.burst(dim, at, el, { count: 14, speed: 2.2, size: 0.08, life: 0.7, gravity: -9 }); break;
     case "seeds": FX.burst(dim, at, el, { count: 8, speed: 1.6, size: 0.09, life: 1, gravity: -2 }); break;
     case "spark": for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4; for (let r = 0.2; r <= 0.8; r += 0.2) FX.glow(dim, around(at, bs, a, r * (k % 2 ? 0.6 : 1)), el, { size: 0.07, life: 0.25 }); } break;
-    case "spiral": for (let k = 0; k < 12; k++) FX.glow(dim, around(at, bs, k * 0.9, 0.7 - k * 0.05), el, { which: "trail", size: 0.08, life: 0.3 }); break;
+    case "wake": case "spiral": for (let k = 0; k < 12; k++) FX.glow(dim, around(at, bs, k * 0.9, 0.7 - k * 0.05), el, { which: "trail", size: 0.08, life: 0.3 }); break;
     case "beam": FX.ring(dim, at, el, { radius: 0.1, count: 20, speed: 3, size: 0.12, life: 0.3, which: "core" }); break;
     case "wisp": FX.swirl(dim, at, el, { radius: 0.4, count: 8, size: 0.1, life: 0.6, speed: 2.5, gravity: 1.2 }); break;
     default: break;

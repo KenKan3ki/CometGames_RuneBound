@@ -18,7 +18,7 @@ export default {
     staff: {
       text: "Flies up to 24 blocks and deals 2 hearts. For 5 seconds your minions go for that mob and deal 25% more damage to it.",
       cast(ctx) {
-        return ctx.bolt({ element: "nature", style: "wisp", speed: 1.5, size: 0.26, castSound: "mob.allay.item_given", hits: { damage: 4, knock: 0.2 },
+        return ctx.bolt({ element: "nature", style: "wake", mote: "soul", tint: "void", speed: 1.5, size: 0.22, model: "spirit_head", modelScale: 0.7, castSound: "mob.allay.item_given", hits: { damage: 4, knock: 0.2 },
           onHit(hit) {
             if (!hit.entity?.isValid) return;
             if (ctx.signalPets(hit.entity, 100)) ctx.sound("mob.wolf.bark", hit.point, { volume: 0.8, pitch: 1 });

@@ -32,7 +32,7 @@ none(spells.filter((d) => !d.stats?.length).map((d) => d.id), "every skill has i
 const said = (text, { value }) => { const n = value.replace(/^\+/, "").split(" ")[0]; return n === "0.5" ? /half a heart/.test(text) : new RegExp(`(^|[^\\d.])${n.replace(".", "\\.")}(?![\\d]|\\.\\d)`).test(text); };
 const WORDS = { volley: "Five" };
 none(spells.flatMap((d) => (d.stats ?? []).filter((s) => !said(d.tools[d.only ?? "other"].text, s) && !(WORDS[d.id] && d.tools[d.only ?? "other"].text.startsWith(WORDS[d.id])) ).map((s) => `${d.id} ${s.value} ${s.caption}`)), "each is in the explanation too");
-none(spells.filter((d) => d.minion && !d.tools[d.only ?? "other"].text.includes(`${MINIONS[d.minion].bound} of your mana`)).map((d) => d.id), "a minion's locked mana is the engine's");
+none(spells.filter((d) => d.minion && !(d.cost === MINIONS[d.minion].bound && d.tools[d.only ?? "other"].text.includes(`The ${d.cost} mana it costs stays locked`))).map((d) => d.id), "a minion costs the mana it locks, and says that number");
 none(spells.filter((d) => /mana stays locked/.test(d.tools[d.only ?? "other"].text) && !MINIONS[d.minion]).map((d) => d.id), "and every skill that locks mana says so");
 none(spells.filter((d) => d.song && !d.tools[d.only ?? "other"].text.includes(`costs ${d.song.start} Inspiration, then it uses ${d.song.drain} `)).map((d) => d.id), "a song's cost is the engine's");
 // ---- it fits: 240 units high is the smallest usual screen

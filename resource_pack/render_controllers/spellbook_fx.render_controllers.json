@@ -32,7 +32,20 @@
             "Texture.bone_prison",
             "Texture.bone_wall",
             "Texture.hunt_hound",
-            "Texture.hunt_hawk"
+            "Texture.hunt_hawk",
+            "Texture.bolt_wheel",
+            "Texture.bolt_shard",
+            "Texture.bolt_star",
+            "Texture.bolt_quill",
+            "Texture.smite_sun",
+            "Texture.sour_note",
+            "Texture.bone_spear",
+            "Texture.throwing_knife",
+            "Texture.spirit_head",
+            "Texture.iron_hook",
+            "Texture.grave_hands",
+            "Texture.snare_trap",
+            "Texture.fence_arrow"
           ]
         },
         "geometries": {
@@ -64,7 +77,20 @@
             "Geometry.bone_prison",
             "Geometry.bone_wall",
             "Geometry.hunt_hound",
-            "Geometry.hunt_hawk"
+            "Geometry.hunt_hawk",
+            "Geometry.bolt_wheel",
+            "Geometry.bolt_shard",
+            "Geometry.bolt_star",
+            "Geometry.bolt_quill",
+            "Geometry.smite_sun",
+            "Geometry.sour_note",
+            "Geometry.bone_spear",
+            "Geometry.throwing_knife",
+            "Geometry.spirit_head",
+            "Geometry.iron_hook",
+            "Geometry.grave_hands",
+            "Geometry.snare_trap",
+            "Geometry.fence_arrow"
           ]
         },
         "materials": {

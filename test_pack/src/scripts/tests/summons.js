@@ -14,7 +14,7 @@ const rides = (t, e) => { try { return !!e.getComponent("minecraft:rideable")?.g
 const MANTA_SAYS = {
   call: (t) => `Call the Sky Manta with the staff: look in front of you and ${useWord(t.p)}.`,
   ride: () => "Tap or use the manta to get on.",
-  fly: () => "Look where you want to fly, and hold jump to go up. Stay on it, high up, until it leaves after a minute.",
+  fly: () => "Look where you want to fly, and hold jump to go up. Stay high up: after 40 seconds the test sends it away under you.",
   fall: () => "Now you should float down.",
   again: (t) => `Call it once more with the staff (${useWord(t.p)}).`,
   away: () => "Pick an empty place in your hotbar, crouch, and tap or use the manta. That should send it away.",
@@ -46,7 +46,7 @@ function watchManta(t) {
   if (d.step === "call" && e) { d.came = true; t.good("It's here"); go(t, "ride"); }
   else if (d.step === "ride") { if (!e) go(t, "call"); else if (rides(t, e)) { t.from = { ...p.location }; t.good("You're on"); go(t, "fly"); } }
   else if (d.step === "fly") {
-    if (e && rides(t, e)) { d.up = Math.max(d.up, p.location.y - t.from.y); d.far = Math.max(d.far, Math.hypot(p.location.x - t.from.x, p.location.z - t.from.z)); d.secs += 0.25; t.last = p.location.y; return; }
+    if (e && rides(t, e)) { d.up = Math.max(d.up, p.location.y - t.from.y); d.far = Math.max(d.far, Math.hypot(p.location.x - t.from.x, p.location.z - t.from.z)); d.secs += 0.25; t.last = p.location.y; if (d.secs >= 40) dismissAll(p); return; }   // 0.70.0: it stays until it's sent away
     d.offAt = (t.last ?? p.location.y) - t.from.y;
     go(t, "fall");
   } else if (d.step === "fall") {

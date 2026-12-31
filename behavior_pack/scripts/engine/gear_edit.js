@@ -57,7 +57,7 @@ const gearClass = (player, data) => (data.part === "hand" ? weaponClassOf(data.t
 export function priceOf(player, data, view, seals) {
   if (CHARGES[view]) return { cost: 0, max: 0, text: chargeText(data.binds[view].filter(Boolean), view, player) };   // 0.53.0: hits and armor charge up
   const cls = gearClass(player, data), max = resMax(player, cls, seals);
-  const price = chainPrice(data.binds[view].filter(Boolean), { res: CLASS[cls]?.res, player, preview: true });
+  const price = chainPrice(data.binds[view].filter(Boolean), { res: CLASS[cls]?.res, player, preview: true, held: data.typeId });
   const exact = price.cost * sealProduct(seals, "manaCostMult"), cost = Number.isInteger(exact * 2) ? exact : Math.round(exact);
   const text = `${cost > max ? "§4" : "§1"}${cost}§8 of ${Math.floor(max)}`;
   // the Fighter's runes and subs cost time, not actions: say how long until they're back

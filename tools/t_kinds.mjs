@@ -63,6 +63,8 @@ await scene("ranger", { hand: { arrow_hit: ["crippling_arrow"] } }); { const f =
 // ---- Guard and Hybrid on armor
 await scene("vanguard", { armor: { hurt: ["brace"] } }); { const f = await until(() => hurt(1), () => p.getEffect("resistance")); ok(f === 3 && C.getRes(p, "vanguard") === 0, `Brace on Get hurt: after 3 hearts lost (${f} hits of one heart), with no Resolve`); }
 await scene("vanguard", { armor: { hurt: ["brace"] } }); hurt(3); await run(2); ok(p.getEffect("resistance"), "...or after one hit of 3 hearts");
+{ await scene("vanguard", { armor: { hurt: ["brace"] } }); const seen = [], was = w.dim.spawnParticle; w.dim.spawnParticle = (id, l, m) => { if (id === "mcrpg:rp_guard") seen.push(l); return was.call(w.dim, id, l, m); };
+  hurt(3); await run(2); const l = seen[0]; ok(seen.length === 1 && l.z > 0.5 && l.y < p.location.y + 1.2, "a Guard skill that answers a hit: one plate, low, on the side the hit came from"); hurt(3, null); await run(40); ok(seen.length === 1, "no plate after a fall"); }
 await scene("vanguard", { armor: { hurt: ["brace"] } }); { for (let k = 0; k < 5; k++) hurt(0.5); await run(2); const no = p.getEffect("resistance"); hurt(0.5); await run(2); ok(!no && p.getEffect("resistance"), "small hits right after each other all count"); }
 await scene("cleric", { armor: { hurt: ["mend"], kill: ["mend"] } }); p.hp = 4; { hurt(3); await run(5); ok(p.hp >= 12, `Mend, a Hybrid, on armor: heals after 3 hearts lost, no Faith (${p.hp})`); }
 await scene("vanguard", { armor: { kill: ["brace"] } }); { const f = await until(() => castAction(p, "kill", { event: {} }), () => p.getEffect("resistance")); ok(f === 2, `on Kill a mob: every 2 kills (${f})`); }

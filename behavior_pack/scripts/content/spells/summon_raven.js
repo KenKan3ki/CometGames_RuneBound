@@ -12,14 +12,14 @@ export default {
   name: "Summon Storm Raven",
   description: "Lightning strikes, and where it struck there's a raven. It circles above you and dives on whatever you fight.",
   level: 21,
-  cost: 18,
+  cost: 25,
   icon: { art16: true, glyph: [], colors: ["#343f74", "#ffd64f"] },   // drawn with the bedrock-mob skill (scroll_icons_batch7)
   recipe: ["minecraft:paper", "minecraft:feather", "minecraft:copper_ingot"],
   stats: [{ icon: "heal", value: "14 hearts", caption: "health" }, { icon: "damage", value: "4 hearts", caption: "a dive" }],
-  minion: "mcrpg:storm_raven",   // how much mana it locks: MINIONS in engine/summons.js
+  minion: "mcrpg:storm_raven",   // cost = what it locks: `bound` in MINIONS, engine/summons.js
   tools: {
     staff: {
-      text: "The raven starts with 14 hearts, flies, and dives for 4 hearts. Its claws carry lightning: a wet mob is Shocked, and the bolt jumps to other wet mobs near it. It grows stronger as you level up. While it lives, 25 of your mana stays locked.",
+      text: "The raven starts with 14 hearts, flies, and dives for 4 hearts. Its claws carry lightning: a wet mob is Shocked, and the bolt jumps to other wet mobs near it. It grows stronger as you level up. The 25 mana it costs stays locked while it lives.",
       cast(ctx) {
         const e = ctx.summon("mcrpg:storm_raven", spotNear(ctx.player, 3));
         if (!e) return;

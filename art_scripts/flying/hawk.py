@@ -1,4 +1,4 @@
-"""0.71.0: the hawk walks, lands and takes off. Its sitting and standing were there already (clips perch and sit); here the wings of perch become a clip of
+"""0.72.0: the hawk walks, lands and takes off. Its sitting and standing were there already (clips perch and sit); here the wings of perch become a clip of
 their own, so that they shut after it has landed and open before it jumps. A wild hawk still goes by the game (query.is_on_ground).
 Safe to run again. Usage: python3 art_scripts/flying/hawk.py <repo>"""
 from kit import *

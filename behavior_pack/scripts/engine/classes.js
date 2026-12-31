@@ -275,15 +275,6 @@ export function spendCombo(player) { const n = comboPoints(player); st(player).c
 /** "◆◆◆◇◇" for messages. */
 export const comboText = (n) => `§e${"◆".repeat(n)}§8${"◇".repeat(MAX_COMBO - n)}`;
 
-const taunted = new Map();   // mob id -> until
-/** Mark a mob as taunted by a Vanguard for `ticks`. */
-export function taunt(e, ticks = 200) {
-  if (!e?.id) return;
-  taunted.set(e.id, system.currentTick + ticks);
-  if (taunted.size > 200) for (const [id, until] of taunted) if (until < system.currentTick) taunted.delete(id);
-}
-export const isTaunted = (e) => (taunted.get(e?.id) ?? 0) > system.currentTick;
-
 /** You hurt a mob for `damage` health points (melee, skills, arrows). Classes that fill on damage dealt gain here. */
 export function onDealDamage(player, damage) {
   const id = classOf(player);

@@ -22,7 +22,8 @@
 //
 // A rune that doesn't work on the skill after it does nothing and costs nothing there. A skill can also name runes that
 // would change nothing on it: noRunes: ["split"].
-import { CLASS } from "./classes.js";
+import { CLASS, resMax } from "./classes.js";
+import { STAVES } from "./config.js";
 import { get } from "./registry.js";
 import { st } from "./state.js";
 import { system } from "@minecraft/server";
@@ -67,13 +68,15 @@ export function shareOf(runes, skill, player) {
   }
   return out;
 }
-/** The cost rule: every rune's share is added, then the total is rounded up once. Returns { cost, factor, health }. */
-function priceOf(skill, runes, res, player, attuned) {
+/** The cost rule: every rune's share is added, then the total is rounded up once. Returns { cost, factor, health }.
+ *  A summon costs what it locks (0.72.0): a staff that makes it lock less makes it cost less, and with runes it never asks for more than a full bar. */
+function priceOf(skill, runes, res, player, attuned, held) {
   const { share, mult, flat, health } = shareOf(runes, skill, player);
-  const factor = share * mult * (attuned ? 0.6 : 1), base = skill.cost ?? 0;
+  const factor = share * mult * (attuned ? 0.6 : 1), base = (skill.cost ?? 0) * (skill.minion ? STAVES[held]?.boundMult ?? 1 : 1);
   if (health) return { cost: 0, factor: 1, health };
   if (res === "actions") return { cost: base, factor, health: 0 };   // the Fighter pays in time, not in actions
-  const own = skill.spendsAll ? Math.max(0, skill.spendsAll * (factor - 1)) : base * factor;   // the Finale: runes cost their share of its least
+  let own = skill.spendsAll ? Math.max(0, skill.spendsAll * (factor - 1)) : base * factor;   // the Finale: runes cost their share of its least
+  if (skill.minion && player) own = Math.min(own, resMax(player, skill.cls) + (st(player).boundLocked ?? 0));
   const step = res === "souls" && factor < 1 ? 2 : 1;               // a soul can be split in two
   return { cost: Math.ceil(own * step - 1e-6) / step + flat, factor, health: 0 };
 }
@@ -94,10 +97,10 @@ export function subPrice(cost, res, factor = 1) {
   return { cost: res === "souls" ? Math.ceil(cost - 1e-6) / 2 : Math.ceil(cost / 2 - 1e-6), slow: 0 };
 }
 /**
- * What a chain costs before seals and the held tool. `skip(def, sub)` leaves out skills that won't run.
+ * What a chain costs before seals and the held tool's discount. `skip(def, sub)` leaves out skills that won't run. held: the type id of what casts it.
  * Returns { cost, health, reserve, main, parts } with one part per skill: { i, def, runes, cost, factor, sub, slow }. main: the place of the main scroll.
  */
-export function chainPrice(steps, { skip = () => false, res = undefined, player = undefined, preview = false } = {}) {
+export function chainPrice(steps, { skip = () => false, res = undefined, player = undefined, preview = false, held = undefined } = {}) {
   const out = { cost: 0, health: 0, reserve: 0, usedAttune: false, main: undefined, parts: [] };
   let mods = [], main;
   const a = !preview && player ? st(player).attune : undefined;
@@ -112,7 +115,7 @@ export function chainPrice(steps, { skip = () => false, res = undefined, player 
     if (skip(def, sub)) return;
     if (!main && joins(def)) { main = def; out.main = i; }
     const attuned = !!a && !out.usedAttune && a.until > system.currentTick && !!def.element && def.element !== a.el;
-    const p = priceOf(def, runes, res, player, attuned);
+    const p = priceOf(def, runes, res, player, attuned, held);
     if (attuned) out.usedAttune = true;
     const half = sub ? subPrice(p.cost, res, p.factor) : undefined;
     if (half) p.cost = half.cost;

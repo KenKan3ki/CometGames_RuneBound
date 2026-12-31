@@ -18,6 +18,7 @@ import { onOrder, orderFor } from "./orders.js";
 import { isPlayer } from "./player.js";
 import { isMinion, minionHit, minionsOf } from "./summons.js";
 import { isRisen, risenOf } from "./necro.js";
+import { isNudge } from "./taunt.js";
 
 const risen = (id, fx) => ({ damage: HELPERS[`mcrpg:risen_${id}`].hit, every: 20, reach: 1.2, fx });
 /** damage in health points before it grows (helper_stats.js); every: ticks from one attack to the next; reach: blocks between the two bodies. The same as the entity files. */
@@ -152,7 +153,7 @@ function look() {
 world.afterEvents.entitySpawn.subscribe(({ entity }) => { try { if (SHOTS[entity.typeId]) onShot(entity, foeOf, wants); } catch { /* gone */ } });
 world.afterEvents.entityHurt.subscribe(({ hurtEntity, damage, damageSource }) => {
   const by = damageSource?.damagingEntity;
-  if (!by || !(damage > 0)) return;
+  if (!by || !(damage > 0) || isNudge(hurtEntity, by)) return;
   const now = system.currentTick, until = now + 200;
   if (isPlayer(by) && by.id !== hurtEntity.id && !isFriend(hurtEntity, by)) foes.set(by.id, { ...foes.get(by.id), hit: { id: hurtEntity.id, until } });
   if (isPlayer(hurtEntity) && by.id !== hurtEntity.id && !isFriend(by, hurtEntity)) foes.set(hurtEntity.id, { ...foes.get(hurtEntity.id), by: { id: by.id, until } });

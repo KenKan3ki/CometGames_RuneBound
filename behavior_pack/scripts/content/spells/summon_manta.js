@@ -13,14 +13,14 @@ export default {
   name: "Summon Sky Manta",
   description: "A star falls and unfolds its wings. Climb on: the sky is yours. Good on Hold right-click.",
   level: 35,
-  cost: 35,
+  cost: 60,
   icon: { art16: true, glyph: [], colors: ["#343f74", "#a4d2f8"] },   // drawn with the bedrock-mob skill (scroll_icons_batch7)
   recipe: ["minecraft:paper", "minecraft:phantom_membrane", "minecraft:nautilus_shell"],
   stats: [{ icon: "heal", value: "20 hearts", caption: "health" }],
-  minion: "mcrpg:sky_manta",   // how much mana it locks: MINIONS in engine/summons.js
+  minion: "mcrpg:sky_manta",   // cost = what it locks: `bound` in MINIONS, engine/summons.js
   tools: {
     staff: {
-      text: "Tap the manta to get on. It flies where you look, and jump takes you up. It stays until you send it away, starts with 20 hearts, and doesn't fight. If you lose it or get off in the air, you float down. To send it away, crouch and tap it with an empty hand. It grows stronger as you level up. While it's here, 60 of your mana stays locked.",
+      text: "Tap the manta to get on. It flies where you look, and jump takes you up. It stays until you send it away, starts with 20 hearts, and doesn't fight. If you lose it or get off in the air, you float down. To send it away, crouch and tap it with an empty hand. It grows stronger as you level up. The 60 mana it costs stays locked while it's here.",
       cast(ctx) {
         const e = ctx.summon("mcrpg:sky_manta", spotNear(ctx.player, 3));
         if (!e) return;

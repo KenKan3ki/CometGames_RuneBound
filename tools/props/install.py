@@ -4,7 +4,8 @@ import json, re, sys; from pathlib import Path
 import anims, models_a
 S = Path(sys.argv[1]); RP, BP = S / "resource_pack", S / "behavior_pack"
 OLD = ["none", "fire_charge", "meteor", "flask", "ice_lance", "dart", "crystal", "void_orb", "thorn", "axe", "blade", "tornado", "vines"]
-NEW = ["rally_banner", "stone_bastion", "straw_decoy", "caltrops", "net", "bear_trap", "holy_hammer", "beacon_of_hope", "frozen_tomb", "sword_wall", "boulder", "bone_prison", "bone_wall", "hunt_hound", "hunt_hawk"]
+NEW = ["rally_banner", "stone_bastion", "straw_decoy", "caltrops", "net", "bear_trap", "holy_hammer", "beacon_of_hope", "frozen_tomb", "sword_wall", "boulder", "bone_prison", "bone_wall", "hunt_hound", "hunt_hawk",
+    "bolt_wheel", "bolt_shard", "bolt_star", "bolt_quill", "smite_sun", "sour_note", "bone_spear", "throwing_knife", "spirit_head", "iron_hook", "grave_hands", "snare_trap", "fence_arrow"]   # 0.72.0: models_b.py
 ID = {n: i for i, n in enumerate(OLD + NEW)}; assert set(NEW) == set(models_a.P)
 rd = lambda p: json.loads(p.read_text()); wr = lambda p, d: p.write_text(json.dumps(d, indent=2))
 g = RP / "models/entity/spellbook_fx.geo.json"; G = rd(g); keep = [q for q in G["minecraft:geometry"] if q["description"]["identifier"].split(".")[-1] in OLD]; boned = {}
@@ -17,10 +18,13 @@ a = RP / "animations/spellbook_fx.animation.json"; A = rd(a); mv = A["animations
 was = lambda *n: "(" + " || ".join(f"variable.m == {ID[x]}" for x in n) + ")"
 mv["root"] = {"rotation": [0, "query.property('mcrpg:yaw') - query.body_y_rotation + (variable.m < 13 ? variable.endt * 900 : 0)", 0],
     "position": [0, f"(query.property('mcrpg:mode') == 1 && (variable.m < 13 || variable.m == {ID['beacon_of_hope']}) && query.life_time < 0.15 ? (-24 + query.life_time * 160) : 0) - ({was(*anims.SINK)} ? variable.endt * 170 : 0)", 0],
-    "scale": f"query.property('mcrpg:scale') * ({was(*anims.SINK)} ? 1 : variable.fade)"}
-mv["tilt"]["rotation"][0] = f"variable.m == {ID['bear_trap']} ? 0 : query.property('mcrpg:pitch')"
+    "scale": f"query.property('mcrpg:scale') * ({was(*anims.FLY)} && query.property('mcrpg:mode') == 0 ? math.clamp(0.3 + query.life_time * 7.0, 0.3, 1.0) : 1.0) * ({was(*anims.SINK)} ? 1 : variable.fade)"}
+away = f"({was(*anims.FLY)} && query.property('mcrpg:mode') == 0 ? math.clamp(1.0 - query.life_time / 0.22, 0.0, 1.0) : 0.0)"; mv["tilt"]["position"] = [f"-5.4 * {away}", f"-4.8 * {away}", 0]
+mv["tilt"]["rotation"][0] = f"{was('bear_trap', 'snare_trap')} ? 0 : query.property('mcrpg:pitch')"
 x = mv["spin"]["rotation"][0]
-if f"variable.m == {ID['holy_hammer']}" not in x: mv["spin"]["rotation"][0] = "(" + " : ".join(f"variable.m == {ID[n]} ? query.life_time * {v}" for n, v in anims.SPIN.items()) + f" : {x})"
+old = re.search(r"\(variable\.m == 9 \?.*", x).group(0).rstrip(")"); old += ")" * (old.count("(") - old.count(")"))      # the first models' own turns, kept as they are
+mv["spin"]["rotation"][0] = "(" + " : ".join(f"variable.m == {ID[n]} ? query.life_time * {v}" + (" * (1 - query.property('mcrpg:mode'))" if n == "throwing_knife" else "") for n, v in anims.SPIN.items()) + f" : {old})"      # a knife that sticks in the ground is still
+z = mv["spin"]["rotation"][2]; old = re.search(r"\(variable\.m == 8 \?.*", z).group(0).rstrip(")"); old += ")" * (old.count("(") - old.count(")")); mv["spin"]["rotation"][2] = "(" + " : ".join(f"variable.m == {ID[n]} ? query.life_time * {v}" for n, v in anims.SPINZ.items()) + f" : {old})"
 A["animations"]["animation.spellbook.fx.props"] = {"loop": True, "bones": {b: ({k: v for k, v in c.items()}) for b, c in anims.A.items()}}; wr(a, A)
 e = RP / "entity/fx_model.entity.json"; E = rd(e); d = E["minecraft:client_entity"]["description"]
 d["materials"]["glass"] = "entity_alphablend"; d["animations"]["props"] = "animation.spellbook.fx.props"

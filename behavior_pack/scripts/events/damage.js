@@ -25,6 +25,7 @@ import { answerNow } from "../engine/seal_hooks.js";
 import { onLowHealth, sealsAnswer, weaponHurt } from "../engine/seals.js";
 import { onNearbyDamage } from "../engine/songs.js";
 import { st } from "../engine/state.js";
+import { isNudge } from "../engine/taunt.js";
 import { jab, oddJab } from "../mobs/pitchfork.js";
 import { isMinion, minionHit, minionsOf, shareHurt } from "../engine/summons.js";
 
@@ -32,7 +33,7 @@ import { isMinion, minionHit, minionsOf, shareHurt } from "../engine/summons.js"
 setFrenzyNotice((p) => notify(p, "§cFrenzy! §7Every skill is free for 8 seconds", 60));
 world.afterEvents.entityHurt.subscribe(({ hurtEntity, damage, damageSource }) => {
   const player = damageSource?.damagingEntity;
-  if (!isPlayer(player) || hurtEntity?.id === player.id || isHelper(hurtEntity?.typeId) || !(damage > 0)) return;
+  if (!isPlayer(player) || hurtEntity?.id === player.id || isHelper(hurtEntity?.typeId) || !(damage > 0) || isNudge(hurtEntity, player)) return;
   if (isPlayer(hurtEntity) && !mayHit(player, hurtEntity)) return;
   const frenzy = inFrenzy(player);
   onDealDamage(player, damage);
@@ -53,6 +54,7 @@ world.afterEvents.entityHurt.subscribe(({ hurtEntity, damage, damageSource }) =>
 // ---- What your hawk, minions, risen, pets and skill arrows deal ----
 world.afterEvents.entityHurt.subscribe(({ hurtEntity, damage, damageSource }) => {
   const d = damageSource?.damagingEntity;
+  if (isNudge(hurtEntity, d)) return;   // a taunt
   if (d?.typeId === HAWK) hawkHit(d, hurtEntity);
   else if (isMinion(d)) minionHit(d, hurtEntity, damage);   // the wisp's bolts count as its own
   // runes: arrows a skill shot, and pets, minions and risen that a rune made stronger or pointed at this mob

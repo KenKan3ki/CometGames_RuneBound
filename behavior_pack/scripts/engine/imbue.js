@@ -27,6 +27,7 @@ import { fizz } from "./refuse.js";
 import { isPlayer } from "./player.js";
 import { st } from "./state.js";
 import * as FX from "./fx.js";
+import { inFront, shatter } from "./fx_rune.js";
 import * as V from "./vec.js";
 
 export const IMBUE_TICKS = 400;                 // 20 seconds of imbued hits...
@@ -188,6 +189,7 @@ export function tickEnd(player, make) {
   if (!a || a.until > system.currentTick) return;
   s.imbue = undefined;
   if (!(player.getComponent("minecraft:health")?.currentValue > 0)) return;
+  attempt("seal breaks", () => shatter(player.dimension, inFront(player), { color: a.el, size: 0.6, face: player.getViewDirection() }));
   attempt("last burst", () => setOff(make(), a, { ...player.location }, undefined, true));
 }
 

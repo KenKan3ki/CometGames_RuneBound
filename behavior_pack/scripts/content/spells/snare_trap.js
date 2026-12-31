@@ -20,6 +20,7 @@ export default {
       cast(ctx) {
         const { v } = ctx, l = ctx.landLater(), st = ctx.state();
         st.traps = (st.traps ?? []).filter((t) => t.live);
+        const off = (t) => { t.live = false; t.box?.remove(); };
         const snap = (at) => {
           const caught = ctx.mobsNear(at, ctx.area(1.5));
           if (!caught.length) return false;
@@ -32,25 +33,27 @@ export default {
           ctx.jobXp(caught.length);
           return true;
         };
+        /** Something stands in it already: it closes at once. */
+        const shut = (at) => { if (!snap(at)) return false; const box = ctx.model("snare_trap", at, { life: 4, yaw: Math.random() * 360 }); ctx.later(3, () => box?.jaw(76)); return true; };
         let down = false;
         const place = (at) => {
           down = true;
-          if (snap(at)) return;
-          const trap = { at, live: true };
+          if (shut(at)) return;
+          const trap = { at, live: true, box: ctx.model("snare_trap", at, { life: 34, yaw: Math.random() * 360 }) };
           st.traps.push(trap);
-          while (st.traps.filter((t) => t.live).length > MAX_TRAPS) st.traps.find((t) => t.live).live = false;
+          while (st.traps.filter((t) => t.live).length > MAX_TRAPS) off(st.traps.find((t) => t.live));
           ctx.sound("random.click", at, { volume: 0.6, pitch: 0.8 });
           for (let t = 10; t <= 600; t += 5) ctx.later(t, () => {
             if (!trap.live) return;
-            if (t % 20 === 0) ctx.ring("minecraft:crop_growth_emitter", v.up(at, 0.05), 0.6, 60);
-            if (t >= 10 && snap(at)) trap.live = false;
-            if (t === 600) { trap.live = false; l.done(); }
+            if (t % 60 === 0) ctx.ring("minecraft:crop_growth_emitter", v.up(at, 0.05), 0.6, 60);
+            if (t >= 10 && snap(at)) { trap.live = false; trap.box?.jaw(76); ctx.later(80, () => trap.box?.remove()); }
+            if (t === 600 && trap.live) { off(trap); l.done(); }
           });
         };
         ctx.sound("random.bow", ctx.center, { volume: 0.8, pitch: 0.9 });
         if (ctx.fromImpact) { place({ ...ctx.center }); return l.promise; }
         const drop = ctx.dropSpot(), a = ctx.shootArrow({ speed: 2.2, applies: true,
-          onMob(e) { down = true; snap(e.location) || l.done(); },
+          onMob(e) { down = true; shut(e.location) || l.done(); },
           onBlock(loc) { place(v.add(loc, { x: 0.5, y: 1, z: 0.5 })); } });
         ctx.later(30, () => { if (down) return; if (a?.isValid) a.remove(); place(drop); });   // shot at the sky
         ctx.later(80, () => { if (!st.traps.length) l.done(); });

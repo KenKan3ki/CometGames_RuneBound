@@ -29,6 +29,12 @@
     "mcrpg_staff_archmage": {
       "textures": "textures/items/mcrpg_staff_archmage"
     },
+    "mcrpg_refined_amethyst": {
+      "textures": "textures/items/mcrpg_refined_amethyst"
+    },
+    "mcrpg_refined_amethyst_empty": {
+      "textures": "textures/items/mcrpg_refined_amethyst_empty"
+    },
     "mcrpg_mana_crystal": {
       "textures": "textures/items/mcrpg_mana_crystal"
     },

@@ -92,6 +92,19 @@ export function rope(dim, from, to, moves) {
   draw("mcrpg:vine_rope_hook", Math.max(0, 1 - 0.35 / far), { size: 0.4 + far * 0.015 });
 }
 
+/** 0.72.0: an iron chain from `from` to `to`, for a tenth of a second (Hook Chain, Chain Hook, Grapple Bolt, the Grapple). moves: as in rope(). Links get bigger far
+ *  away, like the rope, and longer with it. */
+export function chain(dim, from, to, moves = { x: 0, y: 0, z: 0 }) {
+  const way = { x: to.x - from.x, y: to.y - from.y, z: to.z - from.z }, far = Math.hypot(way.x, way.y, way.z);
+  if (far < 0.3) return;
+  const thick = (k) => 0.11 + 0.016 * far * k, n = Math.max(1, Math.round(far / (4 * thick(0.5)))), speed = Math.hypot(moves.x, moves.y, moves.z);
+  for (let i = 0; i < n; i++) {
+    const m = new MolangVariableMap(), k = (i + 0.5) / n;
+    for (const [name, v] of Object.entries({ dx: way.x / far, dy: way.y / far, dz: way.z / far, vx: moves.x, vy: moves.y, vz: moves.z, speed: speed * (1 - k), len: far / n * 0.5, size: thick(k) })) m.setFloat(`variable.${name}`, v);
+    try { dim.spawnParticle("mcrpg:chain", { x: from.x + way.x * k, y: from.y + way.y * k, z: from.z + way.z * k }, m); } catch { /* unloaded */ }
+  }
+}
+
 /** Play a sound with a little random pitch, so repeated casts don't sound identical. */
 export function sound(dim, id, loc, o = {}) {
   if (!id) return;

@@ -17,11 +17,13 @@ import trinkets from "./trinkets.js";
 import compass, { arm } from "./compass.js";
 import { armor, recipes, seals } from "./bonuses.js";
 import { grapple } from "./grapple.js";
+import { taunt } from "./taunt.js";
+import { airship, plane } from "./ships.js";
 
-/** Every test there is. byhand, recipes, bear, arm and strikes are the short second tries of pouch, armor, models, compass and watch; grapple is the Vine Hook of 0.69.0. */
-export const ALL = [fishing, bags, pouch, byhand, hold, hammer, manta, modes, watch, strikes, fly, table, crafting, models, bear, fathom, tools, trinkets, compass, arm, armor, recipes, seals, grapple];
+/** Every test there is. byhand, recipes, bear, arm and strikes are the short second tries of pouch, armor, models, compass and watch; grapple is the Vine Hook of 0.69.0, taunt the Vanguard's of 0.72.0, plane and airship need a Runebound with the ships in it. */
+export const ALL = [fishing, bags, pouch, byhand, hold, hammer, manta, modes, watch, strikes, fly, table, crafting, models, bear, fathom, tools, trinkets, compass, arm, armor, recipes, seals, grapple, taunt, plane, airship];
 /** The ones in this pack, in this order (build.py). A list of its own is for one device. */
-export const TESTS = WHICH ? WHICH.map((id) => Object.assign(ALL.find((x) => x.id === id), { where: "one" })) : ALL.filter((x) => ![byhand, bear, arm, recipes, strikes, grapple].includes(x));
+export const TESTS = WHICH ? WHICH.map((id) => Object.assign(ALL.find((x) => x.id === id), { where: "one" })) : ALL.filter((x) => ![byhand, bear, arm, recipes, strikes, grapple, taunt, plane, airship].includes(x));
 const RESULTS = "§r§b§t§r";   // the wide page (resource_pack/ui/server_form.json, written by build.py)
 const MARK = { ok: "§2works§r", bad: "§4problem§r", part: "§6not finished§r", skip: "§8skipped§r" };
 
@@ -158,7 +160,7 @@ function after(p, test) {
     ["All tests", () => openBook(p)],
   ]);
 }
-const NUMBERS = new Set(["fishing", "bags", "pouch", "byhand", "hammer", "trinkets", "bear", "recipes", "fly", "grapple"]);   // their numbers matter even when they work
+const NUMBERS = new Set(["fishing", "bags", "pouch", "byhand", "hammer", "trinkets", "bear", "recipes", "fly", "grapple", "taunt", "plane", "airship"]);   // their numbers matter even when they work
 /** One line for each test. short: numbers only where they matter, so that all of it fits in one picture. */
 export function resultLines(p, dev = deviceOf(p), short = false) {
   const r = resultsOf(p, dev);

@@ -3,6 +3,7 @@
 import { ItemStack, addMob, addPlayer, newWorld, run, system, world } from "./runesim.mjs";
 await import("./s/main.js");
 const reg = await import("./s/engine/registry.js"), C = await import("./s/engine/classes.js"), G = await import("./s/engine/gear.js");
+const Taunt = await import("./s/engine/taunt.js");
 const { anywhere } = await import("./anywhere.mjs");
 const { castAction } = await import("./s/engine/cast.js"), { st, forget } = await import("./s/engine/state.js"), { summon, minionsOf } = await import("./s/engine/summons.js");
 const H = await import("./s/engine/hunter.js"), S = await import("./s/engine/sleep.js");
@@ -68,9 +69,9 @@ await scene("eagle_eye", "draw_sneak"); await go("draw_sneak", 10); { let shots 
   const l = [1, 2, 3, 4].map((k) => H.arrowFlew(p, arrow(`q${k}`))); await run(10); a = addMob("a", 0, 9, { max: 80 }); const h = a.hp; H.plainArrowHurt(p, { id: "q1" }, a, 10); ok(l.join() === "true,true,true,false" && shots > 5 && near(h - a.hp, 3), `Eagle Eye: three arrows (${l}), kept straight, +${(h - a.hp).toFixed(1)} on 10`); }
 // ---- Vanguard
 await scene("shield_bash"); a = addMob("a", 0, 2.4); L = await go(); ok(near(dmg(L, "a"), 3) && kb(L, "a")?.[4] > 1 && fx(L, "a", "slowness")?.[0] === 20, `Shield Bash: ${dmg(L, "a")}, far back, stunned`);
-await scene("hook_chain"); a = addMob("a", 0, 10); look(a); L = await go(); ok(!dmg(L, "a") && kb(L, "a")?.[4] < -1 && C.isTaunted(a), `Hook Chain: pulled to you ${kb(L, "a")?.slice(3)}, taunted`);
+await scene("hook_chain"); a = addMob("a", 0, 10); look(a); L = await go(); ok(a.hp === a.max && kb(L, "a")?.[4] < -1 && Taunt.isTaunted(a), `Hook Chain: pulled to you ${kb(L, "a")?.slice(3)}, taunted`);
 await scene("interpose"); { const f = addPlayer("friend", 0, 8); look(f); L = await go(); ok(kb(L, "me")?.[4] > 1 && fx(L, "me", "absorption")?.join() === "160,1" && fx(L, "friend", "absorption")?.join() === "160,1", "Interpose: a leap to your friend, extra hearts for both"); }
-await scene("interpose"); a = addMob("a", 0, 8); look(a); L = await go(); ok(kb(L, "me")?.[4] > 1 && C.isTaunted(a) && fx(L, "me", "absorption"), "...alone: at a mob, and it's taunted");
+await scene("interpose"); a = addMob("a", 0, 8); look(a); L = await go(); ok(kb(L, "me")?.[4] > 1 && Taunt.isTaunted(a) && fx(L, "me", "absorption"), "...alone: at a mob, and it's taunted");
 // ---- Summoner
 const wolf = (x, z) => summon(p, "mcrpg:spirit_wolf", { x, y: 64, z });
 await scene("fetch"); { const it = addMob("coal", 5, 6, { type: "minecraft:item", families: [] }); C.setRes(p, "summoner", 80); await go(); ok(it.location.z === 6, "Fetch without a minion: nothing"); wolf(1, 0); L = await go(); ok(near(it.location.z, 0), "Fetch: the item comes to you"); }

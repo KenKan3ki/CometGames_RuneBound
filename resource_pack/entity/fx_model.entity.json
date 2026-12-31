@@ -35,7 +35,20 @@
         "bone_prison": "textures/entity/spellbook/fx/bone_prison",
         "bone_wall": "textures/entity/spellbook/fx/bone_wall",
         "hunt_hound": "textures/entity/spellbook/fx/hunt_hound",
-        "hunt_hawk": "textures/entity/spellbook/fx/hunt_hawk"
+        "hunt_hawk": "textures/entity/spellbook/fx/hunt_hawk",
+        "bolt_wheel": "textures/entity/spellbook/fx/bolt_wheel",
+        "bolt_shard": "textures/entity/spellbook/fx/bolt_shard",
+        "bolt_star": "textures/entity/spellbook/fx/bolt_star",
+        "bolt_quill": "textures/entity/spellbook/fx/bolt_quill",
+        "smite_sun": "textures/entity/spellbook/fx/smite_sun",
+        "sour_note": "textures/entity/spellbook/fx/sour_note",
+        "bone_spear": "textures/entity/spellbook/fx/bone_spear",
+        "throwing_knife": "textures/entity/spellbook/fx/throwing_knife",
+        "spirit_head": "textures/entity/spellbook/fx/spirit_head",
+        "iron_hook": "textures/entity/spellbook/fx/iron_hook",
+        "grave_hands": "textures/entity/spellbook/fx/grave_hands",
+        "snare_trap": "textures/entity/spellbook/fx/snare_trap",
+        "fence_arrow": "textures/entity/spellbook/fx/fence_arrow"
       },
       "geometry": {
         "none": "geometry.spellbook.fx.none",
@@ -65,7 +78,20 @@
         "bone_prison": "geometry.spellbook.fx.bone_prison",
         "bone_wall": "geometry.spellbook.fx.bone_wall",
         "hunt_hound": "geometry.spellbook.fx.hunt_hound",
-        "hunt_hawk": "geometry.spellbook.fx.hunt_hawk"
+        "hunt_hawk": "geometry.spellbook.fx.hunt_hawk",
+        "bolt_wheel": "geometry.spellbook.fx.bolt_wheel",
+        "bolt_shard": "geometry.spellbook.fx.bolt_shard",
+        "bolt_star": "geometry.spellbook.fx.bolt_star",
+        "bolt_quill": "geometry.spellbook.fx.bolt_quill",
+        "smite_sun": "geometry.spellbook.fx.smite_sun",
+        "sour_note": "geometry.spellbook.fx.sour_note",
+        "bone_spear": "geometry.spellbook.fx.bone_spear",
+        "throwing_knife": "geometry.spellbook.fx.throwing_knife",
+        "spirit_head": "geometry.spellbook.fx.spirit_head",
+        "iron_hook": "geometry.spellbook.fx.iron_hook",
+        "grave_hands": "geometry.spellbook.fx.grave_hands",
+        "snare_trap": "geometry.spellbook.fx.snare_trap",
+        "fence_arrow": "geometry.spellbook.fx.fence_arrow"
       },
       "animations": {
         "move": "animation.spellbook.fx.move",

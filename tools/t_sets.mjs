@@ -4,6 +4,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { ItemStack, addMob, addPlayer, newWorld, run, system, world } from "./runesim.mjs";
 await import("./s/main.js");
 const reg = await import("./s/engine/registry.js"), C = await import("./s/engine/classes.js"), G = await import("./s/engine/gear.js"), A = await import("./s/engine/armor_sets.js");
+const Taunt = await import("./s/engine/taunt.js");
 const { anywhere } = await import("./anywhere.mjs");
 const { castAction } = await import("./s/engine/cast.js"), { st, forget } = await import("./s/engine/state.js"), { itemLore } = await import("./s/engine/lore.js"), { longStats } = await import("./s/engine/stats.js");
 const { RECIPES } = await import("./s/engine/recipes.js");
@@ -53,9 +54,9 @@ await scene("fighter", "knight"); ok(C.resMax(p, "fighter") === 4, "and it doesn
 
 // ---- Castle: taunts
 const taunted = async (set, n, id = "ground_pound", ticks = 20) => { await scene("vanguard", set, n, { use: [].concat(id) }); m = mobAt(); await use(ticks); return m.getEffect("weakness"); };
-let e = await taunted("castle"); ok(e?.amplifier === 0 && near(e.duration, 200 - 20, 10) && C.isTaunted(m), `Castle: a taunted mob has Weakness I as long as the taunt (${e?.duration} ticks left)`);
-ok(!await taunted() && C.isTaunted(m) && !await taunted("castle", 3) && !await taunted("knight"), "no Weakness without the set, with three pieces, or in another class's set");
-await taunted("castle"); p.eq.Feet = undefined; await run(200); await use(20); ok(C.isTaunted(m) && !m.getEffect("weakness"), "a piece off mid-fight: the next taunt gives none");
+let e = await taunted("castle"); ok(e?.amplifier === 0 && near(e.duration, 200 - 20, 10) && Taunt.isTaunted(m), `Castle: a taunted mob has Weakness I as long as the taunt (${e?.duration} ticks left)`);
+ok(!await taunted() && Taunt.isTaunted(m) && !await taunted("castle", 3) && !await taunted("knight"), "no Weakness without the set, with three pieces, or in another class's set");
+await taunted("castle"); p.eq.Feet = undefined; await run(200); await use(20); ok(Taunt.isTaunted(m) && !m.getEffect("weakness"), "a piece off mid-fight: the next taunt gives none");
 e = await taunted("castle", 4, "challenge", 20); ok(e?.duration > 260, `Challenge taunts for 15 seconds, so its Weakness lasts that long too (${e?.duration} left)`);
 await taunted("castle", 4, "ground_pound", 1); m.addEffect("weakness", 20, { amplifier: 255 }); await run(10); const during = m.getEffect("weakness")?.amplifier; await run(60);
 ok(during === 255 && m.getEffect("weakness")?.amplifier === 0, "a stun keeps its stronger Weakness, and Weakness I is back after it");

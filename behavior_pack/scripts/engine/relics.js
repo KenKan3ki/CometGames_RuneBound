@@ -135,7 +135,7 @@ export const TRINKETS = {
     notify(player, `§d${mobs.length} hostile mob${mobs.length === 1 ? "" : "s"} near you`);
     for (let k = 0; k < this.secs * 4; k++) ctx.later(k * 5 + 1, () => { if (player.dimension.id === ctx.dim.id) for (const e of mobs.slice(0, 30)) if (e.isValid) echoMark(ctx, player, e); });
   } },
-  "mcrpg:vine_hook": { name: "Vine Hook", charges: 6, refill: 1, ground: true, quiet: true, range: 24, about: (t) => `hooks the block you look at, up to ${t.range} blocks away. Above you: swing on the rope, look to steer, walk forward or back to climb. Anywhere else: it pulls you there. Jump lets go, crouch lets you down softly.`,
+  "mcrpg:vine_hook": { name: "Grapple", charges: 6, refill: 1, ground: true, quiet: true, range: 24, about: (t) => `hooks the block you look at, up to ${t.range} blocks away. Above you: swing on the chain, look to steer, walk forward or back to climb. Anywhere else: it pulls you there. Jump throws you up and off it, crouch lets you down softly.`,
     use(ctx, player) { return throwHook(ctx, player, this.range); } },
   "mcrpg:ender_anchor": { name: "Ender Anchor", mana: "void", charges: 4, refill: 40, mins: 5, about: (t) => `marks the spot you stand on. Right-click again within ${t.mins} minutes to go back to it. The trip takes one charge.`, use(ctx, player) {
     const at = anchorOf(player), l = player.location;

@@ -10,7 +10,7 @@ import { loaded } from "./ships.js";
 import { hurl } from "./vine_hook.js";
 
 const THROW = "mcrpg:throw", WAIT = 60, BACK = 80, TURN = 8;   // ticks until it throws, ticks until it's ready again, degrees it turns in two ticks
-const SPEED = 2.2, LOW = 25, HIGH = 70;   // blocks a tick, about 45 blocks far at 45 degrees; it never throws flatter than LOW or steeper than HIGH
+const SPEED = 2.3, LOW = 25, HIGH = 70;   // blocks a tick, about 50 blocks far at 45 degrees (0.72.1; it was 2.2 before the flight got Minecraft's own gravity); it never throws flatter than LOW or steeper than HIGH
 const clocks = new Map();   // sling id -> ticks since it began to wait or to go back
 let slings = [];
 

@@ -17,7 +17,7 @@ export default {
     dagger: {
       text: "Flies up to 16 blocks. Deals 2 hearts and gives 1 combo point.",
       cast(ctx) {
-        return ctx.bolt({ element: "steel", style: "dart", model: "dart", speed: 2.1, range: 16, size: 0.14, castSound: "item.trident.throw", hits: { damage: 4, knock: 0.15 },
+        return ctx.bolt({ element: "steel", style: "wake", mote: "spark", model: "throwing_knife", modelScale: 0.9, speed: 2.1, range: 16, size: 0.14, castSound: "item.trident.throw", hits: { damage: 4, knock: 0.15 },
           onHit(hit) { if (hit.entity) ctx.addCombo(1); } });
       },
     },

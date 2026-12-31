@@ -9,11 +9,11 @@ let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log("FAIL", m); } e
 const cost = (list, cls) => R.chainPrice(list, { res: C.CLASS[cls].res }).cost, S = (id) => get(id);
 // ---- the cost list of Dec 24
 for (const [cls, skill, was, now] of [["mage", "firebolt", 14, 21], ["vanguard", "shield_bash", 10, 15], ["barbarian", "headbutt", 10, 15], ["ranger", "volley", 20, 30], ["rogue", "shadow_strike", 20, 30],
-  ["cleric", "radiant_beam", 20, 30], ["bard", "discord", 25, 38], ["summoner", "summon_wolf", 10, 15], ["necromancer", "bone_spear", 2, 3], ["fighter", "lunge", 1, 1]])
+  ["cleric", "radiant_beam", 20, 30], ["bard", "discord", 25, 38], ["summoner", "summon_wolf", 20, 30], ["necromancer", "bone_spear", 2, 3], ["fighter", "lunge", 1, 1]])
   ok(cost([skill], cls) === was && cost(["empower", skill], cls) === now, `${cls}: ${skill} costs ${was}, with Empower ${now} (${cost([skill], cls)}, ${cost(["empower", skill], cls)})`);
 ok(cost(["empower", "homing", "firebolt"], "mage") === Math.ceil(14 * 1.9), "shares are added, then rounded up once (Empower + Homing on Firebolt: 27)");
 ok(cost(["quicken", "firebolt"], "mage") === 7 && cost(["quicken", "grave_chill"], "necromancer") === 0.5, "Quicken halves the cost, down to half a soul");
-ok(cost(["homing", "summon_wolf"], "summoner") === 10 && cost(["empower", "blink"], "mage") === 18, "a rune that does nothing on a skill costs nothing there");
+ok(cost(["homing", "summon_wolf"], "summoner") === 20 && cost(["empower", "blink"], "mage") === 18, "a rune that does nothing on a skill costs nothing there");
 ok(cost(["harvest", "bone_spear"], "necromancer") === 3 && cost(["grave_gift", "bone_spear"], "necromancer") === 4, "Necromancer runes cost whole souls");
 ok(!R.runeFits(S("homing"), S("summon_wolf")) && !R.runeFits(S("ignite"), S("cleave")) && R.runeFits(S("ignite"), S("smite")) && !R.runeFits(S("tempo"), S("rend")), "Homing not on a summon, element runes only for casters, class runes only for their class");
 // ---- Fighter: never an action, but time

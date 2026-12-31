@@ -12,14 +12,14 @@ export default {
   name: "Summon Spindle Spider",
   description: "A tailor with a wheel of red thread on its back comes down on a line of its own. Mobs that keep their distance get reeled in.",
   level: 14,
-  cost: 15,
+  cost: 25,
   icon: { art16: true, glyph: [], colors: ["#a81c35", "#d2ab74"] },   // art_scripts/scroll_redesign/pictures/summoner.txt
   recipe: ["minecraft:paper", "minecraft:string", "minecraft:stick", "minecraft:red_dye"],
   stats: [{ icon: "heal", value: "16 hearts", caption: "health" }, { icon: "damage", value: "3 hearts", caption: "damage" }, { icon: "reach", value: "8 blocks", caption: "pulls from" }],
-  minion: "mcrpg:spindle_spider",   // how much mana it locks: MINIONS in engine/summons.js
+  minion: "mcrpg:spindle_spider",   // cost = what it locks: `bound` in MINIONS, engine/summons.js
   tools: {
     staff: {
-      text: "The spider starts with 16 hearts and hits for 3 hearts with its needles. Every 4 seconds its thread pulls in an enemy up to 8 blocks away. It grows stronger as you level up. While it lives, 25 of your mana stays locked.",
+      text: "The spider starts with 16 hearts and hits for 3 hearts with its needles. Every 4 seconds its thread pulls in an enemy up to 8 blocks away. It grows stronger as you level up. The 25 mana it costs stays locked while it lives.",
       cast(ctx) {
         const e = ctx.summon("mcrpg:spindle_spider", spotNear(ctx.player, 3));
         if (!e) return;
