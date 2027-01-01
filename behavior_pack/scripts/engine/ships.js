@@ -195,23 +195,35 @@ function moveLift(lift, gap) {
 }
 
 // ---- the drill and the roadster
-export const CRAWL = 0.1, BITE = 10, ROLL = 0.6, HOP = 0.42;   // blocks a tick: the drill 2 a second, the roadster 12; ticks between bites; the push up a block
+export const CRAWL = 0.1, BITE = 10, ROLL = 0.9, HOP = 0.42;   // blocks a tick: the drill 2 a second, the roadster 18, and the fastest horse does 14.5; ticks between bites; the push up a block
 const bites = new Map();   // drill id -> the ticks of its last bite and of the last one that broke something
 const speeds = new Map();   // drill or car id -> how fast it goes now, below 0 backwards
-const spots = new Map();   // drill or car id -> where it was a tick ago
+const spots = new Map();   // drill or car id -> where it was up to SPAN ticks ago, how far it should have gone since, how much harder than its speed it is pushed on the ground, and whether something holds it
 // half: from its middle to its front, top: blocks a tick forward, back: the same backwards, turn: degrees a tick, gain and brake: how much faster or slower it gets each tick
-const DRIVES = { [DRILL]: { half: 0.8, top: CRAWL, back: CRAWL, turn: 3, gain: 0.02, brake: 0.05 }, [CAR]: { half: 1.2, top: ROLL, back: ROLL / 2, turn: 6, gain: 0.03, brake: 0.06 } };
+const SPAN = 4, DRAG = 1 / 0.546;   // ticks it measures over, because a position may be a tick or two late; the most the ground can slow a push
+const hoppers = new Set([DRILL]);   // what has to hop up a block. The roadster rolls up by itself (minecraft:variable_max_auto_step); the first time that fails it hops from then on
+const DRIVES = { [DRILL]: { half: 0.8, top: CRAWL, back: CRAWL, turn: 3, gain: 0.02, brake: 0.05 }, [CAR]: { half: 1.2, top: ROLL, back: ROLL / 2, turn: 8, gain: 0.045, brake: 0.09 } };
 /** Every tick, or the ground would slow them between two pushes. */
 export function tickDrives() {
   for (const m of fleet) if (DRIVES[m.typeId]) try { const fwd = drive(m, DRIVES[m.typeId]); const on = m.typeId === DRILL && m.getProperty(ON); if (m.typeId === DRILL) dig(m, on ? fwd : undefined); if (fwd && (!on || fwd.now < 0)) hopUp(m, fwd, DRIVES[m.typeId].half); } catch { /* unloaded, or packed up */ }
+}
+/** How fast did it really go? The game may slow a push before it moves the machine: then it is pushed harder. Only on the ground, in the air nothing slows it. */
+function measure(m, spot) {
+  const at = m.location, gone = Math.hypot(at.x - spot.at.x, at.z - spot.at.z);
+  spot.still = spot.due > 0.2 && gone < spot.due * 0.1;
+  if (spot.still || spot.due < 0.2) spot.push = 1;
+  else if (spot.ground) spot.push = Math.max(1, Math.min(DRAG, spot.push * spot.due / gone));
+  spot.at = at; spot.n = 0; spot.due = 0;
 }
 /** As on a horse (John, January 1: "if I press w it goes forwards, if I press s it goes backwards"): it goes where the stick points, seen from where the driver looks. To a side or ahead it turns its nose there; back, it backs up.
  *  Let go, nobody on it or no fuel: it runs out and stands. Returns the way it goes and how fast, or nothing. */
 function drive(m, { top, back, turn, gain, brake }) {
   const rider = seatsOf(m).filter(isPlayer)[0], stick = rider && m.getProperty(FUEL) !== 0 ? stickOf(rider) : { x: 0, y: 0 }, size = Math.min(1, Math.hypot(stick.x, stick.y));
   let now = speeds.get(m.id) ?? 0, want = 0, yaw = m.getRotation().y;
-  const at = m.location, was = spots.get(m.id) ?? at; spots.set(m.id, at);
-  if (Math.abs(now) > 0.2 && Math.hypot(at.x - was.x, at.z - was.z) < 0.05) now = Math.sign(now) * 0.2;   // against a wall: it doesn't shoot off when the way is free
+  const spot = spots.get(m.id) ?? { at: m.location, n: 0, due: 0, push: 1, still: false }; spots.set(m.id, spot);
+  spot.due += Math.abs(now); spot.ground = m.isOnGround && (spot.ground || !spot.n);
+  if (++spot.n === SPAN) measure(m, spot);
+  if (spot.still && Math.abs(now) > 0.2) now = Math.sign(now) * 0.2;   // against a wall: it doesn't shoot off when the way is free
   if (size) {
     const dir = stick.y < (now < 0 ? -0.2 : -0.5) * size ? -1 : 1;
     const by = ((rider.getRotation().y - Math.atan2(stick.x * dir, stick.y * dir) * 180 / Math.PI - yaw + 900) % 360) - 180;
@@ -223,8 +235,8 @@ function drive(m, { top, back, turn, gain, brake }) {
   if (m.getProperty(BACK) !== (now < 0 ? 1 : 0)) m.setProperty(BACK, now < 0 ? 1 : 0);
   if (!now) { speeds.delete(m.id); return undefined; }
   speeds.set(m.id, now);
-  const a = yaw * Math.PI / 180, x = -Math.sin(a), z = Math.cos(a), v = m.getVelocity();
-  m.applyImpulse({ x: x * now - v.x, y: 0, z: z * now - v.z });
+  const a = yaw * Math.PI / 180, x = -Math.sin(a), z = Math.cos(a), v = m.getVelocity(), push = now * (m.isOnGround ? spot.push : 1);
+  m.applyImpulse({ x: x * push - v.x, y: 0, z: z * push - v.z });
   return { x: x * Math.sign(now), z: z * Math.sign(now), now };
 }
 /** The drill bites into what's ahead as it crawls forward. */
@@ -250,11 +262,12 @@ world.afterEvents.playerSwingStart.subscribe(({ player, swingSource }) => {
 world.beforeEvents.playerBreakBlock.subscribe((ev) => { if (armed(ev.player)) ev.cancel = true; });
 /** Where a single block stands in the roadster's way, or the drill's while it is off or backs up, with room above, it hops up onto it, as a horse would. The faster it goes, the earlier: it needs three ticks to get that high. Rays, because grass and flowers don't count. */
 function hopUp(car, fwd, half) {
-  if (!car.isOnGround) return;
+  if (!car.isOnGround || !hoppers.has(car.typeId) && !spots.get(car.id)?.still) return;
   const { x, y, z } = car.location, far = half + Math.max(0.3, Math.abs(fwd.now) * 6);
   const clear = (up, reach, s) => { const hit = car.dimension.getBlockFromRay({ x: x - fwd.z * s, y: y + up, z: z + fwd.x * s }, { x: fwd.x, y: 0, z: fwd.z }, { includePassableBlocks: false, includeLiquidBlocks: false, maxDistance: reach }); if (!hit) return reach; const b = hit.block.location, f = hit.faceLocation; return Math.hypot(b.x + f.x - x + fwd.z * s, b.z + f.z - z - fwd.x * s); };
   const WIDE = [0.2 - half, 0, half - 0.2], near = Math.min(...WIDE.map((s) => clear(0.3, far, s)));
   if (near >= far || WIDE.some((s) => clear(1.3, near + 0.7, s) < near + 0.7 || clear(2.1, near + 0.7, s) < near + 0.7)) return;
+  hoppers.add(car.typeId);
   car.applyImpulse({ x: 0, y: HOP - car.getVelocity().y, z: 0 });
 }
 /** The tunnel ahead: 3 blocks wide and 3 high from the ground it stands on, as far as the tip of the bit. Blocks drop as if mined. Bedrock, portals and the like, chests and everything else that holds items, water and lava stay. */

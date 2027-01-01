@@ -110,6 +110,7 @@ def drill_entity(name, k):
     if name in ("rune_drill", "rune_roadster"): m["description"]["properties"]["mcrpg:back"] = {"type": "int", "range": [0, 1], "default": 0, "client_sync": True}      # 1 while it backs up, set in engine/ships.js
     if name == "rune_drill": m["description"]["properties"]["mcrpg:drill"] = {"type": "int", "range": [0, 1], "default": 0, "client_sync": True}      # 1 while it is switched on, set in engine/ships.js
     if name == "rune_drill": m["description"]["properties"]["mcrpg:dig"] = {"type": "int", "range": [0, 1], "default": 0, "client_sync": True}      # 1 while its bit is in something, set in engine/ships.js
+    if name == "rune_roadster": c["minecraft:variable_max_auto_step"] = {"base_value": 1.0625, "controlled_value": 1.0625, "jump_prevented_value": 0.5625}      # it rolls up a block as a horse does; if that fails, it hops (hoppers in engine/ships.js). Not the drill: it would climb a chest or bedrock in its tunnel
     c["minecraft:physics"] = {}; c["minecraft:type_family"]["family"] = ["inanimate", "rune_ship", "rune_drill"]; return e
 
 def bell_entity(name, k):
