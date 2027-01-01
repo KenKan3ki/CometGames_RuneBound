@@ -32,7 +32,7 @@ const fuel = () => ship.props["mcrpg:fuel"], bag = (p) => Math.round(fuelOf(p, 0
 const crystals = () => [ship.box[0], ...crew.flatMap((p) => p.inv)].reduce((n, x) => n + (/refined_amethyst/.test(x?.typeId) ? x.amount : 0), 0);
 
 // ---- how far a crystal goes
-for (const [type, speed, minutes, blocks] of [[PLANE, 13 / 20, 5, 3900], [AIRSHIP, 5.8 / 20, 10, 3480], [RAFT, 5.8 / 20, 10, 3480]]) {
+for (const [type, speed, minutes, blocks] of [[PLANE, 15 / 20, 5, 4500], [AIRSHIP, 5.8 / 20, 10, 3480], [RAFT, 5.8 / 20, 10, 3480]]) {
   scene(type, 100, [[FULL, 1]]); let t = 0, flicker = 0;
   while (!dry() && t < 900) { await fly(20, { x: speed, y: 0 }); t++; if (fuel() === 1) flicker++; }
   ok(Math.abs(t - minutes * 60) < 25 && Math.abs(went - blocks) < 300, `${type}: one crystal lasts ${minutes} minutes and about ${blocks} blocks (${t} s, ${Math.round(went)})`);

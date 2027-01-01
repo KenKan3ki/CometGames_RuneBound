@@ -20,7 +20,7 @@ import * as V from "./vec.js";
 
 const PLANE = "mcrpg:rune_plane", AIRSHIP = "mcrpg:rune_airship";
 export { SHIPS };
-/** What each one burns every SIP seconds it flies, of the 100 in a crystal. With the little that comes back by itself on the way, one lasts 5 minutes in the plane (about 3,900 blocks) and 10 in the airship and the raft (about 3,500). */
+/** What each one burns every SIP seconds it flies, of the 100 in a crystal. With the little that comes back by itself on the way, one lasts 5 minutes in the plane (about 4,500 blocks) and 10 in the airship and the raft (about 3,500). */
 export const BURNS = { [PLANE]: 2.25, [AIRSHIP]: 1.25, [RAFT]: 1.25 }, SIP = 6;
 const LAST = 10;     // sips left when the light starts to flicker: the last minute
 const ENOUGH = 10;   // a dry one wakes with this much fuel, not with the first drop that comes back: it would hop

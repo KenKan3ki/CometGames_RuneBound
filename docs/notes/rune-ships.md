@@ -3,7 +3,7 @@
 
 ## Fuel, the slot and the chest (0.74.0, Dec 31). Not tried in Minecraft
 - John, 17:46: "start on : Ship extras: the plane and airship burn Refined Amethyst, and the airship gets a chest that opens." 18:06, about where the crystals go: "a slot on both ships would be nice". All numbers and the other choices below are ours.
-- **How far:** one full crystal lasts 5 minutes in the plane (about 3,900 blocks) and 10 in the airship (about 3,500), what comes back by itself on the way counted in. It takes 40 minutes to refill (10 near amethyst), so one crystal is a trip and a few keep you flying. `BURNS` and `SIP` in engine/ships.js: a sip every 6 seconds, because each one writes the item.
+- **How far:** one full crystal lasts 5 minutes in the plane (about 4,500 blocks since 0.74.2) and 10 in the airship (about 3,500), what comes back by itself on the way counted in. It takes 40 minutes to refill (10 near amethyst), so one crystal is a trip and a few keep you flying. `BURNS` and `SIP` in engine/ships.js: a sip every 6 seconds, because each one writes the item.
 - **Only while it flies** or runs along the ground. Sitting in it on the ground is free, and so is creative. The Rune Sling needs none.
 - **The last minute:** the runes and the crystal flicker and it chimes every 4 seconds. **Empty:** they go dark, a hum runs down, and the ship floats down at 3 blocks a second with everybody in it; the airship holds its wings out still. Nobody is thrown out or hurt. No text but the one line when you get on.
 - **It wakes** at 10 fuel (a new crystal, or 4 minutes of waiting), not at the first drop, or it would hop.

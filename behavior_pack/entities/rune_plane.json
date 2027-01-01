@@ -40,10 +40,10 @@
       },
       "mcrpg:fuelled": {
         "minecraft:movement": {
-          "value": 0.06
+          "value": 0.068
         },
         "minecraft:flying_speed": {
-          "value": 0.06
+          "value": 0.068
         },
         "minecraft:vertical_movement_action": {
           "vertical_velocity": 0.4
@@ -66,10 +66,10 @@
         "height": 1.4
       },
       "minecraft:movement": {
-        "value": 0.06
+        "value": 0.068
       },
       "minecraft:flying_speed": {
-        "value": 0.06
+        "value": 0.068
       },
       "minecraft:vertical_movement_action": {
         "vertical_velocity": 0.4
