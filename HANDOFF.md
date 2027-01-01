@@ -2,7 +2,7 @@
 
 This is the one page to read before you change anything, for any AI or person. You need nothing but this repo.
 
-**Version in this repo: 0.74.2** (last release, December 31, 2026). Page last updated on December 31, 2026.
+**Version in this repo: 0.75.0** (last release, December 31, 2026). Page last updated on December 31, 2026.
 
 > **Keep this page true.** Whoever changes Runebound updates this page **in the same commit** as the work: the version above, "Right now", and any rule that changed. Rewrite the lines, don't add a history: history goes in `docs/notes/<version>.md`. `sh tools/runall.sh` fails when the version above isn't the one in the manifest, but only you can keep the rest right.
 
@@ -20,34 +20,25 @@ CometGames: Runebound is a class RPG add-on for Minecraft Bedrock: a behavior pa
 
 ## Right now (December 31, 2026)
 
-This is release 0.74.2: the Rune Plane is a bit faster, about 15 blocks a second (`docs/notes/0.74.2.md`). In 0.74.1: the Rune Raft no longer drifts up, comes down when nobody is on it, and has the crystal slot too (`docs/notes/0.74.1.md`). In 0.74.0: the Rune Plane and the Rune Airship burn Refined Amethyst from a slot of their own, the airship has a chest that opens, and the pilot can't cast (`docs/notes/0.74.0.md`). In 0.73.1 (`docs/notes/0.73.1.md`): the Rune Raft, a flying deck to stand on, and the Rune Sling throws about 90 blocks instead of 20 (`docs/notes/0.72.3.md`). In 0.73.0 (`docs/notes/0.73.0.md`): skills hit harder with your level, high level scrolls start stronger, and the Warden has up to 2,500 health. In 0.72.0 (`docs/notes/0.72.0.md`): taunt that turns monsters round, summons that cost the mana they lock, Refined Amethyst, 20 RunePunk particles, the Lute, 13 new spell models, the Grapple with a launch, the Rune Plane, the Rune Airship, and flyers that land and walk. The numbers 0.71.0 to 0.71.6 were only test zips.
+This is release 0.75.0: the Necromancer gets souls from hitting a boss, Raise Dead digs up a skeleton when no body is near, and a risen's kill counts as its owner's everywhere (`docs/notes/0.75.0.md`). The Elder Guardian, Ender Dragon and Wither grow with your level like the Warden (`docs/notes/tougher-bosses.md`). In 0.74.2: the Rune Plane is a bit faster, about 15 blocks a second (`docs/notes/0.74.2.md`). In 0.74.1: the Rune Raft no longer drifts up, comes down when nobody is on it, and has the crystal slot too (`docs/notes/0.74.1.md`). In 0.74.0: the Rune Plane and the Rune Airship burn Refined Amethyst from a slot of their own, the airship has a chest that opens, and the pilot can't cast (`docs/notes/0.74.0.md`). In 0.73.1 (`docs/notes/0.73.1.md`): the Rune Raft, a flying deck to stand on, and the Rune Sling throws about 90 blocks instead of 20 (`docs/notes/0.72.3.md`). In 0.73.0 (`docs/notes/0.73.0.md`): skills hit harder with your level, high level scrolls start stronger, and the Warden has up to 2,500 health. In 0.72.0 (`docs/notes/0.72.0.md`): taunt that turns monsters round, summons that cost the mana they lock, Refined Amethyst, 20 RunePunk particles, the Lute, 13 new spell models, the Grapple with a launch, the Rune Plane, the Rune Airship, and flyers that land and walk. The numbers 0.71.0 to 0.71.6 were only test zips.
 
 | Work in progress | Where | State |
 | --- | --- | --- |
-| **The Necromancer in boss fights** | Branch `necro-bosses`, its state in `docs/notes/necro-bosses.md` there | Started December 31, 20:10. John: "do 2 and 3, also, make it so, if its not already done, that the necromancers summons kills count as your own and that you can raise them as your dead". His 3: hits on a boss give souls, and Raise Dead pulls a skeleton out of the ground when no body is near. Details under "Picking up the two builds" |
-| **Tougher bosses** | Branch `tougher-bosses`, its state in `docs/notes/tougher-bosses.md` there | Started at the same time. His 2: the other bosses get tougher like the Warden did in 0.73.0 |
 | **The class fixes** | Not started | He took taunt first, and it works on his PS5. He hasn't picked any of the other seven, so build none (`BACKLOG.md`, Next) |
 | **The rest of RunePunk** | Not started | Settled with John, see `docs/plans/runepunk.md`: ten meal names, new looks for the Washi, Atlas and Castle armor (he sees pictures first), the 12 paper tools out. Ask him before you take one |
 
-**Picking up the two builds.** The AI that started them may stop halfway. John then wants another one to finish them.
-
-1. Pull and look at both branches. If one isn't there, that build never got to its first push: start it from main. If `HANDOFF.md` on main names a version above 0.74.2 that holds them, they're done. Before you go on, ask John if his other AI is still on them.
-2. **Necromancer**, read in the code of 0.74.2 and not tried: a risen's kill already counts for its owner's XP, seals and imbued weapon (`creditOf()` in `events/life.js`), and he can raise that mob (`lastKillOf()` in `engine/necro.js`, within 10 seconds and 16 blocks). What looks missing: the "Kill a mob" trigger, `freshKill` and the Mana Crystal drop in `events/life.js` only count the player's own kills (`killerOf()`), and the runes' `onKill` only his own skills' kills (`engine/api.js`). Watch for loops: a risen's kill casts, that kills, and so on. Souls per hit on a boss, and a limit per second, are ours to pick. The player texts must match (`engine/class_guide.js`, the scroll's lore).
-3. **Bosses:** `TOUGH` in `engine/levels.js` holds only the Warden, `engine/tough.js` does the work. Measured in 0.73.0: the Wither falls in 8 to 40 seconds at level 40, an Elder Guardian in 4 at level 20. John gave no fight length for these, so the number is our pick and he hears it.
-4. Join both into **one version and one zip**, above 0.74.2. Time the Necromancer against the tougher bosses again. John asked for both builds and was told they come in one zip, so send it when the tests pass.
-
 **Still open with John,** ask one at a time:
 
-- Nobody has tried 0.73.0 to 0.74.2 in Minecraft, apart from the raft of 0.73.1. First: crouch and use the plane's crystal, close the screen, and see if his own bag still opens. Then the Warden, the raft, the plane's speed.
+- Nobody has tried 0.73.0 to 0.75.0 in Minecraft, apart from the raft of 0.73.1. First: crouch and use the plane's crystal, close the screen, and see if his own bag still opens. Then a boss with the Necromancer, the dragon (can a script change its health at all?), the raft, the plane's speed.
 - Which of the seven class fixes does he want? We suggested all but the two renames.
 - After that we suggested the new looks for the Washi, Atlas and Castle armor, pictures first.
-- His friend's first boss after level 50: John wants about 5 minutes for one player. With the damage of 0.73.0 that's about 12,000 health, plus 9,000 for each extra player. The friend builds it, not us.
+- His friend's first boss after level 50: John wants about 5 minutes for one player. With the damage of 0.73.0 that's about 12,000 health, plus 9,000 for each extra player. The friend builds it, not us. It has to be added to `isBoss` in `engine/config.js`, or hits on it give no souls.
 
 Also good to know:
 
 - **Seen on John's PS5 on December 31** (test pack 1.1.6): taunt works, and both ships fly smoothly. The plane is faster since. He couldn't get onto a tower with the Grapple, so 0.72.0 has a launch: that one still has to be tried, and so do the Rune Raft's changes (0.74.1; "the raft works", he said of 0.73.1), the Rune Sling's longer throw (0.72.3; in 0.72.2 it threw him about 20 blocks) and everything new on the ships (0.74.0).
 - **Most things since 0.27.0 were never confirmed in Minecraft.** What John did see: `docs/ps5-test-dec30.md`. What he still has to try: "Built, to try in game" in `BACKLOG.md`.
-- Other branches: `audit2-fixes`, `mine-and-log-fixes`, `smooth-wings` and `claude/brave-ritchie-xjceew` are fully in main. `ship-extras` and `claude/exciting-johnson-he9pln` (0.74.1) are fully in main too. `necro-bosses` and `tougher-bosses` are the two builds above. `flying-review` is an old draft, not to merge. Delete none without John's yes.
+- Other branches: `audit2-fixes`, `mine-and-log-fixes`, `smooth-wings` and `claude/brave-ritchie-xjceew` are fully in main. `ship-extras` and `claude/exciting-johnson-he9pln` (0.74.1) are fully in main too. So are `necro-bosses` and `tougher-bosses` (0.75.0). `flying-review` is an old draft, not to merge. Delete none without John's yes.
 
 ## John's rules
 
@@ -97,7 +88,7 @@ Not in the repo: old zips, renders, John's original art, Minecraft's own files. 
 6. **In the same commit:** the work, its note in `docs/notes/<version>.md` (what changed, how it works, what wasn't tried in Minecraft, what to ask John), its line in `docs/README.md`, the row in `BACKLOG.md`, and this page.
 7. Push small commits. Never force-push. While Runebound is still being tested, finished work goes straight to main (John, December 31: "we are still in the testing phase and no one will see the pack for now so everything can go on git"). Half-done work goes on a branch, and "Right now" says so. Can't push? Give John the changed files and the new text for this page.
 
-**Zip, only after his OK:** set `old` in `tools/pack.py` to the version the manifests have now (it's `[0,74,2]`, right for the next one). Then `python3 tools/pack.py <version>` (needs Pillow). It runs every test, sets the version and writes `/tmp/w/Runebound-<version>.zip`. Then set `old` and this page to the new version. Don't commit zips.
+**Zip, only after his OK:** set `old` in `tools/pack.py` to the version the manifests have now (it's `[0,75,0]`, right for the next one). Then `python3 tools/pack.py <version>` (needs Pillow). It runs every test, sets the version and writes `/tmp/w/Runebound-<version>.zip`. Then set `old` and this page to the new version. Don't commit zips.
 
 The tests play a mock of Minecraft. They catch broken code, not how something looks, feels or loads. Only John can check that, so end each piece of work with the few things he should try.
 

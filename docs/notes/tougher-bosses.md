@@ -1,4 +1,4 @@
-# Tougher bosses (branch `tougher-bosses`, for the version after 0.74.2)
+# Tougher sigil bosses (0.75.0)
 John, December 31: "do 2": the other sigil bosses get tougher, like the Warden in 0.73.0. Built and tested here, not tried in Minecraft. He gave no fight length, so the health is our pick.
 
 ## Health, by the level of the nearest player
@@ -32,15 +32,11 @@ One player at the gate's level, a target that stands still and takes every hit, 
 | Rogue | 12 | 18 | 38 | 39 |
 | Cleric | 24 | 42 | 88 | 66 |
 | Bard | 67 | 96 | 171 | 112 |
-| Necromancer | 22 | 40 | 100 | 109 |
+| Necromancer (with skeletons since 0.75.0) | 16 | 22 | 39 | 37 |
 
 - A real dragon fight is much longer: it flies, its body takes a quarter of a hit, and the crystals heal it. That's why it got less.
-- **Run the Necromancer's four again** once `necro-bosses` is joined. The Summoner wasn't timed.
+- The Necromancer's times before and after: [0.75.0.md](0.75.0.md). The Summoner wasn't timed.
 - How: `mcrpg/balance/` in our shared folder (fight.mjs, boss.sh).
-
-## For whoever joins it
-- Changed: engine/tough.js (rewritten), engine/levels.js (`TOUGH` and the Warden's line in `growMob` are gone), tools/t_growth.mjs, BACKLOG.md, docs/README.md. HANDOFF.md isn't touched here: its rows about this build and the line "`TOUGH` in `engine/levels.js`" have to go when it's joined.
-- No version number and no zip: the Necromancer build makes one for both.
 
 ## Ask John after he plays
 - Does the Wither at level 40 take about a minute, and does its bar look right (slow, then faster)?
