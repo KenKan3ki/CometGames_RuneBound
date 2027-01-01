@@ -10,7 +10,8 @@ import legs
 
 # the two signs, as they are drawn in the guide. a, b, c: dimmer at the ends of a line, brightest in one spot
 SIGNS = {"lift": "...b... ..b.b.. .b...b. a.....a ...a... ...c... .accca.".split(), "push": "a..a... b...b.. b....b. b.....c b....b. b...b.. a..a...".split(),
-         "turn": "..bbb.. .b...b. b.....b b..c..b .....ab a...ba. .aaa...".split()}   # invented for the Rune Drill (January 1, 2027): a ring that doesn't close, with its hub
+         "turn": "..bbb.. .b...b. b.....b b..c..b .....ab a...ba. .aaa...".split(),
+         "heat": "...c... ..b.b.. .b...b. .b.a.b. b.a.a.b .b...b. ..aaa..".split()}   # invented for the Rune Forge: a flame with a flame inside   # invented for the Rune Drill (January 1, 2027): a ring that doesn't close, with its hub
 INKS = {"a": "#b17df0", "b": "#d7b2ff", "c": "#f7ecff"}
 COLD, WOKEN, LIT = range(3)                          # nobody aboard; aboard and still on the ground: all but the Lift runes; in the air: all of them
 
@@ -232,7 +233,26 @@ def drill():
     # the source: a crystal in an iron cradle on top, behind the drum
     m.box("body", (-4, 10, -3), (8, 3, 8), "iron"); m.box("body", (-2.5, 12.5, -1.5), (5, 7, 5), "crystal", rot=(-6, 45, 0), pivot=(0, 13, 1)); m.box("body", (-1.5, 19, -.5), (3, 3, 3), "crystal", rot=(-6, 45, 0), pivot=(0, 13, 1)); m.box("body", (1, 12.5, 2), (3, 5, 3), "crystal", rot=(12, 20, -14), pivot=(2, 13, 3))
     return m
+def forge():
+    """A stone furnace banded with dark iron, a real fire in its mouth, the Heat rune above the mouth, a crystal on top and a small anvil on a block beside it.
+    Version A of John's pick (January 1, 2027). It smelts what you give it and melts snow and ice around it while it works (engine/forge.js)."""
+    b = [("root", None, (0, 0, 0), None), ("body", "root", (0, 0, 0), None)]
+    m = Ship("rune_forge", (512, 256), b, {"visible_bounds_width": 4, "visible_bounds_height": 4, "visible_bounds_offset": [0, 1.5, 0]})
+    m.box("body", (-14, 0, -14), (28, 30, 28), "stone")
+    m.box("body", (-15, 0, -15), (30, 4, 30), "iron", inf=.1); m.box("body", (-15, 26, -15), (30, 4, 30), "iron", inf=.1)
+    for i, (x, z) in enumerate([(-15.5, -15.5), (12.5, -15.5)]): m.box("body", (x, 0, z), (3, 30, 3), "iron", inf=.15, **({"key": "edge"} if not i else {"like": "edge"}))
+    # the mouth, with the fire in it
+    m.box("body", (-7, 4, -15), (14, 11, 2), "soot"); m.box("body", (-6, 5, -15.6), (12, 8, 1), "fire")
+    m.box("body", (-8, 15, -16), (16, 2, 3), "brass"); m.box("body", (-8, 4, -16), (2, 11, 3), "iron"); m.box("body", (6, 4, -16), (2, 11, 3), "iron")
+    # the Heat rune, above the mouth
+    m.box("body", (-5.5, 16.5, -16.4), (11, 9, 3), "heat:north")
+    # the worktop, and the source on it
+    m.box("body", (-13, 30, -13), (26, 2, 26), "stone")
+    m.box("body", (-4, 32, -2), (8, 3, 8), "iron"); m.box("body", (-2.5, 34.5, -.5), (5, 10, 5), "crystal", rot=(-6, 45, 0), pivot=(0, 35, 2)); m.box("body", (-1.5, 44, .5), (3, 3, 3), "crystal", rot=(-6, 45, 0), pivot=(0, 35, 2)); m.box("body", (1, 34.5, 3), (3, 5, 3), "crystal", rot=(12, 20, -14), pivot=(2, 35, 4))
+    # the smith's block and anvil beside it
+    m.box("body", (14, 0, -8), (12, 14, 16), "wood"); m.box("body", (15, 14, -6), (10, 2, 12), "iron"); m.box("body", (17, 16, -5), (6, 5, 10), "iron")
+    return m
 LIFT_SEATS = [(7, -7), (-7, -7), (7, 6), (-3, 6)]   # -z is the front here; the pilot first
 CUSHIONS = [(0, -19), (24, 0), (-24, 0), (20, 22), (-20, 22)]   # -z is the front here
 ARM = 40                                              # degrees the long end hangs down when the sling is ready
-SHIPS = {"rune_plane": lambda: settle(plane()), "rune_airship": lambda: settle(airship()), "rune_sling": lambda: settle(sling()), "rune_raft": lambda: settle(raft()), "rune_lift": lambda: settle(lift()), "rune_rail_cart": lambda: settle(rail_cart()), "rune_drill": lambda: settle(drill())}
+SHIPS = {"rune_plane": lambda: settle(plane()), "rune_airship": lambda: settle(airship()), "rune_sling": lambda: settle(sling()), "rune_raft": lambda: settle(raft()), "rune_lift": lambda: settle(lift()), "rune_rail_cart": lambda: settle(rail_cart()), "rune_drill": lambda: settle(drill()), "rune_forge": lambda: settle(forge())}

@@ -120,7 +120,9 @@ def looks(machine):
                     if q: return q
                 return iron(k,f,x,y,w,hh,s,edge,box["bone"]=="bit")
             if mat=="fire" and glow:                                 # tongues of flame, hottest at the foot
-                t=(y+1)/hh*3.2+1.2*h(k,x,y//3)-.9; return pick(FIRE,t)+(GLOW,)
+                tip=1+int(h(k,x//2,"tongue")*hh*.6)+x%2
+                if y<tip: return pick(K["iron"],0)
+                return pick(FIRE,(y-tip)/max(1,hh-tip)*3.4+.9*h(k,x,y//2)-.5)+(GLOW,)
             if mat in("fire","soot"): return pick(K["iron"],(1 if h(k,x//2,y)>.6 else 0) if mat=="soot" or y<hh-3 else 2 if h(k,x//2,y)>.5 else 1)      # burnt black, ash at the foot
             if mat=="brass":                                         # old brass: slanted sheen, dull in the corners
                 v=h(k,f,(x+y+int(h(k,f)*5))//2); t=2 if v<.3 else 3 if v<.75 else 4
@@ -129,7 +131,7 @@ def looks(machine):
                 return pick(K["copper"],t)
             if mat=="rope": q=(y+"nesw".find(f[0]))%4; return pick(HEMP if q<2 else dye,(3.4 if q%2 else 2.3)+(h(k,x,y)>.7))
             if s==(8,8,3): return wrap(1+(y if w>hh else x),x if w>hh else y,max(w,hh),k+f,99)
-            if min(w,hh)<5: return pick(dye,3 if y else 4) if max(s)<5 and x==w//2 else pick(LEATHER,(3.6 if y==0 else 2 if y==hh-1 else 3)+(run(x,y,k+f,1,3)>.6)-.5)      # a grip with one turn of dyed cord, or the side of a cushion
+            if min(w,hh)<5: return pick(LEATHER,(3.6 if y==0 else 2 if y==hh-1 else 3)+(run(x,y,k+f,1,3)>.6)-.5)      # a grip, or the side of a cushion
             if edge==0: return pick(LEATHER,(4 if tl else 2)-(run(x+y,"rim",k+f,1,3)<.3))      # a leather cushion with a woollen blanket on it
             if edge==1: return pick(dye,1.5 if y<hh-2 and x<w-2 else 1)
             return weave(dye,x,y,k+f)

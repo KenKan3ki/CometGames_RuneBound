@@ -1,0 +1,36 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "mcrpg:recipe_rune_forge"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "SSS",
+      "SFS",
+      "ICI"
+    ],
+    "key": {
+      "S": {
+        "item": "minecraft:cobblestone"
+      },
+      "F": {
+        "item": "minecraft:furnace"
+      },
+      "I": {
+        "item": "minecraft:iron_ingot"
+      },
+      "C": {
+        "item": "mcrpg:mana_crystal"
+      }
+    },
+    "unlock": {
+      "context": "AlwaysUnlocked"
+    },
+    "result": {
+      "item": "mcrpg:rune_forge"
+    }
+  }
+}

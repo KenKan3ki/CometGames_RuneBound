@@ -23,6 +23,7 @@ import { tickTrinkets } from "../engine/relics.js";
 import { tickFuel } from "../engine/fuel.js";
 import { FALL_FROM } from "../engine/seal_hooks.js";
 import { sealsAnswer } from "../engine/seals.js";
+import { tickForges } from "../engine/forge.js";
 import { findShips, tickFleet, tickShips } from "../engine/ships.js";
 import { findSlings, tickSlings } from "../engine/sling.js";
 import { tickSongs } from "../engine/songs.js";
@@ -131,6 +132,7 @@ export function everySecond() {
   }
   tickArrows();               // forget skill arrows that never hit anything
   attempt("ships", findShips);
+  attempt("forges", tickForges);   // 0.80.0: the Rune Forge smelts and melts
   attempt("slings", findSlings);
 }
 

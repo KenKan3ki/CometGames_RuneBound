@@ -2416,6 +2416,9 @@
     },
     "mcrpg_rune_drill": {
       "textures": "textures/items/mcrpg_rune_drill"
+    },
+    "mcrpg_rune_forge": {
+      "textures": "textures/items/mcrpg_rune_forge"
     }
   }
 }

@@ -5,7 +5,7 @@ from pathlib import Path
 from PIL import Image
 import legs
 from model import COLD, CUSHIONS, LIFT_SEATS, LIT, SHIPS, WOKEN
-from paint import CLOTH, DYES, GEM, K, hx, looks
+from paint import CLOTH, DYES, FIRE, GEM, K, hx, looks
 
 ROOT = Path(__file__).resolve().parents[2]; BP, RP = ROOT / "behavior_pack", ROOT / "resource_pack"
 def dump(p, o): p.parent.mkdir(parents=True, exist_ok=True); p.write_text(json.dumps(o, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -31,6 +31,9 @@ KIND = {
     # heavy, on the ground with gravity; engine/ships.js drives it the way its rider looks and digs ahead of it
     "rune_drill": dict(title="Rune Drill", ui=.35, box=(1.6, 1.6), cam=7, seats=[(0, .55, -.94)],
         pattern=["IDI", "ICI", "PPP"], key={"I": "minecraft:iron_ingot", "D": "minecraft:iron_pickaxe", "C": "mcrpg:mana_crystal"}),
+    # nobody rides it: you use it with what you want smelted, a crystal or an empty hand (engine/forge.js)
+    "rune_forge": dict(title="Rune Forge", box=(1.75, 2.0), forge=True,
+        pattern=["SSS", "SFS", "ICI"], key={"S": "minecraft:cobblestone", "F": "minecraft:furnace", "I": "minecraft:iron_ingot", "C": "mcrpg:mana_crystal"}),
 }
 
 def riders(op, n): return {"test": "rider_count", "subject": "self", "operator": op, "value": n}
@@ -103,6 +106,35 @@ def drill_entity(name, k):
     for x in FLIES: c.pop(f"minecraft:{x}", None)
     m["component_groups"] = {}; m["events"] = {"mcrpg:dry": {}, "mcrpg:fuelled": {}}
     c["minecraft:physics"] = {}; c["minecraft:type_family"]["family"] = ["inanimate", "rune_ship", "rune_drill"]; return e
+
+def forge_entity(name, k):
+    """A block-like body on the ground that nobody rides or shoves. Using it is all engine/forge.js: minecraft:interact only gives the button its text.
+    mcrpg:lit: 1 while it smelts, for its fire and its Heat rune."""
+    return {"format_version": "1.26.30", "minecraft:entity": {
+        "description": {"identifier": f"mcrpg:{name}", "is_spawnable": False, "is_summonable": True, "properties": {"mcrpg:lit": {"type": "int", "range": [0, 1], "default": 0, "client_sync": True}}},
+        "components": {"minecraft:type_family": {"family": ["inanimate", "rune_forge"]}, "minecraft:health": {"value": 40, "max": 40}, "minecraft:collision_box": {"width": k["box"][0], "height": k["box"][1]},
+            "minecraft:physics": {}, "minecraft:pushable_by_block": {}, "minecraft:knockback_resistance": {"value": 1.0}, "minecraft:fire_immune": {}, "minecraft:conditional_bandwidth_optimization": {},
+            "minecraft:breathable": {"total_supply": 15, "suffocate_time": 0, "breathes_water": True}, "minecraft:damage_sensor": {"triggers": [{"cause": "void", "deals_damage": "yes"}, {"cause": "all", "deals_damage": "no"}]},
+            "minecraft:interact": {"interactions": [{"on_interact": {"filters": {"test": "is_family", "subject": "other", "value": "player"}, "event": "mcrpg:used", "target": "self"}, "interact_text": "action.interact.mcrpg_forge", "swing": True}]}},
+        "events": {"mcrpg:used": {}}}}
+def forge_client(name):
+    return {"format_version": "1.10.0", "minecraft:client_entity": {"description": {"identifier": f"mcrpg:{name}", "materials": {"default": "entity_emissive_alpha"},
+        "textures": {t: f"textures/entity/{name}_{t}" for t in ("cold", "lit")}, "geometry": {"default": f"geometry.mcrpg.{name}"}, "render_controllers": ["controller.render.mcrpg.rune_forge"]}}}
+# Everything Minecraft's furnace smelts that the forge takes, then the add-on's own furnace recipes, read from behavior_pack/recipes. Written to engine/smelts.js.
+VANILLA_SMELTS = {**{f"minecraft:{a}": f"minecraft:{b}" for a, b in [("raw_iron", "iron_ingot"), ("raw_gold", "gold_ingot"), ("raw_copper", "copper_ingot"), ("iron_ore", "iron_ingot"), ("deepslate_iron_ore", "iron_ingot"),
+    ("gold_ore", "gold_ingot"), ("deepslate_gold_ore", "gold_ingot"), ("nether_gold_ore", "gold_ingot"), ("copper_ore", "copper_ingot"), ("deepslate_copper_ore", "copper_ingot"), ("ancient_debris", "netherite_scrap"),
+    ("sand", "glass"), ("red_sand", "glass"), ("cobblestone", "stone"), ("stone", "smooth_stone"), ("cobbled_deepslate", "deepslate"), ("clay_ball", "brick"), ("clay", "hardened_clay"), ("netherrack", "netherbrick"),
+    ("cactus", "green_dye"), ("kelp", "dried_kelp"), ("beef", "cooked_beef"), ("porkchop", "cooked_porkchop"), ("chicken", "cooked_chicken"), ("mutton", "cooked_mutton"), ("rabbit", "cooked_rabbit"),
+    ("cod", "cooked_cod"), ("salmon", "cooked_salmon"), ("potato", "baked_potato"), ("chorus_fruit", "popped_chorus_fruit"), ("wet_sponge", "sponge"), ("sandstone", "smooth_sandstone"), ("red_sandstone", "smooth_red_sandstone"),
+    ("quartz_block", "smooth_quartz"), ("stone_bricks", "cracked_stone_bricks"), ("basalt", "smooth_basalt"), ("sea_pickle", "lime_dye")]},
+    **{f"minecraft:{w}_log": "minecraft:charcoal" for w in ("oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "pale_oak")}}
+def smelts():
+    out = dict(VANILLA_SMELTS)
+    for f in sorted((BP / "recipes").glob("*.json")):
+        r = load(f).get("minecraft:recipe_furnace")
+        if r and "furnace" in r.get("tags", []) and isinstance(r.get("input"), str) and isinstance(r.get("output"), str): out[r["input"]] = r["output"]
+    body = ",\n".join(f'  "{a}": "{b}"' for a, b in sorted(out.items()))
+    (BP / "scripts/engine/smelts.js").write_text("// What the Rune Forge smelts into what (engine/forge.js). Written by tools/ships/build.py from Minecraft's furnace and the add-on's own furnace recipes: don't edit by hand.\nexport const SMELTS = {\n" + body + "\n};\n", encoding="utf-8")
 
 # ---- Motion. awake: seconds since somebody got on. The signs light first and the body follows half a second later: ride, 0 parked, 1 flying. go: how fast.
 # height: 0 on the ground, 1 within four blocks of it, 2 higher (engine/ships.js). query.is_on_ground can't be trusted on something without gravity.
@@ -302,6 +334,23 @@ IiibiibiSSSSSiD.
 .....iiiiiiiiiii
 ......jjjjjjjjjj
 ................""",
+    "rune_forge": """
+................
+.......vV.......
+......vVVv......
+......vVVv......
+.....iiiiii.....
+...SSSSSSSSSS...
+..iiiiiiiiiiii..
+..iSSSSvSSSSSi..
+..iSSSvSvSSSSi..
+..iSSbbbbbSSSiww
+..iSSBoffoSSSiwi
+..iSSBfofoSSSiww
+..iSSBooooSSSiWW
+..iSSSSSSSSSSiWW
+..iiiiiiiiiiiiWW
+................""",
     "rune_lift": """
 ..bOOOOOOOOOOb..
 ..wW....d...wW..
@@ -320,7 +369,8 @@ iiiiiiiiiiiiiiii
 ....SSSSSSSS....
 ................""",
 }
-INK = {"O": ("beam", 1), "w": ("plank", 3), "W": ("beam", 5), "i": ("iron", 4), "I": ("iron", 5), "j": ("iron", 2), "s": ("stone", 4), "S": ("stone", 2), "b": ("copper", 4), "B": ("copper", 2), "c": ("cloth", 4), "C": ("cloth", 2), "d": ("dye", 4), "D": ("dye", 2), "v": ("gem", 3), "V": ("gem", 4)}
+INK = {"o": ("fire", 1), "f": ("fire", 3), "O": ("beam", 1), "w": ("plank", 3), "W": ("beam", 5), "i": ("iron", 4), "I": ("iron", 5), "j": ("iron", 2), "s": ("stone", 4), "S": ("stone", 2), "b": ("copper", 4), "B": ("copper", 2), "c": ("cloth", 4), "C": ("cloth", 2), "d": ("dye", 4), "D": ("dye", 2), "v": ("gem", 3), "V": ("gem", 4)}
+RAMPS = {**K, "cloth": CLOTH, "gem": GEM, "fire": FIRE}
 def icon(rows, ramps):
     im = Image.new("RGBA", (16, 16), (0, 0, 0, 0)); rows = rows.split(); assert len(rows) == 16 and all(len(r) == 16 for r in rows), [len(r) for r in rows]
     for y, r in enumerate(rows):
@@ -328,12 +378,22 @@ def icon(rows, ramps):
             if c != ".": im.putpixel((x, y), ramps[INK[c][0]][INK[c][1]] + (255,))
     return im
 
-GROUP, LINES = "mcrpg:itemGroup.name.rune_machines", {"mcrpg:itemGroup.name.rune_machines": "Rune Machines", "action.interact.mcrpg_board": "Board", "action.interact.mcrpg_pack_up": "Pack up"}
+GROUP, LINES = "mcrpg:itemGroup.name.rune_machines", {"mcrpg:itemGroup.name.rune_machines": "Rune Machines", "action.interact.mcrpg_forge": "Use", "action.interact.mcrpg_board": "Board", "action.interact.mcrpg_pack_up": "Pack up"}
 def main():
+    smelts()
     for name, k in KIND.items():
         sling = name == "rune_sling"; m = SHIPS[name](); shader, cloth = looks(name); m.pack(); dump(RP / f"models/entity/{name}.geo.json", m.geometry())
+        if k.get("forge"):
+            for t, glow in (("cold", COLD), ("lit", LIT)): m.paint(shader(m, glow), cloth).save(RP / f"textures/entity/{name}_{t}.png")
+            icon(ICONS[name], RAMPS).save(RP / f"textures/items/mcrpg_{name}.png"); dump(RP / f"entity/{name}.entity.json", forge_client(name)); dump(BP / f"entities/{name}.json", forge_entity(name, k))
+            dump(BP / f"loot_tables/entities/{name}.json", {"pools": [{"rolls": 1, "entries": [{"type": "item", "name": f"mcrpg:{name}", "weight": 1}]}]})
+            dump(BP / f"items/{name}.json", {"format_version": "1.21.60", "minecraft:item": {"description": {"identifier": f"mcrpg:{name}", "menu_category": {"category": "equipment", "group": GROUP}}, "components": {
+                "minecraft:icon": {"textures": {"default": f"mcrpg_{name}"}}, "minecraft:display_name": {"value": k["title"]}, "minecraft:max_stack_size": 1, "minecraft:entity_placer": {"entity": f"mcrpg:{name}"}}}})
+            dump(BP / f"recipes/{name}.json", {"format_version": "1.20.10", "minecraft:recipe_shaped": {"description": {"identifier": f"mcrpg:recipe_{name}"}, "tags": ["crafting_table"], "pattern": k["pattern"],
+                "key": {c: {"item": i} for c, i in k["key"].items()}, "unlock": {"context": "AlwaysUnlocked"}, "result": {"item": f"mcrpg:{name}"}}})
+            LINES[f"entity.mcrpg:{name}.name"] = k["title"]; continue
         for t, glow in list(GLOWS.items())[:2 if sling else 3]: m.paint(shader(m, glow), cloth).save(RP / f"textures/entity/{name}_{t}.png")
-        icon(ICONS[name], {**K, "cloth": CLOTH, "gem": GEM, "dye": hx(DYES[name])}).save(RP / f"textures/items/mcrpg_{name}.png"); dump(RP / f"entity/{name}.entity.json", (sling_client if sling else client)(name))
+        icon(ICONS[name], {**RAMPS, "dye": hx(DYES[name])}).save(RP / f"textures/items/mcrpg_{name}.png"); dump(RP / f"entity/{name}.entity.json", (sling_client if sling else client)(name))
         dump(RP / f"animations/{name}.animation.json", {"format_version": "1.8.0", "animations": {f"animation.mcrpg.{name}.fly": {"loop": True, "bones": MOVES[name]},
             **({f"animation.mcrpg.{name}.{c}": make() for c, make in LEGS.items()} if name == "rune_plane" else {})}})
         dump(BP / f"entities/{name}.json", {"rune_sling": sling_entity, "rune_raft": raft_entity, "rune_lift": lift_entity, "rune_rail_cart": cart_entity, "rune_drill": drill_entity}.get(name, entity)(name, k)); dump(BP / f"loot_tables/entities/{name}.json", {"pools": [{"rolls": 1, "entries": [{"type": "item", "name": f"mcrpg:{name}", "weight": 1}]}]})
@@ -347,6 +407,7 @@ def main():
         "arrays": {"textures": {"Array.runes": ["Texture.cold", "Texture.woken", "Texture.lit"]}}, "geometry": "Geometry.default", "materials": [{"*": "Material.default"}], "textures": [f"Array.runes[(query.has_rider && {FUEL} > 0.0 && !{blink}) ? ({HEIGHT} < 1.0 ? 1.0 : 2.0) : 0.0]"]},
         # the raft's Lift runes burn as long as it's in the air, also with nobody aboard: that's what holds you up
         "controller.render.mcrpg.rune_raft": {"arrays": {"textures": {"Array.runes": ["Texture.cold", "Texture.woken", "Texture.lit"]}}, "geometry": "Geometry.default", "materials": [{"*": "Material.default"}], "textures": [f"Array.runes[({FUEL} > 0.0 && !{blink}) ? ({HEIGHT} < 1.0 ? (query.has_rider ? 1.0 : 0.0) : 2.0) : 0.0]"]},
+        "controller.render.mcrpg.rune_forge": {"arrays": {"textures": {"Array.fire": ["Texture.cold", "Texture.lit"]}}, "geometry": "Geometry.default", "materials": [{"*": "Material.default"}], "textures": ["Array.fire[query.property('mcrpg:lit')]"]},
         "controller.render.mcrpg.rune_sling": {"arrays": {"textures": {"Array.runes": ["Texture.cold", "Texture.woken"]}}, "geometry": "Geometry.default", "materials": [{"*": "Material.default"}], "textures": ["Array.runes[(query.has_rider || (variable.shot > 0.0 && variable.shot < 1.3)) ? 1.0 : 0.0]"]}}})
     p = RP / "textures/item_texture.json"; d = load(p); d["texture_data"].update({f"mcrpg_{n}": {"textures": f"textures/items/mcrpg_{n}"} for n in KIND}); dump(p, d)
     p = BP / "item_catalog/crafting_item_catalog.json"; d = load(p); groups = d["minecraft:crafting_items_catalog"]["categories"][0]["groups"]

@@ -1,0 +1,21 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "mcrpg:rune_forge",
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "textures": {
+        "cold": "textures/entity/rune_forge_cold",
+        "lit": "textures/entity/rune_forge_lit"
+      },
+      "geometry": {
+        "default": "geometry.mcrpg.rune_forge"
+      },
+      "render_controllers": [
+        "controller.render.mcrpg.rune_forge"
+      ]
+    }
+  }
+}

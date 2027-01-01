@@ -28,7 +28,7 @@ function used(player) {
 /** Into the bag, onto the stack you have, or at your feet when it's full. */
 export function give(player, stack) { const over = inventoryOf(player).addItem(stack); if (over) player.dimension.spawnItem(over, player.location); }
 /** The crystal that holds this much. @param {number} c */
-function crystal(c, name) {
+export function crystal(c, name) {
   const stack = newItem(c < 1 ? EMPTY : USED);
   write(stack, FUEL, c);
   if (name) stack.nameTag = name;
