@@ -6,3 +6,5 @@ export const seatsOf = (ship) => ship.getComponent("minecraft:rideable")?.getRid
 export const shipOf = (player) => { try { const e = player.getComponent("minecraft:riding")?.entityRidingOn; return MACHINES.has(e?.typeId) ? e : undefined; } catch { return undefined; } };
 /** The pilot's hands are full: no skill goes off from them (John, Dec 31: "no casting"). Passengers cast. He said it of the plane and the airship, before he had the raft, so its pilot still casts. */
 export const steers = (player) => { const ship = shipOf(player); return !!ship && ship.typeId !== RAFT && ship.typeId !== LIFT && ship.typeId !== CAR && ship.typeId !== DRILL && ship.typeId !== BALLISTA && seatsOf(ship)[0]?.id === player.id; };
+/** At the ballista and on the drill an attack is a button (a bolt; on and off), not a hit: no seals, no hit skills, no broken block. */
+export const ATTACKS = new Set(["Attack", "Mine", "None"]), armed = (player) => { const id = shipOf(player)?.typeId; return id === BALLISTA || id === DRILL; };

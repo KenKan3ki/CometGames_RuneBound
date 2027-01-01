@@ -108,6 +108,7 @@ def drill_entity(name, k):
     for x in FLIES: c.pop(f"minecraft:{x}", None)
     m["component_groups"] = {}; m["events"] = {"mcrpg:dry": {}, "mcrpg:fuelled": {}}
     if name in ("rune_drill", "rune_roadster"): m["description"]["properties"]["mcrpg:back"] = {"type": "int", "range": [0, 1], "default": 0, "client_sync": True}      # 1 while it backs up, set in engine/ships.js
+    if name == "rune_drill": m["description"]["properties"]["mcrpg:drill"] = {"type": "int", "range": [0, 1], "default": 0, "client_sync": True}      # 1 while it is switched on, set in engine/ships.js
     if name == "rune_drill": m["description"]["properties"]["mcrpg:dig"] = {"type": "int", "range": [0, 1], "default": 0, "client_sync": True}      # 1 while its bit is in something, set in engine/ships.js
     c["minecraft:physics"] = {}; c["minecraft:type_family"]["family"] = ["inanimate", "rune_ship", "rune_drill"]; return e
 
@@ -205,14 +206,15 @@ MOVES["rune_roadster"] = {**{f"front_{s}": {"rotation": ["variable.roll * 8.1851
 CAR = {"pre": ["variable.roll = math.mod(variable.roll + math.min(8.0, query.ground_speed) * (1.0 - 2.0 * query.property('mcrpg:back')) * query.delta_time * 16.0, 439.823);"], "vars": ("roll",)}
 # The ballista's bolt is gone for a moment after each shot (mcrpg:height is its reload here: 1 while it reloads).
 MOVES["rune_ballista"] = {"bolt": {"scale": [f"{HEIGHT} > 0.0 ? 0.0 : 1.0"] * 3}}
-# The drill's bit turns while somebody drives it with fuel (the Turn rune lights at the same moment).
+# The drill's bit turns while somebody drives it with fuel and it is switched on (the Turn rune lights at the same moment).
 # Slowly while it waits, a bit faster while it crawls, one and a half turns a second while it bites into something (mcrpg:dig), and then it jabs forward twice a second (BITE in engine/ships.js).
 # spin adds up what it turned: life_time times something that changes would run through the drill's whole life each time somebody gets on.
 MOVES["rune_drill"] = {"bit": {"rotation": [0, 0, "variable.spin"], "position": [0, 0, f"(0.5 - 0.5 * {sin(720)}) * -1.4 * variable.work"]}, "body": {"position": [0, f"(0.5 + 0.5 * {sin(2300)}) * 0.25 * variable.work", 0]},
     **{f"roller_{i}": {"rotation": ["variable.roll * 13.6419", 0, 0]} for i in range(4)}}      # as far as it goes. roll: pixels crawled, started again after 263.894, ten turns of a roller (radius 4.2)
 DRILL = {"pre": ["variable.work = variable.work + (query.property('mcrpg:dig') * variable.ride - variable.work) * math.min(1.0, query.delta_time * 4.0);",
-    "variable.spin = math.mod(variable.spin + query.delta_time * variable.ride * (90.0 + 110.0 * math.min(1.0, query.ground_speed) * (1.0 - variable.work) + 450.0 * variable.work), 360.0);",
-    "variable.roll = math.mod(variable.roll + query.ground_speed * (1.0 - 2.0 * query.property('mcrpg:back')) * query.delta_time * 16.0, 263.894);"], "vars": ("work", "spin", "roll")}
+    "variable.on = variable.on + (query.property('mcrpg:drill') - variable.on) * math.min(1.0, query.delta_time * 3.0);",
+    "variable.spin = math.mod(variable.spin + query.delta_time * variable.ride * variable.on * (90.0 + 110.0 * math.min(1.0, query.ground_speed) * (1.0 - variable.work) + 450.0 * variable.work), 360.0);",
+    "variable.roll = math.mod(variable.roll + query.ground_speed * (1.0 - 2.0 * query.property('mcrpg:back')) * query.delta_time * 16.0, 263.894);"], "vars": ("work", "on", "spin", "roll")}
 RAFT = {"pre": [f"variable.air = variable.air + (({HEIGHT} < 1.0 ? 0.0 : 1.0) - variable.air) * math.min(1.0, query.delta_time * 2.0);"], "vars": ()}
 def sling_client(name):
     return {"format_version": "1.10.0", "minecraft:client_entity": {"description": {"identifier": f"mcrpg:{name}", "materials": {"default": "entity_emissive_alpha"}, "textures": {t: f"textures/entity/{name}_{t}" for t in ("cold", "woken")},
@@ -261,7 +263,7 @@ def client(name):
             "variable.tilt = variable.tilt + (math.clamp(query.vertical_speed * -2.0, -10.0, 10.0) * variable.ride - variable.tilt) * math.min(1.0, query.delta_time * 3.0);",
             "variable.beat = math.mod(variable.beat + query.delta_time * variable.ride * (" + ("900.0 + 500.0 * variable.go" if plane else "130.0 + 50.0 * variable.go - 10.0 * math.clamp(variable.tilt, -10.0, 0.0)") + "), 720.0);", *own["pre"]],
             "animate": ["fly", *(PLANE["animate"] if plane else ())]},
-        "render_controllers": ["controller.render.mcrpg." + ("rune_raft" if name in ("rune_raft", "rune_lift", "rune_drill", "rune_roadster") else "rune_ship")]}}}
+        "render_controllers": ["controller.render.mcrpg." + ("rune_drill" if name == "rune_drill" else "rune_raft" if name in ("rune_raft", "rune_lift", "rune_roadster") else "rune_ship")]}}}
 GLOWS = {"cold": COLD, "woken": WOKEN, "lit": LIT}
 
 ICONS = {   # one letter a pixel: ramp and step. d and D are the dye of the machine
@@ -476,6 +478,7 @@ def main():
         "arrays": {"textures": {"Array.runes": ["Texture.cold", "Texture.woken", "Texture.lit"]}}, "geometry": "Geometry.default", "materials": [{"*": "Material.default"}], "textures": [f"Array.runes[(query.has_rider && {FUEL} > 0.0 && !{blink}) ? ({HEIGHT} < 1.0 ? 1.0 : 2.0) : 0.0]"]},
         # the raft's Lift runes burn as long as it's in the air, also with nobody aboard: that's what holds you up
         "controller.render.mcrpg.rune_raft": {"arrays": {"textures": {"Array.runes": ["Texture.cold", "Texture.woken", "Texture.lit"]}}, "geometry": "Geometry.default", "materials": [{"*": "Material.default"}], "textures": [f"Array.runes[({FUEL} > 0.0 && !{blink}) ? ({HEIGHT} < 1.0 ? (query.has_rider ? 1.0 : 0.0) : 2.0) : 0.0]"]},
+        "controller.render.mcrpg.rune_drill": {"arrays": {"textures": {"Array.runes": ["Texture.cold", "Texture.woken"]}}, "geometry": "Geometry.default", "materials": [{"*": "Material.default"}], "textures": [f"Array.runes[(query.has_rider && {FUEL} > 0.0 && !{blink} && query.property('mcrpg:drill') > 0.0) ? 1.0 : 0.0]"]},      # the Turn rune is dark while it is switched off
         "controller.render.mcrpg.rune_ballista": {"arrays": {"textures": {"Array.runes": ["Texture.cold", "Texture.lit"]}}, "geometry": "Geometry.default", "materials": [{"*": "Material.default"}], "textures": [f"Array.runes[{FUEL} > 0.0 ? 1.0 : 0.0]"]},
         "controller.render.mcrpg.rune_bell": {"arrays": {"textures": {"Array.runes": ["Texture.cold", "Texture.lit"]}}, "geometry": "Geometry.default", "materials": [{"*": "Material.default"}], "textures": ["Array.runes[query.property('mcrpg:lit')]"]},
         "controller.render.mcrpg.rune_forge": {"arrays": {"textures": {"Array.fire": ["Texture.cold", *(f"Texture.{FLAMES[i]}" for i in (0, 1, 2, 1, 0, 2, 1))]}}, "geometry": "Geometry.default", "materials": [{"*": "Material.default"}], "textures": ["Array.fire[query.property('mcrpg:lit') > 0.0 ? 1.0 + math.mod(math.floor(query.life_time * 7.0), 7.0) : 0.0]"]},

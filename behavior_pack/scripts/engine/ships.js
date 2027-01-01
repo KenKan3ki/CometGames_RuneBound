@@ -6,7 +6,7 @@
 //                   Without any the ship floats down, with everybody in it
 //   the lift        goes straight up and down with the stick or W and S (moveLift), and stays where it was left
 //   the roadster    drives like a horse: the stick or WASD, seen from where its driver looks; hops up a block in its way (drive, hopUp)
-//   the drill       the same, slower, and digs a tunnel 3 by 3 ahead of it (drive, dig)
+//   the drill       the same, slower, and while it is switched on it digs a tunnel 3 by 3 ahead of it (drive, dig)
 //   the slot        and the airship's chest. The game opens them, as a horse's; here is the chest's lid, and packing up, which takes the same press
 import { system, world } from "@minecraft/server";
 import { slow, soft } from "./beasts.js";
@@ -15,7 +15,7 @@ import * as FX from "./fx.js";
 import { goOut, wake } from "./fx_rune.js";
 import { burnSlot, fuelIn, fuelOf, give, takeCrystal, tendSlot } from "./fuel.js";
 import { UNBREAKABLE } from "./api.js";
-import { BALLISTA, CAR, DRILL, LIFT, RAFT, SHIPS, seatsOf, shipOf } from "./helm.js";
+import { ATTACKS, BALLISTA, CAR, DRILL, LIFT, RAFT, SHIPS, armed, seatsOf, shipOf } from "./helm.js";
 import { notify } from "./notify.js";
 import { isPlayer } from "./player.js";
 import { refuse } from "./refuse.js";
@@ -30,6 +30,7 @@ const LAST = 10;     // sips left when the light starts to flicker: the last min
 const ENOUGH = 10;   // a dry one wakes with this much fuel, not with the first drop that comes back: it would hop
 const HEIGHT = "mcrpg:height", NEAR = 4;   // 0 on the ground, 1 less than NEAR blocks above it, 2 higher
 const SLOT = 0, boxOf = (ship) => ship.getComponent("minecraft:inventory").container;   // its first place is the crystal's (minecraft:equippable), the rest is the airship's chest
+const ON = "mcrpg:drill";   // 1 while the drill is switched on
 const BACK = "mcrpg:back";   // 1 while the roadster or the drill backs up: its wheels turn the other way
 const FUEL = "mcrpg:fuel", LID = "mcrpg:chest";   // 0 dry, 1 the last minute, 2 enough; 1 while the lid is up
 const VOID = 5;      // blocks above the bottom of the world: nothing sinks further, or the airship's chest would be lost with it
@@ -57,7 +58,7 @@ export function tickShips(player) {
   aboard.set(player.id, ship.typeId);
   if (seatsOf(ship)[0]?.id !== player.id) return;
   if (ship.typeId === BALLISTA) notify(player, "§bIt turns where you look: attack to shoot. §7Each bolt burns a little Refined Amethyst from its slot.");
-  else if (ship.typeId === DRILL) notify(player, "§bMove forward to crawl and dig where you look, back to back up. §7It burns Refined Amethyst from its slot, then from your bag.");
+  else if (ship.typeId === DRILL) notify(player, `§bThe drill is ${ship.getProperty(ON) ? "on" : "off"}: attack to switch it. §7Move forward to crawl where you look, back to back up. It burns Refined Amethyst from its slot, then from your bag.`);
   else if (ship.typeId === CAR) notify(player, "§bMove forward to drive where you look, back to back up. §7It burns Refined Amethyst from its slot, then from your bag.");
   else if (ship.typeId === LIFT) notify(player, "§bMove forward to go up, back to go down. §7It burns Refined Amethyst from its slot, then from your bag.");
   else notify(player, "§bMove forward to fly where you look, back to back up. §7Jump takes you up." + " It burns Refined Amethyst from its slot, then from your bag.");
@@ -198,11 +199,11 @@ export const CRAWL = 0.1, BITE = 10, ROLL = 0.6, HOP = 0.42;   // blocks a tick:
 const bites = new Map();   // drill id -> the ticks of its last bite and of the last one that broke something
 const speeds = new Map();   // drill or car id -> how fast it goes now, below 0 backwards
 const spots = new Map();   // drill or car id -> where it was a tick ago
-// top: blocks a tick forward, back: the same backwards, turn: degrees a tick, gain and brake: how much faster or slower it gets each tick
-const DRIVES = { [DRILL]: { top: CRAWL, back: CRAWL, turn: 3, gain: 0.02, brake: 0.05 }, [CAR]: { top: ROLL, back: ROLL / 2, turn: 6, gain: 0.03, brake: 0.06 } };
+// half: from its middle to its front, top: blocks a tick forward, back: the same backwards, turn: degrees a tick, gain and brake: how much faster or slower it gets each tick
+const DRIVES = { [DRILL]: { half: 0.8, top: CRAWL, back: CRAWL, turn: 3, gain: 0.02, brake: 0.05 }, [CAR]: { half: 1.2, top: ROLL, back: ROLL / 2, turn: 6, gain: 0.03, brake: 0.06 } };
 /** Every tick, or the ground would slow them between two pushes. */
 export function tickDrives() {
-  for (const m of fleet) if (DRIVES[m.typeId]) try { const fwd = drive(m, DRIVES[m.typeId]); if (m.typeId === DRILL) dig(m, fwd); else if (fwd) hopUp(m, fwd); } catch { /* unloaded, or packed up */ }
+  for (const m of fleet) if (DRIVES[m.typeId]) try { const fwd = drive(m, DRIVES[m.typeId]); const on = m.typeId === DRILL && m.getProperty(ON); if (m.typeId === DRILL) dig(m, on ? fwd : undefined); if (fwd && (!on || fwd.now < 0)) hopUp(m, fwd, DRIVES[m.typeId].half); } catch { /* unloaded, or packed up */ }
 }
 /** As on a horse (John, January 1: "if I press w it goes forwards, if I press s it goes backwards"): it goes where the stick points, seen from where the driver looks. To a side or ahead it turns its nose there; back, it backs up.
  *  Let go, nobody on it or no fuel: it runs out and stands. Returns the way it goes and how fast, or nothing. */
@@ -233,12 +234,26 @@ function dig(drill, fwd) {
   const on = ahead && t - (bites.get(drill.id)?.dug ?? -99) <= 25 ? 1 : 0;   // longer than two bites, so the bit doesn't stutter on the way to the next block
   if (drill.getProperty("mcrpg:dig") !== on) drill.setProperty("mcrpg:dig", on);
 }
-/** Where a single block stands in the roadster's way with room above, it hops up onto it, as a horse would. The faster it goes, the earlier: it needs three ticks to get that high. Rays, because grass and flowers don't count. */
-function hopUp(car, fwd) {
+const clicks = new Map();   // player id -> the tick of their last swing on the drill
+/** world.afterEvents.playerSwingStart: its rider's attack switches the drill on and off (John, January 1). Holding the button on a block swings again and again: that counts once. */
+world.afterEvents.playerSwingStart.subscribe(({ player, swingSource }) => {
+  if (!ATTACKS.has(swingSource)) return;
+  const drill = shipOf(player); if (drill?.typeId !== DRILL) return;
+  const last = clicks.get(player.id) ?? -99, t = system.currentTick; clicks.set(player.id, t);
+  if (t - last <= (swingSource === "Mine" ? 10 : 4)) return;
+  const on = drill.getProperty(ON) ? 0 : 1; drill.setProperty(ON, on);
+  FX.sound(drill.dimension, on ? "beacon.activate" : "beacon.deactivate", drill.location, { pitch: 1.8 });
+  notify(player, on ? "§bDrill on." : "§bDrill off.");
+  if (on && drill.getProperty(FUEL) === 0) refuse(player);
+});
+/** At the ballista and on the drill an attack is a button: it breaks no block. */
+world.beforeEvents.playerBreakBlock.subscribe((ev) => { if (armed(ev.player)) ev.cancel = true; });
+/** Where a single block stands in the roadster's way, or the drill's while it is off or backs up, with room above, it hops up onto it, as a horse would. The faster it goes, the earlier: it needs three ticks to get that high. Rays, because grass and flowers don't count. */
+function hopUp(car, fwd, half) {
   if (!car.isOnGround) return;
-  const { x, y, z } = car.location, far = Math.max(1.5, 1.2 + Math.abs(fwd.now) * 6);
+  const { x, y, z } = car.location, far = half + Math.max(0.3, Math.abs(fwd.now) * 6);
   const clear = (up, reach, s) => { const hit = car.dimension.getBlockFromRay({ x: x - fwd.z * s, y: y + up, z: z + fwd.x * s }, { x: fwd.x, y: 0, z: fwd.z }, { includePassableBlocks: false, includeLiquidBlocks: false, maxDistance: reach }); if (!hit) return reach; const b = hit.block.location, f = hit.faceLocation; return Math.hypot(b.x + f.x - x + fwd.z * s, b.z + f.z - z - fwd.x * s); };
-  const WIDE = [-1, 0, 1], near = Math.min(...WIDE.map((s) => clear(0.3, far, s)));
+  const WIDE = [0.2 - half, 0, half - 0.2], near = Math.min(...WIDE.map((s) => clear(0.3, far, s)));
   if (near >= far || WIDE.some((s) => clear(1.3, near + 0.7, s) < near + 0.7 || clear(2.1, near + 0.7, s) < near + 0.7)) return;
   car.applyImpulse({ x: 0, y: HOP - car.getVelocity().y, z: 0 });
 }

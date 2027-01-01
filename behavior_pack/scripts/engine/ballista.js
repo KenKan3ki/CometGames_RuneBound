@@ -6,7 +6,7 @@
 import { system, world } from "@minecraft/server";
 import { burnSlot, fuelIn, tendSlot } from "./fuel.js";
 import * as FX from "./fx.js";
-import { seatsOf, shipOf } from "./helm.js";
+import { ATTACKS, seatsOf, shipOf } from "./helm.js";
 import { hostile } from "./levels.js";
 import { isPlayer } from "./player.js";
 import { loaded } from "./ships.js";
@@ -16,9 +16,8 @@ const FUEL = "mcrpg:fuel", LOADING = "mcrpg:height";   // the ships' two propert
 const shots = new Map();   // ballista id -> the tick of its last shot
 const boxOf = (b) => b.getComponent("minecraft:inventory").container;
 const swings = new Map();   // player id -> the tick they last attacked from the seat
-/** In the seat an attack is a shot: it breaks no block. */
-world.afterEvents.playerSwingStart.subscribe(({ player, swingSource }) => { if ((swingSource === "Attack" || swingSource === "Mine" || swingSource === "None") && shipOf(player)?.typeId === BALLISTA) swings.set(player.id, system.currentTick); });
-world.beforeEvents.playerBreakBlock.subscribe((ev) => { if (shipOf(ev.player)?.typeId === BALLISTA) ev.cancel = true; });
+/** In the seat an attack is a shot. */
+world.afterEvents.playerSwingStart.subscribe(({ player, swingSource }) => { if (ATTACKS.has(swingSource) && shipOf(player)?.typeId === BALLISTA) swings.set(player.id, system.currentTick); });
 const attacked = (p) => system.currentTick - (swings.get(p.id) ?? -99) <= 10;   // half a second early still counts
 const norm = (v) => { const d = Math.hypot(v.x, v.y, v.z) || 1; return { x: v.x / d, y: v.y / d, z: v.z / d }; };
 const yawTo = (v) => Math.atan2(-v.x, v.z) * 180 / Math.PI;
