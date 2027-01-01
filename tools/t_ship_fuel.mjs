@@ -104,11 +104,13 @@ for (const yaw of [0, 130]) { const p = beside(yaw, [2.5, 0, -1], [0, 1.1, -1.1]
   pitch = 60; await ride(40); pitch = 0; const y0 = ship.location.y; await ride(4); const y1 = ship.location.y; ok(Math.abs(y1 - y0) < 0.9, `it stops within a block (${Math.abs(y1 - y0).toFixed(2)})`); await ride(100); ok(Math.abs(ship.location.y - y1) < 0.2, "looking ahead it stops and stays");
   ship.aboard = []; await ride(600); ok(Math.abs(ship.location.y - y1) < 0.2, "nobody on it: it stays where it was left, for a tower");
   p.isSneaking = true; p.look = { x: 0, y: -1, z: 0 }; p.location = { x: 0.3, y: ship.location.y + 0.63, z: 0.3 }; ok(!(await press(p)) && ship.isValid, "in the air it's never packed up from under your feet");
-  p.isSneaking = false; ship.aboard = [p]; pitch = 60; await ride(200); ok(ship.location.y === FLOOR, "looking down it comes back to the ground");
+  p.isSneaking = false; ship.aboard = [p]; pitch = 60; await ride(200); ok(ship.location.y === FLOOR, `looking down it comes back to the ground (${ship.location.y})`);
   scene(LIFT, 80, []); crew[0].getRotation = () => ({ x: -60, y: 0 }); ship.clearVelocity = () => { ship.v = 0; }; await ride(300); ok(dry() && ship.location.y < 80 - 3, "out of fuel it won't climb, and sinks with you on it");
   scene(LIFT, FLOOR, [[FULL, 1]]); const q = crew[0], ray = w.dim.getBlockFromRay.bind(w.dim), roof = 75; q.getRotation = () => ({ x: -60, y: 0 }); ship.clearVelocity = () => { ship.v = 0; };
   w.dim.getBlockFromRay = (at, d, o) => (d.y > 0 ? (roof >= at.y && roof - at.y <= o.maxDistance ? { block: { location: { x: 0, y: roof, z: 0 } }, face: "Down", faceLocation: { x: 0, y: 0, z: 0 } } : undefined) : ray(at, d, o));
-  await ride(200); const head = q.getHeadLocation().y; ok(head < roof - 0.2 && head > roof - 1.5, `under a roof it stops before your head goes in (${(roof - head).toFixed(2)} blocks left)`); }
+  await ride(200); const top = ship.location.y + 2.8; ok(top <= roof + 0.01 && top > roof - 0.5, `under a roof it stops before its frame goes in (${(roof - top).toFixed(2)} blocks left)`);
+  const at = ship.location.y, r = addPlayer("friend"); r.dp["mcrpg:started"] = true; r.getRotation = () => ({ x: look, y: 0 }); let look = 70; ship.aboard = [r]; await ride(40); ok(Math.abs(ship.location.y - at) < 0.1, "the pilot gets off: it waits until the next one looks level");
+  look = 0; await ride(4); look = 30; const from = ship.location.y; await ride(20); const slow = from - ship.location.y; ok(slow > 0.5 && slow < 3, `a small look moves it slowly (${slow.toFixed(1)} blocks a second)`); }
 // ---- the rail cart: rails along x; it goes the way its rider looks, turns round when they look back, stops when they look down
 { scene(CART, FLOOR, [[FULL, 1]]); const [p] = crew; let look = { x: 1, y: 0, z: 0 }, pitch = 0, vx = 0; ship.isOnGround = true;
   p.getViewDirection = () => look; p.getRotation = () => ({ x: pitch, y: 0 }); ship.getVelocity = () => ({ x: vx, y: 0, z: 0 }); ship.applyImpulse = (i) => { vx += i.x; };

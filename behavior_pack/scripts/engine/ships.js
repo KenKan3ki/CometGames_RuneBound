@@ -156,13 +156,14 @@ export function tickFleet() {
 }
 
 // ---- the lift
-export const RISE = 0.4, SINK = 0.05, LOOK = 25;   // blocks a tick: 8 a second up or down, 1 a second when it's out of fuel; degrees up or down you look before it moves
-/** How far it may climb in a tick before a rider's head touches the ceiling: at 8 blocks a second it would push them into the rock. */
+export const RISE = 0.4, SINK = 0.05, LOOK = 25, TALL = 2.8;   // blocks a tick: 8 a second up or down at most, from 50 degrees on, 1 a second when it's out of fuel; degrees up or down you look before it moves; how high its frame is
+const steers = new Map();   // lift id → who steers it, and whether they looked level since they took over
+/** How far it may climb in a tick before its frame or anybody on the deck touches a ceiling: at 8 blocks a second it would push them into the rock. */
 function roomAbove(lift) {
-  let room = Infinity;
-  for (const who of seatsOf(lift)) {
-    const at = who.getHeadLocation(), hit = lift.dimension.getBlockFromRay(at, { x: 0, y: 1, z: 0 }, { includePassableBlocks: false, maxDistance: 3 });
-    if (hit) room = Math.min(room, hit.block.location.y - at.y - 0.4);
+  const { x, y, z } = lift.location; let room = lift.dimension.heightRange.max - 4 - y;
+  for (const dx of [-0.8, 0, 0.8]) for (const dz of [-0.8, 0, 0.8]) {
+    const hit = lift.dimension.getBlockFromRay({ x: x + dx, y: y + 1, z: z + dz }, { x: 0, y: 1, z: 0 }, { includePassableBlocks: false, maxDistance: 4 });
+    if (hit) room = Math.min(room, hit.block.location.y - y - TALL);
   }
   return Math.max(0, room / 2);
 }
@@ -173,11 +174,17 @@ function moveLift(lift, gap) {
   if (Math.abs(by) > 0.5) lift.setRotation({ x: 0, y: yaw + Math.max(-8, Math.min(8, by)) });
   const pilot = seatsOf(lift).filter(isPlayer)[0], low = lift.isOnGround || gap <= 0.05;
   let go = 0;
-  if (pilot && lift.getProperty(FUEL) !== 0) { const pitch = pilot.getRotation().x; go = pitch < -LOOK ? RISE : pitch > LOOK ? -RISE : 0; }
-  else if (pilot) go = -SINK;
-  if (go < 0) go = low ? 0 : -Math.min(-go, gap);
-  else if (go) go = Math.min(go, roomAbove(lift));
   lift.clearVelocity();
+  if (!pilot) steers.delete(lift.id);
+  else if (steers.get(lift.id)?.id !== pilot.id) steers.set(lift.id, { id: pilot.id, level: low || !steers.has(lift.id) });   // taken over from a pilot who got off in the air: not before they've looked level once, or a friend who looks down takes it away
+  if (pilot && lift.getProperty(FUEL) !== 0) {
+    const pitch = pilot.getRotation().x, far = Math.abs(pitch) - LOOK, mine = steers.get(lift.id);
+    if (far <= 0) mine.level = true;
+    else if (mine.level) go = -Math.sign(pitch) * RISE * Math.min(1, 0.12 + 0.88 * far / 25);   // the further you look, the faster: slow enough near level to stop at a ledge
+  }
+  else if (pilot) go = -SINK;
+  if (go < 0) go = low ? 0 : -Math.min(-go, gap > 0.2 ? gap / 2 : gap);
+  else if (go) go = Math.min(go, roomAbove(lift));
   if (go) { holds.delete(lift.id); lift.applyImpulse({ x: 0, y: go, z: 0 }); return; }
   if (low) return;
   if (!holds.has(lift.id)) holds.set(lift.id, { y: lift.location.y, at: system.currentTick });
