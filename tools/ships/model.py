@@ -1,15 +1,13 @@
-"""The Rune Plane, the Rune Airship, the Rune Sling and the Rune Raft: shapes and paint. build.py writes the files.
+"""The Rune Plane, the Rune Airship, the Rune Sling and the Rune Raft: their shapes. paint.py paints them, build.py writes the files.
 The look follows John's RunePunk style guide: a dark wood body somebody made by hand, an amethyst crystal as the source, and carved runes that say what it does.
 No engine, propeller, balloon or lamps; brass only at the joints; violet glow only on the runes and the crystal.
 x is left/right, the front is -z, 16 = one block, y = 0 is the ground."""
 import math, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "props"))
-from kit import GLOW, LIGHT, Model, Prop, noise, pick, rgb
+from kit import Model, Prop
 import legs
 
-R = {"wood": ["#1f150b", "#341f14", "#45291c", "#5c3a22", "#74502f"], "iron": ["#17191f", "#2a2d36", "#3d4049", "#55575f", "#7f828b"], "brass": ["#5a3410", "#966822", "#d4a23e", "#ffe282"], "stone": ["#383b3d", "#4a4d4e", "#5c5f5f", "#707370", "#858881"],
-     "cloth": ["#96703f", "#c39a5e", "#dbb87c", "#ecd3a0", "#f8e8c4"], "leather": ["#2e1a12", "#4a2a1c", "#663a25", "#7f4d31"], "rope": ["#4b3520", "#6c4e2e", "#8f6b40", "#b38c58"], "crystal": ["#4b2a86", "#6b3bb0", "#8a4fd0", "#b17df0", "#d7b2ff", "#f7ecff"]}
 # the two signs, as they are drawn in the guide. a, b, c: dimmer at the ends of a line, brightest in one spot
 SIGNS = {"lift": "...b... ..b.b.. .b...b. a.....a ...a... ...c... .accca.".split(), "push": "a..a... b...b.. b....b. b.....c b....b. b...b.. a..a...".split()}
 INKS = {"a": "#b17df0", "b": "#d7b2ff", "c": "#f7ecff"}
@@ -58,53 +56,6 @@ def place(c, f, x, y):
     (ox, oy, oz), (w, h, d) = c["o"], c["s"]
     return {"north": (ox + x + .5, oy + h - y - .5, oz), "south": (ox + w - x - .5, oy + h - y - .5, oz + d), "east": (ox, oy + h - y - .5, oz + d - x - .5), "west": (ox + w, oy + h - y - .5, oz + x + .5),
             "up": (ox + x + .5, oy + h, oz + d - y - .5), "down": (ox + x + .5, oy, oz + d - y - .5)}[f]
-
-def edge(f, x, y, w, h): return (.10 * (x == 0 or y == 0) - .12 * (x == w - 1 or y == h - 1)) if w > 2 and h > 2 else 0
-
-def shader(m, glow):
-    def paint(mat, key, f, x, y, w, h):
-        c = m.cubes[key]; X, Y, Z = place(c, f, x, y); L = LIGHT[f]
-        if mat == "chest":                                              # wood, and open at the top
-            if f == "up" and 0 < x < w - 1 and 0 < y < h - 1: return pick(R["wood"], .02 + .16 * (y == 1))
-            mat = "wood"
-        if mat == "wood":                                               # planks run along the longest side of the box
-            long = max(range(3), key=lambda i: c["s"][i]); P = (X, Y, Z); flat = {"up": (0, 2), "down": (0, 2), "north": (0, 1), "south": (0, 1), "east": (2, 1), "west": (2, 1)}[f]
-            across = P[flat[0] if long == flat[1] else flat[1]]; along = P[long]; row = math.floor(across / 4)
-            t = .44 + .28 * noise(along / 5, row * 3.1, 1.3, f"wood{row}") + .16 * noise(along, across, 2.2, "wood") + L + edge(f, x, y, w, h)
-            if min(w, h) > 4 and (math.floor(across) % 4 == 0 or math.floor(along + row * 11) % 26 == 0): t -= .24
-            return pick(R["wood"], t)
-        if mat == "crystal":
-            t = .30 + .20 * (((x * 2 + y) // 3) % 3) + .20 * noise(x, y, 3, key) + L * .6 + (.18 if x == 0 or y == 0 else 0)
-            return pick(R["crystal"][2:] if glow else R["crystal"], t if glow else t - .25) + ((GLOW,) if glow else ())
-        if ":" in mat:                                                  # a carved stone, an odd number of pixels wide and high where it shows, so the 7 pixel sign sits in the middle. "lift:down" has its sign on that face, "push2:south" twice as big
-            name, face = mat.split(":"); size = 2 if name[-1] == "2" else 1; sign = SIGNS[name[:4]]
-            if f == face or face == "out" and f in ("east", "west"):
-                a, b, W, H = (x, h - 1 - y, w, h) if f == "up" and name[:4] == "lift" else (y, x, h, w) if f == "up" else (x, h - 1 - y, w, h) if f == "down" else (x, y, w, h)              # up: the sign points to the front
-                at = lambda a, b: (lambda q, r: sign[r][q] if 0 <= q < 7 and 0 <= r < 7 else ".")((a - (W - 7 * size) // 2) // size, (b - (H - 7 * size) // 2) // size)
-                assert (W - 7 * size) % 2 == (H - 7 * size) % 2 == 0, (key, W, H); ink, lit = at(a, b), glow == LIT or glow == WOKEN and name[:4] == "push"
-                if ink != ".": return rgb(INKS[ink]) + (GLOW,) if lit else rgb("#26282b")
-                if at(a, b + 1) != ".": return pick(R["stone"], .05)      # carved, not painted: dark above the groove, light under it
-                if at(a, b - 1) != ".": return pick(R["stone"], 1)
-            return pick(R["stone"], .40 + .28 * noise(X / 2.2, Y + Z, 1.7, "stone") + L + edge(f, x, y, w, h))
-        t = .42 + .26 * noise(x, y, 3, key) + L + edge(f, x, y, w, h) * (1.6 if mat in ("iron", "brass") else 1)
-        return pick(R[mat], t)
-    return paint
-
-def cloth(mat, key, x, y, w, h):
-    """Parchment on dark wood ribs: "wing" is a dragonfly's, along x from the body out; "sail" stands up from the rail, in two pieces."""
-    if mat[:4] == "wing" or mat[:4] == "tail":
-        s, c = (x if mat[-1] == "l" else w - 1 - x), h - 1 - y; u = (s + .5) / w; front = 0 if u < .9 else (u - .9) * 22; back = h * (.40 + .60 * math.sin(math.pi * (.10 + .74 * u))) - (max(0, u - .9) * 25)
-        if not front <= c < back: return None
-        vein = math.floor(h * .36)
-        if c >= back - 1 or c < front + 1 or c == vein or (s % 7 == 3 if c < vein else s % 5 == 2): return pick(R["wood"], .85 - .3 * u)
-        if mat[:4] == "wing" and .76 < u < .86 and c < vein: return pick(R["cloth"], 0)                                        # the dark cell every dragonfly has near the tip
-        return pick(R["cloth"], .72 + .2 * noise(s, c, 4, key) - .25 * c / h)
-    s, c = h - 1 - y + (h if key.startswith("top") else 0), x; u = (s + .5) / (2 * h); q = s / 10 - math.floor(s / 10)
-    lead = 8.4 * max(0, u - .5) + max(0, u - .92) * 90; back = w * (.74 + .26 * math.sin(math.pi * min(1, .12 + .80 * u)) - .34 * max(0, u - .55) ** 1.2) - max(0, u - .92) * 90 - 3 * math.sin(math.pi * q)
-    if not lead <= c < back: return None
-    if s % 10 == 0 or s == 2 * h - 1 or c >= back - 1 or c < lead + 1: return pick(R["wood"], .8)
-    if 21 < s < 28 and 24 < c < 31: return pick(R["cloth"], .40 + .1 * noise(s, c, 3, "patch"))
-    return pick(R["cloth"], .70 + .22 * noise(s / 2, c, 5, "sail") + .10 * math.sin(math.pi * q) - .22 * c / w)
 
 def plane():
     b = [("root", None, (0, 0, 0), None), ("body", "root", (0, 16, 8), None), ("stick", "body", (0, 16, -1), None), ("tail1", "body", (0, 17, 24), None), ("tail2", "tail1", (0, 17, 36), None), ("tail3", "tail2", (0, 17.5, 48), None)]

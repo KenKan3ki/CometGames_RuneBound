@@ -61,9 +61,9 @@ def looks(machine):
                     at = lambda a, b: (lambda q, r: sign[r][q] if 0 <= q < 7 and 0 <= r < 7 else ".")((a - (W - 7 * size) // 2) // size, (b - (H - 7 * size) // 2) // size); ink, on = at(a, b), glow == LIT or glow == WOKEN and name[:4] == "push"
                     assert (W - 7 * size) % 2 == (H - 7 * size) % 2 == 0, (key, W, H)
                     if ink != ".": return rgb(INKS[ink]) + (GLOW,) if on else rgb("#26282b")
+                    if min(w, h) < 7 * size + 4 and edge == 0: return pick(R["iron"], .75 if tl else .25)                # no room for a sunk field: an iron frame
                     if at(a, b + 1) != ".": return pick(R["stone"], .08)
                     if at(a, b - 1) != ".": return pick(R["stone"], 1)
-                    if min(w, h) < 7 * size + 4 and edge == 0: return pick(R["iron"], .75 if tl else .25)                # no room for a sunk field: an iron frame
                     if edge == 1 and min(w, h) >= 7 * size + 4: return pick(R["stone"], .18 if x == 1 or y == 1 else .78)
                     calm = .35                                         # quiet round the sign, so it reads
                 mat = "stone"
@@ -75,9 +75,9 @@ def looks(machine):
                 s = tuple(m.cubes[key]["s"]); lo, hi = WRAPS.get((machine, s), (0, 0)); al = math.floor(place(m.cubes[key], f, x, y)[1] - m.cubes[key]["o"][1])
                 if lo <= al < hi and f not in ("up", "down"): return rope(al - lo, x, w, lit)
                 if s == (3, 7, 7) and f in ("east", "west"):          # a wheel: cut corners, a rim, four spokes
-                    far = abs(x - 3) + abs(y - 3); return pick(R["iron"], .02 if far == 6 else .25 if far == 5 else .62 + .25 * tl - .12 * br if edge == 0 else .62 if x == 3 or y == 3 else .22)
+                    far = abs(x - 3) + abs(y - 3); return pick(R["iron"], .25 if far > 4 else (.62 if x + y < 6 else .42) if abs(x - 3) == abs(y - 3) == 2 else .62 + .25 * tl - .12 * br if edge == 0 else .62 if x == 3 or y == 3 else .22)
                 if s == (32, 4, 32) and f == "up" and edge == 0: return pick(R["iron"], .40)
-                if f == "down" and min(w, h) > 20: lit *= .2
+                if f == "down" and (min(w, h) > 20 or s == (6, 8, 8)): lit *= .2
                 if min(w, h) > 20:      # a big one is four plates
                     u, v = x % (w / 2), y % (h / 2); near = min(u, w / 2 - 1 - u), min(v, h / 2 - 1 - v); corner = all(.5 <= k < 1.6 for k in near); tl, br = min(u, v) < 1, max(u - w / 2, v - h / 2) >= -1
                 if min(w, h) >= 7 and corner or f != "up" and wide in (3, 4) and n > 11 and c == 1 and a % 8 == 3 or w == h == 5 and x == y == 2: return pick(R["iron"], 1)

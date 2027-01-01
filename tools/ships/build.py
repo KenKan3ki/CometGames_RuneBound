@@ -1,10 +1,11 @@
 """python3 tools/ships/build.py: writes every file of the Rune Plane, the Rune Airship, the Rune Sling and the Rune Raft into the two packs. Safe to run again.
-Shapes and paint: model.py. The soft landing the sinking and the two hints: behavior_pack/scripts/engine/ships.js. How they fly: docs/notes/rune-ships.md. What the sling does: behavior_pack/scripts/engine/sling.js."""
+Shapes: model.py, paint: paint.py. The soft landing the sinking and the two hints: behavior_pack/scripts/engine/ships.js. How they fly: docs/notes/rune-ships.md. What the sling does: behavior_pack/scripts/engine/sling.js."""
 import json
 from pathlib import Path
 from PIL import Image
 import legs
-from model import COLD, CUSHIONS, LIFT_SEATS, LIT, R, SHIPS, WOKEN, cloth, rgb, shader
+from model import COLD, CUSHIONS, LIFT_SEATS, LIT, SHIPS, WOKEN
+from paint import DYES, R, looks, rgb
 
 ROOT = Path(__file__).resolve().parents[2]; BP, RP = ROOT / "behavior_pack", ROOT / "resource_pack"
 def dump(p, o): p.parent.mkdir(parents=True, exist_ok=True); p.write_text(json.dumps(o, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -186,31 +187,31 @@ def client(name):
         "render_controllers": ["controller.render.mcrpg." + ("rune_raft" if name in ("rune_raft", "rune_lift") else "rune_ship")]}}}
 GLOWS = {"cold": COLD, "woken": WOKEN, "lit": LIT}
 
-ICONS = {   # one letter a pixel: ramp and step
+ICONS = {   # one letter a pixel: ramp and step. d and D are the dye of the machine
     "rune_plane": """
 .......ww.......
 ......iwWi......
 ......iwWi......
 .......bB.......
-cCcc..SvsS..ccCc
-CcccccbVsbcccccC
+dDcc..SvsS..ccDd
+DddcccbVsbcccddD
 .OcCcccsscccCcO.
 ...OOcbSSbcOO...
-.OcccccwWcccccO.
-OcCcOO.wW.OOcCcO
+.OddcccwWcccddO.
+OdDcOO.wW.OOcDdO
 OOOO..wvVw..OOOO
 .......vV.......
-.......wW.......
+.......dD.......
 .......bB.......
 ......cwWc......
 .....cC..Cc.....""",
     "rune_airship": """
 OcC..........CcO
-OcccC......CcccO
+OddDC......CDddO
 .OcccC....CcccO.
-.OccccC..CccccO.
+.OdddDC..CDdddO.
 ..OcccC..CcccO..
-..OOcccVvcccOO..
+..OOdddVvdddOO..
 ...OccvVvvccO...
 W...OcvVvvcO...W
 bWW.iivVvvii.WWb
@@ -223,12 +224,12 @@ bWW.iivVvvii.WWb
 ................""",
     "rune_sling": """
 ................
-............cC..
-...........cCO..
-..........WcO...
+............dD..
+...........dDDO.
+..........WdDO..
 .sSs.....wW.....
-sSvSs...wW......
-SvsvS..wW.......
+sSvSs...dD......
+SvsvS..dD.......
 sSSSswwW........
 .sssWWBB........
 ...wWwBB........
@@ -244,28 +245,28 @@ sSSSswwW........
 ......vVv.......
 ......vVv.......
 ......iii.......
-....WWWWWWWW....
-...WWwwwwwwWW...
+....WddWWddW....
+...WWDDwwDDWW...
 ..WWwwSSSSwwWW..
 .WWwwSSvvSSwwWW.
-WWwwSSvSSvSSwwWW
-WwwwSvSVVSvSwwwW
+WddwSSvSSvSSwddW
+WDDwSvSVVSvSwDDW
 OOOOOOOOOOOOOOOO
-bwwbwwwbbwwwbwwb
-bOObOOObbOOObOOb
+bwwbdwwbbwwdbwwb
+bOObDOObbOODbOOb
 ..SSSS....SSSS..
 ...vv......vv...""",
     "rune_rail_cart": """
 ................
 ................
 ................
-.......v........
-......vVv.......
-......vVv.......
-.bbbbbiiibbbbbb.
+...v............
+..vVv......dd...
+..vVv......dD...
+.bbbbbbbbbbbbbb.
 .iWWWWWWWWWWWWi.
-.iwwwwwwwwwSSSi.
-.iwwwwwwwwwSvSi.
+.dwwwwwwwwwSSSd.
+.DwwwwwwwwwSvSD.
 .iwwwwwwwwwSSSi.
 .iOOOOOOOOOOOOi.
 ..iii......iii..
@@ -274,12 +275,12 @@ bOObOOObbOOObOOb
 iiiiiiiiiiiiiiii""",
     "rune_lift": """
 ..bOOOOOOOOOOb..
-..wW........wW..
-..iW.....v..iW..
-..wW....vVv.wW..
-..wW....vVv.wW..
-..iW....iii.iW..
-..wW........wW..
+..wW....d...wW..
+..iW..v.D...iW..
+..wW.vVvd...wW..
+..dD.vVvD...dD..
+..Dd.iiid...Dd..
+..iW........iW..
 iiiiiiiiiiiiiiii
 WwwwwSSSSSSwwwwW
 wwwwSSvvvvSSwwww
@@ -290,20 +291,20 @@ iiiiiiiiiiiiiiii
 ....SSSSSSSS....
 ................""",
 }
-INK = {"O": ("wood", 1), "w": ("wood", 3), "W": ("wood", 4), "i": ("iron", 3), "s": ("stone", 3), "S": ("stone", 1), "b": ("brass", 2), "B": ("brass", 1), "c": ("cloth", 3), "C": ("cloth", 1), "v": ("crystal", 3), "V": ("crystal", 4)}
-def icon(rows):
+INK = {"O": ("beam", 1), "w": ("beam", 3), "W": ("beam", 4), "i": ("iron", 3), "s": ("stone", 3), "S": ("stone", 1), "d": ("dye", 3), "D": ("dye", 2), "b": ("brass", 3), "B": ("brass", 1), "c": ("cloth", 3), "C": ("cloth", 1), "v": ("crystal", 3), "V": ("crystal", 4)}
+def icon(rows, ramps):
     im = Image.new("RGBA", (16, 16), (0, 0, 0, 0)); rows = rows.split(); assert len(rows) == 16 and all(len(r) == 16 for r in rows), [len(r) for r in rows]
     for y, r in enumerate(rows):
         for x, c in enumerate(r):
-            if c != ".": im.putpixel((x, y), rgb(R[INK[c][0]][INK[c][1]]) + (255,))
+            if c != ".": im.putpixel((x, y), rgb(ramps[INK[c][0]][INK[c][1]]) + (255,))
     return im
 
 GROUP, LINES = "mcrpg:itemGroup.name.rune_machines", {"mcrpg:itemGroup.name.rune_machines": "Rune Machines", "action.interact.mcrpg_board": "Board", "action.interact.mcrpg_pack_up": "Pack up"}
 def main():
     for name, k in KIND.items():
-        sling = name == "rune_sling"; m = SHIPS[name](); m.pack(); dump(RP / f"models/entity/{name}.geo.json", m.geometry())
+        sling = name == "rune_sling"; m = SHIPS[name](); shader, cloth = looks(name); m.pack(); dump(RP / f"models/entity/{name}.geo.json", m.geometry())
         for t, glow in list(GLOWS.items())[:2 if sling else 3]: m.paint(shader(m, glow), cloth).save(RP / f"textures/entity/{name}_{t}.png")
-        icon(ICONS[name]).save(RP / f"textures/items/mcrpg_{name}.png"); dump(RP / f"entity/{name}.entity.json", (sling_client if sling else client)(name))
+        icon(ICONS[name], {**R, "dye": DYES[name]}).save(RP / f"textures/items/mcrpg_{name}.png"); dump(RP / f"entity/{name}.entity.json", (sling_client if sling else client)(name))
         dump(RP / f"animations/{name}.animation.json", {"format_version": "1.8.0", "animations": {f"animation.mcrpg.{name}.fly": {"loop": True, "bones": MOVES[name]},
             **({f"animation.mcrpg.{name}.{c}": make() for c, make in LEGS.items()} if name == "rune_plane" else {})}})
         dump(BP / f"entities/{name}.json", {"rune_sling": sling_entity, "rune_raft": raft_entity, "rune_lift": lift_entity, "rune_rail_cart": cart_entity}.get(name, entity)(name, k)); dump(BP / f"loot_tables/entities/{name}.json", {"pools": [{"rolls": 1, "entries": [{"type": "item", "name": f"mcrpg:{name}", "weight": 1}]}]})
