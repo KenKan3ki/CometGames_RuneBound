@@ -24,6 +24,7 @@ This is 0.76.0: every class bar grows with level (twice as big at 50, three time
 
 | Work in progress | Where | State |
 | --- | --- | --- |
+| **The zip of 0.76.0** | Everything is in main | Not sent yet: John first sees the picture of the Fighter's 8 and 9 gems on the card. If he wants them another way: `gap` in `tools/hud/hud_card.py` |
 | **The class fixes** | Not started | He took taunt first, and it works on his PS5. He hasn't picked any of the other seven, so build none (`BACKLOG.md`, Next) |
 | **The rest of RunePunk** | Not started | Settled with John, see `docs/plans/runepunk.md`: ten meal names, new looks for the Washi, Atlas and Castle armor (he sees pictures first), the 12 paper tools out. Ask him before you take one |
 
@@ -38,7 +39,7 @@ Also good to know:
 
 - **Seen on John's PS5 on December 31** (test pack 1.1.6): taunt works, and both ships fly smoothly. The plane is faster since. He couldn't get onto a tower with the Grapple, so 0.72.0 has a launch: that one still has to be tried, and so do the Rune Raft's changes (0.74.1; "the raft works", he said of 0.73.1), the Rune Sling's longer throw (0.72.3; in 0.72.2 it threw him about 20 blocks) and everything new on the ships (0.74.0).
 - **Most things since 0.27.0 were never confirmed in Minecraft.** What John did see: `docs/ps5-test-dec30.md`. What he still has to try: "Built, to try in game" in `BACKLOG.md`.
-- Other branches: `audit2-fixes`, `mine-and-log-fixes`, `smooth-wings` and `claude/brave-ritchie-xjceew` are fully in main. `ship-extras` and `claude/exciting-johnson-he9pln` (0.74.1) are fully in main too. So are `necro-bosses` and `tougher-bosses` (0.75.0). `flying-review` is an old draft, not to merge. Delete none without John's yes.
+- Other branches: `audit2-fixes`, `mine-and-log-fixes`, `smooth-wings` and `claude/brave-ritchie-xjceew` are fully in main. `ship-extras` and `claude/exciting-johnson-he9pln` (0.74.1) are fully in main too. So are `necro-bosses` and `tougher-bosses` (0.75.0), and `bars-by-level` (0.76.0). `flying-review` is an old draft, not to merge. Delete none without John's yes.
 
 ## John's rules
 
