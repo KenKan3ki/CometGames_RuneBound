@@ -2407,6 +2407,12 @@
     },
     "mcrpg_rune_raft": {
       "textures": "textures/items/mcrpg_rune_raft"
+    },
+    "mcrpg_rune_lift": {
+      "textures": "textures/items/mcrpg_rune_lift"
+    },
+    "mcrpg_rune_rail_cart": {
+      "textures": "textures/items/mcrpg_rune_rail_cart"
     }
   }
 }
