@@ -3,7 +3,7 @@
 // numbers come from classes.js. A page holds about 500 letters and three are the most (tools/t_guide.mjs).
 import { FRENZY_TICKS, MAX_COMBO, RESOURCES as R } from "./classes.js";
 import { MANA_CRYSTAL_BONUS, MANA_PER_LEVEL } from "./config.js";
-import { SOULS_PER_DEATH, SOUL_RANGE } from "./necro.js";
+import { BOSS_REST, BOSS_SOULS, SOULS_PER_DEATH, SOUL_RANGE } from "./necro.js";
 import { MAX_SONGS } from "./songs.js";
 import { BOUND_CAP } from "./summons.js";
 
@@ -65,10 +65,10 @@ const GUIDE = {
     "Easy to miss": "you call a minion with the mana that isn't locked. If that's too little, send one away and wait for the bar to refill.",
   }],
   necromancer: ["Let things die around you, take their souls, and raise the dead to fight for you.", {
-    "Souls": `start empty. Every mob that dies within ${SOUL_RANGE} blocks gives ${SOULS_PER_DEATH}, whoever killed it. You also get 1 every ${1 / R.souls.perSec} seconds.`,
-    "Risen": "the dead you raise fight for 60 seconds. You can have 3, or 4 from level 10. One more, and the oldest crumbles.",
+    "Souls": `start empty. Every mob that dies within ${SOUL_RANGE} blocks gives ${SOULS_PER_DEATH}, whoever killed it. Hitting a boss gives ${BOSS_SOULS} every ${BOSS_REST / 20 === 1 ? "second" : `${BOSS_REST / 20} seconds`}, and your risen's hits count. You also get 1 every ${1 / R.souls.perSec} seconds.`,
+    "Risen": "the dead you raise fight for 60 seconds. You can have 3, or 4 from level 10. One more, and the oldest crumbles. What they kill counts as your kill, and you can raise it too.",
     "Modes": "crouch and tap a risen with something in your hand to switch what they attack. An empty hand sends one back.",
-    "Easy to miss": "Raise Dead only works on a mob that you or your risen killed in the last 10 seconds, within 16 blocks.",
+    "Easy to miss": "Raise Dead brings back a mob that you or your risen killed in the last 10 seconds, within 16 blocks. With no body there, you get a plain skeleton, but only if you have a place left.",
   }],
 };
 /** A class's page: its lines, with the name of each part in purple as on a skill's page. */

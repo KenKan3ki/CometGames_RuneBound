@@ -8,7 +8,7 @@ import { shootArrow } from "./arrows.js";
 import { isPlaying, songsOf, spendAllInspiration, toggleSong } from "./songs.js";
 import { MINIONS, minionsOf, spotNear, summon as summonMinion } from "./summons.js";
 import { isTaunted, taunt as tauntMob } from "./taunt.js";
-import { CURSE_MULT, CURSE_SOULS, RISEN, RISEN_LIFE, crumbleIn, curse as curseMob, cursedBy, deathsNear, formOf, lastKillOf, raise as raiseRisen, risenOf, useDeath } from "./necro.js";
+import { CURSE_MULT, CURSE_SOULS, RISEN, RISEN_LIFE, crumbleIn, curse as curseMob, cursedBy, deathsNear, formOf, lastKillOf, maxRisen, placesTaken, raise as raiseRisen, risenOf, useDeath } from "./necro.js";
 import { addCombo, comboPoints, comboText, gainRes, inFrenzy, resOf, spendCombo } from "./classes.js";
 import { barGain } from "../food/meal_effect.js";
 import { TOOLS } from "./config.js";
@@ -300,6 +300,8 @@ const Ctx = {
   },
   /** Your living risen, oldest first. */
   risen() { return risenOf(this.player); },
+  /** Is there a place left for one more? */
+  risenRoom() { return placesTaken(risenOf(this.player)) < maxRisen(this.player); },
   risenName(type) { return RISEN[type]?.name ?? type; },
   /** Which risen a dead mob comes back as. */
   formOf(typeId) { return formOf(typeId); },

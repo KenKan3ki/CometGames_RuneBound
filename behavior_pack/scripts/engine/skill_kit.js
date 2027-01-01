@@ -1,6 +1,7 @@
 // Small building blocks the skills share since 0.26.0. They're part of ctx (api.js adds them), so a skill calls them as ctx.foe(4).
 import { ItemStack, system } from "@minecraft/server";
 import { fillShare, getRes, inFrenzy, moreFrenzy, onHurtBy, resMax, startFrenzy } from "./classes.js";
+import { isBoss } from "./config.js";
 import { equippedGear } from "./gear.js";
 import { get } from "./registry.js";
 import { pocketOf } from "./pockets.js";
@@ -332,7 +333,7 @@ export const kit = {
   /** The Barbarian's bar is full at once, and Frenzy starts. */
   frenzy() { this.gain(100); startFrenzy(this.player); },
   /** Is this one of the big ones, that can't be held, thrown or finished off? */
-  isBoss(e) { return /wither$|ender_dragon|warden|elder_guardian/.test(e?.typeId ?? ""); },
+  isBoss(e) { return isBoss(e?.typeId); },
   /** The last hit you took, within `ticks`: what set the skill off, or the one before it. { by, damage } or undefined. */
   lastBlow(ticks = 60) {
     if (this.event?.damage != null) return this.event;

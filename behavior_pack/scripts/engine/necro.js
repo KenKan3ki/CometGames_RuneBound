@@ -1,12 +1,12 @@
 // Runebound Necromancer (0.13.0): Souls and the risen dead.
 // Souls (classes.js RESOURCES.souls, max 20, start empty, a slow trickle): every mob that dies within SOUL_RANGE of a
 // Necromancer gives them 2; a kill by their own undead farther away gives 1; a mob that dies while they cursed it
-// gives 3 more. Gaining souls in a fight is the Necromancer's class job (XP).
+// gives 3 more; a hit on a boss 1, at most one a second. Gaining souls in a fight is the Necromancer's class job (XP).
 // Risen (mcrpg:risen_..., 13 kinds, made by tools/make_risen.py): undead helpers raised from mobs the Necromancer killed;
-// formOf() below says which mob comes back as what. They fight on their own for RISEN_LIFE seconds (the entity's own timer), MAX_RISEN at a time
+// formOf() below says which mob comes back as what. What they kill is their Necromancer's kill (creditOf). They fight on their own for RISEN_LIFE seconds (the entity's own timer), MAX_RISEN at a time
 // (the oldest crumbles first). Kept as a list on the player like the Summoner's minions, and sent away on a class swap.
 // Everything here runs on events (a death, a hit, a cast) and on the once-a-second loop in events/loops.js.
-import { isHelper } from "./config.js";
+import { isBoss, isHelper } from "./config.js";
 import { bonusOf } from "./armor_sets.js";   // the Gravecaller set: 3 souls per death nearby
 import { system, world } from "@minecraft/server";
 import { classOf, gainRes, levelOf } from "./classes.js";
@@ -153,7 +153,7 @@ export function crumbleAll(player) { for (const m of risenOf(player)) crumble(m)
 // ---- deaths: who killed what, where ----
 const deaths = [];   // { id, typeId, dim, loc, tick, killer (player id), used }
 /** The player who should get credit for this kill: the player, or the owner of the risen that struck it. */
-function creditOf(source) {
+export function creditOf(source) {
   const d = source?.damagingEntity;
   if (isPlayer(d)) return d;
   if (isRisen(d)) return ownerOfRisen(d);
@@ -163,6 +163,15 @@ function creditOf(source) {
 export const SOULS_PER_DEATH = 2;
 /** ...and for one that dies cursed. A Curse as a sub gives half (api.js). */
 export const CURSE_SOULS = 3;
+/** In a boss fight nothing dies around you (John, Dec 31: "do 2 and 3"): hits on the boss, yours or your risen's, give this many, at most once every BOSS_REST ticks. */
+export const BOSS_SOULS = 1, BOSS_REST = 20;
+function bossSouls(p, mob) {
+  const s = st(p), now = system.currentTick;
+  if (!(isBoss(mob.typeId) || mob.typeId === "mcrpg:strawjack") || now - (s.bossSoul ?? -99) < BOSS_REST) return;
+  s.bossSoul = now;
+  gainRes(p, BOSS_SOULS, "necromancer");
+  soulTrail(p, mob.location, mob.dimension);
+}
 /** A mob died (events/life.js entityDie): remember it, and give souls to the Necromancers near it. */
 export function onMobDeath(dead, source) {
   if (!dead || isPlayer(dead) || isHelper(dead.typeId)) return;
@@ -239,6 +248,7 @@ export function onHit(mob, damage, source) {
   if (!owner || classOf(owner) !== "necromancer") return;
   if (isPlayer(mob) && !mayHit(owner, mob)) return;
   if (isRisen(d)) { st(owner).lastCombat = system.currentTick; if (hostile(mob)) jobXp(owner, 0.25); }
+  bossSouls(owner, mob);
   if (isPlayer(d)) prey.set(owner.id, { id: mob.id, until: system.currentTick + 200 });   // the Risen Creeper may blow it up too
   if (isPlayer(d) && source.cause !== "entityAttack") return;   // skills add the curse bonus themselves (api.js hurt)
   if (bonusTick !== system.currentTick) { bonusTick = system.currentTick; bonused.clear(); }

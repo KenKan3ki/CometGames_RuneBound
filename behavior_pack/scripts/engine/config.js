@@ -205,6 +205,8 @@ export const RELICS = {
  *  gives no XP, combo points or souls. Add a new enemy here or the classes will ignore it. */
 export const MOBS = new Set([`${NAMESPACE}:dunelatch`, `${NAMESPACE}:scorchmaw`, `${NAMESPACE}:strawjack`, `${NAMESPACE}:crow`]);
 export const isHelper = (typeId) => !!typeId?.startsWith(`${NAMESPACE}:`) && !MOBS.has(typeId);
+/** The big bosses. A new one goes here. */
+export const isBoss = (typeId) => /wither$|ender_dragon|warden|elder_guardian/.test(typeId ?? "");
 
 export const GEAR_TIERS = [
   { name: "Netherite", match: /netherite/, slots: 8, seals: 3 },

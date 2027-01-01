@@ -83,7 +83,7 @@ export const RESOURCES = {
   // Summoner (phase 5): each living minion binds part of the 100 (engine/summons.js keeps st(player).boundLocked).
   bound: { name: "Mana", unit: "mana", start: "full", max: (p) => 100 + bonusOf(p, "summoner", "mana", 0) + (st(p).overbind ? 40 : 0) + moreToBind(p) - (st(p).boundLocked ?? 0), perSec: 4 },   // +20 from the Binder set
   // Necromancer (0.13.0): 2 per mob that dies within 16 blocks, 1 for a kill by your risen farther away, 3 more when a
-  // mob you cursed dies (engine/necro.js onMobDeath), and a slow trickle so you're never stuck at zero.
+  // mob you cursed dies (engine/necro.js onMobDeath), 1 a second while you or your risen hit a boss (bossSouls), and a slow trickle so you're never stuck at zero.
   souls: { name: "Souls", unit: "soul", start: "empty", max: () => 20, perSec: 0.2 },
 };
 

@@ -68,17 +68,16 @@ await tick(25); castAction(p, "use"); await tick(2);
 const hitS = log.dmg.slice(k0).find((x) => x[0] === "z" && typeof x[1] === "number");
 ok(hitS && hitS[1] >= 4 && health.currentValue > 10 && souls() === 5, `Soul Siphon hits for ${hitS?.[1]}, heals you to ${health.currentValue}, costs nothing (${souls()})`);
 
-// Raise Dead: needs a fresh kill; the risen is tamed to you, a skeleton comes back as an archer.
+// Raise Dead: the risen is tamed to you, a skeleton comes back as an archer. With no body and no place left it does nothing (one that's dug up: t_necro_boss.mjs).
 hold("use", ["raise_dead"]); C.setRes(p, "necromancer", 10); N._deaths.length = 0; msgs.length = 0;
-await tick(25); castAction(p, "use", true); await tick(2);
-ok(!spawned.length && souls() === 10, "Raise Dead with no fresh kill does nothing and costs nothing");
+const full = [1, 2, 3].map((x) => N.raise(p, "mcrpg:risen_zombie", { x, y: 64, z: 1 })); await tick(25); castAction(p, "use", true); await tick(2);
+ok(spawned.length === 3 && full.every((e) => e.isValid) && souls() === 10, "Raise Dead with no fresh kill and no place left does nothing and costs nothing"); N.crumbleAll(p); spawned.length = 0;
 die("d3", "minecraft:skeleton", { x: 2, y: 64, z: 2 }); C.setRes(p, "necromancer", 10);
 await tick(25); castAction(p, "use"); await tick(2);
 const r1 = spawned[0];
 ok(r1?.typeId === "mcrpg:risen_skeleton" && r1.tame.tamedToPlayerId === "P1" && souls() === 7, `a skeleton rises as a Risen Skeleton, tamed to you, for 3 souls (${souls()})`);
 ok(N.risenOf(p).length === 1 && N.ownerOfRisen(r1)?.id === "P1", "it's on your risen list");
-await tick(25); castAction(p, "use", true); await tick(2);
-ok(spawned.length === 1, "the same kill can't be raised twice");
+ok(!N.lastKillOf(p), "the same kill can't be raised twice");
 
 // The cap: 3 risen; the 4th makes the oldest crumble.
 for (let i = 0; i < 3; i++) { die("dz" + i, "minecraft:zombie", { x: 1 + i, y: 64, z: 1 }); C.setRes(p, "necromancer", 10); await tick(25); castAction(p, "use"); await tick(2); }

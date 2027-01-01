@@ -12,7 +12,7 @@ import { forgetHud } from "../engine/hud.js";
 import { imbueKill } from "../engine/imbue.js";
 import { TIER, dropSigils, growMob, onKill as killXp } from "../engine/levels.js";
 import { diedNow, killedNow, playerBack, playerFell } from "../engine/moments.js";
-import { isRisen, onMobDeath, ownerOfRisen } from "../engine/necro.js";
+import { creditOf as killerOf, onMobDeath } from "../engine/necro.js";
 import { isPlayer } from "../engine/player.js";
 import { all } from "../engine/registry.js";
 import { trinketsFeed } from "../engine/relics.js";
@@ -21,13 +21,10 @@ import { forget, st } from "../engine/state.js";
 import { dropSummonScroll } from "../engine/summon_loot.js";
 import { isMinion, minionDied, ownerOf } from "../engine/summons.js";
 
-/** The player who dealt the killing blow (with a weapon, an arrow or a spell), or undefined. */
-const killerOf = (source) => (isPlayer(source?.damagingEntity) ? source.damagingEntity : undefined);
-
-/** Who gets the kill XP: the player who did it, or the owner of the minion or risen that did. */
+/** Who gets the kill XP: whoever's kill it is (killerOf: you, or the Necromancer whose risen did it), or the owner of the minion that did. */
 function creditOf(source) {
   const by = source?.damagingEntity;
-  return isPlayer(by) ? by : isMinion(by) ? ownerOf(by) : isRisen(by) ? ownerOfRisen(by) : undefined;
+  return isMinion(by) ? ownerOf(by) : killerOf(source);
 }
 
 // Mana Crystals have no recipe, so players find them: rare drops from strong mobs a player kills.
@@ -55,7 +52,7 @@ world.afterEvents.entityDie.subscribe(({ deadEntity, damageSource: named }) => {
   diedNow(deadEntity);   // Plague Touch
   if (mob) attempt("trinkets", () => trinketsFeed(deadEntity));   // 0.49.0: the Blood Chalice
   attempt("sigils", () => dropSigils(deadEntity, world.getAllPlayers()));
-  if (mob && killer?.isValid) {   // the "Kill a mob" trigger. Every kill counts; a spell that kills a crowd still casts once (cast.js)
+  if (mob && killer?.isValid && killer.getComponent("minecraft:health")?.currentValue > 0) {   // the "Kill a mob" trigger, not for someone who's dead: their risen fight on. Every kill counts; a spell that kills a crowd still casts once (cast.js)
     const s = st(killer), now = system.currentTick;
     let loc; try { loc = { ...deadEntity.location }; } catch { loc = killer.location; }
     s.freshKill = { at: now, loc, typeId: deadEntity.typeId, undead: undeadBody(deadEntity) };
