@@ -18,7 +18,7 @@ import { sealProduct } from "./mana.js";
 import { notify } from "./notify.js";
 import { refuse } from "./refuse.js";
 import { st } from "./state.js";
-import { toughen } from "./tough.js";
+import { isTough } from "./tough.js";
 import { learned, teach } from "../skills/learn.js";
 
 /** The gates: the level you're held at, what opens it, and the sigil item that boss drops. */
@@ -245,13 +245,10 @@ const nice = (id) => String(id).replace(/^minecraft:/, "").replace(/_/g, " ");
 
 // ---- Mobs that grow with class level ----
 export const TIER = "mcrpg:tier";   // on a mob that has grown: how far
-/** The Warden is fought at the last gate, by players whose skills hit 3 to 4 times as hard as at the start (growth.js), so it grows by its own 500 health each
- *  time (John, Dec 31: "Yes, tougher Warden"): 2,500 from level 41. The other bosses stay as they are. See tough.js. */
-const TOUGH = new Set(["minecraft:warden"]);
 /** Grow a hostile mob that just spawned, by the level of the nearest player within 48 blocks: one tier per 10
- *  levels above the first ten. Each tier: +8 max health, +1 strength level, and +25% kill XP. The summons and risen grow at the same levels (helper_growth.js). */
+ *  levels above the first ten. Each tier: +8 max health, +1 strength level, and +25% kill XP. The sigil bosses have their own (tough.js). The summons and risen grow at the same levels (helper_growth.js). */
 export function growMob(e, players) {
-  if (!e?.isValid || (BOSS_XP[e.typeId] >= 600 && !TOUGH.has(e.typeId)) || !hostile(e)) return;
+  if (!e?.isValid || isTough(e) || !hostile(e)) return;
   let near, best = 48;
   for (const p of players) {
     if (!p.isValid || p.dimension.id !== e.dimension.id) continue;
@@ -262,7 +259,6 @@ export function growMob(e, players) {
   if (!id) return;
   const tier = stageAt(classProgress(near, id).lvl);
   if (tier <= 0) return;
-  if (TOUGH.has(e.typeId)) { e.setDynamicProperty(TIER, tier); toughen(e, 1 + tier); return; }
   const forever = 20000000;
   try {
     e.addEffect("health_boost", forever, { amplifier: tier * 2 - 1, showParticles: false });
