@@ -15,7 +15,7 @@ K = dict(plank=hx("#1d1208 #2b1c0e #3b2713 #473018 #53391e #614526"), beam=hx("#
 CLOTH=hx("#6d5433 #8a6e45 #a28655 #b69a68 #c7ad7b #d8c294"); LEATHER=hx("#2b1a10 #3c2517 #4e311f #5f3e28 #704b31 #835a3c"); HEMP=hx("#4a3820 #66502f #806640 #9a7e53 #b3986b #c6ae82")
 FIRE=hx("#c8480f #f0761d #ffb13d #fff0b8"); GEM=hx("#4f3190 #6a45ab #8a5fd0 #b17df0 #d7b2ff #f7ecff")
 DYES={"rune_plane":"#233a2a #30503a #40664a #527d5a #68946e #84ab86","rune_airship":"#3f1715 #5a211d #762e27 #8f3e33 #a55446 #bb7160","rune_raft":"#1b2f45 #27435f #365a7b #487293 #618aa8 #82a5bd",
- "rune_sling":"#34192f #4b2643 #623558 #79486d #906085 #aa7f9e","rune_lift":"#4d220f #6d3317 #8e4721 #aa5c2d #c07642 #d3965f","rune_drill":"#353b14 #4a521d #616a28 #788236 #8f9949 #a9b166","rune_roadster":"#14373a #1e4d50 #2b6667 #3b7e7d #549593 #77afab"}
+ "rune_sling":"#34192f #4b2643 #623558 #79486d #906085 #aa7f9e","rune_lift":"#4d220f #6d3317 #8e4721 #aa5c2d #c07642 #d3965f","rune_drill":"#353b14 #4a521d #616a28 #788236 #8f9949 #a9b166","rune_roadster":"#14373a #1e4d50 #2b6667 #3b7e7d #549593 #77afab","rune_ballista":"#46320f #624716 #82601f #a07a2c #b8933f #cfae5c"}
 WRAPS={("rune_plane",(7,6,14)):(6,10),("rune_airship",(3,36,3)):(13,17),("rune_airship",(3,13,4)):(5,9),("rune_sling",(3,3,24)):(6,10),("rune_lift",(4,38,4)):(18,23),("rune_lift",(32,2,2)):(13,19)}
 def looks(machine):
     dye=[mix(c,rgb("#5a4630"),.195) for c in hx(DYES.get(machine, DYES["rune_plane"]))]      # the forge has no cloth

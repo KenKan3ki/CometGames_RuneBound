@@ -11,7 +11,8 @@ import legs
 # the two signs, as they are drawn in the guide. a, b, c: dimmer at the ends of a line, brightest in one spot
 SIGNS = {"lift": "...b... ..b.b.. .b...b. a.....a ...a... ...c... .accca.".split(), "push": "a..a... b...b.. b....b. b.....c b....b. b...b.. a..a...".split(),
          "turn": "..bbb.. .b...b. b.....b b..c..b .....ab a...ba. .aaa...".split(),
-         "heat": "...c... ..b.b.. .b...b. .b.a.b. b.a.a.b .b...b. ..aaa..".split()}   # invented for the Rune Forge: a flame with a flame inside   # invented for the Rune Drill (January 1, 2027): a ring that doesn't close, with its hub
+         "heat": "...c... ..b.b.. .b...b. .b.a.b. b.a.a.b .b...b. ..aaa..".split(),
+         "guar": "abbbbba b.....b b..c..b b..c..b .b...b. ..b.b.. ...a...".split()}   # invented for the Rune Ballista: a shield   # invented for the Rune Forge: a flame with a flame inside   # invented for the Rune Drill (January 1, 2027): a ring that doesn't close, with its hub
 INKS = {"a": "#b17df0", "b": "#d7b2ff", "c": "#f7ecff"}
 COLD, WOKEN, LIT = range(3)                          # nobody aboard; aboard and still on the ground: all but the Lift runes; in the air: all of them
 
@@ -193,44 +194,47 @@ def lift():
 def round_wheel(m, bone, x, y, z, r, w, key):
     """A wheel on both sides that reads as a circle (John: "a wheel is a wheel"): a tyre of 16 short segments turned round the axle, a brass rim, six spokes, a hub.
     (x, y, z): the left wheel's centre; w: its width. The bone turns them (its pivot is the axle)."""
-    N = 16; L = math.ceil(2 * r * math.tan(math.pi / N) + .6)
-    for i in range(N): m.pair(bone, (x, y + r - 2, z - L / 2), (w, 2, L), "iron", rot=(360 / N * i, 0, 0), pivot=(x + w / 2, y, z), **({"key": key + "t"} if not i else {"like": key + "t"}))
-    ri = r - 2; Li = math.ceil(2 * ri * math.tan(math.pi / 12) + .6)
-    for i in range(12): m.pair(bone, (x + .5, y + ri - 1, z - Li / 2), (w - 1, 1, Li), "brass", rot=(30 * i + 15, 0, 0), pivot=(x + w / 2, y, z), **({"key": key + "r"} if not i else {"like": key + "r"}))
-    for i in range(3): m.pair(bone, (x + .5, y - ri + .5, z - .5), (w - 1, 2 * ri - 1, 1), "wood", rot=(60 * i, 0, 0), pivot=(x + w / 2, y, z), **({"key": key + "s"} if not i else {"like": key + "s"}))
+    # the pieces just meet at their outer edge, and every other one is a hair bigger: overlapping pieces of one size flicker
+    N = 16; L = round(2 * r * math.tan(math.pi / N))
+    for i in range(N): m.pair(bone, (x, y + r - 2, z - L / 2), (w, 2, L), "iron", inf=i % 2 * .04, rot=(360 / N * i, 0, 0), pivot=(x + w / 2, y, z), **({"key": key + "t"} if not i else {"like": key + "t"}))
+    ri = r - 2; Li = round(2 * ri * math.tan(math.pi / 12))
+    for i in range(12): m.pair(bone, (x + .5, y + ri - 1, z - Li / 2), (w - 1, 1, Li), "brass", inf=-.03 - i % 2 * .04, rot=(30 * i + 15, 0, 0), pivot=(x + w / 2, y, z), **({"key": key + "r"} if not i else {"like": key + "r"}))
+    for i in range(3): m.pair(bone, (x + .5, y - ri + .5, z - .5), (w - 1, 2 * ri - 1, 1), "wood", inf=-.12 - i * .03, rot=(60 * i, 0, 0), pivot=(x + w / 2, y, z), **({"key": key + "s"} if not i else {"like": key + "s"}))
     m.pair(bone, (x - .3, y - 2, z - 2), (w + 1, 4, 4), "brass", key=key + "h"); m.pair(bone, (x + w, y - 1, z - 1), (1, 2, 2), "iron", key=key + "c")
 
 def mudguard(m, x, y, z, r, w, key, span=75):
     """A round mudguard over a wheel, both sides: short pieces turned round the axle, over the top half."""
-    R = r + 2.5; N = 9; L = math.ceil(2 * R * math.tan(math.radians(span / (N - 1)) / 2) + .8)
-    for i in range(N): m.pair("body", (x - .5, y + R - 1, z - L / 2), (w + 1, 1, L), "iron", rot=(-span + 2 * span / (N - 1) * i, 0, 0), pivot=(x + w / 2, y, z), **({"key": key} if not i else {"like": key}))
+    R = r + 2.5; N = 9; L = round(2 * R * math.tan(math.radians(span / (N - 1))))
+    for i in range(N): m.pair("body", (x - .5, y + R - 1, z - L / 2), (w + 1, 1, L), "iron", inf=i % 2 * .04, rot=(-span + 2 * span / (N - 1) * i, 0, 0), pivot=(x + w / 2, y, z), **({"key": key} if not i else {"like": key}))
 
 def roadster():
     """The Rune Roadster: John's pick, the Grand Roadster (January 1, 2027), from his Speedster and Roadster. Long and low, big back wheels, two seats side by side,
     the crystal behind a brass grille in the nose, round mudguards, running boards, the Push rune across the tail. It replaces the Rune Rail Cart and drives anywhere."""
-    b = [("root", None, (0, 0, 0), None), ("body", "root", (0, 0, 0), None), ("front_l", "root", (16.5, 7, -24), None), ("front_r", "root", (-16.5, 7, -24), None), ("back", "root", (0, 10, 16), None), ("bar", "body", (6.5, 13, -7.5), None)]
+    b = [("root", None, (0, 0, 0), None), ("body", "root", (0, 0, 0), None), ("front_l", "root", (18, 7, -24), None), ("front_r", "root", (-18, 7, -24), None), ("back", "root", (0, 10, 16), None), ("bar", "body", (6.5, 13, -7.5), None)]
     m = Ship("rune_roadster", (512, 256), b, {"visible_bounds_width": 5, "visible_bounds_height": 3, "visible_bounds_offset": [0, 1, 0]})
-    m.box("body", (-15, 6, -34), (30, 4, 62), "wood")
+    m.box("body", (-12, 6, -34), (24, 4, 24), "wood"); m.box("body", (-15, 6, -10), (30, 4, 38), "wood")      # narrow in front, or the front wheels steer into it
     m.box("body", (-12, 10, -32), (24, 7, 22), "iron"); m.box("body", (-11, 16.6, -31), (22, 2, 20), "iron", inf=.1)
     for i, z in enumerate((-28, -24, -20, -16)): m.pair("body", (11.6, 11, z), (1, 5, 2), "soot", **({"key": "vent"} if not i else {"like": "vent"}))
     # the grille, and the source behind it
     m.box("body", (-10, 7, -36), (20, 12, 3), "brass")
     for i in range(6): m.box("body", (-8.5 + i * 16 / 5, 8, -36.6), (1, 10, 1), "iron", **({"key": "bar"} if not i else {"like": "bar"}))
-    m.box("body", (-2.5, 8, -35), (5, 10, 5), "crystal", rot=(0, 45, 0), pivot=(0, 8, -32.5)); m.box("body", (-1.5, 9, -36.5), (3, 8, 3), "crystal", rot=(0, 0, 45), pivot=(0, 13, -35))
+    m.box("body", (-2, 8, -34.6), (4, 10, 4), "crystal", rot=(0, 45, 0), pivot=(0, 8, -32.6)); m.box("body", (-1.5, 9, -36.5), (3, 8, 3), "crystal", rot=(0, 0, 45), pivot=(0, 13, -35))
     # the seats, the tiller, a low windscreen
     m.pair("body", (13, 10, -10), (2, 8, 34), "wood"); m.pair("body", (12.6, 17.6, -10.4), (3, 1, 35), "brass"); m.box("body", (-13, 10, 22), (26, 8, 2), "wood"); m.box("body", (-13, 10, -10), (26, 6, 2), "wood")
     for i, x in enumerate((-6.5, 6.5)):
         like = lambda n: {"key": n} if not i else {"like": n}
         m.box("body", (x - 6, 10, 0), (12, 3, 9), "wood", **like("seat")); m.box("body", (x - 5, 12.8, .5), (10, 1, 8), "leather", **like("cushion")); m.box("body", (x - 5, 13, 8), (10, 9, 2), "leather", rot=(-10, 0, 0), pivot=(x, 13, 9), **like("back"))
     m.box("bar", (6, 13, -8), (1, 8, 1), "iron", rot=(-25, 0, 0), pivot=(6.5, 13, -7.5)); m.box("bar", (2.5, 19.3, -5), (8, 2, 2), "leather")      # the steering bar in front of the driver, on the end of its rod
-    m.box("body", (-12, 17, -10), (24, 8, 1), "glass", rot=(-20, 0, 0), pivot=(0, 17, -9.5))
-    m.pair("body", (15, 6, -14), (4, 2, 22), "wood"); m.pair("body", (15, 5.4, -14.5), (4, 1, 23), "brass")
+    m.box("body", (-12, 15.4, -10.8), (24, 8, 1), "glass", rot=(-20, 0, 0), pivot=(0, 15.4, -10.3))
+    m.pair("body", (15, 6, -13), (4, 2, 17), "wood"); m.pair("body", (15, 5.4, -13.5), (4, 1, 18), "brass")
     # round wheels that turn, and mudguards over them
-    round_wheel(m, "front_", 15, 7, -24, 7, 3, "fw"); round_wheel(m, "back", 15, 10, 16, 10, 4, "bw")
-    mudguard(m, 15, 7, -24, 7, 3, "fg"); mudguard(m, 15, 10, 16, 10, 4, "bg")
+    round_wheel(m, "front_", 16.5, 7, -24, 7, 3, "fw"); round_wheel(m, "back", 16.5, 10, 16, 10, 4, "bw")
+    mudguard(m, 12.3, 7, -24, 7, 7, "fg"); mudguard(m, 15.3, 10, 16, 10, 5, "bg")      # from the body out over the wheel: they hold on to its sides
+    # the axles: the wheels stand 1.5 px off the sides and touch nothing
+    m.box("body", (-17, 6.3, -25), (34, 2, 2), "iron"); m.box("body", (-17, 9, 15), (34, 2, 2), "iron")
     # the Push rune across the tail, and a small brass fin
     m.box("body", (-10, 8, 28), (20, 13, 2), "iron"); m.box("body", (-7.5, 9, 29.2), (15, 11, 4), "push:south")
-    m.box("body", (-1, 18, 20), (2, 7, 8), "brass", rot=(-10, 0, 0), pivot=(0, 18, 24))
+    m.box("body", (-1, 17, 22.6), (2, 8, 6), "brass", rot=(-10, 0, 0), pivot=(0, 18, 26))
     return m
 def drill():
     """A drum with the Turn rune on both sides, turning a stepped iron bit, on a dark wood frame with iron skids and a seat at the back. Version A of John's pick (January 1, 2027).
@@ -275,7 +279,28 @@ def forge():
     # the smith's block and anvil beside it
     m.box("body", (14, 0, -8), (12, 14, 16), "wood"); m.box("body", (15, 14, -6), (10, 2, 12), "iron"); m.box("body", (17, 16, -5), (6, 5, 10), "iron")
     return m
+def ballista():
+    """A big bow on a wooden cradle, on a stone turntable with the Guard rune in front; the Push rune on the stock behind the bolt, a gunner's seat and a crystal at the side.
+    Version A of John's pick (January 1, 2027). Sit in it and jump to shoot where you look, or leave it with fuel to guard: engine/ballista.js. The whole of it turns."""
+    b = [("root", None, (0, 0, 0), None), ("body", "root", (0, 0, 0), None), ("bolt", "body", (0, 21, -20), None)]
+    m = Ship("rune_ballista", (512, 256), b, {"visible_bounds_width": 5, "visible_bounds_height": 3, "visible_bounds_offset": [0, 1, 0]})
+    m.box("body", (-15, 0, -15), (30, 7, 30), "stone"); m.box("body", (-16, 6, -16), (32, 3, 32), "iron", inf=.1)
+    m.box("body", (-4.5, .6, -16.6), (9, 9, 3), "guar:north")
+    m.box("body", (-7, 9, -6), (14, 6, 20), "wood")
+    m.box("body", (-3, 15, -28), (6, 5, 40), "wood"); m.box("body", (-3.5, 14.6, -29), (7, 6, 2), "brass")
+    m.box("body", (-4.5, 14, -12), (9, 9, 11), "push:up")
+    for k in (1, -1):
+        m.box("body", (3 if k > 0 else -27, 17, -27), (24, 3, 3), "wood", rot=(0, -14 * k, 0), pivot=(0, 18.5, -25.5), **({"key": "arm"} if k > 0 else {"like": "arm"}))
+        m.box("body", (23 if k > 0 else -27, 16.5, -21.5), (4, 4, 4), "brass", **({"key": "tip"} if k > 0 else {"like": "tip"}))
+        m.rope("body", (25 * k, 18.5, -19.5), (1.5 * k, 18.5, 8), "rope")
+    m.box("body", (-3.5, 16, -29), (7, 3, 4), "iron")
+    # the bolt, loaded: it's gone for a moment after each shot
+    m.box("bolt", (-1, 20, -36), (2, 2, 36), "wood"); m.box("bolt", (-2, 19.5, -41), (4, 3, 5), "iron"); m.box("bolt", (-.5, 20, -43), (1, 2, 2), "iron"); m.box("bolt", (-3, 20.5, -4), (6, 1, 5), "cloth")
+    # the gunner's seat, and the source at the side
+    m.box("body", (-6, 9, 14), (12, 6, 10), "wood"); m.box("body", (-5, 14.8, 15), (10, 1, 8), "leather"); m.box("body", (-5, 15, 23), (10, 9, 2), "leather")
+    m.box("body", (7, 9, 4), (8, 3, 8), "iron"); m.box("body", (8.5, 11.5, 5.5), (5, 7, 5), "crystal", rot=(-6, 45, 0), pivot=(11, 12, 8)); m.box("body", (9.5, 18, 6.5), (3, 3, 3), "crystal", rot=(-6, 45, 0), pivot=(11, 12, 8)); m.box("body", (12, 11.5, 9), (3, 5, 3), "crystal", rot=(12, 20, -14), pivot=(13, 12, 10))
+    return m
 LIFT_SEATS = [(7, -7), (-7, -7), (7, 6), (-3, 6)]   # -z is the front here; the pilot first
 CUSHIONS = [(0, -19), (24, 0), (-24, 0), (20, 22), (-20, 22)]   # -z is the front here
 ARM = 40                                              # degrees the long end hangs down when the sling is ready
-SHIPS = {"rune_plane": lambda: settle(plane()), "rune_airship": lambda: settle(airship()), "rune_sling": lambda: settle(sling()), "rune_raft": lambda: settle(raft()), "rune_lift": lambda: settle(lift()), "rune_roadster": lambda: settle(roadster()), "rune_drill": lambda: settle(drill()), "rune_forge": lambda: settle(forge())}
+SHIPS = {"rune_plane": lambda: settle(plane()), "rune_airship": lambda: settle(airship()), "rune_sling": lambda: settle(sling()), "rune_raft": lambda: settle(raft()), "rune_lift": lambda: settle(lift()), "rune_roadster": lambda: settle(roadster()), "rune_drill": lambda: settle(drill()), "rune_forge": lambda: settle(forge()), "rune_ballista": lambda: settle(ballista())}

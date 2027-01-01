@@ -41,6 +41,25 @@
         "Array.runes[(query.property('mcrpg:fuel') > 0.0 && !(query.property('mcrpg:fuel') < 2.0 && (math.mod(query.life_time, 1.6) < 0.12 || (math.mod(query.life_time, 1.6) > 0.26 && math.mod(query.life_time, 1.6) < 0.38)))) ? (query.property('mcrpg:height') < 1.0 ? (query.has_rider ? 1.0 : 0.0) : 2.0) : 0.0]"
       ]
     },
+    "controller.render.mcrpg.rune_ballista": {
+      "arrays": {
+        "textures": {
+          "Array.runes": [
+            "Texture.cold",
+            "Texture.lit"
+          ]
+        }
+      },
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Array.runes[query.property('mcrpg:fuel') > 0.0 ? 1.0 : 0.0]"
+      ]
+    },
     "controller.render.mcrpg.rune_forge": {
       "arrays": {
         "textures": {

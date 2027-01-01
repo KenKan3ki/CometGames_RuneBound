@@ -15,7 +15,7 @@ import * as FX from "./fx.js";
 import { goOut, wake } from "./fx_rune.js";
 import { burnSlot, fuelIn, fuelOf, give, takeCrystal, tendSlot } from "./fuel.js";
 import { UNBREAKABLE } from "./api.js";
-import { CAR, DRILL, LIFT, RAFT, SHIPS, seatsOf, shipOf } from "./helm.js";
+import { BALLISTA, CAR, DRILL, LIFT, RAFT, SHIPS, seatsOf, shipOf } from "./helm.js";
 import { notify } from "./notify.js";
 import { isPlayer } from "./player.js";
 import { refuse } from "./refuse.js";
@@ -25,7 +25,7 @@ import * as V from "./vec.js";
 const PLANE = "mcrpg:rune_plane", AIRSHIP = "mcrpg:rune_airship";
 export { SHIPS };
 /** What each one burns every SIP seconds it flies, of the 100 in a crystal. With the little that comes back by itself on the way, one lasts 5 minutes in the plane (about 4,500 blocks) and 10 in the airship and the raft (about 3,500). */
-export const BURNS = { [PLANE]: 2.25, [AIRSHIP]: 1.25, [RAFT]: 1.25, [LIFT]: 1.25, [CAR]: 1.25, [DRILL]: 1.25 }, SIP = 6;
+export const BURNS = { [PLANE]: 2.25, [AIRSHIP]: 1.25, [RAFT]: 1.25, [LIFT]: 1.25, [CAR]: 1.25, [DRILL]: 1.25, [BALLISTA]: 1 }, SIP = 6;   // the ballista burns per bolt (engine/ballista.js): it is here for its slot and packing up
 const LAST = 10;     // sips left when the light starts to flicker: the last minute
 const ENOUGH = 10;   // a dry one wakes with this much fuel, not with the first drop that comes back: it would hop
 const HEIGHT = "mcrpg:height", NEAR = 4;   // 0 on the ground, 1 less than NEAR blocks above it, 2 higher
@@ -46,14 +46,15 @@ export function tickShips(player) {
     const left = aboard.get(player.id);
     if (!aboard.delete(player.id)) return;
     soft(player);
-    notify(player, left === DRILL ? "§bCrouch and use its crystal to open the slot. §7Use the drill with an empty hand to pack it up." : left === CAR ? "§bCrouch and use its grille to open the slot. §7Use the car with an empty hand to pack it up." : left === LIFT ? "§bIt stays where you left it. §7Crouch and use its crystal to open the slot. On the ground, use the deck with an empty hand to pack it up." : left === RAFT ? "§bIt stays up while somebody stands on it. §7Crouch and use its crystal to open the slot. On the ground, use the deck with an empty hand to pack it up." : left === AIRSHIP ? "§bCrouch and use it to open its slot and chest. §7With the chest and your hand empty, aim at the hull to pack it up." : "§bCrouch and use its crystal to open the slot. §7Use the hull with an empty hand to pack it up.");
+    notify(player, left === BALLISTA ? "§bLeave fuel in its slot and it guards. §7Crouch and use its crystal to open the slot, the ballista with an empty hand to pack it up." : left === DRILL ? "§bCrouch and use its crystal to open the slot. §7Use the drill with an empty hand to pack it up." : left === CAR ? "§bCrouch and use its grille to open the slot. §7Use the car with an empty hand to pack it up." : left === LIFT ? "§bIt stays where you left it. §7Crouch and use its crystal to open the slot. On the ground, use the deck with an empty hand to pack it up." : left === RAFT ? "§bIt stays up while somebody stands on it. §7Crouch and use its crystal to open the slot. On the ground, use the deck with an empty hand to pack it up." : left === AIRSHIP ? "§bCrouch and use it to open its slot and chest. §7With the chest and your hand empty, aim at the hull to pack it up." : "§bCrouch and use its crystal to open the slot. §7Use the hull with an empty hand to pack it up.");
     return;
   }
   slow(player);   // so the second before we see that you got off is soft too
   if (aboard.has(player.id)) return;
   aboard.set(player.id, ship.typeId);
   if (seatsOf(ship)[0]?.id !== player.id) return;
-  if (ship.typeId === DRILL) notify(player, "§bIt crawls the way you look and digs ahead. Look up to stop. §7It burns Refined Amethyst from its slot, then from your bag.");
+  if (ship.typeId === BALLISTA) notify(player, "§bIt turns where you look: jump to shoot. §7Each bolt burns a little Refined Amethyst from its slot.");
+  else if (ship.typeId === DRILL) notify(player, "§bIt crawls the way you look and digs ahead. Look up to stop. §7It burns Refined Amethyst from its slot, then from your bag.");
   else if (ship.typeId === CAR) notify(player, "§bIt drives the way you look. Look up to stop. §7It burns Refined Amethyst from its slot, then from your bag.");
   else if (ship.typeId === LIFT) notify(player, "§bLook up to go up, down to go down, ahead to stop. §7It burns Refined Amethyst from its slot, then from your bag.");
   else notify(player, "§bLook where you want to fly. §7Jump takes you up." + " It burns Refined Amethyst from its slot, then from your bag.");
@@ -245,7 +246,7 @@ export function bite(drill, fwd) {
 
 // ---- the slot, the chest, and packing up
 /** The crystals and the airship's chest in blocks: to the left, up and forward from the middle of the ship (tools/ships/model.py), with ROOM to miss them a little. */
-const ROOM = 0.2, OPENS = { [PLANE]: [[[-0.25, 0.56, -1.38], [0.25, 1.56, -0.87]]], [AIRSHIP]: [[[0.06, 1, 1.25], [0.81, 1.68, 1.94]], [[-0.44, 0.97, -0.69], [0.44, 1.88, 0.19]]], [RAFT]: [[[-0.38, 0.66, -2], [0.38, 1.47, -1.37]]], [LIFT]: [[[-1, 0.62, -0.9], [-0.5, 1.6, -0.35]]], [CAR]: [[[-0.44, 0.44, 2], [0.44, 1.2, 2.3]]], [DRILL]: [[[-0.25, 0.62, -0.31], [0.25, 1.4, 0.19]]] };
+const ROOM = 0.2, OPENS = { [PLANE]: [[[-0.25, 0.56, -1.38], [0.25, 1.56, -0.87]]], [AIRSHIP]: [[[0.06, 1, 1.25], [0.81, 1.68, 1.94]], [[-0.44, 0.97, -0.69], [0.44, 1.88, 0.19]]], [RAFT]: [[[-0.38, 0.66, -2], [0.38, 1.47, -1.37]]], [LIFT]: [[[-1, 0.62, -0.9], [-0.5, 1.6, -0.35]]], [CAR]: [[[-0.44, 0.44, 2], [0.44, 1.2, 2.3]]], [DRILL]: [[[-0.25, 0.62, -0.31], [0.25, 1.4, 0.19]]], [BALLISTA]: [[[0.44, 0.56, -0.75], [0.94, 1.35, -0.25]]] };
 /** Does this player look at one of them? A line from the eyes against the boxes, turned with the ship. */
 export function atSlot(player, ship) {
   const yaw = ship.getRotation().y * Math.PI / 180, turned = ({ x, y, z }) => [x * Math.cos(yaw) + z * Math.sin(yaw), y, z * Math.cos(yaw) - x * Math.sin(yaw)];
