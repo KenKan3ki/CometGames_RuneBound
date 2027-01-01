@@ -9,7 +9,7 @@ R = {"beam": ["#1f150b", "#341f14", "#45291c", "#5c3a22", "#74502f"], "plank": [
      "cloth": ["#96703f", "#c39a5e", "#dbb87c", "#ecd3a0", "#f8e8c4"], "crystal": ["#4b2a86", "#6b3bb0", "#8a4fd0", "#b17df0", "#d7b2ff", "#f7ecff"]}
 DYES = {"rune_plane": ["#1a3328", "#28503b", "#3a6e4e", "#568e66", "#7fb088"], "rune_airship": ["#3d1216", "#611c20", "#85292a", "#a8433a", "#c96a55"],
         "rune_raft": ["#14293f", "#1f4060", "#2f5b82", "#4a7ba3", "#77a3c4"], "rune_sling": ["#2c1428", "#4a2242", "#6b355d", "#8b4f78", "#b07a9b"],
-        "rune_lift": ["#4a1d0e", "#7a3314", "#a94c1c", "#cf6c2e", "#e8975a"], "rune_rail_cart": ["#0f3336", "#175054", "#237377", "#3f989a", "#74c0bd"]}
+        "rune_lift": ["#4a1d0e", "#7a3314", "#a94c1c", "#cf6c2e", "#e8975a"], "rune_drill": ["#2c3a12", "#47591a", "#667f24", "#8ba636", "#b3c866"], "rune_rail_cart": ["#0f3336", "#175054", "#237377", "#3f989a", "#74c0bd"]}
 WRAPS = {("rune_plane", (7, 6, 14)): (6, 10), ("rune_airship", (3, 36, 3)): (13, 17), ("rune_airship", (3, 13, 4)): (5, 9), ("rune_sling", (3, 3, 24)): (6, 10), ("rune_lift", (4, 38, 4)): (18, 23), ("rune_lift", (32, 2, 2)): (13, 19), ("rune_rail_cart", (2, 12, 2)): (4, 8)}   # rope round a beam, from and to along it, by the size of the beam
 NAIL = "#4a382a"
 def chance(*k): return noise(7.3, 14.6, 1, ":".join(map(str, k)))
@@ -58,7 +58,7 @@ def looks(machine):
                 name, face = mat.split(":"); size = 2 if name[-1] == "2" else 1; sign = SIGNS[name[:4]]
                 if f == face or face == "out" and f in ("east", "west"):
                     a, b, W, H = (x, h - 1 - y, w, h) if f == "up" and name[:4] == "lift" else (y, x, h, w) if f == "up" else (x, h - 1 - y, w, h) if f == "down" else (x, y, w, h)
-                    at = lambda a, b: (lambda q, r: sign[r][q] if 0 <= q < 7 and 0 <= r < 7 else ".")((a - (W - 7 * size) // 2) // size, (b - (H - 7 * size) // 2) // size); ink, on = at(a, b), glow == LIT or glow == WOKEN and name[:4] == "push"
+                    at = lambda a, b: (lambda q, r: sign[r][q] if 0 <= q < 7 and 0 <= r < 7 else ".")((a - (W - 7 * size) // 2) // size, (b - (H - 7 * size) // 2) // size); ink, on = at(a, b), glow == LIT or glow == WOKEN and name[:4] in ("push", "turn")
                     assert (W - 7 * size) % 2 == (H - 7 * size) % 2 == 0, (key, W, H)
                     if ink != ".": return rgb(INKS[ink]) + (GLOW,) if on else rgb("#26282b")
                     if min(w, h) < 7 * size + 4 and edge == 0: return pick(R["iron"], .75 if tl else .25)                # no room for a sunk field: an iron frame

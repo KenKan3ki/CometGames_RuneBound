@@ -1,0 +1,36 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "mcrpg:recipe_rune_drill"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "IDI",
+      "ICI",
+      "PPP"
+    ],
+    "key": {
+      "I": {
+        "item": "minecraft:iron_ingot"
+      },
+      "D": {
+        "item": "minecraft:iron_pickaxe"
+      },
+      "C": {
+        "item": "mcrpg:mana_crystal"
+      },
+      "P": {
+        "tag": "minecraft:planks"
+      }
+    },
+    "unlock": {
+      "context": "AlwaysUnlocked"
+    },
+    "result": {
+      "item": "mcrpg:rune_drill"
+    }
+  }
+}

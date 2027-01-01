@@ -9,7 +9,8 @@ from kit import Model, Prop
 import legs
 
 # the two signs, as they are drawn in the guide. a, b, c: dimmer at the ends of a line, brightest in one spot
-SIGNS = {"lift": "...b... ..b.b.. .b...b. a.....a ...a... ...c... .accca.".split(), "push": "a..a... b...b.. b....b. b.....c b....b. b...b.. a..a...".split()}
+SIGNS = {"lift": "...b... ..b.b.. .b...b. a.....a ...a... ...c... .accca.".split(), "push": "a..a... b...b.. b....b. b.....c b....b. b...b.. a..a...".split(),
+         "turn": "..bbb.. .b...b. b.....b b..c..b .....ab a...ba. .aaa...".split()}   # invented for the Rune Drill (January 1, 2027): a ring that doesn't close, with its hub
 INKS = {"a": "#b17df0", "b": "#d7b2ff", "c": "#f7ecff"}
 COLD, WOKEN, LIT = range(3)                          # nobody aboard; aboard and still on the ground: all but the Lift runes; in the air: all of them
 
@@ -208,7 +209,30 @@ def rail_cart():
     m.box("body", (-7.5, 4.5, 19), (15, 13, 3), "iron"); m.box("body", (-6.5, 5.5, 19.5), (13, 11, 4), "push:south")
     m.box("body", (-4, 6.5, -16), (8, 3, 8), "iron"); m.box("body", (-2.5, 9, -14.5), (5, 9, 5), "crystal", rot=(-6, 45, 0), pivot=(0, 9.5, -12)); m.box("body", (-1.5, 17.5, -13.5), (3, 3, 3), "crystal", rot=(-6, 45, 0), pivot=(0, 9.5, -12)); m.box("body", (1, 9, -11), (3, 5, 3), "crystal", rot=(12, 20, -14), pivot=(2, 9.5, -10))
     return m
+def drill():
+    """A drum with the Turn rune on both sides, turning a stepped iron bit, on a dark wood frame with iron skids and a seat at the back. Version A of John's pick (January 1, 2027).
+    It digs a tunnel three blocks wide and three high ahead of it (engine/ships.js); the bit turns while somebody drives it."""
+    b = [("root", None, (0, 0, 0), None), ("body", "root", (0, 0, 0), None), ("bit", "body", (0, 18, -23), None)]
+    m = Ship("rune_drill", (512, 256), b, {"visible_bounds_width": 5, "visible_bounds_height": 3, "visible_bounds_offset": [0, 1, 0]})
+    m.pair("body", (9, 0, -22), (5, 5, 44), "iron"); m.pair("body", (9.5, 4, -24), (4, 3, 4), "iron", rot=(40, 0, 0), pivot=(11.5, 4, -22))
+    m.box("body", (-12, 5, -20), (24, 5, 40), "wood")
+    m.box("body", (-6, 10, 10), (12, 4, 10), "wood"); m.box("body", (-5, 13.8, 11), (10, 1, 8), "leather"); m.box("body", (-5, 14, 19), (10, 8, 2), "leather", rot=(-12, 0, 0), pivot=(0, 14, 20))
+    m.pair("body", (4, 10, 4), (1, 10, 1), "iron", rot=(-15, 0, 0), pivot=(4.5, 10, 4)); m.pair("body", (3.5, 19, 3), (2, 2, 3), "leather", rot=(-15, 0, 0), pivot=(4.5, 10, 4))
+    # the drum with the Turn rune, banded with iron, and a brass plate where the bit's shaft goes in
+    m.box("body", (-10.5, 10, -20), (21, 17, 17), "turn:out")
+    m.box("body", (-11, 9.6, -21), (22, 2, 19), "iron"); m.box("body", (-11, 25.6, -21), (22, 2, 19), "iron")
+    m.box("body", (-8, 11, -23), (16, 14, 3), "brass")
+    # the bit: stepped iron plates turned 45 degrees, smaller to a point, with two brass rings
+    z = -23
+    for i, (s_, d) in enumerate(((20, 4), (16, 5), (12, 5), (8, 5), (4, 5))):
+        z -= d
+        m.box("bit", (-s_ / 2, 18 - s_ / 2, z), (s_, s_, d), "iron", rot=(0, 0, 45), pivot=(0, 18, z + d / 2))
+        if i in (0, 2): m.box("bit", (-s_ / 2 - .5, 18 - s_ / 2 - .5, z + d - 1.5), (s_ + 1, s_ + 1, 1), "brass", rot=(0, 0, 45), pivot=(0, 18, z + d - 1))
+    m.box("bit", (-1, 17, -49), (2, 2, 4), "iron")
+    # the source: a crystal in an iron cradle on top, behind the drum
+    m.box("body", (-4, 10, -3), (8, 3, 8), "iron"); m.box("body", (-2.5, 12.5, -1.5), (5, 7, 5), "crystal", rot=(-6, 45, 0), pivot=(0, 13, 1)); m.box("body", (-1.5, 19, -.5), (3, 3, 3), "crystal", rot=(-6, 45, 0), pivot=(0, 13, 1)); m.box("body", (1, 12.5, 2), (3, 5, 3), "crystal", rot=(12, 20, -14), pivot=(2, 13, 3))
+    return m
 LIFT_SEATS = [(7, -7), (-7, -7), (7, 6), (-3, 6)]   # -z is the front here; the pilot first
 CUSHIONS = [(0, -19), (24, 0), (-24, 0), (20, 22), (-20, 22)]   # -z is the front here
 ARM = 40                                              # degrees the long end hangs down when the sling is ready
-SHIPS = {"rune_plane": lambda: settle(plane()), "rune_airship": lambda: settle(airship()), "rune_sling": lambda: settle(sling()), "rune_raft": lambda: settle(raft()), "rune_lift": lambda: settle(lift()), "rune_rail_cart": lambda: settle(rail_cart())}
+SHIPS = {"rune_plane": lambda: settle(plane()), "rune_airship": lambda: settle(airship()), "rune_sling": lambda: settle(sling()), "rune_raft": lambda: settle(raft()), "rune_lift": lambda: settle(lift()), "rune_rail_cart": lambda: settle(rail_cart()), "rune_drill": lambda: settle(drill())}

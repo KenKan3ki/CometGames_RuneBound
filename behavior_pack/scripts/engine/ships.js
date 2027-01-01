@@ -1,4 +1,4 @@
-// The Rune Plane, the Rune Airship, the Rune Raft, the Rune Lift and the Rune Rail Cart. The game flies them (entities/rune_plane.json, rune_airship.json, made by tools/ships/build.py); this looks after
+// The Rune Plane, the Rune Airship, the Rune Raft, the Rune Lift, the Rune Rail Cart and the Rune Drill. The game flies them (entities/rune_plane.json, rune_airship.json, made by tools/ships/build.py); this looks after
 //   who is aboard   a hint, and slow falling until you land when you get off in the air. The ships have no gravity, as the Sky Manta and the Happy Ghast
 //                   don't, so an empty one is brought down here. The raft is solid (minecraft:is_collidable): while somebody
 //                   stands on it, it's held still in the air, and that burns nothing
@@ -6,6 +6,7 @@
 //                   Without any the ship floats down, with everybody in it
 //   the lift        goes straight up and down where its pilot looks (moveLift), and stays where it was left
 //   the cart        runs on Minecraft's rails (minecraft:rail_movement) and is pushed along them the way its rider looks (pushCart)
+//   the drill       crawls the way its rider looks and digs a tunnel 3 by 3 ahead of it (driveDrill)
 //   the slot        and the airship's chest. The game opens them, as a horse's; here is the chest's lid, and packing up, which takes the same press
 import { system, world } from "@minecraft/server";
 import { slow, soft } from "./beasts.js";
@@ -13,7 +14,8 @@ import { giveItem } from "./book.js";
 import * as FX from "./fx.js";
 import { goOut, wake } from "./fx_rune.js";
 import { burnSlot, fuelIn, fuelOf, give, takeCrystal, tendSlot } from "./fuel.js";
-import { CART, LIFT, RAFT, SHIPS, seatsOf, shipOf } from "./helm.js";
+import { UNBREAKABLE } from "./api.js";
+import { CART, DRILL, LIFT, RAFT, SHIPS, seatsOf, shipOf } from "./helm.js";
 import { notify } from "./notify.js";
 import { isPlayer } from "./player.js";
 import { refuse } from "./refuse.js";
@@ -23,7 +25,7 @@ import * as V from "./vec.js";
 const PLANE = "mcrpg:rune_plane", AIRSHIP = "mcrpg:rune_airship";
 export { SHIPS };
 /** What each one burns every SIP seconds it flies, of the 100 in a crystal. With the little that comes back by itself on the way, one lasts 5 minutes in the plane (about 4,500 blocks) and 10 in the airship and the raft (about 3,500). */
-export const BURNS = { [PLANE]: 2.25, [AIRSHIP]: 1.25, [RAFT]: 1.25, [LIFT]: 1.25, [CART]: 1.25 }, SIP = 6;
+export const BURNS = { [PLANE]: 2.25, [AIRSHIP]: 1.25, [RAFT]: 1.25, [LIFT]: 1.25, [CART]: 1.25, [DRILL]: 1.25 }, SIP = 6;
 const LAST = 10;     // sips left when the light starts to flicker: the last minute
 const ENOUGH = 10;   // a dry one wakes with this much fuel, not with the first drop that comes back: it would hop
 const HEIGHT = "mcrpg:height", NEAR = 4;   // 0 on the ground, 1 less than NEAR blocks above it, 2 higher
@@ -44,14 +46,15 @@ export function tickShips(player) {
     const left = aboard.get(player.id);
     if (!aboard.delete(player.id)) return;
     soft(player);
-    notify(player, left === CART ? "§bCrouch and use its crystal to open the slot. §7Use the cart with an empty hand to pack it up." : left === LIFT ? "§bIt stays where you left it. §7Crouch and use its crystal to open the slot. On the ground, use the deck with an empty hand to pack it up." : left === RAFT ? "§bIt stays up while somebody stands on it. §7Crouch and use its crystal to open the slot. On the ground, use the deck with an empty hand to pack it up." : left === AIRSHIP ? "§bCrouch and use it to open its slot and chest. §7With the chest and your hand empty, aim at the hull to pack it up." : "§bCrouch and use its crystal to open the slot. §7Use the hull with an empty hand to pack it up.");
+    notify(player, left === DRILL ? "§bCrouch and use its crystal to open the slot. §7Use the drill with an empty hand to pack it up." : left === CART ? "§bCrouch and use its crystal to open the slot. §7Use the cart with an empty hand to pack it up." : left === LIFT ? "§bIt stays where you left it. §7Crouch and use its crystal to open the slot. On the ground, use the deck with an empty hand to pack it up." : left === RAFT ? "§bIt stays up while somebody stands on it. §7Crouch and use its crystal to open the slot. On the ground, use the deck with an empty hand to pack it up." : left === AIRSHIP ? "§bCrouch and use it to open its slot and chest. §7With the chest and your hand empty, aim at the hull to pack it up." : "§bCrouch and use its crystal to open the slot. §7Use the hull with an empty hand to pack it up.");
     return;
   }
   slow(player);   // so the second before we see that you got off is soft too
   if (aboard.has(player.id)) return;
   aboard.set(player.id, ship.typeId);
   if (seatsOf(ship)[0]?.id !== player.id) return;
-  if (ship.typeId === CART) notify(player, "§bLook along the rails where you want to go, back to turn round, down to stop. §7It burns Refined Amethyst from its slot, then from your bag.");
+  if (ship.typeId === DRILL) notify(player, "§bIt crawls the way you look and digs ahead. Look up to stop. §7It burns Refined Amethyst from its slot, then from your bag.");
+  else if (ship.typeId === CART) notify(player, "§bLook along the rails where you want to go, back to turn round, down to stop. §7It burns Refined Amethyst from its slot, then from your bag.");
   else if (ship.typeId === LIFT) notify(player, "§bLook up to go up, down to go down, ahead to stop. §7It burns Refined Amethyst from its slot, then from your bag.");
   else notify(player, "§bLook where you want to fly. §7Jump takes you up." + " It burns Refined Amethyst from its slot, then from your bag.");
   if (ship.getProperty(FUEL) === 0) refuse(player);
@@ -132,6 +135,7 @@ export function tickFleet() {
     if (ship.getProperty(HEIGHT) !== height) ship.setProperty(HEIGHT, height);
     if (ship.typeId === LIFT) { moveLift(ship, gap); continue; }
     if (ship.typeId === CART) { pushCart(ship); continue; }
+    if (ship.typeId === DRILL) { driveDrill(ship); continue; }
     if (ship.typeId === RAFT && seatsOf(ship).length) holds.delete(ship.id);
     else if (ship.typeId === RAFT) {   // its solid box never turns, so it turns square to the blocks
       const yaw = ship.getRotation().y, by = Math.round(yaw / 90) * 90 - yaw;
@@ -152,7 +156,16 @@ export function tickFleet() {
 }
 
 // ---- the lift
-export const RISE = 0.15, SINK = 0.05, LOOK = 25;   // blocks a tick: 3 a second up or down, 1 a second when it's out of fuel; degrees up or down you look before it moves
+export const RISE = 0.4, SINK = 0.05, LOOK = 25;   // blocks a tick: 8 a second up or down, 1 a second when it's out of fuel; degrees up or down you look before it moves
+/** How far it may climb in a tick before a rider's head touches the ceiling: at 8 blocks a second it would push them into the rock. */
+function roomAbove(lift) {
+  let room = Infinity;
+  for (const who of seatsOf(lift)) {
+    const at = who.getHeadLocation(), hit = lift.dimension.getBlockFromRay(at, { x: 0, y: 1, z: 0 }, { includePassableBlocks: false, maxDistance: 3 });
+    if (hit) room = Math.min(room, hit.block.location.y - at.y - 0.4);
+  }
+  return Math.max(0, room / 2);
+}
 /** Every other tick. Up while its pilot looks up, down while they look down, still otherwise, and square to the blocks, because its solid box never turns.
  *  Out of fuel with somebody on it, it sinks to the ground. Nobody on it: it stays where it is, so you can get off onto a tower and find it there. */
 function moveLift(lift, gap) {
@@ -163,6 +176,7 @@ function moveLift(lift, gap) {
   if (pilot && lift.getProperty(FUEL) !== 0) { const pitch = pilot.getRotation().x; go = pitch < -LOOK ? RISE : pitch > LOOK ? -RISE : 0; }
   else if (pilot) go = -SINK;
   if (go < 0) go = low ? 0 : -Math.min(-go, gap);
+  else if (go) go = Math.min(go, roomAbove(lift));
   lift.clearVelocity();
   if (go) { holds.delete(lift.id); lift.applyImpulse({ x: 0, y: go, z: 0 }); return; }
   if (low) return;
@@ -186,9 +200,37 @@ function pushCart(cart) {
   else if (speed < TOP) cart.applyImpulse({ x: dx * SHOVE, y: 0, z: dz * SHOVE });
 }
 
+// ---- the drill
+export const CRAWL = 0.1, TURN = 6, BITE = 10;   // blocks a tick it drives (2 a second), degrees it turns every other tick, ticks between bites
+const bites = new Map();   // drill id -> the tick of its last bite
+/** Every other tick. While its rider has fuel it turns toward where they look and crawls that way, and bites into what's ahead. Looking up, it stands. Nobody on it, or no fuel: it stands where it is. */
+function driveDrill(drill) {
+  const rider = seatsOf(drill).filter(isPlayer)[0];
+  if (!rider || drill.getProperty(FUEL) === 0) return;
+  const look = rider.getRotation(), yaw = drill.getRotation().y, by = ((look.y - yaw + 540) % 360) - 180, now = yaw + Math.max(-TURN, Math.min(TURN, by));
+  if (Math.abs(by) > 0.5) drill.setRotation({ x: 0, y: now });
+  if (look.x < -40) return;
+  const a = now * Math.PI / 180, fwd = { x: -Math.sin(a), z: Math.cos(a) }, v = drill.getVelocity();
+  drill.applyImpulse({ x: fwd.x * CRAWL - v.x, y: 0, z: fwd.z * CRAWL - v.z });
+  const t = system.currentTick;
+  if (t - (bites.get(drill.id) ?? -99) >= BITE) { bites.set(drill.id, t); bite(drill, fwd); }
+}
+/** The tunnel ahead: 3 blocks wide and 3 high from the ground it stands on, as far as the tip of the bit. Blocks drop as if mined. Bedrock, portals and the like, chests and everything else that holds items, water and lava stay. */
+export function bite(drill, fwd) {
+  const { x, y, z } = drill.location, side = { x: -fwd.z, z: fwd.x }, dim = drill.dimension; let dug = 0;
+  for (const d of [1.2, 2.2, 3.2]) for (let s = -1; s <= 1; s++) for (let u = 0; u < 3; u++) {
+    const at = { x: Math.floor(x + fwd.x * d + side.x * s), y: Math.floor(y + 0.1) + u, z: Math.floor(z + fwd.z * d + side.z * s) };
+    let b; try { b = dim.getBlock(at); } catch { continue; }
+    if (!b || b.isAir || b.isLiquid || UNBREAKABLE.has(b.typeId) || b.getComponent?.("minecraft:inventory")) continue;
+    try { dim.runCommand(`setblock ${at.x} ${at.y} ${at.z} air destroy`); dug++; } catch { /* unloaded */ }
+  }
+  if (dug) FX.sound(dim, "dig.stone", drill.location, { pitch: 0.8 });
+  return dug;
+}
+
 // ---- the slot, the chest, and packing up
 /** The crystals and the airship's chest in blocks: to the left, up and forward from the middle of the ship (tools/ships/model.py), with ROOM to miss them a little. */
-const ROOM = 0.2, OPENS = { [PLANE]: [[[-0.25, 0.56, -1.38], [0.25, 1.56, -0.87]]], [AIRSHIP]: [[[0.06, 1, 1.25], [0.81, 1.68, 1.94]], [[-0.44, 0.97, -0.69], [0.44, 1.88, 0.19]]], [RAFT]: [[[-0.38, 0.66, -2], [0.38, 1.47, -1.37]]], [LIFT]: [[[-1, 0.62, -0.9], [-0.5, 1.6, -0.35]]], [CART]: [[[-0.3, 0.4, 0.5], [0.3, 1.3, 1]]] };
+const ROOM = 0.2, OPENS = { [PLANE]: [[[-0.25, 0.56, -1.38], [0.25, 1.56, -0.87]]], [AIRSHIP]: [[[0.06, 1, 1.25], [0.81, 1.68, 1.94]], [[-0.44, 0.97, -0.69], [0.44, 1.88, 0.19]]], [RAFT]: [[[-0.38, 0.66, -2], [0.38, 1.47, -1.37]]], [LIFT]: [[[-1, 0.62, -0.9], [-0.5, 1.6, -0.35]]], [CART]: [[[-0.3, 0.4, 0.5], [0.3, 1.3, 1]]], [DRILL]: [[[-0.25, 0.62, -0.31], [0.25, 1.4, 0.19]]] };
 /** Does this player look at one of them? A line from the eyes against the boxes, turned with the ship. */
 export function atSlot(player, ship) {
   const yaw = ship.getRotation().y * Math.PI / 180, turned = ({ x, y, z }) => [x * Math.cos(yaw) + z * Math.sin(yaw), y, z * Math.cos(yaw) - x * Math.sin(yaw)];

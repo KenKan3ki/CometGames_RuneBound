@@ -1,0 +1,17 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.mcrpg.rune_drill.fly": {
+      "loop": true,
+      "bones": {
+        "bit": {
+          "rotation": [
+            0,
+            0,
+            "query.life_time * 540.0 * variable.ride"
+          ]
+        }
+      }
+    }
+  }
+}
