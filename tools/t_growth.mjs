@@ -31,17 +31,24 @@ ok(near(at[1], at[10]) && near(at[30] / at[1], 2.6) && near(at[50] / at[1], 4.2)
 // ---- Frenzy: free skills, one a second however fast you press
 { await start("barbarian", 50, "reckless_swing"); addMob("a", 0, 3, { max: 1e5 }); st(p).frenzyUntil = system.currentTick + 200; let n = 0; await run(100, (i) => { p.hp = 20; const was = st(p).lastCast; if (i % 4 === 0) castAction(p, "use"); if (st(p).lastCast !== was) n++; }); ok(n === 5, `5 seconds of fast presses in Frenzy: ${n} skills`); }
 
-// ---- the Warden
-const warden = (hp = 500) => addMob(`w${system.currentTick}`, 0, 4, { type: "minecraft:warden", max: 500, hp, families: ["monster", "warden"] });
-/** How many hits of 30 it takes, half a second apart and more. */
-async function hits(m) { let n = 0; while (!m.dead && m.hp > 0 && n < 200) { m.applyDamage(30, { cause: "entityAttack", damagingEntity: p }); n++; await run(11); } return n; }
-for (const [lvl, want] of [[1, 500], [10, 500], [11, 1000], [25, 1500], [35, 2000], [41, 2500], [50, 2500]]) {
-  await start("mage", lvl); const m = warden(); L.growMob(m, [p]); await run(2); const n = await hits(m) * 30; ok(n <= want + 30 && n >= want - 150, `level ${lvl}: a Warden takes ${n} damage (${want})`); if (lvl === 50) ok(L.killXp(m) === 4000, "and still gives 4000 XP");
+// ---- the sigil bosses (engine/tough.js)
+const OWN = { warden: 500, wither: 600, ender_dragon: 200, elder_guardian: 80 };
+const boss = (type, o = {}) => { const m = addMob(`${type}${system.currentTick}`, 0, 4, { type: `minecraft:${type}`, max: OWN[type], families: ["monster", type], ...o }); world.__emit("entitySpawn", { entity: m, cause: "Spawned" }); return m; };
+/** How much it takes, in hits of `n`. */
+async function takes(m, n = 30) { let sum = 0; while (!m.dead && m.hp > 0 && sum < 9000) { m.applyDamage(n, { cause: "entityAttack", damagingEntity: p }); sum += n; await run(11); } return sum; }
+for (const [type, lvl, want] of [["warden", 1, 500], ["warden", 10, 500], ["warden", 11, 1000], ["warden", 25, 1500], ["warden", 35, 2000], ["warden", 41, 2500], ["warden", 50, 2500],
+  ["elder_guardian", 1, 80], ["elder_guardian", 20, 400], ["elder_guardian", 50, 1000], ["ender_dragon", 1, 200], ["ender_dragon", 30, 750], ["ender_dragon", 50, 1250], ["wither", 1, 600], ["wither", 40, 2000], ["wither", 50, 2500]]) {
+  await start("mage", lvl); const m = boss(type); await run(25); const n = await takes(m); ok(n <= want + 30 && n >= want - 90, `level ${lvl}: ${type} takes ${n} damage (${want})`); if (lvl === 50 && type === "warden") ok(L.killXp(m) === 4000, "and still gives 4000 XP");
 }
-{ await start("mage", 50); const m = warden(); ok(m.hp === 500 && !m.fx?.health_boost && !m.fx?.strength, "its health bar and its hits stay the game's"); const boss = addMob("b", 0, 6, { type: "minecraft:wither", max: 600, families: ["monster", "wither"] }); L.growMob(boss, [p]); boss.applyDamage(100, { cause: "entityAttack", damagingEntity: p }); await run(3); ok(boss.hp === 500, "the Wither doesn't change"); }
-{ await start("mage", 50); const m = warden(); L.growMob(m, [p]); await run(2); m.applyDamage(100, {}); await run(3); ok(near(m.hp, 480), `100 damage takes 20 of its 500 (${m.hp})`);
-  // the chunk is left and comes back
-  m.isValid = false; await run(12); m.isValid = true; m.applyDamage(100, {}); await run(12); const without = m.hp; world.__emit("entityLoad", { entity: m }); await run(1); m.applyDamage(100, {}); await run(3); ok(near(without, 380) && near(m.hp, 360), `it's as tough after a reload (${m.hp})`); }
+{ await start("mage", 50); for (const [type, want] of [["warden", 2500], ["wither", 2500]]) { const m = boss(type); await run(25); const n = await takes(m, 200); ok(n >= want - 400, `big hits of 200: ${type} takes ${n} of ${want}`); } }
+{ await start("mage", 50); const m = boss("wither"); await run(25); ok(m.hp === 600 && !m.fx.health_boost && !m.fx.strength, "the Wither's bar and its hits stay the game's"); const seen = []; for (let k = 0; k < 20; k++) { m.applyDamage(100, {}); await run(11); seen.push(m.hp); } ok(seen.every((x, i) => !i || x < seen[i - 1]) && seen[9] > 300 && seen[19] < 300, `its bar goes down with every hit, to half after about 60% (${Math.round(seen[9])}, ${Math.round(seen[19])})`); }
+{ await start("mage", 50); const m = boss("warden"); await run(25); for (let k = 0; k < 10; k++) { m.applyDamage(100, {}); await run(11); } const bar = m.hp;   // 1500 left: the chunk is left and comes back
+  m.isValid = false; await run(12); m.isValid = true; world.__emit("entityLoad", { entity: m }); await run(25); const n = await takes(m); ok(near(m.hp, 0, 30) && n >= 1400 && n <= 1560, `it keeps what it had left after a reload (${bar.toFixed(1)}, then ${n})`); }
+{ await start("mage", 5); const m = boss("elder_guardian"); await run(25); const low = m.health.effectiveMax; p.dp["mcrpg:prog"] = JSON.stringify({ mage: { lvl: 41, xp: 0 } }); await run(25); ok(low === 80 && m.hp === 1000, `one that stood there since level 5 is ready for a level 41 player (${low}, ${m.hp})`);
+  m.applyDamage(100, {}); await run(3); p.dp["mcrpg:prog"] = JSON.stringify({ mage: { lvl: 20, xp: 0 } }); await run(45); ok(m.hp === 900 && m.health.effectiveMax === 1000, "and doesn't change in the middle of a fight"); }
+{ await start("mage", 30); p.location = { x: 400, y: 64, z: 0 }; const m = boss("ender_dragon"); await run(25); p.location = { x: 100, y: 64, z: 0 }; m.applyDamage(50, { cause: "projectile", damagingEntity: p }); await run(3); ok(near(m.hp, 200 * Math.sqrt(700 / 750), 1), `a dragon hit before it was ready gets its health at that hit (${m.hp.toFixed(1)})`);
+  for (let k = 0; k < 7; k++) { await run(11); m.applyDamage(50, {}); } await run(3); const before = m.hp; m.hp += 1; await run(3); const left = (b) => 750 * (b / 200) ** 2; ok(near(left(m.hp) - left(before), 750 / 200, 0.1), `an end crystal gives the same share back as in the game (${(left(m.hp) - left(before)).toFixed(2)} for 1 of 200)`); }
+{ await start("mage", 50); const m = boss("breeze", { max: 30 }); L.growMob(m, [p]); await run(25); ok(m.health.effectiveMax === 62, "the Breeze grows like any other mob"); }
 
 // ---- what the pages and scrolls say
 const bolt = get("arcane_bolt"), text = (d, n) => Object.values(T.atLevel(d, n).tools)[0].text;

@@ -11,7 +11,7 @@ import { system, world } from "@minecraft/server";
 import { classOf, levelOf } from "./classes.js";
 import { stageAt } from "./helper_growth.js";
 
-/** each: health up to level 10, and again for every stage above (at 11, 21, 31 and 41). Less than its own health changes nothing. */
+/** each: twice this from level 11, 3 times from 21, 4 from 31, 5 from 41. Up to level 10 a boss keeps its own health. */
 const TOUGH = {
   "minecraft:elder_guardian": { each: 200, boost: true },
   "minecraft:ender_dragon": { each: 250, bend: 0.5 },   // it flies, and only its head takes full damage
@@ -38,7 +38,7 @@ function add(e) {
     run ??= system.runInterval(tick, 1);
   } catch { /* gone */ }
 }
-/** The health it should have for the nearest player, or undefined with nobody near. */
+/** The health it should have for the nearest player: 0 is its own, undefined means nobody is near. */
 function wanted({ e, kind }) {
   let near, best = FAR;
   for (const p of world.getAllPlayers()) {
@@ -46,12 +46,13 @@ function wanted({ e, kind }) {
     const d = Math.hypot(p.location.x - e.location.x, p.location.z - e.location.z);
     if (d < best) { best = d; near = p; }
   }
-  return near && kind.each * (1 + stageAt(levelOf(near)));
+  const stage = near && stageAt(levelOf(near));
+  return stage && kind.each * (1 + stage);
 }
 /** Set its health for this fight. `bar`: what it had before the hit that started it. */
 function start(w, h, bar) {
   const all = wanted(w);
-  if (!all || all === w.all) return;
+  if (all === undefined || all === w.all) return;
   if (w.kind.boost) {
     const fx = w.e.getEffect("health_boost"), own = h.effectiveMax - (fx ? 4 * (fx.amplifier + 1) : 0), lost = Math.max(0, h.effectiveMax - h.currentValue);
     if (fx) w.e.removeEffect("health_boost");
