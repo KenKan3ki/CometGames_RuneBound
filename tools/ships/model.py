@@ -9,10 +9,11 @@ from kit import GLOW, LIGHT, Model, Prop, noise, pick, rgb
 import legs
 
 R = {"wood": ["#1f150b", "#341f14", "#45291c", "#5c3a22", "#74502f"], "iron": ["#17191f", "#2a2d36", "#3d4049", "#55575f", "#7f828b"], "brass": ["#5a3410", "#966822", "#d4a23e", "#ffe282"], "stone": ["#383b3d", "#4a4d4e", "#5c5f5f", "#707370", "#858881"],
-     "cloth": ["#96703f", "#c39a5e", "#dbb87c", "#ecd3a0", "#f8e8c4"], "leather": ["#2e1a12", "#4a2a1c", "#663a25", "#7f4d31"], "rope": ["#4b3520", "#6c4e2e", "#8f6b40", "#b38c58"], "crystal": ["#4b2a86", "#6b3bb0", "#8a4fd0", "#b17df0", "#d7b2ff", "#f7ecff"]}
+     "cloth": ["#96703f", "#c39a5e", "#dbb87c", "#ecd3a0", "#f8e8c4"], "leather": ["#2e1a12", "#4a2a1c", "#663a25", "#7f4d31"], "fire": ["#c8480f", "#f0761d", "#ffb13d", "#fff0b8"], "soot": ["#13111b", "#201c2d", "#312b44", "#463e60"], "rope": ["#4b3520", "#6c4e2e", "#8f6b40", "#b38c58"], "crystal": ["#4b2a86", "#6b3bb0", "#8a4fd0", "#b17df0", "#d7b2ff", "#f7ecff"]}
 # the two signs, as they are drawn in the guide. a, b, c: dimmer at the ends of a line, brightest in one spot
 SIGNS = {"lift": "...b... ..b.b.. .b...b. a.....a ...a... ...c... .accca.".split(), "push": "a..a... b...b.. b....b. b.....c b....b. b...b.. a..a...".split(),
-         "turn": "..bbb.. .b...b. b.....b b..c..b .....ab a...ba. .aaa...".split()}   # invented for the Rune Drill (January 1, 2027): a ring that doesn't close, with its hub
+         "turn": "..bbb.. .b...b. b.....b b..c..b .....ab a...ba. .aaa...".split(),
+         "heat": "...c... ..b.b.. .b...b. .b.a.b. b.a.a.b .b...b. ..aaa..".split()}   # invented for the Rune Forge: a flame with a flame inside   # invented for the Rune Drill (January 1, 2027): a ring that doesn't close, with its hub
 INKS = {"a": "#b17df0", "b": "#d7b2ff", "c": "#f7ecff"}
 COLD, WOKEN, LIT = range(3)                          # nobody aboard; aboard and still on the ground: all but the Lift runes; in the air: all of them
 
@@ -74,6 +75,10 @@ def shader(m, glow):
             t = .44 + .28 * noise(along / 5, row * 3.1, 1.3, f"wood{row}") + .16 * noise(along, across, 2.2, "wood") + L + edge(f, x, y, w, h)
             if min(w, h) > 4 and (math.floor(across) % 4 == 0 or math.floor(along + row * 11) % 26 == 0): t -= .24
             return pick(R["wood"], t)
+        if mat == "fire":                                               # the forge's fire: burning while it works, embers when it's cold
+            t = .25 + .55 * noise(x, y * 1.6, 2, key) + .25 * (1 - y / max(1, h))
+            return pick(R["fire"], t) + (GLOW,) if glow else pick(R["soot"], .35 + .5 * noise(x, y, 2, key))
+        if mat == "soot": return pick(R["soot"], .3 + .4 * noise(x, y, 2, key))
         if mat == "crystal":
             t = .30 + .20 * (((x * 2 + y) // 3) % 3) + .20 * noise(x, y, 3, key) + L * .6 + (.18 if x == 0 or y == 0 else 0)
             return pick(R["crystal"][2:] if glow else R["crystal"], t if glow else t - .25) + ((GLOW,) if glow else ())
@@ -82,7 +87,7 @@ def shader(m, glow):
             if f == face or face == "out" and f in ("east", "west"):
                 a, b, W, H = (x, h - 1 - y, w, h) if f == "up" and name[:4] == "lift" else (y, x, h, w) if f == "up" else (x, h - 1 - y, w, h) if f == "down" else (x, y, w, h)              # up: the sign points to the front
                 at = lambda a, b: (lambda q, r: sign[r][q] if 0 <= q < 7 and 0 <= r < 7 else ".")((a - (W - 7 * size) // 2) // size, (b - (H - 7 * size) // 2) // size)
-                assert (W - 7 * size) % 2 == (H - 7 * size) % 2 == 0, (key, W, H); ink, lit = at(a, b), glow == LIT or glow == WOKEN and name[:4] in ("push", "turn")
+                assert (W - 7 * size) % 2 == (H - 7 * size) % 2 == 0, (key, W, H); ink, lit = at(a, b), glow == LIT or glow == WOKEN and name[:4] in ("push", "turn", "heat")
                 if ink != ".": return rgb(INKS[ink]) + (GLOW,) if lit else rgb("#26282b")
                 if at(a, b + 1) != ".": return pick(R["stone"], .05)      # carved, not painted: dark above the groove, light under it
                 if at(a, b - 1) != ".": return pick(R["stone"], 1)
@@ -281,7 +286,26 @@ def drill():
     # the source: a crystal in an iron cradle on top, behind the drum
     m.box("body", (-4, 10, -3), (8, 3, 8), "iron"); m.box("body", (-2.5, 12.5, -1.5), (5, 7, 5), "crystal", rot=(-6, 45, 0), pivot=(0, 13, 1)); m.box("body", (-1.5, 19, -.5), (3, 3, 3), "crystal", rot=(-6, 45, 0), pivot=(0, 13, 1)); m.box("body", (1, 12.5, 2), (3, 5, 3), "crystal", rot=(12, 20, -14), pivot=(2, 13, 3))
     return m
+def forge():
+    """A stone furnace banded with dark iron, a real fire in its mouth, the Heat rune above the mouth, a crystal on top and a small anvil on a block beside it.
+    Version A of John's pick (January 1, 2027). It smelts what you give it and melts snow and ice around it while it works (engine/forge.js)."""
+    b = [("root", None, (0, 0, 0), None), ("body", "root", (0, 0, 0), None)]
+    m = Ship("rune_forge", (512, 256), b, {"visible_bounds_width": 4, "visible_bounds_height": 4, "visible_bounds_offset": [0, 1.5, 0]})
+    m.box("body", (-14, 0, -14), (28, 30, 28), "stone")
+    m.box("body", (-15, 0, -15), (30, 4, 30), "iron", inf=.1); m.box("body", (-15, 26, -15), (30, 4, 30), "iron", inf=.1)
+    for i, (x, z) in enumerate([(-15.5, -15.5), (12.5, -15.5)]): m.box("body", (x, 0, z), (3, 30, 3), "iron", inf=.15, **({"key": "edge"} if not i else {"like": "edge"}))
+    # the mouth, with the fire in it
+    m.box("body", (-7, 4, -15), (14, 11, 2), "soot"); m.box("body", (-6, 5, -15.6), (12, 8, 1), "fire")
+    m.box("body", (-8, 15, -16), (16, 2, 3), "brass"); m.box("body", (-8, 4, -16), (2, 11, 3), "iron"); m.box("body", (6, 4, -16), (2, 11, 3), "iron")
+    # the Heat rune, above the mouth
+    m.box("body", (-5.5, 16.5, -16.4), (11, 9, 3), "heat:north")
+    # the worktop, and the source on it
+    m.box("body", (-13, 30, -13), (26, 2, 26), "stone")
+    m.box("body", (-4, 32, -2), (8, 3, 8), "iron"); m.box("body", (-2.5, 34.5, -.5), (5, 10, 5), "crystal", rot=(-6, 45, 0), pivot=(0, 35, 2)); m.box("body", (-1.5, 44, .5), (3, 3, 3), "crystal", rot=(-6, 45, 0), pivot=(0, 35, 2)); m.box("body", (1, 34.5, 3), (3, 5, 3), "crystal", rot=(12, 20, -14), pivot=(2, 35, 4))
+    # the smith's block and anvil beside it
+    m.box("body", (14, 0, -8), (12, 14, 16), "wood"); m.box("body", (15, 14, -6), (10, 2, 12), "iron"); m.box("body", (17, 16, -5), (6, 5, 10), "iron")
+    return m
 LIFT_SEATS = [(7, -7), (-7, -7), (7, 6), (-3, 6)]   # -z is the front here; the pilot first
 CUSHIONS = [(0, -19), (24, 0), (-24, 0), (20, 22), (-20, 22)]   # -z is the front here
 ARM = 40                                              # degrees the long end hangs down when the sling is ready
-SHIPS = {"rune_plane": lambda: settle(plane()), "rune_airship": lambda: settle(airship()), "rune_sling": lambda: settle(sling()), "rune_raft": lambda: settle(raft()), "rune_lift": lambda: settle(lift()), "rune_rail_cart": lambda: settle(rail_cart()), "rune_drill": lambda: settle(drill())}
+SHIPS = {"rune_plane": lambda: settle(plane()), "rune_airship": lambda: settle(airship()), "rune_sling": lambda: settle(sling()), "rune_raft": lambda: settle(raft()), "rune_lift": lambda: settle(lift()), "rune_rail_cart": lambda: settle(rail_cart()), "rune_drill": lambda: settle(drill()), "rune_forge": lambda: settle(forge())}

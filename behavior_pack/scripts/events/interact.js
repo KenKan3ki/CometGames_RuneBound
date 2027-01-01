@@ -9,6 +9,7 @@ import { onAnvil } from "../engine/mace.js";
 import { isPlayer } from "../engine/player.js";
 import { isBookType } from "../engine/registry.js";
 import { onInteract as sendAway } from "../engine/send_away.js";
+import { onForge } from "../engine/forge.js";
 import { onShip } from "../engine/ships.js";
 import { st } from "../engine/state.js";
 import { pressUse } from "./right_click.js";
@@ -71,4 +72,4 @@ world.afterEvents.playerBreakBlock.subscribe(({ block, brokenBlockPermutation })
 });
 
 // ---- Mobs: your own minion or risen is sent away, a ship's slot is opened, a hawk is fed ----
-world.beforeEvents.playerInteractWithEntity.subscribe((ev) => { if (!sendAway(ev) && !onShip(ev)) onFeedHawk(ev); });
+world.beforeEvents.playerInteractWithEntity.subscribe((ev) => { if (!onForge(ev) && !sendAway(ev) && !onShip(ev)) onFeedHawk(ev); });
