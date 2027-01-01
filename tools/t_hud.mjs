@@ -64,7 +64,7 @@ await be("locked", "summoner", { res: 20, locked: 80 }); ok(count(/\$/g) === 16 
 await be("souls", "necromancer", { res: 24, hp: 20 }); ok(count(/[A-T]3/g) === 20, "24 of 24 souls");
 // bars that grew: the same 20 pieces, each worth more, and up to 11 gems
 await be("vg50", "vanguard", { lvl: 50, res: 150 }); ok(has("x1y5z0") && count(/[A-T]3/g) === 15, "Vanguard level 50: 150 of 200 fills three quarters");
-await be("sum50", "summoner", { lvl: 50, res: 105, locked: 95 }); ok(has("x1y0z5") && count(/\$/g) === 10 && count(/[A-T]1/g) === 10, "Summoner level 50: a dragon and an imp lock 95 of 200, 105 are free");
+await be("rage50", "barbarian", { lvl: 50, res: 150 }); await be("sum50", "summoner", { lvl: 50, res: 105, locked: 95 }); ok(has("x1y0z5") && count(/\$/g) === 10 && count(/[A-T]1/g) === 10, "Summoner level 50: a dragon and an imp lock 95 of 200, 105 are free");
 await be("sumall", "summoner", { lvl: 50, res: 0, locked: 200 }); ok(has("z0") && count(/\$/g) === 20 && count(/[A-T]1/g) === 0, "all of it locked: padlocks from end to end");
 await be("sum100", "summoner", { lvl: 100, res: 300 }); ok(has("x3y0z0") && count(/[A-T]1/g) === 20, "level 100: 300 of 300");
 for (const [n, lvl, res, all] of [["seven30", 30, 7, 7], ["eight", 50, 6, 8], ["ten", 100, 7, 10]]) { await be(n, "fighter", { lvl, res }); ok(has(`X${all}`, `Y${res}`) && !has(`Y${res + 1}`), `Fighter level ${lvl}: ${res} of ${all} actions`); }

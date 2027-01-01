@@ -2,7 +2,7 @@
 
 This is the one page to read before you change anything, for any AI or person. You need nothing but this repo.
 
-**Version in this repo: 0.75.0** (last release, December 31, 2026). Page last updated on December 31, 2026.
+**Version in this repo: 0.76.0** (January 1, 2027). Page last updated on January 1, 2027.
 
 > **Keep this page true.** Whoever changes Runebound updates this page **in the same commit** as the work: the version above, "Right now", and any rule that changed. Rewrite the lines, don't add a history: history goes in `docs/notes/<version>.md`. `sh tools/runall.sh` fails when the version above isn't the one in the manifest, but only you can keep the rest right.
 
@@ -13,14 +13,14 @@ CometGames: Runebound is a class RPG add-on for Minecraft Bedrock: a behavior pa
 - **Ten classes**, each with its own bar and weapon: Mage, Fighter, Vanguard, Barbarian, Ranger, Rogue, Cleric, Bard, Summoner, Necromancer. What each does, in player words: `behavior_pack/scripts/engine/class_guide.js`.
 - **319 scrolls** hold skills. You put them on weapons and armor at the Arcane Table. Four kinds: Active (a button), Strike (every few hits), Guard (armor), Hybrid (button or armor).
 - **60 runes** change a skill, **41 seals** add a power to gear, **15 trinkets** have charges and are found in chests.
-- **Levels** stop at 10, 20, 30, 40 and 50 until you beat a boss for its sigil (`engine/levels.js`).
+- **Levels** stop at 10, 20, 30, 40 and 50 until you beat a boss for its sigil (`engine/levels.js`). The last gate's level is the max, and mastery starts there.
 - **Machines:** the Rune Plane and the Rune Airship fly (`engine/ships.js`), the Rune Raft flies and you can stand on it (same file), the Rune Sling throws you (`engine/sling.js`). All but the sling burn Refined Amethyst out of their own slot (`engine/fuel.js`), and the pilot of the plane and the airship can't cast (`engine/helm.js`).
 - Also: summons, a tameable hawk, the mini boss Old Strawjack, side skills, 49 meals with crops and a Butcher Table, a Grimoire (the in-game book).
 - **Needs Minecraft 26.70**, @minecraft/server 2.5.0 and server-ui 2.0.0. No beta APIs.
 
-## Right now (December 31, 2026)
+## Right now (January 1, 2027)
 
-This is release 0.75.0: the Necromancer gets souls from hitting a boss, Raise Dead digs up a skeleton when no body is near, and a risen's kill counts as its owner's everywhere (`docs/notes/0.75.0.md`). The Elder Guardian, Ender Dragon and Wither grow with your level like the Warden (`docs/notes/tougher-bosses.md`). In 0.74.2: the Rune Plane is a bit faster, about 15 blocks a second (`docs/notes/0.74.2.md`). In 0.74.1: the Rune Raft no longer drifts up, comes down when nobody is on it, and has the crystal slot too (`docs/notes/0.74.1.md`). In 0.74.0: the Rune Plane and the Rune Airship burn Refined Amethyst from a slot of their own, the airship has a chest that opens, and the pilot can't cast (`docs/notes/0.74.0.md`). In 0.73.1 (`docs/notes/0.73.1.md`): the Rune Raft, a flying deck to stand on, and the Rune Sling throws about 90 blocks instead of 20 (`docs/notes/0.72.3.md`). In 0.73.0 (`docs/notes/0.73.0.md`): skills hit harder with your level, high level scrolls start stronger, and the Warden has up to 2,500 health. In 0.72.0 (`docs/notes/0.72.0.md`): taunt that turns monsters round, summons that cost the mana they lock, Refined Amethyst, 20 RunePunk particles, the Lute, 13 new spell models, the Grapple with a launch, the Rune Plane, the Rune Airship, and flyers that land and walk. The numbers 0.71.0 to 0.71.6 were only test zips.
+This is 0.76.0: every class bar grows with level (twice as big at 50, three times at 100), the Summoner can lock the whole bar, so a dragon and an imp stay together, and Frenzy still starts at 100 Rage (`docs/notes/0.76.0.md`). The max level is still 50 and will be 60 with his friend's first boss, 100 in the end, with mastery always at the max (`docs/plans/max-level.md`). In 0.75.0: the Necromancer gets souls from hitting a boss, Raise Dead digs up a skeleton when no body is near, and a risen's kill counts as its owner's everywhere (`docs/notes/0.75.0.md`). The Elder Guardian, Ender Dragon and Wither grow with your level like the Warden (`docs/notes/tougher-bosses.md`). In 0.74.2: the Rune Plane is a bit faster, about 15 blocks a second (`docs/notes/0.74.2.md`). In 0.74.1: the Rune Raft no longer drifts up, comes down when nobody is on it, and has the crystal slot too (`docs/notes/0.74.1.md`). In 0.74.0: the Rune Plane and the Rune Airship burn Refined Amethyst from a slot of their own, the airship has a chest that opens, and the pilot can't cast (`docs/notes/0.74.0.md`). In 0.73.1 (`docs/notes/0.73.1.md`): the Rune Raft, a flying deck to stand on, and the Rune Sling throws about 90 blocks instead of 20 (`docs/notes/0.72.3.md`). In 0.73.0 (`docs/notes/0.73.0.md`): skills hit harder with your level, high level scrolls start stronger, and the Warden has up to 2,500 health. In 0.72.0 (`docs/notes/0.72.0.md`): taunt that turns monsters round, summons that cost the mana they lock, Refined Amethyst, 20 RunePunk particles, the Lute, 13 new spell models, the Grapple with a launch, the Rune Plane, the Rune Airship, and flyers that land and walk. The numbers 0.71.0 to 0.71.6 were only test zips.
 
 | Work in progress | Where | State |
 | --- | --- | --- |
@@ -29,7 +29,7 @@ This is release 0.75.0: the Necromancer gets souls from hitting a boss, Raise De
 
 **Still open with John,** ask one at a time:
 
-- Nobody has tried 0.73.0 to 0.75.0 in Minecraft, apart from the raft of 0.73.1. First: crouch and use the plane's crystal, close the screen, and see if his own bag still opens. Then a boss with the Necromancer, the dragon (can a script change its health at all?), the raft, the plane's speed.
+- Nobody has tried 0.73.0 to 0.76.0 in Minecraft, apart from the raft of 0.73.1. First: a dragon and an imp together, and a full bar of minions at level 50. Then: crouch and use the plane's crystal, close the screen, and see if his own bag still opens. Then a boss with the Necromancer, the dragon (can a script change its health at all?), the raft, the plane's speed.
 - Which of the seven class fixes does he want? We suggested all but the two renames.
 - After that we suggested the new looks for the Washi, Atlas and Castle armor, pictures first.
 - His friend's first boss after level 50: John wants about 5 minutes for one player. With the damage of 0.73.0 that's about 12,000 health, plus 9,000 for each extra player. The friend builds it, not us. It has to be added to `isBoss` in `engine/config.js`, or hits on it give no souls.
@@ -88,7 +88,7 @@ Not in the repo: old zips, renders, John's original art, Minecraft's own files. 
 6. **In the same commit:** the work, its note in `docs/notes/<version>.md` (what changed, how it works, what wasn't tried in Minecraft, what to ask John), its line in `docs/README.md`, the row in `BACKLOG.md`, and this page.
 7. Push small commits. Never force-push. While Runebound is still being tested, finished work goes straight to main (John, December 31: "we are still in the testing phase and no one will see the pack for now so everything can go on git"). Half-done work goes on a branch, and "Right now" says so. Can't push? Give John the changed files and the new text for this page.
 
-**Zip, only after his OK:** set `old` in `tools/pack.py` to the version the manifests have now (it's `[0,75,0]`, right for the next one). Then `python3 tools/pack.py <version>` (needs Pillow). It runs every test, sets the version and writes `/tmp/w/Runebound-<version>.zip`. Then set `old` and this page to the new version. Don't commit zips.
+**Zip, only after his OK:** set `old` in `tools/pack.py` to the version the manifests have now (it's `[0,76,0]`, right for the next one). Then `python3 tools/pack.py <version>` (needs Pillow). It runs every test, sets the version and writes `/tmp/w/Runebound-<version>.zip`. Then set `old` and this page to the new version. Don't commit zips.
 
 The tests play a mock of Minecraft. They catch broken code, not how something looks, feels or loads. Only John can check that, so end each piece of work with the few things he should try.
 

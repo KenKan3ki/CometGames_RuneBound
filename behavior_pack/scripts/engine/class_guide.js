@@ -59,7 +59,7 @@ const GUIDE = {
     "Easy to miss": "songs keep playing when you hold another item.",
   }],
   summoner: ["Call minions that fight for you and choose who they go after.", {
-    "Mana": `refills ${R.bound.perSec} a second. ${bar("bound")} The mana a minion costs stays locked while it lives: the padlocks on the bar. You can lock all of it.`,
+    "Mana": `refills ${R.bound.perSec} a second. ${bar("bound")} The mana a minion costs stays locked while it lives: the chains on the bar. You can lock all of it.`,
     "Modes": "crouch and tap a minion with something in your hand to switch them all: attack on sight, attack what I hit, defend, or standby.",
     "Send away": "tap a minion with an empty hand. Its mana is unlocked and refills.",
     "Easy to miss": "every scroll on a button needs mana that isn't locked. With the whole bar locked, only Strike and armor scrolls still work. Send a minion away to get some back.",

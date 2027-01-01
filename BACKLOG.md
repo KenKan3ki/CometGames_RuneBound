@@ -1,6 +1,6 @@
 # Runebound backlog
 
-Up to date for version 0.75.0, checked on December 31, 2026. This is the only backlog: every session reads and changes it here.
+Up to date for version 0.76.0, checked on January 1, 2027. This is the only backlog: every session reads and changes it here.
 
 **How to update it:** pull first, then move or edit the row in the same commit as the work. John decides the order, and nothing gets built from here until he says so. New ideas from him go under Next. Numbers in brackets are the version's note in `docs/notes/`.
 
@@ -39,6 +39,7 @@ The tests pass for all of these, but only John can say if they work in Minecraft
 
 | Item | What John asked for | What to check |
 | --- | --- | --- |
+| Bars that grow with level | "I feel like each classes bar should get more charges as they level up because a lvl 50 summoner can only summon one dragon and nothing else", and "i cant summon a dragon and a fire imp which comes to 95 total mana" (December 31). 0.76.0: every bar doubles by level 50 and triples by 100, the Summoner can lock all of it ([docs/notes/0.76.0.md](docs/notes/0.76.0.md)) | Do a dragon and an imp stay together? Is a level 50 Summoner too strong now (up to ten wolves, and sigil bosses fall in two thirds of the time or less)? Are the Fighter's 8 gems clear on the TV and the phone? Barbarian: is it clear that the Rage you keep after Frenzy is for skills? |
 | Skills that grow, and a tougher Warden | "why is a lvl 50 spell still doing 2 damage. Remember that by then, they'll be post warden", then "make them grow faster and high level scrolls get a higher start", then "Yes, tougher Warden" (December 31). 0.73.0: 4.2 times the damage at level 50, 39 high level scrolls start stronger, the Warden has 2,500 health for a level 41 to 50 player ([docs/notes/0.73.0.md](docs/notes/0.73.0.md)) | Do level 40 to 50 scrolls feel worth it, and is any too strong? How long does the Warden take, and with which class? Is one skill a second in Frenzy still fun? The other bosses: next row |
 | Necromancer in boss fights | "do 2 and 3, also, make it so, if its not already done, that the necromancers summons kills count as your own and that you can raise them as your dead" (December 31). 0.75.0: hits on a boss give 1 soul a second, Raise Dead digs up a skeleton when no body is near and you have a place left, and a risen's kill sets off Kill a mob, Feast and Mana Crystals too ([docs/notes/0.75.0.md](docs/notes/0.75.0.md)). The numbers are our pick | At a boss with an empty bar: do souls come in, does a skeleton climb out and shoot? Does a scroll on Kill a mob go off when a risen kills? |
 | Tougher sigil bosses | "do 2" (December 31), after the Warden. At its gate's level: Elder Guardian 400 health, Ender Dragon 750, Wither 2,000 ([docs/notes/tougher-bosses.md](docs/notes/tougher-bosses.md)). The Breeze stays as it is. The health is our pick | Does the Wither take about a minute, and does its bar look right? Does the dragon really have more health, and do the crystals still matter? Are three Elder Guardians of 400 too long under water? |
@@ -124,6 +125,8 @@ The tests pass for all of these, but only John can say if they work in Minecraft
 | Hold skills | The five hold to cast skills go on any button (0.24.1, and only buttons since 0.53.0) | Casting them on another button |
 
 ## Later
+
+**Levels up to 100.** John, January 1: "Theres 9 more bosses after the lvl 50 boss. So the max level will eventually be level 100", and "Keep mastery at the current possible max level so 50 and soon 60 with the new boss comming. But keep this in mind". So: 60 comes next, with his friend's first boss, then one more gate for each boss, and mastery always starts at the max of the moment. The bars are ready for it (0.76.0). The steps, and what else has to grow: [docs/plans/max-level.md](docs/plans/max-level.md). Build nothing of it before a boss is in.
 
 From the design plan in [docs/plans/classes-design-and-research.md](docs/plans/classes-design-and-research.md), not started:
 
