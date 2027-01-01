@@ -57,6 +57,7 @@ They come from what he said, and the quotes are his exact words. They stand unti
 11. **Spells can hit players.** "Party: on/off" in the Grimoire decides it (`engine/party.js`). Real parties come later.
 12. **Bosses after level 50 are his friend's.** Ours are mini bosses, on hold until he brings them up.
 13. **Particles aren't always on:** only near a player and few at a time.
+14. **Done is only a first draft:** "When you think you're done, treat that as your first draft. Have a fresh subagent critique it like a picky expert would, and then take another full pass. At the end, tell me what's still weak or what you couldn't check." (January 1). This is his standing yes to start that one subagent. Give it the files or pictures and what he asked for, not your own opinion of the work. No subagents in your tool? Do the picky look yourself and tell him so.
 
 **The style is RunePunk:** a medieval world where a carved, glowing rune does what steam or electricity does elsewhere. Read `docs/plans/runepunk.md` before you draw or design anything new. The word stays out of the add-on's name.
 
@@ -85,8 +86,9 @@ Not in the repo: old zips, renders, John's original art, Minecraft's own files. 
 3. Open the notes that `docs/README.md` names for it, then only the code you need.
 4. Make the change, with a test in `tools/t_*.mjs` when it changes how the game plays. A skill file's damage is what it does up to level 10; `engine/growth.js` does the rest (0.73.0).
 5. **Test:** `sh tools/runall.sh` (one to two minutes; Node and Python 3, nothing to install). It prints only what failed, and must end without a FAILED line. One file: `sh tools/run_node.sh t_rb.mjs`. For a change that shouldn't alter play, compare with `tools/replay.sh` (`docs/notes/0.23.1.md`).
-6. **In the same commit:** the work, its note in `docs/notes/<version>.md` (what changed, how it works, what wasn't tried in Minecraft, what to ask John), its line in `docs/README.md`, the row in `BACKLOG.md`, and this page.
-7. Push small commits. Never force-push. While Runebound is still being tested, finished work goes straight to main (John, December 31: "we are still in the testing phase and no one will see the pack for now so everything can go on git"). Half-done work goes on a branch, and "Right now" says so. Can't push? Give John the changed files and the new text for this page.
+6. **Critique and second pass** (John's rule 14), then test again. Do this before you show him pictures, push to main or make a zip.
+7. **In the same commit:** the work, its note in `docs/notes/<version>.md` (what changed, how it works, what wasn't tried in Minecraft, what to ask John), its line in `docs/README.md`, the row in `BACKLOG.md`, and this page.
+8. Push small commits. Never force-push. While Runebound is still being tested, finished work goes straight to main (John, December 31: "we are still in the testing phase and no one will see the pack for now so everything can go on git"). Half-done work goes on a branch, and "Right now" says so. Can't push? Give John the changed files and the new text for this page.
 
 **Zip, only after his OK:** set `old` in `tools/pack.py` to the version the manifests have now (it's `[0,76,0]`, right for the next one). Then `python3 tools/pack.py <version>` (needs Pillow). It runs every test, sets the version and writes `/tmp/w/Runebound-<version>.zip`. Then set `old` and this page to the new version. Don't commit zips.
 
