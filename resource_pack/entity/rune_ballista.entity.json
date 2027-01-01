@@ -1,0 +1,30 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "mcrpg:rune_ballista",
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "textures": {
+        "cold": "textures/entity/rune_ballista_cold",
+        "lit": "textures/entity/rune_ballista_lit"
+      },
+      "geometry": {
+        "default": "geometry.mcrpg.rune_ballista"
+      },
+      "animations": {
+        "fly": "animation.mcrpg.rune_ballista.fly"
+      },
+      "scripts": {
+        "scale": "query.is_in_ui ? 0.3 : 1.0",
+        "animate": [
+          "fly"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.mcrpg.rune_ballista"
+      ]
+    }
+  }
+}

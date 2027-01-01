@@ -210,3 +210,4 @@ entity.mcrpg:rune_drill.name=Rune Drill
 action.interact.mcrpg_forge=Use
 entity.mcrpg:rune_forge.name=Rune Forge
 entity.mcrpg:rune_roadster.name=Rune Roadster
+entity.mcrpg:rune_ballista.name=Rune Ballista

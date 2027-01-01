@@ -2419,6 +2419,9 @@
     },
     "mcrpg_rune_roadster": {
       "textures": "textures/items/mcrpg_rune_roadster"
+    },
+    "mcrpg_rune_ballista": {
+      "textures": "textures/items/mcrpg_rune_ballista"
     }
   }
 }

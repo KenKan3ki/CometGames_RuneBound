@@ -1,0 +1,17 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.mcrpg.rune_ballista.fly": {
+      "loop": true,
+      "bones": {
+        "bolt": {
+          "scale": [
+            "query.property('mcrpg:height') > 0.0 ? 0.0 : 1.0",
+            "query.property('mcrpg:height') > 0.0 ? 0.0 : 1.0",
+            "query.property('mcrpg:height') > 0.0 ? 0.0 : 1.0"
+          ]
+        }
+      }
+    }
+  }
+}

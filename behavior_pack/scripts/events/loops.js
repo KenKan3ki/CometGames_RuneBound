@@ -23,6 +23,7 @@ import { tickTrinkets } from "../engine/relics.js";
 import { tickFuel } from "../engine/fuel.js";
 import { FALL_FROM } from "../engine/seal_hooks.js";
 import { sealsAnswer } from "../engine/seals.js";
+import { tickBallistas } from "../engine/ballista.js";
 import { tickForges } from "../engine/forge.js";
 import { findShips, tickFleet, tickShips } from "../engine/ships.js";
 import { findSlings, tickSlings } from "../engine/sling.js";
@@ -35,7 +36,7 @@ import { tickClick, tickHold } from "./right_click.js";
 
 // ---- Every tick ----
 export function everyTick() {
-  if (system.currentTick % 2 === 0) { attempt("ships", tickFleet); attempt("slings", tickSlings); }   // the Rune Plane, the Rune Airship and the Rune Sling
+  if (system.currentTick % 2 === 0) { attempt("ships", tickFleet); attempt("slings", tickSlings); attempt("ballistas", tickBallistas); }   // the Rune Plane, the Rune Airship and the Rune Sling
   for (const player of world.getAllPlayers()) {
     tickClick(player);
     if (system.currentTick % 3 === 0) imbueGlow(player);
