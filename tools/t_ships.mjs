@@ -57,6 +57,13 @@ for (const id of SHIPS) {
   ok(place.entity === "mcrpg:rune_rail_cart" && place.use_on.includes("minecraft:rail") && place.use_on.includes("minecraft:golden_rail") && c["minecraft:equippable"].slots[0].accepted_items.length === 3 && c["minecraft:rideable"].seats.length === 1
     && Object.values(d.textures).every((t) => existsSync(`${RP}/${t}.png`)) && moved.every((b) => bones.some((x) => x.name === b)) && !JSON.stringify(d).includes("mcrpg:chest"), "rune_rail_cart: placed on rails, a crystal slot, one seat, its textures are there and it only asks for what it has");
 }
+{ // the Rune Drill: heavy, on the ground, nothing the game steers; engine/ships.js drives it and digs (t_ship_fuel.mjs)
+  const e = read(`${BP}/entities/rune_drill.json`)["minecraft:entity"], c = e.components, d = read(`${RP}/entity/rune_drill.entity.json`)["minecraft:client_entity"].description;
+  const bones = read(`${RP}/models/entity/rune_drill.geo.json`)["minecraft:geometry"][0].bones, moved = Object.keys(read(`${RP}/animations/rune_drill.animation.json`).animations[d.animations.fly].bones);
+  ok(!c["minecraft:physics"].has_gravity && !c["minecraft:can_fly"] && !c["minecraft:movement"] && !c["minecraft:pushable_by_entity"] && c["minecraft:type_family"].family.includes("rune_ship") && e.events["mcrpg:dry"] && e.events["mcrpg:fuelled"], "rune_drill: on the ground with gravity, nobody shoves it, nothing the game steers, and it burns fuel like the ships");
+  ok(c["minecraft:equippable"].slots[0].accepted_items.length === 3 && c["minecraft:rideable"].seats.length === 1 && read(`${BP}/items/rune_drill.json`)["minecraft:item"].components["minecraft:entity_placer"].entity === "mcrpg:rune_drill"
+    && Object.values(d.textures).every((t) => existsSync(`${RP}/${t}.png`)) && moved.includes("bit") && moved.every((b) => bones.some((x) => x.name === b)) && !JSON.stringify(d).includes("mcrpg:chest"), "rune_drill: a crystal slot, one seat, the item places it, its textures are there and its bit turns");
+}
 const w = newWorld(); await run(1); const p = addPlayer("ann"), q = addPlayer("bob"); w.players = [p, q];
 const ship = { typeId: "mcrpg:rune_airship", getProperty: () => 2, getComponent: () => ({ getRiders: () => [p, q] }) };
 let falls, seated = new Set([p, q]);
@@ -99,5 +106,5 @@ ok(legsOk && anims["animation.mcrpg.rune_plane.fold"].anim_time_update === "vari
     ok(bones.every((b) => g.find((x) => x.name === b).pivot[1] + long * Math.sin(top(n, b, low, high, rest) * Math.PI / 180) < seat[1] * 16 + 24), `${n}: its wings never rise into the pilot's view`);
   }
 }
-const api = readFileSync("./s/engine/api.js", "utf8").match(/const NOT_TARGETS = \[[^\]]*\]/)[0]; ok([...SHIPS, "mcrpg:rune_lift", "mcrpg:rune_rail_cart"].every((id) => api.includes(id)), "a spell cast from your seat doesn't hit your own ship");
+const api = readFileSync("./s/engine/api.js", "utf8").match(/const NOT_TARGETS = \[[^\]]*\]/)[0]; ok([...SHIPS, "mcrpg:rune_lift", "mcrpg:rune_rail_cart", "mcrpg:rune_drill"].every((id) => api.includes(id)), "a spell cast from your seat doesn't hit your own ship");
 console.log(bad ? `${bad} FAILED` : "all fine"); process.exit(bad ? 1 : 0);
