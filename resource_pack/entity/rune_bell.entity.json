@@ -1,0 +1,35 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "mcrpg:rune_bell",
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "textures": {
+        "cold": "textures/entity/rune_bell_cold",
+        "lit": "textures/entity/rune_bell_lit"
+      },
+      "geometry": {
+        "default": "geometry.mcrpg.rune_bell"
+      },
+      "render_controllers": [
+        "controller.render.mcrpg.rune_forge"
+      ],
+      "animations": {
+        "ring": "animation.mcrpg.rune_bell.ring"
+      },
+      "scripts": {
+        "initialize": [
+          "variable.ring = 0.0;"
+        ],
+        "pre_animation": [
+          "variable.ring = math.clamp(variable.ring + (query.property('mcrpg:ring') > 0 ? 3.0 : -0.8) * query.delta_time, 0.0, 1.0);"
+        ],
+        "animate": [
+          "ring"
+        ]
+      }
+    }
+  }
+}
