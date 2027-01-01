@@ -60,6 +60,25 @@
         "Array.runes[query.property('mcrpg:fuel') > 0.0 ? 1.0 : 0.0]"
       ]
     },
+    "controller.render.mcrpg.rune_bell": {
+      "arrays": {
+        "textures": {
+          "Array.runes": [
+            "Texture.cold",
+            "Texture.lit"
+          ]
+        }
+      },
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Array.runes[query.property('mcrpg:lit')]"
+      ]
+    },
     "controller.render.mcrpg.rune_forge": {
       "arrays": {
         "textures": {

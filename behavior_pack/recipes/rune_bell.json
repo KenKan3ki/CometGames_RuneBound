@@ -1,0 +1,36 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "mcrpg:recipe_rune_bell"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "PCP",
+      "PBP",
+      "SSS"
+    ],
+    "key": {
+      "B": {
+        "item": "minecraft:bell"
+      },
+      "S": {
+        "item": "minecraft:stone"
+      },
+      "C": {
+        "item": "mcrpg:mana_crystal"
+      },
+      "P": {
+        "tag": "minecraft:planks"
+      }
+    },
+    "unlock": {
+      "context": "AlwaysUnlocked"
+    },
+    "result": {
+      "item": "mcrpg:rune_bell"
+    }
+  }
+}

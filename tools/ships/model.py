@@ -12,7 +12,8 @@ import legs
 SIGNS = {"lift": "...b... ..b.b.. .b...b. a.....a ...a... ...c... .accca.".split(), "push": "a..a... b...b.. b....b. b.....c b....b. b...b.. a..a...".split(),
          "turn": "..bbb.. .b...b. b.....b b..c..b .....ab a...ba. .aaa...".split(),
          "heat": "...c... ..b.b.. .b...b. .b.a.b. b.a.a.b .b...b. ..aaa..".split(),
-         "guar": "abbbbba b.....b b..c..b b..c..b .b...b. ..b.b.. ...a...".split()}   # invented for the Rune Ballista: a shield   # invented for the Rune Forge: a flame with a flame inside   # invented for the Rune Drill (January 1, 2027): a ring that doesn't close, with its hub
+         "guar": "abbbbba b.....b b..c..b b..c..b .b...b. ..b.b.. ...a...".split(),
+         "call": "...c... ..b.b.. ..b.b.. .b...b. .b...b. aaaaaaa ...c...".split()}   # invented for the Call Bell: a bell   # invented for the Rune Ballista: a shield   # invented for the Rune Forge: a flame with a flame inside   # invented for the Rune Drill (January 1, 2027): a ring that doesn't close, with its hub
 INKS = {"a": "#b17df0", "b": "#d7b2ff", "c": "#f7ecff"}
 COLD, WOKEN, LIT = range(3)                          # nobody aboard; aboard and still on the ground: all but the Lift runes; in the air: all of them
 
@@ -300,7 +301,24 @@ def ballista():
     m.box("body", (-6, 9, 14), (12, 6, 10), "wood"); m.box("body", (-5, 14.8, 15), (10, 1, 8), "leather"); m.box("body", (-5, 15, 23), (10, 9, 2), "leather")
     m.box("body", (7, 9, 4), (8, 3, 8), "iron"); m.box("body", (8.5, 11.5, 5.5), (5, 7, 5), "crystal", rot=(-6, 45, 0), pivot=(11, 12, 8)); m.box("body", (9.5, 18, 6.5), (3, 3, 3), "crystal", rot=(-6, 45, 0), pivot=(11, 12, 8)); m.box("body", (12, 11.5, 9), (3, 5, 3), "crystal", rot=(12, 20, -14), pivot=(13, 12, 10))
     return m
+def bell():
+    """A dark iron bell with a brass rim, hung between two wooden posts on a stone foot with the Call rune, a crystal on the beam.
+    Version A of John's pick (January 1, 2027). Use it and it rings, and calls your summons and tamed pets to it: engine/bell.js. The bell swings when it rings."""
+    b = [("root", None, (0, 0, 0), None), ("body", "root", (0, 0, 0), None), ("bell", "body", (0, 44, 0), None)]
+    m = Ship("rune_bell", (512, 256), b, {"visible_bounds_width": 3, "visible_bounds_height": 4, "visible_bounds_offset": [0, 1.5, 0]})
+    m.box("body", (-11, 0, -8), (22, 11, 16), "stone"); m.box("body", (-12, 10, -9), (24, 2, 18), "iron", inf=.1)
+    m.box("body", (-4.5, 1.5, -8.8), (9, 9, 3), "call:north")
+    for i, x in enumerate((-10, 6)):
+        m.box("body", (x, 12, -2), (4, 34, 4), "wood", **({"key": "post"} if not i else {"like": "post"}))
+        m.box("body", (x - .5, 20, -2.5), (5, 2, 5), "iron", **({"key": "strap"} if not i else {"like": "strap"}))
+    m.box("body", (-13, 44, -3), (26, 4, 6), "wood"); m.pair("body", (10, 43.5, -3.5), (3, 5, 7), "brass")
+    # the source, on the beam
+    m.box("body", (-4, 48, -4), (8, 3, 8), "iron"); m.box("body", (-2.5, 50.5, -2.5), (5, 9, 5), "crystal", rot=(-6, 45, 0), pivot=(0, 51, 0)); m.box("body", (-1.5, 59, -1.5), (3, 3, 3), "crystal", rot=(-6, 45, 0), pivot=(0, 51, 0)); m.box("body", (1, 50.5, 1), (3, 5, 3), "crystal", rot=(12, 20, -14), pivot=(2, 51, 2))
+    # the bell: dark iron stepped wider to a brass rim, and its clapper
+    m.box("bell", (-2, 40, -2), (4, 4, 4), "iron"); m.box("bell", (-3, 36, -3), (6, 4, 6), "iron"); m.box("bell", (-4, 30, -4), (8, 6, 8), "iron"); m.box("bell", (-5, 26, -5), (10, 4, 10), "iron")
+    m.box("bell", (-6, 24, -6), (12, 2, 12), "brass"); m.box("bell", (-1, 21, -1), (2, 3, 2), "brass")
+    return m
 LIFT_SEATS = [(7, -7), (-7, -7), (7, 6), (-3, 6)]   # -z is the front here; the pilot first
 CUSHIONS = [(0, -19), (24, 0), (-24, 0), (20, 22), (-20, 22)]   # -z is the front here
 ARM = 40                                              # degrees the long end hangs down when the sling is ready
-SHIPS = {"rune_plane": lambda: settle(plane()), "rune_airship": lambda: settle(airship()), "rune_sling": lambda: settle(sling()), "rune_raft": lambda: settle(raft()), "rune_lift": lambda: settle(lift()), "rune_roadster": lambda: settle(roadster()), "rune_drill": lambda: settle(drill()), "rune_forge": lambda: settle(forge()), "rune_ballista": lambda: settle(ballista())}
+SHIPS = {"rune_plane": lambda: settle(plane()), "rune_airship": lambda: settle(airship()), "rune_sling": lambda: settle(sling()), "rune_raft": lambda: settle(raft()), "rune_lift": lambda: settle(lift()), "rune_roadster": lambda: settle(roadster()), "rune_drill": lambda: settle(drill()), "rune_forge": lambda: settle(forge()), "rune_ballista": lambda: settle(ballista()), "rune_bell": lambda: settle(bell())}

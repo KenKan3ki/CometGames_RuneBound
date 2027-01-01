@@ -37,6 +37,9 @@ KIND = {
     # nobody rides it: you use it with what you want smelted, a crystal or an empty hand (engine/forge.js)
     "rune_forge": dict(title="Rune Forge", box=(1.75, 2.0), forge=True,
         pattern=["SSS", "SFS", "ICI"], key={"S": "minecraft:cobblestone", "F": "minecraft:furnace", "I": "minecraft:iron_ingot", "C": "mcrpg:mana_crystal"}),
+    # nobody rides it either: you use it with a crystal, or with an empty hand to ring it (engine/bell.js)
+    "rune_bell": dict(title="Call Bell", box=(1.5, 3.0), forge=True, bell=True,
+        pattern=["PCP", "PBP", "SSS"], key={"B": "minecraft:bell", "S": "minecraft:stone", "C": "mcrpg:mana_crystal"}),
 }
 
 def riders(op, n): return {"test": "rider_count", "subject": "self", "operator": op, "value": n}
@@ -107,6 +110,16 @@ def drill_entity(name, k):
     if name == "rune_drill": m["description"]["properties"]["mcrpg:dig"] = {"type": "int", "range": [0, 1], "default": 0, "client_sync": True}      # 1 while its bit is in something, set in engine/ships.js
     c["minecraft:physics"] = {}; c["minecraft:type_family"]["family"] = ["inanimate", "rune_ship", "rune_drill"]; return e
 
+def bell_entity(name, k):
+    """The forge's body with the Call Bell's family. mcrpg:lit: 1 while it has fuel, for its Call rune. mcrpg:ring: 1 while it rings, for the swing (engine/bell.js)."""
+    e = forge_entity(name, k); d = e["minecraft:entity"]; d["components"]["minecraft:type_family"]["family"] = ["inanimate", "rune_bell"]
+    d["description"]["properties"]["mcrpg:ring"] = {"type": "int", "range": [0, 1], "default": 0, "client_sync": True}; return e
+def bell_client(name):
+    """It swings front to back while it rings, and settles when it stops."""
+    e = forge_client(name); d = e["minecraft:client_entity"]["description"]; d["animations"] = {"ring": f"animation.mcrpg.{name}.ring"}
+    d["scripts"] = {"initialize": ["variable.ring = 0.0;"], "pre_animation": ["variable.ring = math.clamp(variable.ring + (query.property('mcrpg:ring') > 0 ? 3.0 : -0.8) * query.delta_time, 0.0, 1.0);"], "animate": ["ring"]}
+    d["textures"] = {t: f"textures/entity/{name}_{t}" for t in ("cold", "lit")}; d["render_controllers"] = ["controller.render.mcrpg.rune_bell"]; return e
+BELL_SWING = {"bell": {"rotation": ["math.sin(query.life_time * 300.0) * 30.0 * variable.ring", 0, 0]}}
 def forge_entity(name, k):
     """A block-like body on the ground that nobody rides or shoves. Using it is all engine/forge.js: minecraft:interact only gives the button its text.
     mcrpg:lit: 1 while it smelts, for its fire and its Heat rune."""
@@ -403,6 +416,23 @@ iiiiiiiiiiiiiiii
 ....SSSSSSSS....
 ................""",
 }
+ICONS["rune_bell"] = """
+.......vV.......
+......vVVv......
+......vVVv......
+.....iiiiii.....
+..bWWWWWWWWWWb..
+..bOOOOOOOOOOb..
+...Ow..ii..Ow...
+...Ow.iiii.Ow...
+...iw.iiii.iw...
+...Ow.iiii.Ow...
+...Ow.bbbb.Ow...
+...iw..bb..iw...
+..iiiiiiiiiiii..
+..SSSSSvSSSSSS..
+..SSSSvSvSSSSS..
+..SSSSSSSSSSSS.."""
 INK = {"o": ("fire", 1), "f": ("fire", 3), "O": ("beam", 1), "w": ("plank", 3), "W": ("beam", 5), "i": ("iron", 4), "I": ("iron", 5), "j": ("iron", 2), "s": ("stone", 4), "S": ("stone", 2), "b": ("copper", 4), "B": ("copper", 2), "c": ("cloth", 4), "C": ("cloth", 2), "d": ("dye", 4), "D": ("dye", 2), "v": ("gem", 3), "V": ("gem", 4)}
 RAMPS = {**K, "cloth": CLOTH, "gem": GEM, "fire": FIRE}
 def icon(rows, ramps):
@@ -418,13 +448,15 @@ def main():
     for name, k in KIND.items():
         sling = name == "rune_sling"; m = SHIPS[name](); shader, cloth = looks(name); m.pack(); dump(RP / f"models/entity/{name}.geo.json", m.geometry())
         if k.get("forge"):
-            for i, t in enumerate(("cold", *FLAMES)): m.paint(shader(m, LIT if i else COLD, i), cloth).save(RP / f"textures/entity/{name}_{t}.png")
-            icon(ICONS[name], RAMPS).save(RP / f"textures/items/mcrpg_{name}.png"); dump(RP / f"entity/{name}.entity.json", forge_client(name)); dump(BP / f"entities/{name}.json", forge_entity(name, k))
+            bell = k.get("bell")
+            for i, t in enumerate(("cold", "lit") if bell else ("cold", *FLAMES)): m.paint(shader(m, LIT if i else COLD, i), cloth).save(RP / f"textures/entity/{name}_{t}.png")
+            icon(ICONS[name], RAMPS).save(RP / f"textures/items/mcrpg_{name}.png"); dump(RP / f"entity/{name}.entity.json", (bell_client if bell else forge_client)(name)); dump(BP / f"entities/{name}.json", (bell_entity if bell else forge_entity)(name, k))
+            if bell: dump(RP / f"animations/{name}.animation.json", {"format_version": "1.8.0", "animations": {f"animation.mcrpg.{name}.ring": {"loop": True, "bones": BELL_SWING}}})
             dump(BP / f"loot_tables/entities/{name}.json", {"pools": [{"rolls": 1, "entries": [{"type": "item", "name": f"mcrpg:{name}", "weight": 1}]}]})
             dump(BP / f"items/{name}.json", {"format_version": "1.21.60", "minecraft:item": {"description": {"identifier": f"mcrpg:{name}", "menu_category": {"category": "equipment", "group": GROUP}}, "components": {
                 "minecraft:icon": {"textures": {"default": f"mcrpg_{name}"}}, "minecraft:display_name": {"value": k["title"]}, "minecraft:max_stack_size": 1, "minecraft:entity_placer": {"entity": f"mcrpg:{name}"}}}})
             dump(BP / f"recipes/{name}.json", {"format_version": "1.20.10", "minecraft:recipe_shaped": {"description": {"identifier": f"mcrpg:recipe_{name}"}, "tags": ["crafting_table"], "pattern": k["pattern"],
-                "key": {c: {"item": i} for c, i in k["key"].items()}, "unlock": {"context": "AlwaysUnlocked"}, "result": {"item": f"mcrpg:{name}"}}})
+                "key": {**{c: {"item": i} for c, i in k["key"].items()}, **({"P": {"tag": "minecraft:planks"}} if "P" in "".join(k["pattern"]) else {})}, "unlock": {"context": "AlwaysUnlocked"}, "result": {"item": f"mcrpg:{name}"}}})
             LINES[f"entity.mcrpg:{name}.name"] = k["title"]; continue
         for t, glow in ((("cold", COLD), ("lit", LIT)) if k.get("turret") else list(GLOWS.items())[:2 if sling else 3]): m.paint(shader(m, glow), cloth).save(RP / f"textures/entity/{name}_{t}.png")
         icon(ICONS[name], {**RAMPS, "dye": hx(DYES[name])}).save(RP / f"textures/items/mcrpg_{name}.png"); dump(RP / f"entity/{name}.entity.json", (sling_client if sling else client)(name))
@@ -442,6 +474,7 @@ def main():
         # the raft's Lift runes burn as long as it's in the air, also with nobody aboard: that's what holds you up
         "controller.render.mcrpg.rune_raft": {"arrays": {"textures": {"Array.runes": ["Texture.cold", "Texture.woken", "Texture.lit"]}}, "geometry": "Geometry.default", "materials": [{"*": "Material.default"}], "textures": [f"Array.runes[({FUEL} > 0.0 && !{blink}) ? ({HEIGHT} < 1.0 ? (query.has_rider ? 1.0 : 0.0) : 2.0) : 0.0]"]},
         "controller.render.mcrpg.rune_ballista": {"arrays": {"textures": {"Array.runes": ["Texture.cold", "Texture.lit"]}}, "geometry": "Geometry.default", "materials": [{"*": "Material.default"}], "textures": [f"Array.runes[{FUEL} > 0.0 ? 1.0 : 0.0]"]},
+        "controller.render.mcrpg.rune_bell": {"arrays": {"textures": {"Array.runes": ["Texture.cold", "Texture.lit"]}}, "geometry": "Geometry.default", "materials": [{"*": "Material.default"}], "textures": ["Array.runes[query.property('mcrpg:lit')]"]},
         "controller.render.mcrpg.rune_forge": {"arrays": {"textures": {"Array.fire": ["Texture.cold", *(f"Texture.{FLAMES[i]}" for i in (0, 1, 2, 1, 0, 2, 1))]}}, "geometry": "Geometry.default", "materials": [{"*": "Material.default"}], "textures": ["Array.fire[query.property('mcrpg:lit') > 0.0 ? 1.0 + math.mod(math.floor(query.life_time * 7.0), 7.0) : 0.0]"]},
         "controller.render.mcrpg.rune_sling": {"arrays": {"textures": {"Array.runes": ["Texture.cold", "Texture.woken"]}}, "geometry": "Geometry.default", "materials": [{"*": "Material.default"}], "textures": ["Array.runes[(query.has_rider || (variable.shot > 0.0 && variable.shot < 1.3)) ? 1.0 : 0.0]"]}}})
     p = RP / "textures/item_texture.json"; d = load(p); d["texture_data"].update({f"mcrpg_{n}": {"textures": f"textures/items/mcrpg_{n}"} for n in KIND}); dump(p, d)
