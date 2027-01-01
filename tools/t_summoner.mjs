@@ -69,19 +69,21 @@ ok(alive().join() === "spirit_wolf", "it's on your minion list");
 // Summon Wisp: binds 25 more.
 C.setRes(p, "summoner", 80); hold(STAFF, "use", ["summon_wisp"]); await tick(25); castAction(p, "use"); await tick(2);
 ok(spawned[1]?.typeId === "mcrpg:wisp" && max() === 55 && mana() === 55, `a Wisp: 45 bound, max 55 (${mana()} / ${max()})`);
-// Two more wolves: the second fits (65 bound), the third would make 85, so the oldest (the first wolf) goes.
+// More wolves: two fit (65, 85 bound). A third can't be paid with the 15 left: nothing is spent and nobody leaves.
 hold(STAFF, "use", ["summon_wolf"]); C.setRes(p, "summoner", 55);
 await tick(25); castAction(p, "use"); await tick(2);
 ok(S.boundLocked(p) === 65 && alive().length === 3, `a second wolf: 65 bound (${S.boundLocked(p)})`);
 C.setRes(p, "summoner", 35); await tick(25); castAction(p, "use"); await tick(2);
-ok(!w1.isValid && alive().join() === "wisp,spirit_wolf,spirit_wolf" && S.boundLocked(p) === 65, `a third wolf sends the oldest away (${alive().join()}, ${S.boundLocked(p)} bound)`);
-ok(msgs.some((m) => /sent away/.test(m)), "and tells you");
+ok(w1.isValid && alive().length === 4 && S.boundLocked(p) === 85, `a third wolf: 85 bound (${alive().join()}, ${S.boundLocked(p)})`);
+await tick(25); castAction(p, "use"); await tick(2);
+ok(alive().length === 4 && mana() === 15 && !msgs.some((m) => /sent away/.test(m)), `a fourth doesn't fit: nobody leaves, nothing is spent (${mana()})`);
 
-// Stone Golem (Hold): costs the 50 it locks. With 65 locked there are only 35 left: nothing happens and nobody leaves. Send the wisp away and it fits after a wolf goes too (20 + 50 = 70).
+// Stone Golem (Hold): costs the 50 it locks. With 85 locked there are only 15 left: nothing happens and nobody leaves. Send three away and it fits beside the last wolf (20 + 50 = 70).
 hold(STAFF, "hold", ["stone_golem"]); C.setRes(p, "summoner", 35);
 await tick(25); castAction(p, "hold"); await tick(6);
-ok(alive().length === 3 && mana() === 35, `no golem for 50 with 35 free, and it costs nothing (${mana()})`);
-S.release(p, S.minionsOf(p)[0].id); C.setRes(p, "summoner", 60);
+ok(alive().length === 4 && mana() === 15, `no golem for 50 with 15 free, and it costs nothing (${mana()})`);
+for (let k = 0; k < 3; k++) S.release(p, S.minionsOf(p)[0].id);
+C.setRes(p, "summoner", 60);
 await tick(25); castAction(p, "hold"); await tick(6);
 const golem = spawned.find((e) => e.typeId === "mcrpg:stone_golem");
 ok(golem?.isValid && alive().join() === "spirit_wolf,stone_golem" && S.boundLocked(p) === 70 && max() === 30, `a Stone Golem: ${alive().join()}, ${S.boundLocked(p)} bound, max ${max()}`);
@@ -114,7 +116,7 @@ ok(["strength", "speed", "resistance"].every((n) => golem.effects.some((e) => e[
 golem.isValid = false; await tick(21);
 hold(STAFF, "use", ["command"]); C.setRes(p, "summoner", 40); msgs.length = 0;
 castAction(p, "use", true); await tick(2);
-ok(mana() === 40 && !msgs.length && st(p).refused?.no !== undefined, "Command with no minions does nothing");
+ok(mana() === 40 && !msgs.some((m) => !/^spellhud/.test(m)) && st(p).refused?.no !== undefined, "Command with no minions does nothing");
 
 // The Summoner's job: their minions' hits on hostile mobs give XP and count as a fight.
 const xpNow = () => (C.progressOf(p).summoner?.xp ?? 0) + (st(p).jobBank ?? 0) + (C.progressOf(p).summoner?.lvl ?? 1) * 1000;
@@ -181,8 +183,8 @@ S.dismissAll(p); hold(STAFF, "use", ["summon_wolf"]); C.setRes(p, "summoner", 10
 // 0.72.0: one number. Every summon takes from the bar exactly what it locks, on every staff that has no discount, as a sub and with Empower too.
 for (const d of skills.filter((x) => x.minion)) for (const [staff, before] of [[STAFF, []], ["mcrpg:staff_bone", []], [STAFF, ["empower"]], ["mcrpg:staff_bone", ["empower"]]]) {
   S.dismissAll(p); C.setRes(p, "summoner", 100); hold(staff, "use", [...before, d.id]); await tick(25); castAction(p, "use"); await tick(2);
-  const lock = S.boundLocked(p), paid = 100 - mana(), full = d.cost * (before.length ? 1.5 : 1) > 80;   // no more than 80 can be locked, and it never asks for more than a full bar
-  ok(alive().length === 1 && max() === 100 - lock && (full ? lock <= 80 && paid <= 100 : paid === lock), `${d.id}${before.length ? " + Empower" : ""}, ${staff.split(":")[1]}: pays ${paid}, locks ${lock}`);
+  const lock = S.boundLocked(p), paid = 100 - mana(), full = d.cost * (before.length ? 1.5 : 1) * (staff === STAFF ? 1 : 0.8) > 100;   // it never asks for more than a full bar, nor locks more
+  ok(alive().length === 1 && max() === 100 - lock && paid === (full ? 100 : lock) && (!full || lock === 100), `${d.id}${before.length ? " + Empower" : ""}, ${staff.split(":")[1]}: pays ${paid}, locks ${lock}`);
 }
 S.dismissAll(p); C.setRes(p, "summoner", 100); hold(STAFF, "use", ["stone_golem", "summon_wisp"]); await tick(25); castAction(p, "use"); await tick(30);
 ok(alive().length === 2 && S.boundLocked(p) === 63 && mana() === 37, `a golem with a Wisp as its sub: 50 + 13, paid and locked (${S.boundLocked(p)}, ${mana()} left)`);

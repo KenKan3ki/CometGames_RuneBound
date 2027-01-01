@@ -658,11 +658,11 @@ for (const d of all) { await scene(d.id, main(d)); const a = mobAt(d, "a", 0, 2.
 const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((f) => (f.isDirectory() ? walk(`${dir}/${f.name}`) : [`${dir}/${f.name}`]));
 if (!only) for (const f of walk("./s")) for (const m of readFileSync(f, "utf8").matchAll(/(?:playSound|\.sound|\bsound)\((?:[\w.]+, )?"([a-z][\w]*\.[\w.]+)"/g)) ok(hasSound(m[1]), f.replace("./s/", ""), `strict: Minecraft has no sound "${m[1]}"`);
 
-// ---- At level 50, with its higher start (last_word: you have two more actions there)
+// ---- At level 50, with its higher start (last_word: you have four more actions there; finale: twice the Inspiration)
 for (const d of all) {
   const page = PAGE[d.id]; if (!page?.dmg || page.more || d.minion || d.id === "last_word") continue;
   const low = await shot(d); lvl = 50; if (START[d.id]) GR.START[d.id] = START[d.id];
-  const want = GR.timesAt(d, 50) * low.lost, high = await shot(d); lvl = 1; delete GR.START[d.id];
+  const want = GR.timesAt(d, 50) * low.lost * (d.id === "finale" ? 2 : 1), high = await shot(d); lvl = 1; delete GR.START[d.id];
   ok(Math.abs(high.lost - want) <= 0.03 * want + 0.4, d.id, `grown: at level 50 a mob should lose ${(want / 2).toFixed(1)} hearts, it loses ${(high.lost / 2).toFixed(1)}`); quiet(d, "grown");
 }
 

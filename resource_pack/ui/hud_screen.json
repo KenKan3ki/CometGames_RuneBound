@@ -522,6 +522,122 @@
             {"on6@hud.rb_if": {"$tok": "Y7", "texture": "textures/spell_ui/hud2/gem_on", "size": [11, 11], "offset": [72, 0]}}
            ]
           }
+         },
+         {
+          "of8@hud.rb_group_if": {
+           "$tok": "X8",
+           "size": [84, 11],
+           "offset": [0, 0],
+           "controls": [
+            {"data@hud.spellui_data_title": {}},
+            {"off0": {"type": "image", "texture": "textures/spell_ui/hud2/gem_off", "size": [11, 11], "layer": 1, "anchor_from": "top_left", "anchor_to": "top_left", "offset": [0, 0]}},
+            {"on0@hud.rb_if": {"$tok": "Y1", "texture": "textures/spell_ui/hud2/gem_on", "size": [11, 11], "offset": [0, 0]}},
+            {"off1": {"type": "image", "texture": "textures/spell_ui/hud2/gem_off", "size": [11, 11], "layer": 1, "anchor_from": "top_left", "anchor_to": "top_left", "offset": [10, 0]}},
+            {"on1@hud.rb_if": {"$tok": "Y2", "texture": "textures/spell_ui/hud2/gem_on", "size": [11, 11], "offset": [10, 0]}},
+            {"off2": {"type": "image", "texture": "textures/spell_ui/hud2/gem_off", "size": [11, 11], "layer": 1, "anchor_from": "top_left", "anchor_to": "top_left", "offset": [20, 0]}},
+            {"on2@hud.rb_if": {"$tok": "Y3", "texture": "textures/spell_ui/hud2/gem_on", "size": [11, 11], "offset": [20, 0]}},
+            {"off3": {"type": "image", "texture": "textures/spell_ui/hud2/gem_off", "size": [11, 11], "layer": 1, "anchor_from": "top_left", "anchor_to": "top_left", "offset": [30, 0]}},
+            {"on3@hud.rb_if": {"$tok": "Y4", "texture": "textures/spell_ui/hud2/gem_on", "size": [11, 11], "offset": [30, 0]}},
+            {"off4": {"type": "image", "texture": "textures/spell_ui/hud2/gem_off", "size": [11, 11], "layer": 1, "anchor_from": "top_left", "anchor_to": "top_left", "offset": [40, 0]}},
+            {"on4@hud.rb_if": {"$tok": "Y5", "texture": "textures/spell_ui/hud2/gem_on", "size": [11, 11], "offset": [40, 0]}},
+            {"off5": {"type": "image", "texture": "textures/spell_ui/hud2/gem_off", "size": [11, 11], "layer": 1, "anchor_from": "top_left", "anchor_to": "top_left", "offset": [50, 0]}},
+            {"on5@hud.rb_if": {"$tok": "Y6", "texture": "textures/spell_ui/hud2/gem_on", "size": [11, 11], "offset": [50, 0]}},
+            {"off6": {"type": "image", "texture": "textures/spell_ui/hud2/gem_off", "size": [11, 11], "layer": 1, "anchor_from": "top_left", "anchor_to": "top_left", "offset": [60, 0]}},
+            {"on6@hud.rb_if": {"$tok": "Y7", "texture": "textures/spell_ui/hud2/gem_on", "size": [11, 11], "offset": [60, 0]}},
+            {"off7": {"type": "image", "texture": "textures/spell_ui/hud2/gem_off", "size": [11, 11], "layer": 1, "anchor_from": "top_left", "anchor_to": "top_left", "offset": [70, 0]}},
+            {"on7@hud.rb_if": {"$tok": "Y8", "texture": "textures/spell_ui/hud2/gem_on", "size": [11, 11], "offset": [70, 0]}}
+           ]
+          }
+         },
+         {
+          "of9@hud.rb_group_if": {
+           "$tok": "X9",
+           "size": [84, 11],
+           "offset": [0, 0],
+           "controls": [
+            {"data@hud.spellui_data_title": {}},
+            {"off0": {"type": "image", "texture": "textures/spell_ui/hud2/gem_off", "size": [11, 11], "layer": 1, "anchor_from": "top_left", "anchor_to": "top_left", "offset": [0, 0]}},
+            {"on0@hud.rb_if": {"$tok": "Y1", "texture": "textures/spell_ui/hud2/gem_on", "size": [11, 11], "offset": [0, 0]}},
+            {"off1": {"type": "image", "texture": "textures/spell_ui/hud2/gem_off", "size": [11, 11], "layer": 1, "anchor_from": "top_left", "anchor_to": "top_left", "offset": [9, 0]}},
+            {"on1@hud.rb_if": {"$tok": "Y2", "texture": "textures/spell_ui/hud2/gem_on", "size": [11, 11], "offset": [9, 0]}},
+            {"off2": {"type": "image", "texture": "textures/spell_ui/hud2/gem_off", "size": [11, 11], "layer": 1, "anchor_from": "top_left", "anchor_to": "top_left", "offset": [18, 0]}},
+            {"on2@hud.rb_if": {"$tok": "Y3", "texture": "textures/spell_ui/hud2/gem_on", "size": [11, 11], "offset": [18, 0]}},
+            {"off3": {"type": "image", "texture": "textures/spell_ui/hud2/gem_off", "size": [11, 11], "layer": 1, "anchor_from": "top_left", "anchor_to": "top_left", "offset": [27, 0]}},
+            {"on3@hud.rb_if": {"$tok": "Y4", "texture": "textures/spell_ui/hud2/gem_on", "size": [11, 11], "offset": [27, 0]}},
+            {"off4": {"type": "image", "texture": "textures/spell_ui/hud2/gem_off", "size": [11, 11], "layer": 1, "anchor_from": "top_left", "anchor_to": "top_left", "offset": [36, 0]}},
+            {"on4@hud.rb_if": {"$tok": "Y5", "texture": "textures/spell_ui/hud2/gem_on", "size": [11, 11], "offset": [36, 0]}},
+            {"off5": {"type": "image", "texture": "textures/spell_ui/hud2/gem_off", "size": [11, 11], "layer": 1, "anchor_from": "top_left", "anchor_to": "top_left", "offset": [45, 0]}},
+            {"on5@hud.rb_if": {"$tok": "Y6", "texture": "textures/spell_ui/hud2/gem_on", "size": [11, 11], "offset": [45, 0]}},
+            {"off6": {"type": "image", "texture": "textures/spell_ui/hud2/gem_off", "size": [11, 11], "layer": 1, "anchor_from": "top_left", "anchor_to": "top_left", "offset": [54, 0]}},
+            {"on6@hud.rb_if": {"$tok": "Y7", "texture": "textures/spell_ui/hud2/gem_on", "size": [11, 11], "offset": [54, 0]}},
+            {"off7": {"type": "image", "texture": "textures/spell_ui/hud2/gem_off", "size": [11, 11], "layer": 1, "anchor_from": "top_left", "anchor_to": "top_left", "offset": [63, 0]}},
+            {"on7@hud.rb_if": {"$tok": "Y8", "texture": "textures/spell_ui/hud2/gem_on", "size": [11, 11], "offset": [63, 0]}},
+            {"off8": {"type": "image", "texture": "textures/spell_ui/hud2/gem_off", "size": [11, 11], "layer": 1, "anchor_from": "top_left", "anchor_to": "top_left", "offset": [72, 0]}},
+            {"on8@hud.rb_if": {"$tok": "Y9", "texture": "textures/spell_ui/hud2/gem_on", "size": [11, 11], "offset": [72, 0]}}
+           ]
+          }
+         },
+         {
+          "of10@hud.rb_group_if": {
+           "$tok": "X10",
+           "size": [84, 11],
+           "offset": [0, 0],
+           "controls": [
+            {"data@hud.spellui_data_title": {}},
+            {"off0": {"type": "image", "texture": "textures/spell_ui/hud2/gem_off", "size": [11, 11], "layer": 1, "anchor_from": "top_left", "anchor_to": "top_left", "offset": [0, 0]}},
+            {"on0@hud.rb_if": {"$tok": "Y1", "texture": "textures/spell_ui/hud2/gem_on", "size": [11, 11], "offset": [0, 0]}},
+            {"off1": {"type": "image", "texture": "textures/spell_ui/hud2/gem_off", "size": [11, 11], "layer": 1, "anchor_from": "top_left", "anchor_to": "top_left", "offset": [8, 0]}},
+            {"on1@hud.rb_if": {"$tok": "Y2", "texture": "textures/spell_ui/hud2/gem_on", "size": [11, 11], "offset": [8, 0]}},
+            {"off2": {"type": "image", "texture": "textures/spell_ui/hud2/gem_off", "size": [11, 11], "layer": 1, "anchor_from": "top_left", "anchor_to": "top_left", "offset": [16, 0]}},
+            {"on2@hud.rb_if": {"$tok": "Y3", "texture": "textures/spell_ui/hud2/gem_on", "size": [11, 11], "offset": [16, 0]}},
+            {"off3": {"type": "image", "texture": "textures/spell_ui/hud2/gem_off", "size": [11, 11], "layer": 1, "anchor_from": "top_left", "anchor_to": "top_left", "offset": [24, 0]}},
+            {"on3@hud.rb_if": {"$tok": "Y4", "texture": "textures/spell_ui/hud2/gem_on", "size": [11, 11], "offset": [24, 0]}},
+            {"off4": {"type": "image", "texture": "textures/spell_ui/hud2/gem_off", "size": [11, 11], "layer": 1, "anchor_from": "top_left", "anchor_to": "top_left", "offset": [32, 0]}},
+            {"on4@hud.rb_if": {"$tok": "Y5", "texture": "textures/spell_ui/hud2/gem_on", "size": [11, 11], "offset": [32, 0]}},
+            {"off5": {"type": "image", "texture": "textures/spell_ui/hud2/gem_off", "size": [11, 11], "layer": 1, "anchor_from": "top_left", "anchor_to": "top_left", "offset": [40, 0]}},
+            {"on5@hud.rb_if": {"$tok": "Y6", "texture": "textures/spell_ui/hud2/gem_on", "size": [11, 11], "offset": [40, 0]}},
+            {"off6": {"type": "image", "texture": "textures/spell_ui/hud2/gem_off", "size": [11, 11], "layer": 1, "anchor_from": "top_left", "anchor_to": "top_left", "offset": [48, 0]}},
+            {"on6@hud.rb_if": {"$tok": "Y7", "texture": "textures/spell_ui/hud2/gem_on", "size": [11, 11], "offset": [48, 0]}},
+            {"off7": {"type": "image", "texture": "textures/spell_ui/hud2/gem_off", "size": [11, 11], "layer": 1, "anchor_from": "top_left", "anchor_to": "top_left", "offset": [56, 0]}},
+            {"on7@hud.rb_if": {"$tok": "Y8", "texture": "textures/spell_ui/hud2/gem_on", "size": [11, 11], "offset": [56, 0]}},
+            {"off8": {"type": "image", "texture": "textures/spell_ui/hud2/gem_off", "size": [11, 11], "layer": 1, "anchor_from": "top_left", "anchor_to": "top_left", "offset": [64, 0]}},
+            {"on8@hud.rb_if": {"$tok": "Y9", "texture": "textures/spell_ui/hud2/gem_on", "size": [11, 11], "offset": [64, 0]}},
+            {"off9": {"type": "image", "texture": "textures/spell_ui/hud2/gem_off", "size": [11, 11], "layer": 1, "anchor_from": "top_left", "anchor_to": "top_left", "offset": [72, 0]}},
+            {"on9@hud.rb_if": {"$tok": "Y10", "texture": "textures/spell_ui/hud2/gem_on", "size": [11, 11], "offset": [72, 0]}}
+           ]
+          }
+         },
+         {
+          "of11@hud.rb_group_if": {
+           "$tok": "X11",
+           "size": [84, 11],
+           "offset": [0, 0],
+           "controls": [
+            {"data@hud.spellui_data_title": {}},
+            {"off0": {"type": "image", "texture": "textures/spell_ui/hud2/gem_off", "size": [11, 11], "layer": 1, "anchor_from": "top_left", "anchor_to": "top_left", "offset": [0, 0]}},
+            {"on0@hud.rb_if": {"$tok": "Y1", "texture": "textures/spell_ui/hud2/gem_on", "size": [11, 11], "offset": [0, 0]}},
+            {"off1": {"type": "image", "texture": "textures/spell_ui/hud2/gem_off", "size": [11, 11], "layer": 1, "anchor_from": "top_left", "anchor_to": "top_left", "offset": [7, 0]}},
+            {"on1@hud.rb_if": {"$tok": "Y2", "texture": "textures/spell_ui/hud2/gem_on", "size": [11, 11], "offset": [7, 0]}},
+            {"off2": {"type": "image", "texture": "textures/spell_ui/hud2/gem_off", "size": [11, 11], "layer": 1, "anchor_from": "top_left", "anchor_to": "top_left", "offset": [14, 0]}},
+            {"on2@hud.rb_if": {"$tok": "Y3", "texture": "textures/spell_ui/hud2/gem_on", "size": [11, 11], "offset": [14, 0]}},
+            {"off3": {"type": "image", "texture": "textures/spell_ui/hud2/gem_off", "size": [11, 11], "layer": 1, "anchor_from": "top_left", "anchor_to": "top_left", "offset": [21, 0]}},
+            {"on3@hud.rb_if": {"$tok": "Y4", "texture": "textures/spell_ui/hud2/gem_on", "size": [11, 11], "offset": [21, 0]}},
+            {"off4": {"type": "image", "texture": "textures/spell_ui/hud2/gem_off", "size": [11, 11], "layer": 1, "anchor_from": "top_left", "anchor_to": "top_left", "offset": [28, 0]}},
+            {"on4@hud.rb_if": {"$tok": "Y5", "texture": "textures/spell_ui/hud2/gem_on", "size": [11, 11], "offset": [28, 0]}},
+            {"off5": {"type": "image", "texture": "textures/spell_ui/hud2/gem_off", "size": [11, 11], "layer": 1, "anchor_from": "top_left", "anchor_to": "top_left", "offset": [35, 0]}},
+            {"on5@hud.rb_if": {"$tok": "Y6", "texture": "textures/spell_ui/hud2/gem_on", "size": [11, 11], "offset": [35, 0]}},
+            {"off6": {"type": "image", "texture": "textures/spell_ui/hud2/gem_off", "size": [11, 11], "layer": 1, "anchor_from": "top_left", "anchor_to": "top_left", "offset": [42, 0]}},
+            {"on6@hud.rb_if": {"$tok": "Y7", "texture": "textures/spell_ui/hud2/gem_on", "size": [11, 11], "offset": [42, 0]}},
+            {"off7": {"type": "image", "texture": "textures/spell_ui/hud2/gem_off", "size": [11, 11], "layer": 1, "anchor_from": "top_left", "anchor_to": "top_left", "offset": [49, 0]}},
+            {"on7@hud.rb_if": {"$tok": "Y8", "texture": "textures/spell_ui/hud2/gem_on", "size": [11, 11], "offset": [49, 0]}},
+            {"off8": {"type": "image", "texture": "textures/spell_ui/hud2/gem_off", "size": [11, 11], "layer": 1, "anchor_from": "top_left", "anchor_to": "top_left", "offset": [56, 0]}},
+            {"on8@hud.rb_if": {"$tok": "Y9", "texture": "textures/spell_ui/hud2/gem_on", "size": [11, 11], "offset": [56, 0]}},
+            {"off9": {"type": "image", "texture": "textures/spell_ui/hud2/gem_off", "size": [11, 11], "layer": 1, "anchor_from": "top_left", "anchor_to": "top_left", "offset": [63, 0]}},
+            {"on9@hud.rb_if": {"$tok": "Y10", "texture": "textures/spell_ui/hud2/gem_on", "size": [11, 11], "offset": [63, 0]}},
+            {"off10": {"type": "image", "texture": "textures/spell_ui/hud2/gem_off", "size": [11, 11], "layer": 1, "anchor_from": "top_left", "anchor_to": "top_left", "offset": [70, 0]}},
+            {"on10@hud.rb_if": {"$tok": "Y11", "texture": "textures/spell_ui/hud2/gem_on", "size": [11, 11], "offset": [70, 0]}}
+           ]
+          }
          }
         ]
        }

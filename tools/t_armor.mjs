@@ -33,8 +33,8 @@ wear("bulwark"); ok(C.resMax(p, "fighter") === a0, "a Fighter in another class's
 
 C.setClass(p, "mage"); off(); const m0 = maxMana([], p); wear("runecaster"); ok(maxMana([], p) === m0 + 20, `Runecaster: +20 max mana (${m0} -> ${maxMana([], p)})`);
 
-C.setClass(p, "summoner"); off(); ok(C.resMax(p, "summoner") === 100 && S.boundCap(p) === 80, "Summoner without the set: 100 mana, 80 can be bound");
-wear("binder"); ok(C.resMax(p, "summoner") === 120 && S.boundCap(p) === 100, "Binder: 120 mana and 100 can be bound, so 20 stays free");
+C.setClass(p, "summoner"); off(); ok(C.resMax(p, "summoner") === 100 && S.boundCap(p) === 100, "Summoner without the set: 100 mana, all of it can be bound");
+wear("binder"); ok(C.resMax(p, "summoner") === 120 && S.boundCap(p) === 120, "Binder: 120 mana, and all of it can be bound");
 
 C.setClass(p, "rogue"); C.setRes(p, "rogue", 0); off(); C.tickResource(p, []); const e0 = C.getRes(p, "rogue");
 C.setRes(p, "rogue", 0); wear("nightblade"); C.tickResource(p, []); ok(Math.abs(C.getRes(p, "rogue") - e0 * 1.2) < 1e-6, `Nightblade: Energy refills 20% faster (${e0} -> ${C.getRes(p, "rogue")} a second)`);

@@ -56,8 +56,9 @@ def health():
     return k + [when("absorb", "{gold}", "rim_gold", (88, 15), (-2, -2), layer=6), glow("heart", "glow_heart", (94, 21), (-5, -5), layer=8)] + digits("uvw", 81, 2)
 def resource(c):
     i = f"W{CLASSES.index(c)}"
-    if c == "fighter":        # one gem per action
-        return group(c, [group(f"of{n}", [w for g in range(n) for w in (pic(f"off{g}", "gem_off", (11, 11), (g * 12, 0)), when(f"on{g}", f"Y{g + 1}", "gem_on", (11, 11), (g * 12, 0)))], BAR, tok=f"X{n}") for n in (4, 5, 6, 7)], BAR, tok=i)
+    if c == "fighter":        # one gem per action, closer together from 8 on, so 11 still fit
+        gap = lambda n: min(12, (BAR[0] - 11) // (n - 1))
+        return group(c, [group(f"of{n}", [w for g in range(n) for w in (pic(f"off{g}", "gem_off", (11, 11), (g * gap(n), 0)), when(f"on{g}", f"Y{g + 1}", "gem_on", (11, 11), (g * gap(n), 0)))], BAR, tok=f"X{n}") for n in range(4, 12)], BAR, tok=i)
     k = [pic("trough", "trough", BAR)]
     if c == "necromancer":    # one flame per soul
         k += [w for j, a in enumerate(LET) for w in (pic(f"off{a}", "soul_off", (5, 6), step(j), 2), when(f"on{a}", f"{a}{LAYER[c]}", "soul", (5, 6), step(j), layer=3))]

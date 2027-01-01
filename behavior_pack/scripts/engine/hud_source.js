@@ -62,12 +62,12 @@ export function useSpellBookHud() {
     if (!cls) return { mana: 0, maxMana: MAX_MANA, showSlot: !!pouch, pouch, card: healthCard(player) };
     const c = CLASS[cls], cap = resMax(player, cls, s.seals);
     const hold = holding(player), p = weaponSpells(player, s.seals, cls, hold?.weapon ? "hold" : undefined);
-    const small = c.res === "actions";   // one gem per point
+    const small = c.res === "actions";   // the card shows one gem per point; maxMana 10 makes each point two twentieths
     const total = c.res === "mana" ? MAX_MANA : wholeBar(player, cls, s.seals), have = Math.min(getRes(player, cls), cap);
     return {
       mana: small ? Math.floor(have + 1e-6) : have,
       // 0.15.2: the mana a Summoner's minions hold shows as padlocks at the far end
-      maxMana: total,
+      maxMana: small ? 10 : total,
       capacity: c.res === "mana" ? cap : total,
       locked: c.res === "mana" ? 0 : total - cap,
       layer: c.res === "mana" ? 0 : c.layer,

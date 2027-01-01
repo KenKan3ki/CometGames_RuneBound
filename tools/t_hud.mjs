@@ -14,7 +14,7 @@ const HELD = { mage: "mcrpg:wand", fighter: "minecraft:iron_sword", vanguard: "m
 const SKILL = { mage: ["firebolt", "meteor"], fighter: ["finisher"], vanguard: ["engage_leap"], barbarian: ["leap_slam"], ranger: ["power_shot"], rogue: ["eviscerate"], cleric: ["mend"], bard: ["song_of_valor"], summoner: ["summon_wisp"], necromancer: ["raise_dead"] };
 const states = [];
 /** Put the player in a state and read what the HUD gets. */
-async function be(name, cls, { lvl = 12, xp = 0.6, hp = 15, res, boost = false, fx = [], locked = 0, combo = 0, hold, seals = [], say } = {}) {
+async function be(name, cls, { lvl = /mage|necro/.test(cls) ? 12 : 1, xp = 0.6, hp = 15, res, boost = false, fx = [], locked = 0, combo = 0, hold, seals = [], say } = {}) {
   p.dp["mcrpg:prog"] = JSON.stringify(cls ? { [cls]: { lvl, xp: xp * needFor(lvl) } } : {}); p.dp["mcrpg:class"] = cls;
   const s = st(p); s.seals = seals; s.boundLocked = locked; s.cp = combo; s.lastCombat = system.currentTick; s.hold = null; s.aimUntil = -1; s.glow = {}; s.news = [];
   p.fx = Object.fromEntries(fx.map((id) => [id, { typeId: id, amplifier: 0, until: 1e9 }])); if (boost) p.fx.health_boost = { amplifier: 1, until: 1e9 };
@@ -35,14 +35,14 @@ const has = (...codes) => codes.every((c) => title.includes(c)), count = (re) =>
 await run(1);
 await be("mage", "mage", { res: 72 }); ok(has("W0", "U1V2", "v1w5", "y7z2", "o1") && !has("p1") && count(/[A-T]1/g) === 14 && count(/\*/g) > 0 && count(/</g) === 6, "Mage: level 12, 15 health, 72 mana, what Firebolt costs is marked");
 await be("fighter", "fighter", { lvl: 5, res: 3 }); ok(has("W1", "@5", "X5", "Y3") && !has("Y4"), "Fighter: 3 of 5 actions");
-await be("vanguard", "vanguard", { lvl: 9, hp: 24, boost: true, res: 55 }); ok(has("W2", "@9", "v2w4", "q1") && !has("r1") && count(/[A-T]3/g) === 11, "Vanguard: 24 of 28 health, 55 resolve in its own colour");
+await be("vanguard", "vanguard", { lvl: 9, hp: 24, boost: true, res: 55 }); ok(has("W2", "@9", "v2w4", "q1") && !has("r1") && count(/[A-T]3/g) === 9, "Vanguard: 24 of 28 health, 55 of 116 resolve in its own colour");
 await be("barbarian", "barbarian", { res: 88 }); ok(has("W3", "y8z8") && count(/[A-T]4/g) === 18, "Barbarian: 88 rage");
 await be("ranger", "ranger", { res: 60 }); ok(has("W4", "y6z0") && count(/[A-T]3/g) === 15, "Ranger: 60 of 80 focus");
 await be("rogue", "rogue", { res: 40, combo: 3 }); ok(has("W5", "Z3") && !has("Z4") && count(/[A-T]2/g) === 13, "Rogue: 40 of 60 energy, 3 combo points");
 await be("cleric", "cleric", { res: 64 }); ok(has("W6") && count(/[A-T]2/g) === 13, "Cleric: 64 faith");
 await be("bard", "bard", { res: 45 }); ok(has("W7") && count(/[A-T]4/g) === 9, "Bard: 45 inspiration");
 await be("summoner", "summoner", { res: 48, locked: 45 }); ok(has("W8", "y4z8") && count(/\$/g) === 9, "Summoner: 48 mana, 45 held by minions");
-await be("necromancer", "necromancer", { res: 14 }); ok(has("W9", "y1z4") && count(/[A-T]3/g) === 14, "Necromancer: 14 of 20 souls");
+await be("necromancer", "necromancer", { res: 14 }); ok(has("W9", "y1z4") && count(/[A-T]3/g) === 12, "Necromancer: 14 of 24 souls");
 // 0.64.0: how many summons are out. Real entities, so the count follows what the scripts count
 {
   const dp = { "mcrpg:owner": "J" }, out = (kind, n, more = {}) => { p.dp[kind === "minion" ? "mcrpg:minions" : "mcrpg:risen"] = JSON.stringify(Array.from({ length: n }, (_, i) => { const e = addMob(`${kind}${i}`, 1, 0, { type: kind === "minion" ? "mcrpg:spirit_wolf" : "mcrpg:risen_zombie" }); Object.assign(e.dp, dp, i ? {} : more); return kind === "minion" ? [e.id, "mcrpg:spirit_wolf", 20] : [e.id, "mcrpg:risen_zombie"]; })); };
@@ -61,7 +61,13 @@ await be("wither", "bard", { hp: 9, res: 0, fx: ["wither", "poison"] }); ok(has(
 await be("golden", "barbarian", { hp: 20, res: 100, fx: ["absorption"] }); ok(has("{gold}", "t1", "x1y0z0"), "golden apple: gold rim");
 await be("layers", "mage", { lvl: 50, hp: 20, res: 330, xp: 1 }); ok(has("U5V0", "x3y3z0", "A4", "T3") && count(/</g) === 10, "Mage level 50 with 330 mana: green and rose layers");
 await be("locked", "summoner", { res: 20, locked: 80 }); ok(count(/\$/g) === 16 && count(/[A-T]1/g) === 4, "Summoner: most of the mana held");
-await be("souls", "necromancer", { res: 20, hp: 20 }); ok(count(/[A-T]3/g) === 20, "20 of 20 souls");
+await be("souls", "necromancer", { res: 24, hp: 20 }); ok(count(/[A-T]3/g) === 20, "24 of 24 souls");
+// bars that grew: the same 20 pieces, each worth more, and up to 11 gems
+await be("vg50", "vanguard", { lvl: 50, res: 150 }); ok(has("x1y5z0") && count(/[A-T]3/g) === 15, "Vanguard level 50: 150 of 200 fills three quarters");
+await be("sum50", "summoner", { lvl: 50, res: 105, locked: 95 }); ok(has("x1y0z5") && count(/\$/g) === 10 && count(/[A-T]1/g) === 10, "Summoner level 50: a dragon and an imp lock 95 of 200, 105 are free");
+await be("sumall", "summoner", { lvl: 50, res: 0, locked: 200 }); ok(has("z0") && count(/\$/g) === 20 && count(/[A-T]1/g) === 0, "all of it locked: padlocks from end to end");
+await be("sum100", "summoner", { lvl: 100, res: 300 }); ok(has("x3y0z0") && count(/[A-T]1/g) === 20, "level 100: 300 of 300");
+for (const [n, lvl, res, all] of [["seven30", 30, 7, 7], ["eight", 50, 6, 8], ["ten", 100, 7, 10]]) { await be(n, "fighter", { lvl, res }); ok(has(`X${all}`, `Y${res}`) && !has(`Y${res + 1}`), `Fighter level ${lvl}: ${res} of ${all} actions`); }
 await be("seven", "fighter", { lvl: 10, res: 6.9 }); ok(has("X6", "Y6") && !has("Y7"), "Fighter: 6 of 6 actions");
 await be("noclass", undefined, { hp: 13 }); ok(has("{none}", "v1w3", "m1") && !/W\d/.test(title), "no class yet: health is still shown");
 p.getGameMode = () => "creative"; await be("creative", "mage", { res: 72 }); ok(!/W\d|w\d/.test(title) && has("#"), "Creative: no card, the slot stays"); p.getGameMode = () => "survival";
@@ -107,11 +113,11 @@ const asked = new Set(), wrong = [];
 ok(!wrong.length, `the screen file holds together (${asked.size} codes)${wrong.slice(0, 3).map((x) => "\n     " + x).join("")}`);
 let clash = 0; const R = (n) => Math.floor(Math.random() * n), pick = (a) => a[R(a.length)];
 for (let i = 0; i < 6000 && clash < 4; i++) {
-  const c = pick(Object.keys(HELD)), cap = { fighter: 7, necromancer: 20, rogue: 60, ranger: 80, mage: 480 }[c] ?? 100, locked = c === "summoner" ? R(81) : 0;
+  const c = pick(Object.keys(HELD)), cap = { fighter: 11, necromancer: 20, rogue: 60, ranger: 80, mage: 480 }[c] ?? 100, locked = c === "summoner" ? R(81) : 0;
   H.setHudSource(() => ({ mana: Math.min(R(cap + 1), 100 - locked + (c === "mage" ? 400 : 0)), maxMana: c === "mage" || c === "summoner" ? 100 : c === "fighter" ? 10 : cap, capacity: cap, locked, layer: c === "mage" ? 0 : C.CLASS[c].layer, showSlot: R(2) > 0, cost: R(50), icon: "firebolt",
-    hold: R(3) ? undefined : { steps: R(11), name: "", round: 0 }, card: { health: R(290) / 10, maxHealth: pick([20, 28]), golden: !R(4), meals: pick([[], ["bowl"], ["plate", "sweet"], ["sweet", "bowl"]]), sick: pick(["poison", "wither", undefined]), index: R(20) ? C.CLASSES.indexOf(C.CLASS[c]) : undefined, level: 1 + R(50), xp: Math.random(), amount: R(cap + 1), actions: c === "fighter" ? 4 + R(4) : 0, combo: c === "rogue" ? R(6) : 0, summons: c === "summoner" ? R(15) : c === "necromancer" ? R(5) : undefined, summonsMax: c === "necromancer" ? pick([3, 4]) : undefined } })); st(p).glow = Object.fromEntries(["bar", "heart", "who"].map((x) => [x, R(3) ? 0 : 1e9]));
+    hold: R(3) ? undefined : { steps: R(11), name: "", round: 0 }, card: { health: R(290) / 10, maxHealth: pick([20, 28]), golden: !R(4), meals: pick([[], ["bowl"], ["plate", "sweet"], ["sweet", "bowl"]]), sick: pick(["poison", "wither", undefined]), index: R(20) ? C.CLASSES.indexOf(C.CLASS[c]) : undefined, level: 1 + R(50), xp: Math.random(), amount: R(cap + 1), actions: c === "fighter" ? 4 + R(8) : 0, combo: c === "rogue" ? R(6) : 0, summons: c === "summoner" ? R(15) : c === "necromancer" ? R(5) : undefined, summonsMax: c === "necromancer" ? pick([3, 4]) : undefined } })); st(p).glow = Object.fromEntries(["bar", "heart", "who"].map((x) => [x, R(3) ? 0 : 1e9]));
   const t = H.buildHud(p).title.slice("spellhud=".length), want = new Set();
-  for (const m of t.matchAll(/\{\w+\}|([<|])\1*|[a-zA-Z@][\d*$]|./g)) for (let n = m[1] ? 1 : m[0].length; n <= m[0].length; n++) want.add(m[0].slice(0, n));
+  for (const m of t.matchAll(/\{\w+\}|([<|])\1*|[XY]\d+|[a-zA-Z@][\d*$]|./g)) for (let n = m[1] ? 1 : m[0].length; n <= m[0].length; n++) want.add(m[0].slice(0, n));
   for (const code of asked) if (("spellhud=" + t).includes(code) !== want.has(code)) { clash++; console.log("     ", code, "in", t); break; }
 }
 ok(!clash, "no code can be mistaken for another");
