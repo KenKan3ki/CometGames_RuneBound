@@ -207,9 +207,11 @@ MOVES["rune_ballista"] = {"bolt": {"scale": [f"{HEIGHT} > 0.0 ? 0.0 : 1.0"] * 3}
 # The drill's bit turns while somebody drives it with fuel (the Turn rune lights at the same moment).
 # Slowly while it waits, a bit faster while it crawls, one and a half turns a second while it bites into something (mcrpg:dig), and then it jabs forward twice a second (BITE in engine/ships.js).
 # spin adds up what it turned: life_time times something that changes would run through the drill's whole life each time somebody gets on.
-MOVES["rune_drill"] = {"bit": {"rotation": [0, 0, "variable.spin"], "position": [0, 0, f"(0.5 - 0.5 * {sin(720)}) * -1.4 * variable.work"]}, "body": {"position": [0, f"{sin(2300)} * 0.25 * variable.work", 0]}}
+MOVES["rune_drill"] = {"bit": {"rotation": [0, 0, "variable.spin"], "position": [0, 0, f"(0.5 - 0.5 * {sin(720)}) * -1.4 * variable.work"]}, "body": {"position": [0, f"(0.5 + 0.5 * {sin(2300)}) * 0.25 * variable.work", 0]},
+    **{f"roller_{i}": {"rotation": ["variable.roll * 13.6419", 0, 0]} for i in range(4)}}      # as far as it goes. roll: pixels crawled, started again after 263.894, ten turns of a roller (radius 4.2)
 DRILL = {"pre": ["variable.work = variable.work + (query.property('mcrpg:dig') * variable.ride - variable.work) * math.min(1.0, query.delta_time * 4.0);",
-    "variable.spin = math.mod(variable.spin + query.delta_time * variable.ride * (90.0 + 110.0 * math.min(1.0, query.ground_speed) * (1.0 - variable.work) + 450.0 * variable.work), 360.0);"], "vars": ("work", "spin")}
+    "variable.spin = math.mod(variable.spin + query.delta_time * variable.ride * (90.0 + 110.0 * math.min(1.0, query.ground_speed) * (1.0 - variable.work) + 450.0 * variable.work), 360.0);",
+    "variable.roll = math.mod(variable.roll + query.ground_speed * query.delta_time * 16.0, 263.894);"], "vars": ("work", "spin", "roll")}
 RAFT = {"pre": [f"variable.air = variable.air + (({HEIGHT} < 1.0 ? 0.0 : 1.0) - variable.air) * math.min(1.0, query.delta_time * 2.0);"], "vars": ()}
 def sling_client(name):
     return {"format_version": "1.10.0", "minecraft:client_entity": {"description": {"identifier": f"mcrpg:{name}", "materials": {"default": "entity_emissive_alpha"}, "textures": {t: f"textures/entity/{name}_{t}" for t in ("cold", "woken")},
@@ -378,9 +380,9 @@ IiibiibiSSSSSiD.
 ..jbjjbjjjjjjidd
 ...bj.WWWWWWWWWW
 ....j.OOOOOOOOOO
-.....iiiiiiiiiii
-......jjjjjjjjjj
-................""",
+.....i.ii.ii.ii.
+....ibiibiibiibi
+....jj.jj.jj.jj.""",
     "rune_forge": """
 ................
 .......vV.......

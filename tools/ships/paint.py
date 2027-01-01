@@ -121,6 +121,7 @@ def looks(machine):
                             if on: leak=.42 if near==1 else .16
                         if edge==1 and not small: t=.6 if (x==1 or y==1) else 4
                 if edge==0: t=(4.3 if tl else 1.4 if br else t) if run(x+y,"rim",k+f,2,4)>.22 else t-1
+                if k=="roll": t+=1.2      # worn lighter than the iron that holds them
                 c=pick(K["stone"],t)
                 return mix(c,rgb("#9a62e0"),leak)
             if mat=="glass":                                         # as Minecraft's: nothing but a few light streaks in an iron frame
@@ -154,7 +155,7 @@ def looks(machine):
             if edge==1: return pick(dye,4-(h(k,x,y)<.3) if x==1 or y==1 else 1)
             return weave(dye,x,y,k+f)
         def paint(mat,key,f,x,y,w,hh):
-            c=col(mat,key,f,x,y,w,hh); k=1+LIGHT[f]*(0 if m.cubes[key]["bone"] in("bit","front_l","front_r","back") else .55 if len(c)<4 else .2)
+            c=col(mat,key,f,x,y,w,hh); k=1+LIGHT[f]*(0 if m.cubes[key]["bone"][:6]=="roller" or m.cubes[key]["bone"] in("bit","front_l","front_r","back") else .55 if len(c)<4 else .2)
             return tuple(min(255,int(v*k)) for v in c[:3])+c[3:]
         return paint
     def cloth(mat,key,x,y,w,hh):

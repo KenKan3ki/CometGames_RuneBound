@@ -28,7 +28,8 @@
           "variable.beat = 0.0;",
           "variable.air = 0.0;",
           "variable.work = 0.0;",
-          "variable.spin = 0.0;"
+          "variable.spin = 0.0;",
+          "variable.roll = 0.0;"
         ],
         "pre_animation": [
           "variable.awake = math.clamp(variable.awake + ((query.has_rider && (query.property('mcrpg:fuel') > 0.0 || query.property('mcrpg:height') > 0.0)) ? 1.0 : -1.0) * query.delta_time, 0.0, 1.7);",
@@ -38,7 +39,8 @@
           "variable.tilt = variable.tilt + (math.clamp(query.vertical_speed * -2.0, -10.0, 10.0) * variable.ride - variable.tilt) * math.min(1.0, query.delta_time * 3.0);",
           "variable.beat = math.mod(variable.beat + query.delta_time * variable.ride * (130.0 + 50.0 * variable.go - 10.0 * math.clamp(variable.tilt, -10.0, 0.0)), 720.0);",
           "variable.work = variable.work + (query.property('mcrpg:dig') * variable.ride - variable.work) * math.min(1.0, query.delta_time * 4.0);",
-          "variable.spin = math.mod(variable.spin + query.delta_time * variable.ride * (90.0 + 110.0 * math.min(1.0, query.ground_speed) * (1.0 - variable.work) + 450.0 * variable.work), 360.0);"
+          "variable.spin = math.mod(variable.spin + query.delta_time * variable.ride * (90.0 + 110.0 * math.min(1.0, query.ground_speed) * (1.0 - variable.work) + 450.0 * variable.work), 360.0);",
+          "variable.roll = math.mod(variable.roll + query.ground_speed * query.delta_time * 16.0, 263.894);"
         ],
         "animate": [
           "fly"

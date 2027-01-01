@@ -237,13 +237,19 @@ def roadster():
     m.box("body", (-10, 8, 28), (20, 13, 2), "iron"); m.box("body", (-7.5, 9, 29.2), (15, 11, 4), "push:south")
     m.box("body", (-1, 17, 22.6), (2, 8, 6), "brass", rot=(-10, 0, 0), pivot=(0, 18, 26))
     return m
+ROLLERS = (-16.5, -5.5, 5.5, 16.5)      # where they lie, from front to back
 def drill():
-    """A drum with the Turn rune on both sides, turning a stepped iron bit, on a dark wood frame with iron skids and a seat at the back. Version A of John's pick (January 1, 2027).
+    """A drum with the Turn rune on both sides, turning a stepped iron bit, on a dark wood frame on four stone rollers, with a seat at the back. Version A of John's pick (January 1, 2027).
     It digs a tunnel three blocks wide and three high ahead of it (engine/ships.js); the bit turns while somebody drives it."""
-    b = [("root", None, (0, 0, 0), None), ("body", "root", (0, 0, 0), None), ("bit", "body", (0, 18, -23), None)]
+    b = [("root", None, (0, 0, 0), None), ("body", "root", (0, 0, 0), None), ("bit", "body", (0, 18, -23), None), *((f"roller_{i}", "body", (0, 4.2, z), None) for i, z in enumerate(ROLLERS))]
     m = Ship("rune_drill", (512, 256), b, {"visible_bounds_width": 5, "visible_bounds_height": 3, "visible_bounds_offset": [0, 1, 0]})
-    m.pair("body", (9, 0, -22), (5, 5, 44), "iron"); m.pair("body", (9, 0, -27), (5, 4, 6), "iron", inf=-.06, rot=(-28, 0, 0), pivot=(11.5, 0, -21))
-    m.box("body", (-12, 5, -20), (24, 5, 40), "wood")
+    m.box("body", (-12, 8.6, -20), (24, 2, 40), "wood")
+    # four stone rollers (John: "Build stone rollers", 0.83.2): eight-sided, each of four slabs, every one a hair smaller so their ends don't flicker; brass caps, and an iron rail on brackets that holds them
+    for i, z in enumerate(ROLLERS):
+        for k in range(4): m.box(f"roller_{i}", (-15, .2, z - 1.5), (30, 8, 3), "stone", inf=-.02 - k * .06, rot=(45 * k, 0, 0), pivot=(0, 4.2, z), **({"like": "roll"} if i or k else {"key": "roll"}))
+        m.pair(f"roller_{i}", (14.6, 2.7, z - 1.5), (2, 3, 3), "brass", **({"like": "cap"} if i else {"key": "cap"}))
+    for i, z in enumerate((-11, 0, 11)): m.box("body", (-16, 4, z - 1), (32, 5, 2), "iron", **({"like": "hang"} if i else {"key": "hang"}))
+    m.pair("body", (15.1, 3.2, -19), (1, 2, 38), "iron")
     m.box("body", (-6, 10, 10), (12, 4, 10), "wood"); m.box("body", (-5, 13.8, 11), (10, 1, 8), "leather"); m.box("body", (-5, 14, 19), (10, 8, 2), "leather", rot=(-12, 0, 0), pivot=(0, 14, 20))
     m.pair("body", (4, 10, 4), (1, 10, 1), "iron", rot=(-15, 0, 0), pivot=(4.5, 10, 4)); m.pair("body", (3.5, 19, 3), (2, 2, 3), "leather", rot=(-15, 0, 0), pivot=(4.5, 10, 4))
     # the drum with the Turn rune, banded with iron, and a brass plate where the bit's shaft goes in
