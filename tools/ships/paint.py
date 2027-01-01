@@ -15,7 +15,7 @@ def chance(*k): return noise(7.3, 14.6, 1, ":".join(map(str, k)))
 
 def looks(machine):
     dye = DYES[machine]
-    def rope(turn, c, wide, lit): return pick(dye, (.46 if turn % 2 else .78) + lit + (.14 if c == 0 else -.16 if c == wide - 1 else 0))      # one band a turn, light and dark by turns
+    def rope(turn, c, wide, lit): return pick(dye, (.46 if turn % 2 else .78 if machine == "rune_sling" else .66) + lit + (.14 if c == 0 else -.16 if c == wide - 1 else 0))      # one band a turn, light and dark by turns
     def shader(m, glow):
         def wood(key, f, x, y, w, h):
             box = m.cubes[key]; s = tuple(box["s"]); L = max(range(3), key=lambda i: s[i]); L = L if L != 1 or min(s) < 7 else (0 if s[0] > s[2] else 2)           # the boards of a hull lie flat
@@ -38,8 +38,8 @@ def looks(machine):
             if i == deep - 1 and (c < wide - 1 or deck): return pick(R["plank"], .25 + lit * .4)          # the gap between two boards
             if a == cut: return pick(R["plank"], .05)
             if a == cut + 2 and i == (deep - 1) // 2: return rgb(NAIL)    # one nail at a joint
-            calm = 1 if f in ("up", "down") else .5                     # the steps of a bow break the rows often enough
-            return pick(R["plank"], .42 + .24 * calm * chance(r, "p") + lit + calm * ((.14 if i == 0 else 0) + grain))
+            calm = 1 if f in ("up", "down") else .5; grain = grain if calm == 1 else .2 if g > .76 else -.2 if g < .2 else 0                     # the steps of a bow break the rows often enough
+            return pick(R["plank"], .42 + .24 * calm * chance(r, "p") + lit + calm * (.14 if i == 0 else 0) + grain)
         def paint(mat, key, f, x, y, w, h):
             lit, edge = LIGHT[f], min(x, y, w - 1 - x, h - 1 - y); tl, br = x == 0 or y == 0, x == w - 1 or y == h - 1; corner = min(x, w - 1 - x) == 1 and min(y, h - 1 - y) == 1
             if mat == "chest":
@@ -51,7 +51,7 @@ def looks(machine):
                 else:
                     u = (x + .5) / w + .10 * math.sin(y * .9 + len(key)); v = (.56 if u < .36 else .38 if u < .72 else .20) - .16 * (y / max(1, h)) + (.30 if x == 0 or (x == int(w * .36) and w > 3 and y < h * .7) else 0) + (.10 if y == 0 else 0)
                 return pick(R["crystal"][1:] if glow else R["crystal"][:4], v + (.04 if glow else -.02)) + ((GLOW,) if glow else ())
-            calm = .8
+            calm = .6
             if ":" in mat:                                            # a dressed stone: a smooth rim, a slightly sunk field, and the sign cut into it
                 name, face = mat.split(":"); size = 2 if name[-1] == "2" else 1; sign = SIGNS[name[:4]]
                 if f == face or face == "out" and f in ("east", "west"):
@@ -65,11 +65,11 @@ def looks(machine):
                     calm = .35                                         # quiet round the sign, so it reads
                 mat = "stone"
             if mat == "stone":                                        # soft patches, long and low, and a chip out of the rim here and there
-                n = noise(x / 4.5, y / 1.5, 1, key + f) - .5; rim = 0 if chance(key, f, x // 2, y // 2, "chip") > .92 else .22 if tl else -.22 if br else 0
+                n = noise(x / 4.5, y * 2.3, 1, key + f) - .5; rim = 0 if chance(key, f, x // 2, y // 2, "chip") > .92 else .22 if tl else -.22 if br else 0
                 return pick(R["stone"], .48 + lit * .9 + calm * n + rim)
             if mat == "iron":                                         # a forged plate: a bright bevel, a calm face, a rivet in each corner or along a strap
                 a, c, n, wide = (x, y, w, h) if w >= h else (y, x, h, w)
-                if machine == "rune_airship" and min(w, h) > 12:      # a big one is four plates
+                if min(w, h) > 20:      # a big one is four plates
                     u, v = x % (w / 2), y % (h / 2); near = min(u, w / 2 - 1 - u), min(v, h / 2 - 1 - v); corner = all(.5 <= k < 1.6 for k in near); tl, br = min(u, v) < 1, max(u - w / 2, v - h / 2) >= -1
                 if min(w, h) >= 7 and corner or wide in (3, 4) and n > 11 and c == 1 and a % 8 == 3 or w == h == 5 and x == y == 2: return pick(R["iron"], 1)
                 return pick(R["iron"], .46 + lit * .9 + ((.27 if x == 0 or y == 0 else .08) if tl else -.26 if br else 0))
@@ -77,7 +77,7 @@ def looks(machine):
             s = m.cubes[key]["s"]                                     # leather: a lashing, a cushion with a soft middle, or a grip
             if tuple(s) == (8, 8, 3): return pick(dye, .25 + lit) if w == h else rope(y, x, w, lit) if w > h else rope(x, y, h, lit)
             if min(w, h) < 5: return pick(dye, .48 + lit + (.18 if y == 0 and h > 1 else -.20 if y == h - 1 and h > 1 else 0))
-            return pick(dye, .48 + lit + (-.24 if br else .24 if edge == 1 else 0))      # a seam all the way round
+            return pick(dye, .48 + lit + (-.24 if br else -.22 if edge == 1 else 0))      # a seam all the way round
         return paint
     def cloth(mat, key, x, y, w, h):
         """Shapes as in model.py: dragonfly wings, and the airship's sail in two pieces."""
