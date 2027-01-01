@@ -237,7 +237,27 @@ def lift():
     # a pull cord from the beam, which swings as it climbs
     m.rope("cord", (10, 10, 13), (10, 36, 15), "rope")
     return m
+def rail_cart():
+    """A dark wood tub on four iron wheels for Minecraft's own rails, a leather seat, the Push rune at the back and the crystal at the front. Version A of John's pick (January 1, 2027).
+    y = 0 is the rail: the wheels stand on it."""
+    b = [("root", None, (0, 0, 0), None), ("body", "root", (0, 0, 0), None), ("lever", "body", (5.5, 7, -8), None)]
+    m = Ship("rune_rail_cart", (256, 256), b, {"visible_bounds_width": 3, "visible_bounds_height": 2, "visible_bounds_offset": [0, .6, 0]})
+    for i, z in enumerate((-12, 12)): m.box("body", (-11, 2, z - 1), (22, 2, 2), "iron", **({"key": "axle"} if not i else {"like": "axle"}))
+    for i, z in enumerate((-15.5, 8.5)):
+        m.pair("body", (8.5, 0, z), (3, 7, 7), "iron", **({"key": "wheel"} if not i else {"like": "wheel"})); m.pair("body", (11.1, 2, z + 2), (1, 3, 3), "brass", **({"key": "hub"} if not i else {"like": "hub"}))
+    # the tub: dark wood with iron corners and a brass rim
+    m.box("body", (-9, 4, -19), (18, 3, 38), "wood")
+    m.pair("body", (7, 6, -19), (2, 10, 38), "wood"); m.box("body", (-7, 6, -19), (14, 10, 2), "wood"); m.box("body", (-7, 6, 17), (14, 10, 2), "wood")
+    m.pair("body", (6.6, 15.6, -19.4), (3, 1, 39), "brass")
+    for i, (x, z) in enumerate([(7.5, -20), (7.5, 17.6)]): m.pair("body", (x, 4, z), (2, 12, 2), "iron", inf=.3, **({"key": "corner"} if not i else {"like": "corner"}))
+    # a leather seat, and a brake lever that leans with the speed
+    m.box("body", (-6, 7, 2), (12, 4, 12), "wood"); m.box("body", (-5, 10.8, 3), (10, 1, 10), "leather"); m.box("body", (-5, 11, 13), (10, 7, 2), "leather")
+    m.box("lever", (5, 7, -8), (1, 12, 1), "iron", rot=(-18, 0, 0), pivot=(5.5, 7, -8)); m.box("lever", (4, 18, -12), (3, 2, 2), "leather")
+    # the Push rune at the back, the source at the front
+    m.box("body", (-7.5, 4.5, 19), (15, 13, 3), "iron"); m.box("body", (-6.5, 5.5, 19.5), (13, 11, 4), "push:south")
+    m.box("body", (-4, 6.5, -16), (8, 3, 8), "iron"); m.box("body", (-2.5, 9, -14.5), (5, 9, 5), "crystal", rot=(-6, 45, 0), pivot=(0, 9.5, -12)); m.box("body", (-1.5, 17.5, -13.5), (3, 3, 3), "crystal", rot=(-6, 45, 0), pivot=(0, 9.5, -12)); m.box("body", (1, 9, -11), (3, 5, 3), "crystal", rot=(12, 20, -14), pivot=(2, 9.5, -10))
+    return m
 LIFT_SEATS = [(7, -7), (-7, -7), (7, 6), (-3, 6)]   # -z is the front here; the pilot first
 CUSHIONS = [(0, -19), (24, 0), (-24, 0), (20, 22), (-20, 22)]   # -z is the front here
 ARM = 40                                              # degrees the long end hangs down when the sling is ready
-SHIPS = {"rune_plane": lambda: settle(plane()), "rune_airship": lambda: settle(airship()), "rune_sling": lambda: settle(sling()), "rune_raft": lambda: settle(raft()), "rune_lift": lambda: settle(lift())}
+SHIPS = {"rune_plane": lambda: settle(plane()), "rune_airship": lambda: settle(airship()), "rune_sling": lambda: settle(sling()), "rune_raft": lambda: settle(raft()), "rune_lift": lambda: settle(lift()), "rune_rail_cart": lambda: settle(rail_cart())}

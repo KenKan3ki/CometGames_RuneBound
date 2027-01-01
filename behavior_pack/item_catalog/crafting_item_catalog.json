@@ -30,7 +30,8 @@
               "mcrpg:rune_airship",
               "mcrpg:rune_sling",
               "mcrpg:rune_raft",
-              "mcrpg:rune_lift"
+              "mcrpg:rune_lift",
+              "mcrpg:rune_rail_cart"
             ]
           },
           {

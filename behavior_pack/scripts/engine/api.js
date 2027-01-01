@@ -51,7 +51,7 @@ const isUndead = (e) => { try { return UNDEAD.some((f) => e.matches?.({ families
 const NOT_TARGETS = ["minecraft:item", "minecraft:xp_orb", "minecraft:arrow", "minecraft:lightning_bolt",
   "minecraft:area_effect_cloud", "minecraft:fireworks_rocket", "minecraft:snowball", "minecraft:egg",
   "mcrpg:fx_model", "mcrpg:ice_spike", "mcrpg:stone_spike", "mcrpg:fireball",
-  "mcrpg:rune_plane", "mcrpg:rune_airship", "mcrpg:rune_sling", "mcrpg:rune_raft", "mcrpg:rune_lift"];   // or a spell cast from your seat would hit your own ship
+  "mcrpg:rune_plane", "mcrpg:rune_airship", "mcrpg:rune_sling", "mcrpg:rune_raft", "mcrpg:rune_lift", "mcrpg:rune_rail_cart"];   // or a spell cast from your seat would hit your own ship
 const UNBREAKABLE = new Set(["minecraft:bedrock", "minecraft:barrier", "minecraft:command_block", "minecraft:chain_command_block",
   "minecraft:repeating_command_block", "minecraft:end_portal_frame", "minecraft:end_portal", "minecraft:portal",
   "minecraft:reinforced_deepslate", "minecraft:structure_block", "minecraft:jigsaw", "minecraft:light_block",
