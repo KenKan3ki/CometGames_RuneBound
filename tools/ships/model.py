@@ -175,7 +175,7 @@ def sling():
     m = Ship("rune_sling", (256, 128), b, {"visible_bounds_width": 7, "visible_bounds_height": 6, "visible_bounds_offset": [0, 2, 0]})
     # the frame: two runners, three cross beams, an A on each side
     m.halves("root", (15, 0, -20), (3, 4, 54), "wood", True); m.box("root", (-15.5, .5, -17), (31, 3, 4), "wood", key="cross"); [m.box("root", (-15.5, .5, z), (31, 3, 4), "wood", like="cross") for z in (12, 29.5)]
-    for k in (16.5, -16.5): m.rope("root", (k, 3, 15), (k, 32, 1), "wood", 3); m.rope("root", (k, 3, -15), (k, 32, -1), "wood", 3)
+    for k in (16.62, -16.62): m.rope("root", (k, 3, 15), (k, 32, 1), "wood", 3); m.rope("root", (k, 3, -15), (k, 32, -1), "wood", 3)
     m.pair("root", (15.6, 13, -10), (2, 2, 20), "wood"); m.pair("root", (14.4, 29, -3), (4, 6, 6), "iron"); m.pair("root", (18, 30.5, -1.5), (2, 3, 3), "brass"); m.pair("root", (14.6, -.1, -20.6), (4, 5, 2), "iron"); m.pair("root", (14.6, -.1, 32.6), (4, 5, 2), "iron")
     # the source: one amethyst crystal in an iron cradle, on a stone between the runners
     m.box("root", (-10, 0, -9), (20, 3, 18), "stone"); m.box("root", (-4, 2.6, -4), (8, 3, 8), "iron"); m.box("root", (-2.5, 5, -2.5), (5, 9, 5), "crystal", rot=(-6, 45, 0), pivot=(0, 5, 0)); m.box("root", (-1.5, 13.5, -1.5), (3, 3, 3), "crystal", rot=(-6, 45, 0), pivot=(0, 5, 0)); m.box("root", (.5, 4.6, 2), (3, 5, 3), "crystal", rot=(16, 20, 8), pivot=(2, 5, 3))

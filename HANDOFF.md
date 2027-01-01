@@ -25,7 +25,7 @@ This is release 0.76.0: every class bar grows with level (twice as big at 50, th
 | Work in progress | Where | State |
 | --- | --- | --- |
 | **The class fixes** | Not started | He took taunt first, and it works on his PS5. He hasn't picked any of the other seven, so build none (`BACKLOG.md`, Next) |
-| **New textures for the rune machines** | Branch `claude/exciting-johnson-he9pln` | John asked on January 1: the plane, airship, raft and sling, plus "the new rune machines from the branch", which are on no branch yet. `tools/ships/paint.py` draws three looks (workshop, guild, ruin). He has to pick one; `build.py` doesn't use it yet, so the packs are unchanged |
+| **New textures for the rune machines** | Branch `claude/exciting-johnson-he9pln` | John asked on January 1: the plane, airship, raft and sling, plus "the new rune machines from the branch", which are on no branch yet. He picked look B, guild colors ("Fix look B"): one dye a machine, only on cloth, seats and a few rope wraps. `tools/ships/paint.py` draws it, after one critique round. He has the pictures and has to say yes. Then: `build.py` uses `looks(name)` in place of `shader` and `cloth` (and drop those two from `model.py`), the item icons get the same colors, a note and a zip. The packs are unchanged |
 | **The rest of RunePunk** | Not started | Settled with John, see `docs/plans/runepunk.md`: ten meal names, new looks for the Washi, Atlas and Castle armor (he sees pictures first), the 12 paper tools out. Ask him before you take one |
 
 **Still open with John,** ask one at a time:
