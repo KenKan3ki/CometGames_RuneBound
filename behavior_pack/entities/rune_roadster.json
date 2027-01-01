@@ -23,6 +23,15 @@
           ],
           "default": 2,
           "client_sync": true
+        },
+        "mcrpg:back": {
+          "type": "int",
+          "range": [
+            0,
+            1
+          ],
+          "default": 0,
+          "client_sync": true
         }
       }
     },

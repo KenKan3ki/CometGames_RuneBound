@@ -25,13 +25,13 @@ KIND = {
     # the box is the deck: 2 by 2 blocks, up to the planks. It goes straight up and down only (engine/ships.js), so speed and steering stay out
     "rune_lift": dict(title="Rune Lift", ui=.45, box=(2.0, .63), cam=6, seats=[(-x / 16, .4, -z / 16) for x, z in LIFT_SEATS],
         pattern=["I I", "ICI", "PSP"], key={"I": "minecraft:iron_ingot", "S": "minecraft:stone", "C": "mcrpg:mana_crystal"}),
-    # John's Grand Roadster: it replaces the Rune Rail Cart and drives anywhere. engine/ships.js drives it the way its driver looks, and hops it up a block
+    # John's Grand Roadster: it replaces the Rune Rail Cart and drives anywhere. engine/ships.js drives it with the stick, and hops it up a block
     "rune_roadster": dict(title="Rune Roadster", ui=.3, box=(2.4, 1.2), cam=7, seats=[(.4375, .48, -.25), (-.4375, .48, -.25)],
         pattern=["ICI", "PPP", "I I"], key={"I": "minecraft:iron_ingot", "C": "mcrpg:mana_crystal"}),
-    # heavy, on the ground with gravity; engine/ships.js drives it the way its rider looks and digs ahead of it
+    # heavy, on the ground with gravity; engine/ships.js drives it with the stick and digs ahead of it
     "rune_drill": dict(title="Rune Drill", ui=.35, box=(1.6, 1.6), cam=7, seats=[(0, .55, -.94)],
         pattern=["IDI", "ICI", "PPP"], key={"I": "minecraft:iron_ingot", "D": "minecraft:iron_pickaxe", "C": "mcrpg:mana_crystal"}),
-    # a turret: its gunner jumps to shoot where they look; with fuel and nobody in it, it guards (engine/ballista.js)
+    # a turret: its gunner attacks to shoot where they look; with fuel and nobody in it, it guards (engine/ballista.js)
     "rune_ballista": dict(title="Rune Ballista", ui=.3, box=(1.9, 1.2), cam=6, seats=[(0, .55, -1.2)], turret=True,
         pattern=["SBS", "ICI", "SSS"], key={"S": "minecraft:stone", "B": "minecraft:crossbow", "I": "minecraft:iron_ingot", "C": "mcrpg:mana_crystal"}),
     # nobody rides it: you use it with what you want smelted, a crystal or an empty hand (engine/forge.js)
@@ -89,7 +89,7 @@ def raft_entity(name, k):
     c["minecraft:is_collidable"] = {}; c["minecraft:rideable"]["dismount_mode"] = "on_top_center"; return e
 
 def lift_entity(name, k):
-    """The raft's solid deck without anything that flies or steers: engine/ships.js moves it up and down by where the pilot looks, and holds it still otherwise.
+    """The raft's solid deck without anything that flies or steers: engine/ships.js moves it up and down with the pilot's stick, and holds it still otherwise.
     The fuel events stay, empty, because ships.js sends them to every rune machine."""
     e = raft_entity(name, {**k, "speed": 0, "strafe": 0, "back": 0, "up": 0}); m = e["minecraft:entity"]; c = m["components"]
     for x in FLIES: c.pop(f"minecraft:{x}", None)
@@ -107,6 +107,7 @@ def drill_entity(name, k):
     e = entity(name, {**k, "speed": 0, "strafe": 0, "back": 0, "up": 0}); m = e["minecraft:entity"]; c = m["components"]
     for x in FLIES: c.pop(f"minecraft:{x}", None)
     m["component_groups"] = {}; m["events"] = {"mcrpg:dry": {}, "mcrpg:fuelled": {}}
+    if name in ("rune_drill", "rune_roadster"): m["description"]["properties"]["mcrpg:back"] = {"type": "int", "range": [0, 1], "default": 0, "client_sync": True}      # 1 while it backs up, set in engine/ships.js
     if name == "rune_drill": m["description"]["properties"]["mcrpg:dig"] = {"type": "int", "range": [0, 1], "default": 0, "client_sync": True}      # 1 while its bit is in something, set in engine/ships.js
     c["minecraft:physics"] = {}; c["minecraft:type_family"]["family"] = ["inanimate", "rune_ship", "rune_drill"]; return e
 
@@ -198,10 +199,10 @@ SLING = {"pre": [
 MOVES["rune_raft"] = {"body": {"rotation": [f"(variable.tilt * 0.5 + {sin(45)} * 0.5) * {RIDE} * variable.air", 0, f"({B} * 0.45 + {sin(37, 50)} * 0.6) * {RIDE} * variable.air"]}, "stick": {"rotation": ["variable.go * 9.0 + variable.tilt", 0, f"{B} * 0.8"]}}
 # The lift's pull cord swings as it climbs and sinks. The deck itself never moves under your feet.
 MOVES["rune_lift"] = {"cord": {"rotation": [f"variable.tilt * -0.35 + {sin(200)} * 0.15 * math.abs(variable.tilt)", 0, 0]}}
-# The roadster's wheels turn as far as it goes. roll: pixels driven, started again after 439.823, ten turns of a front wheel (radius 7) and seven of a back one (10).
+# The roadster's wheels turn as far as it goes. roll: pixels driven, started again after 439.823, ten turns of a front wheel (radius 7) and seven of a back one (10). Never faster than at 8 blocks a second: beyond that the spokes would seem to turn backwards.
 MOVES["rune_roadster"] = {**{f"front_{s}": {"rotation": ["variable.roll * 8.1851", f"{B} * -1.4", 0]} for s in "lr"}, "back": {"rotation": ["variable.roll * 5.7296", 0, 0]},
     "bar": {"rotation": [0, f"{B} * -1.6", 0]}, "body": {"rotation": [0, 0, f"{B} * -0.1"]}}      # bank is below 0 in a right turn, and a right turn is above 0 on y: the front wheels and the bar turn with it, and the body leans a little
-CAR = {"pre": ["variable.roll = math.mod(variable.roll + query.ground_speed * query.delta_time * 16.0, 439.823);"], "vars": ("roll",)}
+CAR = {"pre": ["variable.roll = math.mod(variable.roll + math.min(8.0, query.ground_speed) * (1.0 - 2.0 * query.property('mcrpg:back')) * query.delta_time * 16.0, 439.823);"], "vars": ("roll",)}
 # The ballista's bolt is gone for a moment after each shot (mcrpg:height is its reload here: 1 while it reloads).
 MOVES["rune_ballista"] = {"bolt": {"scale": [f"{HEIGHT} > 0.0 ? 0.0 : 1.0"] * 3}}
 # The drill's bit turns while somebody drives it with fuel (the Turn rune lights at the same moment).
@@ -211,7 +212,7 @@ MOVES["rune_drill"] = {"bit": {"rotation": [0, 0, "variable.spin"], "position": 
     **{f"roller_{i}": {"rotation": ["variable.roll * 13.6419", 0, 0]} for i in range(4)}}      # as far as it goes. roll: pixels crawled, started again after 263.894, ten turns of a roller (radius 4.2)
 DRILL = {"pre": ["variable.work = variable.work + (query.property('mcrpg:dig') * variable.ride - variable.work) * math.min(1.0, query.delta_time * 4.0);",
     "variable.spin = math.mod(variable.spin + query.delta_time * variable.ride * (90.0 + 110.0 * math.min(1.0, query.ground_speed) * (1.0 - variable.work) + 450.0 * variable.work), 360.0);",
-    "variable.roll = math.mod(variable.roll + query.ground_speed * query.delta_time * 16.0, 263.894);"], "vars": ("work", "spin", "roll")}
+    "variable.roll = math.mod(variable.roll + query.ground_speed * (1.0 - 2.0 * query.property('mcrpg:back')) * query.delta_time * 16.0, 263.894);"], "vars": ("work", "spin", "roll")}
 RAFT = {"pre": [f"variable.air = variable.air + (({HEIGHT} < 1.0 ? 0.0 : 1.0) - variable.air) * math.min(1.0, query.delta_time * 2.0);"], "vars": ()}
 def sling_client(name):
     return {"format_version": "1.10.0", "minecraft:client_entity": {"description": {"identifier": f"mcrpg:{name}", "materials": {"default": "entity_emissive_alpha"}, "textures": {t: f"textures/entity/{name}_{t}" for t in ("cold", "woken")},

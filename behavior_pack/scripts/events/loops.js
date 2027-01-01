@@ -25,7 +25,7 @@ import { FALL_FROM } from "../engine/seal_hooks.js";
 import { sealsAnswer } from "../engine/seals.js";
 import { tickBallistas } from "../engine/ballista.js";
 import { tickForges } from "../engine/forge.js";
-import { findShips, tickFleet, tickShips } from "../engine/ships.js";
+import { findShips, tickDrives, tickFleet, tickShips } from "../engine/ships.js";
 import { findSlings, tickSlings } from "../engine/sling.js";
 import { tickSongs } from "../engine/songs.js";
 import { st } from "../engine/state.js";
@@ -37,6 +37,7 @@ import { tickClick, tickHold } from "./right_click.js";
 // ---- Every tick ----
 export function everyTick() {
   if (system.currentTick % 2 === 0) { attempt("ships", tickFleet); attempt("slings", tickSlings); attempt("ballistas", tickBallistas); }   // the Rune Plane, the Rune Airship and the Rune Sling
+  attempt("drives", tickDrives);   // the Rune Roadster and the Rune Drill
   for (const player of world.getAllPlayers()) {
     tickClick(player);
     if (system.currentTick % 3 === 0) imbueGlow(player);

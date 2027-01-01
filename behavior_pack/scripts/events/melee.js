@@ -7,6 +7,7 @@ import { castAction } from "../engine/cast.js";
 import { bonusOf } from "../engine/armor_sets.js";
 import { addCombo, classOf, comboText, levelOf, onHitMob } from "../engine/classes.js";
 import { grownAt } from "../engine/growth.js";
+import { BALLISTA, shipOf } from "../engine/helm.js";
 import { noteHit } from "../engine/hits.js";
 import { hitNow } from "../engine/moments.js";
 import { imbueHit, imbueTrail } from "../engine/imbue.js";
@@ -23,9 +24,11 @@ import { isTaunted } from "../engine/taunt.js";
 /** Runebound: melee hits this many ticks apart or less count as one combo. */
 const COMBO_WINDOW = 40;
 
+/** In the Rune Ballista an attack is a bolt, not a hit. */
+const atBallista = (player) => shipOf(player)?.typeId === BALLISTA;
 const onHitCtx = (player) => makeCtx(player, "other", { cls: classOf(player) }).sure();
 world.afterEvents.entityHitEntity.subscribe(({ damagingEntity: player, hitEntity }) => {
-  if (!isPlayer(player)) return;
+  if (!isPlayer(player) || atBallista(player)) return;
   // 0.21.1: spell models and spikes can't be hit any more (custom_hit_test), but if one ever is, it isn't a mob:
   // it must not use up a charged-blade hit or count as hitting a mob.
   if (isHelper(hitEntity?.typeId)) return;
@@ -53,7 +56,7 @@ world.afterEvents.entityHitEntity.subscribe(({ damagingEntity: player, hitEntity
 // ---- 0.60.0: a swing with an imbue seal on leaves a trail, also when it hits nothing (needs @minecraft/server 2.5.0)
 const NO_SWING = new Set(["Build", "DropItem", "Interact", "ThrowItem", "UseItem"]);
 world.afterEvents.playerSwingStart.subscribe(({ player, swingSource }) => {
-  if (!NO_SWING.has(swingSource)) attempt("imbue trail", () => imbueTrail(player, () => onHitCtx(player)));
+  if (!NO_SWING.has(swingSource) && !atBallista(player)) attempt("imbue trail", () => imbueTrail(player, () => onHitCtx(player)));
 });
 
 // ---- 0.55.0: the hammer: a shove, and more damage the farther you fell (John: like the mace, "just add a cap to it"). A blow that lands breaks your fall.

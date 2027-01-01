@@ -4,9 +4,9 @@
 //                   stands on it, it's held still in the air, and that burns nothing
 //   the fuel        Refined Amethyst in the ship's own slot (fuel.js), while it flies. Empty, the next one comes out of the bags of the people aboard.
 //                   Without any the ship floats down, with everybody in it
-//   the lift        goes straight up and down where its pilot looks (moveLift), and stays where it was left
-//   the roadster    drives the way its driver looks and hops up a block in its way (driveCar)
-//   the drill       crawls the way its rider looks and digs a tunnel 3 by 3 ahead of it (driveDrill)
+//   the lift        goes straight up and down with the stick or W and S (moveLift), and stays where it was left
+//   the roadster    drives like a horse: the stick or WASD, seen from where its driver looks; hops up a block in its way (drive, hopUp)
+//   the drill       the same, slower, and digs a tunnel 3 by 3 ahead of it (drive, dig)
 //   the slot        and the airship's chest. The game opens them, as a horse's; here is the chest's lid, and packing up, which takes the same press
 import { system, world } from "@minecraft/server";
 import { slow, soft } from "./beasts.js";
@@ -30,6 +30,7 @@ const LAST = 10;     // sips left when the light starts to flicker: the last min
 const ENOUGH = 10;   // a dry one wakes with this much fuel, not with the first drop that comes back: it would hop
 const HEIGHT = "mcrpg:height", NEAR = 4;   // 0 on the ground, 1 less than NEAR blocks above it, 2 higher
 const SLOT = 0, boxOf = (ship) => ship.getComponent("minecraft:inventory").container;   // its first place is the crystal's (minecraft:equippable), the rest is the airship's chest
+const BACK = "mcrpg:back";   // 1 while the roadster or the drill backs up: its wheels turn the other way
 const FUEL = "mcrpg:fuel", LID = "mcrpg:chest";   // 0 dry, 1 the last minute, 2 enough; 1 while the lid is up
 const VOID = 5;      // blocks above the bottom of the world: nothing sinks further, or the airship's chest would be lost with it
 const aboard = new Map();   // player id -> the kind of ship
@@ -37,6 +38,8 @@ const trips = new Map();    // ship id -> { paid: seconds of flight that are pai
 const lids = new Map();     // ship id -> { ship, player, at, look, since }: who opened the chest, and how they stood
 const holds = new Map();    // raft id -> { y: how high it stays, at: when somebody last stood on it }
 let fleet = [];
+/** The stick, or WASD: x is left, y is ahead, each -1 to 1. A nudge is nothing. */
+const stickOf = (player) => { try { const { x, y } = player.inputInfo.getMovementVector(); return { x: Math.abs(x) < 0.15 ? 0 : x, y: Math.abs(y) < 0.15 ? 0 : y }; } catch { return { x: 0, y: 0 }; } };
 const creative = (player) => { try { return /creative/i.test(String(player.getGameMode())); } catch { return false; } };
 
 /** Every second, for each player. */
@@ -53,11 +56,11 @@ export function tickShips(player) {
   if (aboard.has(player.id)) return;
   aboard.set(player.id, ship.typeId);
   if (seatsOf(ship)[0]?.id !== player.id) return;
-  if (ship.typeId === BALLISTA) notify(player, "§bIt turns where you look: jump to shoot. §7Each bolt burns a little Refined Amethyst from its slot.");
-  else if (ship.typeId === DRILL) notify(player, "§bIt crawls the way you look and digs ahead. Look up to stop. §7It burns Refined Amethyst from its slot, then from your bag.");
-  else if (ship.typeId === CAR) notify(player, "§bIt drives the way you look. Look up to stop. §7It burns Refined Amethyst from its slot, then from your bag.");
-  else if (ship.typeId === LIFT) notify(player, "§bLook up to go up, down to go down, ahead to stop. §7It burns Refined Amethyst from its slot, then from your bag.");
-  else notify(player, "§bLook where you want to fly. §7Jump takes you up." + " It burns Refined Amethyst from its slot, then from your bag.");
+  if (ship.typeId === BALLISTA) notify(player, "§bIt turns where you look: attack to shoot. §7Each bolt burns a little Refined Amethyst from its slot.");
+  else if (ship.typeId === DRILL) notify(player, "§bMove forward to crawl and dig where you look, back to back up. §7It burns Refined Amethyst from its slot, then from your bag.");
+  else if (ship.typeId === CAR) notify(player, "§bMove forward to drive where you look, back to back up. §7It burns Refined Amethyst from its slot, then from your bag.");
+  else if (ship.typeId === LIFT) notify(player, "§bMove forward to go up, back to go down. §7It burns Refined Amethyst from its slot, then from your bag.");
+  else notify(player, "§bMove forward to fly where you look, back to back up. §7Jump takes you up." + " It burns Refined Amethyst from its slot, then from your bag.");
   if (ship.getProperty(FUEL) === 0) refuse(player);
 }
 
@@ -67,7 +70,7 @@ export const loaded = (family) => ["overworld", "nether", "the_end"].flatMap((d)
 export function findShips() {
   fleet = loaded("rune_ship");
   const here = new Set(fleet.map((e) => e.id));
-  for (const m of [trips, holds]) for (const id of m.keys()) if (!here.has(id)) m.delete(id);
+  for (const m of [trips, holds, speeds, spots, climbs, bites]) for (const id of m.keys()) if (!here.has(id)) m.delete(id);
   for (const ship of fleet) try {
     feed(ship);
     if (ship.typeId === AIRSHIP && ship.getProperty(LID) && !lids.has(ship.id)) ship.setProperty(LID, 0);   // the world was closed with the lid up
@@ -135,8 +138,7 @@ export function tickFleet() {
     const gap = hit ? y - hit.block.location.y - hit.faceLocation.y : Infinity, height = ship.isOnGround || gap < 0.35 ? 0 : hit ? 1 : 2;
     if (ship.getProperty(HEIGHT) !== height) ship.setProperty(HEIGHT, height);
     if (ship.typeId === LIFT) { moveLift(ship, gap); continue; }
-    if (ship.typeId === CAR) { driveCar(ship); continue; }
-    if (ship.typeId === DRILL) { driveDrill(ship); continue; }
+    if (DRIVES[ship.typeId]) continue;   // tickDrives, every tick
     if (ship.typeId === RAFT && seatsOf(ship).length) holds.delete(ship.id);
     else if (ship.typeId === RAFT) {   // its solid box never turns, so it turns square to the blocks
       const yaw = ship.getRotation().y, by = Math.round(yaw / 90) * 90 - yaw;
@@ -157,8 +159,8 @@ export function tickFleet() {
 }
 
 // ---- the lift
-export const RISE = 0.4, SINK = 0.05, LOOK = 25, TALL = 2.8, PICKUP = 0.08, BRAKE = 0.13;   // blocks a tick: 8 a second up or down at most, from 50 degrees on, 1 a second when it's out of fuel; degrees up or down you look before it moves; how high its frame is; how much faster or slower it may get each time: half a second to full speed, less than a block to stop
-const steers = new Map();   // lift id → who steers it, whether they looked level since they took over, and how fast it goes now
+export const RISE = 0.4, SINK = 0.05, TALL = 2.8, PICKUP = 0.08, BRAKE = 0.13;   // blocks a tick: 8 a second up or down at most, 1 a second when it's out of fuel; how high its frame is; how much faster or slower it may get each time: half a second to full speed, less than a block to stop
+const climbs = new Map();   // lift id -> how fast it goes now
 /** How far it may climb in a tick before its frame or anybody on the deck touches a ceiling: at 8 blocks a second it would push them into the rock. */
 function roomAbove(lift) {
   const { x, y, z } = lift.location; let room = lift.dimension.heightRange.max - 4 - y;
@@ -168,7 +170,7 @@ function roomAbove(lift) {
   }
   return Math.max(0, room);
 }
-/** Every other tick. Up while its pilot looks up, down while they look down, still otherwise, and square to the blocks, because its solid box never turns.
+/** Every other tick. Up while its pilot pushes the stick forward (W), down while they pull it back (S), still otherwise, and square to the blocks, because its solid box never turns.
  *  Out of fuel with somebody on it, it sinks to the ground. Nobody on it: it stays where it is, so you can get off onto a tower and find it there. */
 function moveLift(lift, gap) {
   const yaw = lift.getRotation().y, by = Math.round(yaw / 90) * 90 - yaw;
@@ -176,15 +178,10 @@ function moveLift(lift, gap) {
   const pilot = seatsOf(lift).filter(isPlayer)[0], low = lift.isOnGround || gap <= 0.05;
   let go = 0;
   lift.clearVelocity();
-  if (!pilot) { if (steers.get(lift.id)?.now) steers.get(lift.id).id = undefined; else steers.delete(lift.id); }   // nobody at the front any more: it runs out gently, for the friends on the deck
-  else if (steers.get(lift.id)?.id !== pilot.id) steers.set(lift.id, { id: pilot.id, level: low || !steers.has(lift.id), now: steers.get(lift.id)?.now ?? 0 });   // taken over from a pilot who got off in the air: not before they've looked level once, or a friend who looks down takes it away
-  const mine = steers.get(lift.id);
-  if (pilot && lift.getProperty(FUEL) !== 0) {
-    const pitch = pilot.getRotation().x, far = Math.abs(pitch) - LOOK;
-    if (far <= 0) mine.level = true;
-    else if (mine.level) go = -Math.sign(pitch) * RISE * Math.min(1, 0.12 + 0.88 * far / 25);   // the further you look, the faster: slow enough near level to stop at a ledge
-  }
-  else if (pilot) go = -SINK;
+  if (pilot && !climbs.has(lift.id)) climbs.set(lift.id, { now: 0 });
+  else if (!pilot && !climbs.get(lift.id)?.now) climbs.delete(lift.id);   // nobody at the front any more: it runs out gently first, for the friends on the deck
+  const mine = climbs.get(lift.id);
+  if (pilot) go = lift.getProperty(FUEL) !== 0 ? stickOf(pilot).y * RISE : -SINK;
   if (mine) { const most = Math.abs(go) > Math.abs(mine.now) && go * mine.now >= 0 ? PICKUP : BRAKE; if (Math.abs(go - mine.now) > most) go = mine.now + Math.sign(go - mine.now) * most; }
   const ease = (left) => Math.min(Math.max(0.04, left / 5), left > 0.2 ? left / 2 : left);   // slower and slower toward the ground and a ceiling, and never into them: a push lasts two ticks
   if (go < 0) go = low ? 0 : -Math.min(-go, ease(gap));
@@ -196,40 +193,54 @@ function moveLift(lift, gap) {
   hold(lift);
 }
 
-// ---- the drill
-export const CRAWL = 0.1, TURN = 6, BITE = 10;   // blocks a tick it drives (2 a second), degrees it turns every other tick, ticks between bites
+// ---- the drill and the roadster
+export const CRAWL = 0.1, BITE = 10, ROLL = 0.6, HOP = 0.42;   // blocks a tick: the drill 2 a second, the roadster 12; ticks between bites; the push up a block
 const bites = new Map();   // drill id -> the ticks of its last bite and of the last one that broke something
-/** Every other tick, for the drill and the roadster. While the driver has fuel it turns toward where they look, `turn` degrees at most, and goes that way at `speed` blocks a tick.
- *  Looking up, it stands. Nobody on it, or no fuel: it stands where it is. Returns the way it goes, or nothing. */
-function drive(machine, speed, turn) {
-  const rider = seatsOf(machine).filter(isPlayer)[0];
-  if (!rider || machine.getProperty(FUEL) === 0) return undefined;
-  const look = rider.getRotation(), yaw = machine.getRotation().y, by = ((look.y - yaw + 540) % 360) - 180, now = yaw + Math.max(-turn, Math.min(turn, by));
-  if (Math.abs(by) > 0.5) machine.setRotation({ x: 0, y: now });
-  if (look.x < -40) return undefined;
-  const a = now * Math.PI / 180, fwd = { x: -Math.sin(a), z: Math.cos(a) }, v = machine.getVelocity();
-  machine.applyImpulse({ x: fwd.x * speed - v.x, y: 0, z: fwd.z * speed - v.z });
-  return fwd;
+const speeds = new Map();   // drill or car id -> how fast it goes now, below 0 backwards
+const spots = new Map();   // drill or car id -> where it was a tick ago
+// top: blocks a tick forward, back: the same backwards, turn: degrees a tick, gain and brake: how much faster or slower it gets each tick
+const DRIVES = { [DRILL]: { top: CRAWL, back: CRAWL, turn: 3, gain: 0.02, brake: 0.05 }, [CAR]: { top: ROLL, back: ROLL / 2, turn: 6, gain: 0.03, brake: 0.06 } };
+/** Every tick, or the ground would slow them between two pushes. */
+export function tickDrives() {
+  for (const m of fleet) if (DRIVES[m.typeId]) try { const fwd = drive(m, DRIVES[m.typeId]); if (m.typeId === DRILL) dig(m, fwd); else if (fwd) hopUp(m, fwd); } catch { /* unloaded, or packed up */ }
 }
-/** The drill bites into what's ahead as it goes. */
-function driveDrill(drill) {
-  const fwd = drive(drill, CRAWL, TURN), t = system.currentTick;
-  const last = bites.get(drill.id) ?? { at: -99, dug: -99 };
-  if (fwd && t - last.at >= BITE) bites.set(drill.id, { at: t, dug: bite(drill, fwd) ? t : last.dug });
-  const dig = fwd && t - (bites.get(drill.id)?.dug ?? -99) <= 25 ? 1 : 0;   // longer than two bites, so the bit doesn't stutter on the way to the next block
-  if (drill.getProperty("mcrpg:dig") !== dig) drill.setProperty("mcrpg:dig", dig);
+/** As on a horse (John, January 1: "if I press w it goes forwards, if I press s it goes backwards"): it goes where the stick points, seen from where the driver looks. To a side or ahead it turns its nose there; back, it backs up.
+ *  Let go, nobody on it or no fuel: it runs out and stands. Returns the way it goes and how fast, or nothing. */
+function drive(m, { top, back, turn, gain, brake }) {
+  const rider = seatsOf(m).filter(isPlayer)[0], stick = rider && m.getProperty(FUEL) !== 0 ? stickOf(rider) : { x: 0, y: 0 }, size = Math.min(1, Math.hypot(stick.x, stick.y));
+  let now = speeds.get(m.id) ?? 0, want = 0, yaw = m.getRotation().y;
+  const at = m.location, was = spots.get(m.id) ?? at; spots.set(m.id, at);
+  if (Math.abs(now) > 0.2 && Math.hypot(at.x - was.x, at.z - was.z) < 0.05) now = Math.sign(now) * 0.2;   // against a wall: it doesn't shoot off when the way is free
+  if (size) {
+    const dir = stick.y < (now < 0 ? -0.2 : -0.5) * size ? -1 : 1;
+    const by = ((rider.getRotation().y - Math.atan2(stick.x * dir, stick.y * dir) * 180 / Math.PI - yaw + 900) % 360) - 180;
+    if (Math.abs(by) > 0.5) { yaw += Math.max(-turn, Math.min(turn, by)); m.setRotation({ x: 0, y: yaw }); }
+    want = dir * size * (dir < 0 ? back : top) * Math.max(0.25, Math.cos(by * Math.PI / 180));   // slower in a sharp bend
+  }
+  const most = Math.abs(want) > Math.abs(now) && want * now >= 0 ? gain : brake;
+  now += Math.max(-most, Math.min(most, want - now));
+  if (m.getProperty(BACK) !== (now < 0 ? 1 : 0)) m.setProperty(BACK, now < 0 ? 1 : 0);
+  if (!now) { speeds.delete(m.id); return undefined; }
+  speeds.set(m.id, now);
+  const a = yaw * Math.PI / 180, x = -Math.sin(a), z = Math.cos(a), v = m.getVelocity();
+  m.applyImpulse({ x: x * now - v.x, y: 0, z: z * now - v.z });
+  return { x: x * Math.sign(now), z: z * Math.sign(now), now };
 }
-// ---- the roadster
-const rolls = new Map();   // car id -> how fast it goes now
-export const ROLL = 0.3, STEER = 8, HOP = 0.42;   // blocks a tick (6 a second, reached in half a second), degrees it turns every other tick, the push up a block
-/** It drives like the drill but faster, and where a single block stands in its way with room above, it hops up onto it, as a horse would. */
-function driveCar(car) {
-  const speed = Math.min(ROLL, (rolls.get(car.id) ?? 0) + 0.06), fwd = drive(car, speed, STEER);
-  if (fwd) rolls.set(car.id, speed); else rolls.delete(car.id);
-  if (!fwd || !car.isOnGround) return;
-  const { x, y, z } = car.location, dim = car.dimension, at = (d, up, s = 0) => { try { return dim.getBlock({ x: Math.floor(x + fwd.x * d - fwd.z * s), y: Math.floor(y + 0.1) + up, z: Math.floor(z + fwd.z * d + fwd.x * s) }); } catch { return undefined; } };
-  const solid = (b) => !!b && !b.isAir && !b.isLiquid && b.isSolid !== false, WIDE = [-1, 0, 1], wall = WIDE.some((s) => solid(at(1.4, 0, s))), room = WIDE.every((s) => !solid(at(1.4, 1, s)) && !solid(at(1.4, 2, s))) && !solid(at(0, 2));
-  if (wall && room) car.applyImpulse({ x: 0, y: HOP, z: 0 });
+/** The drill bites into what's ahead as it crawls forward. */
+function dig(drill, fwd) {
+  const t = system.currentTick, ahead = fwd?.now > 0, last = bites.get(drill.id) ?? { at: -99, dug: -99 };
+  if (ahead && t - last.at >= BITE) bites.set(drill.id, { at: t, dug: bite(drill, fwd) ? t : last.dug });
+  const on = ahead && t - (bites.get(drill.id)?.dug ?? -99) <= 25 ? 1 : 0;   // longer than two bites, so the bit doesn't stutter on the way to the next block
+  if (drill.getProperty("mcrpg:dig") !== on) drill.setProperty("mcrpg:dig", on);
+}
+/** Where a single block stands in the roadster's way with room above, it hops up onto it, as a horse would. The faster it goes, the earlier: it needs three ticks to get that high. Rays, because grass and flowers don't count. */
+function hopUp(car, fwd) {
+  if (!car.isOnGround) return;
+  const { x, y, z } = car.location, far = Math.max(1.5, 1.2 + Math.abs(fwd.now) * 6);
+  const clear = (up, reach, s) => { const hit = car.dimension.getBlockFromRay({ x: x - fwd.z * s, y: y + up, z: z + fwd.x * s }, { x: fwd.x, y: 0, z: fwd.z }, { includePassableBlocks: false, includeLiquidBlocks: false, maxDistance: reach }); if (!hit) return reach; const b = hit.block.location, f = hit.faceLocation; return Math.hypot(b.x + f.x - x + fwd.z * s, b.z + f.z - z - fwd.x * s); };
+  const WIDE = [-1, 0, 1], near = Math.min(...WIDE.map((s) => clear(0.3, far, s)));
+  if (near >= far || WIDE.some((s) => clear(1.3, near + 0.7, s) < near + 0.7 || clear(2.1, near + 0.7, s) < near + 0.7)) return;
+  car.applyImpulse({ x: 0, y: HOP - car.getVelocity().y, z: 0 });
 }
 /** The tunnel ahead: 3 blocks wide and 3 high from the ground it stands on, as far as the tip of the bit. Blocks drop as if mined. Bedrock, portals and the like, chests and everything else that holds items, water and lava stay. */
 export function bite(drill, fwd) {

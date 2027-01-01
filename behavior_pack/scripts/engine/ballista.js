@@ -1,12 +1,12 @@
 // The Rune Ballista (0.82.0, branch rune-machines): version A of John's six machines, "a Push and Guard turret you sit in and fire, or leave to guard your base".
-//   a gunner in the seat   it turns with them; each jump shoots a bolt where they look, every RELOAD ticks at most, for COST of the 100 in the crystal in its slot
+//   a gunner in the seat   it turns with them; each attack (not a jump: that gets you off) shoots a bolt where they look, every RELOAD ticks at most, for COST of the 100 in the crystal in its slot
 //   nobody in it, fuel     it guards: every RELOAD ticks it turns to the nearest monster it can see within GUARD blocks and shoots at it. Summons and risen are never its targets
 //   no fuel                it does nothing
 // The bolt is Minecraft's arrow, shot fast (SPEED blocks a tick), so it hits hard; the gunner's bolts are theirs. The crystal slot is the ships' (crouch and use it).
-import { ButtonState, InputButton, system } from "@minecraft/server";
+import { system, world } from "@minecraft/server";
 import { burnSlot, fuelIn, tendSlot } from "./fuel.js";
 import * as FX from "./fx.js";
-import { seatsOf } from "./helm.js";
+import { seatsOf, shipOf } from "./helm.js";
 import { hostile } from "./levels.js";
 import { isPlayer } from "./player.js";
 import { loaded } from "./ships.js";
@@ -15,7 +15,11 @@ export const BALLISTA = "mcrpg:rune_ballista", RELOAD = 30, GUARD = 16, SPEED = 
 const FUEL = "mcrpg:fuel", LOADING = "mcrpg:height";   // the ships' two properties: fuel 2 or 0, and 1 while the bolt is away
 const shots = new Map();   // ballista id -> the tick of its last shot
 const boxOf = (b) => b.getComponent("minecraft:inventory").container;
-const jumping = (p) => { try { return p.isJumping || p.inputInfo.getButtonState(InputButton.Jump) === ButtonState.Pressed; } catch { return false; } };
+const swings = new Map();   // player id -> the tick they last attacked from the seat
+/** In the seat an attack is a shot: it breaks no block. */
+world.afterEvents.playerSwingStart.subscribe(({ player, swingSource }) => { if ((swingSource === "Attack" || swingSource === "Mine" || swingSource === "None") && shipOf(player)?.typeId === BALLISTA) swings.set(player.id, system.currentTick); });
+world.beforeEvents.playerBreakBlock.subscribe((ev) => { if (shipOf(ev.player)?.typeId === BALLISTA) ev.cancel = true; });
+const attacked = (p) => system.currentTick - (swings.get(p.id) ?? -99) <= 10;   // half a second early still counts
 const norm = (v) => { const d = Math.hypot(v.x, v.y, v.z) || 1; return { x: v.x / d, y: v.y / d, z: v.z / d }; };
 const yawTo = (v) => Math.atan2(-v.x, v.z) * 180 / Math.PI;
 /** Where the bolt leaves: at the tip of the bow, the way it faces. */
@@ -31,7 +35,7 @@ export function tend(b) {
   const gunner = seatsOf(b).filter(isPlayer)[0];
   if (gunner) {
     const look = gunner.getRotation(); if (Math.abs(((look.y - b.getRotation().y + 540) % 360) - 180) > 0.5) b.setRotation({ x: 0, y: look.y });
-    if (fuelled && ready && jumping(gunner)) shoot(b, gunner.getViewDirection(), gunner);
+    if (fuelled && ready && attacked(gunner)) shoot(b, gunner.getViewDirection(), gunner) && swings.delete(gunner.id);
     return;
   }
   if (!fuelled || !ready) return;
