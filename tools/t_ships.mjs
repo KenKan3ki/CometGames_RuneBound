@@ -50,12 +50,12 @@ for (const id of SHIPS) {
   const top = Math.max(...bones.flatMap((b) => b.cubes ?? []).filter((q) => q.size[0] === 16 && q.size[2] === 16 && q.size[1] === 2).map((q) => q.origin[1] + q.size[1]));
   ok(Math.abs(top - c["minecraft:collision_box"].height * 16) < 0.2 && c["minecraft:collision_box"].width === 2, "rune_lift: the solid box is the deck you see");
 }
-{ // the Rune Rail Cart: a minecart's body on Minecraft's rails, placed on rails only; engine/ships.js pushes it (t_ship_fuel.mjs)
-  const e = read(`${BP}/entities/rune_rail_cart.json`)["minecraft:entity"], c = e.components, d = read(`${RP}/entity/rune_rail_cart.entity.json`)["minecraft:client_entity"].description, place = read(`${BP}/items/rune_rail_cart.json`)["minecraft:item"].components["minecraft:entity_placer"];
-  const bones = read(`${RP}/models/entity/rune_rail_cart.geo.json`)["minecraft:geometry"][0].bones, moved = Object.keys(read(`${RP}/animations/rune_rail_cart.animation.json`).animations[d.animations.fly].bones);
-  ok(c["minecraft:rail_movement"]?.max_speed > 0 && !c["minecraft:physics"].has_gravity && !c["minecraft:can_fly"] && !c["minecraft:movement"] && c["minecraft:type_family"].family.includes("rune_ship") && e.events["mcrpg:dry"] && e.events["mcrpg:fuelled"], "rune_rail_cart: on rails with gravity, nothing the game steers, and it burns fuel like the ships");
-  ok(place.entity === "mcrpg:rune_rail_cart" && place.use_on.includes("minecraft:rail") && place.use_on.includes("minecraft:golden_rail") && c["minecraft:equippable"].slots[0].accepted_items.length === 3 && c["minecraft:rideable"].seats.length === 1
-    && Object.values(d.textures).every((t) => existsSync(`${RP}/${t}.png`)) && moved.every((b) => bones.some((x) => x.name === b)) && !JSON.stringify(d).includes("mcrpg:chest"), "rune_rail_cart: placed on rails, a crystal slot, one seat, its textures are there and it only asks for what it has");
+{ // the Rune Roadster: John's Grand Roadster, in place of the Rune Rail Cart. Heavy, on the ground, nothing the game steers; engine/ships.js drives it (t_ship_fuel.mjs)
+  const e = read(`${BP}/entities/rune_roadster.json`)["minecraft:entity"], c = e.components, d = read(`${RP}/entity/rune_roadster.entity.json`)["minecraft:client_entity"].description;
+  const bones = read(`${RP}/models/entity/rune_roadster.geo.json`)["minecraft:geometry"][0].bones, moved = Object.keys(read(`${RP}/animations/rune_roadster.animation.json`).animations[d.animations.fly].bones);
+  ok(!c["minecraft:physics"].has_gravity && !c["minecraft:rail_movement"] && !c["minecraft:movement"] && !c["minecraft:pushable_by_entity"] && c["minecraft:type_family"].family.includes("rune_ship") && e.events["mcrpg:dry"] && e.events["mcrpg:fuelled"], "rune_roadster: on its wheels with gravity, no rails, nobody shoves it, and it burns fuel like the ships");
+  ok(c["minecraft:rideable"].seats.length === 2 && !read(`${BP}/items/rune_roadster.json`)["minecraft:item"].components["minecraft:entity_placer"].use_on && ["front", "back"].every((b) => moved.includes(b) && bones.find((x) => x.name === b).cubes.length >= 40)
+    && Object.values(d.textures).every((t) => existsSync(`${RP}/${t}.png`)) && !existsSync(`${BP}/entities/rune_rail_cart.json`), "rune_roadster: two seats, placed anywhere, round wheels that turn, and the Rail Cart is gone");
 }
 { // the Rune Drill: heavy, on the ground, nothing the game steers; engine/ships.js drives it and digs (t_ship_fuel.mjs)
   const e = read(`${BP}/entities/rune_drill.json`)["minecraft:entity"], c = e.components, d = read(`${RP}/entity/rune_drill.entity.json`)["minecraft:client_entity"].description;
@@ -106,5 +106,5 @@ ok(legsOk && anims["animation.mcrpg.rune_plane.fold"].anim_time_update === "vari
     ok(bones.every((b) => g.find((x) => x.name === b).pivot[1] + long * Math.sin(top(n, b, low, high, rest) * Math.PI / 180) < seat[1] * 16 + 24), `${n}: its wings never rise into the pilot's view`);
   }
 }
-const api = readFileSync("./s/engine/api.js", "utf8").match(/const NOT_TARGETS = \[[^\]]*\]/)[0]; ok([...SHIPS, "mcrpg:rune_lift", "mcrpg:rune_rail_cart", "mcrpg:rune_drill"].every((id) => api.includes(id)), "a spell cast from your seat doesn't hit your own ship");
+const api = readFileSync("./s/engine/api.js", "utf8").match(/const NOT_TARGETS = \[[^\]]*\]/)[0]; ok([...SHIPS, "mcrpg:rune_lift", "mcrpg:rune_roadster", "mcrpg:rune_drill"].every((id) => api.includes(id)), "a spell cast from your seat doesn't hit your own ship");
 console.log(bad ? `${bad} FAILED` : "all fine"); process.exit(bad ? 1 : 0);

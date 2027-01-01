@@ -24,9 +24,9 @@ KIND = {
     # the box is the deck: 2 by 2 blocks, up to the planks. It goes straight up and down only (engine/ships.js), so speed and steering stay out
     "rune_lift": dict(title="Rune Lift", ui=.45, box=(2.0, .63), cam=6, seats=[(-x / 16, .4, -z / 16) for x, z in LIFT_SEATS],
         pattern=["I I", "ICI", "PSP"], key={"I": "minecraft:iron_ingot", "S": "minecraft:stone", "C": "mcrpg:mana_crystal"}),
-    # Minecraft's own rails carry it (minecraft:rail_movement, as the minecart); engine/ships.js pushes it along them. Placed on rails only
-    "rune_rail_cart": dict(title="Rune Rail Cart", ui=.5, box=(.98, .7), cam=5, seats=[(0, .36, -.5)], top=.5, rails=True,
-        pattern=["ICI", "PMP"], key={"I": "minecraft:iron_ingot", "M": "minecraft:minecart", "C": "mcrpg:mana_crystal"}),
+    # John's Grand Roadster: it replaces the Rune Rail Cart and drives anywhere. engine/ships.js drives it the way its driver looks, and hops it up a block
+    "rune_roadster": dict(title="Rune Roadster", ui=.3, box=(1.7, 1.2), cam=7, seats=[(.22, .48, -.25), (-.22, .48, -.25)],
+        pattern=["ICI", "PPP", "I I"], key={"I": "minecraft:iron_ingot", "C": "mcrpg:mana_crystal"}),
     # heavy, on the ground with gravity; engine/ships.js drives it the way its rider looks and digs ahead of it
     "rune_drill": dict(title="Rune Drill", ui=.35, box=(1.6, 1.6), cam=7, seats=[(0, .55, -.94)],
         pattern=["IDI", "ICI", "PPP"], key={"I": "minecraft:iron_ingot", "D": "minecraft:iron_pickaxe", "C": "mcrpg:mana_crystal"}),
@@ -89,16 +89,9 @@ def lift_entity(name, k):
     m["component_groups"] = {}; m["events"] = {"mcrpg:dry": {}, "mcrpg:fuelled": {}}
     c["minecraft:type_family"]["family"] = ["inanimate", "rune_ship", "rune_lift"]; return e
 
-RAILS = ["minecraft:rail", "minecraft:golden_rail", "minecraft:detector_rail", "minecraft:activator_rail"]
-def cart_entity(name, k):
-    """A minecart's body: gravity, Minecraft's rail movement, pushable. Nothing in it steers: engine/ships.js pushes it along the rails while its rider has fuel.
-    The fuel events stay, empty, because ships.js sends them to every rune machine."""
-    e = entity(name, {**k, "speed": 0, "strafe": 0, "back": 0, "up": 0}); m = e["minecraft:entity"]; c = m["components"]
-    for x in FLIES: c.pop(f"minecraft:{x}", None)
-    m["component_groups"] = {}; m["events"] = {"mcrpg:dry": {}, "mcrpg:fuelled": {}}
-    c["minecraft:physics"] = {}; c["minecraft:rail_movement"] = {"max_speed": k["top"]}; c["minecraft:pushable_by_entity"] = {}
-    c["minecraft:type_family"]["family"] = ["inanimate", "rune_ship", "rune_cart"]; return e
-
+def car_entity(name, k):
+    """A heavy body on four wheels with gravity, that nobody can shove. Nothing in it steers: engine/ships.js drives it. The fuel events stay, empty."""
+    e = drill_entity(name, k); e["minecraft:entity"]["components"]["minecraft:type_family"]["family"] = ["inanimate", "rune_ship", "rune_car"]; return e
 def drill_entity(name, k):
     """A heavy body on the ground with gravity, that nobody can shove. Nothing in it steers: engine/ships.js drives it and digs. The fuel events stay, empty."""
     e = entity(name, {**k, "speed": 0, "strafe": 0, "back": 0, "up": 0}); m = e["minecraft:entity"]; c = m["components"]
@@ -181,8 +174,8 @@ SLING = {"pre": [
 MOVES["rune_raft"] = {"body": {"rotation": [f"(variable.tilt * 0.5 + {sin(45)} * 0.5) * {RIDE} * variable.air", 0, f"({B} * 0.45 + {sin(37, 50)} * 0.6) * {RIDE} * variable.air"]}, "stick": {"rotation": ["variable.go * 9.0 + variable.tilt", 0, f"{B} * 1.6"]}}
 # The lift's pull cord swings as it climbs and sinks. The deck itself never moves under your feet.
 MOVES["rune_lift"] = {"cord": {"rotation": ["math.clamp(query.vertical_speed * 6.0, -14.0, 14.0)", 0, 0]}}
-# The cart's brake lever leans back with its speed.
-MOVES["rune_rail_cart"] = {"lever": {"rotation": ["math.clamp(query.ground_speed * -3.0, -30.0, 0.0)", 0, 0]}}
+# The roadster's wheels turn as far as it goes: 360 degrees for each turn of a wheel of radius 7 or 10 pixels.
+MOVES["rune_roadster"] = {"front": {"rotation": ["query.modified_distance_moved * -131.0", 0, 0]}, "back": {"rotation": ["query.modified_distance_moved * -91.7", 0, 0]}}
 # The drill's bit turns while somebody drives it with fuel (the Turn rune lights at the same moment).
 MOVES["rune_drill"] = {"bit": {"rotation": [0, 0, "query.life_time * 540.0 * variable.ride"]}}
 RAFT = {"pre": [f"variable.air = variable.air + (({HEIGHT} < 1.0 ? 0.0 : 1.0) - variable.air) * math.min(1.0, query.delta_time * 2.0);"], "vars": ()}
@@ -214,7 +207,7 @@ AIRSHIP = {"pre": [   # row: how many degrees a stroke takes. Small on the groun
     "variable.lid = math.clamp(variable.lid + (query.property('mcrpg:chest') > 0.0 ? 2.2 : -2.8) * query.delta_time, 0.0, 1.0);",
     "variable.row = variable.ride * variable.power * (6.0 + variable.air * (16.0 + math.clamp(variable.tilt, -10.0, 0.0) * -1.0 - math.clamp(variable.tilt, 0.0, 10.0) * 2.0));"], "vars": ("row", "power", "lid")}
 def client(name):
-    plane = name == "rune_plane"; own = PLANE if plane else RAFT if name in ("rune_raft", "rune_lift", "rune_rail_cart", "rune_drill") else AIRSHIP
+    plane = name == "rune_plane"; own = PLANE if plane else RAFT if name in ("rune_raft", "rune_lift", "rune_roadster", "rune_drill") else AIRSHIP
     awake = f"(query.has_rider && {FUEL} > 0.0)" if plane else f"(query.has_rider && ({FUEL} > 0.0 || {HEIGHT} > 0.0))"
     return {"format_version": "1.10.0", "minecraft:client_entity": {"description": {"identifier": f"mcrpg:{name}", "materials": {"default": "entity_emissive_alpha"},
         "textures": {t: f"textures/entity/{name}_{t}" for t in GLOWS}, "geometry": {"default": f"geometry.mcrpg.{name}"}, "animations": {"fly": f"animation.mcrpg.{name}.fly", **({c: f"animation.mcrpg.{name}.{c}" for c in LEGS} if plane else {})},
@@ -227,7 +220,7 @@ def client(name):
             "variable.tilt = variable.tilt + (math.clamp(query.vertical_speed * -2.0, -10.0, 10.0) * variable.ride - variable.tilt) * math.min(1.0, query.delta_time * 3.0);",
             "variable.beat = math.mod(variable.beat + query.delta_time * variable.ride * (" + ("900.0 + 500.0 * variable.go" if plane else "130.0 + 50.0 * variable.go - 10.0 * math.clamp(variable.tilt, -10.0, 0.0)") + "), 720.0);", *own["pre"]],
             "animate": ["fly", *(PLANE["animate"] if plane else ())]},
-        "render_controllers": ["controller.render.mcrpg." + ("rune_raft" if name in ("rune_raft", "rune_lift", "rune_drill") else "rune_ship")]}}}
+        "render_controllers": ["controller.render.mcrpg." + ("rune_raft" if name in ("rune_raft", "rune_lift", "rune_drill", "rune_roadster") else "rune_ship")]}}}
 GLOWS = {"cold": COLD, "woken": WOKEN, "lit": LIT}
 
 ICONS = {   # one letter a pixel: ramp and step
@@ -299,23 +292,23 @@ bwwbwwwbbwwwbwwb
 bOObOOObbOOObOOb
 ..SSSS....SSSS..
 ...vv......vv...""",
-    "rune_rail_cart": """
+    "rune_roadster": """
 ................
 ................
 ................
-.......v........
-......vVv.......
-......vVv.......
-.bbbbbiiibbbbbb.
-.iWWWWWWWWWWWWi.
-.iwwwwwwwwwSSSi.
-.iwwwwwwwwwSvSi.
-.iwwwwwwwwwSSSi.
-.iOOOOOOOOOOOOi.
-..iii......iii..
-..iBi......iBi..
-..iii......iii..
-iiiiiiiiiiiiiiii""",
+................
+.......cc.......
+......bOOb......
+.iiib.bwwbbbbb..
+biviiiwwwwwwwwWS
+bVviiiwwwwwwwwWS
+biviiiOOOOOOOOWS
+.iiOOOOOOOOOOOOS
+..iii.....iiii..
+.ibBi....iibBii.
+..iii.....iiii..
+...........ii...
+................""",
     "rune_drill": """
 ................
 ................
@@ -394,9 +387,9 @@ def main():
         icon(ICONS[name]).save(RP / f"textures/items/mcrpg_{name}.png"); dump(RP / f"entity/{name}.entity.json", (sling_client if sling else client)(name))
         dump(RP / f"animations/{name}.animation.json", {"format_version": "1.8.0", "animations": {f"animation.mcrpg.{name}.fly": {"loop": True, "bones": MOVES[name]},
             **({f"animation.mcrpg.{name}.{c}": make() for c, make in LEGS.items()} if name == "rune_plane" else {})}})
-        dump(BP / f"entities/{name}.json", {"rune_sling": sling_entity, "rune_raft": raft_entity, "rune_lift": lift_entity, "rune_rail_cart": cart_entity, "rune_drill": drill_entity}.get(name, entity)(name, k)); dump(BP / f"loot_tables/entities/{name}.json", {"pools": [{"rolls": 1, "entries": [{"type": "item", "name": f"mcrpg:{name}", "weight": 1}]}]})
+        dump(BP / f"entities/{name}.json", {"rune_sling": sling_entity, "rune_raft": raft_entity, "rune_lift": lift_entity, "rune_roadster": car_entity, "rune_drill": drill_entity}.get(name, entity)(name, k)); dump(BP / f"loot_tables/entities/{name}.json", {"pools": [{"rolls": 1, "entries": [{"type": "item", "name": f"mcrpg:{name}", "weight": 1}]}]})
         dump(BP / f"items/{name}.json", {"format_version": "1.21.60", "minecraft:item": {"description": {"identifier": f"mcrpg:{name}", "menu_category": {"category": "equipment", "group": GROUP}}, "components": {
-            "minecraft:icon": {"textures": {"default": f"mcrpg_{name}"}}, "minecraft:display_name": {"value": k["title"]}, "minecraft:max_stack_size": 1, "minecraft:entity_placer": {"entity": f"mcrpg:{name}", **({"use_on": RAILS} if k.get("rails") else {})}}}})
+            "minecraft:icon": {"textures": {"default": f"mcrpg_{name}"}}, "minecraft:display_name": {"value": k["title"]}, "minecraft:max_stack_size": 1, "minecraft:entity_placer": {"entity": f"mcrpg:{name}"}}}})
         dump(BP / f"recipes/{name}.json", {"format_version": "1.20.10", "minecraft:recipe_shaped": {"description": {"identifier": f"mcrpg:recipe_{name}"}, "tags": ["crafting_table"], "pattern": k["pattern"],
             "key": {**{c: i if isinstance(i, dict) else {"item": i} for c, i in k["key"].items()}, "P": {"tag": "minecraft:planks"}}, "unlock": {"context": "AlwaysUnlocked"}, "result": {"item": f"mcrpg:{name}"}}})
         LINES[f"entity.mcrpg:{name}.name"] = k["title"]

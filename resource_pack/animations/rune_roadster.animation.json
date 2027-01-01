@@ -1,0 +1,24 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.mcrpg.rune_roadster.fly": {
+      "loop": true,
+      "bones": {
+        "front": {
+          "rotation": [
+            "query.modified_distance_moved * -131.0",
+            0,
+            0
+          ]
+        },
+        "back": {
+          "rotation": [
+            "query.modified_distance_moved * -91.7",
+            0,
+            0
+          ]
+        }
+      }
+    }
+  }
+}
