@@ -9,7 +9,7 @@ from kit import GLOW, LIGHT, Model, Prop, noise, pick, rgb
 import legs
 
 R = {"wood": ["#1f150b", "#341f14", "#45291c", "#5c3a22", "#74502f"], "iron": ["#17191f", "#2a2d36", "#3d4049", "#55575f", "#7f828b"], "brass": ["#5a3410", "#966822", "#d4a23e", "#ffe282"], "stone": ["#383b3d", "#4a4d4e", "#5c5f5f", "#707370", "#858881"],
-     "cloth": ["#96703f", "#c39a5e", "#dbb87c", "#ecd3a0", "#f8e8c4"], "leather": ["#2e1a12", "#4a2a1c", "#663a25", "#7f4d31"], "crystal": ["#4b2a86", "#6b3bb0", "#8a4fd0", "#b17df0", "#d7b2ff", "#f7ecff"]}
+     "cloth": ["#96703f", "#c39a5e", "#dbb87c", "#ecd3a0", "#f8e8c4"], "leather": ["#2e1a12", "#4a2a1c", "#663a25", "#7f4d31"], "rope": ["#4b3520", "#6c4e2e", "#8f6b40", "#b38c58"], "crystal": ["#4b2a86", "#6b3bb0", "#8a4fd0", "#b17df0", "#d7b2ff", "#f7ecff"]}
 # the two signs, as they are drawn in the guide. a, b, c: dimmer at the ends of a line, brightest in one spot
 SIGNS = {"lift": "...b... ..b.b.. .b...b. a.....a ...a... ...c... .accca.".split(), "push": "a..a... b...b.. b....b. b.....c b....b. b...b.. a..a...".split()}
 INKS = {"a": "#b17df0", "b": "#d7b2ff", "c": "#f7ecff"}
@@ -212,6 +212,32 @@ def raft():
     m.box("body", (-6, 10.6, 22), (12, 2, 10), "iron"); m.box("body", (-2.5, 12, 24), (5, 9, 5), "crystal", rot=(-6, 45, 0), pivot=(0, 12, 26.5)); m.box("body", (-1.5, 20.5, 25), (3, 3, 3), "crystal", rot=(-6, 45, 0), pivot=(0, 12, 26.5)); m.box("body", (2, 11.6, 24.5), (3, 5, 3), "crystal", rot=(0, 20, -16), pivot=(3.5, 12, 26)); m.box("body", (-5, 11.6, 25), (3, 4, 3), "crystal", rot=(0, 10, 18), pivot=(-3.5, 12, 26))
     m.box("body", (-7.5, -.2, 33.5), (15, 13, 3), "iron"); m.box("body", (-6.5, .8, 34), (13, 11, 4), "push:south")
     return m
+def lift():
+    """A deck that rides straight up and down, for four, inside a frame of two posts and a beam that rides with it, so it needs no shaft.
+    It stands on the stone with the Lift rune under the deck; the great Lift rune lies in the planks; the crystal sits in the back corner. Version A of John's pick (January 1, 2027)."""
+    b = [("root", None, (0, 0, 0), None), ("body", "root", (0, 0, 0), None), ("cord", "body", (10, 36, 15), None)]
+    m = Ship("rune_lift", (512, 256), b, {"visible_bounds_width": 4, "visible_bounds_height": 4, "visible_bounds_offset": [0, 1.5, 0]})
+    # what it stands on, and the deck: iron under planks, the great Lift rune let into the middle
+    m.box("body", (-7.5, 0, -7.5), (15, 5, 15), "lift:down"); m.box("body", (-16, 4, -16), (32, 4, 32), "iron", inf=.1)
+    for i, z in enumerate((-16, 0)):
+        for k, x in enumerate((-16, 0)): m.box("body", (x, 8, z), (16, 2, 16), "wood", **({"key": f"pl{k}"} if not i else {"like": f"pl{(i + k) % 2}"}))
+    m.box("body", (-9, 6.8, -9), (18, 3, 18), "iron", inf=.1); m.box("body", (-8, 6.3, -8), (16, 4, 16), "lift2:up")
+    # the frame: two posts at the back with iron bands and brass caps, a beam across the top, and the sliders that hold the deck to them
+    for i, x in enumerate((-19, 15)):
+        like = lambda n: {"key": n} if not i else {"like": n}
+        m.box("body", (x, 4, 14), (4, 38, 4), "wood", **like("post")); m.box("body", (x - .5, 41, 13.5), (5, 3, 5), "brass", **like("cap")); m.box("body", (x - 1, 3, 12), (6, 8, 8), "iron", **like("slider"))
+        for j, y in enumerate((18, 30)): m.box("body", (x - .5, y, 13.5), (5, 2, 5), "iron", **({"key": "band"} if (i, j) == (0, 0) else {"like": "band"}))
+    m.box("body", (-19, 38, 15), (38, 3, 2), "wood")
+    # a rail on the front and the left side
+    m.box("body", (-16, 10, -16), (2, 10, 2), "iron"); m.box("body", (14, 10, -16), (2, 10, 2), "iron"); m.box("body", (-16, 19, -16), (32, 2, 2), "wood")
+    m.box("body", (-16.2, 19, -16), (2, 2, 30), "wood", inf=.05); m.box("body", (-16.2, 10, -2), (2, 10, 2), "iron", inf=.05)
+    for x, z in ((-17, -17), (13, -17)): m.box("body", (x, 19.5, z), (4, 3, 4), "brass")
+    # the source: one amethyst crystal in an iron cradle, in the back left corner
+    m.box("body", (-16, 10.2, 6), (8, 3, 8), "iron"); m.box("body", (-14.5, 12.7, 7.5), (5, 9, 5), "crystal", rot=(-6, 45, 0), pivot=(-12, 13.2, 10)); m.box("body", (-13.5, 21.2, 8.5), (3, 3, 3), "crystal", rot=(-6, 45, 0), pivot=(-12, 13.2, 10)); m.box("body", (-11, 12.7, 11), (3, 5, 3), "crystal", rot=(12, 20, -14), pivot=(-10, 13.2, 12))
+    # a pull cord from the beam, which swings as it climbs
+    m.rope("cord", (10, 10, 13), (10, 36, 15), "rope")
+    return m
+LIFT_SEATS = [(7, -7), (-7, -7), (7, 6), (-3, 6)]   # -z is the front here; the pilot first
 CUSHIONS = [(0, -19), (24, 0), (-24, 0), (20, 22), (-20, 22)]   # -z is the front here
 ARM = 40                                              # degrees the long end hangs down when the sling is ready
-SHIPS = {"rune_plane": lambda: settle(plane()), "rune_airship": lambda: settle(airship()), "rune_sling": lambda: settle(sling()), "rune_raft": lambda: settle(raft())}
+SHIPS = {"rune_plane": lambda: settle(plane()), "rune_airship": lambda: settle(airship()), "rune_sling": lambda: settle(sling()), "rune_raft": lambda: settle(raft()), "rune_lift": lambda: settle(lift())}

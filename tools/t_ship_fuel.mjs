@@ -6,7 +6,7 @@ const { FULL, USED, EMPTY, fuelIn, fuelOf } = await import("./s/engine/fuel.js")
 let fails = 0; const ok = (c, m) => { console.log(c ? "ok  " : "FAIL", m); if (!c) fails++; };
 globalThis.__durable = { [USED]: 1000, [EMPTY]: 1000 };
 const T0 = 1.8e12; Date.now = () => T0 + system.currentTick * 50;
-const PLANE = "mcrpg:rune_plane", AIRSHIP = "mcrpg:rune_airship", RAFT = "mcrpg:rune_raft", FLOOR = 64;
+const PLANE = "mcrpg:rune_plane", AIRSHIP = "mcrpg:rune_airship", RAFT = "mcrpg:rune_raft", LIFT = "mcrpg:rune_lift", FLOOR = 64;
 let w, ship, crew, went;
 /** A ship over a floor at y 64, and players aboard. `items`: what each one carries. It flies as its component groups say: at full speed, or with none at all. */
 function scene(type, y, ...items) {
@@ -96,5 +96,15 @@ for (const yaw of [0, 130]) { const p = beside(yaw, [2.5, 0, -1], [0, 1.1, -1.1]
   p.location = { x: 0, y: FLOOR + 0.69, z: 0.5 }; ok((await press(p)) && !ship.isValid && p.inv.some((x) => x?.typeId === RAFT), "there it's packed up");
   scene(RAFT, 90, []); ship.clearVelocity = () => { ship.v = 0; }; await fly(100); ship.aboard = []; const k = ship.location.y; await fly(60, undefined); crew[0].location = { x: 0, y: ship.location.y + 0.69, z: 0 }; await fly(60); ok(dry() && ship.location.y < k - 1, "out of fuel it sinks with you on it"); }
 { const p = beside(90, [0, 0.7, 0.5], [0, 1, -1.7], RAFT); ok(!(await press(p)) && ship.isValid, "crouch and use the raft's crystal: the game opens the slot"); }
+// ---- the lift: up and down where its pilot looks, nothing sideways, and it stays where it was left
+{ scene(LIFT, FLOOR, [[FULL, 1]]); const [p] = crew; let pitch = 0; p.getRotation = () => ({ x: pitch, y: 0 }); ship.clearVelocity = () => { ship.v = 0; };
+  const ride = (ticks) => run(ticks, () => { const l = ship.location; ship.location = { x: l.x, y: Math.max(FLOOR, l.y + ship.v), z: l.z }; ship.isOnGround = ship.location.y === FLOOR; for (const q of ship.aboard) { q.location = { ...ship.location }; q.isOnGround = false; } });
+  pitch = -60; await ride(100); const up = ship.location.y - FLOOR; ok(up > 10 && up < 20 && ship.location.x === 0, `looking up it climbs straight up (${up.toFixed(1)} blocks in 5 seconds)`);
+  ok(slot() < 100 || bag(p) < 100, "and burns Refined Amethyst on the way");
+  pitch = 0; const y1 = ship.location.y; await ride(100); ok(Math.abs(ship.location.y - y1) < 0.2, "looking ahead it stops and stays");
+  ship.aboard = []; await ride(600); ok(Math.abs(ship.location.y - y1) < 0.2, "nobody on it: it stays where it was left, for a tower");
+  p.isSneaking = true; p.look = { x: 0, y: -1, z: 0 }; p.location = { x: 0.3, y: ship.location.y + 0.63, z: 0.3 }; ok(!(await press(p)) && ship.isValid, "in the air it's never packed up from under your feet");
+  p.isSneaking = false; ship.aboard = [p]; pitch = 60; await ride(200); ok(ship.location.y === FLOOR, "looking down it comes back to the ground");
+  scene(LIFT, 80, []); crew[0].getRotation = () => ({ x: -60, y: 0 }); ship.clearVelocity = () => { ship.v = 0; }; await ride(300); ok(dry() && ship.location.y < 80 - 3, "out of fuel it won't climb, and sinks with you on it"); }
 const PROBS = [...problems()].filter((x) => !/loot|crystal/i.test(x)); ok(!PROBS.length, `nothing Minecraft would refuse ${PROBS.slice(0, 4).join(" | ")}`);
 console.log(fails ? `${fails} FAILED` : "all passed"); process.exit(fails ? 1 : 0);

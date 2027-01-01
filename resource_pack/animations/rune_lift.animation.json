@@ -1,0 +1,17 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.mcrpg.rune_lift.fly": {
+      "loop": true,
+      "bones": {
+        "cord": {
+          "rotation": [
+            "math.clamp(query.vertical_speed * 6.0, -14.0, 14.0)",
+            0,
+            0
+          ]
+        }
+      }
+    }
+  }
+}

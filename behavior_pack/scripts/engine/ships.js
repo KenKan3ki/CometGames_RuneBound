@@ -1,9 +1,10 @@
-// The Rune Plane, the Rune Airship and the Rune Raft. The game flies them (entities/rune_plane.json, rune_airship.json, made by tools/ships/build.py); this looks after
+// The Rune Plane, the Rune Airship, the Rune Raft and the Rune Lift. The game flies them (entities/rune_plane.json, rune_airship.json, made by tools/ships/build.py); this looks after
 //   who is aboard   a hint, and slow falling until you land when you get off in the air. The ships have no gravity, as the Sky Manta and the Happy Ghast
 //                   don't, so an empty one is brought down here. The raft is solid (minecraft:is_collidable): while somebody
 //                   stands on it, it's held still in the air, and that burns nothing
 //   the fuel        Refined Amethyst in the ship's own slot (fuel.js), while it flies. Empty, the next one comes out of the bags of the people aboard.
 //                   Without any the ship floats down, with everybody in it
+//   the lift        goes straight up and down where its pilot looks (moveLift), and stays where it was left
 //   the slot        and the airship's chest. The game opens them, as a horse's; here is the chest's lid, and packing up, which takes the same press
 import { system, world } from "@minecraft/server";
 import { slow, soft } from "./beasts.js";
@@ -11,7 +12,7 @@ import { giveItem } from "./book.js";
 import * as FX from "./fx.js";
 import { goOut, wake } from "./fx_rune.js";
 import { burnSlot, fuelIn, fuelOf, give, takeCrystal, tendSlot } from "./fuel.js";
-import { RAFT, SHIPS, seatsOf, shipOf } from "./helm.js";
+import { LIFT, RAFT, SHIPS, seatsOf, shipOf } from "./helm.js";
 import { notify } from "./notify.js";
 import { isPlayer } from "./player.js";
 import { refuse } from "./refuse.js";
@@ -21,7 +22,7 @@ import * as V from "./vec.js";
 const PLANE = "mcrpg:rune_plane", AIRSHIP = "mcrpg:rune_airship";
 export { SHIPS };
 /** What each one burns every SIP seconds it flies, of the 100 in a crystal. With the little that comes back by itself on the way, one lasts 5 minutes in the plane (about 4,500 blocks) and 10 in the airship and the raft (about 3,500). */
-export const BURNS = { [PLANE]: 2.25, [AIRSHIP]: 1.25, [RAFT]: 1.25 }, SIP = 6;
+export const BURNS = { [PLANE]: 2.25, [AIRSHIP]: 1.25, [RAFT]: 1.25, [LIFT]: 1.25 }, SIP = 6;
 const LAST = 10;     // sips left when the light starts to flicker: the last minute
 const ENOUGH = 10;   // a dry one wakes with this much fuel, not with the first drop that comes back: it would hop
 const HEIGHT = "mcrpg:height", NEAR = 4;   // 0 on the ground, 1 less than NEAR blocks above it, 2 higher
@@ -42,14 +43,15 @@ export function tickShips(player) {
     const left = aboard.get(player.id);
     if (!aboard.delete(player.id)) return;
     soft(player);
-    notify(player, left === RAFT ? "§bIt stays up while somebody stands on it. §7Crouch and use its crystal to open the slot. On the ground, use the deck with an empty hand to pack it up." : left === AIRSHIP ? "§bCrouch and use it to open its slot and chest. §7With the chest and your hand empty, aim at the hull to pack it up." : "§bCrouch and use its crystal to open the slot. §7Use the hull with an empty hand to pack it up.");
+    notify(player, left === LIFT ? "§bIt stays where you left it. §7Crouch and use its crystal to open the slot. On the ground, use the deck with an empty hand to pack it up." : left === RAFT ? "§bIt stays up while somebody stands on it. §7Crouch and use its crystal to open the slot. On the ground, use the deck with an empty hand to pack it up." : left === AIRSHIP ? "§bCrouch and use it to open its slot and chest. §7With the chest and your hand empty, aim at the hull to pack it up." : "§bCrouch and use its crystal to open the slot. §7Use the hull with an empty hand to pack it up.");
     return;
   }
   slow(player);   // so the second before we see that you got off is soft too
   if (aboard.has(player.id)) return;
   aboard.set(player.id, ship.typeId);
   if (seatsOf(ship)[0]?.id !== player.id) return;
-  notify(player, "§bLook where you want to fly. §7Jump takes you up." + " It burns Refined Amethyst from its slot, then from your bag.");
+  if (ship.typeId === LIFT) notify(player, "§bLook up to go up, down to go down, ahead to stop. §7It burns Refined Amethyst from its slot, then from your bag.");
+  else notify(player, "§bLook where you want to fly. §7Jump takes you up." + " It burns Refined Amethyst from its slot, then from your bag.");
   if (ship.getProperty(FUEL) === 0) refuse(player);
 }
 
@@ -126,6 +128,7 @@ export function tickFleet() {
     const { x, y, z } = ship.location, hit = ship.dimension.getBlockFromRay({ x, y: y + 0.1, z }, { x: 0, y: -1, z: 0 }, { includePassableBlocks: false, includeLiquidBlocks: true, maxDistance: NEAR });
     const gap = hit ? y - hit.block.location.y - hit.faceLocation.y : Infinity, height = ship.isOnGround || gap < 0.35 ? 0 : hit ? 1 : 2;
     if (ship.getProperty(HEIGHT) !== height) ship.setProperty(HEIGHT, height);
+    if (ship.typeId === LIFT) { moveLift(ship, gap); continue; }
     if (ship.typeId === RAFT && seatsOf(ship).length) holds.delete(ship.id);
     else if (ship.typeId === RAFT) {   // its solid box never turns, so it turns square to the blocks
       const yaw = ship.getRotation().y, by = Math.round(yaw / 90) * 90 - yaw;
@@ -145,9 +148,28 @@ export function tickFleet() {
   }
 }
 
+// ---- the lift
+export const RISE = 0.15, SINK = 0.05, LOOK = 25;   // blocks a tick: 3 a second up or down, 1 a second when it's out of fuel; degrees up or down you look before it moves
+/** Every other tick. Up while its pilot looks up, down while they look down, still otherwise, and square to the blocks, because its solid box never turns.
+ *  Out of fuel with somebody on it, it sinks to the ground. Nobody on it: it stays where it is, so you can get off onto a tower and find it there. */
+function moveLift(lift, gap) {
+  const yaw = lift.getRotation().y, by = Math.round(yaw / 90) * 90 - yaw;
+  if (Math.abs(by) > 0.5) lift.setRotation({ x: 0, y: yaw + Math.max(-8, Math.min(8, by)) });
+  const pilot = seatsOf(lift).filter(isPlayer)[0], low = lift.isOnGround || gap <= 0.05;
+  let go = 0;
+  if (pilot && lift.getProperty(FUEL) !== 0) { const pitch = pilot.getRotation().x; go = pitch < -LOOK ? RISE : pitch > LOOK ? -RISE : 0; }
+  else if (pilot) go = -SINK;
+  if (go < 0) go = low ? 0 : -Math.min(-go, gap);
+  lift.clearVelocity();
+  if (go) { holds.delete(lift.id); lift.applyImpulse({ x: 0, y: go, z: 0 }); return; }
+  if (low) return;
+  if (!holds.has(lift.id)) holds.set(lift.id, { y: lift.location.y, at: system.currentTick });
+  hold(lift);
+}
+
 // ---- the slot, the chest, and packing up
 /** The crystals and the airship's chest in blocks: to the left, up and forward from the middle of the ship (tools/ships/model.py), with ROOM to miss them a little. */
-const ROOM = 0.2, OPENS = { [PLANE]: [[[-0.25, 0.56, -1.38], [0.25, 1.56, -0.87]]], [AIRSHIP]: [[[0.06, 1, 1.25], [0.81, 1.68, 1.94]], [[-0.44, 0.97, -0.69], [0.44, 1.88, 0.19]]], [RAFT]: [[[-0.38, 0.66, -2], [0.38, 1.47, -1.37]]] };
+const ROOM = 0.2, OPENS = { [PLANE]: [[[-0.25, 0.56, -1.38], [0.25, 1.56, -0.87]]], [AIRSHIP]: [[[0.06, 1, 1.25], [0.81, 1.68, 1.94]], [[-0.44, 0.97, -0.69], [0.44, 1.88, 0.19]]], [RAFT]: [[[-0.38, 0.66, -2], [0.38, 1.47, -1.37]]], [LIFT]: [[[-1, 0.62, -0.9], [-0.5, 1.6, -0.35]]] };
 /** Does this player look at one of them? A line from the eyes against the boxes, turned with the ship. */
 export function atSlot(player, ship) {
   const yaw = ship.getRotation().y * Math.PI / 180, turned = ({ x, y, z }) => [x * Math.cos(yaw) + z * Math.sin(yaw), y, z * Math.cos(yaw) - x * Math.sin(yaw)];
@@ -170,8 +192,8 @@ export function onShip(ev) {
   if (!BURNS[ship?.typeId] || !player.isSneaking) return false;
   const s = st(player), again = system.currentTick - (s.sentAwayAt ?? -99) <= 8;   // holding the button repeats it
   s.sentAwayAt = system.currentTick;   // this press doesn't cast (send_away.js)
-  // the raft only on the ground, never the floor under your feet
-  let pack = false; try { pack = !ev.itemStack && clear(ship) && !atSlot(player, ship) && !(ship.typeId === RAFT && ship.getProperty(HEIGHT)); } catch { /* unloaded */ }
+  // the raft and the lift only on the ground, never the floor under your feet
+  let pack = false; try { pack = !ev.itemStack && clear(ship) && !atSlot(player, ship) && !((ship.typeId === RAFT || ship.typeId === LIFT) && ship.getProperty(HEIGHT)); } catch { /* unloaded */ }
   if (pack) ev.cancel = true;
   if (!again && (pack || ship.typeId === AIRSHIP)) system.run(() => { try { (pack ? packUp : lift)(player, ship); } catch { /* left, or unloaded */ } });
   return true;

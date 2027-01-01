@@ -41,6 +41,15 @@ for (const id of SHIPS) {
   ok(c["minecraft:is_collidable"] && !c["minecraft:pushable_by_entity"] && c["minecraft:rideable"].dismount_mode === "on_top_center", "rune_raft: solid, nobody shoves it by walking on it, and you get off on top");
   ok(deck.length === 8 && deck.every((q) => Math.abs(q.origin[1] + q.size[1] - box.height * 16) < 0.2) && box.width === 4 && Math.min(...deck.map((q) => q.origin[0])) === -32 && Math.max(...deck.map((q) => q.origin[2] + q.size[2])) === 32, "rune_raft: the solid box is the deck you see");
 }
+{ // the Rune Lift: the raft's solid deck with nothing the game steers; engine/ships.js moves it (t_ship_fuel.mjs)
+  const e = read(`${BP}/entities/rune_lift.json`)["minecraft:entity"], c = e.components, d = read(`${RP}/entity/rune_lift.entity.json`)["minecraft:client_entity"].description;
+  const bones = read(`${RP}/models/entity/rune_lift.geo.json`)["minecraft:geometry"][0].bones, moved = Object.keys(read(`${RP}/animations/rune_lift.animation.json`).animations[d.animations.fly].bones);
+  ok(c["minecraft:is_collidable"] && !c["minecraft:can_fly"] && !c["minecraft:movement"] && !c["minecraft:free_camera_controlled"] && c["minecraft:physics"].has_gravity === false && c["minecraft:type_family"].family.includes("rune_ship") && e.events["mcrpg:dry"] && e.events["mcrpg:fuelled"], "rune_lift: solid, no gravity, nothing the game steers, and it burns fuel like the ships");
+  ok(c["minecraft:equippable"].slots[0].accepted_items.length === 3 && c["minecraft:rideable"].seats.length === 4 && read(`${BP}/items/rune_lift.json`)["minecraft:item"].components["minecraft:entity_placer"].entity === "mcrpg:rune_lift"
+    && Object.values(d.textures).every((t) => existsSync(`${RP}/${t}.png`)) && moved.every((b) => bones.some((x) => x.name === b)), "rune_lift: a crystal slot, four seats, the item places it, its textures are there and every bone that moves exists");
+  const top = Math.max(...bones.flatMap((b) => b.cubes ?? []).filter((q) => q.size[0] === 16 && q.size[2] === 16 && q.size[1] === 2).map((q) => q.origin[1] + q.size[1]));
+  ok(Math.abs(top - c["minecraft:collision_box"].height * 16) < 0.2 && c["minecraft:collision_box"].width === 2, "rune_lift: the solid box is the deck you see");
+}
 const w = newWorld(); await run(1); const p = addPlayer("ann"), q = addPlayer("bob"); w.players = [p, q];
 const ship = { typeId: "mcrpg:rune_airship", getProperty: () => 2, getComponent: () => ({ getRiders: () => [p, q] }) };
 let falls, seated = new Set([p, q]);
@@ -83,5 +92,5 @@ ok(legsOk && anims["animation.mcrpg.rune_plane.fold"].anim_time_update === "vari
     ok(bones.every((b) => g.find((x) => x.name === b).pivot[1] + long * Math.sin(top(n, b, low, high, rest) * Math.PI / 180) < seat[1] * 16 + 24), `${n}: its wings never rise into the pilot's view`);
   }
 }
-const api = readFileSync("./s/engine/api.js", "utf8").match(/const NOT_TARGETS = \[[^\]]*\]/)[0]; ok([...SHIPS].every((id) => api.includes(id)), "a spell cast from your seat doesn't hit your own ship");
+const api = readFileSync("./s/engine/api.js", "utf8").match(/const NOT_TARGETS = \[[^\]]*\]/)[0]; ok([...SHIPS, "mcrpg:rune_lift"].every((id) => api.includes(id)), "a spell cast from your seat doesn't hit your own ship");
 console.log(bad ? `${bad} FAILED` : "all fine"); process.exit(bad ? 1 : 0);

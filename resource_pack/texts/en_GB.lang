@@ -205,3 +205,4 @@ entity.mcrpg:rune_plane.name=Rune Plane
 entity.mcrpg:rune_airship.name=Rune Airship
 entity.mcrpg:rune_sling.name=Rune Sling
 entity.mcrpg:rune_raft.name=Rune Raft
+entity.mcrpg:rune_lift.name=Rune Lift
