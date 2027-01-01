@@ -2,7 +2,7 @@
 
 This is the one page to read before you change anything, for any AI or person. You need nothing but this repo.
 
-**Version in this repo: 0.80.0** (test zip on branch `rune-machines`, January 1, 2027; main is still 0.76.0). Page last updated on January 1, 2027.
+**Version in this repo: 0.80.1** (test zip on branch `claude/exciting-johnson-he9pln`, January 1, 2027; main is still 0.76.0). Page last updated on January 1, 2027.
 
 > **Keep this page true.** Whoever changes Runebound updates this page **in the same commit** as the work: the version above, "Right now", and any rule that changed. Rewrite the lines, don't add a history: history goes in `docs/notes/<version>.md`. `sh tools/runall.sh` fails when the version above isn't the one in the manifest, but only you can keep the rest right.
 
@@ -92,7 +92,7 @@ Not in the repo: old zips, renders, John's original art, Minecraft's own files. 
 7. **In the same commit:** the work, its note in `docs/notes/<version>.md` (what changed, how it works, what wasn't tried in Minecraft, what to ask John), its line in `docs/README.md`, the row in `BACKLOG.md`, and this page.
 8. Push small commits. Never force-push. While Runebound is still being tested, finished work goes straight to main (John, December 31: "we are still in the testing phase and no one will see the pack for now so everything can go on git"). Half-done work goes on a branch, and "Right now" says so. Can't push? Give John the changed files and the new text for this page.
 
-**Zip, only after his OK:** set `old` in `tools/pack.py` to the version the manifests have now (it's `[0,79,1]`, right for the next one). Then `python3 tools/pack.py <version>` (needs Pillow). It runs every test, sets the version and writes `/tmp/w/Runebound-<version>.zip`. Then set `old` and this page to the new version. Don't commit zips.
+**Zip, only after his OK:** set `old` in `tools/pack.py` to the version the manifests have now (it's `[0,80,1]`, right for the next one). Then `python3 tools/pack.py <version>` (needs Pillow). It runs every test, sets the version and writes `/tmp/w/Runebound-<version>.zip`. Then set `old` and this page to the new version. Don't commit zips.
 
 The tests play a mock of Minecraft. They catch broken code, not how something looks, feels or loads. Only John can check that, so end each piece of work with the few things he should try.
 

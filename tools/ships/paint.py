@@ -56,12 +56,13 @@ def looks(machine):
             if c==0 and wide>1: t+=1.3 if run(a,"rim",k+f,2,5)>.35 else 0
             if c==wide-1 and wide>2: t-=1.2
             if L==1 and wide==4 and n>20:                      # a wave cut with a knife, down its middle
-                if c==1+(a//3)%2: return pick(K["beam"],0)
-                if c==2 and (a//3)%2==0: return pick(K["beam"],4)
+                t=min(max(t,2),3)
+                if c==1+(a//5)%2: return pick(K["beam"],1)
+                if c==2+(a//5)%2 and c<3: return pick(K["beam"],3.6)
             return pick(K["beam"],t)
         return boards(a,c,n,wide,k+f,K["plank"],P,f in("up","down"))
     def iron(k,f,x,y,w,hh,s,edge,turns=False):
-        tl,br=x==0 or y==0 or turns and edge==0,(x==w-1 or y==hh-1) and not turns; n=noise(x,y*1.4,3.2,k+f)*.8+run(x,y,k+f,2,4)*.2
+        tl,br=x==0 or y==0 or turns and edge==0,(x==w-1 or y==hh-1) and not turns; big=min(w,hh)>6; n=noise(x,y*1.4,3.2,k+f)*(.35 if big else .8)+(run(x,y,k+f,3,6) if w>=hh else run(y,x,k+f,3,6))*(.65 if big else .2)
         t=1.4 if n<.33 else 2.2 if n<.52 else 3 if n<.70 else 3.8
         if min(w,hh)>20 and (x in(w//2,) or y==hh//2): return pick(K["iron"],0)
         if tl and min(w,hh)>1: t+=1.2 if run(x+y,"rim",k+f,2,4)>.3 else 0
@@ -71,6 +72,11 @@ def looks(machine):
         riv=lambda q,r:(min(w,hh)>=7 and min(q,w-1-q)==1 and min(r,hh-1-r)==1) or (f!="up" and wide in(3,4) and n_>11 and (r if w>=hh else q)==1 and (q if w>=hh else r)%12==5)
         if riv(x,y): return pick(K["iron"],5)
         if y and riv(x,y-1): return pick(K["iron"],0)
+        if big and not turns:
+            if (y>1 and riv(x,y-2) or y==hh-2) and h(k,f,x,y,"rust")<.22: return rgb("#5a3522")
+            i,j=x%5,y%5; dent=edge>1 and h(k,f,x//5,y//5,"dent")<.3
+            if dent and (i,j)==(1,1): return pick(K["iron"],4)
+            if dent and (i,j)==(2,2): return pick(K["iron"],1)
         return pick(K["iron"],t)
     def shader(m,glow):
         def col(mat,key,f,x,y,w,hh):
@@ -81,27 +87,36 @@ def looks(machine):
             if mat=="wood": return wood(m,key,f,x,y,w,hh)
             if mat=="crystal":                                       # broken amethyst: slanted chips, light from the left, a few sparks
                 u=(x+.5)/w; d=(x+y*2+int(h(k)*7))//3; v=h(k,f,d,x*3//max(1,w)); t=(3.6 if u<.34 else 2.7 if u<.7 else 1.5)+(1 if v>.72 else -1 if v<.25 else 0)-(1 if y>hh*.75 else 0)
-                if f=="up": t=3.6 if x+y<(w+hh)/2 else 3
-                if glow: t+=.3
-                else: t=min(t-1,3)
+                if f=="up": t=(4 if x+y<(w+hh)/2-.5 else 3)-(h(k,x,y)<.3)
+                elif min(w,hh)>3 and (x+y-int(h(k,f,"crack")*hh*.6)) in(3,4) and y%3: t=1      # one slanted crack
+                if not glow: t=min(t-1,3)
+                elif t<3: t+=.3
                 if x==0 and f!="up" and h(k,f,y)>.45: t+=1
+                if t>=4.5 and h(k,f,x,y,"spark")>.3: t=4                # white only as single sparks
                 return pick(GEM,t)+((GLOW,) if glow else ())
             if ":" in mat or mat=="stone":
                 n=noise(x,y,2.6,k+f)*.75+run(x,y,k+f,2,3)*.25; t=1 if n<.27 else 2 if n<.46 else 3 if n<.66 else 4
                 leak=0
+                if mat=="stone" and min(w,hh)>=16:                   # deepslate bricks: uneven courses, chipped corners
+                    row=y//5; j=y%5; q=(x+(4 if row%2 else 0)+int(h(k,f,row)*3)); i=q%8; b=(row,q//8)
+                    t+=-1 if h(k,f,b,"old")<.17 else 0
+                    if j==4 or i==7: t=0 if h(k,f,x,y)<.7 else 1
+                    elif j==0 and run(x,y,k+f,2,4)>.35: t=4
+                    elif i in(0,6) and j==3 and h(k,f,b,i)<.25: t=1
                 if ":" in mat:
                     name,face=mat.split(":"); size=2 if name[-1]=="2" else 1; sign=SIGNS[name[:4]]
                     if f==face or face=="out" and f in("east","west"):
                         a,b,W,H=(x,hh-1-y,w,hh) if f=="up" and name[:4]=="lift" else (y,x,hh,w) if f=="up" else (x,hh-1-y,w,hh) if f=="down" else (x,y,w,hh)
                         at=lambda a,b:(lambda q,r:sign[r][q] if 0<=q<7 and 0<=r<7 else ".")((a-(W-7*size)//2)//size,(b-(H-7*size)//2)//size)
                         on=glow==LIT or glow==WOKEN and name[:4] in("push","turn","heat"); ink=at(a,b)
-                        if ink!=".": return rgb(INKS[ink])+(GLOW,) if on else rgb("#232128" if h(k,x,y)>.2 else "#3a2b57")
+                        if ink!=".": return rgb(INKS[ink])+(GLOW,) if on else rgb("#3a2b57" if ink=="c" else "#1a181f")
                         small=min(w,hh)<7*size+4
                         if small and edge==0: return iron(k,f,x,y,w,hh,s,edge)
                         near=min((max(abs(i),abs(j)) for i in(-2,-1,0,1,2) for j in(-2,-1,0,1,2) if at(a+i,b+j)!="."),default=9)
                         if near<9:
                             t=min(t,3)
-                            if at(a,b+1)!=".": t=0
+                            if not on: t=5 if at(a,b-1)!="." and name[:4]!="heat" else 2      # cut into the stone: a light lip under each stroke (the flame is too tight for that)
+                            elif at(a,b+1)!=".": t=0
                             elif at(a,b-1)!=".": t=4
                             if on: leak=.42 if near==1 else .16
                         if edge==1 and not small: t=.6 if (x==1 or y==1) else 4
@@ -120,20 +135,24 @@ def looks(machine):
                     if q: return q
                 return iron(k,f,x,y,w,hh,s,edge,box["bone"]=="bit")
             if mat=="fire" and glow:                                 # tongues of flame, hottest at the foot
-                tip=1+int(h(k,x//2,"tongue")*hh*.6)+x%2
-                if y<tip: return pick(K["iron"],0)
-                return pick(FIRE,(y-tip)/max(1,hh-tip)*3.4+.9*h(k,x,y//2)-.5)+(GLOW,)
+                u=x/max(1,w-1); tip=min(hh*(.1+3.2*abs(u-.36)**1.1),hh*(.38+3.5*abs(u-.72)),hh*(.5+5*abs(u-.06)))+h(k,x,"tip")      # three tongues, one tall
+                if y<tip: return pick(FIRE,1)+(GLOW,) if h(k,x,y,"ember")<.05 else pick(K["iron"],0)
+                return pick(FIRE,(y-tip)/max(1,hh-tip)*3+1.3*h(k,x,y//2)-.6)+(GLOW,)
             if mat in("fire","soot"): return pick(K["iron"],(1 if h(k,x//2,y)>.6 else 0) if mat=="soot" or y<hh-3 else 2 if h(k,x//2,y)>.5 else 1)      # burnt black, ash at the foot
             if mat=="brass":                                         # old brass: slanted sheen, dull in the corners
                 v=h(k,f,(x+y+int(h(k,f)*5))//2); t=2 if v<.3 else 3 if v<.75 else 4
+                small=max(w,hh)<=5; old=small and min(w,hh)>2 and f!="up" and h(k,"old")<.5
+                if small: t=3+(h(k,f,x,y)>.75)
+                if old and y==hh-1 and h(k,f,x,y,"green")<.55: return rgb("#4a7360" if x%2 else "#5f8f72")      # green where the rain stays
                 if tl and run(x+y,"rim",k+f,2,4)>.25: t+=1
                 if br and box["bone"]!="bit": t-=1.3
                 return pick(K["copper"],t)
-            if mat=="rope": q=(y+"nesw".find(f[0]))%4; return pick(HEMP if q<2 else dye,(3.4 if q%2 else 2.3)+(h(k,x,y)>.7))
+            if mat=="rope": q=(y+"nesw".find(f[0]))%4; return pick(dye if hh>12 and y>=hh-5 else HEMP,(3.4 if q%2 else 2.3)+(h(k,x,y)>.7))
             if s==(8,8,3): return wrap(1+(y if w>hh else x),x if w>hh else y,max(w,hh),k+f,99)
             if min(w,hh)<5: return pick(LEATHER,(3.6 if y==0 else 2 if y==hh-1 else 3)+(run(x,y,k+f,1,3)>.6)-.5)      # a grip, or the side of a cushion
+            if y==hh-1 and w//2<=x<w//2+3: return pick(dye,2)            # the blanket hangs over the edge
             if edge==0: return pick(LEATHER,(4 if tl else 2)-(run(x+y,"rim",k+f,1,3)<.3))      # a leather cushion with a woollen blanket on it
-            if edge==1: return pick(dye,1.5 if y<hh-2 and x<w-2 else 1)
+            if edge==1: return pick(dye,4-(h(k,x,y)<.3) if x==1 or y==1 else 1)
             return weave(dye,x,y,k+f)
         def paint(mat,key,f,x,y,w,hh):
             c=col(mat,key,f,x,y,w,hh); k=1+LIGHT[f]*(0 if m.cubes[key]["bone"]=="bit" else .55 if len(c)<4 else .2)
