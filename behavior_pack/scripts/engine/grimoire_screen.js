@@ -3,7 +3,7 @@
 // A page shows its numbers on cards (up to six, two rows), then its text; "Page 1 of 2 ›" turns to the rest. The numbers and facts
 // are the ones in the item's lore (facts.js). Cell places: tools/grimoire_pages.py.
 import { guideOf } from "./class_guide.js";
-import { CLASS, READY, classOf, levelOf, resMax, resOf } from "./classes.js";
+import { CLASS, READY, classOf, levelOf, resOf, wholeBar } from "./classes.js";
 import { ELEMENT_NAME, elementOf, progressBar, rarityOf } from "./codex.js";
 import { BOOK_UI } from "./config.js";
 import { cardsOf } from "./facts.js";
@@ -186,7 +186,7 @@ function gearLines(player) {
     `§8Craft an Arcane Table (${RECIPES.arcane_table}) and use it: it shows every weapon and armor you carry.`);
   else {
     const cls = classOf(player);
-    if (cls) lines.push(`§8${CLASS[cls].name}: max ${resOf(cls).name.toLowerCase()} ${Math.floor(resMax(player, cls))}.${cls === "mage" ? " Mage levels and Mana Crystals raise it." : ""}`);
+    if (cls) lines.push(`§8${CLASS[cls].name}: max ${resOf(cls).name.toLowerCase()} ${Math.floor(wholeBar(player, cls))}. ${CLASS[cls].name} levels${cls === "mage" ? " and Mana Crystals" : ""} raise it.`);
   }
   return lines;
 }

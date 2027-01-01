@@ -8,7 +8,7 @@
 import { system } from "@minecraft/server";
 import { ActionFormData, FormCancelationReason } from "@minecraft/server-ui";
 import { BOOK_UI } from "./config.js";
-import { CLASS, CLASSES, classOf, hasStarted, levelOf, markStarted, resMax, resOf, setClass } from "./classes.js";
+import { CLASS, CLASSES, classOf, hasStarted, levelOf, markStarted, resOf, setClass, wholeBar } from "./classes.js";
 import { all, get, iconPath, itemName } from "./registry.js";
 import { listOf } from "./facts.js";
 import { RECIPES } from "./recipes.js";
@@ -16,7 +16,7 @@ import { giveItem } from "./book.js";
 import { learned, teach } from "../skills/learn.js";
 import { notify } from "./notify.js";
 import { openClassGuide, openStatsScreen } from "./book_screen.js";
-import { GATES, levelCap, openGates, xpLine } from "./levels.js";
+import { GATES, LAST_SIGIL, MAX_LEVEL, levelCap, openGates, xpLine } from "./levels.js";
 
 const U = BOOK_UI, S = U.cls;
 const BLANK = "textures/spellbook/ui/blank";
@@ -68,14 +68,14 @@ function render(player, st, first) {
   const r = resOf(c.id), basic = get(c.basic);
   cells[S.detail] = { icon: c.icon, text: `${c.name}${c.id === current ? " §8· yours" : ""}\n§8${ready ? xpLine(player, c.id) : "Coming in a later build"}` };
   const rows = [
-    { icon: "textures/spellbook/ui/act_use", text: `${r.name}: ${Math.floor(resMax(player, c.id))}\n§8${c.short}` },
+    { icon: "textures/spellbook/ui/act_use", text: `${r.name}: ${Math.floor(wholeBar(player, c.id))}\n§8${c.short}` },
     { icon: c.icon, text: `Weapon: ${c.weaponName}\n§8only it holds ${c.name} skills` },
     { icon: basic ? iconPath(basic.id) : BLANK, text: basic ? `${firstSkills(c).map((d) => d.name).join(", ")}\n§8${firstSkills(c).length > 1 ? "your first skills, scrolls included" : "your first skill, scroll included"}` : "First skill\n§8not built yet" },
   ];
   // Phase 3: the next gate, which holds every class at its level until you open it with its boss's sigil.
   const cap = levelCap(player), gate = GATES.find((g) => g.lvl === cap && !openGates(player).has(g.lvl));
   rows.push(gate ? { icon: "textures/items/mcrpg_" + gate.sigil, text: `Next gate: level ${gate.lvl}\n§8${gate.how}` }
-    : { icon: "textures/items/mcrpg_warden_sigil", text: "Every gate is open\n§8Level 50, then mastery" });
+    : { icon: LAST_SIGIL, text: `Every gate is open\n§8Level ${MAX_LEVEL}, then mastery` });
   rows.forEach((row, k) => { cells[S.rows[k]] = row; });
   cells[S.guide] = { text: `How to play a ${c.name}`, on: () => "guide" };
   if (ready && (first || c.id !== current)) {

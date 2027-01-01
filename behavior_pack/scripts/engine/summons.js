@@ -1,14 +1,14 @@
 // Runebound Summoner (phase 5): minions. A summon skill calls a minion (mcrpg:spirit_wolf, mcrpg:wisp,
 // mcrpg:stone_golem, made by tools/make_minions.py), tames it to the Summoner and remembers it. Each living minion
 // binds part of the Summoner's mana: their max mana drops by that much until the minion dies or is dismissed
-// (classes.js RESOURCES.bound reads st(player).boundLocked). At most BOUND_CAP can be bound, so 20 mana stays free
-// for Command and Empower; a summon that doesn't fit sends the oldest minions away first.
+// (classes.js RESOURCES.bound reads st(player).boundLocked). The whole bar can be bound (John, Jan 1: a dragon and an
+// imp), and then no button skill goes off until one is sent away: an empty hand does that for free, and so do the modes.
+// A summon costs what it binds, so one that doesn't fit can't be paid for either. Only one you call for less (Pact, a free
+// cast) can lack the room: then the oldest minions leave first.
 // Minions follow, guard and fight on their own (entity behaviour). Their hits give the Summoner job XP and count as
 // a fight; their kills give class XP (events/life.js).
-import { bonusOf } from "./armor_sets.js";
 import { system, world } from "@minecraft/server";
-import { classOf, getRes, setRes } from "./classes.js";
-import { moreToBind } from "../food/meal_effect.js";
+import { classOf, getRes, setRes, wholeBar } from "./classes.js";
 import { st } from "./state.js";
 import { notify } from "./notify.js";
 import { hostile, jobXp } from "./levels.js";
@@ -36,16 +36,13 @@ export const MINIONS = {
   "mcrpg:frost_mammoth":  { name: "Frost Mammoth", bound: 70 },
   "mcrpg:spirit_dragon":  { name: "Spirit Dragon", bound: 80 },
 };
-export const BOUND_CAP = 80;
-/** The most a player can bind: 20 more with the full Binder set (its max mana grows by 20 too, so 20 still stays free). */
-export const boundCap = (player) => BOUND_CAP + bonusOf(player, "summoner", "mana", 0) + overbound(player) + moreToBind(player);
-/** 0.28.0 Overbind: 40 more for a while (your mana grows by as much: classes.js RESOURCES.bound). */
-export const OVERBIND = 40;
-export const overbound = (player) => (st(player).overbind ? OVERBIND : 0);
+/** The most a player can bind: their whole bar. */
+export const boundCap = (player) => wholeBar(player, "summoner");
+/** 0.28.0 Overbind: a bigger bar for a while (classes.js OVERBIND). */
 export function overbind(player, ticks) { st(player).overbind = system.currentTick + ticks; }
-/** Overbind ran out: the minions that no longer fit leave, the newest first. */
+/** The bar got smaller: the minions that no longer fit leave, the newest first. */
 function overbindEnds(player) {
-  const why = st(player).overbind ? "Overbind ends" : "Less mana to bind";   // or a bowl meal ran out (0.31.0)
+  const why = st(player).overbind ? "Overbind ends" : "Less mana to bind";   // a bowl meal ran out (0.31.0), or the Binder set came off
   st(player).overbind = undefined;
   const list = minionsOf(player), sent = [];
   while (list.length && boundLocked(player) > boundCap(player)) { const m = list.pop(); dismiss(m); sent.push(MINIONS[m.type].name); save(player, list); }
@@ -122,7 +119,7 @@ export function ownerOf(minion) {
 }
 
 /**
- * Call a minion next to the player. Sends the oldest away first if the new one wouldn't fit under BOUND_CAP.
+ * Call a minion next to the player. Sends the oldest away first if the new one wouldn't fit under boundCap.
  * Returns the entity, or undefined if it couldn't be placed.
  */
 export function summon(player, type, at, staff = {}, runes = {}) {
@@ -211,7 +208,7 @@ export function tickSummons(player) {
   if (alive.length < list.length && boundLocked(player) < before) notify(player, `§7A minion is gone. §a${before - boundLocked(player)} mana §7is free again.`, 50);
   growHelpers(player, alive.map((m) => m.entity));   // 0.47.0: your level went up
   tickPosts(player, alive);
-  if (st(player).overbind ? st(player).overbind <= system.currentTick : boundLocked(player) > BOUND_CAP + 20 + moreToBind(player)) { overbindEnds(player); return; }
+  if (st(player).overbind ? st(player).overbind <= system.currentTick : boundLocked(player) > boundCap(player)) { overbindEnds(player); return; }
   for (const m of alive) if (m.bound === 0 && !guests.has(m.id)) release(player, m.id);
   // a minion that can't follow (the Rune Sentinel) is sent away once its Summoner is too far from it
   const far = alive.filter((m) => { const r = MINIONS[m.type].leash; if (!r) return false;

@@ -1,5 +1,5 @@
 // What the HUD shows for a Runebound player: health, the active class and its bar, level, XP and the skill in hand (hud.js draws it).
-// The bar is full at MAX_MANA (100); each 100 above that fills it again in a new colour (see hud.js).
+// The Mage's bar is full at MAX_MANA (100); each 100 above that fills it again in a new colour (see hud.js). The others show their whole bar, whatever its size.
 // Seals that lower max mana (Blood Pact) take the end of the bar away, like lost hearts.
 // While holding a weapon with spells bound, all of them show beside the hotbar, one column for each trigger (0.25.0). The trigger you'd set
 // off now (right-click or overdraw, their crouched twins, or a skill being held) is framed in gold and its cost is drawn pale on the bar.
@@ -16,7 +16,7 @@ import { maxRisen, placesTaken, risenOf } from "./necro.js";
 import { st } from "./state.js";
 import { minionsOf } from "./summons.js";
 import { mealsOn } from "../food/meal_effect.js";
-import { CLASS, CLASSES, classOf, comboPoints, getRes, levelOf, resMax, weaponClassOf } from "./classes.js";
+import { CLASS, CLASSES, classOf, comboPoints, getRes, levelOf, resMax, weaponClassOf, wholeBar } from "./classes.js";
 
 /** The trigger you'd set off now: right-click, a bow's overdraw or a crossbow's bolt, or its crouched twin. */
 const readyAction = (player, typeId) => isCrossbow(typeId) ? "bolt" : `${isBow(typeId) ? "draw" : "use"}${player.isSneaking ? "_sneak" : ""}`;
@@ -62,16 +62,14 @@ export function useSpellBookHud() {
     if (!cls) return { mana: 0, maxMana: MAX_MANA, showSlot: !!pouch, pouch, card: healthCard(player) };
     const c = CLASS[cls], cap = resMax(player, cls, s.seals);
     const hold = holding(player), p = weaponSpells(player, s.seals, cls, hold?.weapon ? "hold" : undefined);
-    const small = cap <= 10;   // one orb per point: maxMana 10 makes each point two half-orbs
-    // 0.17.0: with the Binder set the Summoner holds 120, drawn on the same 10 orbs (k shrinks it to fit)
-    const total = c.res === "bound" ? cap + (s.boundLocked ?? 0) : cap, k = c.res === "bound" && total > MAX_MANA ? MAX_MANA / total : 1;
-    const have = Math.min(getRes(player, cls), cap), v = have * k;
+    const small = c.res === "actions";   // one gem per point
+    const total = c.res === "mana" ? MAX_MANA : wholeBar(player, cls, s.seals), have = Math.min(getRes(player, cls), cap);
     return {
-      mana: small ? Math.floor(v + 1e-6) : v,
-      // 0.15.2: the Summoner's row stays 10 orbs; the mana its minions hold shows as padlocked orbs on the left
-      maxMana: small ? 10 : c.res === "mana" || c.res === "bound" ? MAX_MANA : cap,
-      capacity: c.res === "bound" ? MAX_MANA : cap,
-      locked: c.res === "bound" ? Math.max(0, MAX_MANA - cap * k) : 0,
+      mana: small ? Math.floor(have + 1e-6) : have,
+      // 0.15.2: the mana a Summoner's minions hold shows as padlocks at the far end
+      maxMana: total,
+      capacity: c.res === "mana" ? cap : total,
+      locked: c.res === "mana" ? 0 : total - cap,
       layer: c.res === "mana" ? 0 : c.layer,
       showSlot: !!p || !!pouch,
       pouch,

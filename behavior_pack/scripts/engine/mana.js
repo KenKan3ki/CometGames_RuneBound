@@ -1,19 +1,19 @@
 // Mana: current mana and the extra max mana from Mana Crystals (both saved as dynamic properties on the
 // player, so they last between sessions) and seal multipliers.
 import { bonusOf } from "./armor_sets.js";   // the Runecaster set: +20 max mana
-import { MANA_PER_LEVEL, MAX_MANA } from "./config.js";
+import { MAX_MANA } from "./config.js";
 import { get } from "./registry.js";
-import { levelOf } from "./classes.js";
+import { RESOURCES, levelOf } from "./classes.js";
 
 const KEY = "mcrpg:mana";
 
 // What a chain costs is worked out in runes.js (chainPrice).
 
 const BONUS = "mcrpg:mana_bonus";
-/** Max mana: 100, +5 per Mage level after the first, plus Mana Crystals the player has used, plus seal bonuses. */
+/** Max mana: what the Mage's level gives (RESOURCES.mana.size), plus Mana Crystals the player has used, plus seal bonuses. */
 export function maxMana(sealIds = [], player) {
   const lvl = player ? levelOf(player, "mage") : 1;
-  return MAX_MANA + MANA_PER_LEVEL * (lvl - 1) + bonusMana(player) + (player ? bonusOf(player, "mage", "mana", 0) : 0) + sealIds.reduce((t, id) => t + (get(id)?.maxManaBonus ?? 0), 0);
+  return RESOURCES.mana.size(lvl) + bonusMana(player) + (player ? bonusOf(player, "mage", "mana", 0) : 0) + sealIds.reduce((t, id) => t + (get(id)?.maxManaBonus ?? 0), 0);
 }
 /** Max mana gained from Mana Crystals. */
 export function bonusMana(player) {

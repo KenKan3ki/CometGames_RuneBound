@@ -23,7 +23,7 @@ export default {
   minion: "mcrpg:spirit_wolf",   // cost = what it locks: `bound` in MINIONS, engine/summons.js
   tools: {
     staff: {
-      text: "The wolf starts with 12 hearts, runs fast and bites for 3 hearts. It grows stronger as you level up. The 20 mana it costs stays locked while it lives. You can lock up to 80 mana in all; past that, your oldest minion fades.",
+      text: "The wolf starts with 12 hearts, runs fast and bites for 3 hearts. It grows stronger as you level up. The 20 mana it costs stays locked while it lives. You can lock your whole bar.",
       cast(ctx) {
         const e = ctx.summon("mcrpg:spirit_wolf");
         if (!e) return;

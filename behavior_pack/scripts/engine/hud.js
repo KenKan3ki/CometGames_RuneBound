@@ -12,7 +12,7 @@
 //     hold    {hold} + "|" x 0-10 = the bar under the crosshair
 //     card    {card}, then a1..t1 = health in twentieths (1 red, 2 poison, 3 wither), {gold} = golden apple hearts, {bowl} {plate} {sweet} = the meal that's on ({bowl_} = the second one), u v w + digit = health as a
 //             number, then {none} = no class yet, or: W0-W9 the class, x y z + digit = its bar as a number, @1-@9 or U V + digit =
-//             class level, "<" x 0-10 = class XP, X4-X7 and Y1-Y7 = the Fighter's actions (how many places, which are ready),
+//             class level, "<" x 0-10 = class XP, X4-X11 and Y1-Y11 = the Fighter's actions (how many places, which are ready),
 //             Z1-Z5 = the Rogue's combo points, {1_}{2} = 12 summons out (Summoner and Necromancer), {_4} = 4 at most (Necromancer)
 //             {bar} {heart} {who} = that part glows: why something didn't work (refuse.js)
 //   subtitle  "spellicon:" + the icon of the spell in use (two letters, hud_icons.js), for the bar under the crosshair, then the spell row right of the
@@ -120,7 +120,7 @@ function cardCodes(c) {
   t += digits(Math.ceil(c.health), "uvw");
   if (c.index === undefined) return t + "{none}";
   t += "W" + c.index + digits(c.amount, "xyz") + (c.level < 10 ? "@" + c.level : digits(c.level, "UV")) + "<".repeat(Math.floor(10 * c.xp + 1e-6));
-  if (c.actions) { t += "X" + Math.max(4, Math.min(7, c.actions)); for (let i = 1; i <= c.amount; i++) t += "Y" + i; }
+  if (c.actions) { t += "X" + Math.max(4, Math.min(11, c.actions)); for (let i = 1; i <= c.amount; i++) t += "Y" + i; }
   for (let i = 1; i <= (c.combo ?? 0); i++) t += "Z" + i;
   if (c.summons !== undefined) t += (c.summons > 9 ? `{${Math.floor(Math.min(99, c.summons) / 10)}_}` : "") + `{${Math.min(99, c.summons) % 10}}` + (c.summonsMax ? `{_${c.summonsMax}}` : "");
   return t;

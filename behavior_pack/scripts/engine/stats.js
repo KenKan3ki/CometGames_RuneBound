@@ -1,11 +1,11 @@
 // What the stats screen shows (stats_screen.js draws it). Everything is read from the files that use the numbers.
 import { SCYTHES, TOOLS, WANDS, toolOf } from "./config.js";
-import { CLASS, RESOURCES, classOf, getRes, levelOf, resMax, resOf, weaponClassOf } from "./classes.js";
+import { CLASS, RESOURCES, classOf, getRes, levelOf, resOf, weaponClassOf, wholeBar } from "./classes.js";
 import { SET_CLASS, bonusOf, piecesOf, setBonusText, setName } from "./armor_sets.js";
 import { units } from "./codex.js";
 import { equippedGear, sealsOf } from "./gear.js";
 import { chargeOf, imbueSealOf, refillOf } from "./imbue.js";
-import { GATES, levelCap, masteryOf, openGates } from "./levels.js";
+import { GATES, LAST_SIGIL, MAX_LEVEL, levelCap, masteryOf, openGates } from "./levels.js";
 import { sealProduct } from "./mana.js";
 import { SOULS_PER_DEATH } from "./necro.js";
 import { heldType } from "./player.js";
@@ -58,7 +58,7 @@ export function shortStats(player, cls) {
     let h; try { h = player.getComponent("minecraft:health"); } catch { /* left */ }
     if (h) add(book("st_heal"), "Hearts", `${num(h.currentValue / 2)} of ${num(h.effectiveMax / 2)}`);
   }
-  const max = Math.floor(resMax(player, cls, seals));
+  const max = Math.floor(wholeBar(player, cls, seals));
   add(book("st_mana"), resOf(cls).name, active ? `${Math.floor(getRes(player, cls))} of ${max}` : `max ${max}`);
   add(book("st_time"), ...refill(player, cls, seals));
   if (active) add(book("st_damage"), "Skill damage", `+${skillDamage(player, cls)}%`);
@@ -73,7 +73,7 @@ export function shortStats(player, cls) {
 export function longStats(player, cls) {
   const cap = levelCap(player), gate = GATES.find((g) => g.lvl === cap && !openGates(player).has(g.lvl));
   const out = [gate ? { icon: `textures/items/mcrpg_${gate.sigil}`, name: `Next gate: level ${gate.lvl}`, value: gate.how }
-    : { icon: "textures/items/mcrpg_warden_sigil", name: "Every gate is open", value: "Level 50, then mastery" }];
+    : { icon: LAST_SIGIL, name: "Every gate is open", value: `Level ${MAX_LEVEL}, then mastery` }];
   const hand = classOf(player) === cls ? equippedGear(player).find((g) => g.part === "hand") : undefined, seal = hand && imbueSealOf(hand.data);
   const sets = Object.keys(SET_CLASS).filter((k) => SET_CLASS[k] === cls).map((set) => ({ set, worn: piecesOf(player, set) })).sort((a, b) => b.worn - a.worn);
   for (const { set, worn } of sets.slice(0, seal ? 1 : 2)) out.push({ icon: `textures/items/${set}_chestplate`, name: `${setName(set)} set: ${worn === 4 ? "complete" : `${worn} of 4`}`,

@@ -47,8 +47,7 @@ export const TRINKETS = {
     if (!cls) { refuse(player, "who"); return false; }
     if (!h || h.currentValue <= this.hurt + 1) { refuse(player, "heart"); return false; }
     const max = resMax(player, cls);
-    // a Barbarian stops one short: Frenzy starts from damage dealt, not from a drink
-    const n = Math.max(0, Math.min(Math.round(max * this.share), Math.floor((cls === "barbarian" ? max - 1 : max) - getRes(player, cls))));
+    const n = Math.max(0, Math.min(Math.round(max * this.share), Math.floor(max - getRes(player, cls))));   // a drink starts no Frenzy, the next hit does
     if (!n) { refuse(player); glow(player, "bar"); return false; }   // it's full already
     st(player).selfHurtUntil = system.currentTick + 1;
     h.setCurrentValue(h.currentValue - this.hurt);

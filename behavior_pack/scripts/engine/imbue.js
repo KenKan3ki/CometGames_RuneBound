@@ -121,8 +121,8 @@ export function tickImbue(player) {
 
 // ---------------------------------------------------------------- hits, bursts, kills and the end
 const enemy = (e) => isPlayer(e) || hostile(e);
-/** 1 at level 1, `most` at level 50. */
-export const grown = (level, most) => 1 + ((most - 1) * (Math.min(MAX_LEVEL, level) - 1)) / (MAX_LEVEL - 1);
+/** 1 at level 1, `most` at level 50, and on from there. */
+export const grown = (level, most) => 1 + ((most - 1) * (Math.min(MAX_LEVEL, level) - 1)) / 49;
 
 /** This player, or a summon, risen or pet of theirs, hit `mob`: with a weapon, an arrow or a skill. `make` makes a ctx with no trigger, so what goes
  *  off here isn't counted as a hit again. While the seal is off, it refills. */

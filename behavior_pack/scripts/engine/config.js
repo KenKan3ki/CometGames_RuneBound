@@ -6,9 +6,9 @@ export const NAMESPACE = "mcrpg";
 /** How the name of a picture starts: an item that only shows something in a block's slots (food/counter.js). Colour codes, so the name reads the same without them. */
 export const GHOST = "§r§g§h§r";
 
-/** The Mage's base max mana. Mage levels add MANA_PER_LEVEL each, Mana Crystals add the rest (mana.js). */
+/** The Mage's base max mana. Mage levels add MANA_PER_LEVEL each, and MANA_PER_HIGH_LEVEL after 50; Mana Crystals add the rest (mana.js). */
 export const MAX_MANA = 100;
-export const MANA_PER_LEVEL = 5;
+export const MANA_PER_LEVEL = 5, MANA_PER_HIGH_LEVEL = 2;
 /** Overcharging: health lost per 10 missing mana (2 = one heart). */
 export const OVERCHARGE_HP_PER_10_MANA = 2;
 /** Minimum fall height (blocks) for the Land action. */

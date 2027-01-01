@@ -6,13 +6,13 @@
 //   exploring      the first time you stand in a biome, or find a structure (when this game version lets scripts see them)
 //   farms          the same mob type killed again and again in one spot gives less and less
 // Levels stop at each gate (10, 20, 30, 40, 50) until you open it with that gate's sigil, which its boss drops.
-// Gates are per player: open one once and every class can pass it. After 50 (Warden gate open) XP goes to mastery
+// Gates are per player: open one once and every class can pass it. After the last one (MAX_LEVEL) XP goes to mastery
 // points: +1% damage each (api.js), each costing more than the last.
 //
 // Saved on the player: mcrpg:prog (per class { lvl, xp, mastery }), mcrpg:gates (open gate levels),
 // mcrpg:seen (biome and structure ids already found).
 import { ItemStack, system } from "@minecraft/server";
-import { CLASS, classOf, progressOf } from "./classes.js";
+import { CLASS, classOf, progressOf, resOf, unitName } from "./classes.js";
 import { stageAt } from "./helper_growth.js";
 import { sealProduct } from "./mana.js";
 import { notify } from "./notify.js";
@@ -29,12 +29,17 @@ export const GATES = [
   { lvl: 40, name: "Nether gate", sigil: "wither_sigil", boss: "minecraft:wither", how: "Beat the Wither" },
   { lvl: 50, name: "Deep gate", sigil: "warden_sigil", boss: "minecraft:warden", how: "Beat the Warden" },
 ];
-export const MAX_LEVEL = 50;
+/** The level of the last gate, and where mastery starts. Raising it: add the new gate's line above, nothing else here. John, Jan 1: "Theres 9 more bosses
+ * after the lvl 50 boss. So the max level will eventually be level 100", and mastery stays at the max of the moment, "so 50 and soon 60". Who already has
+ * mastery points keeps them and what they add, levels on, and earns more at the new max. The other things to look at then: docs/plans/max-level.md. */
+export const MAX_LEVEL = GATES[GATES.length - 1].lvl;
+/** The picture for "every gate is open". */
+export const LAST_SIGIL = `textures/items/mcrpg_${GATES[GATES.length - 1].sigil}`;
 export const SIGILS = Object.fromEntries(GATES.map((g) => [`mcrpg:${g.sigil}`, g]));
 
 /** XP to go from level L to L+1. Level 10 takes about 2,400 XP in all, level 50 about 135,000. */
 export const needFor = (lvl) => 40 * lvl + 2 * lvl * lvl;
-/** XP for the next mastery point: the level 50 step, plus 10% more for each point you already have. */
+/** XP for the next mastery point: the max level's step, plus 10% more for each point you already have. */
 export const masteryNeed = (m) => Math.round(needFor(MAX_LEVEL) * (1 + 0.1 * m));
 
 /** Fixed XP for bosses and a few tough mobs; anything else hostile gives max health / 2. */
@@ -49,7 +54,7 @@ const read = (p, k, d) => { try { const v = p.getDynamicProperty(k); return v ==
 
 /** Gate levels this player has opened. */
 export const openGates = (player) => new Set(read(player, GATES_KEY, []));
-/** The highest level the player can reach now: the first gate they haven't opened (or 50). */
+/** The highest level the player can reach now: the first gate they haven't opened (or the last level). */
 export function levelCap(player) {
   const open = openGates(player);
   return GATES.find((g) => !open.has(g.lvl))?.lvl ?? MAX_LEVEL;
@@ -64,7 +69,7 @@ function saveProgress(player, id, pr) {
   all_[id] = pr;
   player.setDynamicProperty(PROG_KEY, JSON.stringify(all_));
 }
-/** Mastery points of a class (0 before 50). */
+/** Mastery points of a class (0 until it has been at the max level). */
 export const masteryOf = (player, id = classOf(player)) => (id ? classProgress(player, id).mastery : 0);
 
 /** XP shown on screens: "Level 7 · 120/434 XP", "Level 10 · held at the Trial gate", "Mastery 3 · 50/16200". */
@@ -119,8 +124,8 @@ function onLevelUp(player, id, lvl, pr) {
     player.sendMessage(`§d${c.name} ${lvl}§r: +1% damage with ${c.name} skills (now +${pr.mastery}%).`);
   } else {
     const lines = [`§d${c.name} level ${lvl}!§r`];
-    if (id === "mage") lines.push("+5 max mana.");
-    if (id === "fighter" && (lvl === 5 || lvl === 10)) lines.push("+1 action.");
+    const r = resOf(id), more = r.size(lvl) - r.size(lvl - 1);
+    if (more) lines.push(id === "fighter" ? `+${more} action.` : `+${more} max ${unitName(r.unit, more)}.`);
     for (const d of teach(player, id, lvl)) lines.push(`You learned §e${d.name}§r (a scroll of it is in your bag).`);
     const gate = GATES.find((g) => g.lvl === lvl);
     if (gate && !openGates(player).has(gate.lvl)) lines.push(`§6${gate.name}:§r you can't level past ${lvl} until you open it. ${gate.how} and use the sigil it drops.`);

@@ -22,7 +22,7 @@
 //
 // A rune that doesn't work on the skill after it does nothing and costs nothing there. A skill can also name runes that
 // would change nothing on it: noRunes: ["split"].
-import { CLASS, resMax } from "./classes.js";
+import { CLASS, wholeBar } from "./classes.js";
 import { STAVES } from "./config.js";
 import { get } from "./registry.js";
 import { st } from "./state.js";
@@ -76,7 +76,7 @@ function priceOf(skill, runes, res, player, attuned, held) {
   if (health) return { cost: 0, factor: 1, health };
   if (res === "actions") return { cost: base, factor, health: 0 };   // the Fighter pays in time, not in actions
   let own = skill.spendsAll ? Math.max(0, skill.spendsAll * (factor - 1)) : base * factor;   // the Finale: runes cost their share of its least
-  if (skill.minion && player) own = Math.min(own, resMax(player, skill.cls) + (st(player).boundLocked ?? 0));
+  if (skill.minion && player) own = Math.min(own, wholeBar(player, skill.cls));
   const step = res === "souls" && factor < 1 ? 2 : 1;               // a soul can be split in two
   return { cost: Math.ceil(own * step - 1e-6) / step + flat, factor, health: 0 };
 }
