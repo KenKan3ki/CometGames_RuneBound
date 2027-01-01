@@ -1,0 +1,45 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.mcrpg.rune_roadster.fly": {
+      "loop": true,
+      "bones": {
+        "front_l": {
+          "rotation": [
+            "variable.roll * 8.1851",
+            "variable.bank * -1.4",
+            0
+          ]
+        },
+        "front_r": {
+          "rotation": [
+            "variable.roll * 8.1851",
+            "variable.bank * -1.4",
+            0
+          ]
+        },
+        "back": {
+          "rotation": [
+            "variable.roll * 5.7296",
+            0,
+            0
+          ]
+        },
+        "bar": {
+          "rotation": [
+            0,
+            "variable.bank * -1.6",
+            0
+          ]
+        },
+        "body": {
+          "rotation": [
+            0,
+            0,
+            "variable.bank * -0.1"
+          ]
+        }
+      }
+    }
+  }
+}

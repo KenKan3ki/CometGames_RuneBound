@@ -2411,14 +2411,14 @@
     "mcrpg_rune_lift": {
       "textures": "textures/items/mcrpg_rune_lift"
     },
-    "mcrpg_rune_rail_cart": {
-      "textures": "textures/items/mcrpg_rune_rail_cart"
-    },
     "mcrpg_rune_drill": {
       "textures": "textures/items/mcrpg_rune_drill"
     },
     "mcrpg_rune_forge": {
       "textures": "textures/items/mcrpg_rune_forge"
+    },
+    "mcrpg_rune_roadster": {
+      "textures": "textures/items/mcrpg_rune_roadster"
     }
   }
 }

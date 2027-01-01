@@ -20,7 +20,7 @@
         },
         "latch": {
           "rotation": [
-            "((variable.shot > 0.0 && variable.shot < 3.3) ? 1.0 : 0.0) * -55.0 * math.min(1.0, variable.shot / 0.08) * (1.0 - math.clamp((variable.shot - 2.9) / 0.4, 0.0, 1.0))",
+            "((variable.shot > 0.0 && variable.shot < 3.85) ? 1.0 : 0.0) * -55.0 * math.min(1.0, variable.shot / 0.08) * (1.0 - math.clamp((variable.shot - 3.5) / 0.3, 0.0, 1.0)) + (variable.shot > 0.0 ? 0.0 : variable.pull * -1.5)",
             0,
             0
           ]

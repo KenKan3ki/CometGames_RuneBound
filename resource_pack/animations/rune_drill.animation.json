@@ -8,7 +8,19 @@
           "rotation": [
             0,
             0,
-            "query.life_time * 540.0 * variable.ride"
+            "variable.spin"
+          ],
+          "position": [
+            0,
+            0,
+            "(0.5 - 0.5 * math.sin(query.life_time * 720 + 0)) * -1.4 * variable.work"
+          ]
+        },
+        "body": {
+          "position": [
+            0,
+            "math.sin(query.life_time * 2300 + 0) * 0.25 * variable.work",
+            0
           ]
         }
       }

@@ -1,11 +1,11 @@
-// The Rune Plane, the Rune Airship, the Rune Raft, the Rune Lift, the Rune Rail Cart and the Rune Drill. The game flies them (entities/rune_plane.json, rune_airship.json, made by tools/ships/build.py); this looks after
+// The Rune Plane, the Rune Airship, the Rune Raft, the Rune Lift, the Rune Roadster and the Rune Drill. The game flies them (entities/rune_plane.json, rune_airship.json, made by tools/ships/build.py); this looks after
 //   who is aboard   a hint, and slow falling until you land when you get off in the air. The ships have no gravity, as the Sky Manta and the Happy Ghast
 //                   don't, so an empty one is brought down here. The raft is solid (minecraft:is_collidable): while somebody
 //                   stands on it, it's held still in the air, and that burns nothing
 //   the fuel        Refined Amethyst in the ship's own slot (fuel.js), while it flies. Empty, the next one comes out of the bags of the people aboard.
 //                   Without any the ship floats down, with everybody in it
 //   the lift        goes straight up and down where its pilot looks (moveLift), and stays where it was left
-//   the cart        runs on Minecraft's rails (minecraft:rail_movement) and is pushed along them the way its rider looks (pushCart)
+//   the roadster    drives the way its driver looks and hops up a block in its way (driveCar)
 //   the drill       crawls the way its rider looks and digs a tunnel 3 by 3 ahead of it (driveDrill)
 //   the slot        and the airship's chest. The game opens them, as a horse's; here is the chest's lid, and packing up, which takes the same press
 import { system, world } from "@minecraft/server";
@@ -15,7 +15,7 @@ import * as FX from "./fx.js";
 import { goOut, wake } from "./fx_rune.js";
 import { burnSlot, fuelIn, fuelOf, give, takeCrystal, tendSlot } from "./fuel.js";
 import { UNBREAKABLE } from "./api.js";
-import { CART, DRILL, LIFT, RAFT, SHIPS, seatsOf, shipOf } from "./helm.js";
+import { CAR, DRILL, LIFT, RAFT, SHIPS, seatsOf, shipOf } from "./helm.js";
 import { notify } from "./notify.js";
 import { isPlayer } from "./player.js";
 import { refuse } from "./refuse.js";
@@ -25,7 +25,7 @@ import * as V from "./vec.js";
 const PLANE = "mcrpg:rune_plane", AIRSHIP = "mcrpg:rune_airship";
 export { SHIPS };
 /** What each one burns every SIP seconds it flies, of the 100 in a crystal. With the little that comes back by itself on the way, one lasts 5 minutes in the plane (about 4,500 blocks) and 10 in the airship and the raft (about 3,500). */
-export const BURNS = { [PLANE]: 2.25, [AIRSHIP]: 1.25, [RAFT]: 1.25, [LIFT]: 1.25, [CART]: 1.25, [DRILL]: 1.25 }, SIP = 6;
+export const BURNS = { [PLANE]: 2.25, [AIRSHIP]: 1.25, [RAFT]: 1.25, [LIFT]: 1.25, [CAR]: 1.25, [DRILL]: 1.25 }, SIP = 6;
 const LAST = 10;     // sips left when the light starts to flicker: the last minute
 const ENOUGH = 10;   // a dry one wakes with this much fuel, not with the first drop that comes back: it would hop
 const HEIGHT = "mcrpg:height", NEAR = 4;   // 0 on the ground, 1 less than NEAR blocks above it, 2 higher
@@ -46,7 +46,7 @@ export function tickShips(player) {
     const left = aboard.get(player.id);
     if (!aboard.delete(player.id)) return;
     soft(player);
-    notify(player, left === DRILL ? "§bCrouch and use its crystal to open the slot. §7Use the drill with an empty hand to pack it up." : left === CART ? "§bCrouch and use its crystal to open the slot. §7Use the cart with an empty hand to pack it up." : left === LIFT ? "§bIt stays where you left it. §7Crouch and use its crystal to open the slot. On the ground, use the deck with an empty hand to pack it up." : left === RAFT ? "§bIt stays up while somebody stands on it. §7Crouch and use its crystal to open the slot. On the ground, use the deck with an empty hand to pack it up." : left === AIRSHIP ? "§bCrouch and use it to open its slot and chest. §7With the chest and your hand empty, aim at the hull to pack it up." : "§bCrouch and use its crystal to open the slot. §7Use the hull with an empty hand to pack it up.");
+    notify(player, left === DRILL ? "§bCrouch and use its crystal to open the slot. §7Use the drill with an empty hand to pack it up." : left === CAR ? "§bCrouch and use its grille to open the slot. §7Use the car with an empty hand to pack it up." : left === LIFT ? "§bIt stays where you left it. §7Crouch and use its crystal to open the slot. On the ground, use the deck with an empty hand to pack it up." : left === RAFT ? "§bIt stays up while somebody stands on it. §7Crouch and use its crystal to open the slot. On the ground, use the deck with an empty hand to pack it up." : left === AIRSHIP ? "§bCrouch and use it to open its slot and chest. §7With the chest and your hand empty, aim at the hull to pack it up." : "§bCrouch and use its crystal to open the slot. §7Use the hull with an empty hand to pack it up.");
     return;
   }
   slow(player);   // so the second before we see that you got off is soft too
@@ -54,7 +54,7 @@ export function tickShips(player) {
   aboard.set(player.id, ship.typeId);
   if (seatsOf(ship)[0]?.id !== player.id) return;
   if (ship.typeId === DRILL) notify(player, "§bIt crawls the way you look and digs ahead. Look up to stop. §7It burns Refined Amethyst from its slot, then from your bag.");
-  else if (ship.typeId === CART) notify(player, "§bLook along the rails where you want to go, back to turn round, down to stop. §7It burns Refined Amethyst from its slot, then from your bag.");
+  else if (ship.typeId === CAR) notify(player, "§bIt drives the way you look. Look up to stop. §7It burns Refined Amethyst from its slot, then from your bag.");
   else if (ship.typeId === LIFT) notify(player, "§bLook up to go up, down to go down, ahead to stop. §7It burns Refined Amethyst from its slot, then from your bag.");
   else notify(player, "§bLook where you want to fly. §7Jump takes you up." + " It burns Refined Amethyst from its slot, then from your bag.");
   if (ship.getProperty(FUEL) === 0) refuse(player);
@@ -134,7 +134,7 @@ export function tickFleet() {
     const gap = hit ? y - hit.block.location.y - hit.faceLocation.y : Infinity, height = ship.isOnGround || gap < 0.35 ? 0 : hit ? 1 : 2;
     if (ship.getProperty(HEIGHT) !== height) ship.setProperty(HEIGHT, height);
     if (ship.typeId === LIFT) { moveLift(ship, gap); continue; }
-    if (ship.typeId === CART) { pushCart(ship); continue; }
+    if (ship.typeId === CAR) { driveCar(ship); continue; }
     if (ship.typeId === DRILL) { driveDrill(ship); continue; }
     if (ship.typeId === RAFT && seatsOf(ship).length) holds.delete(ship.id);
     else if (ship.typeId === RAFT) {   // its solid box never turns, so it turns square to the blocks
@@ -156,8 +156,8 @@ export function tickFleet() {
 }
 
 // ---- the lift
-export const RISE = 0.4, SINK = 0.05, LOOK = 25, TALL = 2.8;   // blocks a tick: 8 a second up or down at most, from 50 degrees on, 1 a second when it's out of fuel; degrees up or down you look before it moves; how high its frame is
-const steers = new Map();   // lift id → who steers it, and whether they looked level since they took over
+export const RISE = 0.4, SINK = 0.05, LOOK = 25, TALL = 2.8, PICKUP = 0.08, BRAKE = 0.13;   // blocks a tick: 8 a second up or down at most, from 50 degrees on, 1 a second when it's out of fuel; degrees up or down you look before it moves; how high its frame is; how much faster or slower it may get each time: half a second to full speed, less than a block to stop
+const steers = new Map();   // lift id → who steers it, whether they looked level since they took over, and how fast it goes now
 /** How far it may climb in a tick before its frame or anybody on the deck touches a ceiling: at 8 blocks a second it would push them into the rock. */
 function roomAbove(lift) {
   const { x, y, z } = lift.location; let room = lift.dimension.heightRange.max - 4 - y;
@@ -165,7 +165,7 @@ function roomAbove(lift) {
     const hit = lift.dimension.getBlockFromRay({ x: x + dx, y: y + 1, z: z + dz }, { x: 0, y: 1, z: 0 }, { includePassableBlocks: false, maxDistance: 4 });
     if (hit) room = Math.min(room, hit.block.location.y - y - TALL);
   }
-  return Math.max(0, room / 2);
+  return Math.max(0, room);
 }
 /** Every other tick. Up while its pilot looks up, down while they look down, still otherwise, and square to the blocks, because its solid box never turns.
  *  Out of fuel with somebody on it, it sinks to the ground. Nobody on it: it stays where it is, so you can get off onto a tower and find it there. */
@@ -175,52 +175,60 @@ function moveLift(lift, gap) {
   const pilot = seatsOf(lift).filter(isPlayer)[0], low = lift.isOnGround || gap <= 0.05;
   let go = 0;
   lift.clearVelocity();
-  if (!pilot) steers.delete(lift.id);
-  else if (steers.get(lift.id)?.id !== pilot.id) steers.set(lift.id, { id: pilot.id, level: low || !steers.has(lift.id) });   // taken over from a pilot who got off in the air: not before they've looked level once, or a friend who looks down takes it away
+  if (!pilot) { if (steers.get(lift.id)?.now) steers.get(lift.id).id = undefined; else steers.delete(lift.id); }   // nobody at the front any more: it runs out gently, for the friends on the deck
+  else if (steers.get(lift.id)?.id !== pilot.id) steers.set(lift.id, { id: pilot.id, level: low || !steers.has(lift.id), now: steers.get(lift.id)?.now ?? 0 });   // taken over from a pilot who got off in the air: not before they've looked level once, or a friend who looks down takes it away
+  const mine = steers.get(lift.id);
   if (pilot && lift.getProperty(FUEL) !== 0) {
-    const pitch = pilot.getRotation().x, far = Math.abs(pitch) - LOOK, mine = steers.get(lift.id);
+    const pitch = pilot.getRotation().x, far = Math.abs(pitch) - LOOK;
     if (far <= 0) mine.level = true;
     else if (mine.level) go = -Math.sign(pitch) * RISE * Math.min(1, 0.12 + 0.88 * far / 25);   // the further you look, the faster: slow enough near level to stop at a ledge
   }
   else if (pilot) go = -SINK;
-  if (go < 0) go = low ? 0 : -Math.min(-go, gap > 0.2 ? gap / 2 : gap);
-  else if (go) go = Math.min(go, roomAbove(lift));
+  if (mine) { const most = Math.abs(go) > Math.abs(mine.now) && go * mine.now >= 0 ? PICKUP : BRAKE; if (Math.abs(go - mine.now) > most) go = mine.now + Math.sign(go - mine.now) * most; }
+  const ease = (left) => Math.min(Math.max(0.04, left / 5), left > 0.2 ? left / 2 : left);   // slower and slower toward the ground and a ceiling, and never into them: a push lasts two ticks
+  if (go < 0) go = low ? 0 : -Math.min(-go, ease(gap));
+  else if (go) { const room = roomAbove(lift); go = Math.min(go, ease(room), room / 2); }
+  if (mine) mine.now = go;
   if (go) { holds.delete(lift.id); lift.applyImpulse({ x: 0, y: go, z: 0 }); return; }
   if (low) return;
   if (!holds.has(lift.id)) holds.set(lift.id, { y: lift.location.y, at: system.currentTick });
   hold(lift);
 }
 
-// ---- the rail cart
-export const TOP = 0.45, SHOVE = 0.03;   // blocks a tick: its top speed, about 9 a second (its rail_movement lets it go 10), and what each push adds
-/** Every other tick. Minecraft's rails carry it; this pushes it while its rider has fuel: along the rails the way they look, harder against where it's going when they look back
- *  (so it slows down and turns round), and to a stop when they look down. Nobody in it, or no fuel: it just rolls, like a minecart. */
-function pushCart(cart) {
-  const rider = seatsOf(cart).filter(isPlayer)[0];
-  if (!rider || cart.getProperty(FUEL) === 0) return;
-  const v = cart.getVelocity(), speed = Math.hypot(v.x, v.z), look = rider.getViewDirection(), flat = Math.hypot(look.x, look.z);
-  if (rider.getRotation().x > 50 || flat < 0.2) { if (speed > 0.01) cart.applyImpulse({ x: -v.x * Math.min(1, SHOVE * 2 / speed), y: 0, z: -v.z * Math.min(1, SHOVE * 2 / speed) }); return; }
-  const lx = look.x / flat, lz = look.z / flat;
-  if (speed < 0.02) { cart.applyImpulse({ x: lx * SHOVE, y: 0, z: lz * SHOVE }); return; }   // standing: off the way they look, and the rails take the rest
-  const dx = v.x / speed, dz = v.z / speed, along = dx * lx + dz * lz;
-  if (along < -0.4) cart.applyImpulse({ x: -dx * SHOVE * 2, y: 0, z: -dz * SHOVE * 2 });
-  else if (speed < TOP) cart.applyImpulse({ x: dx * SHOVE, y: 0, z: dz * SHOVE });
-}
-
 // ---- the drill
 export const CRAWL = 0.1, TURN = 6, BITE = 10;   // blocks a tick it drives (2 a second), degrees it turns every other tick, ticks between bites
-const bites = new Map();   // drill id -> the tick of its last bite
-/** Every other tick. While its rider has fuel it turns toward where they look and crawls that way, and bites into what's ahead. Looking up, it stands. Nobody on it, or no fuel: it stands where it is. */
+const bites = new Map();   // drill id -> the ticks of its last bite and of the last one that broke something
+/** Every other tick, for the drill and the roadster. While the driver has fuel it turns toward where they look, `turn` degrees at most, and goes that way at `speed` blocks a tick.
+ *  Looking up, it stands. Nobody on it, or no fuel: it stands where it is. Returns the way it goes, or nothing. */
+function drive(machine, speed, turn) {
+  const rider = seatsOf(machine).filter(isPlayer)[0];
+  if (!rider || machine.getProperty(FUEL) === 0) return undefined;
+  const look = rider.getRotation(), yaw = machine.getRotation().y, by = ((look.y - yaw + 540) % 360) - 180, now = yaw + Math.max(-turn, Math.min(turn, by));
+  if (Math.abs(by) > 0.5) machine.setRotation({ x: 0, y: now });
+  if (look.x < -40) return undefined;
+  const a = now * Math.PI / 180, fwd = { x: -Math.sin(a), z: Math.cos(a) }, v = machine.getVelocity();
+  machine.applyImpulse({ x: fwd.x * speed - v.x, y: 0, z: fwd.z * speed - v.z });
+  return fwd;
+}
+/** The drill bites into what's ahead as it goes. */
 function driveDrill(drill) {
-  const rider = seatsOf(drill).filter(isPlayer)[0];
-  if (!rider || drill.getProperty(FUEL) === 0) return;
-  const look = rider.getRotation(), yaw = drill.getRotation().y, by = ((look.y - yaw + 540) % 360) - 180, now = yaw + Math.max(-TURN, Math.min(TURN, by));
-  if (Math.abs(by) > 0.5) drill.setRotation({ x: 0, y: now });
-  if (look.x < -40) return;
-  const a = now * Math.PI / 180, fwd = { x: -Math.sin(a), z: Math.cos(a) }, v = drill.getVelocity();
-  drill.applyImpulse({ x: fwd.x * CRAWL - v.x, y: 0, z: fwd.z * CRAWL - v.z });
-  const t = system.currentTick;
-  if (t - (bites.get(drill.id) ?? -99) >= BITE) { bites.set(drill.id, t); bite(drill, fwd); }
+  const fwd = drive(drill, CRAWL, TURN), t = system.currentTick;
+  const last = bites.get(drill.id) ?? { at: -99, dug: -99 };
+  if (fwd && t - last.at >= BITE) bites.set(drill.id, { at: t, dug: bite(drill, fwd) ? t : last.dug });
+  const dig = fwd && t - (bites.get(drill.id)?.dug ?? -99) <= 25 ? 1 : 0;   // longer than two bites, so the bit doesn't stutter on the way to the next block
+  if (drill.getProperty("mcrpg:dig") !== dig) drill.setProperty("mcrpg:dig", dig);
+}
+// ---- the roadster
+const rolls = new Map();   // car id -> how fast it goes now
+export const ROLL = 0.3, STEER = 8, HOP = 0.42;   // blocks a tick (6 a second, reached in half a second), degrees it turns every other tick, the push up a block
+/** It drives like the drill but faster, and where a single block stands in its way with room above, it hops up onto it, as a horse would. */
+function driveCar(car) {
+  const speed = Math.min(ROLL, (rolls.get(car.id) ?? 0) + 0.06), fwd = drive(car, speed, STEER);
+  if (fwd) rolls.set(car.id, speed); else rolls.delete(car.id);
+  if (!fwd || !car.isOnGround) return;
+  const { x, y, z } = car.location, dim = car.dimension, at = (d, up, s = 0) => { try { return dim.getBlock({ x: Math.floor(x + fwd.x * d - fwd.z * s), y: Math.floor(y + 0.1) + up, z: Math.floor(z + fwd.z * d + fwd.x * s) }); } catch { return undefined; } };
+  const solid = (b) => !!b && !b.isAir && !b.isLiquid && b.isSolid !== false, WIDE = [-1, 0, 1], wall = WIDE.some((s) => solid(at(1.4, 0, s))), room = WIDE.every((s) => !solid(at(1.4, 1, s)) && !solid(at(1.4, 2, s))) && !solid(at(0, 2));
+  if (wall && room) car.applyImpulse({ x: 0, y: HOP, z: 0 });
 }
 /** The tunnel ahead: 3 blocks wide and 3 high from the ground it stands on, as far as the tip of the bit. Blocks drop as if mined. Bedrock, portals and the like, chests and everything else that holds items, water and lava stay. */
 export function bite(drill, fwd) {
@@ -237,7 +245,7 @@ export function bite(drill, fwd) {
 
 // ---- the slot, the chest, and packing up
 /** The crystals and the airship's chest in blocks: to the left, up and forward from the middle of the ship (tools/ships/model.py), with ROOM to miss them a little. */
-const ROOM = 0.2, OPENS = { [PLANE]: [[[-0.25, 0.56, -1.38], [0.25, 1.56, -0.87]]], [AIRSHIP]: [[[0.06, 1, 1.25], [0.81, 1.68, 1.94]], [[-0.44, 0.97, -0.69], [0.44, 1.88, 0.19]]], [RAFT]: [[[-0.38, 0.66, -2], [0.38, 1.47, -1.37]]], [LIFT]: [[[-1, 0.62, -0.9], [-0.5, 1.6, -0.35]]], [CART]: [[[-0.3, 0.4, 0.5], [0.3, 1.3, 1]]], [DRILL]: [[[-0.25, 0.62, -0.31], [0.25, 1.4, 0.19]]] };
+const ROOM = 0.2, OPENS = { [PLANE]: [[[-0.25, 0.56, -1.38], [0.25, 1.56, -0.87]]], [AIRSHIP]: [[[0.06, 1, 1.25], [0.81, 1.68, 1.94]], [[-0.44, 0.97, -0.69], [0.44, 1.88, 0.19]]], [RAFT]: [[[-0.38, 0.66, -2], [0.38, 1.47, -1.37]]], [LIFT]: [[[-1, 0.62, -0.9], [-0.5, 1.6, -0.35]]], [CAR]: [[[-0.44, 0.44, 2], [0.44, 1.2, 2.3]]], [DRILL]: [[[-0.25, 0.62, -0.31], [0.25, 1.4, 0.19]]] };
 /** Does this player look at one of them? A line from the eyes against the boxes, turned with the ship. */
 export function atSlot(player, ship) {
   const yaw = ship.getRotation().y * Math.PI / 180, turned = ({ x, y, z }) => [x * Math.cos(yaw) + z * Math.sin(yaw), y, z * Math.cos(yaw) - x * Math.sin(yaw)];

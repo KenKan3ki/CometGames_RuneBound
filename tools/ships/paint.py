@@ -15,8 +15,8 @@ K = dict(plank=hx("#1d1208 #2b1c0e #3b2713 #473018 #53391e #614526"), beam=hx("#
 CLOTH=hx("#6d5433 #8a6e45 #a28655 #b69a68 #c7ad7b #d8c294"); LEATHER=hx("#2b1a10 #3c2517 #4e311f #5f3e28 #704b31 #835a3c"); HEMP=hx("#4a3820 #66502f #806640 #9a7e53 #b3986b #c6ae82")
 FIRE=hx("#c8480f #f0761d #ffb13d #fff0b8"); GEM=hx("#4f3190 #6a45ab #8a5fd0 #b17df0 #d7b2ff #f7ecff")
 DYES={"rune_plane":"#233a2a #30503a #40664a #527d5a #68946e #84ab86","rune_airship":"#3f1715 #5a211d #762e27 #8f3e33 #a55446 #bb7160","rune_raft":"#1b2f45 #27435f #365a7b #487293 #618aa8 #82a5bd",
- "rune_sling":"#34192f #4b2643 #623558 #79486d #906085 #aa7f9e","rune_lift":"#4d220f #6d3317 #8e4721 #aa5c2d #c07642 #d3965f","rune_drill":"#353b14 #4a521d #616a28 #788236 #8f9949 #a9b166","rune_rail_cart":"#14373a #1e4d50 #2b6667 #3b7e7d #549593 #77afab"}
-WRAPS={("rune_plane",(7,6,14)):(6,10),("rune_airship",(3,36,3)):(13,17),("rune_airship",(3,13,4)):(5,9),("rune_sling",(3,3,24)):(6,10),("rune_lift",(4,38,4)):(18,23),("rune_lift",(32,2,2)):(13,19),("rune_rail_cart",(2,12,2)):(4,8)}
+ "rune_sling":"#34192f #4b2643 #623558 #79486d #906085 #aa7f9e","rune_lift":"#4d220f #6d3317 #8e4721 #aa5c2d #c07642 #d3965f","rune_drill":"#353b14 #4a521d #616a28 #788236 #8f9949 #a9b166","rune_roadster":"#14373a #1e4d50 #2b6667 #3b7e7d #549593 #77afab"}
+WRAPS={("rune_plane",(7,6,14)):(6,10),("rune_airship",(3,36,3)):(13,17),("rune_airship",(3,13,4)):(5,9),("rune_sling",(3,3,24)):(6,10),("rune_lift",(4,38,4)):(18,23),("rune_lift",(32,2,2)):(13,19)}
 def looks(machine):
     dye=[mix(c,rgb("#5a4630"),.195) for c in hx(DYES.get(machine, DYES["rune_plane"]))]      # the forge has no cloth
     def pick(ramp,i): return ramp[max(0,min(len(ramp)-1,int(round(i))))]
@@ -78,7 +78,7 @@ def looks(machine):
             if dent and (i,j)==(1,1): return pick(K["iron"],4)
             if dent and (i,j)==(2,2): return pick(K["iron"],1)
         return pick(K["iron"],t)
-    def shader(m,glow):
+    def shader(m,glow,flame=1):
         def col(mat,key,f,x,y,w,hh):
             box=m.cubes[key]; s=tuple(box["s"]); k=box.get("like") or key; edge=min(x,y,w-1-x,hh-1-y); tl,br=x==0 or y==0,x==w-1 or y==hh-1
             if mat=="chest":
@@ -123,21 +123,20 @@ def looks(machine):
                 if edge==0: t=(4.3 if tl else 1.4 if br else t) if run(x+y,"rim",k+f,2,4)>.22 else t-1
                 c=pick(K["stone"],t)
                 return mix(c,rgb("#9a62e0"),leak)
+            if mat=="glass":                                         # as Minecraft's: nothing but a few light streaks in an iron frame
+                if edge==0 or x in(w//2-1,w//2) or f not in("north","south"): return iron(k,f,x,y,w,hh,s,edge)
+                q=x%(w//2); return rgb("#c4d8dc") if f=="north" and (q+y==5 and y<4 or q+y==12 and y>3) else (0,0,0,0)
             if mat=="iron":
-                if s==(3,7,7) and f in("east","west"):               # a wooden wheel in an iron tyre
-                    far=abs(x-3)+abs(y-3)
-                    if far>4: return pick(K["iron"],0)
-                    if edge==0 or abs(x-3)==abs(y-3)==2: return pick(K["iron"],(4 if x+y<5 else 3 if x+y<8 else 2)-(h(k,x,y)<.3))
-                    return pick(K["plank"],(5 if x==3 or y==3 else 1)-(h(k,x,y)<.3))
                 lo,hi=WRAPS.get((machine,s),(0,0)); al=math.floor(place(box,f,x,y)[1]-box["o"][1])
                 if lo<=al<hi and f not in("up","down"):
                     q=wrap(al-lo,x,w,k,hi-lo)
                     if q: return q
                 return iron(k,f,x,y,w,hh,s,edge,box["bone"]=="bit")
             if mat=="fire" and glow:                                 # tongues of flame, hottest at the foot
-                u=x/max(1,w-1); tip=min(hh*(.1+3.2*abs(u-.36)**1.1),hh*(.38+3.5*abs(u-.72)),hh*(.5+5*abs(u-.06)))+h(k,x,"tip")      # three tongues, one tall
-                if y<tip: return pick(FIRE,1)+(GLOW,) if h(k,x,y,"ember")<.05 else pick(K["iron"],0)
-                return pick(FIRE,(y-tip)/max(1,hh-tip)*3+1.3*h(k,x,y//2)-.6)+(GLOW,)
+                u=x/max(1,w-1); tip=min(hh*(.1+3.2*abs(u-(.36,.44,.30)[flame-1])**1.1),hh*((.38,.28,.5)[flame-1]+3.5*abs(u-(.72,.68,.76)[flame-1])),hh*(.5+5*abs(u-.06)))+(h(k,x,"tip") if flame==1 else h(k,x,"tip",flame)*2.2)      # three tongues, one tall
+                tip=min(tip,hh-2+h(k,x,"foot",flame))
+                if y<tip: return pick(FIRE,1)+(GLOW,) if h(k,x,y,"ember",flame)<.05 else pick(K["iron"],0)
+                return pick(FIRE,(y-tip)/max(1,hh-tip)*3+1.3*h(k,x,y//2,flame)-.6+(y==hh-1 and h(k,x,"white",flame)<.35))+(GLOW,)
             if mat in("fire","soot"): return pick(K["iron"],(1 if h(k,x//2,y)>.6 else 0) if mat=="soot" or y<hh-3 else 2 if h(k,x//2,y)>.5 else 1)      # burnt black, ash at the foot
             if mat=="brass":                                         # old brass: slanted sheen, dull in the corners
                 v=h(k,f,(x+y+int(h(k,f)*5))//2); t=2 if v<.3 else 3 if v<.75 else 4
@@ -155,7 +154,7 @@ def looks(machine):
             if edge==1: return pick(dye,4-(h(k,x,y)<.3) if x==1 or y==1 else 1)
             return weave(dye,x,y,k+f)
         def paint(mat,key,f,x,y,w,hh):
-            c=col(mat,key,f,x,y,w,hh); k=1+LIGHT[f]*(0 if m.cubes[key]["bone"]=="bit" else .55 if len(c)<4 else .2)
+            c=col(mat,key,f,x,y,w,hh); k=1+LIGHT[f]*(0 if m.cubes[key]["bone"] in("bit","front_l","front_r","back") else .55 if len(c)<4 else .2)
             return tuple(min(255,int(v*k)) for v in c[:3])+c[3:]
         return paint
     def cloth(mat,key,x,y,w,hh):

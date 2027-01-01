@@ -83,7 +83,15 @@ export function tend(forge) {
     s.t = 0; const next = s.in[0]; next[1]--; if (next[1] <= 0) s.in.shift();
     add(s.out, SMELTS[next[0]], 1); s.c = Math.max(0, s.c - COST);
   }
-  save(forge, s); melt(forge);
+  save(forge, s); melt(forge); burn(forge);
+}
+/** A flame and a wisp of smoke at its mouth each second, and a soft crackle every four, only with somebody near. */
+function burn(forge) {
+  const { x, y, z } = forge.location, dim = forge.dimension;
+  if (!dim.getPlayers({ location: forge.location, maxDistance: 16, closest: 1 }).length) return;
+  const a = forge.getRotation().y * Math.PI / 180, side = (Math.random() - 0.5) * 0.5, at = { x: x - Math.sin(a) * 1.05 + Math.cos(a) * side, y: y + 0.45, z: z + Math.cos(a) * 1.05 + Math.sin(a) * side };
+  dim.spawnParticle("minecraft:basic_flame_particle", at); dim.spawnParticle("minecraft:basic_smoke_particle", { ...at, y: y + 0.85 });
+  if (system.currentTick % 80 < 20) FX.sound(dim, "block.furnace.lit", forge.location, { volume: 0.6 });
 }
 /** A few places around it each second: snow goes, ice turns to water. */
 export function melt(forge) {

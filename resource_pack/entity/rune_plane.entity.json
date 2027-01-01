@@ -37,7 +37,9 @@
           "variable.drop = 0.0;",
           "variable.stand = 0.0;",
           "variable.k = 0.0;",
-          "variable.air_to = 0.0;"
+          "variable.air_to = 0.0;",
+          "variable.skid = 0.0;",
+          "variable.step = 0.0;"
         ],
         "pre_animation": [
           "variable.awake = math.clamp(variable.awake + ((query.has_rider && query.property('mcrpg:fuel') > 0.0) ? 1.0 : -1.0) * query.delta_time, 0.0, 1.7);",
@@ -49,6 +51,8 @@
           "variable.air_to = query.property('mcrpg:height') < 1.0 ? 0.0 : ((query.has_rider && query.property('mcrpg:fuel') > 0.0 && (query.property('mcrpg:height') > 1.0 || query.vertical_speed > -0.3)) ? 1.0 : 0.1);",
           "variable.air = variable.air + math.clamp(variable.air_to - variable.air, (query.property('mcrpg:height') < 1.0 ? -6.0 : -2.5) * query.delta_time, 1.6 * query.delta_time);",
           "variable.g = math.clamp(variable.g + (query.property('mcrpg:height') < 1.0 ? 8.0 : -5.0) * query.delta_time, 0.0, 1.0);",
+          "variable.skid = variable.skid + (math.clamp((query.ground_speed - 4.0) / 4.0, 0.0, 1.0) - variable.skid) * math.min(1.0, query.delta_time * 6.0);",
+          "variable.step = variable.step + (math.min(1.0, query.modified_move_speed * 2.5) - variable.step) * math.min(1.0, query.delta_time * 6.0);",
           "variable.thud = (query.property('mcrpg:height') < 1.0 && variable.up_t > 0.35) ? 1.0 : math.max(0.0, variable.thud - query.delta_time * 1.5);",
           "variable.up_t = query.property('mcrpg:height') < 1.0 ? 0.0 : variable.up_t + query.delta_time;",
           "variable.stand = math.clamp((variable.awake - 0.3) / 0.9, 0.0, 1.0); variable.stand = variable.stand * variable.stand * (3.0 - 2.0 * variable.stand); variable.k = 1.0 - variable.thud;",
@@ -61,10 +65,10 @@
           },
           "fold",
           {
-            "walk": "variable.g * variable.ride * math.min(1.0, query.modified_move_speed * 2.5)"
+            "walk": "variable.g * variable.ride * variable.step * (1.0 - variable.skid)"
           },
           {
-            "shuffle": "variable.g * variable.ride * (1.0 - math.min(1.0, query.modified_move_speed * 2.5)) * (1.0 - variable.thud)"
+            "shuffle": "variable.g * variable.ride * (1.0 - variable.step) * (1.0 - variable.thud) * (1.0 - variable.skid)"
           }
         ]
       },

@@ -28,7 +28,7 @@
         "rudder": {
           "rotation": [
             0,
-            "variable.bank * -1.8",
+            "variable.bank * 1.8",
             0
           ]
         },

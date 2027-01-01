@@ -15,7 +15,7 @@
           "rotation": [
             "variable.go * 9.0 + variable.tilt",
             0,
-            "variable.bank * 1.6"
+            "variable.bank * 0.8"
           ]
         }
       }

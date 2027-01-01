@@ -11,7 +11,7 @@ const T0 = 1.8e12; Date.now = () => T0 + system.currentTick * 50;
 
 { const e = read(`${BP}/entities/rune_forge.json`)["minecraft:entity"], c = e.components, d = read(`${RP}/entity/rune_forge.entity.json`)["minecraft:client_entity"].description, rc = read(`${RP}/render_controllers/rune_ship.render_controllers.json`).render_controllers["controller.render.mcrpg.rune_forge"];
   ok(!c["minecraft:rideable"] && !c["minecraft:pushable_by_entity"] && c["minecraft:interact"].interactions[0].interact_text && e.description.properties["mcrpg:lit"] && e.events["mcrpg:used"], "nobody rides or shoves it, the button has a text, and it knows when it's lit");
-  ok(d.render_controllers[0] === "controller.render.mcrpg.rune_forge" && rc.textures[0].includes("mcrpg:lit") && Object.keys(d.textures).join() === "cold,lit", "cold and lit, one texture each");
+  ok(d.render_controllers[0] === "controller.render.mcrpg.rune_forge" && rc.textures[0].includes("mcrpg:lit") && Object.keys(d.textures).join() === "cold,lit,lit2,lit3" && rc.arrays.textures["Array.fire"].length === 8, "cold, and lit with a fire that flickers between three textures");
   ok(read(`${BP}/items/rune_forge.json`)["minecraft:item"].components["minecraft:entity_placer"].entity === FORGE && read(`${BP}/recipes/rune_forge.json`)["minecraft:recipe_shaped"], "the item places it and it can be crafted");
   ok(SMELTS["minecraft:raw_iron"] === "minecraft:iron_ingot" && SMELTS["mcrpg:pork_belly"] === "mcrpg:bacon" && SMELTS["minecraft:amethyst_shard"] === FULL, "it smelts what Minecraft's furnace does, and the add-on's own furnace recipes"); }
 
@@ -23,7 +23,7 @@ p.inv[0] = new ItemStack("minecraft:raw_iron", 10); useForge(p, forge);
 ok(!p.inv[0] && stateOf(forge).in[0][1] === 10, "use it with raw iron: it takes the stack");
 await run(100); ok(forge.props["mcrpg:lit"] === 0 && stateOf(forge).out.length === 0, "with no fuel it stays cold and smelts nothing");
 p.inv[0] = new ItemStack(FULL, 2); useForge(p, forge); ok(p.inv[0]?.amount === 1 && stateOf(forge).c === 100, "use it with Refined Amethyst: one crystal goes in");
-await run(60); ok(forge.props["mcrpg:lit"] === 1, "now it's lit");
+{ const seen = [], was = w.dim.spawnParticle; w.dim.spawnParticle = (id, at, ...r) => { seen.push(id); return was?.call(w.dim, id, at, ...r); }; await run(60); w.dim.spawnParticle = was; ok(forge.props["mcrpg:lit"] === 1 && seen.includes("minecraft:basic_flame_particle") && seen.includes("minecraft:basic_smoke_particle"), "now it's lit, with a flame and smoke at its mouth"); }
 await run(20 * EVERY * 10 + 40); const s = stateOf(forge);
 ok(s.out[0]?.[0] === "minecraft:iron_ingot" && s.out[0][1] === 10 && !s.in.length && s.c === 90, `ten ingots in about ${EVERY * 10} seconds, for a tenth of the crystal`);
 ok(forge.props["mcrpg:lit"] === 0, "nothing left to smelt: it goes cold");

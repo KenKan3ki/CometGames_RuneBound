@@ -8,7 +8,9 @@
       },
       "textures": {
         "cold": "textures/entity/rune_forge_cold",
-        "lit": "textures/entity/rune_forge_lit"
+        "lit": "textures/entity/rune_forge_lit",
+        "lit2": "textures/entity/rune_forge_lit2",
+        "lit3": "textures/entity/rune_forge_lit3"
       },
       "geometry": {
         "default": "geometry.mcrpg.rune_forge"

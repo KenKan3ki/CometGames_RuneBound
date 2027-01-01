@@ -6,7 +6,7 @@
       "bones": {
         "cord": {
           "rotation": [
-            "math.clamp(query.vertical_speed * 6.0, -14.0, 14.0)",
+            "variable.tilt * -0.35 + math.sin(query.life_time * 200 + 0) * 0.15 * math.abs(variable.tilt)",
             0,
             0
           ]
