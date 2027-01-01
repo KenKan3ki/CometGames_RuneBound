@@ -214,7 +214,7 @@ def drill():
     It digs a tunnel three blocks wide and three high ahead of it (engine/ships.js); the bit turns while somebody drives it."""
     b = [("root", None, (0, 0, 0), None), ("body", "root", (0, 0, 0), None), ("bit", "body", (0, 18, -23), None)]
     m = Ship("rune_drill", (512, 256), b, {"visible_bounds_width": 5, "visible_bounds_height": 3, "visible_bounds_offset": [0, 1, 0]})
-    m.pair("body", (9, 0, -22), (5, 5, 44), "iron"); m.pair("body", (9.5, 4, -24), (4, 3, 4), "iron", rot=(40, 0, 0), pivot=(11.5, 4, -22))
+    m.pair("body", (9, 0, -22), (5, 5, 44), "iron"); m.pair("body", (9, 0, -27), (5, 4, 6), "iron", inf=-.06, rot=(28, 0, 0), pivot=(11.5, 0, -21))
     m.box("body", (-12, 5, -20), (24, 5, 40), "wood")
     m.box("body", (-6, 10, 10), (12, 4, 10), "wood"); m.box("body", (-5, 13.8, 11), (10, 1, 8), "leather"); m.box("body", (-5, 14, 19), (10, 8, 2), "leather", rot=(-12, 0, 0), pivot=(0, 14, 20))
     m.pair("body", (4, 10, 4), (1, 10, 1), "iron", rot=(-15, 0, 0), pivot=(4.5, 10, 4)); m.pair("body", (3.5, 19, 3), (2, 2, 3), "leather", rot=(-15, 0, 0), pivot=(4.5, 10, 4))

@@ -5,7 +5,7 @@ from pathlib import Path
 from PIL import Image
 import legs
 from model import COLD, CUSHIONS, LIFT_SEATS, LIT, SHIPS, WOKEN
-from paint import DYES, R, looks, rgb
+from paint import CLOTH, DYES, GEM, K, hx, looks
 
 ROOT = Path(__file__).resolve().parents[2]; BP, RP = ROOT / "behavior_pack", ROOT / "resource_pack"
 def dump(p, o): p.parent.mkdir(parents=True, exist_ok=True); p.write_text(json.dumps(o, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -290,17 +290,17 @@ iiiiiiiiiiiiiiii""",
 ................
 ................
 ..........vV....
-.........vVv....
-.........iii....
-...i....iiiiiid.
-..ii...iSSSSSiD.
-.iiiibbiSvVvSid.
-iiiiiibiSSSSSiD.
-.iiiibbiSSvSSid.
-..ii...iiiiiiidd
-...i..WWWWWWWWWW
-......OOOOOOOOOO
-......iiiiiiiiii
+....I....vVv....
+...bi....iii..d.
+..IbiibISSSSSiD.
+.IiiiibiSvVvSid.
+IiibiibiSSSSSiD.
+.jjbiibiSSvSSid.
+..jbjjbjjjjjjidd
+...bj.WWWWWWWWWW
+....j.OOOOOOOOOO
+.....iiiiiiiiiii
+......jjjjjjjjjj
 ................""",
     "rune_lift": """
 ..bOOOOOOOOOOb..
@@ -320,12 +320,12 @@ iiiiiiiiiiiiiiii
 ....SSSSSSSS....
 ................""",
 }
-INK = {"O": ("beam", 1), "w": ("beam", 3), "W": ("beam", 4), "i": ("iron", 3), "s": ("stone", 3), "S": ("stone", 1), "d": ("dye", 3), "D": ("dye", 2), "b": ("brass", 3), "B": ("brass", 1), "c": ("cloth", 3), "C": ("cloth", 1), "v": ("crystal", 3), "V": ("crystal", 4)}
+INK = {"O": ("beam", 1), "w": ("plank", 3), "W": ("beam", 5), "i": ("iron", 4), "I": ("iron", 5), "j": ("iron", 2), "s": ("stone", 4), "S": ("stone", 2), "b": ("copper", 4), "B": ("copper", 2), "c": ("cloth", 4), "C": ("cloth", 2), "d": ("dye", 4), "D": ("dye", 2), "v": ("gem", 3), "V": ("gem", 4)}
 def icon(rows, ramps):
     im = Image.new("RGBA", (16, 16), (0, 0, 0, 0)); rows = rows.split(); assert len(rows) == 16 and all(len(r) == 16 for r in rows), [len(r) for r in rows]
     for y, r in enumerate(rows):
         for x, c in enumerate(r):
-            if c != ".": im.putpixel((x, y), rgb(ramps[INK[c][0]][INK[c][1]]) + (255,))
+            if c != ".": im.putpixel((x, y), ramps[INK[c][0]][INK[c][1]] + (255,))
     return im
 
 GROUP, LINES = "mcrpg:itemGroup.name.rune_machines", {"mcrpg:itemGroup.name.rune_machines": "Rune Machines", "action.interact.mcrpg_board": "Board", "action.interact.mcrpg_pack_up": "Pack up"}
@@ -333,7 +333,7 @@ def main():
     for name, k in KIND.items():
         sling = name == "rune_sling"; m = SHIPS[name](); shader, cloth = looks(name); m.pack(); dump(RP / f"models/entity/{name}.geo.json", m.geometry())
         for t, glow in list(GLOWS.items())[:2 if sling else 3]: m.paint(shader(m, glow), cloth).save(RP / f"textures/entity/{name}_{t}.png")
-        icon(ICONS[name], {**R, "dye": DYES[name]}).save(RP / f"textures/items/mcrpg_{name}.png"); dump(RP / f"entity/{name}.entity.json", (sling_client if sling else client)(name))
+        icon(ICONS[name], {**K, "cloth": CLOTH, "gem": GEM, "dye": hx(DYES[name])}).save(RP / f"textures/items/mcrpg_{name}.png"); dump(RP / f"entity/{name}.entity.json", (sling_client if sling else client)(name))
         dump(RP / f"animations/{name}.animation.json", {"format_version": "1.8.0", "animations": {f"animation.mcrpg.{name}.fly": {"loop": True, "bones": MOVES[name]},
             **({f"animation.mcrpg.{name}.{c}": make() for c, make in LEGS.items()} if name == "rune_plane" else {})}})
         dump(BP / f"entities/{name}.json", {"rune_sling": sling_entity, "rune_raft": raft_entity, "rune_lift": lift_entity, "rune_rail_cart": cart_entity, "rune_drill": drill_entity}.get(name, entity)(name, k)); dump(BP / f"loot_tables/entities/{name}.json", {"pools": [{"rolls": 1, "entries": [{"type": "item", "name": f"mcrpg:{name}", "weight": 1}]}]})
