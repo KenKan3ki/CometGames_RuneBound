@@ -215,7 +215,7 @@ def raft():
 def lift():
     """A deck that rides straight up and down, for four, inside a frame of two posts and a beam that rides with it, so it needs no shaft.
     It stands on the stone with the Lift rune under the deck; the great Lift rune lies in the planks; the crystal sits in the back corner. Version A of John's pick (January 1, 2027)."""
-    b = [("root", None, (0, 0, 0), None), ("body", "root", (0, 0, 0), None), ("cord", "body", (10, 36, 15), None)]
+    b = [("root", None, (0, 0, 0), None), ("body", "root", (0, 0, 0), None), ("cord", "body", (10, 38.5, 15.5), None)]
     m = Ship("rune_lift", (512, 256), b, {"visible_bounds_width": 4, "visible_bounds_height": 4, "visible_bounds_offset": [0, 1.5, 0]})
     # what it stands on, and the deck: iron under planks, the great Lift rune let into the middle
     m.box("body", (-7.5, 0, -7.5), (15, 5, 15), "lift:down"); m.box("body", (-16, 4, -16), (32, 4, 32), "iron", inf=.1)
@@ -235,7 +235,7 @@ def lift():
     # the source: one amethyst crystal in an iron cradle, in the back left corner
     m.box("body", (-16, 10.2, 6), (8, 3, 8), "iron"); m.box("body", (-14.5, 12.7, 7.5), (5, 9, 5), "crystal", rot=(-6, 45, 0), pivot=(-12, 13.2, 10)); m.box("body", (-13.5, 21.2, 8.5), (3, 3, 3), "crystal", rot=(-6, 45, 0), pivot=(-12, 13.2, 10)); m.box("body", (-11, 12.7, 11), (3, 5, 3), "crystal", rot=(12, 20, -14), pivot=(-10, 13.2, 12))
     # a pull cord from the beam, which swings as it climbs
-    m.rope("cord", (10, 10, 13), (10, 36, 15), "rope")
+    m.rope("cord", (10, 13, 13), (10, 38.5, 15.5), "rope")
     return m
 def rail_cart():
     """A dark wood tub on four iron wheels for Minecraft's own rails, a leather seat, the Push rune at the back and the crystal at the front. Version A of John's pick (January 1, 2027).
@@ -252,7 +252,7 @@ def rail_cart():
     for i, (x, z) in enumerate([(7.5, -20), (7.5, 17.6)]): m.pair("body", (x, 4, z), (2, 12, 2), "iron", inf=.3, **({"key": "corner"} if not i else {"like": "corner"}))
     # a leather seat, and a brake lever that leans with the speed
     m.box("body", (-6, 7, 2), (12, 4, 12), "wood"); m.box("body", (-5, 10.8, 3), (10, 1, 10), "leather"); m.box("body", (-5, 11, 13), (10, 7, 2), "leather")
-    m.box("lever", (5, 7, -8), (1, 12, 1), "iron", rot=(-18, 0, 0), pivot=(5.5, 7, -8)); m.box("lever", (4, 18, -12), (3, 2, 2), "leather")
+    m.box("lever", (5, 7, -8), (1, 12, 1), "iron", rot=(-18, 0, 0), pivot=(5.5, 7, -8)); m.box("lever", (4, 18, -8.5), (3, 2, 2), "leather", rot=(-18, 0, 0), pivot=(5.5, 7, -8))
     # the Push rune at the back, the source at the front
     m.box("body", (-7.5, 4.5, 19), (15, 13, 3), "iron"); m.box("body", (-6.5, 5.5, 19.5), (13, 11, 4), "push:south")
     m.box("body", (-4, 6.5, -16), (8, 3, 8), "iron"); m.box("body", (-2.5, 9, -14.5), (5, 9, 5), "crystal", rot=(-6, 45, 0), pivot=(0, 9.5, -12)); m.box("body", (-1.5, 17.5, -13.5), (3, 3, 3), "crystal", rot=(-6, 45, 0), pivot=(0, 9.5, -12)); m.box("body", (1, 9, -11), (3, 5, 3), "crystal", rot=(12, 20, -14), pivot=(2, 9.5, -10))

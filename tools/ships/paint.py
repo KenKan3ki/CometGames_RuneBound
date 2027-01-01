@@ -8,8 +8,9 @@ R = {"beam": ["#1f150b", "#341f14", "#45291c", "#5c3a22", "#74502f"], "plank": [
      "brass": ["#5a3410", "#7f5419", "#a87428", "#c9953a", "#e2b653", "#ffe282"], "stone": ["#383b3d", "#4a4d4e", "#5c5f5f", "#707370", "#858881"],
      "cloth": ["#96703f", "#c39a5e", "#dbb87c", "#ecd3a0", "#f8e8c4"], "crystal": ["#4b2a86", "#6b3bb0", "#8a4fd0", "#b17df0", "#d7b2ff", "#f7ecff"]}
 DYES = {"rune_plane": ["#1a3328", "#28503b", "#3a6e4e", "#568e66", "#7fb088"], "rune_airship": ["#3d1216", "#611c20", "#85292a", "#a8433a", "#c96a55"],
-        "rune_raft": ["#14293f", "#1f4060", "#2f5b82", "#4a7ba3", "#77a3c4"], "rune_sling": ["#2c1428", "#4a2242", "#6b355d", "#8b4f78", "#b07a9b"]}
-WRAPS = {("rune_plane", (7, 6, 14)): (6, 10), ("rune_airship", (3, 36, 3)): (13, 17), ("rune_airship", (3, 13, 4)): (5, 9), ("rune_sling", (3, 3, 24)): (6, 10)}   # rope round a beam, from and to along it, by the size of the beam
+        "rune_raft": ["#14293f", "#1f4060", "#2f5b82", "#4a7ba3", "#77a3c4"], "rune_sling": ["#2c1428", "#4a2242", "#6b355d", "#8b4f78", "#b07a9b"],
+        "rune_lift": ["#4a1d0e", "#7a3314", "#a94c1c", "#cf6c2e", "#e8975a"], "rune_rail_cart": ["#0f3336", "#175054", "#237377", "#3f989a", "#74c0bd"]}
+WRAPS = {("rune_plane", (7, 6, 14)): (6, 10), ("rune_airship", (3, 36, 3)): (13, 17), ("rune_airship", (3, 13, 4)): (5, 9), ("rune_sling", (3, 3, 24)): (6, 10), ("rune_lift", (4, 38, 4)): (18, 23), ("rune_lift", (32, 2, 2)): (13, 19), ("rune_rail_cart", (2, 12, 2)): (4, 8)}   # rope round a beam, from and to along it, by the size of the beam
 NAIL = "#4a382a"
 def chance(*k): return noise(7.3, 14.6, 1, ":".join(map(str, k)))
 
@@ -29,6 +30,7 @@ def looks(machine):
             if machine == "rune_raft" and s[:2] == (7, 7): g = noise(a / 5, c * 2.3, 1, key + f); return pick(R["beam"], .44 + lit + (.30 if g > .72 else .0 if g > .34 else -.26) + (.10 if c == 1 else -.12 if c == wide - 1 else 0))     # bark
             lo, hi = WRAPS.get((machine, s), (0, 0)); al = math.floor(P[L] - box["o"][L])
             if lo <= al < hi: return rope(al - lo, c, wide, lit)
+            if s == (18, 3, 38) and (f not in ("up", "down") or f == "up" and min(x, y, w - 1 - x, h - 1 - y) == 0): return pick(R["plank"], .20 if c == wide - 1 and f != "up" else .36 + LIGHT["east"])           # the sill of the cart
             g = noise(a / 7, c * 2.1, 1, key); grain = .15 if g > .68 else -.14 if g < .30 else 0
             if sorted(s)[1] < 8 or wide < 7:                          # a beam, or the edge of a board: one wood for the whole box
                 return pick(R["beam" if sorted(s)[1] < 8 else "plank"], .50 + lit + (.18 if c == 0 else -.20 if c == wide - 1 and wide > 2 else 0) + grain)
@@ -61,7 +63,8 @@ def looks(machine):
                     if ink != ".": return rgb(INKS[ink]) + (GLOW,) if on else rgb("#26282b")
                     if at(a, b + 1) != ".": return pick(R["stone"], .08)
                     if at(a, b - 1) != ".": return pick(R["stone"], 1)
-                    if edge == 1 and min(w, h) > 10: return pick(R["stone"], .18 if x == 1 or y == 1 else .78)
+                    if min(w, h) < 7 * size + 4 and edge == 0: return pick(R["iron"], .75 if tl else .25)                # no room for a sunk field: an iron frame
+                    if edge == 1 and min(w, h) >= 7 * size + 4: return pick(R["stone"], .18 if x == 1 or y == 1 else .78)
                     calm = .35                                         # quiet round the sign, so it reads
                 mat = "stone"
             if mat == "stone":                                        # soft patches, long and low, and a chip out of the rim here and there
@@ -69,11 +72,18 @@ def looks(machine):
                 return pick(R["stone"], .48 + lit * .9 + calm * n + rim)
             if mat == "iron":                                         # a forged plate: a bright bevel, a calm face, a rivet in each corner or along a strap
                 a, c, n, wide = (x, y, w, h) if w >= h else (y, x, h, w)
+                s = tuple(m.cubes[key]["s"]); lo, hi = WRAPS.get((machine, s), (0, 0)); al = math.floor(place(m.cubes[key], f, x, y)[1] - m.cubes[key]["o"][1])
+                if lo <= al < hi and f not in ("up", "down"): return rope(al - lo, x, w, lit)
+                if s == (3, 7, 7) and f in ("east", "west"):          # a wheel: cut corners, a rim, four spokes
+                    far = abs(x - 3) + abs(y - 3); return pick(R["iron"], .02 if far == 6 else .25 if far == 5 else .62 + .25 * tl - .12 * br if edge == 0 else .62 if x == 3 or y == 3 else .22)
+                if s == (32, 4, 32) and f == "up" and edge == 0: return pick(R["iron"], .40)
+                if f == "down" and min(w, h) > 20: lit *= .2
                 if min(w, h) > 20:      # a big one is four plates
                     u, v = x % (w / 2), y % (h / 2); near = min(u, w / 2 - 1 - u), min(v, h / 2 - 1 - v); corner = all(.5 <= k < 1.6 for k in near); tl, br = min(u, v) < 1, max(u - w / 2, v - h / 2) >= -1
-                if min(w, h) >= 7 and corner or wide in (3, 4) and n > 11 and c == 1 and a % 8 == 3 or w == h == 5 and x == y == 2: return pick(R["iron"], 1)
-                return pick(R["iron"], .46 + lit * .9 + ((.27 if x == 0 or y == 0 else .08) if tl else -.26 if br else 0))
+                if min(w, h) >= 7 and corner or f != "up" and wide in (3, 4) and n > 11 and c == 1 and a % 8 == 3 or w == h == 5 and x == y == 2: return pick(R["iron"], 1)
+                return pick(R["iron"], .46 + lit * .9 + ((.27 if x == 0 or y == 0 else .08) if tl else (-.12 if wide == 2 else -.26) if br else 0))
             if mat == "brass": return pick(R["brass"], 1 if x == y == 0 and f in ("up", "north") else .58 + lit * .5 + (.20 if tl else -.20 if br else 0))
+            if mat == "rope": return pick(dye, (.66 if (y + "nesw".find(f[0])) % 4 < 2 else .46) + lit)                  # a hanging cord: its two strands wind round it
             s = m.cubes[key]["s"]                                     # leather: a lashing, a cushion with a soft middle, or a grip
             if tuple(s) == (8, 8, 3): return pick(dye, .25 + lit) if w == h else rope(y, x, w, lit) if w > h else rope(x, y, h, lit)
             if min(w, h) < 5: return pick(dye, .48 + lit + (.18 if y == 0 and h > 1 else -.20 if y == h - 1 and h > 1 else 0))
